@@ -1196,6 +1196,36 @@ html[data-theme=dark] #bpPanel .pp-link{color:#9DB6EA}
 @media(min-width:900px){#bpPanel .pp-card,#bpPanel .bp-hero{padding:24px 28px}}
 @media(prefers-reduced-motion:no-preference){#bpPanel .pp-card,#bpPanel .bp-hero{animation:ppIn .35s ease-out both}@keyframes ppIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
+<style id="pg-x-css">
+#bpPanel .pg-seg{grid-template-columns:repeat(4,1fr);max-width:520px}
+#bpPanel .pgx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+#bpPanel .pgx-act{margin:2px 0 0}
+#bpPanel .pgx-pf.on{background:var(--brand,#102C52);border-color:var(--brand,#102C52);color:#fff}
+#bpPanel .pgx-av{min-width:44px;min-height:44px;padding:0 10px;border:2px solid var(--line,#E3E6EB);border-radius:16px;background:var(--surface,#fff);color:var(--ink,#14161C);font:800 18px var(--font,inherit);cursor:pointer}
+#bpPanel .pgx-av.on,#bpPanel .pgx-col.on{border-color:var(--brand,#102C52);box-shadow:0 0 0 3px rgba(16,44,82,.18)}
+#bpPanel .pgx-col{width:36px;height:36px;border:2px solid #14161C;border-radius:50%;cursor:pointer}
+#bpPanel .pgx-rows{display:grid;gap:8px;margin:12px 0}
+#bpPanel .pgx-r{display:flex;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--line,#E3E6EB);border-radius:20px}
+#bpPanel .pgx-r b{flex:none;min-width:48px;font-weight:800}
+#bpPanel .pgx-r span{flex:1;font-weight:700;color:var(--ink-soft,#4A5058)}
+#bpPanel .pgx-b{font-style:normal;padding:4px 11px;border-radius:99px;font-size:calc(12px * var(--fs,1));font-weight:800}
+#bpPanel .pgx-b.ok{background:#CDEFDD;color:#0F6B3A}#bpPanel .pgx-b.mid{background:#FFF0C9;color:#7A5200}#bpPanel .pgx-b.lo{background:#F9CFCB;color:#A32A22}#bpPanel .pgx-b.na{background:var(--bg,#F6F7F9);color:var(--ink-soft,#4A5058)}
+#bpPanel .pgx-hist{width:100%;height:auto;margin-top:12px;display:block}
+#bpPanel .pgx-bar{fill:#C9D6EE}#bpPanel .pgx-bar.now{fill:var(--brand,#102C52)}
+#bpPanel .pgx-bv{font:800 11px var(--font,inherit);fill:var(--ink,#14161C)}#bpPanel .pgx-bl{font:700 10px var(--font,inherit);fill:var(--ink-soft,#4A5058)}
+#bpPanel .pgx-heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:5px;margin:12px 0;justify-content:start}
+#bpPanel .pgx-c{display:block;width:24px;height:24px;border-radius:7px;background:var(--line,#E3E6EB)}
+#bpPanel .pgx-c.l1{background:#FFE29A}#bpPanel .pgx-c.l2{background:#F6B73C}#bpPanel .pgx-c.l3{background:#E69725}
+#bpPanel .pgx-bdg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+#bpPanel .pgx-bd{display:grid;gap:2px;justify-items:start;padding:12px 14px;border:2px solid var(--line,#E3E6EB);border-radius:20px;opacity:.55;filter:grayscale(1)}
+#bpPanel .pgx-bd.on{opacity:1;filter:none;background:#FFF0C9;border-color:#F0DDA8;color:#3E3000}
+#bpPanel .pgx-bd span{font-size:24px}#bpPanel .pgx-bd b{font-size:calc(13.5px * var(--fs,1))}#bpPanel .pgx-bd small{font-size:calc(11.5px * var(--fs,1));font-weight:700;opacity:.7}
+@media(min-width:560px){#bpPanel .pgx-bdg{grid-template-columns:repeat(5,1fr)}}
+html[data-theme=dark] #bpPanel .pgx-bar{fill:#2B3A5C}html[data-theme=dark] #bpPanel .pgx-bar.now{fill:#6C8CD5}
+html[data-theme=dark] #bpPanel .pgx-bd.on{background:#2A2411;border-color:#5A4512;color:#FFE9A8}
+html[data-theme=dark] #bpPanel .pgx-b.ok{background:#06281D;color:#6EE7A0}html[data-theme=dark] #bpPanel .pgx-b.mid{background:#2A2411;color:#FFD84A}html[data-theme=dark] #bpPanel .pgx-b.lo{background:#3A1412;color:#FF9A93}
+html[data-theme=dark] #bpPanel .pgx-pf.on{background:#6C8CD5;border-color:#6C8CD5;color:#0B1020}
+</style>
 <script id="bp-js">
 (function(){"use strict";
 if(window.SKD_PLAN)return;
@@ -1357,7 +1387,7 @@ function markWeakDone(){
 
 /* ============ halaman progres: peta kelemahan ============ */
 var K_TAB="skd-pg-tab";
-function curTab(){var t=LS.get(K_TAB,"peta");return t==="target"||t==="rencana"?t:"peta"}
+function curTab(){var t=LS.get(K_TAB,"peta");return t==="target"||t==="rencana"||t==="analisis"?t:"peta"}
 function pc(p){return Math.round(p*100)}
 function lvl(p){return p==null?"na":p<.6?"lo":p<.8?"mid":"ok"}
 function hasLesson(id){try{return!!lessonById(id)}catch(e){return false}}
@@ -1377,7 +1407,7 @@ function heroCard(){
    +'<div class="pg-bar" role="img" aria-label="Skor '+p+' persen dari target total"><i style="width:'+p+'%"></i></div>'+gain+'<div class="pg-minis">'+rows+'</div>'
    +(all?"":'<p class="pg-hint">Skor total muncul setelah tryout lengkap pertamamu.</p>')+'</div>'}
 function segHtml(t){
-  var tabs=[["peta","Peta"],["target","Target"],["rencana","Rencana"]];
+  var tabs=[["peta","Peta"],["target","Target"],["rencana","Rencana"],["analisis","Analisis"]];
   return'<div class="pg-seg" role="tablist" aria-label="Bagian progres">'+tabs.map(function(x){return'<button type="button" role="tab" class="pg-tab'+(x[0]===t?" is-on":"")+'" data-pgtab="'+x[0]+'" aria-selected="'+(x[0]===t?"true":"false")+'">'+x[1]+'</button>'}).join("")+'</div>'}
 function mapCard(){
   var R=radar(),any=false,h="",foc=[];
@@ -1395,7 +1425,7 @@ function mapCard(){
   var sub=any?"Warna menunjukkan persen jawaban benar per topik. Ketuk satu kotak untuk membuka materinya.":"Belum ada data. Kerjakan tryout atau latihan soal, lalu peta ini terisi otomatis.";
   return'<div class="bp-card pm-card"><div class="bp-top"><h3 class="bp-t">Peta kelemahan</h3></div><p class="bp-sub">'+sub+'</p>'+fh+h
    +'<div class="pm-leg" aria-hidden="true"><span><i class="lo"></i>Di bawah 60%</span><span><i class="mid"></i>60 sampai 79%</span><span><i class="ok"></i>80% ke atas</span><span><i class="thin"></i>Data sedikit</span></div></div>'}
-function paneHtml(t){return t==="target"?targetCard():t==="rencana"?planCard():'<div id="pgRadar"></div>'+weakCard()}
+function paneHtml(t){return t==="target"?targetCard():t==="rencana"?planCard():t==="analisis"?analisisHtml():'<div id="pgRadar"></div>'+weakCard()}
 
 /* ============ render ============ */
 var panel=null,ui={edit:false,err:""},tmr=0;
@@ -1482,9 +1512,9 @@ function lockHtml(){
   var ic='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   if(wait)return'<div class="bp-card pg-lock"><span class="pg-lic">'+ic+'</span><h3 class="bp-t">Menunggu verifikasi</h3><p class="bp-sub">Bukti pembayaranmu sedang dicek. Begitu kode keluar, Progres langsung aktif di perangkat ini.</p><button type="button" class="bp-btn pri wide" data-pd>Cek status</button></div>';
   return'<div class="bp-card pg-lock"><span class="pg-lic">'+ic+'</span><h3 class="bp-t">Aktifkan Progres</h3><p class="bp-sub">Pantau kemajuanmu dengan jelas, lalu bawa ke perangkat mana pun.</p>'
-   +'<ul class="pg-perk"><li>Peta kelemahan per subtes dan titik lemah</li><li>Target skor per subtes dengan prediksi dari tren tryout</li><li>Rencana belajar harian yang bergeser otomatis</li><li>Kode permanen untuk pindah progres antara HP dan komputer</li></ul>'
+   +'<ul class="pg-perk"><li>Peta kelemahan per subtes dan titik lemah</li><li>Target skor per subtes dengan prediksi dari tren tryout</li><li>Rencana belajar harian yang bergeser otomatis</li><li>Simulator lolos ambang SKD, riwayat tryout, lencana, dan kalender aktivitas</li><li>Profil belajar yang bisa kamu personalisasi</li><li>Kode permanen untuk pindah progres antara HP dan komputer</li></ul>'
    +'<div class="pg-why"><b>Ini bukan bayaran belajar.</b> Semua materi, soal, tryout, dan pembahasan tetap gratis. Rp5.000 adalah sumbangan kecil untuk membantu biaya sewa cloud dan server yang menyimpan progresmu, supaya bisa dipindah antar HP dan komputer.</div><div class="pg-price"><b>Rp5.000</b><span>sekali bayar, tanpa langganan</span></div>'
-   +'<button type="button" class="bp-btn pri wide" data-pd>Aktifkan Progres</button><button type="button" class="pg-link" data-pd data-pdtab="terima">Sudah punya kode? Pulihkan</button></div>'+previewHtml()+kodePreviewHtml()}
+   +'<button type="button" class="bp-btn pri wide" data-pd>Aktifkan Progres</button><button type="button" class="pg-link" data-pd data-pdtab="terima">Sudah punya kode? Pulihkan</button></div>'+previewHtml()+simPreviewHtml()+histPreviewHtml()+badgePreviewHtml()+kodePreviewHtml()}
 function sampleRadar(){
   var D=[["Nasionalisme",.72],["Integritas",.45],["Bela Negara",.58],["Pancasila",.9],["UUD 1945",.66],["NKRI",.84],["Bhinneka",.78],["B. Indonesia",.52]],N=D.length,cx=200,cy=150,R=100;
   function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/N;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
@@ -1500,6 +1530,18 @@ function previewHtml(){
   return'<div class="bp-card pg-prev"><div class="bp-top"><h3 class="bp-t">Contoh peta kelemahan</h3><span class="bp-chip">Contoh</span></div><p class="bp-sub">Seperti ini tampilan petamu setelah Progres aktif. Makin jauh titik dari tengah, makin kuat topiknya.</p>'
    +'<div class="pg-pt" aria-hidden="true"><span class="on">TWK</span><span>TIU</span><span>TKP</span></div><div class="pg-pfig">'+sampleRadar()+'</div>'
    +'<p class="bp-note">Angka di atas hanya contoh. Peta aslimu terisi dari tryout dan latihan soal yang kamu kerjakan, lengkap dengan prioritas topik yang perlu dilatih.</p></div>'}
+function pvCard(t,sub,body,note){return'<div class="bp-card pg-prev"><div class="bp-top"><h3 class="bp-t">'+t+'</h3><span class="bp-chip">Contoh</span></div><p class="bp-sub">'+sub+'</p><div aria-hidden="true">'+body+'</div><p class="bp-note">'+note+'</p></div>'}
+function simPreviewHtml(){
+  var R=[["TWK","98 / 65","ok","Aman +33"],["TIU","82 / 80","mid","Tipis +2"],["TKP","150 / 166","lo","Kurang 16"]];
+  return pvCard("Contoh simulator kelulusan","Skor tryoutmu dibandingkan ambang SKD per subtes, jadi kamu tahu persis mana yang masih kurang.",'<div class="pgx-rows">'+R.map(function(r){return'<div class="pgx-r"><b>'+r[0]+'</b><span>'+r[1]+'</span><i class="pgx-b '+r[2]+'">'+r[3]+'</i></div>'}).join("")+'</div>',"Angka hanya contoh. Simulator aslimu memakai skor tryout terakhir dan bisa dipilih untuk formasi Umum, Cum laude, atau Disabilitas/Papua.")}
+function histPreviewHtml(){
+  var V=[318,342,335,371,390],W=320,H=120,st=(W-12)/V.length,bw=30,b=V.map(function(v,i){var h=Math.round(v/550*(H-34)),x=6+i*st+(st-bw)/2;return'<rect class="pgx-bar'+(i===V.length-1?" now":"")+'" x="'+x.toFixed(1)+'" y="'+(H-16-h)+'" width="'+bw+'" height="'+h+'" rx="6"/><text class="pgx-bv" x="'+(x+bw/2)+'" y="'+(H-20-h)+'" text-anchor="middle">'+v+'</text><text class="pgx-bl" x="'+(x+bw/2)+'" y="'+(H-3)+'" text-anchor="middle">P'+(i+1)+'</text>'}).join("");
+  return pvCard("Contoh riwayat tryout","Lihat skor naik dari paket ke paket, lengkap dengan skor terbaik dan rata-ratamu.",'<svg class="pgx-hist" viewBox="0 0 '+W+' '+H+'">'+b+'</svg>',"Angka hanya contoh. Grafik aslimu terisi dari tryout yang kamu selesaikan.")}
+function badgePreviewHtml(){
+  var c="",i,l=[0,1,2,3,1,0,0,2,3,1,0,0,1,3,2,1,0,0,2,1,3,1,0,1,2,3,1,0,0,1,2,3,3,1,2];
+  for(i=0;i<l.length;i++)c+='<i class="pgx-c l'+l[i]+'"></i>';
+  var B=[["\ud83d\udd25","Streak 7 hari",1],["\ud83c\udfaf","Tryout pertama",1],["\ud83d\udcaa","500 soal",0],["\ud83d\ude80","Skor 400+",0]];
+  return pvCard("Contoh kalender aktivitas dan lencana","Konsistensi belajarmu tampak jelas, dan tiap pencapaian membuka lencana baru.",'<div class="pgx-heat">'+c+'</div><div class="pgx-bdg">'+B.map(function(b){return'<div class="pgx-bd'+(b[2]?" on":"")+'"><span>'+b[0]+'</span><b>'+b[1]+'</b><small>'+(b[2]?"Didapat":"Terkunci")+'</small></div>'}).join("")+'</div>',"Hanya contoh. Kalender dan lencanamu terisi dari aktivitas belajar aslimu.")}
 function kodePreviewHtml(){
   var ph='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
       pc='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg>';
@@ -1519,7 +1561,7 @@ function render(){
   if(!mount())return;
   if(!unlocked()){panel.innerHTML=lockHtml();return}
   try{var t=curTab();panel.innerHTML=personCard()+heroCard()+syncBar()+segHtml(t)+'<div class="pg-pane" role="tabpanel">'+paneHtml(t)+'</div>'}catch(e){panel.innerHTML="";return}
-  bind();try{bindPers()}catch(e){}try{if(window.__rdrMount)window.__rdrMount()}catch(e){}}
+  bind();try{bindPers();bindAn()}catch(e){}try{if(window.__rdrMount)window.__rdrMount()}catch(e){}}
 
 /* ============ event ============ */
 function bind(){
@@ -1610,7 +1652,7 @@ document.addEventListener("keydown",function(e){
 var K_PERS="skd-pers",K_STK="skd-streak",K_NAMA="rk-nama";
 function cleanTxt(v,n){return String(v||"").replace(/[\u0000-\u001f<>]/g," ").replace(/\s+/g," ").trim().slice(0,n)}
 function userName(){try{var n=cleanTxt(localStorage.getItem(K_NAMA),20);return n.length>=2?n:""}catch(e){return""}}
-function persGet(){var p=LS.get(K_PERS,null);p=p&&typeof p==="object"&&!Array.isArray(p)?p:{};return{goal:cleanTxt(p.goal,60),why:cleanTxt(p.why,120)}}
+function persGet(){var p=LS.get(K_PERS,null);p=p&&typeof p==="object"&&!Array.isArray(p)?p:{};return{goal:cleanTxt(p.goal,60),why:cleanTxt(p.why,120),av:cleanTxt(p.av,4),col:/^#[0-9A-Fa-f]{6}$/.test(p.col||"")?p.col:""}}
 function stk(){var s=LS.get(K_STK,null);s=s&&typeof s==="object"&&!Array.isArray(s)?s:{};return{last:validDate(s.last)?s.last:"",n:+s.n||0,best:+s.best||0}}
 function touchStreak(){try{var s=stk(),t=today();if(s.last===t)return;var d=s.last?diffDays(s.last,t):0;s.n=(s.last&&d===1)?s.n+1:1;s.last=t;s.best=Math.max(s.best,s.n);LS.set(K_STK,s)}catch(e){}}
 function streakNow(){var s=stk();if(!s.last)return 0;var d=diffDays(s.last,today());return d>=0&&d<=1?s.n:0}
@@ -1632,14 +1674,14 @@ function coach(nm){
 function personCard(){
   var nm=userName(),P=persGet(),s=streakNow(),t=todayN(),hr=hrTarget(),lg=readLog(),acc=accAll();
   var dr=ui.dr||{nama:nm,goal:P.goal,why:P.why};
-  var h='<section class="pp-card" aria-label="Profil belajarmu"><div class="pp-top"><span class="pp-av" aria-hidden="true">'+esc((nm||"P").charAt(0).toUpperCase())+'</span><div class="pp-who"><span class="pp-eye">Ringkasan belajarmu</span><h2 class="pp-h">'+sapa()+", <em>"+esc(nm||"Pejuang CPNS")+'</em>!</h2><p class="pp-sub">'+esc(personSub())+'</p></div><button type="button" class="pp-edit" id="ppEdit" aria-expanded="'+(ui.pp?"true":"false")+'">'+(ui.pp?"Tutup":"Ubah")+'</button></div>';
+  var h='<section class="pp-card" aria-label="Profil belajarmu"><div class="pp-top"><span class="pp-av" aria-hidden="true"'+(P.col?' style="background:'+P.col+'"':'')+'>'+esc(P.av||(nm||"P").charAt(0).toUpperCase())+'</span><div class="pp-who"><span class="pp-eye">Ringkasan belajarmu</span><h2 class="pp-h">'+sapa()+", <em>"+esc(nm||"Pejuang CPNS")+'</em>!</h2><p class="pp-sub">'+esc(personSub())+'</p></div><button type="button" class="pp-edit" id="ppEdit" aria-expanded="'+(ui.pp?"true":"false")+'">'+(ui.pp?"Tutup":"Ubah")+'</button></div>';
   if(ui.pp){
     h+='<div class="pp-form"><label class="pp-lb">Nama panggilan<input class="pp-in" id="ppNama" maxlength="20" autocomplete="off" value="'+esc(dr.nama)+'" placeholder="Misalnya: jo"><small>Dipakai juga di ranking tryout. Kosongkan kalau mau anonim.</small></label>'
      +'<label class="pp-lb">Formasi atau instansi impian<input class="pp-in" id="ppGoal" maxlength="60" autocomplete="off" value="'+esc(dr.goal)+'" placeholder="Contoh: Analis Kebijakan, Kemendikdasmen"></label>'
      +'<label class="pp-lb">Alasan kamu belajar<input class="pp-in" id="ppWhy" maxlength="120" autocomplete="off" value="'+esc(dr.why)+'" placeholder="Contoh: Biar bisa bantu keluarga"><small>Muncul sebagai pengingat di kartu ini.</small></label>'
-     +'<p class="pp-err" id="ppErr" role="alert"></p><div class="pp-row"><button type="button" class="bp-btn pri sm" id="ppSave">Simpan</button><button type="button" class="bp-btn sm" id="ppCancel">Batal</button></div></div>'}
+     +persExtra(dr,P)+'<p class="pp-err" id="ppErr" role="alert"></p><div class="pp-row"><button type="button" class="bp-btn pri sm" id="ppSave">Simpan</button><button type="button" class="bp-btn sm" id="ppCancel">Batal</button></div></div>'}
   h+='<div class="pp-stats"><div class="pp-st pp-s1"><span>Streak</span><b>'+s+'<small>hari</small></b></div><div class="pp-st pp-s2"><span>Hari ini</span><b>'+t+'<small>'+(hr?"/ "+hr+" soal":"soal")+'</small></b></div><div class="pp-st pp-s3"><span>Tryout</span><b>'+lg.length+'<small>selesai</small></b></div><div class="pp-st pp-s4"><span>Akurasi</span><b>'+(acc==null?"-":pc(acc)+"%")+'</b></div></div>';
-  h+='<div class="pp-say"><span class="pp-ic" aria-hidden="true">\ud83d\udcac</span><div><b>'+(nm?"Buat "+esc(nm):"Buat kamu")+'</b><p>'+esc(coach(nm))+'</p></div></div>';
+  h+='<div class="pp-say"><span class="pp-ic" aria-hidden="true">\ud83d\udcac</span><div><b>'+(nm?"Buat "+esc(nm):"Buat kamu")+'</b><p>'+esc(coach(nm))+'</p>'+chipsHtml()+'</div></div>';
   if(P.goal||P.why){h+='<div class="pp-goal">'+(P.goal?'<p><span>Impian</span><b>'+esc(P.goal)+'</b></p>':"")+(P.why?'<blockquote>\u201c'+esc(P.why)+'\u201d</blockquote>':"")+'</div>'}
   else if(!ui.pp)h+='<button type="button" class="pp-link" id="ppSet">Tulis impian dan alasan belajarmu</button>';
   return h+"</section>"}
@@ -1647,18 +1689,76 @@ function savePers(){
   var g=function(id){var e=$(id,panel);return e?e.value:""},n=cleanTxt(g("#ppNama"),20),gl=cleanTxt(g("#ppGoal"),60),w=cleanTxt(g("#ppWhy"),120),er=$("#ppErr",panel);
   if(n&&n.length<2){if(er)er.textContent="Nama minimal 2 huruf.";return}
   try{if(n)localStorage.setItem(K_NAMA,n);else localStorage.removeItem(K_NAMA)}catch(e){}
-  LS.set(K_PERS,{goal:gl,why:w});ui.pp=false;ui.dr=null;render()}
+  var d2=ui.dr||{},o0=persGet();LS.set(K_PERS,{goal:gl,why:w,av:cleanTxt(d2.av!=null?d2.av:o0.av,4),col:d2.col!=null?d2.col:o0.col});saveHr(g("#ppHr"));ui.pp=false;ui.dr=null;render()}
 function bindPers(){
   var e=$("#ppEdit",panel);if(e)e.onclick=function(){ui.pp=!ui.pp;ui.dr=null;ui.ppf=ui.pp;render()};
   var st=$("#ppSet",panel);if(st)st.onclick=function(){ui.pp=true;ui.dr=null;ui.ppf=true;render()};
   var c=$("#ppCancel",panel);if(c)c.onclick=function(){ui.pp=false;ui.dr=null;render()};
   var sv=$("#ppSave",panel);if(sv)sv.onclick=savePers;
   panel.querySelectorAll(".pp-in").forEach(function(i){
-    i.addEventListener("input",function(){ui.dr={nama:($("#ppNama",panel)||{}).value||"",goal:($("#ppGoal",panel)||{}).value||"",why:($("#ppWhy",panel)||{}).value||""}});
+    i.addEventListener("input",function(){ui.dr=grabDr()});
     i.addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();savePers()}})});
   if(ui.pp&&ui.ppf){ui.ppf=false;var f=$("#ppNama",panel);if(f){try{f.focus()}catch(x){}}}}
-window.addEventListener("skd-radar",touchStreak);
-if(todayN()>0)touchStreak();
+window.addEventListener("skd-radar",function(){touchStreak();logAct()});
+if(todayN()>0){touchStreak();logAct()}
+
+
+/* ============ analisis + personalisasi lanjutan ============ */
+var K_ACT="skd-actlog",K_PROF="skd-pg-prof";
+var PROFS=[["cpns","Umum"],["cumlaude","Cum laude / diaspora"],["disabilitas","Disabilitas / Papua"]];
+var AVS=["","\ud83c\udfaf","\ud83d\ude80","\ud83d\udcda","\ud83e\udd89","\ud83d\udd25","\u2b50"],COLS=["#F6D77A","#BFE3F5","#FDE0DC","#CDEFDD","#E1D7F7"];
+function actLog(){var a=LS.get(K_ACT,{});return a&&typeof a==="object"&&!Array.isArray(a)?a:{}}
+function logAct(){try{var n=todayN();if(n<=0)return;var a=actLog(),t=today();if(a[t]===n)return;a[t]=n;var ks=Object.keys(a).sort();while(ks.length>70)delete a[ks.shift()];LS.set(K_ACT,a)}catch(e){}}
+function profPick(){var p=LS.get(K_PROF,"cpns");return PROFS.some(function(x){return x[0]===p})?p:"cpns"}
+function profData(){var P=window.SKD_PROF||{},k=profPick(),d=P[k]||P.cpns||{},t=d.t||{twk:65,tiu:80,tkp:166},o={};GK.forEach(function(g){var v=+t[g];if(k==="cpns"){var am=ambang(g);if(am!=null)v=am}o[g]=isNaN(v)?0:v});return{k:k,t:o,cum:+d.cum||0}}
+function saveHr(v){var n=Math.round(+v);if(v===""||!(n>=0&&n<=300))return;var o=LS.get("skd-onb",null);if(!o||typeof o!=="object"||Array.isArray(o))return;o.hr=n;LS.set("skd-onb",o)}
+function grabDr(){var o=ui.dr||{},v=function(id){var e=$(id,panel);return e?e.value:""};return{nama:v("#ppNama"),goal:v("#ppGoal"),why:v("#ppWhy"),hr:v("#ppHr"),av:o.av,col:o.col}}
+function persExtra(dr,P){
+  var av=dr.av!=null?dr.av:P.av,col=dr.col!=null?dr.col:P.col,hr=dr.hr!=null?dr.hr:(hrTarget()||"");
+  return'<div class="pp-lb"><span>Avatar</span><div class="pgx-chips">'+AVS.map(function(x){return'<button type="button" class="pgx-av'+(x===av?" on":"")+'" data-av="'+x+'" aria-label="Avatar '+(x||"huruf")+'">'+(x||"Aa")+'</button>'}).join("")+'</div><div class="pgx-chips">'+COLS.map(function(c){return'<button type="button" class="pgx-col'+(c===col?" on":"")+'" data-col="'+c+'" style="background:'+c+'" aria-label="Warna avatar"></button>'}).join("")+'</div></div>'
+   +'<label class="pp-lb">Target soal per hari<input class="pp-in" id="ppHr" type="number" min="0" max="300" step="5" inputmode="numeric" value="'+esc(hr)+'" placeholder="Contoh: 30"><small>Dipakai untuk bar target harian dan pesan penyemangat.</small></label>'}
+function chipsHtml(){
+  var R=radar(),w=null;
+  GK.forEach(function(g){AX[g].forEach(function(a){var v=R[a[0]];if(v&&v[1]>=MINDATA&&hasLesson(a[0])){var p=v[0]/v[1];if(p<.8&&(!w||p<w.p))w={id:a[0],name:a[1],p:p}}})});
+  return'<div class="pgx-chips pgx-act">'+(w?'<button type="button" class="pm-chip" data-pm="'+w.id+'">Buka materi '+esc(w.name)+'</button>':"")+'<button type="button" class="pm-chip" data-act="weak">Latih titik lemah</button><button type="button" class="pm-chip" data-act="share">Bagikan ringkasan</button></div><p class="bp-note" id="pgxMsg" role="status" aria-live="polite"></p>'}
+function summaryTxt(){var lg=readLog(),a=accAll();return"Progres belajar SKD "+(userName()||"aku")+": streak "+streakNow()+" hari, "+lg.length+" tryout"+(lg.length?", skor terakhir "+logTotal(lg[lg.length-1])+"/550":"")+(a!=null?", akurasi "+pc(a)+"%":"")+". Belajar bareng di Saku CPNS."}
+function shareSum(){
+  var m=$("#pgxMsg",panel),x=summaryTxt(),f=function(t){if(m)m.textContent=t};
+  if(navigator.share){navigator.share({text:x}).catch(function(){})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(function(){f("Ringkasan disalin, tinggal tempel ke WhatsApp.")},function(){f(x)})}else f(x)}
+function simCard(){
+  var pf=profData(),log=readLog(),chips='<div class="pgx-chips">'+PROFS.map(function(x){return'<button type="button" class="pm-chip pgx-pf'+(x[0]===pf.k?" on":"")+'" data-pf="'+x[0]+'" aria-pressed="'+(x[0]===pf.k)+'">'+x[1]+'</button>'}).join("")+'</div>';
+  var head='<div class="bp-top"><h3 class="bp-t">Simulator kelulusan</h3><span class="bp-chip">vs ambang SKD</span></div><p class="bp-sub">Skor tryout terakhirmu dibandingkan ambang batas. Pilih jenis formasimu.</p>'+chips;
+  if(!log.length)return'<div class="bp-card">'+head+'<p class="bp-empty">Selesaikan satu tryout lengkap, lalu simulator ini langsung menghitung posisimu.</p></div>';
+  var rows="",ok=true,tot=0,short=null;
+  GK.forEach(function(g){var ys=series(g),l=ys.length?ys[ys.length-1]:0,th=pf.t[g];tot+=l;
+    if(!th){rows+='<div class="pgx-r"><b>'+GN[g]+'</b><span>'+l+'</span><i class="pgx-b na">tanpa ambang</i></div>';return}
+    var gp=l-th,tip=gp>=0&&gp<=Math.round(FULL[g]*.05);if(gp<0){ok=false;if(!short||gp<short.gp)short={g:g,gp:gp}}
+    rows+='<div class="pgx-r"><b>'+GN[g]+'</b><span>'+l+' / '+th+'</span><i class="pgx-b '+(gp<0?"lo":tip?"mid":"ok")+'">'+(gp<0?"Kurang "+(-gp):tip?"Tipis +"+gp:"Aman +"+gp)+'</i></div>'});
+  if(pf.cum){var cg=tot-pf.cum;if(cg<0)ok=false;rows+='<div class="pgx-r"><b>Total</b><span>'+tot+' / '+pf.cum+'</span><i class="pgx-b '+(cg<0?"lo":"ok")+'">'+(cg<0?"Kurang "+(-cg):"Aman +"+cg)+'</i></div>'}
+  var avg=0,l3=log.slice(-3);l3.forEach(function(e){avg+=logTotal(e)});avg=Math.round(avg/l3.length);
+  var tx=ok?"Skor tryout terakhirmu sudah di atas semua ambang. Jaga konsistensi, jangan tipis-tipis."+(short?"":""):"Belum lolos ambang. Paling jauh di "+GN[short.g]+", kurang "+(-short.gp)+" poin.";
+  return'<div class="bp-card">'+head+'<div class="pgx-rows">'+rows+'</div><div class="pp-say"><span class="pp-ic" aria-hidden="true">'+(ok?"\u2705":"\ud83d\udea7")+'</span><div><b>'+(ok?"Di jalur lolos":"Masih ada yang dikejar")+'</b><p>'+tx+' Rata-rata '+l3.length+' tryout terakhir: '+avg+' dari 550.</p></div></div><p class="bp-note">Ambang dari Kepmenpan RB 674/2026. Selalu cek pengumuman resmi MenPANRB dan BKN.</p></div>'}
+function histCard(){
+  var log=readLog().slice(-8);if(!log.length)return"";
+  var W=320,H=120,n=log.length,st=(W-12)/n,bw=Math.min(30,st-8),tot=log.map(logTotal),best=Math.max.apply(null,tot),av=Math.round(tot.reduce(function(a,b){return a+b},0)/n);
+  var bars=tot.map(function(v,i){var bh=Math.max(3,Math.round(v/550*(H-34))),x=6+i*st+(st-bw)/2;return'<rect class="pgx-bar'+(i===n-1?" now":"")+'" x="'+x.toFixed(1)+'" y="'+(H-16-bh)+'" width="'+bw.toFixed(1)+'" height="'+bh+'" rx="6"/><text class="pgx-bv" x="'+(x+bw/2).toFixed(1)+'" y="'+(H-20-bh)+'" text-anchor="middle">'+v+'</text><text class="pgx-bl" x="'+(x+bw/2).toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle">P'+esc(log[i].pk||"?")+'</text>'}).join("");
+  return'<div class="bp-card"><div class="bp-top"><h3 class="bp-t">Riwayat tryout</h3><span class="bp-chip">'+n+' terakhir</span></div><div class="pp-stats"><div class="pp-st pp-s1"><span>Terbaik</span><b>'+best+'</b></div><div class="pp-st pp-s2"><span>Rata-rata</span><b>'+av+'</b></div></div><svg class="pgx-hist" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik skor total '+n+' tryout terakhir">'+bars+'</svg><p class="bp-note">Skor total dari 550. P menunjukkan nomor paket.</p></div>'}
+function actCard(){
+  var a=actLog(),t=today(),cells="",tot=0,dy=0;
+  for(var i=34;i>=0;i--){var d=addDays(t,-i),n=+a[d]||0;tot+=n;if(n)dy++;cells+='<i class="pgx-c l'+(n>=30?3:n>=10?2:n>0?1:0)+'" title="'+esc(fmt(d))+": "+n+' soal"></i>'}
+  return'<div class="bp-card"><div class="bp-top"><h3 class="bp-t">Kalender aktivitas</h3><span class="bp-chip">5 minggu</span></div><p class="bp-sub">'+(dy?dy+" hari aktif, "+tot+" soal dikerjakan.":"Kotak ini terisi tiap hari kamu mengerjakan soal, mulai dari sekarang.")+'</p><div class="pgx-heat" aria-hidden="true">'+cells+'</div><div class="pm-leg" aria-hidden="true"><span><i class="pgx-c l0"></i>0</span><span><i class="pgx-c l1"></i>1+</span><span><i class="pgx-c l2"></i>10+</span><span><i class="pgx-c l3"></i>30+</span></div></div>'}
+function badgeCard(){
+  var R=radar(),tot=0;Object.keys(R).forEach(function(id){if(AGRP[id]&&R[id])tot+=R[id][1]||0});
+  var s=stk(),lg=readLog(),bt=0,ac=accAll();lg.forEach(function(e){bt=Math.max(bt,logTotal(e))});
+  var B=[["\ud83d\udd25","Streak 3 hari",s.best>=3],["\ud83c\udf1f","Streak 7 hari",s.best>=7],["\ud83c\udfc5","Streak 14 hari",s.best>=14],["\u270f\ufe0f","100 soal",tot>=100],["\ud83d\udcaa","500 soal",tot>=500],["\ud83c\udfaf","Tryout pertama",lg.length>=1],["\ud83c\udfc6","5 tryout",lg.length>=5],["\ud83d\udcc8","Akurasi 80%",ac!=null&&ac>=.8],["\ud83d\ude80","Skor 400+",bt>=400],["\ud83d\uddd3\ufe0f","Punya rencana",!!readPlan()]],c=B.filter(function(b){return b[2]}).length;
+  return'<div class="bp-card"><div class="bp-top"><h3 class="bp-t">Lencana</h3><span class="bp-chip">'+c+" dari "+B.length+'</span></div><div class="pgx-bdg">'+B.map(function(b){return'<div class="pgx-bd'+(b[2]?" on":"")+'"><span aria-hidden="true">'+b[0]+'</span><b>'+b[1]+'</b><small>'+(b[2]?"Didapat":"Terkunci")+'</small></div>'}).join("")+'</div></div>'}
+function analisisHtml(){return simCard()+histCard()+actCard()+badgeCard()}
+function bindAn(){
+  panel.querySelectorAll("[data-act]").forEach(function(b){b.onclick=function(){if(b.dataset.act==="share")shareSum();else startWeak()}});
+  panel.querySelectorAll("[data-pf]").forEach(function(b){b.onclick=function(){LS.set(K_PROF,b.dataset.pf);render()}});
+  panel.querySelectorAll("[data-av]").forEach(function(b){b.onclick=function(){ui.dr=grabDr();ui.dr.av=b.dataset.av;render()}});
+  panel.querySelectorAll("[data-col]").forEach(function(b){b.onclick=function(){ui.dr=grabDr();ui.dr.col=b.dataset.col;render()}})}
 
 /* ============ pemicu render ============ */
 window.SKD_PLAN={log:logTryout,markWeakDone:markWeakDone,openWeak:startWeak,refresh:queue};
