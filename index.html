@@ -646,6 +646,25 @@ html[data-theme=dark] body .kp-ov.is-open .kp-box .kp-after b{color:#F3EEE4}
 html[data-theme=dark] body .kp-ov.is-open .kp-box .kp-after i{background:#16251C}
 html[data-theme=dark] body .kp-ov.is-open .kp-box .kp-after p:first-child i{background:#2A2112}
 html[data-theme=dark] body .kp-ov.is-open .kp-box .kp-trust{border-color:#2E3239;background:#16181D;color:#9AA1AB}
+/* efek kartu apresiasi */
+.kopi-wall{position:relative;overflow:hidden;transition:border-color .15s,background .15s,transform .2s ease,box-shadow .2s ease}
+.kopi-wall:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(138,75,0,.4)}
+.kopi-wall:active{transform:translateY(0) scale(.995)}
+.kopi-wall::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%);transform:translateX(-130%);animation:kwShine 7s ease-in-out 2.5s infinite}
+html[data-theme=dark] .kopi-wall::after{background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.07) 50%,transparent 62%)}
+@keyframes kwShine{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.kw-stack i{animation:kwPop .5s cubic-bezier(.34,1.56,.64,1) both;transition:margin .22s ease}
+.kw-stack i:nth-child(2){animation-delay:.09s}
+.kw-stack i:nth-child(3){animation-delay:.18s}
+.kw-stack i:nth-child(4){animation-delay:.27s}
+@keyframes kwPop{from{opacity:0;transform:scale(.4) translateY(8px)}to{opacity:1;transform:none}}
+.kopi-wall:hover .kw-stack i{margin-left:-3px}
+.kopi-wall:hover .kw-stack i:first-child{margin-left:0}
+.kw-sum small::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#22C55E;vertical-align:middle;animation:kwDot 2.2s ease-out infinite}
+@keyframes kwDot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%,100%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.kw-go{display:inline-block;transition:transform .2s ease}
+.kopi-wall:hover .kw-go{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.kopi-wall::after,.kw-stack i,.kw-sum small::before{animation:none}.kopi-wall,.kw-go,.kw-stack i{transition:none}.kopi-wall:hover{transform:none}}
 </style>
 </body>
 </html>
