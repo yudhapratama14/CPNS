@@ -3009,17 +3009,15 @@ html[data-theme=dark] .upd-badge{background:#12251B;color:#BFEBD5;border-color:#
             <div id="groups"></div>
             <div class="card" style="margin-top:32px">
               <h3>Target 450+ dan ambang batas</h3>
-              
-              <p class="tg-lead">Contoh peta nilai 450:</p>
               <div class="tg-row">
                 <div class="tg"><b>TWK</b><strong>130</strong><small>ambang <span data-amb="twk">65</span><br>maks 150</small></div>
                 <div class="tg"><b>TIU</b><strong>140</strong><small>ambang <span data-amb="tiu">80</span><br>maks 175</small></div>
                 <div class="tg"><b>TKP</b><strong>180</strong><small>ambang <span data-amb="tkp">166</span><br>maks 225</small></div>
               </div>
-              <p><b>Ambang batas</b> (<span id="amb-ref">Kepmenpan RB 674/2026</span>): ketiganya harus terpenuhi. Nilai maksimal 550. Ujian 100 menit, 110 soal.</p>
-              <div class="amb-pick" role="group" aria-label="Jenis kebutuhan formasi"><span>Jenis kebutuhan:</span><button type="button" data-prof="cpns">Umum</button><button type="button" data-prof="cumlaude">Cum laude / diaspora</button><button type="button" data-prof="disabilitas">Disabilitas / Papua</button></div>
-              <p class="hint" id="amb-hint">Angka ini mengacu pada Kepmenpan RB 674/2026. Untuk formasi yang kamu lamar, ikuti pengumuman MenPANRB dan BKN.</p>
-              <div id="skd-chart"></div>
+              <p class="hint">Contoh nilai 450 dari maks 550 · <span id="amb-ref">Kepmenpan RB 674/2026</span> · 110 soal, 100 menit.</p>
+              <div class="amb-pick" role="group" aria-label="Jenis kebutuhan formasi"><button type="button" data-prof="cpns">Umum</button><button type="button" data-prof="cumlaude">Cum laude / diaspora</button><button type="button" data-prof="disabilitas">Disabilitas / Papua</button></div>
+              <p class="hint" id="amb-hint"></p>
+              <details class="amb-more"><summary>Selengkapnya</summary><p class="hint" id="amb-more-t"></p></details>
             </div>
           </div>
 
@@ -5157,6 +5155,7 @@ const TOP = () => LESSONS.filter(l => !l.hid);
         const qs = qzOf(cur.l, cur.qf), qi = (cur.q || 0) % qs.length, q = qs[qi], ok = (+b.dataset.j === q.a);
         (cur.tally = cur.tally || {})[cur.l.id + ':' + (cur.qf || '') + ':' + qi] = ok;
         try { if (navigator.vibrate) navigator.vibrate(ok ? 12 : [30, 50, 30]); } catch (e) {}
+        try { window.SKD_RADAR && window.SKD_RADAR.add(q.sid, ok ? 5 : 0, 5); } catch (e) {}
         try { if (window.WB) { if (ok) window.WB.ok(q.sid + '|' + q.q); else window.WB.add(Object.assign({}, q, { g: (lessonById(q.sid) || {}).g || '' }), q.sid); } } catch (e) {}
         if (ok) { PR['qz|' + q.sid + '|' + q.si] = 'paham'; savePR(); }
         cur.pick = +b.dataset.j; renderLesson();
@@ -7734,18 +7733,18 @@ const TOP = () => LESSONS.filter(l => !l.hid);
     window.skdProfGet = () => { try { const v = localStorage.getItem('arena-prof'); if (window.SKD_PROF[v]) return v; } catch (e) { } return 'cpns'; };
     window.skdProfSet = k => { if (!window.SKD_PROF[k]) return; try { localStorage.setItem('arena-prof', k); } catch (e) { } window.dispatchEvent(new Event('skd-prof')); };
     (function () {
-      const MAX = { twk: 150, tiu: 175, tkp: 225 }, NM = { twk: 'TWK', tiu: 'TIU', tkp: 'TKP' };
-      const box = $('#skd-chart');
+      const SHORT = {
+        cpns: 'Ketiganya harus terpenuhi. TKP butuh persentase tertinggi, jangan dianggap mudah.',
+        cumlaude: 'Kumulatif minimal 311 dan TIU minimal 85. Tidak ada ambang per subtes TWK dan TKP.',
+        disabilitas: 'Kumulatif minimal 286 dan TIU minimal 60. Tidak ada ambang per subtes TWK dan TKP.'
+      };
       function sync() {
         const k = window.skdProfGet(), P = window.SKD_PROF[k];
         $$('[data-amb]').forEach(e => { e.textContent = P.t[e.dataset.amb] || '–'; });
         const ref = $('#amb-ref'); if (ref) ref.textContent = P.s;
-        const h = $('#amb-hint'); if (h) h.textContent = P.h;
+        const h = $('#amb-hint'); if (h) h.textContent = SHORT[k] || '';
+        const m = $('#amb-more-t'); if (m) m.textContent = P.h;
         $$('.amb-pick button').forEach(b => { const on = b.dataset.prof === k; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        box.innerHTML = `<div class="bch-t">Ambang batas dibanding nilai maksimal</div>
-        ${bars(P.cum ? [['Kumulatif SKD: ' + P.cum + ' dari 550', P.cum / 550 * 100, Math.round(P.cum / 550 * 100) + '%', 'var(--twk)'], ['TIU minimal: ' + P.t.tiu + ' dari 175', P.t.tiu / 175 * 100, Math.round(P.t.tiu / 175 * 100) + '%', 'var(--tiu)']] : ['twk', 'tiu', 'tkp'].map(g => [NM[g] + ': ' + P.t[g] + ' dari ' + MAX[g], P.t[g] / MAX[g] * 100, Math.round(P.t[g] / MAX[g] * 100) + '%', 'var(--' + g + ')']), 100)}
-        <p class="hint" style="margin-top:8px">TKP butuh persentase tertinggi, jangan dianggap mudah.</p>`;
-        growBars(box);
       }
       $$('.amb-pick button').forEach(b => b.addEventListener('click', () => window.skdProfSet(b.dataset.prof)));
       window.addEventListener('skd-prof', sync);
@@ -12167,6 +12166,7 @@ tkp:[]};
     try{histSave({id:'h'+Date.now().toString(36),t:Date.now(),pk:S.pk,total:total,tmax:tmax,allOk:allOk,rev:rev.map(r=>({x:r.x,a:r.a,k:r.k}))})}catch(e){}
     let prevT=null;try{const B=JSON.parse(localStorage.getItem('arena-best')||'{}'),o=B[S.pk];prevT=o?o.t:null;if(!o||!(o.m>0)||total/Math.max(tmax,1)>o.t/o.m||(total/Math.max(tmax,1)===o.t/o.m&&total>o.t)){B[S.pk]={t:total,m:tmax};localStorage.setItem('arena-best',JSON.stringify(B))}}catch(e){}
     try{delete CH[S.pk]}catch(e){}
+    try{window.SKD_RADAR&&window.SKD_RADAR.feed(S.items.map((x,k)=>{const a=S.ans[k];return[x.id,a===undefined?null:(x.g==='tkp'?x.s[a]:(a===x.a?5:0))]}))}catch(e){}
     try{if(window.WB)window.WB.addMany(rev.filter(r=>r.a!==undefined).map(r=>r.x))}catch(e){}
     const weak=Object.keys(byL).map(id=>[id,byL[id][0]/byL[id][1]]).filter(r=>r[1]<1).sort((a,b)=>a[1]-b[1]).slice(0,3);
     const tl=id=>{const l=lessonById(id);return l?l.t:id};
@@ -15643,5 +15643,323 @@ html[data-theme=dark] body{background:#060914 !important;background-attachment:s
 html[data-theme=dark] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(70% 38% at 8% -6%,rgba(34,228,255,.13),transparent 62%),radial-gradient(55% 32% at 104% 8%,rgba(255,62,165,.10),transparent 62%),radial-gradient(70% 40% at 50% 112%,rgba(167,139,255,.13),transparent 64%)}
 </style>
+<style id="v-plus-css">
+/* ===== Ukuran huruf soal (A- / A+) ===== */
+.qhd{flex-wrap:wrap}
+.qfs{display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:2px;border:var(--out,2px solid #E3E6EB);border-radius:99px;background:var(--surface,#fff);flex:none}
+#ar .ar-chs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.qfs button{min-width:38px;height:34px;padding:0 10px;border-radius:99px;font-weight:800;font-size:13.5px;color:var(--ink,#111418);line-height:1}
+.qfs button:not(:disabled):hover{background:var(--brand-soft,#E6ECF5)}
+.qfs button:disabled{opacity:.35;cursor:default}
+.qfs output{min-width:38px;text-align:center;font-size:11.5px;font-weight:700;color:var(--ink-soft,#4A5058)}
+html.qfs-on .qz .qt,html.qfs-on .qz .opt .ot,html.qfs-on .qz .pk-detail,html.qfs-on #ar .ar-q,html.qfs-on #ar .ar-o .ar-t{zoom:var(--qfs,1)}
+@supports not (zoom:1){html.qfs-on .qz .qt,html.qfs-on .qz .opt .ot,html.qfs-on .qz .pk-detail,html.qfs-on #ar .ar-q,html.qfs-on #ar .ar-o .ar-t{font-size:calc(1em*var(--qfs,1))}}
+
+/* ===== Radar chart kelemahan ===== */
+.rdr-card{margin:22px 0}
+.rdr-h h3{font-size:18px}
+.rdr-h small{display:block;margin-top:2px;font-size:13px;color:var(--ink-soft,#4A5058)}
+.rdr-tabs{display:flex;gap:8px;margin:12px 0 4px}
+.rdr-tabs button{padding:7px 16px;border:var(--out,2px solid #E3E6EB);border-radius:99px;font-weight:700;font-size:13.5px;background:var(--surface,#fff);color:var(--ink,#111418)}
+.rdr-tabs button.is-on{background:var(--brand,#102C52);border-color:var(--brand,#102C52);color:#fff}
+.rdr-fig{display:flex;justify-content:center}
+.rdr-fig svg{width:100%;max-width:440px;height:auto;overflow:visible}
+.rdr-g{fill:none;stroke:var(--line,#D5D9E0);stroke-width:1}
+.rdr-poly{fill:var(--brand,#102C52);fill-opacity:.18;stroke:var(--brand,#102C52);stroke-width:2.5;stroke-linejoin:round}
+.rdr-dot{fill:var(--brand,#102C52);stroke:var(--surface,#fff);stroke-width:2}
+.rdr-lb{fill:var(--ink,#111418);font-size:11px;font-weight:700}
+.rdr-pc{font-size:10.5px;font-weight:800}
+.rdr-pc.lo{fill:var(--bad,#C9333A)}.rdr-pc.mid{fill:#B7791F}.rdr-pc.hi{fill:var(--ok,#147B54)}.rdr-pc.na{fill:var(--ink-soft,#4A5058);font-weight:600}
+html[data-theme=dark] .rdr-pc.mid{fill:var(--warn,#FFC21A)}
+.rdr-note{margin-top:8px;font-size:14px;color:var(--ink-soft,#4A5058)}
+.rdr-note p+ul{margin-top:8px}
+.rdr-wk{display:grid;gap:8px}
+.rdr-wk li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:var(--out,2px solid #E3E6EB);border-radius:14px;background:var(--surface,#fff);color:var(--ink,#111418)}
+.rdr-wk b{flex:1;min-width:0;font-size:14.5px}
+.rdr-wk span{font-weight:800;font-size:13.5px}
+.rdr-wk span.lo{color:var(--bad,#C9333A)}.rdr-wk span.mid{color:#B7791F}
+html[data-theme=dark] .rdr-wk span.mid{color:var(--warn,#FFC21A)}
+.rdr-wk button{padding:7px 14px;border:var(--out,2px solid #E3E6EB);border-radius:99px;font-weight:800;font-size:13px;background:var(--brand,#102C52);border-color:var(--brand,#102C52);color:#fff;flex:none}
+.rdr-ft{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px}
+.rdr-ft button{text-decoration:underline;font-weight:700;color:var(--brand-strong,#0A1F3D);padding:4px 0}
+html[data-theme=dark] .rdr-ft button{color:var(--brand-strong,#5CF0FF)}
+
+/* ===== Target harian di beranda ===== */
+.tgt-day{margin:12px 0 0;padding:12px 14px;border:var(--out,2px solid #E3E6EB);border-radius:16px;background:var(--surface,#fff);color:var(--ink,#111418)}
+.tgt-day .td-t{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.tgt-day .td-t span{color:var(--ink-soft,#4A5058);font-weight:600}
+.td-bar{height:8px;margin-top:8px;border-radius:99px;background:var(--brand-soft,#E6ECF5);overflow:hidden}
+.td-bar i{display:block;height:100%;border-radius:99px;background:var(--brand,#102C52);transition:width .4s}
+
+/* ===== Onboarding ===== */
+body.ob-open{overflow:hidden}
+body.ob-open #pwaBar{display:none!important}
+.ob-ov{position:fixed;inset:0;z-index:9990;display:grid;place-items:center;padding:16px;background:rgba(16,24,40,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ob-box{width:min(440px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;padding:22px 20px 18px;border:var(--out,2px solid #E3E6EB);border-radius:22px;background:var(--surface,#fff);color:var(--ink,#111418);box-shadow:0 18px 48px rgba(16,24,40,.28)}
+.ob-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--ink-soft,#4A5058)}
+.ob-dots{display:flex;gap:6px}
+.ob-dots i{width:22px;height:6px;border-radius:99px;background:var(--line,#E3E6EB)}
+.ob-dots i.on{background:var(--brand,#102C52)}
+.ob-box h2{margin:14px 0 6px;font-size:22px;line-height:1.25}
+.ob-box h2:focus{outline:none}
+.ob-box>p{font-size:15px;line-height:1.55;color:var(--ink-soft,#4A5058)}
+.ob-list{display:grid;gap:10px;margin:14px 0 4px}
+.ob-list li{display:flex;gap:12px;align-items:flex-start;padding:12px;border:var(--out,2px solid #E3E6EB);border-radius:14px}
+.ob-list i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:var(--c,#102C52)}
+.ob-list b{display:block;font-size:15px}
+.ob-list span{display:block;font-size:13.5px;line-height:1.5;color:var(--ink-soft,#4A5058)}
+.ob-q{margin:16px 0 8px;font-size:14px;font-weight:800}
+.ob-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ob-chips button{padding:9px 16px;border:var(--out,2px solid #E3E6EB);border-radius:99px;font-weight:700;font-size:14px;background:var(--surface,#fff);color:var(--ink,#111418)}
+.ob-chips button.is-on{background:var(--brand,#102C52);border-color:var(--brand,#102C52);color:#fff}
+.ob-act{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.ob-act .btn{min-height:44px;padding:0 20px}
+.ob-act .btn.ob-skip{margin-right:auto;background:transparent!important;border-color:transparent!important;box-shadow:none!important;text-decoration:underline;padding:0 6px}
+</style>
+<script id="v-plus-js">
+(function(){
+  'use strict';
+  var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return Array.prototype.slice.call((r||document).querySelectorAll(q))};
+  var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var jget=function(k,d){try{var v=JSON.parse(ls.get(k));return v==null?d:v}catch(e){return d}};
+  var jset=function(k,v){ls.set(k,JSON.stringify(v))};
+  var pad=function(n){return String(n).padStart(2,'0')};
+  var today=function(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+
+  /* ================= DATA RADAR + TARGET HARIAN ================= */
+  var RK='skd-radar',DK='skd-day',OK='skd-onb',FK='skd-qfs';
+  var AX={
+    twk:[['nas','Nasionalisme'],['int','Integritas'],['bela','Bela Negara'],['pancasila','Pancasila'],['uud','UUD 1945'],['nkri','NKRI'],['bti','Bhinneka'],['bhs','B. Indonesia']],
+    tiu:[['silo','Silogisme'],['induktif','Induktif'],['analitis','Analitis'],['hitung','Berhitung'],['deret','Deret'],['banding','Perbandingan'],['cerita','Soal Cerita'],['ctabel','Cerita Tabel'],['figserial','Serial'],['figanalogi','Analogi'],['figmatriks','Matriks']],
+    tkp:[['pel','Pelayanan'],['jej','Jejaring'],['sos','Sosbud'],['tik','TIK'],['prof','Profesional'],['anti','Anti Radikal']]
+  };
+  var GN={twk:'TWK',tiu:'TIU',tkp:'TKP'};
+  var PAR={pancasila:'pilar',uud:'pilar',nkri:'pilar',bti:'pilar',silo:'verbal',induktif:'verbal',analitis:'verbal',hitung:'numerik',deret:'numerik',banding:'numerik',cerita:'numerik',ctabel:'numerik',figserial:'figural',figanalogi:'figural',figmatriks:'figural'};
+  var MIN=15; /* skor minimal (setara 3 soal) sebelum sebuah sumbu dianggap punya data */
+
+  function addPts(R,id,pts,max){
+    var v=R[id]||[0,0];v[0]+=pts;v[1]+=max;
+    if(v[1]>200){v[0]*=.7;v[1]*=.7}            /* data lama pelan-pelan memudar */
+    v[0]=Math.round(v[0]*100)/100;v[1]=Math.round(v[1]*100)/100;R[id]=v;
+  }
+  function bumpDay(n){var d=jget(DK,{});if(d.d!==today())d={d:today(),n:0};d.n+=n;jset(DK,d)}
+  function fire(){try{window.dispatchEvent(new Event('skd-radar'))}catch(e){}}
+  window.SKD_RADAR={
+    /* satu soal materi: id sub-materi, poin, poin maksimal */
+    add:function(id,pts,max){if(!id||!(max>0))return;var R=jget(RK,{});addPts(R,id,pts,max);jset(RK,R);bumpDay(1);fire()},
+    /* hasil tryout: [[id, poin|null], ...]; null = tidak dijawab, tidak dihitung */
+    feed:function(list){var R=jget(RK,{}),n=0;(list||[]).forEach(function(r){if(!r||r[1]==null)return;addPts(R,r[0],r[1],5);n++});jset(RK,R);if(n)bumpDay(n);fire()}
+  };
+
+  function stats(g){
+    var R=jget(RK,{});
+    return AX[g].map(function(a){var v=R[a[0]];return{id:a[0],t:a[1],n:v?Math.round(v[1]/5):0,p:(v&&v[1]>=MIN)?v[0]/v[1]:null}});
+  }
+  var cls=function(p){return p==null?'na':p<.6?'lo':p<.8?'mid':'hi'};
+  var pct=function(p){return Math.round(p*100)+'%'};
+
+  function radarSVG(g){
+    var S=stats(g),N=S.length,cx=200,cy=150,R=100;
+    var pt=function(i,r){var a=-Math.PI/2+i*2*Math.PI/N;return[cx+Math.cos(a)*R*r,cy+Math.sin(a)*R*r]};
+    var h='<svg viewBox="0 0 400 310" role="img" aria-label="Radar chart kemampuan '+GN[g]+' per sub-materi">';
+    [.25,.5,.75,1].forEach(function(r){h+='<polygon class="rdr-g" points="'+S.map(function(_,i){return pt(i,r).map(function(v){return v.toFixed(1)}).join(',')}).join(' ')+'"/>'});
+    S.forEach(function(_,i){var p=pt(i,1);h+='<line class="rdr-g" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'});
+    h+='<polygon class="rdr-poly" points="'+S.map(function(s,i){return pt(i,s.p==null?0:Math.max(.03,s.p)).map(function(v){return v.toFixed(1)}).join(',')}).join(' ')+'"/>';
+    S.forEach(function(s,i){if(s.p==null)return;var p=pt(i,Math.max(.03,s.p));h+='<circle class="rdr-dot" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4"/>'});
+    S.forEach(function(s,i){
+      var a=-Math.PI/2+i*2*Math.PI/N,c=Math.cos(a),sn=Math.sin(a),x=cx+c*(R+16),y=cy+sn*(R+18);
+      var anc=c>.15?'start':c<-.15?'end':'middle';
+      h+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+anc+'" class="rdr-lb"><tspan x="'+x.toFixed(1)+'" dy="0">'+s.t+'</tspan><tspan class="rdr-pc '+cls(s.p)+'" x="'+x.toFixed(1)+'" dy="13">'+(s.p==null?'\u2013':pct(s.p))+'</tspan></text>';
+    });
+    return h+'</svg>';
+  }
+
+  function noteHTML(g){
+    var S=stats(g),have=S.filter(function(s){return s.p!=null});
+    if(!have.length)return '<p>Belum ada data untuk '+GN[g]+'. Kerjakan latihan soal di Ruang Belajar atau ikut tryout, radar terisi otomatis setelah minimal 3 soal per sub-materi.</p>';
+    var weak=have.filter(function(s){return s.p<.8}).sort(function(a,b){return a.p-b.p}).slice(0,3);
+    var empty=S.length-have.length;
+    var h='';
+    if(weak.length){
+      h+='<p><b>Prioritas latihan</b> (akurasi di bawah 80%)</p><ul class="rdr-wk">'+weak.map(function(s){return '<li><b>'+s.t+'</b><span class="'+cls(s.p)+'">'+pct(s.p)+'</span><button type="button" data-rl="'+s.id+'" aria-label="Latihan '+s.t+'">Latih</button></li>'}).join('')+'</ul>';
+    }else{
+      h+='<p>Semua sub-materi '+GN[g]+' yang sudah dicoba berada di atas 80%. Pertahankan, lalu perluas ke yang belum disentuh.</p>';
+    }
+    if(empty)h+='<p style="margin-top:8px">Tanda \u2013 di grafik: '+empty+' sub-materi belum cukup data (minimal 3 soal).</p>';
+    return h;
+  }
+
+  function bestTab(){
+    var best='twk',low=2;
+    Object.keys(AX).forEach(function(g){var h=stats(g).filter(function(s){return s.p!=null});if(!h.length)return;var a=h.reduce(function(t,s){return t+s.p},0)/h.length;if(a<low){low=a;best=g}});
+    return best;
+  }
+  function renderCard(el){
+    var g=el.dataset.g;
+    $$('.rdr-tabs button',el).forEach(function(b){var on=b.dataset.g===g;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',on)});
+    $('.rdr-fig',el).innerHTML=radarSVG(g);
+    $('.rdr-note',el).innerHTML=noteHTML(g);
+  }
+  function buildCard(){
+    var el=document.createElement('section');el.className='card rdr-card';el.dataset.g=bestTab();el.setAttribute('aria-labelledby','rdrT');
+    el.innerHTML='<div class="rdr-h"><h3 id="rdrT">Peta kelemahan sub-materi</h3><small>Dari latihan soal dan tryout yang sudah kamu kerjakan</small></div>'
+      +'<div class="rdr-tabs" role="tablist" aria-label="Pilih subtes">'+Object.keys(AX).map(function(g){return '<button type="button" role="tab" data-g="'+g+'">'+GN[g]+'</button>'}).join('')+'</div>'
+      +'<div class="rdr-fig"></div><div class="rdr-note" aria-live="polite"></div>'
+      +'<div class="rdr-ft"><button type="button" data-ob="3">Atur target belajar</button><button type="button" data-ob="1">Ulangi tur</button></div>';
+    renderCard(el);return el;
+  }
+  function mountHome(){
+    if($('#view-belajar .rdr-card'))return;
+    var t=$('#tiles');if(!t)return;
+    var h=t.previousElementSibling;
+    (h&&h.tagName==='H3'?h:t).insertAdjacentElement('beforebegin',buildCard());
+  }
+  function mountResult(){
+    var ar=$('#ar');if(!ar||$('.rdr-card',ar))return;
+    var h1=$('h1',ar);if(!h1||h1.textContent.trim()!=='Hasil Tryout')return;
+    var c=$('.card',ar);if(c)c.insertAdjacentElement('afterend',buildCard());
+  }
+  function openLatihan(id){
+    var nb=$('.nav-btn[data-view="belajar"]');if(nb&&!nb.classList.contains('is-active'))nb.click();
+    setTimeout(function(){try{var p=PAR[id]||id;window.__openLesson(p,0,'latihan',{qm:'latih',qf:PAR[id]?id:null})}catch(e){}},80);
+  }
+
+  /* ================= UKURAN HURUF SOAL ================= */
+  var FS=[.9,1,1.15,1.3,1.5];
+  var fsIdx=function(){var i=parseInt(ls.get(FK),10);return i>=0&&i<FS.length?i:1};
+  function applyFS(){
+    var i=fsIdx(),r=document.documentElement;
+    r.style.setProperty('--qfs',FS[i]);r.classList.toggle('qfs-on',i!==1);
+    $$('.qfs').forEach(function(b){
+      var m=$('[data-d="-1"]',b),p=$('[data-d="1"]',b),o=$('output',b);
+      if(m)m.disabled=i===0;if(p)p.disabled=i===FS.length-1;if(o)o.textContent=Math.round(FS[i]*100)+'%';
+    });
+  }
+  function mkFS(){
+    var d=document.createElement('span');d.className='qfs';d.setAttribute('role','group');d.setAttribute('aria-label','Ukuran huruf soal');
+    d.innerHTML='<button type="button" data-d="-1" aria-label="Perkecil huruf soal">A-</button><output aria-live="polite"></output><button type="button" data-d="1" aria-label="Perbesar huruf soal">A+</button>';
+    return d;
+  }
+  function mountFS(){
+    var a=$('.qz .qhd');if(a&&!$('.qfs',a)){a.appendChild(mkFS());applyFS()}
+    var b=$('#ar .ar-chs');if(b&&!$('.qfs',b)){b.appendChild(mkFS());applyFS()}
+  }
+
+  /* ================= TARGET HARIAN + TARGET SKOR ================= */
+  function applyGoal(){
+    var o=jget(OK,null);if(!o||!o.skor)return;
+    var a=$('.nav-goal strong');if(a)a.textContent=o.skor+'+';
+    var b=$('.home .subhello b');if(b)b.textContent=o.skor+'+';
+  }
+  function updateChip(){
+    var o=jget(OK,null),el=$('#tgtDay');
+    if(!o||!o.hr){if(el)el.remove();return}
+    if(!el){var a=$('.home .sg-bar')||$('.home .hero');if(!a)return;el=document.createElement('div');el.id='tgtDay';el.className='tgt-day';a.insertAdjacentElement('afterend',el)}
+    var d=jget(DK,{}),n=d.d===today()?d.n:0,p=Math.min(100,Math.round(n/o.hr*100));
+    el.innerHTML='<div class="td-t"><b>Target hari ini</b><span>'+n+' / '+o.hr+' soal'+(n>=o.hr?' · tercapai':'')+'</span></div>'
+      +'<div class="td-bar" role="progressbar" aria-label="Progres target latihan hari ini" aria-valuemin="0" aria-valuemax="'+o.hr+'" aria-valuenow="'+Math.min(n,o.hr)+'"><i style="width:'+p+'%"></i></div>';
+  }
+
+  /* ================= ONBOARDING 3 LANGKAH ================= */
+  var ov=null,step=1,pick={skor:450,hr:20},opener=null;
+  var SKOR=[400,450,475,500],HR=[10,20,30,50];
+  function stepHTML(){
+    var h='';
+    if(step===1){
+      h='<h2 id="obT" tabindex="-1">Selamat datang di Saku CPNS</h2><p>Belajar dan tryout SKD CPNS 2026, materinya mengacu ke Kepmenpan RB 674/2026. Tur singkat, tiga langkah saja.</p>'
+        +'<ul class="ob-list"><li><i style="--c:#35A7A9">BEL</i><div><b>Ruang Belajar</b><span>Materi TWK, TIU, dan TKP. Tiap topik punya cara baku, cara mudah, animasi, dan contoh soal.</span></div></li>'
+        +'<li><i style="--c:#E69725">LAT</i><div><b>Latihan per sub-materi</b><span>Soal latihan dengan pembahasan dan coretan cara cepat, dikerjakan satu per satu.</span></div></li></ul>';
+    }else if(step===2){
+      h='<h2 id="obT" tabindex="-1">Uji dan pantau kemajuanmu</h2><p>Setelah belajar, ukur kemampuanmu dan lihat bagian mana yang masih lemah.</p>'
+        +'<ul class="ob-list"><li><i style="--c:#102C52">ARE</i><div><b>Arena Tryout</b><span>110 soal, 100 menit, lengkap dengan ambang batas, pembahasan, dan ranking.</span></div></li>'
+        +'<li><i style="--c:#C0433A">BUK</i><div><b>Buku Salah</b><span>Soal yang salah tersimpan otomatis, bisa diulang kapan saja.</span></div></li>'
+        +'<li><i style="--c:#6C5CE7">RAD</i><div><b>Peta kelemahan</b><span>Radar chart di beranda menunjukkan sub-materi yang paling lemah, misalnya kuat di Deret tapi lemah di Silogisme.</span></div></li></ul>';
+    }else{
+      h='<h2 id="obT" tabindex="-1">Atur target belajarmu</h2><p>Bisa diubah kapan saja lewat kartu Peta kelemahan di beranda.</p>'
+        +'<div class="ob-q" id="obQ1">Target skor SKD (maks 550)</div><div class="ob-chips" role="group" aria-labelledby="obQ1">'+SKOR.map(function(v){return '<button type="button" data-skor="'+v+'" class="'+(pick.skor===v?'is-on':'')+'" aria-pressed="'+(pick.skor===v)+'">'+v+'+</button>'}).join('')+'</div>'
+        +'<div class="ob-q" id="obQ2">Target latihan per hari</div><div class="ob-chips" role="group" aria-labelledby="obQ2">'+HR.map(function(v){return '<button type="button" data-hr="'+v+'" class="'+(pick.hr===v?'is-on':'')+'" aria-pressed="'+(pick.hr===v)+'">'+v+' soal</button>'}).join('')+'</div>';
+    }
+    return h;
+  }
+  function drawOb(){
+    var box=$('.ob-box',ov);
+    box.innerHTML='<div class="ob-top"><span>Langkah '+step+' dari 3</span><span class="ob-dots" aria-hidden="true">'+[1,2,3].map(function(i){return '<i class="'+(i<=step?'on':'')+'"></i>'}).join('')+'</span></div>'
+      +stepHTML()
+      +'<div class="ob-act">'+(step===1?'<button type="button" class="btn ghost ob-skip" data-act="skip">Lewati</button>':'<button type="button" class="btn ghost" data-act="back">Kembali</button>')
+      +'<button type="button" class="btn" data-act="'+(step===3?'done':'next')+'">'+(step===3?'Mulai belajar':'Lanjut')+'</button></div>';
+    var t=$('#obT',box);if(t)t.focus({preventScroll:true});
+  }
+  function closeOb(save){
+    if(!ov)return;
+    var o=jget(OK,null);
+    if(save==='done')jset(OK,{v:1,skor:pick.skor,hr:pick.hr,at:Date.now()});
+    else if(!o)jset(OK,{v:1,skip:1,at:Date.now()});
+    ov.remove();ov=null;document.body.classList.remove('ob-open');document.removeEventListener('keydown',obKey,true);
+    applyGoal();updateChip();
+    if(opener&&opener.focus&&document.contains(opener)){try{opener.focus()}catch(e){}}opener=null;
+  }
+  function obKey(e){
+    if(!ov)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeOb('skip');return}
+    if(e.key!=='Tab')return;
+    var f=$$('button:not(:disabled)',ov);if(!f.length)return;
+    var a=document.activeElement,i=f.indexOf(a);
+    if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}
+    else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus()}
+  }
+  function openOb(at,el){
+    if(ov)return;
+    var o=jget(OK,null);if(o&&o.skor)pick={skor:o.skor,hr:o.hr||20};
+    step=at||1;opener=el||null;
+    ov=document.createElement('div');ov.className='ob-ov';
+    ov.innerHTML='<div class="ob-box" role="dialog" aria-modal="true" aria-labelledby="obT"></div>';
+    document.body.appendChild(ov);document.body.classList.add('ob-open');
+    drawOb();document.addEventListener('keydown',obKey,true);
+  }
+  function autoOnb(){
+    var q=false;try{q=/(^|[?&])tur(=|&|$)/.test(location.search)}catch(e){}
+    if(!q){
+      if(jget(OK,null))return;
+      var old=['skd-progress','arena-best','arena-hist','wrong-book','rk-nama',RK].some(function(k){return ls.get(k)!=null});
+      if(old)return;                       /* bukan pengguna baru */
+    }
+    setTimeout(function(){if(!document.querySelector('.kp-ov.is-open,.sr-ov'))openOb(1)},900);
+  }
+
+  /* ================= EVENT ================= */
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    var b;
+    if((b=t.closest('.qfs button'))){
+      var i=Math.max(0,Math.min(FS.length-1,fsIdx()+(+b.dataset.d)));ls.set(FK,String(i));applyFS();return;
+    }
+    if((b=t.closest('.rdr-tabs button'))){var c=b.closest('.rdr-card');c.dataset.g=b.dataset.g;renderCard(c);return}
+    if((b=t.closest('[data-rl]'))){openLatihan(b.dataset.rl);return}
+    if((b=t.closest('[data-ob]'))){openOb(+b.dataset.ob||1,b);return}
+    if(ov&&ov.contains(t)){
+      if((b=t.closest('[data-skor]'))){pick.skor=+b.dataset.skor;drawOb();var s=$('[data-skor="'+pick.skor+'"]',ov);if(s)s.focus();return}
+      if((b=t.closest('[data-hr]'))){pick.hr=+b.dataset.hr;drawOb();var h=$('[data-hr="'+pick.hr+'"]',ov);if(h)h.focus();return}
+      if((b=t.closest('[data-act]'))){
+        var a=b.dataset.act;
+        if(a==='skip')closeOb('skip');
+        else if(a==='done')closeOb('done');
+        else{step+=a==='next'?1:-1;step=Math.max(1,Math.min(3,step));drawOb()}
+      }
+    }
+  });
+  window.addEventListener('skd-radar',function(){$$('.rdr-card').forEach(renderCard);updateChip()});
+
+  var busy=false;
+  function sync(){
+    if(busy)return;busy=true;
+    try{mountFS();mountHome();mountResult();if(!$('#tgtDay')&&jget(OK,null))updateChip()}catch(e){}
+    busy=false;
+  }
+  var main=document.getElementById('main')||document.body;
+  try{new MutationObserver(sync).observe(main,{childList:true,subtree:true})}catch(e){}
+  applyFS();applyGoal();sync();autoOnb();
+})();
+</script>
+<style id="amb-short-css">.amb-more{margin-top:6px}.amb-more summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:6px 0;color:var(--brand-strong,#0A1F3D)}html[data-theme=dark] .amb-more summary{color:var(--brand-strong,#5CF0FF)}.amb-more .hint{margin-top:4px}</style>
 </body>
 </html>
