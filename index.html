@@ -708,5 +708,30 @@ html body #nav .nav-btn.nav-kopi:hover,html body #nav .nav-btn.nav-kopi:focus{ou
 html body #nav .nav-btn:focus:not(:focus-visible){outline:0;box-shadow:none}
 </style>
 
+<style id="ux-v5">
+/* ux-v5: materi, daftar rata, bar tab bersih, teks nyaman */
+html body #lesson .kv>div{border:0;border-radius:0;background:transparent;box-shadow:none;padding:12px 2px;border-bottom:1px solid var(--line)}
+html body #lesson .kv>div:last-child{border-bottom:0}
+html body #lesson .kv>div>b{display:block;width:auto;padding:0;margin:0 0 2px;background:none!important;box-shadow:none!important;color:var(--ink);font-weight:700}
+html body #lesson .kv>div>span{display:block;font-size:calc(15px*var(--fs,1));color:var(--ink-soft)}
+html body #lesson .anx{border-width:1px}
+html body #lesson .mb li,html body #lesson .mb p{max-width:none;text-wrap:pretty}
+html body .sbt{background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html body .simhold::before{text-transform:none;letter-spacing:0}
+</style>
+<script id="ux-v5-js">(function(){
+ var L=document.getElementById("lesson");if(!L||!window.MutationObserver)return;
+ var t=0;
+ function fold(){
+  L.querySelectorAll("details.mc:not([data-ux5])").forEach(function(d){
+   d.dataset.ux5="1";
+   var s=d.querySelector("summary");
+   if(s&&/^\s*\d*\s*Tujuan dan target/i.test(s.textContent))d.open=false;
+  });
+ }
+ new MutationObserver(function(){clearTimeout(t);t=setTimeout(fold,60)}).observe(L,{childList:true,subtree:true});
+ fold();
+})();</script>
+
 </body>
 </html>
