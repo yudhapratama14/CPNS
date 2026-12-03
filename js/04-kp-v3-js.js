@@ -1,6 +1,8 @@
 /* ===== kp-v3-js ===== */
 try{
 (function(){
+/* tiga chip nominal: dua di baris pertama, TWK selebar penuh di bawahnya */
+var st=document.createElement("style");st.textContent=".kp-nom3 .kt-r{display:grid!important;grid-template-columns:1fr 1fr!important}.kp-nom3 .kt-r i:nth-child(3){grid-column:1/-1}";document.head.appendChild(st);
 function rapih(ov){
   var isi=ov.querySelector("#kp-isi");if(!isi||isi.querySelector(".kp-claim"))return;
   var pc=isi.querySelector(".kp-pdfcek");if(!pc)return;
@@ -8,7 +10,7 @@ function rapih(ov){
   if(hero)hero.textContent="Materi dan soal gratis. Kalau kepake, traktir kopi biar gue terus nambah soal baru.";
   if(pro&&!isi.querySelector(".kp-nom3")){
     var t=document.createElement("div");t.className="kp-nom3";
-    t.innerHTML='<span class="kt-h">Nominal bebas, nama lo tetap tampil di daftar</span><div class="kt-r"><i>Rp20rb = PDF TKP</i><i>Rp25rb = TKP + TIU</i></div>';
+    t.innerHTML='<span class="kt-h">Nominal bebas, nama lo tetap tampil di daftar</span><div class="kt-r"><i>Rp20rb = PDF TKP</i><i>Rp25rb = TKP + TIU</i><i>Rp30rb = TKP + TIU + TWK</i></div>';
     pro.insertAdjacentElement("beforebegin",t)}
   var d=document.createElement("details");d.className="kp-claim";
   var sdh=false;try{sdh=localStorage.getItem("kopi-done")==="1"||!!localStorage.getItem("kopi-kode")}catch(_){}
