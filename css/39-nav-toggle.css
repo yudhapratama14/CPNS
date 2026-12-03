@@ -1,0 +1,20 @@
+/* ===== nav-toggle: sembunyikan sidebar (desktop saja) ===== */
+#navToggle{display:none}
+@media (min-width:900px){
+  #navToggle{position:fixed;z-index:55;top:22px;left:198px;width:34px;height:34px;display:grid;place-items:center;padding:0;border-radius:10px;border:1.5px solid var(--line,#E4DFD3);background:var(--surface,#FBF9F4);color:var(--ink,#111418);cursor:pointer;transition:left .28s cubic-bezier(.3,.8,.3,1),top .28s,background .15s}
+  #navToggle:hover{background:var(--brand-soft,#ECE8DD)}
+  #navToggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #navToggle:focus-visible{outline:3px solid var(--brand,#102C52);outline-offset:2px}
+
+  html body #nav{transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .2s}
+  #main{transition:margin-left .28s cubic-bezier(.3,.8,.3,1)}
+
+  /* kondisi tersembunyi */
+  html.nav-hidden body{--sidebar-w:0px}
+  html.nav-hidden body #nav{width:226px!important;transform:translateX(calc(-100% - 30px))!important;opacity:0;pointer-events:none;visibility:hidden;transition:transform .28s cubic-bezier(.3,.8,.3,1),opacity .2s,visibility 0s .28s}
+  html.nav-hidden body #main{margin-left:0}
+  html.nav-hidden #navToggle{left:14px;top:14px;box-shadow:0 2px 10px rgba(16,24,40,.12)}
+}
+html[data-theme=dark] #navToggle{background:var(--surface);border-color:var(--n-line,#222F57);color:#8FB5ED}
+@media (prefers-reduced-motion:reduce){#navToggle,html body #nav,#main{transition:none!important}}
+@media print{#navToggle{display:none!important}}
