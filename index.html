@@ -6551,5 +6551,192 @@ function boot(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();</script>
 
+<script id="kas-v1-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.figmatriks!=="string")return;
+if(MATERI.figmatriks.indexOf("kas-v1-marker")>=0)return;
+
+
+var KF='font-family="Arial,Helvetica,sans-serif"';
+function KT(x,y,sz,txt,fill,anchor){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anchor||'middle')+'" font-size="'+sz+'" font-weight="700" fill="'+(fill||'#111')+'" '+KF+'>'+txt+'</text>'}
+function KBOX(x0,y0,v,hit){
+  var st=hit?'fill="#E8F7EE" stroke="#1a8f4a" stroke-width="2"':'fill="none" stroke="#222" stroke-width="1.2"';
+  var c=hit?'#0f6b34':'#111';
+  return '<rect x="'+x0+'" y="'+y0+'" width="56" height="44" '+st+'/>'
+   +KT(x0+12.3,y0+27.4,15,v[0],c)+KT(x0+28,y0+20.6,12,v[1],c)+KT(x0+28,y0+34.2,12,v[2],c)+KT(x0+43.7,y0+27.4,15,v[3],c)}
+function KROW(list,ans){
+  var g='',i,L='ABCDE';
+  for(i=0;i<list.length;i++){var x=4+i*66;g+=KBOX(x,4,list[i],i===ans)+KT(x+28,66,12,L.charAt(i)+(i===ans?' (beda)':''),i===ans?'#0f6b34':'#555')}
+  return '<div style="text-align:center;overflow-x:auto;margin:8px 0"><svg viewBox="0 0 330 74" width="330" height="74" role="img" aria-label="Lima kotak angka silang A sampai E, kotak yang berbeda ditandai hijau" style="display:inline-block;max-width:100%;height:auto"><rect width="330" height="74" rx="6" fill="#fff"/>'+g+'</svg></div>'}
+function KLEG(){
+  var g='<rect width="330" height="130" rx="6" fill="#fff"/>'
+   +'<rect x="95" y="15" width="140" height="100" fill="none" stroke="#222" stroke-width="1.4"/>'
+   +KT(118,74,26,'a','#c0392b')+KT(165,52,22,'b','#1f5fbf')+KT(165,95,22,'c','#1f5fbf')+KT(212,74,26,'d','#1a8f4a')
+   +KT(48,79,14,'kiri','#c0392b')+KT(284,79,14,'kanan','#1a8f4a')+KT(284,49,14,'atas','#1f5fbf')+KT(284,109,14,'bawah','#1f5fbf')
+   +'<line x1="72" y1="74" x2="102" y2="74" stroke="#c0392b" stroke-width="1.2"/>'
+   +'<line x1="256" y1="74" x2="228" y2="74" stroke="#1a8f4a" stroke-width="1.2"/>'
+   +'<line x1="256" y1="45" x2="186" y2="45" stroke="#1f5fbf" stroke-width="1.2"/>'
+   +'<line x1="256" y1="105" x2="186" y2="101" stroke="#1f5fbf" stroke-width="1.2"/>';
+  return '<div style="text-align:center;overflow-x:auto;margin:8px 0"><svg viewBox="0 0 330 130" width="330" height="130" role="img" aria-label="Kotak angka silang: kiri di sisi kiri, atas dan bawah ditumpuk di tengah, kanan di sisi kanan" style="display:inline-block;max-width:100%;height:auto">'+g+'</svg></div>'
+   +'<p style="text-align:center;margin:0 0 8px"><b>Dibaca (kiri, atas, bawah, kanan) = (a, b, c, d).</b> Contoh kotak berangka 1 | 7 atas, 4 bawah | 9 ditulis <b>(1, 7, 4, 9)</b>.</p>'}
+var html = "";
+html += "<h4>Kotak angka silang: baca sebagai (kiri, atas, bawah, kanan)</h4>";
+html += "<p>Bentuk lain dari matriks: satu kotak berisi empat angka di empat posisi (kiri, atas, bawah, kanan), kadang digambar seperti pecahan, angka atas dan bawah ditumpuk di tengah, diapit angka kiri dan kanan. Soal memberi lima kotak sekaligus, ditulis singkat sebagai (kiri, atas, bawah, kanan). Empat kotak mengikuti satu aturan tersembunyi yang sama, satu kotak sengaja dibuat berbeda. Tugasmu: temukan kotak yang berbeda itu.</p><!--kas-v1-marker-->";
+html += KLEG();
+html += '<div class="tbw"><table class="tb"><thead><tr><th>Kelompok aturan</th><th>Yang dicek</th><th>Contoh</th></tr></thead><tbody>'
+  + '<tr><td>Operasi antarposisi</td><td>kiri+kanan dibanding atas+bawah, kiri&times;kanan dibanding atas&times;bawah, atau atas&minus;bawah dibanding kanan&minus;kiri</td><td>di empat kotak, kiri+kanan selalu sama dengan atas+bawah</td></tr>'
+  + '<tr><td>Sifat tiap angka</td><td>banyaknya angka ganjil dan genap dalam satu kotak, atau jumlah keempat angkanya</td><td>empat kotak berisi 3 ganjil dan 1 genap, satu kotak lain 2 ganjil dan 2 genap</td></tr>'
+  + '</tbody></table></div>';
+html += '<div class="memo"><b>Jangan cuma berhenti di hitung-hitungan.</b> Kalau kiri+kanan dibanding atas+bawah tidak cocok di semua kotak, jangan simpulkan dulu "tidak ada pola". Coba kali, lalu selisih, dan kalau masih buntu, hitung sifat angkanya: ganjil atau genap, lalu banyaknya masing-masing di tiap kotak.</div>';
+html += '<div class="kv">'
+  + '<div><b>1. Tulis ulang kelima kotak</b><span>sebagai (kiri, atas, bawah, kanan) biar mudah dibandingkan</span></div>'
+  + '<div><b>2. Uji satu aturan ke semua kotak</b><span>mulai dari kiri+kanan dibanding atas+bawah; kalau empat kotak cocok dan satu tidak, itu jawabannya</span></div>'
+  + '<div><b>3. Aturan hitung tidak cocok? Hitung sifatnya</b><span>banyak angka ganjil-genap, atau jumlah semua angka dalam kotak</span></div>'
+  + '<div><b>4. Cocokkan dulu ke empat kotak</b><span>baru simpulkan kotak kelima yang berbeda sendiri</span></div>'
+  + '</div>';
+
+html += "<h4>Contoh berpembahasan: kotak angka silang</h4>";
+html += '<div class="coret"><span class="tt">Kotak angka silang: cari yang beda sendiri</span>'+KROW([[1,7,4,9],[3,5,6,7],[6,5,9,2],[7,2,3,1],[4,9,5,1]],2)
+  + '<div class="ln">Lima kotak ditulis (kiri, atas, bawah, kanan): (1,7,4,9), (3,5,6,7), (6,5,9,2), (7,2,3,1), (4,9,5,1).</div>'
+  + '<div class="ln">Uji kiri+kanan dibanding atas+bawah: (1,7,4,9) &rarr; 1+9=10, tetapi 7+4=11. Tidak sama &mdash; berarti bukan aturan ini, lanjut ke sifat angkanya.</div>'
+  + '<div class="ln">Hitung banyaknya angka ganjil dan genap tiap kotak: (1,7,4,9) = 3 ganjil, 1 genap. (3,5,6,7) = 3 ganjil, 1 genap. (7,2,3,1) = 3 ganjil, 1 genap. (4,9,5,1) = 3 ganjil, 1 genap.</div>'
+  + '<div class="nt">(6,5,9,2) = 2 ganjil, 2 genap &mdash; satu-satunya kotak yang tidak mengikuti pola 3 ganjil, 1 genap. Jadi yang berbeda sendiri adalah <span class="ok">(6,5,9,2)</span>.</div>'
+  + '</div>';
+
+html += "<h4>Latihan soal: kotak angka silang</h4>";
+html += '<div class="coret"><span class="tt">Latihan 1: kiri+kanan vs atas+bawah</span>'+KROW([[2,4,7,9],[5,3,8,6],[1,4,5,8],[3,2,8,7],[4,1,7,6]],4)
+  + '<div class="ln">Lima kotak: (2,4,7,9), (5,3,8,6), (1,4,5,8), (3,2,8,7), (4,1,7,6).</div>'
+  + '<div class="ln">Uji kiri+kanan dan atas+bawah tiap kotak: (2,4,7,9)&rarr;2+9=11, 4+7=11. (5,3,8,6)&rarr;5+6=11, 3+8=11. (1,4,5,8)&rarr;1+8=9, 4+5=9. (3,2,8,7)&rarr;3+7=10, 2+8=10. Semuanya sama besar.</div>'
+  + '<div class="nt">(4,1,7,6) &rarr; 4+6=10, tetapi 1+7=8, tidak sama. Jawabannya <span class="ok">(4,1,7,6)</span>, satu-satunya kotak dengan kiri+kanan tidak sama dengan atas+bawah.</div>'
+  + '</div>';
+html += '<div class="coret"><span class="tt">Latihan 2: kiri x kanan vs atas x bawah</span>'+KROW([[2,3,4,6],[3,2,6,4],[1,2,4,8],[2,3,6,9],[3,4,5,5]],4)
+  + '<div class="ln">Lima kotak: (2,3,4,6), (3,2,6,4), (1,2,4,8), (2,3,6,9), (3,4,5,5).</div>'
+  + '<div class="ln">Kali ini coba kiri&times;kanan dibanding atas&times;bawah: (2,3,4,6)&rarr;2&times;6=12, 3&times;4=12. (3,2,6,4)&rarr;3&times;4=12, 2&times;6=12. (1,2,4,8)&rarr;1&times;8=8, 2&times;4=8. (2,3,6,9)&rarr;2&times;9=18, 3&times;6=18. Semuanya sama.</div>'
+  + '<div class="nt">(3,4,5,5) &rarr; 3&times;5=15, tetapi 4&times;5=20, tidak sama. Jawabannya <span class="ok">(3,4,5,5)</span>, satu-satunya kotak dengan kiri&times;kanan tidak sama dengan atas&times;bawah.</div>'
+  + '</div>';
+html += '<div class="coret"><span class="tt">Latihan 3: hitung ganjil-genapnya</span>'+KROW([[2,5,8,3],[7,4,9,6],[1,8,3,6],[2,4,8,5],[9,2,5,8]],3)
+  + '<div class="ln">Lima kotak: (2,5,8,3), (7,4,9,6), (1,8,3,6), (2,4,8,5), (9,2,5,8).</div>'
+  + '<div class="ln">Jumlah kiri+kanan vs atas+bawah dan perkaliannya ternyata tidak kompak di kelima kotak &mdash; berarti aturannya bukan di operasi hitung.</div>'
+  + '<div class="ln">Coba hitung banyaknya angka genap dan ganjil tiap kotak: (2,5,8,3)=2 genap, 2 ganjil. (7,4,9,6)=2 genap, 2 ganjil. (1,8,3,6)=2 genap, 2 ganjil. (9,2,5,8)=2 genap, 2 ganjil.</div>'
+  + '<div class="nt">(2,4,8,5) = 3 genap, 1 ganjil &mdash; satu-satunya yang tidak berimbang 2 genap 2 ganjil. Jawabannya <span class="ok">(2,4,8,5)</span>.</div>'
+  + '</div>';
+html += '<div class="coret"><span class="tt">Latihan 4: atas - bawah vs kanan - kiri</span>'+KROW([[4,8,3,9],[3,6,2,7],[4,9,5,8],[3,7,1,9],[2,8,4,9]],4)
+  + '<div class="ln">Lima kotak: (4,8,3,9), (3,6,2,7), (4,9,5,8), (3,7,1,9), (2,8,4,9).</div>'
+  + '<div class="ln">Aturan kali ini selisih: atas&minus;bawah dibanding kanan&minus;kiri. (4,8,3,9)&rarr;8&minus;3=5, 9&minus;4=5. (3,6,2,7)&rarr;6&minus;2=4, 7&minus;3=4. (4,9,5,8)&rarr;9&minus;5=4, 8&minus;4=4. (3,7,1,9)&rarr;7&minus;1=6, 9&minus;3=6. Semua selisihnya sama persis.</div>'
+  + '<div class="nt">(2,8,4,9) &rarr; 8&minus;4=4, tetapi 9&minus;2=7, tidak sama. Jawabannya <span class="ok">(2,8,4,9)</span>, satu-satunya kotak dengan atas&minus;bawah tidak sama dengan kanan&minus;kiri.</div>'
+  + '</div>';
+
+html += '<h4>Jebakan tambahan: kotak angka silang</h4><ul>'
+  + '<li><b>Berhenti di satu aturan:</b> kalau kiri+kanan vs atas+bawah tidak cocok di semua kotak, jangan simpulkan tidak ada pola. Coba kali, lalu selisih, baru sifat angka (ganjil-genap).</li>'
+  + '<li><b>Menguji cuma dua kotak:</b> dua kotak bisa kebetulan cocok dengan aturan yang salah. Aturan yang benar harus cocok di empat kotak sekaligus, baru satu yang berbeda jadi jawaban.</li>'
+  + '<li><b>Posisi tertukar:</b> pastikan arah bacanya konsisten, kiri selalu di depan dan kanan selalu di belakang, jangan tertukar atas dan bawah di tengah jalan.</li>'
+  + '</ul>'
+  + '<div class="kv"><div><b>Analogi: cari kartu yang beda</b><span>Seperti permainan "cari kartu yang beda", empat kartu punya satu kesamaan tersembunyi (misalnya jumlah titik merahnya genap), satu kartu sengaja dibuat beda. Jangan menilai kartu satu-satu: bandingkan dulu keempatnya, baru cari benang merahnya.</span></div></div>';
+
+MATERI.figmatriks += html;
+
+if(typeof MQ!=="undefined"){
+  Object.assign(MQ,{
+    "Kotak angka silang: cari yang beda sendiri":["Lima kotak angka silang ditulis sebagai (kiri, atas, bawah, kanan). Empat di antaranya mengikuti satu aturan tersembunyi yang sama, satu kotak berbeda sendiri. Kotak mana itu?",
+      ["(1, 7, 4, 9)","(3, 5, 6, 7)","(6, 5, 9, 2)","(7, 2, 3, 1)","(4, 9, 5, 1)"],2],
+    "Latihan 1: kiri+kanan vs atas+bawah":["Lima kotak angka silang ditulis sebagai (kiri, atas, bawah, kanan). Satu kotak berbeda sendiri dari yang lain. Kotak mana itu?",
+      ["(2, 4, 7, 9)","(5, 3, 8, 6)","(1, 4, 5, 8)","(3, 2, 8, 7)","(4, 1, 7, 6)"],4],
+    "Latihan 2: kiri x kanan vs atas x bawah":["Lima kotak angka silang ditulis sebagai (kiri, atas, bawah, kanan). Satu kotak berbeda sendiri dari yang lain. Kotak mana itu?",
+      ["(2, 3, 4, 6)","(3, 2, 6, 4)","(1, 2, 4, 8)","(2, 3, 6, 9)","(3, 4, 5, 5)"],4],
+    "Latihan 3: hitung ganjil-genapnya":["Lima kotak angka silang ditulis sebagai (kiri, atas, bawah, kanan). Satu kotak berbeda sendiri dari yang lain. Kotak mana itu?",
+      ["(2, 5, 8, 3)","(7, 4, 9, 6)","(1, 8, 3, 6)","(2, 4, 8, 5)","(9, 2, 5, 8)"],3],
+    "Latihan 4: atas - bawah vs kanan - kiri":["Lima kotak angka silang ditulis sebagai (kiri, atas, bawah, kanan). Satu kotak berbeda sendiri dari yang lain. Kotak mana itu?",
+      ["(4, 8, 3, 9)","(3, 6, 2, 7)","(4, 9, 5, 8)","(3, 7, 1, 9)","(2, 8, 4, 9)"],4]
+  });
+  function KOPT(v){return '<svg viewBox="0 0 64 52" width="64" height="52" aria-hidden="true" style="display:inline-block;vertical-align:middle;max-width:none"><rect width="64" height="52" rx="6" fill="#fff"/>'+KBOX(4,4,v,false)+'</svg><span style="margin-left:10px;vertical-align:middle">'}
+  ["Kotak angka silang: cari yang beda sendiri","Latihan 1: kiri+kanan vs atas+bawah","Latihan 2: kiri x kanan vs atas x bawah","Latihan 3: hitung ganjil-genapnya","Latihan 4: atas - bawah vs kanan - kiri"].forEach(function(k){
+    var e=MQ[k];if(!e)return;
+    e[1]=e[1].map(function(o){var n=String(o).match(/^\((\d+), (\d+), (\d+), (\d+)\)$/);return n?KOPT([n[1],n[2],n[3],n[4]])+o+'</span>':o})
+  });
+}
+}catch(e){console.error(e)}})();
+</script>
+
+<script id="fcz-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.figmatriks!=="string"||MATERI.figmatriks.indexOf('id="fcz-a1"')>=0)return;
+if(!document.getElementById("drz-css")){var css=document.createElement("style");css.id="drz-css";css.textContent='.dwg.drz{--dwp:#FFFDF6;font-family:"Patrick Hand","Caveat","Segoe Print",cursive}html[data-theme=dark] .dwg.drz{--dwp:#272211}.dwg.drz svg text{font-family:"Patrick Hand","Caveat","Segoe Print",cursive;fill:currentColor}.dwg.drz svg .sm{font-size:15px;opacity:.78}.dwg.drz svg .rd{fill:#D63A3F}.dwg.drz svg .gr{fill:#0F7B52}.dwg.drz svg .bl{fill:#2563EB}html[data-theme=dark] .dwg.drz svg .rd{fill:#FF8A8F}html[data-theme=dark] .dwg.drz svg .gr{fill:#5BE3A8}html[data-theme=dark] .dwg.drz svg .bl{fill:#7FB0FF}';document.head.appendChild(css)}
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',
+RED='stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"',
+GRN=RED.replace("#E5484D","#1FA971"),
+W='style="fill:var(--dwp)" ',K='style="fill:currentColor" ',Y='style="fill:currentColor;fill-opacity:.3" ';
+function tx(x,y,z,t,c,b,a){return'<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':"")+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':"")+">"+t+"</text>"}
+function G(x){return'<g filter="url(#bdwob)">'+x+"</g>"}
+function wrap(id,h,l,b,c){return'<div class="dwg drz" id="fcz-'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+l+'">'+b+'</svg><div class="dwc">'+c+"</div></div>"}
+function bx(x,y,w,h,m){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" '+(m===1?W:m===2?Y:m===3?K:'fill="none" ')+S+"/>"}
+function ar(x1,y1,x2,y2,c){var a=Math.atan2(y2-y1,x2-x1),p=function(d){return(x2-9*Math.cos(a+d)).toFixed(1)+" "+(y2-9*Math.sin(a+d)).toFixed(1)};return'<path d="M'+x1+" "+y1+"L"+x2+" "+y2+"M"+p(.5)+"L"+x2+" "+y2+"L"+p(-.5)+'" fill="none" '+(c||S)+"/>"}
+function ov(x,y,a,b,c){return'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" '+(c||GRN)+"/>"}
+function pa(x,y,rot,sc){return'<polygon points="0,-22 14,-4 5,-4 5,20 -5,20 -5,-4 -14,-4" transform="translate('+x+" "+y+") rotate("+rot+") scale("+sc+')" '+K+S+"/>"}
+var DP={1:[[0,0]],2:[[-9,0],[9,0]],3:[[-12,6],[12,6],[0,-8]],4:[[-9,-9],[9,-9],[-9,9],[9,9]],5:[[-9,-9],[9,-9],[-9,9],[9,9],[0,0]],6:[[-14,-8],[0,-8],[14,-8],[-14,8],[0,8],[14,8]]};
+function dt(x,y,n){return DP[n].map(function(p){return'<circle cx="'+(x+p[0])+'" cy="'+(y+p[1])+'" r="4.2" '+K+S+"/>"}).join("")}
+function sh(t,x,y,r,m){var f=m===2?K:m===1?Y:W,o=t==="k"?'<rect x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" rx="3" ':t==="l"?'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" ':'<polygon points="'+x+","+(y-r)+" "+(x+r)+","+(y+r*.8)+" "+(x-r)+","+(y+r*.8)+'" ';return o+f+S+"/>"}
+function ln(x,y,n){var o="",i;for(i=0;i<n;i++){var px=x+(i-(n-1)/2)*9;o+='<path d="M'+px+" "+(y-13)+"V"+(y+13)+'" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'}return o}
+var Q=function(x,y){return tx(x,y+9,28,"?","rd",1)};
+var out={};
+
+out.a1=function(){var g="",t="",x0=14,y0=28,c=50,N=[[1,2,3],[2,3,4],[3,4,0]],r,k,x,y,ax=x0+3*c+50;
+for(r=0;r<3;r++)for(k=0;k<3;k++){x=x0+k*c;y=y0+r*c;g+=bx(x,y,c,c,1);if(N[r][k])g+=dt(x+c/2,y+c/2,N[r][k]);else t+=Q(x+c/2,y+c/2)}
+t+=tx(x0+c,y0-8,16,"+1","rd",1)+tx(x0+2*c,y0-8,16,"+1","rd",1);
+g+=ar(x0+3*c+6,y0+2.5*c,ax-6,y0+2.5*c,GRN)+bx(ax,y0+2*c,c,c,1)+dt(ax+c/2,y0+2.5*c,5)+ov(ax+c/2,y0+2.5*c,c/2+3,c/2+3);
+t+=tx(ax+c/2,y0+3*c+20,16,"5 titik","gr",1);
+return wrap("a1",y0+3*c+34,"Matriks titik: baris satu 1, 2, 3 titik; baris dua 2, 3, 4 titik; baris tiga 3, 4, dan tanda tanya. Tiap kotak ke kanan tambah satu titik sehingga jawabannya 5 titik",G(g)+t,"Tiap kotak ke kanan tambah 1 titik, jadi ? = 5 titik.")}();
+
+out.a2=function(){var g="",t="",x0=14,y0=20,c=50,N=[["k","l","s"],["l","s","k"],["s","k",0]],r,k,x,y,ax=x0+3*c+50;
+for(r=0;r<3;r++)for(k=0;k<3;k++){x=x0+k*c;y=y0+r*c;g+=bx(x,y,c,c,1);if(N[r][k])g+=sh(N[r][k],x+c/2,y+c/2+1,14,0);else t+=Q(x+c/2,y+c/2)}
+g+=ar(x0+3*c+6,y0+2.5*c,ax-6,y0+2.5*c,GRN)+bx(ax,y0+2*c,c,c,1)+sh("l",ax+c/2,y0+2.5*c,14,0)+ov(ax+c/2,y0+2.5*c,c/2+3,c/2+3);
+t+=tx(ax+c/2,y0+3*c+20,16,"lingkaran","gr",1);
+return wrap("a2",y0+3*c+34,"Matriks bentuk: tiap baris berisi kotak, lingkaran, dan segitiga satu kali. Baris tiga sudah punya segitiga dan kotak, sehingga yang hilang adalah lingkaran",G(g)+t,"Tiap baris memuat kotak, lingkaran, segitiga sekali saja. Baris 3 sudah punya segitiga dan kotak, sisa lingkaran.")}();
+
+out.a3=function(){var g="",t="",x0=64,y0=36,c=50,R=["k","l","s"],RL=["kotak","bulat","segitiga"],CL=["putih","abu-abu","hitam"],r,k,x,y,ax=x0+3*c+50;
+for(k=0;k<3;k++)t+=tx(x0+k*c+c/2,y0-10,14,CL[k],"bl");
+for(r=0;r<3;r++){t+=tx(x0-8,y0+r*c+c/2+5,14,RL[r],"rd",0,"end");for(k=0;k<3;k++){x=x0+k*c;y=y0+r*c;g+=bx(x,y,c,c,1);if(r===2&&k===1)t+=Q(x+c/2,y+c/2);else g+=sh(R[r],x+c/2,y+c/2+1,14,k)}}
+g+=ar(x0+3*c+6,y0+2.5*c,ax-6,y0+2.5*c,GRN)+bx(ax,y0+2*c,c,c,1)+sh("s",ax+c/2,y0+2.5*c+1,14,1)+ov(ax+c/2,y0+2.5*c,c/2+3,c/2+3);
+t+=tx(ax+c/2,y0+3*c+18,15,"segitiga","gr",1)+tx(ax+c/2,y0+3*c+34,15,"abu-abu","gr",1);
+return wrap("a3",y0+3*c+46,"Matriks dua aturan: baris menentukan bentuk (kotak, bulat, segitiga) dan kolom menentukan warna (putih, abu-abu, hitam). Sel kosong ada di baris tiga kolom dua sehingga jawabannya segitiga abu-abu",G(g)+t,"Baris atur bentuk, kolom atur warna. Baris 3 = segitiga, kolom 2 = abu-abu. Cek bentuk dan warna terpisah.")}();
+
+out.m1=function(){var g="",t="",X=[10,96,182],Yv=[14,62,110],N=[["2","4","8"],["3","6","12"],["5","10",0]],w=56,h=40,r,k;
+for(r=0;r<3;r++){for(k=0;k<3;k++){g+=bx(X[k],Yv[r],w,h,1);if(N[r][k])t+=tx(X[k]+w/2,Yv[r]+h/2+8,22,N[r][k],"",1);else t+=tx(X[k]+w/2,Yv[r]+h/2+9,26,"?","rd",1)}
+t+=tx(81,Yv[r]+h/2+6,16,"×2","rd",1)+tx(167,Yv[r]+h/2+6,16,"×2","rd",1)}
+g+=ar(244,Yv[2]+h/2,264,Yv[2]+h/2,GRN)+bx(268,Yv[2],w,h,1)+ov(268+w/2,Yv[2]+h/2,w/2+3,h/2+3);
+t+=tx(268+w/2,Yv[2]+h/2+8,22,"20","gr",1);
+return wrap("m1",Yv[2]+h+26,"Matriks angka: tiap baris dikali 2 dari angka sebelumnya. Baris tiga 5, 10, tanda tanya, jadi tanda tanya sama dengan 20",G(g)+t,"Tiap angka dikali 2 dari angka di kirinya: 5 → 10 → 20.")}();
+
+function pair(id,lbl,lbl2,mk,ansLbl,aria,cap){var g="",t="",c=56,xa=20,xb=186,y1=30,y2=118,mx=(xa+c+xb)/2;
+g+=bx(xa,y1,c,c,1)+mk("A",xa+c/2,y1+c/2)+bx(xb,y1,c,c,1)+mk("B",xb+c/2,y1+c/2)+ar(xa+c+6,y1+c/2+8,xb-6,y1+c/2+8,RED);
+g+=bx(xa,y2,c,c,1)+mk("C",xa+c/2,y2+c/2)+bx(xb,y2,c,c,1)+mk("D",xb+c/2,y2+c/2)+ar(xa+c+6,y2+c/2+8,xb-6,y2+c/2+8,RED)+ov(xb+c/2,y2+c/2,c/2+3,c/2+3);
+t+=tx(mx,y1+c/2-4,16,lbl,"rd",1)+tx(mx,y2+c/2-4,16,lbl,"rd",1);
+if(lbl2)t+=tx(mx,y1+c/2+30,13,lbl2,"sm")+tx(mx,y2+c/2+30,13,lbl2,"sm");
+t+=tx(xa-8,y1+c/2+5,15,"A","sm",1,"end")+tx(xb+c+8,y1+c/2+5,15,"B","sm",1,"start")+tx(xa-8,y2+c/2+5,15,"C","sm",1,"end")+tx(xb+c+8,y2+c/2+5,18,"?","rd",1,"start");
+t+=tx(xb+c/2,y2+c+22,16,"jawab: "+ansLbl,"gr",1);
+return wrap(id,y2+c+38,aria,G(g)+t,cap)}
+out.f1=pair("f1","putar 90°","searah jarum jam",function(w,x,y){var R={A:0,B:90,C:180,D:270};return pa(x,y,R[w],.85)},"panah ke kiri","Panah A menunjuk ke atas dan B menunjuk ke kanan, yaitu diputar 90 derajat searah jarum jam. Panah C menunjuk ke bawah sehingga hasilnya menunjuk ke kiri","Aturan A ke B: putar 90° searah jarum jam. Terapkan ke C: bawah jadi kiri.");
+out.f2=pair("f2","×2","",function(w,x,y){var N={A:2,B:4,C:3,D:6};return dt(x,y,N[w])},"6 titik","Titik A dua menjadi B empat, dua kali lipat. C tiga titik sehingga hasilnya enam titik","Titik jadi 2 kali lipat: A 2 → B 4, jadi C 3 → ? 6 titik.");
+
+out.s1=function(){var g="",t="",X=[10,96,182,268],y=24,c=56,P=[[14,14],[42,14],[42,42],[14,42]],i;
+for(i=0;i<4;i++){g+=bx(X[i],y,c,c,1)+'<circle cx="'+(X[i]+P[i][0])+'" cy="'+(y+P[i][1])+'" r="6" '+K+S+"/>";if(i<3)g+=ar(X[i]+c+4,y+c/2,X[i+1]-4,y+c/2,RED);t+=tx(X[i]+c/2,y+c+20,15,"langkah "+(i+1),i===3?"gr":"sm",i===3)}
+g+=ov(X[3]+c/2,y+c/2,c/2+3,c/2+3);
+return wrap("s1",y+c+34,"Titik hitam bergeser satu sudut tiap langkah searah jarum jam: kiri atas, kanan atas, kanan bawah, lalu langkah empat di kiri bawah",G(g)+t,"Titik geser satu sudut searah jarum jam tiap langkah. Langkah 4 = kiri-bawah.")}();
+
+out.s2=function(){var g="",t="",x0=14,y0=28,c=50,N=[[1,2,3],[2,3,0]],r,k,x,y,ax=x0+3*c+50;
+for(r=0;r<2;r++)for(k=0;k<3;k++){x=x0+k*c;y=y0+r*c;g+=bx(x,y,c,c,1);if(N[r][k])g+=ln(x+c/2,y+c/2,N[r][k]);else t+=Q(x+c/2,y+c/2)}
+t+=tx(x0+c,y0-8,16,"+1","rd",1)+tx(x0+2*c,y0-8,16,"+1","rd",1);
+g+=ar(x0+3*c+6,y0+1.5*c,ax-6,y0+1.5*c,GRN)+bx(ax,y0+c,c,c,1)+ln(ax+c/2,y0+1.5*c,4)+ov(ax+c/2,y0+1.5*c,c/2+3,c/2+3);
+t+=tx(ax+c/2,y0+2*c+20,16,"4 garis","gr",1);
+return wrap("s2",y0+2*c+34,"Matriks garis: baris satu 1, 2, 3 garis; baris dua 2, 3, dan tanda tanya. Tiap kotak ke kanan tambah satu garis, jadi tanda tanya adalah 4 garis",G(g)+t,"Tiap kotak ke kanan tambah 1 garis, jadi ? = 4 garis.")}();
+
+function inj(key,tt,fig){var M=MATERI[key];if(typeof M!=="string")return;var i=M.indexOf('<span class="tt">'+tt+"</span>");if(i<0)return;var j=M.indexOf("</div></div>",i);if(j<0)return;j+=12;MATERI[key]=M.slice(0,j)+fig+M.slice(j)}
+inj("figmatriks","Matriks angka sederhana",out.m1);
+inj("figmatriks","Contoh 1: jumlah naik per baris",out.a1);
+inj("figmatriks","Contoh 2: tiga bentuk tidak berulang",out.a2);
+inj("figmatriks","Contoh 3: baris dan kolom beda aturan",out.a3);
+inj("figanalogi","Contoh 1: tulis aturan A ke B",out.f1);
+inj("figanalogi","Contoh 2: cek jumlah, lalu posisi",out.f2);
+inj("figserial","Contoh 1: serial bergerak",out.s1);
+inj("figserial","Contoh 2: matriks 3 x 3",out.s2);
+}catch(e){console.error(e)}})();
+</script>
 </body>
 </html>
