@@ -5632,5 +5632,334 @@ ins.forEach(function(r){var i=M.indexOf(r[0]);if(i>=0){i+=r[2]?r[0].length:0;M=M
 MATERI.figanalogi=M;
 }catch(e){}})();</script>
 
+<script id="drz-coret-svg">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.deret!=="string"||MATERI.deret.indexOf("drz-d1")>=0)return;
+var css=document.createElement("style");css.id="drz-css";
+css.textContent='.dwg.drz{--dwp:#FFFDF6;font-family:"Patrick Hand","Caveat","Segoe Print",cursive}html[data-theme=dark] .dwg.drz{--dwp:#272211}.dwg.drz svg text{font-family:"Patrick Hand","Caveat","Segoe Print",cursive;fill:currentColor}.dwg.drz svg .sm{font-size:15px;opacity:.78}.dwg.drz svg .rd{fill:#D63A3F}.dwg.drz svg .gr{fill:#0F7B52}.dwg.drz svg .bl{fill:#2563EB}html[data-theme=dark] .dwg.drz svg .rd{fill:#FF8A8F}html[data-theme=dark] .dwg.drz svg .gr{fill:#5BE3A8}html[data-theme=dark] .dwg.drz svg .bl{fill:#7FB0FF}';
+document.head.appendChild(css);
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',
+RED='stroke="#E5484D" stroke-width="3" stroke-linecap="round" fill="none"',
+GRN='stroke="#1FA971" stroke-width="3" stroke-linecap="round" fill="none"';
+function tx(x,y,sz,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'"'+(b?' font-weight="700"':"")+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':"")+">"+t+"</text>"}
+function wrap(id,h,label,body,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+label+'">'+body+'</svg><div class="dwc">'+cap+"</div></div>"}
+function ttl(t,w){return tx(6,26,23,t,"",1,"start")+'<g filter="url(#bdwob)"><path d="M8 33q80 5 '+w+' -1" '+RED+"/></g>"}
+function rt(x1,x2,y){return '<path d="M'+x1+" "+y+"H"+x2+"M"+(x2-8)+" "+(y-6)+"L"+x2+" "+y+"L"+(x2-8)+" "+(y+6)+'" '+GRN+"/>"}
+function dn(x,y1,y2){return '<path d="M'+x+" "+y1+"V"+y2+"M"+(x-6)+" "+(y2-8)+"L"+x+" "+y2+"L"+(x+6)+" "+(y2-8)+'" '+RED+"/>"}
+var i,k;
+
+/* D1: tiga jenis tangga */
+var gp='',gt='';
+[{n:"Tangga rata",s:"+4, +4, +4",t:"tinggal tambah",rs:[16,16,16],v:[3,7,11,15],df:["+4","+4","+4"]},
+ {n:"Makin curam",s:"+1, +2, +3",t:"cek selisih²",rs:[7,14,21],v:[1,2,4,7],df:["+1","+2","+3"]}].forEach(function(p,j){
+ var y0=44+j*104,base=y0+70,lv=base,d="M134 "+base,w=46;
+ gt+=tx(6,y0+34,21,p.n,"",1,"start")+tx(6,y0+55,17,p.s,"rd",0,"start")+tx(6,y0+75,15,p.t,"sm",0,"start");
+ for(k=0;k<4;k++){gt+=tx(134+w*k+w/2,lv-8,19,p.v[k],"",1);d+="h"+w;
+  if(k<3){gt+=tx(134+w*(k+1)-13,lv+16,15,p.df[k],"rd");d+="v-"+p.rs[k];lv-=p.rs[k]}}
+ gp+='<path d="'+d+'" fill="none" '+S+"/>"});
+var y3=252,V=[2,5,4,8,6,11],pt=V.map(function(v,n){return [148+n*34,y3+76-v*5.5]});
+function ln(ix,col){return '<path d="M'+ix.map(function(n){return pt[n][0]+" "+pt[n][1]}).join("L")+'" '+col+' stroke-dasharray="4 5" stroke-opacity=".7"/>'}
+gp+=ln([0,2,4],RED)+ln([1,3,5],'stroke="#3B82F6" stroke-width="3" stroke-linecap="round" fill="none"');
+pt.forEach(function(p,n){var c=n%2?"#3B82F6":"#E5484D";gp+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="12" style="fill:var(--dwp)" stroke="'+c+'" stroke-width="2.6"/>';gt+=tx(p[0],p[1]+5,15,V[n],n%2?"bl":"rd",1)});
+gt+=tx(6,y3+34,21,"Tangga kembar","",1,"start")+tx(6,y3+55,17,"merah: +2","rd",0,"start")+tx(6,y3+75,17,"biru: +3","bl",0,"start");
+[142,246].forEach(function(y){gp+='<path d="M10 '+y+'q40 -6 80 0t80 0t80 0t80 0" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2" stroke-dasharray="5 6"/>'});
+var d1=wrap("drz-d1",360,"Tiga jenis tangga deret: tangga rata yang naik tetap, tangga makin curam yang selisihnya ikut naik, dan tangga kembar yang berselang-seling",
+ ttl("3 jenis tangga deret",190)+'<g filter="url(#bdwob)">'+gp+"</g>"+gt,
+ "Satu deret itu satu tangga. Rata berarti tinggal tambah, makin curam berarti selisihnya ikut naik, kembar berarti dua deret yang terjalin.");
+
+/* D2: tambah vs kali */
+var g2='',t2='';
+[{px:6,v:[3,7,11,15],k:7,h:"Aritmetika",d:"+4 tiap langkah",s:"selisih tetap",col:"#E5484D",cl:"rd"},
+ {px:178,v:[2,4,8,16],k:6.5,h:"Geometri",d:"×2 tiap langkah",s:"rasio tetap",col:"#1FA971",cl:"gr"}].forEach(function(p){
+ var q=[];
+ p.v.forEach(function(v,n){var x=p.px+n*36,h=v*p.k,y=176-h;
+  g2+='<rect x="'+x+'" y="'+y+'" width="28" height="'+h+'" rx="4" style="fill:'+p.col+';fill-opacity:.2" '+S+"/>";
+  t2+=tx(x+14,197,18,v,"",1);q.push((x+14)+" "+y)});
+ g2+='<path d="M'+q.join("L")+'" fill="none" stroke="'+p.col+'" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M'+(p.px-2)+' 177h146" fill="none" '+S+"/>";
+ t2+=tx(p.px+70,56,20,p.h,p.cl,1)+tx(p.px+74,222,19,p.d,p.cl,1)+tx(p.px+74,240,16,p.s,"sm")});
+var d2=wrap("drz-d2",252,"Dua grafik batang: deret aritmetika naik rata dengan selisih tetap, deret geometri makin curam dengan rasio tetap",
+ ttl("Tambah vs kali",150)+'<g filter="url(#bdwob)">'+g2+"</g>"+t2,
+ "Batang yang naik rata (selisih tetap) itu aritmetika. Batang yang lompatannya makin tinggi (rasio tetap) itu geometri.");
+
+/* D3: selisih dari selisih */
+var g3='',t3='';
+function vv(xl,xr,y1,y2,dash){var m=(xl+xr)/2;return '<path d="M'+(xl+4)+" "+y1+"L"+(m-4)+" "+y2+"M"+(xr-4)+" "+y1+"L"+(m+4)+" "+y2+'" fill="none" '+S+' stroke-opacity=".5"'+(dash?' stroke-dasharray="4 5"':"")+"/>"}
+[1,2,4,7,11,"?"].forEach(function(v,n){t3+=tx(70+50*n,84,26,v,n===5?"rd":"",1)});
+["+1","+2","+3","+4","+5"].forEach(function(v,n){t3+=tx(95+50*n,164,24,v,n===4?"gr":"",1)});
+for(i=0;i<4;i++)t3+=tx(120+50*i,244,24,"+1",i===3?"gr":"",1);
+for(i=0;i<5;i++)g3+=vv(70+50*i,120+50*i,96,140,i===4);
+for(i=0;i<4;i++)g3+=vv(95+50*i,145+50*i,176,222,i===3);
+g3+='<ellipse cx="170" cy="238" rx="72" ry="26" '+RED+"/>";
+t3+=tx(4,84,15,"deret","sm",0,"start")+tx(4,164,15,"selisih","sm",0,"start")+tx(4,244,15,"selisih²","sm",0,"start")
+ +tx(170,290,19,"ketemu tetap (+1), berhenti","rd",1)+tx(170,316,20,"naik balik: +5, jadi 11 + 5 = 16 ✓","gr",1);
+var d3=wrap("drz-d3",330,"Piramida selisih: deret 1, 2, 4, 7, 11 punya selisih 1, 2, 3, 4 dan selisih dari selisih selalu 1, sehingga suku berikutnya 16",
+ ttl("Selisih dari selisih",200)+'<g filter="url(#bdwob)">'+g3+"</g>"+t3,
+ "Kalau selisih belum tetap, cari selisih dari selisih. Begitu ketemu tetap, naik lagi ke atas: selisih berikutnya 5, lalu 11 + 5 = 16.");
+
+/* D4: bagan urutan cek */
+var g4='',t4='';
+[["1. Selisihnya sama?","aritmetika (+b)"],["2. Selisih² sama?","bertingkat"],["3. Hasil bagi sama?","geometri (×k)"],["4. Kali, lalu ± ?","× k ± c"],["5. Angka dikenal?","kuadrat/prima/Fib"],["6. Naik-turun?","pisah ganjil-genap"]].forEach(function(q,n){
+ var y=46+n*56,yc=y+18;
+ g4+='<rect x="8" y="'+y+'" width="176" height="36" rx="10" fill="none" '+S+"/>"+rt(188,206,yc)+(n<5?dn(96,y+38,y+54):"");
+ t4+=tx(18,yc+6,17,q[0],"",1,"start")+tx(197,yc-8,14,"ya","gr")+tx(210,yc+5,16,q[1],"gr",0,"start")+(n<5?tx(106,y+51,14,"tidak","rd",0,"start"):"")});
+t4+=tx(170,392,17,"buntu? hitung ulang dari suku pertama","rd",1);
+var d4=wrap("drz-d4",404,"Bagan urutan cek deret: selisih sama, selisih dari selisih, rasio, kali lalu tambah, angka dikenal, lalu selang-seling",
+ ttl("Urutan cek, dari atas",210)+'<g filter="url(#bdwob)">'+g4+"</g>"+t4,
+ "Jalankan dari kotak paling atas. Berhenti di kotak pertama yang jawabannya ya, itu jenis polanya.");
+
+var M=MATERI.deret,ins=[["<h4>Coret-coretan: 5 contoh",d1+d2,0],['<div class="memo"><b>Urutan cek:</b>',d3,0],["<h4>Tabel urutan cek 10 detik</h4>",d4,1]];
+ins.forEach(function(r){var n=M.indexOf(r[0]);if(n>=0){n+=r[2]?r[0].length:0;M=M.slice(0,n)+r[1]+M.slice(n)}});
+MATERI.deret=M;
+}catch(e){console.error(e)}})();</script>
+
+<style id="tbl-fix">@media (min-width:561px){html body #lesson .tbw table.tb{display:table}}@media (max-width:560px){html body #lesson .tbw table.tb:not(.st):not(.c){display:table}html body #lesson .tbw .tb.st{min-width:0;width:100%}}</style>
+<script id="drz-fig-svg">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.figanalogi!=="string"||MATERI.figanalogi.indexOf("drz-e1")>=0)return;
+if(!document.getElementById("drz-css")){var css=document.createElement("style");css.id="drz-css";
+css.textContent='.dwg.drz{--dwp:#FFFDF6;font-family:"Patrick Hand","Caveat","Segoe Print",cursive}html[data-theme=dark] .dwg.drz{--dwp:#272211}.dwg.drz svg text{font-family:"Patrick Hand","Caveat","Segoe Print",cursive;fill:currentColor}.dwg.drz svg .sm{font-size:15px;opacity:.78}.dwg.drz svg .rd{fill:#D63A3F}.dwg.drz svg .gr{fill:#0F7B52}.dwg.drz svg .bl{fill:#2563EB}html[data-theme=dark] .dwg.drz svg .rd{fill:#FF8A8F}html[data-theme=dark] .dwg.drz svg .gr{fill:#5BE3A8}html[data-theme=dark] .dwg.drz svg .bl{fill:#7FB0FF}';
+document.head.appendChild(css)}
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',
+RED='stroke="#E5484D" stroke-width="3" stroke-linecap="round" fill="none"',
+GRN='stroke="#1FA971" stroke-width="3" stroke-linecap="round" fill="none"';
+function tx(x,y,sz,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'"'+(b?' font-weight="700"':"")+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':"")+">"+t+"</text>"}
+function wrap(id,h,label,body,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+label+'">'+body+'</svg><div class="dwc">'+cap+"</div></div>"}
+function ttl(t,w){return tx(6,26,23,t,"",1,"start")+'<g filter="url(#bdwob)"><path d="M8 33q80 5 '+w+' -1" '+RED+"/></g>"}
+function fr(x,y,w,dash){return '<rect x="'+(x-w/2)+'" y="'+(y-w/2)+'" width="'+w+'" height="'+w+'" rx="8" fill="none" '+S+(dash?' stroke-dasharray="5 5" stroke-opacity=".7"':"")+"/>"}
+function ha(x1,x2,y,b){return '<path d="M'+x1+" "+(y+2)+"q"+((x2-x1)/2)+" "+(b||-10)+" "+(x2-x1)+' -2" fill="none" '+S+'/><path d="M'+(x2-10)+" "+(y-7)+"L"+x2+" "+y+"L"+(x2-11)+" "+(y+6)+'" fill="none" '+S+"/>"}
+function gl(cx,cy,p){var xs=p.map(function(q){return q[0]}),ys=p.map(function(q){return q[1]}),mx=(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2,my=(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2;
+ return '<path d="M'+p.map(function(q){return (cx+q[0]-mx)+" "+(cy+q[1]-my)}).join("L")+'" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'}
+function ar(x,y,rot,sc){return '<polygon points="0,-24 15,-6 6,-6 6,20 -6,20 -6,-6 -15,-6" transform="translate('+x+" "+y+") rotate("+rot+") scale("+sc+')" vector-effect="non-scaling-stroke" style="fill:currentColor" '+S+"/>"}
+var P0=[[0,-20],[0,20],[16,20]],PM=[[0,-20],[0,20],[-16,20]],P90=[[20,0],[-20,0],[-20,16]],PMR=[[20,0],[-20,0],[-20,-16]],PRM=[[-20,0],[20,0],[20,16]];
+
+/* E1: rotasi bukan cermin */
+var e1=wrap("drz-e1",284,"Huruf L asli, diputar 90 derajat dengan memutar kertas, dan dicerminkan dengan membalik halaman: hasilnya beda",
+ ttl("Rotasi bukan cermin",190)+'<g filter="url(#bdwob)">'+fr(56,116,84)+fr(170,116,84)+fr(284,116,84)+gl(56,116,P0)+gl(170,116,P90)+gl(284,116,PM)+ha(102,124,116,-5)+ha(216,238,116,-5)+"</g>"
+ +tx(113,62,15,"putar kertas ↻","rd")+tx(227,62,15,"balik halaman ↔","bl")
+ +tx(56,182,19,"asli","",1)+tx(170,182,19,"rotasi 90°","rd",1)+tx(284,182,19,"cermin","bl",1)
+ +tx(170,200,15,"kaki ke kiri","sm")+tx(284,200,15,"kaki di bawah","sm")
+ +tx(170,242,19,"bisa dengan memutar kertas = rotasi","gr",1)+tx(170,266,19,"harus balik halaman = cermin","gr",1),
+ "Rotasi bisa dicapai dengan memutar kertas, cermin harus dibalik seperti halaman buku. Kaki huruf L jadi penandanya.");
+
+/* E2: resep kue */
+var e2=wrap("drz-e2",312,"Resep kue: A putih jadi B hitam, lakukan hal yang sama pada C putih sehingga hasilnya persegi hitam",
+ ttl("A ke B = resep",160)+'<g filter="url(#bdwob)">'+fr(50,96,74)+fr(290,96,74)+'<circle cx="50" cy="96" r="22" style="fill:var(--dwp)" '+S+'/><circle cx="290" cy="96" r="22" style="fill:currentColor" '+S+"/>"+ha(98,242,96,-14)
+ +'<path d="M10 166q40 -6 80 0t80 0t80 0t80 0" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2" stroke-dasharray="5 6"/>'
+ +fr(50,222,74)+fr(290,222,74,1)+'<rect x="272" y="204" width="36" height="36" rx="3" style="fill:currentColor" '+S+"/>"+'<rect x="32" y="204" width="36" height="36" rx="3" style="fill:var(--dwp)" '+S+"/>"+ha(98,242,222,-14)+"</g>"
+ +tx(170,76,19,"resep: warnai hitam","rd",1)+tx(50,150,17,"A (adonan)")+tx(290,150,17,"B (kue jadi)")
+ +tx(170,202,19,"resep yang sama persis","gr",1)+tx(50,276,17,"C (bahan baru)")+tx(290,276,17,"? (kue C)")
+ +tx(170,304,20,"hasil: persegi hitam ✓","gr",1),
+ "Cari tahu apa yang dilakukan ke adonan (A jadi B), lalu lakukan hal yang sama persis ke bahan baru (C).");
+
+/* E3: putar seluruh gambar */
+function cmp(cx,cy,ax,ay,rot,kx,ky){return fr(cx,cy,88)+ar(cx+ax,cy+ay,rot,.5)+'<circle cx="'+(cx+kx)+'" cy="'+(cy+ky)+'" r="9" style="fill:var(--dwp)" '+S+"/>"}
+var e3=wrap("drz-e3",270,"Memutar seluruh gambar 90 derajat: posisi panah pindah dari atas ke kanan dan arah panah ikut berputar; pengecoh hanya memindah posisi",
+ ttl("Putar seluruh gambar 90°",250)+'<g filter="url(#bdwob)">'+cmp(56,114,0,-22,0,22,22)+cmp(170,114,22,0,90,-22,22)+cmp(284,114,22,0,0,-22,22)+ha(104,122,114,-4)+ha(218,236,114,-4)
+ +'<path d="M250 80L318 148M318 80L250 148" '+RED+' stroke-opacity=".85"/></g>'
+ +tx(170,60,18,"diputar 90° searah jarum jam ↻","rd",1)
+ +tx(56,186,19,"awal","",1)+tx(170,186,19,"benar ✓","gr",1)+tx(284,186,19,"pengecoh ✗","rd",1)
+ +tx(170,204,15,"posisi dan arah","sm")+tx(170,220,15,"ikut berputar","sm")+tx(284,204,15,"posisi pindah,","sm")+tx(284,220,15,"arah tetap","sm")
+ +tx(170,254,19,"cek dua hal: posisi DAN arah","gr",1),
+ "Saat seluruh gambar diputar, posisi tiap unsur pindah dan arah unsur itu sendiri ikut berputar. Opsi yang cuma pindah posisi itu pengecoh.");
+
+/* E4: dua aturan berurutan */
+function row(y,t,c,l1,l2,p1,p2,p3,h){var xs=[46,170,294];
+ return {g:xs.map(function(x){return fr(x,y,62)}).join("")+gl(46,y,p1)+gl(170,y,p2)+gl(294,y,p3)+ha(81,135,y,-6)+ha(205,259,y,-6),
+  t:tx(6,y-44,18,t,c,1,"start")+tx(108,y-14,14,l1,"sm")+tx(232,y-14,14,l2,"sm")+tx(294,y+48,15,h,"sm")}}
+var rA=row(100,"A: cermin dulu, baru putar","gr","cermin","putar 90°",P0,PM,PMR,"hasil A"),rB=row(214,"B: putar dulu, baru cermin","bl","putar 90°","cermin",P0,P90,PRM,"hasil B");
+var e4=wrap("drz-e4",300,"Dua aturan berurutan pada huruf L: cermin lalu putar menghasilkan bentuk berbeda dari putar lalu cermin",
+ ttl("Urutan aturan itu penting",250)+'<g filter="url(#bdwob)">'+rA.g+rB.g+"</g>"+rA.t+rB.t+tx(170,290,20,"hasil A ≠ hasil B, urutan penting!","rd",1),
+ "Urutan aturan menentukan hasil. Cermin lalu putar tidak sama dengan putar lalu cermin, jadi kerjakan aturan pertama sampai selesai di coretan.");
+
+var M=MATERI.figanalogi,ins=[["<h4>Pendalaman: jenis transformasi</h4>",e1],["<h4>Analogi: resep kue</h4>",e2],["<h4>Level super sulit: seluruh gambar berubah</h4>",e3],["<h4>Level dewa: dua aturan berurutan</h4>",e4]];
+ins.forEach(function(r){var n=M.indexOf(r[0]);if(n>=0){n+=r[0].length;M=M.slice(0,n)+r[1]+M.slice(n)}});
+MATERI.figanalogi=M;
+}catch(e){console.error(e)}})();</script>
+
+<style id="kn-sudah-css">html body .kn .kn-sudah{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:11px 16px;border:1.5px solid rgba(20,22,28,.28);border-radius:999px;background:rgba(255,255,255,.38);color:inherit;font:inherit;font-weight:800;font-size:calc(14px * var(--fs,1));line-height:1.3;cursor:pointer;transition:background .15s,transform .1s}html body .kn .kn-sudah:hover{background:rgba(255,255,255,.7)}html body .kn .kn-sudah:active{transform:scale(.98)}html body .kn .kn-sudah small{display:block;margin-top:2px;font-weight:500;font-size:calc(12px * var(--fs,1));opacity:.75}html[data-theme=dark] body .kn .kn-sudah{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}html[data-theme=dark] body .kn .kn-sudah:hover{background:rgba(255,255,255,.16)}</style>
+<script id="kn-sudah-js">(function(){try{
+function pasang(){document.querySelectorAll(".kn .kn-go").forEach(function(go){
+ if(go.parentNode.querySelector(".kn-sudah"))return;
+ var b=document.createElement("button");b.type="button";b.className="kn-sudah";
+ b.innerHTML="✓ Udah traktir? Kirim bukti<small>dapat bonus PDF</small>";
+ go.insertAdjacentElement("afterend",b)})}
+function buka(){
+ var a=document.createElement("a");a.href="#traktir";a.setAttribute("data-kopi","");a.dataset.src="melayang-bukti";a.hidden=true;
+ document.body.appendChild(a);a.click();a.remove();
+ var n=0,t=setInterval(function(){var u=document.querySelector(".kp-ov .kp-udah, .kp-udah");
+  if(u&&u.offsetParent!==null){clearInterval(t);u.click();setTimeout(function(){var f=document.querySelector(".kp-fm, #kp-nama, .kp-ov input[type=text]");if(f&&f.scrollIntoView)f.scrollIntoView({block:"center",behavior:"smooth"})},250)}
+  else if(++n>25)clearInterval(t)},120)}
+document.addEventListener("click",function(e){if(e.target.closest(".kn-sudah")){e.preventDefault();e.stopPropagation();buka()}},true);
+new MutationObserver(pasang).observe(document.body,{childList:true});pasang();
+}catch(e){console.error(e)}})();</script>
+
+<script id="drz-stik-svg">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.pel!=="string"||MATERI.pel.indexOf("drz-p1")>=0)return;
+if(!document.getElementById("drz-css")){var css=document.createElement("style");css.id="drz-css";
+css.textContent='.dwg.drz{--dwp:#FFFDF6;font-family:"Patrick Hand","Caveat","Segoe Print",cursive}html[data-theme=dark] .dwg.drz{--dwp:#272211}.dwg.drz svg text{font-family:"Patrick Hand","Caveat","Segoe Print",cursive;fill:currentColor}.dwg.drz svg .sm{font-size:15px;opacity:.78}.dwg.drz svg .rd{fill:#D63A3F}.dwg.drz svg .gr{fill:#0F7B52}.dwg.drz svg .bl{fill:#2563EB}html[data-theme=dark] .dwg.drz svg .rd{fill:#FF8A8F}html[data-theme=dark] .dwg.drz svg .gr{fill:#5BE3A8}html[data-theme=dark] .dwg.drz svg .bl{fill:#7FB0FF}';
+document.head.appendChild(css)}
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',
+RED='stroke="#E5484D" stroke-width="3" stroke-linecap="round" fill="none"',
+GRN='stroke="#1FA971" stroke-width="3" stroke-linecap="round" fill="none"';
+function tx(x,y,sz,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'"'+(b?' font-weight="700"':"")+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':"")+">"+t+"</text>"}
+function wrap(id,h,label,body,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+label+'">'+body+'</svg><div class="dwc">'+cap+"</div></div>"}
+function ttl(t,w){return tx(6,26,23,t,"",1,"start")+'<g filter="url(#bdwob)"><path d="M8 33q80 5 '+w+' -1" '+RED+"/></g>"}
+function G(x){return '<g filter="url(#bdwob)">'+x+"</g>"}
+var AR={up:[[-13,44],[13,44],"s"],raise:[[-10,20],[12,44],"s"],shrug:[[-13,25],[13,25],"f"],point:[[-8,20],[18,30],"r"],ear:[[-9,20],[9,40],"s"],hold:[[-9,20],[14,26],"s"],stop:[[-9,20],[14,38],"f"],angry:[[-12,42],[12,42],"r"],down:[[-9,20],[9,20],"s"],cross:[[0,0],[0,0],"f"]};
+/* orang-orangan: x tengah, fy tinggi telapak kaki, pose, skala, warna garis */
+function man(x,fy,po,s,c){s=s||1;c=c||"currentColor";var a=AR[po],sw=s<1?2:2.4,hy=fy-42*s,sh=fy-30*s,
+ st='fill="none" stroke="'+c+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round"',
+ p='M'+x+" "+(fy-34*s)+"L"+x+" "+(fy-15*s)+"M"+x+" "+(fy-15*s)+"L"+(x-8*s)+" "+fy+"M"+x+" "+(fy-15*s)+"L"+(x+8*s)+" "+fy;
+ if(po==="cross")p+="M"+(x-10*s)+" "+(fy-21*s)+"L"+(x+10*s)+" "+(fy-27*s)+"M"+(x-10*s)+" "+(fy-27*s)+"L"+(x+10*s)+" "+(fy-21*s);
+ else{p+="M"+x+" "+sh+"L"+(x+a[0][0]*s)+" "+(fy-a[0][1]*s)+"M"+x+" "+sh+"L"+(x+a[1][0]*s)+" "+(fy-a[1][1]*s);
+  if(po==="stop")p+="M"+(x+14*s)+" "+(fy-44*s)+"L"+(x+14*s)+" "+(fy-32*s)}
+ var m=a[2]==="s"?"M"+(x-3.5*s)+" "+(hy+3*s)+"q"+(3.5*s)+" "+(3.5*s)+" "+(7*s)+" 0":a[2]==="r"?"M"+(x-3.5*s)+" "+(hy+5.5*s)+"q"+(3.5*s)+" "+(-3.5*s)+" "+(7*s)+" 0":"M"+(x-3*s)+" "+(hy+4*s)+"h"+(6*s);
+ var eyes=po==="cross"?"M"+(x-5*s)+" "+(hy-1*s)+"h"+(3*s)+"M"+(x+2*s)+" "+(hy-1*s)+"h"+(3*s):"";
+ var o='<path d="'+p+'" '+st+"/>"+'<circle cx="'+x+'" cy="'+hy+'" r="'+(8*s)+'" style="fill:var(--dwp)" '+st+"/>"+'<path d="'+m+eyes+'" '+st+"/>";
+ if(!eyes)o+='<circle cx="'+(x-3*s)+'" cy="'+(hy-1.5*s)+'" r="'+(1*s)+'" fill="'+c+'"/><circle cx="'+(x+3*s)+'" cy="'+(hy-1.5*s)+'" r="'+(1*s)+'" fill="'+c+'"/>';
+ if(po==="angry")o+='<path d="M'+(x-6*s)+" "+(hy-5*s)+"l"+(4*s)+" "+(2*s)+"M"+(x+6*s)+" "+(hy-5*s)+"l"+(-4*s)+" "+(2*s)+"M"+(x-5*s)+" "+(hy-11*s)+"q"+(-2*s)+" "+(-4*s)+" 0 "+(-7*s)+"M"+(x+5*s)+" "+(hy-11*s)+"q"+(2*s)+" "+(-4*s)+" 0 "+(-7*s)+'" '+RED+' stroke-width="2"/>';
+ return o}
+function cp(x,y,sz,t,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" text-anchor="middle"'+(c?' class="'+c+'"':' opacity=".85"')+">"+t+"</text>"}
+
+/* P1: tangga nilai */
+var tint=["#E5484D","#F08A24","#D99A0B","#7BC47F","#1FA971"],po=["cross","point","shrug","raise","up"],cap1=[["cuek,","langgar"],["pasif,","lempar"],["netral,","nunggu"],["solutif,","butuh arah"],["proaktif,","taat aturan"]],cc=["rd","rd","","gr","gr"],g1="",t1="";
+for(var i=0;i<5;i++){var hh=24*(i+1),sx=10+64*i,cx=sx+32,fy=244-hh;
+ g1+='<rect x="'+sx+'" y="'+fy+'" width="64" height="'+hh+'" style="fill:'+tint[i]+';fill-opacity:.25" '+S+"/>"+man(cx,fy,po[i],1,i===4?"#1FA971":i===0?"#E5484D":"currentColor");
+ t1+=tx(cx,238,21,i+1,"",1)+cp(cx,268,13,cap1[i][0],cc[i])+cp(cx,284,13,cap1[i][1],cc[i])}
+t1+=tx(46,160,15,"zzz…","rd")+tx(106,142,15,"bukan gue!","rd")+tx(170,114,15,"terserah","")+tx(234,88,15,"boleh bantu?","")+tx(296,60,18,"saya bantu!","gr",1);
+var p1=wrap("drz-p1",300,"Lima orang-orangan berdiri di tangga nilai TKP: nilai 1 cuek, nilai 2 melempar, nilai 3 netral, nilai 4 solutif tapi menunggu arahan, nilai 5 proaktif dan taat aturan",
+ ttl("Tangga nilai TKP",190)+G(g1)+t1,"Makin tinggi anak tangga, makin proaktif dan makin taat aturan. Nilai 5 itu yang bergerak duluan tanpa disuruh, tapi tetap sesuai prosedur.");
+
+/* P2: kata kunci jawaban 5 */
+function ic(i,cx,cy){var o="";
+ if(i===0)o='<circle cx="'+cx+'" cy="'+cy+'" r="19" style="fill:var(--dwp)" '+S+'/><path d="M'+cx+" "+cy+"v-12M"+cx+" "+cy+"l9 4M"+(cx-42)+" "+(cy-6)+"h10M"+(cx-44)+" "+(cy+3)+"h12M"+(cx-42)+" "+(cy+12)+'h10" fill="none" '+S+"/>";
+ if(i===1)o='<circle cx="'+cx+'" cy="'+cy+'" r="20" style="fill:var(--dwp)" '+S+'/><circle cx="'+(cx-7)+'" cy="'+(cy-5)+'" r="1.8" fill="currentColor"/><circle cx="'+(cx+7)+'" cy="'+(cy-5)+'" r="1.8" fill="currentColor"/><path d="M'+(cx-10)+" "+(cy+5)+"q10 11 20 0M"+(cx-17)+" "+(cy+3)+"l-2 1M"+(cx+17)+" "+(cy+3)+'l2 1" fill="none" '+S+"/>";
+ if(i===2)o='<circle cx="'+cx+'" cy="'+(cy-6)+'" r="14" style="fill:#FFE066;fill-opacity:.7" '+S+'/><path d="M'+(cx-6)+" "+(cy+9)+"h12M"+(cx-5)+" "+(cy+14)+"h10M"+cx+" "+(cy-26)+"v-6M"+(cx-17)+" "+(cy-18)+"l-4 -4M"+(cx+17)+" "+(cy-18)+"l4 -4M"+(cx-21)+" "+(cy-6)+"h-6M"+(cx+21)+" "+(cy-6)+'h6" fill="none" '+S+"/>";
+ if(i===3){o='<rect x="'+(cx-18)+'" y="'+(cy-24)+'" width="36" height="46" rx="4" style="fill:var(--dwp)" '+S+"/>";[-12,0,12].forEach(function(d){o+='<path d="M'+(cx-11)+" "+(cy+d)+"l3 3 5 -6M"+(cx)+" "+(cy+d)+'h11" fill="none" '+(d===12?GRN:S)+"/>"})}
+ if(i===4)o=man(cx-26,cy+26,"shrug",.8)+man(cx+26,cy+26,"shrug",.8)+'<path d="M'+(cx-7)+" "+(cy-9)+"h14M"+(cx-7)+" "+(cy-2)+'h14" fill="none" '+RED+' stroke-width="2.6"/>';
+ if(i===5)o=man(cx-30,cy+26,"stop",.8)+'<circle cx="'+(cx+18)+'" cy="'+cy+'" r="14" style="fill:#FFE066;fill-opacity:.7" '+S+'/><path d="M'+(cx+7)+" "+(cy-11)+"l22 22M"+(cx+29)+" "+(cy-11)+"l-22 22"+'" '+RED+"/>";
+ return o}
+var L2=["Segera","Ramah","Beri solusi","Sesuai prosedur","Tanpa pilih kasih","Tolak pungli"],K2=["rd","bl","gr","rd","bl","gr"],g2="",t2="";
+for(i=0;i<6;i++){var x0=6+(i%2)*168,y0=44+Math.floor(i/2)*106;
+ g2+='<rect x="'+x0+'" y="'+y0+'" width="160" height="98" rx="12" fill="none" '+S+' stroke-opacity=".55"/>'+ic(i,x0+80,y0+42);
+ t2+=tx(x0+80,y0+88,18,L2[i],K2[i],1)}
+var p2=wrap("drz-p2",366,"Enam kata kunci jawaban 5: segera dengan jam, ramah dengan wajah tersenyum, solusi dengan lampu, sesuai prosedur dengan daftar centang, tanpa pilih kasih dengan dua orang setara, dan tolak pungli dengan uang yang dicoret",
+ ttl("6 ciri jawaban 5",170)+G(g2)+t2,"Enam ciri ini harus muncul bareng. Kalau satu hilang, misalnya ramah tapi melanggar prosedur, nilainya turun.");
+
+/* P3: pola menanggapi keluhan */
+var R3=[["lama banget!!","angry",["saya paham,","mohon maaf"],"ear","1. Dengarkan dulu","rd"],["oke, makasih","down",["ini solusinya,","sesuai aturan"],"hold","2. Selesaikan sesuai aturan","gr"],["siap, makasih!","down",["dicatat, nanti","saya kabari"],"hold","3. Tindak lanjuti","bl"]],g3="",t3="";
+R3.forEach(function(r,j){var y0=44+j*130,fy=y0+90;
+ g3+=man(60,fy,r[1],1,j===0?"#E5484D":"currentColor")+man(270,fy,r[3],1,"#1FA971");
+ if(j===2)g3+='<rect x="'+(270+11)+'" y="'+(fy-40)+'" width="13" height="17" rx="2" style="fill:var(--dwp)" '+S+'/><path d="M'+(270+14)+" "+(fy-35)+"h7M"+(270+14)+" "+(fy-30)+"h7"+'" fill="none" '+S+' stroke-width="1.6"/>';
+ if(j===0)g3+='<path d="M44 '+(fy-60)+"q-4 -6 0 -10M60 "+(fy-64)+"q-4 -6 0 -10M76 "+(fy-60)+'q-4 -6 0 -10" '+RED+' stroke-width="2.2"/>';
+ t3+=tx(60,y0+(j===0?10:30),16,r[0],j===0?"rd":"",1)+tx(250,y0+12,15,r[2][0],"")+tx(250,y0+28,15,r[2][1],"")+tx(170,y0+114,19,r[4],r[5],1);
+ if(j<2)g3+='<path d="M10 '+(y0+124)+'q40 -6 80 0t80 0t80 0t80 0" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2" stroke-dasharray="5 6"/>'});
+var p3=wrap("drz-p3",440,"Tiga langkah menanggapi keluhan: petugas mendengarkan warga yang marah dan minta maaf, memberi solusi sesuai aturan, lalu mencatat dan mengabari",
+ ttl("Warga kesal? 3 langkah",230)+G(g3)+t3,"Dengarkan sampai habis, beri solusi yang sesuai aturan, lalu catat dan kabari. Jangan defensif dan jangan cuma menunjuk arah.");
+
+/* P4: jebakan */
+var g4="";
+g4+='<circle cx="44" cy="82" r="20" style="fill:var(--dwp)" '+S+'/><circle cx="37" cy="77" r="1.7" fill="currentColor"/><circle cx="51" cy="77" r="1.7" fill="currentColor"/><path d="M35 88q9 9 18 0" fill="none" '+S+"/>"
+ +'<rect x="104" y="60" width="32" height="42" rx="4" style="fill:var(--dwp)" '+S+'/><path d="M110 74l3 3 5-6M122 74h8M110 90l3 3 5-6M122 90h8" fill="none" '+S+"/>"
+ +'<circle cx="204" cy="76" r="13" style="fill:#FFE066;fill-opacity:.7" '+S+'/><path d="M198 90h12M199 95h10M204 52v-6M190 58l-3 -4M218 58l3 -4" fill="none" '+S+"/>"
+ +'<circle cx="294" cy="82" r="24" style="fill:#1FA971;fill-opacity:.25" '+GRN+"/>"
+ +'<path d="M72 82h10M77 77v10M164 82h10M169 77v10M236 78h14M236 86h14" fill="none" '+S+"/>"
+ +'<path d="M10 150q40 -6 80 0t80 0t80 0t80 0" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2" stroke-dasharray="5 6"/>'
+ +'<circle cx="38" cy="222" r="14" style="fill:var(--dwp)" '+S+'/><path d="M31 224q7 7 14 0" fill="none" '+S+'/><circle cx="76" cy="228" r="10" style="fill:#FFE066;fill-opacity:.7" '+S+'/><path d="M68 220l16 16M84 220l-16 16" '+RED+"/>"
+ +man(170,244,"stop",.8,"#E5484D")+man(276,244,"point",.8,"#E5484D")+'<path d="M300 212h22M314 205l8 7-8 7" '+RED+' stroke-width="2.4"/>';
+var t4=tx(44,122,17,"ramah","",1)+tx(120,122,17,"aturan","",1)+tx(204,122,17,"solusi","",1)+tx(294,90,26,"5","gr",1)+tx(294,128,17,"nilai penuh","gr",1)
+ +tx(6,176,20,"Terdengar baik, tapi bukan 5:","rd",1,"start")
+ +cp(57,264,14,"ramah tapi","rd")+cp(57,280,14,"langgar aturan","rd")+cp(170,264,14,"taat tapi tanpa","rd")+cp(170,280,14,"solusi = nilai 3","rd")+cp(284,264,14,"lempar ke petugas","rd")+cp(284,280,14,"lain = rendah","rd");
+var p4=wrap("drz-p4",298,"Jawaban 5 menggabungkan ramah, aturan, dan solusi; tiga jebakan: ramah tapi melanggar aturan, taat tapi tanpa solusi, dan melempar ke petugas lain",
+ ttl("5 = ramah + aturan + solusi",250)+G(g4)+t4,"Jawaban 5 selalu menggabungkan ketiganya. Kalau cuma dua dari tiga, nilainya turun.");
+
+var M=MATERI.pel,ins=[["<h4>Tangga nilai TKP (berlaku umum)</h4>",p1],["<h4>Kata kunci jawaban 5</h4>",p2],["<h4>Pola menanggapi keluhan warga</h4>",p3],["<h4>Jebakan: pelayanan yang terdengar baik</h4>",p4]];
+ins.forEach(function(r){var n=M.indexOf(r[0]);if(n>=0){n+=r[0].length;M=M.slice(0,n)+r[1]+M.slice(n)}});
+MATERI.pel=M;
+}catch(e){console.error(e)}})();</script>
+
+<script id="drz-sos-svg">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.sos!=="string"||MATERI.sos.indexOf("drz-q1")>=0)return;
+if(!document.getElementById("drz-css")){var css=document.createElement("style");css.id="drz-css";
+css.textContent='.dwg.drz{--dwp:#FFFDF6;font-family:"Patrick Hand","Caveat","Segoe Print",cursive}html[data-theme=dark] .dwg.drz{--dwp:#272211}.dwg.drz svg text{font-family:"Patrick Hand","Caveat","Segoe Print",cursive;fill:currentColor}.dwg.drz svg .sm{font-size:15px;opacity:.78}.dwg.drz svg .rd{fill:#D63A3F}.dwg.drz svg .gr{fill:#0F7B52}.dwg.drz svg .bl{fill:#2563EB}html[data-theme=dark] .dwg.drz svg .rd{fill:#FF8A8F}html[data-theme=dark] .dwg.drz svg .gr{fill:#5BE3A8}html[data-theme=dark] .dwg.drz svg .bl{fill:#7FB0FF}';
+document.head.appendChild(css)}
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',
+RED='stroke="#E5484D" stroke-width="3" stroke-linecap="round" fill="none"',
+GRN='stroke="#1FA971" stroke-width="3" stroke-linecap="round" fill="none"';
+function tx(x,y,sz,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'"'+(b?' font-weight="700"':"")+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':"")+">"+t+"</text>"}
+function wrap(id,h,label,body,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+label+'">'+body+'</svg><div class="dwc">'+cap+"</div></div>"}
+function ttl(t,w){return tx(6,26,23,t,"",1,"start")+'<g filter="url(#bdwob)"><path d="M8 33q80 5 '+w+' -1" '+RED+"/></g>"}
+function G(x){return '<g filter="url(#bdwob)">'+x+"</g>"}
+var AR={up:[[-13,44],[13,44],"s"],raise:[[-10,20],[12,44],"s"],shrug:[[-13,25],[13,25],"f"],point:[[-8,20],[18,30],"r"],ear:[[-9,20],[9,40],"s"],hold:[[-9,20],[14,26],"s"],stop:[[-9,20],[14,38],"f"],angry:[[-12,42],[12,42],"r"],down:[[-9,20],[9,20],"s"],cross:[[0,0],[0,0],"f"]};
+/* orang-orangan: x tengah, fy tinggi telapak kaki, pose, skala, warna garis */
+function man(x,fy,po,s,c){s=s||1;c=c||"currentColor";var a=AR[po],sw=s<1?2:2.4,hy=fy-42*s,sh=fy-30*s,
+ st='fill="none" stroke="'+c+'" stroke-width="'+sw+'" stroke-linecap="round" stroke-linejoin="round"',
+ p='M'+x+" "+(fy-34*s)+"L"+x+" "+(fy-15*s)+"M"+x+" "+(fy-15*s)+"L"+(x-8*s)+" "+fy+"M"+x+" "+(fy-15*s)+"L"+(x+8*s)+" "+fy;
+ if(po==="cross")p+="M"+(x-10*s)+" "+(fy-21*s)+"L"+(x+10*s)+" "+(fy-27*s)+"M"+(x-10*s)+" "+(fy-27*s)+"L"+(x+10*s)+" "+(fy-21*s);
+ else{p+="M"+x+" "+sh+"L"+(x+a[0][0]*s)+" "+(fy-a[0][1]*s)+"M"+x+" "+sh+"L"+(x+a[1][0]*s)+" "+(fy-a[1][1]*s);
+  if(po==="stop")p+="M"+(x+14*s)+" "+(fy-44*s)+"L"+(x+14*s)+" "+(fy-32*s)}
+ var m=a[2]==="s"?"M"+(x-3.5*s)+" "+(hy+3*s)+"q"+(3.5*s)+" "+(3.5*s)+" "+(7*s)+" 0":a[2]==="r"?"M"+(x-3.5*s)+" "+(hy+5.5*s)+"q"+(3.5*s)+" "+(-3.5*s)+" "+(7*s)+" 0":"M"+(x-3*s)+" "+(hy+4*s)+"h"+(6*s);
+ var eyes=po==="cross"?"M"+(x-5*s)+" "+(hy-1*s)+"h"+(3*s)+"M"+(x+2*s)+" "+(hy-1*s)+"h"+(3*s):"";
+ var o='<path d="'+p+'" '+st+"/>"+'<circle cx="'+x+'" cy="'+hy+'" r="'+(8*s)+'" style="fill:var(--dwp)" '+st+"/>"+'<path d="'+m+eyes+'" '+st+"/>";
+ if(!eyes)o+='<circle cx="'+(x-3*s)+'" cy="'+(hy-1.5*s)+'" r="'+(1*s)+'" fill="'+c+'"/><circle cx="'+(x+3*s)+'" cy="'+(hy-1.5*s)+'" r="'+(1*s)+'" fill="'+c+'"/>';
+ if(po==="angry")o+='<path d="M'+(x-6*s)+" "+(hy-5*s)+"l"+(4*s)+" "+(2*s)+"M"+(x+6*s)+" "+(hy-5*s)+"l"+(-4*s)+" "+(2*s)+"M"+(x-5*s)+" "+(hy-11*s)+"q"+(-2*s)+" "+(-4*s)+" 0 "+(-7*s)+"M"+(x+5*s)+" "+(hy-11*s)+"q"+(2*s)+" "+(-4*s)+" 0 "+(-7*s)+'" '+RED+' stroke-width="2"/>';
+ return o}
+function cp(x,y,sz,t,c){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" text-anchor="middle"'+(c?' class="'+c+'"':' opacity=".85"')+">"+t+"</text>"}
+
+var i;
+AR.sad=[[-9,20],[9,20],"r"];
+var GC="#1FA971",RC="#E5484D";
+function flat(y){return '<path d="M10 '+y+'q40 -6 80 0t80 0t80 0t80 0" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2" stroke-dasharray="5 6"/>'}
+
+/* Q1: rantau = bertamu */
+var g1='<path d="M10 190H330" fill="none" '+S+"/>"
+ +'<path d="M196 122L262 76L328 122Z" style="fill:#E5484D;fill-opacity:.22" '+S+'/><rect x="204" y="122" width="116" height="68" style="fill:var(--dwp)" '+S+'/><rect x="250" y="148" width="26" height="42" rx="3" fill="none" '+S+'/><rect x="214" y="138" width="22" height="20" fill="none" '+S+'/><rect x="292" y="138" width="22" height="20" fill="none" '+S+"/>"
+ +'<rect x="34" y="152" width="13" height="20" rx="3" style="fill:#F08A24;fill-opacity:.4" '+S+"/>"+man(62,190,"raise",1)+man(160,190,"hold",1,GC)
+ +'<path d="M196 198H330" '+RED+' stroke-dasharray="6 6"/>';
+var t1=tx(62,106,16,"permisi,","")+tx(62,122,16,"Pak!","")+tx(158,106,16,"silakan,","gr")+tx(158,122,16,"masuk","gr")
+ +tx(46,238,15,"1. salam","gr",1)+tx(170,238,15,"2. belajar adat","bl",1)+tx(294,238,15,"3. tak memaksa","rd",1)
+ +tx(262,214,14,"hukum negara = batas","rd")+tx(170,262,18,"tamu belajar aturan rumah, bukan menyuruh tuan rumah ikut","",0);
+t1=t1.replace(tx(170,262,18,"tamu belajar aturan rumah, bukan menyuruh tuan rumah ikut","",0),tx(170,266,17,"tamu belajar aturan rumah,","",0)+tx(170,284,17,"bukan menyuruh tuan rumah ikut","",0));
+var q1=wrap("drz-q1",300,"Rantau ibarat bertamu: tamu memberi salam, belajar adat tuan rumah, tidak memaksakan kebiasaan sendiri, dan hukum negara menjadi batas",
+ ttl("Rantau = bertamu",160)+G(g1)+t1,"Tamu yang baik memberi salam dan belajar aturan rumah. Adat setempat dihormati, tapi hukum negara tetap jadi batas yang tidak dilewati.");
+
+/* Q2: satu bangsa banyak warna */
+var fy=176,g2='<path d="M30 '+(fy-22)+"H310"+'" fill="none" '+S+"/>"+'<path d="M12 92Q170 112 328 92" fill="none" '+S+"/>",t2="",fl=["#E5484D","#F08A24","#D99A0B","#1FA971","#3B82F6"];
+for(i=0;i<9;i++){var fx=24+i*36.5,fyy=92+Math.sin(Math.PI*(fx-12)/316)*10;g2+='<path d="M'+(fx-7)+" "+fyy+"L"+(fx+7)+" "+fyy+"L"+fx+" "+(fyy+13)+'Z" style="fill:'+fl[i%5]+';fill-opacity:.45" '+S+' stroke-width="1.6"/>'}
+g2+=man(40,fy,"down",1)+'<path d="M31 '+(fy-49)+"h18M35 "+(fy-49)+"q5 -10 10 0"+'" fill="none" '+S+"/>"
+ +man(105,fy,"down",.7)
+ +man(170,fy-10,"down",.85)+'<circle cx="170" cy="'+(fy-12)+'" r="13" fill="none" '+S+'/><path d="M170 '+(fy-12)+'m-13 0h26M170 '+(fy-25)+"v26"+'" fill="none" '+S+' stroke-width="1.2"/>'
+ +man(235,fy,"down",.95)+'<path d="M247 '+(fy-22)+"L252 "+fy+"M247 "+(fy-22)+"q4 -5 8 0"+'" fill="none" '+S+"/>"
+ +man(300,fy,"down",1)+'<path d="M295 '+(fy-50)+"l-2 -5M300 "+(fy-51)+"v-6M305 "+(fy-50)+"l2 -5"+'" fill="none" '+S+"/>";
+["beda suku","anak-anak","disabilitas","lansia","beda agama"].forEach(function(l,n){t2+=cp(40+65*n,fy+22,14,l,"")});
+t2+=tx(170,70,20,"Bhinneka Tunggal Ika","bl",1)+tx(170,232,20,"semua dilayani sama baiknya","gr",1);
+var q2=wrap("drz-q2",250,"Lima orang-orangan berbeda latar belakang bergandengan tangan di bawah bendera Bhinneka Tunggal Ika: beda suku, anak-anak, penyandang disabilitas, lansia, dan beda agama",
+ ttl("Beda-beda, satu bangsa",230)+G(g2)+t2,"Perilaku ideal: menghargai perbedaan, melayani semua tanpa membeda-bedakan, dan menjaga kerukunan.");
+
+/* Q3: contoh diejek logat */
+var f1=136,f2=250,g3=man(40,f1,"point",1,RC)+man(95,f1,"point",1,RC)+man(170,f1,"sad",1)+man(268,f1,"stop",1,GC)
+ +flat(176)
+ +'<path d="M128 '+(f2-20)+'H177" fill="none" '+S+"/>"+man(120,f2,"down",1)+man(185,f2,"hold",1,GC)+man(268,f2,"up",1);
+var t3=tx(68,60,16,"hahaha,","rd")+tx(68,76,16,"logatnya!","rd")+tx(170,80,18,"...","")+tx(268,60,15,"stop, ejekan itu","gr")+tx(268,76,15,"tidak pantas","gr")
+ +tx(170,162,19,"1. tegur sopan, di waktu yang tepat","gr",1)
+ +tx(120,190,15,"makasih!","")+tx(268,190,15,"ayo gabung!","")
+ +tx(170,278,19,"2. temani dan ajak ikut kegiatan","bl",1);
+var q3=wrap("drz-q3",294,"Rekan baru diejek logatnya: rekan yang baik menegur dengan sopan, lalu menemani dan mengajak rekan baru ikut kegiatan",
+ ttl("Nilai 5: tegur lalu rangkul",250)+G(g3)+t3,"Diam atau ikut tertawa itu nilai rendah. Nilai 5 menegur dengan sopan, lalu aktif merangkul rekan baru.");
+
+/* Q4: batas adat dan hukum */
+var C4=[["Ikuti dengan sopan","adat tak langgar hukum","gr"],["Cari jalan tengah","adat hambat layanan","bl"],["Hukum negara menang","adat melanggar hukum","rd"],["Netral, mediasi","gesekan antarkelompok","gr"]],g4="",t4="";
+C4.forEach(function(c,n){var x0=6+(n%2)*168,y0=44+Math.floor(n/2)*120,cx=x0+80,cy=y0+40,f=cy+26;
+ g4+='<rect x="'+x0+'" y="'+y0+'" width="160" height="110" rx="12" fill="none" '+S+' stroke-opacity=".55"/>';
+ if(n===0)g4+=man(cx-22,f,"up",.85,GC)+'<path d="M'+(cx+12)+" "+(cy)+"l9 9 17 -20"+'" '+GRN+"/>";
+ if(n===1)g4+=man(cx-36,f,"hold",.8)+man(cx+36,f,"hold",.8)+'<path d="M'+(cx-16)+" "+(cy-2)+"H"+(cx+16)+"M"+(cx-9)+" "+(cy-9)+"L"+(cx-16)+" "+(cy-2)+"L"+(cx-9)+" "+(cy+5)+"M"+(cx+9)+" "+(cy-9)+"L"+(cx+16)+" "+(cy-2)+"L"+(cx+9)+" "+(cy+5)+'" fill="none" '+S+"/>";
+ if(n===2){g4+=man(cx-26,f,"stop",.85,GC)+'<rect x="'+(cx+6)+'" y="'+(cy-16)+'" width="34" height="42" rx="3" style="fill:#3B82F6;fill-opacity:.22" '+S+"/>";t4+=tx(cx+23,cy+10,16,"UU","bl",1)}
+ if(n===3)g4+=man(cx-40,f,"angry",.78,RC)+man(cx+40,f,"angry",.78,RC)+man(cx,f,"up",.85,GC);
+ t4+=tx(cx,y0+88,15,c[0],c[2],1)+cp(cx,y0+103,13,c[1],"")});
+var q4=wrap("drz-q4",290,"Empat situasi adat dan hukum: adat yang tidak melanggar hukum diikuti, adat yang menghambat layanan dicari jalan tengah, adat yang melanggar hukum kalah dari hukum negara, gesekan antarkelompok ditengahi",
+ ttl("Hormat adat, ada batasnya",250)+G(g4)+t4,"Adat dihormati selama tidak melanggar aturan negara. Kalau bertabrakan, hukum negara yang menang, disampaikan dengan santun.");
+
+var M=MATERI.sos,ins=[["<h4>Analogi</h4>",q1],["<h4>Indikator perilaku ideal</h4>",q2],["<h4>Contoh berpembahasan</h4>",q3],["<h4>Batas antara menghormati dan melanggar aturan</h4>",q4]];
+ins.forEach(function(r){var n=M.indexOf(r[0]);if(n>=0){n+=r[0].length;M=M.slice(0,n)+r[1]+M.slice(n)}});
+MATERI.sos=M;
+}catch(e){console.error(e)}})();</script>
 </body>
 </html>
