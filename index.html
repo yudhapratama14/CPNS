@@ -2457,6 +2457,70 @@ html body section#kopiThanks.kopi-thanks::after{content:"";position:absolute;lef
 html[data-theme=dark] body section#kopiThanks.kopi-thanks::after{background-image:radial-gradient(circle,#E9B949 0 2.6px,transparent 3px),radial-gradient(circle,#E9B949 0 2.6px,transparent 3px),repeating-linear-gradient(135deg,#6B5420 0 2px,#E9B949 2px 4px),radial-gradient(circle,#E9B949 0 2.6px,transparent 3px),radial-gradient(circle,#E9B949 0 2.6px,transparent 3px),repeating-linear-gradient(135deg,#6B5420 0 2px,#E9B949 2px 4px)}
 </style>
 <style id="kp-ty-css">html body .kp-ov .kp-pdfpromo .kp-ty{display:block;margin-top:6px;font-size:calc(13px*var(--fs,1));line-height:1.45;color:#5B4A33}html body .kp-ov .kp-pdfpromo .kp-ty b{color:#111418;font-weight:800}html[data-theme=dark] body .kp-ov .kp-pdfpromo .kp-ty{color:#D6C7A0}html[data-theme=dark] body .kp-ov .kp-pdfpromo .kp-ty b{color:#F3EEE4}</style>
+<style id="saku-silhouette">
+/* Siluet logo SAKU CPNS super tipis (tone-on-tone dengan latar). Atur lewat --sil-op (0.01 = 1%) */
+:root{--sil-img:url("data:image/webp;base64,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");--sil-op:.012;--sil-color:#102C52}
+html[data-theme=dark]{--sil-op:.014;--sil-color:#9FB6E0}
+html body::after{content:"";position:fixed;z-index:40;pointer-events:none;top:0;right:0;bottom:0;left:0;background:var(--sil-color);opacity:var(--sil-op);
+ -webkit-mask-image:var(--sil-img);mask-image:var(--sil-img);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ -webkit-mask-position:50% 56px;mask-position:50% 56px;-webkit-mask-size:min(34vw,150px) auto;mask-size:min(34vw,150px) auto}
+@media (min-width:900px){html body::after{left:var(--sidebar-w,0px);-webkit-mask-size:170px auto;mask-size:170px auto}}
+@media print{html body::after{display:none}}
+</style>
+<style id="ux-stack-progres">
+/* 1) Tumpukan tombol melayang: maskot + daftar isi/ke atas di satu kolom kanan bawah, di atas navigasi */
+@media (max-width:899px){
+ html body .lf{bottom:calc(var(--bottombar-h,64px) + 14px + env(safe-area-inset-bottom,0px))!important;right:16px!important}
+ html body.nav-away .lf{bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+ html body .mkm{top:auto!important;transform:none!important;bottom:calc(var(--bottombar-h,64px) + 14px + 112px + env(safe-area-inset-bottom,0px));right:16px}
+ html body.nav-away .mkm{bottom:calc(14px + 112px + env(safe-area-inset-bottom,0px))}
+ html body .mkm.mkm-left{right:auto;left:12px}
+}
+@media (min-width:900px){
+ html body .mkm{top:auto!important;transform:none!important;bottom:150px}
+}
+html body .mkm{transition:bottom .28s cubic-bezier(.3,.8,.3,1),translate .28s ease,opacity .22s ease,scale .25s ease}
+/* 2) Progres: perk diringkas, sisanya dilipat */
+.pg-lock .pg-perk{margin-bottom:6px}
+.pg-more{margin:0}
+.pg-more>summary{display:flex;align-items:center;gap:6px;min-height:44px;list-style:none;cursor:pointer;font-size:calc(13.5px * var(--fs,1));font-weight:700;color:var(--brand,#102C52)}
+.pg-more>summary::-webkit-details-marker{display:none}
+.pg-more>summary::after{content:"";width:8px;height:8px;margin-top:-3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.pg-more[open]>summary::after{margin-top:3px;transform:rotate(225deg)}
+.pg-more>summary:focus-visible{outline:3px solid var(--brand,#102C52);outline-offset:2px;border-radius:8px}
+html[data-theme=dark] .pg-more>summary{color:#8DB5FF}
+@media (max-width:899px){#main{padding-bottom:calc(var(--bottombar-h,64px) + 88px + env(safe-area-inset-bottom,0px))}}
+</style>
+<style id="ux-lesson-skel">
+/* 4) Pembuka materi ringkas */
+#lesson.lh-on>.bar{display:none}
+.lh-hero{display:grid;gap:10px;margin:2px 0 14px}
+.lh-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:calc(14px * var(--fs,1));font-weight:700;color:var(--ink-soft,#4A5058)}
+.lh-meta i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+.lh-go{width:100%;min-height:50px;font-size:calc(16px * var(--fs,1))}
+@media (min-width:700px){.lh-go{width:auto;justify-self:start;padding-inline:28px}}
+.lh-goal>summary{display:inline-flex;align-items:center;gap:6px;min-height:40px;list-style:none;cursor:pointer;font-size:calc(13.5px * var(--fs,1));font-weight:700;color:var(--brand,#102C52)}
+.lh-goal>summary::-webkit-details-marker{display:none}
+.lh-goal>summary::after{content:"";width:7px;height:7px;margin-top:-3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.lh-goal[open]>summary::after{margin-top:3px;transform:rotate(225deg)}
+.lh-goal .goal{display:block!important;max-height:none!important;-webkit-line-clamp:unset!important;overflow:visible!important;margin:4px 0 0}
+.lh-goal .gl-more{display:none!important}
+html[data-theme=dark] .lh-goal>summary{color:#8DB5FF}
+#lesson details.mc{scroll-margin-top:96px}
+/* 5) Petunjuk chip bisa digeser */
+.sbt{scrollbar-width:none}.sbt::-webkit-scrollbar{display:none}
+.sbt.sb-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.sbt.sb-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+.sbt.sb-l.sb-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+/* 6) Skeleton loading */
+.sk-list{display:grid;gap:8px;margin:6px 0 2px}
+.sk-list i{display:block;height:20px;border-radius:10px;background:linear-gradient(90deg,color-mix(in srgb,currentColor 8%,transparent) 25%,color-mix(in srgb,currentColor 17%,transparent) 37%,color-mix(in srgb,currentColor 8%,transparent) 63%);background-size:400% 100%;animation:skSh 1.3s ease infinite}
+.sk-list i:nth-child(2){width:78%}.sk-list i:nth-child(3){width:58%}
+.sk-list.rk i{height:46px;border-radius:14px}.sk-list.rk i:nth-child(n){width:100%}
+.sk-pill{display:block;width:62%;max-width:260px;height:34px;margin:12px auto 0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,currentColor 8%,transparent) 25%,color-mix(in srgb,currentColor 17%,transparent) 37%,color-mix(in srgb,currentColor 8%,transparent) 63%);background-size:400% 100%;animation:skSh 1.3s ease infinite}
+@keyframes skSh{0%{background-position:100% 50%}100%{background-position:0 50%}}
+@media (prefers-reduced-motion:reduce){.sk-list i,.sk-pill{animation:none}}
+</style>
 </head>
 
 <body>
@@ -3799,7 +3863,8 @@ function lockHtml(){
   var ic='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   if(wait)return'<div class="bp-card pg-lock"><span class="pg-lic">'+ic+'</span><h3 class="bp-t">Menunggu verifikasi</h3><p class="bp-sub">Bukti pembayaranmu sedang dicek. Begitu kode keluar, Progres langsung aktif di perangkat ini.</p><button type="button" class="bp-btn pri wide" data-pd>Cek status</button></div>';
   return'<div class="bp-card pg-lock"><span class="pg-lic">'+ic+'</span><h3 class="bp-t">Aktifkan Progres</h3><p class="bp-sub">Pantau kemajuanmu dengan jelas, lalu bawa ke perangkat mana pun.</p>'
-   +'<ul class="pg-perk"><li>Peta kelemahan per subtes dan titik lemah</li><li>Target skor per subtes dengan prediksi dari tren tryout</li><li>Rencana belajar harian yang bergeser otomatis</li><li>Prediksi skor hari H dan peluang lolos, plus grafik tren per subtes</li><li>Analisis kecepatan dan jenis kesalahan, serta posisimu di antara peserta lain</li><li>Rekap mingguan untuk dibagikan dan laporan progres PDF</li><li>Simulator lolos ambang SKD, riwayat tryout, lencana, dan kalender aktivitas</li><li>Profil belajar yang bisa kamu personalisasi</li><li>Kode permanen untuk pindah progres antara HP dan komputer</li></ul>'
+   +'<ul class="pg-perk"><li>Peta kelemahan per subtes dan titik lemah</li><li>Prediksi skor hari H dan peluang lolos, plus grafik tren per subtes</li><li>Rencana belajar harian yang bergeser otomatis</li></ul>'
+   +'<details class="pg-more"><summary>Lihat semua fitur</summary><ul class="pg-perk"><li>Target skor per subtes dengan prediksi dari tren tryout</li><li>Analisis kecepatan dan jenis kesalahan, serta posisimu di antara peserta lain</li><li>Rekap mingguan untuk dibagikan dan laporan progres PDF</li><li>Simulator lolos ambang SKD, riwayat tryout, lencana, dan kalender aktivitas</li><li>Profil belajar yang bisa kamu personalisasi</li><li>Kode permanen untuk pindah progres antara HP dan komputer</li></ul></details>'
    +'<div class="pg-why"><b>Ini bukan bayaran belajar.</b> Semua materi, soal, tryout, dan pembahasan tetap gratis. Rp5.000 adalah sumbangan kecil untuk membantu biaya sewa cloud dan server yang menyimpan progresmu, supaya bisa dipindah antar HP dan komputer.</div><div class="pg-price"><b>Rp5.000</b><span>sekali bayar, tanpa langganan</span></div><p class="pg-count" id="pgCount" hidden></p>'
    +'<button type="button" class="bp-btn pri wide" data-pd>Aktifkan Progres</button><button type="button" class="pg-link" data-pd data-pdtab="terima">Sudah punya kode? Pulihkan</button></div>'+previewHtml()+predPreviewHtml()+trendPreviewHtml()+errPreviewHtml()+rankPreviewHtml()+sharePreviewHtml()+simPreviewHtml()+histPreviewHtml()+badgePreviewHtml()+kodePreviewHtml()}
 function sampleRadar(){
@@ -6103,5 +6168,293 @@ ins("figanalogi","<h4>Kamus aturan: tulis jadi kata kerja</h4>",f1);
 ins("figanalogi","<h4>Eliminasi 3 detik</h4>",f2);
 }catch(e){console.error(e)}})();
 </script>
+<script id="ux-lesson-skel-js">(function(){
+var L=function(){return document.getElementById("lesson")};
+var raf=0;function later(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;try{run()}catch(e){}})}
+function words(n){return(n.textContent||"").split(/\s+/).length}
+function stat(l){var all=[].slice.call(l.querySelectorAll("details.mc")),w=0,n=0;all.forEach(function(d){w+=words(d);if(d.classList.contains("is-read"))n++});return{t:all.length,n:n,m:Math.max(1,Math.round(w/180))}}
+function hero(){var l=L();if(!l||l.hidden)return;var h2=l.querySelector(":scope>h2");if(!h2)return;var old=l.querySelector(":scope>.lh-hero");
+ var st=stat(l);if(!old){if(st.t<1)return;old=document.createElement("div");old.className="lh-hero";
+  old.innerHTML='<div class="lh-meta"><span class="lh-t"></span><i></i><span class="lh-n"></span></div><button type="button" class="btn lh-go"></button>';
+  h2.insertAdjacentElement("afterend",old);l.classList.add("lh-on");
+  var g=l.querySelector(":scope>.goal");if(g){var d=document.createElement("details");d.className="lh-goal";d.innerHTML="<summary>Tujuan materi</summary>";var gm=l.querySelector(":scope>.gl-more");d.appendChild(g);if(gm)d.appendChild(gm);old.appendChild(d)}
+  old.querySelector(".lh-go").addEventListener("click",go)}
+ var et=old.querySelector(".lh-t"),en=old.querySelector(".lh-n"),t1="\u00b1"+st.m+" mnt baca",t2=st.n+"/"+st.t+" bagian";
+ if(et.textContent!==t1)et.textContent=t1;if(en.textContent!==t2)en.textContent=t2;
+ var b=old.querySelector(".lh-go"),tx=st.n===0?"Mulai baca":st.n>=st.t?"Baca ulang dari awal":"Lanjut baca dari sini";if(b.textContent!==tx)b.textContent=tx}
+function go(){var l=L();if(!l)return;var tab=l.querySelector(".tabs2 button");if(tab&&!tab.classList.contains("is-active"))tab.click();
+ var all=[].slice.call(l.querySelectorAll("details.mc"));if(!all.length)return;var d=all.filter(function(x){return!x.classList.contains("is-read")})[0]||all[0];
+ var g=d.closest(".sgrp");if(g&&g.hidden){var gs=[].slice.call(l.querySelectorAll(".sgrp")),c=l.querySelectorAll(".sbt button")[gs.indexOf(g)];if(c)c.click()}
+ setTimeout(function(){d.open=true;d.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})},90)}
+function chips(){var s=document.querySelector("#lesson .sbt");if(!s)return;var r=s.scrollWidth-s.clientWidth;s.classList.toggle("sb-r",r>4&&s.scrollLeft<r-4);s.classList.toggle("sb-l",s.scrollLeft>4)}
+function centerActive(){var s=document.querySelector("#lesson .sbt");if(!s)return;var a=s.querySelector("button.is-active");if(!a)return;s.scrollTo({left:a.offsetLeft-(s.clientWidth-a.offsetWidth)/2,behavior:"smooth"})}
+function sk(){
+ var b=document.getElementById("bfBoard");if(b&&b.textContent.trim()==="Memuat papan juara..."){b.innerHTML='<div class="sk-list" aria-hidden="true"><i></i><i></i><i></i></div><span class="sr-only">Memuat papan juara</span>'}
+ var n=document.getElementById("rkNow");if(n&&n.textContent.trim()==="Memuat posisi terbaru..."){n.innerHTML='<div class="sk-list" aria-hidden="true"><i></i></div><span class="sr-only">Memuat posisi terbaru</span>'}
+ var p=document.querySelector(".ar-rank>p");if(p&&p.textContent.trim()==="Memuat ranking..."){p.innerHTML='<span class="sk-list rk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sr-only">Memuat ranking</span>'}
+ var c=document.getElementById("pgCount");if(c&&c.hidden&&!c.textContent&&!c.dataset.sk){c.dataset.sk="1";var fresh=false;try{var j=JSON.parse(sessionStorage.getItem("pg-n")||"null");fresh=!!(j&&Date.now()-j.t<6e5)}catch(e){}
+  if(!fresh){var pill=document.createElement("span");pill.className="sk-pill";pill.setAttribute("aria-hidden","true");c.insertAdjacentElement("afterend",pill);var t=setInterval(function(){if(!c.isConnected||!c.hidden){pill.remove();clearInterval(t)}},200);setTimeout(function(){pill.remove();clearInterval(t)},6500)}}}
+function run(){hero();chips();sk()}
+new MutationObserver(later).observe(document.body,{childList:true,subtree:true,characterData:true});
+document.addEventListener("toggle",later,true);document.addEventListener("scroll",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("sbt"))chips()},true);
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#lesson .sbt button"))setTimeout(function(){centerActive();chips()},60)},true);
+window.addEventListener("resize",later);later();
+})();</script>
+<style id="ach-css">
+/* ===== Kartu "Lanjut baca" di beranda ===== */
+.lb-card{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 16px;padding:14px 16px;border:2px solid var(--line,#E3E6EB);border-radius:18px;background:var(--surface,#fff);color:var(--ink,#14161C);font:inherit;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s ease,transform .15s ease}
+.lb-card:hover{border-color:#2E9E5E}
+.lb-card:active{transform:scale(.99)}
+.lb-card:focus-visible{outline:3px solid #2E9E5E;outline-offset:2px}
+.lb-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#E6F6EE;color:#1E8A4C}
+.lb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lb-k{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:calc(12px * var(--fs,1));font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1E8A4C}
+.lb-streak{flex:none;padding:2px 9px;border-radius:99px;background:#FFF1DC;color:#B45F06;font-size:calc(12px * var(--fs,1));font-weight:800;letter-spacing:0;text-transform:none;white-space:nowrap}
+.lb-t{font-size:calc(17px * var(--fs,1));font-weight:800;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-s{font-size:calc(13px * var(--fs,1));line-height:1.35;color:var(--ink-soft,#5B6472)}
+.lb-bar{display:block;height:6px;margin-top:5px;border-radius:99px;background:var(--line,#E3E6EB);overflow:hidden}
+.lb-bar i{display:block;height:100%;border-radius:99px;background:#2E9E5E}
+.lb-go{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1E8A4C;color:#fff}
+html[data-theme=dark] .lb-ic{background:var(--ok-soft,#06281D);color:var(--ok,#2BFFA6)}
+html[data-theme=dark] .lb-k{color:var(--ok,#2BFFA6)}
+html[data-theme=dark] .lb-streak{background:#2A2007;color:#FFC21A}
+html[data-theme=dark] .lb-bar i{background:var(--ok,#2BFFA6)}
+html[data-theme=dark] .lb-go{background:var(--ok,#2BFFA6);color:#06281D}
+
+/* ===== Konfirmasi selesai satu bagian ===== */
+.ach-toast{position:fixed;z-index:900;left:50%;bottom:calc(var(--bottombar-h,64px) + 18px + env(safe-area-inset-bottom,0px));max-width:min(88vw,420px);display:flex;align-items:center;gap:12px;padding:11px 18px 11px 12px;border-radius:99px;background:#14161C;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.ach-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+.ach-toast .ach-ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2E9E5E;font-size:16px;font-weight:800;line-height:1}
+.ach-toast.big .ach-ic{background:#F2B544;font-size:17px}
+.ach-toast .ach-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ach-toast b{font-size:calc(14px * var(--fs,1));font-weight:800;line-height:1.25}
+.ach-toast small{font-size:calc(12.5px * var(--fs,1));line-height:1.3;color:#C9D1E0}
+@media (min-width:900px){.ach-toast{bottom:28px}}
+html[data-theme=dark] .ach-toast{background:#EDF3FF;color:#0B1020}
+html[data-theme=dark] .ach-toast small{color:#3A4766}
+@media (prefers-reduced-motion:reduce){.ach-toast,.lb-card{transition:none}}
+
+/* ===== Mode fokus: latihan dan tryout ===== */
+body.ex-focus{--bottombar-h:0px;--sidebar-w:0px}
+body.ex-focus #nav,body.ex-focus #navToggle,body.ex-focus #navMiniLogo,
+body.ex-focus .fab,body.ex-focus .kn,body.ex-focus .lf,body.ex-focus .mkm,
+body.ex-focus .sg-up,body.ex-focus #mtTop,body.ex-focus #pwaBar,
+body.ex-focus #uxProg,body.ex-focus #uxBar,body.ex-focus #mtProg,body.ex-focus #achToast{display:none!important}
+body.ex-focus #main{margin-left:0!important}
+
+/* ===== Aturan ganti tab ===== */
+.ex-rule{margin:10px 0 0;padding:10px 14px;border:2px solid var(--line,#E3E6EB);border-radius:14px;background:var(--surface,#fff);font-size:calc(13.5px * var(--fs,1));line-height:1.45;color:var(--ink-soft,#5B6472)}
+.ex-rule b{color:var(--ink,#14161C)}
+.ex-sw{display:inline-block;padding:2px 10px;border-radius:99px;background:#FDE8E6;color:#B3261E;font-size:calc(12.5px * var(--fs,1));font-weight:800;white-space:nowrap}
+.ex-sw.hot{background:#B3261E;color:#fff}
+html[data-theme=dark] .ex-sw{background:#2D0A17;color:#FF8FA9}
+html[data-theme=dark] .ex-sw.hot{background:#FF5C8A;color:#2D0A17}
+.ex-dlg{position:fixed;inset:0;z-index:10001;display:grid;place-items:center;padding:20px;background:rgba(10,14,24,.6)}
+.ex-dlg-b{width:min(100%,400px);padding:22px 20px 18px;border-radius:20px;background:var(--surface,#fff);color:var(--ink,#14161C);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.ex-dlg-b h2{margin:0 0 8px;font-size:calc(19px * var(--fs,1));line-height:1.25}
+.ex-dlg-b p{margin:0 0 16px;font-size:calc(15px * var(--fs,1));line-height:1.5;color:var(--ink-soft,#5B6472)}
+.ex-dlg-b .btn{width:100%}
+</style>
+<script id="ach-js">(function(){"use strict";
+if(window.__ach)return;window.__ach=1;
+
+/* Streak, toast, dan kartu Lanjut baca adalah fitur personalisasi, jadi hanya muncul untuk
+   pengguna yang sudah aktivasi Progres. Ubah GATE jadi false kalau mau dibuka untuk semua. */
+var GATE=true;
+var LIMIT=3;                       /* batas ganti tab sebelum ujian otomatis berakhir */
+var KL="sk-last",KD="sk-done",SWK="ar-sw",K_STK="skd-streak";
+
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+        set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+        del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+var $=function(q,r){return(r||document).querySelector(q)};
+var $$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};
+function unlocked(){if(!GATE)return true;try{return typeof window.__pdKode==="function"&&!!window.__pdKode()}catch(e){return false}}
+
+/* ---------- streak (pakai penyimpanan yang sama dengan halaman Progres) ---------- */
+function pad(n){return n<10?"0"+n:""+n}
+function ds(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function pd(s){var p=String(s).split("-");return new Date(+p[0],+p[1]-1,+p[2],12)}
+function today(){return ds(new Date())}
+function diffDays(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+function validDate(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(pd(s))}
+function stk(){var s=LS.get(K_STK,null);s=s&&typeof s==="object"&&!Array.isArray(s)?s:{};return{last:validDate(s.last)?s.last:"",n:+s.n||0,best:+s.best||0}}
+function streakNow(){var s=stk();if(!s.last)return 0;var d=diffDays(s.last,today());return d>=0&&d<=1?s.n:0}
+function touchStreak(){var s=stk(),t=today();if(s.last===t)return{n:s.n,fresh:false};var d=s.last?diffDays(s.last,t):0;s.n=(s.last&&d===1)?s.n+1:1;s.last=t;s.best=Math.max(s.best,s.n);LS.set(K_STK,s);return{n:s.n,fresh:true}}
+
+/* ---------- materi yang sedang dibuka ---------- */
+var lastClick=null;
+document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".lcard");if(c)lastClick=c.dataset.id},true);
+function L(){return document.getElementById("lesson")}
+function lessonOpen(){var l=L();return!!l&&!l.hidden}
+function norm(t){return String(t||"").replace(/\s+/g," ").trim()}
+function lessonTitle(){var l=L(),h=l&&(l.querySelector(":scope>h2")||l.querySelector("h1,h2"));return h?norm(h.textContent):""}
+function cardTitle(id){var c=$$(".lcard").filter(function(x){return x.dataset.id===id})[0],s=c&&c.querySelector("strong");return s?norm(s.textContent):""}
+function cur(){var st=history.state;if(st&&st.ls&&st.ls.id)return{id:st.ls.id,sub:st.ls.sub||""};
+  if(lastClick&&cardTitle(lastClick)===lessonTitle())return{id:lastClick,sub:""};return null}
+function secs(){var l=L();return l?$$("details.mc",l):[]}
+var wc=new WeakMap();
+function words(d){var w=wc.get(d);if(w==null){w=(d.textContent||"").split(/\s+/).length;wc.set(d,w)}return w}
+function onLatihan(){var b=$("#lesson .tabs2 button.is-active");return!!b&&b.dataset.t==="latihan"}
+
+/* Kunci "sudah dibaca" sama dengan yang dipakai materi-ux3 (mat-read), supaya konsisten */
+function kk(d){var l=L(),h=l&&l.querySelector("h1,h2"),s=d.querySelector("summary");return(h?h.textContent.trim().slice(0,60):"materi")+"|"+(s?s.textContent.trim().slice(0,60):"")}
+
+var DONE=LS.get(KD,null);
+if(!DONE||typeof DONE!=="object"||Array.isArray(DONE)){
+  /* pertama kali jalan: bagian yang sudah pernah dibuka sebelumnya dianggap kelar, supaya tidak ada banjir notifikasi */
+  var seed=LS.get("mat-read",{});DONE={};if(seed&&typeof seed==="object")Object.keys(seed).forEach(function(k){DONE[k]=1});LS.set(KD,DONE)}
+
+/* simpan materi terakhir yang dibuka + progres baca */
+var snapT=0;
+function snapshot(){
+  snapT=0;if(!lessonOpen())return;var s=cur();if(!s)return;var t=lessonTitle();if(!t)return;
+  var all=secs(),prev=LS.get(KL,null),rec={id:s.id,sub:s.sub,title:t,subt:"",ts:Date.now()};
+  var sb=$("#lesson .sbx-b.is-active b");if(sb)rec.subt=norm(sb.textContent);
+  var same=prev&&prev.id===rec.id&&prev.sub===rec.sub;
+  if(all.length&&!onLatihan()){var n=0,w=0;all.forEach(function(d){w+=words(d);if(DONE[kk(d)])n++});rec.n=n;rec.tt=all.length;rec.m=Math.max(1,Math.round(w/180))}
+  else if(same){rec.n=prev.n;rec.tt=prev.tt;rec.m=prev.m}
+  if(same&&prev.n===rec.n&&prev.tt===rec.tt&&prev.title===rec.title&&prev.subt===rec.subt&&Date.now()-prev.ts<30000)return;
+  LS.set(KL,rec)}
+function snapLater(ms){if(snapT)return;snapT=setTimeout(snapshot,ms||400)}
+
+/* ---------- konfirmasi selesai satu bagian ---------- */
+var tEl=null,tTm=0;
+function ensureToast(){if(tEl&&document.body.contains(tEl))return;tEl=document.createElement("div");tEl.id="achToast";tEl.className="ach-toast";tEl.setAttribute("role","status");tEl.setAttribute("aria-live","polite");tEl.addEventListener("click",hideToast);document.body.appendChild(tEl)}
+function hideToast(){if(tEl)tEl.classList.remove("on")}
+function toast(a,b,big){ensureToast();clearTimeout(tTm);tEl.className="ach-toast"+(big?" big":"");
+  tEl.innerHTML='<span class="ach-ic" aria-hidden="true"></span><span class="ach-tx"><b></b><small></small></span>';
+  tEl.querySelector(".ach-ic").textContent=big?"\uD83C\uDF89":"\u2713";tEl.querySelector("b").textContent=a;tEl.querySelector("small").textContent=b;
+  void tEl.offsetWidth;tEl.classList.add("on");tTm=setTimeout(hideToast,3800)}
+var MS=[3,7,14,30,60,100],OK1=["Satu bagian kelar!","Mantap, bagian ini beres!","Sip, lanjut terus!"],okI=0;
+function celebrate(count){
+  snapshot();if(!unlocked())return;
+  var st=touchStreak(),all=secs(),n=all.filter(function(d){return DONE[kk(d)]}).length,t=all.length;
+  var prog=t?n+" dari "+t+" bagian kelar":"",fire="\uD83D\uDD25 Streak "+st.n+" hari";
+  var allDone=t>0&&n===t;
+  if(allDone){toast("Materi ini tuntas!","Gas ke latihan soal buat ngunci pemahaman. "+fire,true);return}
+  if(st.fresh&&MS.indexOf(st.n)>=0){toast("Streak "+st.n+" hari!","Konsisten banget. Jangan sampai putus ya.",true);return}
+  var a=count>1?count+" bagian kelar sekaligus!":OK1[okI++%OK1.length];
+  toast(a,prog+(prog?" \u00B7 ":"")+fire)}
+
+var acc=new WeakMap(),lastAct=Date.now();
+["scroll","pointerdown","keydown","touchstart","wheel","mousemove"].forEach(function(t){window.addEventListener(t,function(){lastAct=Date.now()},{passive:true,capture:true})});
+function tick(){
+  if(document.hidden||!lessonOpen()||onLatihan())return;
+  var active=Date.now()-lastAct<20000,fin=[],vh=window.innerHeight;
+  secs().forEach(function(d){
+    if(!d.open||d.closest(".sgrp[hidden]"))return;          /* terbuka otomatis di grup yang disembunyikan tidak dihitung */
+    var k=kk(d);if(DONE[k])return;
+    var r=d.getBoundingClientRect();if(r.height<1)return;
+    var a=acc.get(d)||0;
+    if(active&&r.top<vh&&r.bottom>0){a++;acc.set(d,a)}        /* waktu baca hanya jalan saat bagian ini kelihatan dan ada aktivitas */
+    var need=Math.max(4,Math.min(15,Math.round(words(d)/8)));
+    if(a<need||r.bottom>vh+8)return;                          /* ujung bagian harus sudah kelihatan */
+    fin.push(k)});
+  if(!fin.length)return;
+  fin.forEach(function(k){DONE[k]=1});LS.set(KD,DONE);celebrate(fin.length)}
+setInterval(tick,1000);
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.matches&&d.matches("#lesson details.mc"))snapLater(700)},true);
+
+/* ---------- kartu "Lanjut baca" di beranda ---------- */
+var SVG_BOOK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg>';
+var SVG_GO='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function nextOf(id){var c=$$(".lcard"),i=-1;c.forEach(function(x,j){if(x.dataset.id===id)i=j});
+  if(i<0||!c[i+1])return null;var s=c[i+1].querySelector("strong");return{id:c[i+1].dataset.id,t:s?norm(s.textContent):""}}
+function homeModel(){
+  var rec=LS.get(KL,null);if(!rec||!rec.id||!unlocked())return null;
+  if(!$$(".lcard").some(function(x){return x.dataset.id===rec.id}))return null;
+  var has=typeof rec.n==="number"&&rec.tt>0,fin=has&&rec.n>=rec.tt,nx=fin&&!rec.sub?nextOf(rec.id):null;
+  var title=rec.title+(rec.subt?" \u00B7 "+rec.subt:""),sub,pct=has?Math.round(rec.n/rec.tt*100):0;
+  if(!has)sub="Belum ada bagian yang kelar";
+  else if(nx)sub="Tuntas \u2713 \u00B7 berikutnya: "+nx.t;
+  else if(fin)sub="Tuntas \u2713 \u00B7 baca ulang kapan aja";
+  else sub=rec.n+"/"+rec.tt+" bagian kelar"+(rec.m?" \u00B7 \u00B1"+Math.max(1,Math.round(rec.m*(rec.tt-rec.n)/rec.tt))+" mnt lagi":"");
+  return{rec:rec,title:title,sub:sub,pct:pct,next:nx,streak:streakNow()}}
+function renderCard(){
+  var peta=$("#peta"),old=$("#lbCard");
+  if(!peta||peta.hidden){return}
+  var m=homeModel();
+  if(!m){if(old)old.remove();return}
+  var sig=JSON.stringify([m.title,m.sub,m.pct,m.streak,m.next&&m.next.id]);
+  if(old&&old.dataset.sig===sig)return;
+  var b=document.createElement("button");b.type="button";b.id="lbCard";b.className="lb-card";b.dataset.sig=sig;
+  b.setAttribute("aria-label","Lanjut baca: "+m.title+". "+m.sub+(m.streak?". Streak "+m.streak+" hari":""));
+  b.innerHTML='<span class="lb-ic">'+SVG_BOOK+'</span><span class="lb-tx"><span class="lb-k"><span>Lanjut baca</span>'+(m.streak?'<span class="lb-streak">\uD83D\uDD25 '+m.streak+' hari</span>':"")+'</span><span class="lb-t">'+esc(m.title)+'</span><span class="lb-s">'+esc(m.sub)+'</span><span class="lb-bar" aria-hidden="true"><i style="width:'+m.pct+'%"></i></span></span><span class="lb-go">'+SVG_GO+'</span>';
+  b.addEventListener("click",resume);
+  if(old)old.replaceWith(b);else{var h=$("header.home",peta);   /* header beranda memakai grid dengan baris terkunci, jadi kartu ditaruh di atasnya, bukan di dalamnya */
+    if(h)h.insertAdjacentElement("beforebegin",b);else peta.insertAdjacentElement("afterbegin",b)}}
+function resume(){
+  var m=homeModel();if(!m||typeof window.__openLesson!=="function")return;
+  var id=m.next?m.next.id:m.rec.id,o=(!m.next&&m.rec.sub)?{sub:m.rec.sub}:undefined;
+  try{window.__openLesson(id,0,"materi",o)}catch(e){return}
+  var tries=0;(function wait(){var g=$("#lesson .lh-go");if(g){g.click();return}if(++tries<30)setTimeout(wait,80)})()}
+
+/* ---------- mode fokus + aturan ganti tab ---------- */
+function examOn(){var v=document.getElementById("view-tryout");return!!v&&v.classList.contains("is-active")&&!!document.getElementById("arT")}
+function latihanOn(){var l=L();return!!l&&!l.hidden&&!!l.querySelector(".lc.qz")}
+function sw(){var o=LS.get(SWK,null);return o&&+o.n>0?+o.n:0}
+var dlg=null;
+function dialog(title,body,btn,cb){
+  if(dlg)dlg.remove();
+  dlg=document.createElement("div");dlg.className="ex-dlg";
+  dlg.innerHTML='<div class="ex-dlg-b" role="alertdialog" aria-modal="true" aria-labelledby="exT" aria-describedby="exB"><h2 id="exT"></h2><p id="exB"></p><button type="button" class="btn" id="exOk"></button></div>';
+  dlg.querySelector("#exT").textContent=title;dlg.querySelector("#exB").textContent=body;dlg.querySelector("#exOk").textContent=btn;
+  document.body.appendChild(dlg);
+  var close=function(){if(dlg){dlg.remove();dlg=null}if(cb)cb()};
+  dlg.querySelector("#exOk").onclick=close;
+  try{dlg.querySelector("#exOk").focus()}catch(e){}}
+/* selama dialog terbuka, pintasan keyboard ujian (A-E, panah, R) jangan ikut jalan */
+window.addEventListener("keydown",function(e){if(!dlg)return;if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();dlg.querySelector("#exOk").click();return}
+  if(e.key==="Tab"){e.preventDefault();return}if(e.key!=="Enter"&&e.key!==" "){e.stopImmediatePropagation()}},true);
+
+function endExam(){
+  var e=document.getElementById("arE");if(!e)return false;
+  e.click();var y=document.getElementById("arY");
+  if(!y&&document.getElementById("arT")){e.click();y=document.getElementById("arY")}   /* klik pertama bisa malah menutup kotak konfirmasi yang sudah terbuka */
+  if(y)y.click();return true}
+var hiddenAt=0;
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){hiddenAt=examOn()?Date.now():0;return}
+  if(!hiddenAt)return;hiddenAt=0;
+  if(!examOn())return;
+  var n=sw()+1;LS.set(SWK,{n:n,t:Date.now()});paintSw();
+  if(n>=LIMIT){
+    if(endExam())dialog("Ujian diakhiri otomatis","Lo udah "+LIMIT+" kali ninggalin tab ujian, jadi tryout ini diakhiri sama sistem. Skor dihitung dari jawaban yang udah lo isi.","Lihat hasil");
+  }else{
+    dialog("Peringatan "+n+" dari "+LIMIT,"Lo barusan keluar dari tab ujian. Kalau sampai "+LIMIT+" kali, tryout otomatis diakhiri. Sisa kesempatan: "+(LIMIT-n)+".","Oke, balik ngerjain")}});
+
+function paintSw(){
+  var n=sw(),top=$("#ar .ar-top"),chip=$(".ex-sw",top||document);
+  if(!top||!examOn()||n<1){if(chip&&(!top||n<1))chip.remove();return}
+  var txt="Ganti tab "+n+"/"+LIMIT;
+  if(!chip){chip=document.createElement("span");chip.className="ex-sw";chip.setAttribute("role","status");
+    var a=$(".ar-top>span:not(.ar-timer)",top);if(a)a.insertAdjacentElement("afterend",chip);else top.appendChild(chip)}
+  if(chip.textContent!==txt)chip.textContent=txt;chip.classList.toggle("hot",n>=LIMIT-1)}
+function ruleNote(){
+  var lead=$("#ar.ar-home .ar-lead");if(!lead||$(".ex-rule"))return;
+  lead.insertAdjacentHTML("afterend",'<p class="ex-rule"><b>Aturan ujian:</b> layar dibikin fokus tanpa menu. Kalau lo pindah tab atau keluar dari aplikasi sampai '+LIMIT+' kali, tryout otomatis diakhiri.</p>')}
+
+/* ---------- penggerak ---------- */
+function run(){
+  try{
+    var on=examOn()||latihanOn();
+    if(document.body.classList.contains("ex-focus")!==on)document.body.classList.toggle("ex-focus",on);
+    if(!examOn()&&sw()&&!localStorage.getItem("arena-save"))LS.del(SWK);   /* ujian selesai atau progres dibuang: reset hitungan */
+    paintSw();ruleNote();renderCard();
+    if(lessonOpen())snapLater(500)
+  }catch(e){}}
+var raf=0;function later(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;run()})}
+function boot(){
+  ensureToast();
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+  ["peta","lesson","view-tryout"].forEach(function(id){var n=document.getElementById(id);if(n)new MutationObserver(later).observe(n,{attributes:true,attributeFilter:["hidden","class"]})});
+  window.addEventListener("skd-pd-change",later);window.addEventListener("storage",later);window.addEventListener("pageshow",later);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)later()});
+  later();setTimeout(later,700)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();</script>
+
 </body>
 </html>
