@@ -5,6 +5,9 @@
   <!-- viewport-fit=cover: biar rapi di HP berponi / punya gesture bar -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#102C52">
+<!-- Google Analytics 4 (aliran data: CPNS GitHub Pages) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6FRG0H9TEK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-6FRG0H9TEK");</script>
   <link rel="manifest" href="manifest.json">
 <meta name="description" content="Aplikasi belajar dan tryout SKD CPNS 2026: materi TWK, TIU, TKP, animasi, latihan soal, dan glosarium. Gratis.">
 <meta property="og:title" content="Saku CPNS · Belajar &amp; Tryout SKD CPNS 2026">
@@ -3820,7 +3823,7 @@ html:not([data-theme=dark]) body #tiles.tiles .tile:nth-child(3){animation-delay
 
 
 
-<script id="saku-config">window.sakuSetText=function(el,t){var n=el.firstChild;if(n&&n.nodeType===3&&n===el.lastChild){if(n.nodeValue!==t)n.nodeValue=t}else el.textContent=t};window.SAKU_ENDPOINT="https://script.google.com/macros/s/AKfycbztxfEIoYf_SNoDbGurTKLFlk5p3NRWu90Itwi0S4UbTCc5EcUYAcuMlrjgccCYIYaDRg/exec";</script>
+<script id="saku-config">window.sakuSetText=function(el,t){var n=el.firstChild;if(n&&n.nodeType===3&&n===el.lastChild){if(n.nodeValue!==t)n.nodeValue=t}else el.textContent=t};window.SAKU_ENDPOINT="https://script.google.com/macros/s/AKfycbyc1GMtmF1p2kS8GeS8UkUGor8EjxWQVVltZQH4O2JHqFX2Ky9Dxa-z-ZPc2r_By-Ixfw/exec";</script>
 <script id="theme-init">(function(){try{var m=localStorage.getItem("saku-theme");if(m!=="dark"&&m!=="auto")m="light";var d=m==="dark"||m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");r.setAttribute("data-theme-pref",m);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",d?"#060914":"#102C52")}catch(e){}})();</script>
 <script id="fs-init">(function(){var K="skd-fs",L=[.9,1,1.1,1.2,1.3,1.4],R=document.documentElement;function get(){try{var v=parseFloat(localStorage.getItem(K));return L.indexOf(v)>-1?v:1}catch(e){return 1}}function apply(v){R.style.setProperty("--fs",String(v));R.setAttribute("data-fs",String(v))}window.__skdFs={levels:L,get,set:function(v){try{localStorage.setItem(K,String(v))}catch(e){}apply(v);window.__fsT=Date.now();try{window.dispatchEvent(new CustomEvent("skd-fs",{detail:v}))}catch(e){}},step:function(d){var i=Math.max(0,Math.min(L.length-1,L.indexOf(get())+d));this.set(L[i]);return L[i]}};apply(get())})();</script>
 <script id="rm-init">(function(){var mq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");if(!mq)return;function fix(o){if(mq.matches&&o&&typeof o==="object"&&o.behavior==="smooth"){var c={};for(var k in o)c[k]=o[k];c.behavior="auto";return c}return o}["scrollTo","scroll","scrollBy"].forEach(function(n){var f=window[n];if(typeof f!=="function")return;window[n]=function(a){return typeof a==="object"&&a!==null?f.call(window,fix(a)):f.apply(window,arguments)}});["scrollIntoView","scrollTo","scroll","scrollBy"].forEach(function(n){var f=Element.prototype[n];if(typeof f!=="function")return;Element.prototype[n]=function(a){return typeof a==="object"&&a!==null?f.call(this,fix(a)):f.apply(this,arguments)}});var mo=null,t=0;function strip(){t=0;if(!mq.matches)return;document.querySelectorAll("svg animate,svg animateTransform,svg animateMotion,svg set").forEach(function(a){a.remove()})}function watch(){if(mo||!document.body)return;mo=new MutationObserver(function(){if(!t)t=setTimeout(strip,120)});mo.observe(document.body,{childList:true,subtree:true});strip()}function unwatch(){if(mo){mo.disconnect();mo=null}}function sync(){mq.matches?watch():unwatch()}if(mq.addEventListener)mq.addEventListener("change",sync);else if(mq.addListener)mq.addListener(sync);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sync);else sync()})();</script>
@@ -3900,6 +3903,33 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .sr-c small{font-weight:700;font-size:calc(12px * var(--fs,1));color:var(--ink-soft,#5B6575)}
 .opt .ot svg.fg.fgx{width:92px;height:92px}
 .fq-o button svg.fgx{width:100%;max-width:88px}</style>
+<style id="live-css">
+html body .live-card{max-width:520px;margin:22px auto 0;padding:12px 14px;border:1px solid #E3E8EF;border-radius:18px;background:#fff;text-align:left;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+html body .live-card[hidden]{display:none}
+.lv-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px}
+.lv-cell{min-width:0;padding:2px 4px}
+.lv-cell+.lv-cell{border-left:1px solid #EEF1F5;padding-left:12px}
+.lv-cell b{display:block;font-size:calc(22px * var(--fs,1));font-weight:800;line-height:1.1;color:#12294D;font-variant-numeric:tabular-nums}
+.lv-cell small{display:block;margin-top:4px;font-size:calc(12px * var(--fs,1));font-weight:600;line-height:1.3;color:#64748B}
+.lv-cell.lv-on b{color:#14804F}
+.lv-cell.lv-on small{display:flex;align-items:center;gap:6px}
+.lv-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1FA971;box-shadow:0 0 0 0 rgba(31,169,113,.5);animation:lvPulse 2s infinite}
+@keyframes lvPulse{70%{box-shadow:0 0 0 7px rgba(31,169,113,0)}100%{box-shadow:0 0 0 0 rgba(31,169,113,0)}}
+.lv-per{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed #E3E8EF}
+.lv-per:empty{display:none}
+.lv-per span{padding:3px 10px;border-radius:99px;background:#F1F5F9;color:#334155;font-size:calc(12px * var(--fs,1));font-weight:700}
+.lv-per span b{color:#12294D;font-weight:800}
+html[data-theme=dark] body .live-card{background:#171C26;border-color:rgba(255,255,255,.1);box-shadow:none}
+html[data-theme=dark] .lv-cell+.lv-cell{border-left-color:rgba(255,255,255,.08)}
+html[data-theme=dark] .lv-cell b{color:#E8EEF8}
+html[data-theme=dark] .lv-cell.lv-on b{color:#4ADE9A}
+html[data-theme=dark] .lv-cell small{color:#94A3B8}
+html[data-theme=dark] .lv-per{border-top-color:rgba(255,255,255,.1)}
+html[data-theme=dark] .lv-per span{background:rgba(255,255,255,.07);color:#CBD5E1}
+html[data-theme=dark] .lv-per span b{color:#E8EEF8}
+@media (max-width:380px){.lv-cell b{font-size:calc(19px * var(--fs,1))}.lv-cell+.lv-cell{padding-left:8px}}
+@media (prefers-reduced-motion:reduce){.lv-dot{animation:none}}
+</style>
 </head>
 
 <body>
@@ -4026,6 +4056,14 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
             <h3 class="sec" id="secMateri">Semua materi</h3><button type="button" class="f-reset" id="fReset" hidden>Tampilkan semua materi</button>
             <button class="fab" id="fab" aria-label="Lanjutkan belajar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button>
             <div id="groups"></div>
+            <div class="live-card" id="liveCard" role="status" aria-live="off" hidden>
+              <div class="lv-grid">
+                <div class="lv-cell lv-on"><b id="lvOn">1</b><small><i class="lv-dot" aria-hidden="true"></i>online sekarang</small></div>
+                <div class="lv-cell"><b id="lvHari">0</b><small>pengunjung hari ini</small></div>
+                <div class="lv-cell"><b id="lvTotal">0</b><small>total pengunjung</small></div>
+              </div>
+              <div class="lv-per" id="lvPer"></div>
+            </div>
             <div class="dbo-end" id="dboHome"><button type="button" class="dbo-btn" id="dboBtn" aria-haspopup="dialog" aria-controls="dboModal"><span class="dbo-ic" aria-hidden="true"><b>YP</b></span><span class="dbo-tx"><em>Dibuat oleh</em><b>Muhammad Yudha Pratama</b><small>CPNS Pemprov DKI Jakarta 2024. Kenalan yuk!</small></span><span class="dbo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button></div>
             <div id="ambSrc" hidden aria-hidden="true" style="display:none"><span data-amb="twk">65</span><span data-amb="tiu">80</span><span data-amb="tkp">166</span><span id="amb-ref"></span><p id="amb-hint"></p><p id="amb-more-t"></p></div>
           </div>
@@ -7833,5 +7871,71 @@ html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figur
 .kp-help-modal{margin:16px 0 0}
 html[data-theme=dark] .kp-help{background:rgba(255,255,255,.05);border-color:var(--n-line,#323B53);color:var(--ink,#E8ECF8)}
 </style>
+<script id="live-js">(function(){
+  var EP = window.SAKU_ENDPOINT, card = document.getElementById("liveCard");
+  if (!EP || !card) return;
+  var KIRIM_NAMA = false;      // true = ikut kirim nama panggilan ranking (rk-nama) supaya muncul sebagai "sedang online"
+  var JEDA = 60000;            // heartbeat tiap ~60 detik (server menganggap online < 150 detik)
+  var LABEL = { belajar: "Belajar", tryout: "Tryout", progres: "Progres", lain: "Lainnya" };
+  var $ = function (i) { return document.getElementById(i); };
+  var raw = function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+
+  function dev() {
+    var d = raw("rk-dev");
+    if (/^[a-z0-9]{8,40}$/i.test(d)) return d;
+    var a = "abcdefghijklmnopqrstuvwxyz0123456789"; d = "";
+    for (var i = 0; i < 20; i++) d += a.charAt(Math.floor(Math.random() * a.length));
+    try { localStorage.setItem("rk-dev", d); } catch (e) {}
+    return d;
+  }
+  var DEV = dev();
+
+  function hal() {
+    var v = document.querySelector(".view.is-active"), id = v && v.id ? v.id.replace("view-", "") : "lain";
+    return LABEL[id] ? id : "lain";
+  }
+  function body(pergi) {
+    var b = { a: "hadir", dev: DEV, hal: hal() };
+    if (pergi) b.pergi = true;
+    if (KIRIM_NAMA) {
+      var n = raw("rk-nama").replace(/[\u0000-\u001f<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 20);
+      if (n.length >= 2) b.nama = n;
+    }
+    return JSON.stringify(b);
+  }
+  var fmt = function (n) { return String(Math.max(0, Math.round(+n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+
+  function tampil(j) {
+    if (!j || !j.ok) return;
+    $("lvOn").textContent = fmt(Math.max(1, j.online || 0));   // kamu sendiri pasti online
+    $("lvHari").textContent = fmt(Math.max(1, j.hariIni || 0));
+    $("lvTotal").textContent = fmt(Math.max(1, j.total || 0));
+    var per = j.per || {}, ks = Object.keys(per).sort(function (x, y) { return per[y] - per[x]; }), box = $("lvPer");
+    box.textContent = "";
+    ks.forEach(function (k) {
+      var sp = document.createElement("span"), b = document.createElement("b");
+      b.textContent = fmt(per[k]);
+      sp.appendChild(document.createTextNode((LABEL[k] || LABEL.lain) + " "));
+      sp.appendChild(b);
+      box.appendChild(sp);
+    });
+    card.hidden = false;
+  }
+
+  function kirim() {
+    if (document.hidden) return Promise.resolve();
+    return fetch(EP, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body(false) })
+      .then(function (r) { return r.json(); })
+      .then(tampil)
+      .catch(function () {});   // offline / server sibuk: kartu tetap seperti terakhir (atau tersembunyi)
+  }
+  function loop() { kirim().then(function () { setTimeout(loop, JEDA + Math.random() * 8000); }); }
+
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) kirim(); });
+  window.addEventListener("pagehide", function () {
+    try { navigator.sendBeacon(EP, new Blob([body(true)], { type: "text/plain" })); } catch (e) {}
+  });
+  setTimeout(loop, 1500);
+})();</script>
 </body>
 </html>
