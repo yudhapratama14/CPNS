@@ -3916,6 +3916,13 @@ html[data-theme=dark] body .live-card{color:#94A3B8}
 html[data-theme=dark] .live-card b{color:#E8EEF8}
 @media (prefers-reduced-motion:reduce){.lv-dot{animation:none}}
 </style>
+<style id="tali-css">
+html body section#kopiThanks#kopiThanks.kopi-thanks::after{
+  top:calc(-1 * var(--tali,30px) - 2px);
+  height:calc(var(--tali,30px) + 9px);
+  background-size:8px 8px,8px 8px,4px 100%,8px 8px,8px 8px,4px 100%;
+  background-position:calc(12% - 4px) 0,calc(12% - 4px) 100%,calc(12% - 2px) 0,calc(88% - 4px) 0,calc(88% - 4px) 100%,calc(88% - 2px) 0}
+</style>
 </head>
 
 <body>
@@ -7911,6 +7918,21 @@ html[data-theme=dark] .kp-help{background:rgba(255,255,255,.05);border-color:var
     try { navigator.sendBeacon(EP, new Blob([body(true)], { type: "text/plain" })); } catch (e) {}
   });
   setTimeout(loop, 1500);
+})();</script>
+<script id="tali-js">(function(){
+  function run(){
+    var t=document.getElementById("kopiThanks");
+    if(!t||t.offsetParent===null)return;
+    var p=t.previousElementSibling;
+    while(p&&p.offsetParent===null)p=p.previousElementSibling;   // lewati elemen tersembunyi
+    if(!p)return;
+    var g=Math.round(t.getBoundingClientRect().top-p.getBoundingClientRect().bottom);
+    if(g>=0&&g<=120)t.style.setProperty("--tali",g+"px");
+  }
+  setInterval(function(){if(!document.hidden)run()},2000);   // kartu dirender ulang oleh skrip lain, jadi dicek berkala
+  window.addEventListener("resize",run);
+  window.addEventListener("load",function(){setTimeout(run,300)});
+  setTimeout(run,800);
 })();</script>
 </body>
 </html>
