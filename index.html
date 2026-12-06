@@ -3904,30 +3904,16 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .opt .ot svg.fg.fgx{width:92px;height:92px}
 .fq-o button svg.fgx{width:100%;max-width:88px}</style>
 <style id="live-css">
-html body .live-card{max-width:520px;margin:22px auto 0;padding:12px 14px;border:1px solid #E3E8EF;border-radius:18px;background:#fff;text-align:left;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+html body .live-end{display:block;padding:4px 0 88px}
+html body #dboHome.dbo-end{padding-bottom:0;margin-bottom:0}
+html body .live-card{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 8px;margin:0 auto;padding:0;border:0;background:none;box-shadow:none;font-size:calc(12px * var(--fs,1));font-weight:600;line-height:1.5;color:#64748B;text-align:center}
 html body .live-card[hidden]{display:none}
-.lv-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px}
-.lv-cell{min-width:0;padding:2px 4px}
-.lv-cell+.lv-cell{border-left:1px solid #EEF1F5;padding-left:12px}
-.lv-cell b{display:block;font-size:calc(22px * var(--fs,1));font-weight:800;line-height:1.1;color:#12294D;font-variant-numeric:tabular-nums}
-.lv-cell small{display:block;margin-top:4px;font-size:calc(12px * var(--fs,1));font-weight:600;line-height:1.3;color:#64748B}
-.lv-cell.lv-on b{color:#14804F}
-.lv-cell.lv-on small{display:flex;align-items:center;gap:6px}
-.lv-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1FA971;box-shadow:0 0 0 0 rgba(31,169,113,.5);animation:lvPulse 2s infinite}
-@keyframes lvPulse{70%{box-shadow:0 0 0 7px rgba(31,169,113,0)}100%{box-shadow:0 0 0 0 rgba(31,169,113,0)}}
-.lv-per{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed #E3E8EF}
-.lv-per:empty{display:none}
-.lv-per span{padding:3px 10px;border-radius:99px;background:#F1F5F9;color:#334155;font-size:calc(12px * var(--fs,1));font-weight:700}
-.lv-per span b{color:#12294D;font-weight:800}
-html[data-theme=dark] body .live-card{background:#171C26;border-color:rgba(255,255,255,.1);box-shadow:none}
-html[data-theme=dark] .lv-cell+.lv-cell{border-left-color:rgba(255,255,255,.08)}
-html[data-theme=dark] .lv-cell b{color:#E8EEF8}
-html[data-theme=dark] .lv-cell.lv-on b{color:#4ADE9A}
-html[data-theme=dark] .lv-cell small{color:#94A3B8}
-html[data-theme=dark] .lv-per{border-top-color:rgba(255,255,255,.1)}
-html[data-theme=dark] .lv-per span{background:rgba(255,255,255,.07);color:#CBD5E1}
-html[data-theme=dark] .lv-per span b{color:#E8EEF8}
-@media (max-width:380px){.lv-cell b{font-size:calc(19px * var(--fs,1))}.lv-cell+.lv-cell{padding-left:8px}}
+.live-card b{color:#12294D;font-weight:800;font-variant-numeric:tabular-nums}
+.live-card .lv-sep{opacity:.45}
+.lv-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#1FA971;box-shadow:0 0 0 0 rgba(31,169,113,.5);animation:lvPulse 2s infinite}
+@keyframes lvPulse{70%{box-shadow:0 0 0 6px rgba(31,169,113,0)}100%{box-shadow:0 0 0 0 rgba(31,169,113,0)}}
+html[data-theme=dark] body .live-card{color:#94A3B8}
+html[data-theme=dark] .live-card b{color:#E8EEF8}
 @media (prefers-reduced-motion:reduce){.lv-dot{animation:none}}
 </style>
 </head>
@@ -4056,15 +4042,8 @@ html[data-theme=dark] .lv-per span b{color:#E8EEF8}
             <h3 class="sec" id="secMateri">Semua materi</h3><button type="button" class="f-reset" id="fReset" hidden>Tampilkan semua materi</button>
             <button class="fab" id="fab" aria-label="Lanjutkan belajar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button>
             <div id="groups"></div>
-            <div class="live-card" id="liveCard" role="status" aria-live="off" hidden>
-              <div class="lv-grid">
-                <div class="lv-cell lv-on"><b id="lvOn">1</b><small><i class="lv-dot" aria-hidden="true"></i>online sekarang</small></div>
-                <div class="lv-cell"><b id="lvHari">0</b><small>pengunjung hari ini</small></div>
-                <div class="lv-cell"><b id="lvTotal">0</b><small>total pengunjung</small></div>
-              </div>
-              <div class="lv-per" id="lvPer"></div>
-            </div>
             <div class="dbo-end" id="dboHome"><button type="button" class="dbo-btn" id="dboBtn" aria-haspopup="dialog" aria-controls="dboModal"><span class="dbo-ic" aria-hidden="true"><b>YP</b></span><span class="dbo-tx"><em>Dibuat oleh</em><b>Muhammad Yudha Pratama</b><small>CPNS Pemprov DKI Jakarta 2024. Kenalan yuk!</small></span><span class="dbo-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button></div>
+            <div class="live-end"><div class="live-card" id="liveCard" role="status" aria-live="off" hidden><i class="lv-dot" aria-hidden="true"></i><span><b id="lvOn">1</b> online</span><span class="lv-sep" aria-hidden="true">·</span><span><b id="lvHari">1</b> hari ini</span><span class="lv-sep" aria-hidden="true">·</span><span><b id="lvTotal">1</b> total</span></div></div>
             <div id="ambSrc" hidden aria-hidden="true" style="display:none"><span data-amb="twk">65</span><span data-amb="tiu">80</span><span data-amb="tkp">166</span><span id="amb-ref"></span><p id="amb-hint"></p><p id="amb-more-t"></p></div>
           </div>
 
@@ -7910,15 +7889,11 @@ html[data-theme=dark] .kp-help{background:rgba(255,255,255,.05);border-color:var
     $("lvOn").textContent = fmt(Math.max(1, j.online || 0));   // kamu sendiri pasti online
     $("lvHari").textContent = fmt(Math.max(1, j.hariIni || 0));
     $("lvTotal").textContent = fmt(Math.max(1, j.total || 0));
-    var per = j.per || {}, ks = Object.keys(per).sort(function (x, y) { return per[y] - per[x]; }), box = $("lvPer");
-    box.textContent = "";
-    ks.forEach(function (k) {
-      var sp = document.createElement("span"), b = document.createElement("b");
-      b.textContent = fmt(per[k]);
-      sp.appendChild(document.createTextNode((LABEL[k] || LABEL.lain) + " "));
-      sp.appendChild(b);
-      box.appendChild(sp);
+    var per = j.per || {}, t = [];
+    Object.keys(per).sort(function (x, y) { return per[y] - per[x]; }).forEach(function (k) {
+      t.push((LABEL[k] || LABEL.lain) + " " + fmt(per[k]));
     });
+    card.title = t.length ? "Sedang online: " + t.join(", ") : "";
     card.hidden = false;
   }
 
