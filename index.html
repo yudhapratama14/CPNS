@@ -3823,7 +3823,7 @@ html:not([data-theme=dark]) body #tiles.tiles .tile:nth-child(3){animation-delay
 
 
 
-<script id="saku-config">window.sakuSetText=function(el,t){var n=el.firstChild;if(n&&n.nodeType===3&&n===el.lastChild){if(n.nodeValue!==t)n.nodeValue=t}else el.textContent=t};window.SAKU_ENDPOINT="https://script.google.com/macros/s/AKfycbwzNnG3a8mPyyX_jZd_RKfVxwBKtXMFtZTlVpZWtYGQ3Hr5-emq1d8_zLVfeUt-d5Grkw/exec";</script>
+<script id="saku-config">window.sakuSetText=function(el,t){var n=el.firstChild;if(n&&n.nodeType===3&&n===el.lastChild){if(n.nodeValue!==t)n.nodeValue=t}else el.textContent=t};window.SAKU_ENDPOINT="https://script.google.com/macros/s/AKfycbz4YpVXApGURiq_jaob9zp5QPMrMUJ_L_tUqE_7ZnqJkV9ENoNjzjDWSjK4vlPo83ryqA/exec";</script>
 <script id="theme-init">(function(){try{var m=localStorage.getItem("saku-theme");if(m!=="dark"&&m!=="auto")m="light";var d=m==="dark"||m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");r.setAttribute("data-theme-pref",m);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",d?"#060914":"#102C52")}catch(e){}})();</script>
 <script id="fs-init">(function(){var K="skd-fs",L=[.9,1,1.1,1.2,1.3,1.4],R=document.documentElement;function get(){try{var v=parseFloat(localStorage.getItem(K));return L.indexOf(v)>-1?v:1}catch(e){return 1}}function apply(v){R.style.setProperty("--fs",String(v));R.setAttribute("data-fs",String(v))}window.__skdFs={levels:L,get,set:function(v){try{localStorage.setItem(K,String(v))}catch(e){}apply(v);window.__fsT=Date.now();try{window.dispatchEvent(new CustomEvent("skd-fs",{detail:v}))}catch(e){}},step:function(d){var i=Math.max(0,Math.min(L.length-1,L.indexOf(get())+d));this.set(L[i]);return L[i]}};apply(get())})();</script>
 <script id="rm-init">(function(){var mq=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");if(!mq)return;function fix(o){if(mq.matches&&o&&typeof o==="object"&&o.behavior==="smooth"){var c={};for(var k in o)c[k]=o[k];c.behavior="auto";return c}return o}["scrollTo","scroll","scrollBy"].forEach(function(n){var f=window[n];if(typeof f!=="function")return;window[n]=function(a){return typeof a==="object"&&a!==null?f.call(window,fix(a)):f.apply(window,arguments)}});["scrollIntoView","scrollTo","scroll","scrollBy"].forEach(function(n){var f=Element.prototype[n];if(typeof f!=="function")return;Element.prototype[n]=function(a){return typeof a==="object"&&a!==null?f.call(this,fix(a)):f.apply(this,arguments)}});var mo=null,t=0;function strip(){t=0;if(!mq.matches)return;document.querySelectorAll("svg animate,svg animateTransform,svg animateMotion,svg set").forEach(function(a){a.remove()})}function watch(){if(mo||!document.body)return;mo=new MutationObserver(function(){if(!t)t=setTimeout(strip,120)});mo.observe(document.body,{childList:true,subtree:true});strip()}function unwatch(){if(mo){mo.disconnect();mo=null}}function sync(){mq.matches?watch():unwatch()}if(mq.addEventListener)mq.addEventListener("change",sync);else if(mq.addListener)mq.addListener(sync);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sync);else sync()})();</script>
@@ -8105,5 +8105,157 @@ var D={"Grup WhatsApp kantor memuat ajakan menolak Pancasila. Tindakan Anda...":
 QZ.anti.forEach(function(x){var m=D[x.q];if(!m)return;
 var h=x.o.map(function(o,i){var v=m[o];return v?'<div class="ln"><b>'+"ABCDE"[i]+'.</b> '+(v[0]===5?'<span class="ok">skor 5</span>':'skor '+v[0])+' · '+v[1]+'</div>':null});
 if(h.indexOf(null)<0)x.e=x.e.replace(/(Skor tiap pilihan:<\/b><\/div>)[\s\S]*?((?:<\/div>)?<div class="ln vr">)/,function(_,a,b){return a+h.join("")+b})})}catch(e){console.error(e)}})();</script>
+<!-- ===== SURVEI PRIVATE CLASS (sekali per perangkat) ===== -->
+<style id="svy-css">
+.svy-ov{position:fixed;inset:0;z-index:310;display:none;align-items:flex-end;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(20,22,28,.55)}
+.svy-ov.on{display:flex}
+.svy-box{position:relative;box-sizing:border-box;width:100%;max-width:480px;max-height:100%;overflow:auto;overscroll-behavior:contain;padding:20px 18px 18px;border:2px solid var(--line,#E3E6EB);border-radius:20px;background:var(--surface,#fff);color:var(--ink,#111418);font-family:var(--font,system-ui,sans-serif);font-size:15px;line-height:1.5;box-shadow:0 18px 48px rgba(16,24,40,.28)}
+@media (min-width:640px){.svy-ov{align-items:center}}
+.svy-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--ink-soft,#4A5058);font-size:18px;cursor:pointer}
+.svy-x:hover{background:var(--brand-soft,#E6ECF5)}
+.svy-eb{margin:0 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ora,#E69725)}
+.svy-box h3{margin:0 34px 6px 0;font-size:20px;line-height:1.25}
+.svy-lead{margin:0 0 14px;font-size:14px;color:var(--ink-soft,#4A5058)}
+.svy-q{margin:16px 0 8px;font-size:14px;font-weight:800}
+.svy-q small{display:block;font-weight:500;color:var(--ink-soft,#4A5058)}
+.svy-opts{display:flex;flex-wrap:wrap;gap:8px}
+.svy-opts button{min-height:40px;padding:0 14px;border:1.5px solid var(--line,#E3E6EB);border-radius:999px;background:var(--surface,#fff);color:var(--ink,#111418);font:700 14px/1 var(--font,system-ui,sans-serif);cursor:pointer;transition:border-color .15s,background .15s}
+.svy-opts button:hover{border-color:var(--brand,#102C52)}
+.svy-opts button[aria-pressed=true]{border-color:var(--brand,#102C52);background:var(--brand,#102C52);color:#fff}
+html[data-theme=dark] .svy-opts button[aria-pressed=true]{color:#06101F}
+.svy-box textarea{box-sizing:border-box;width:100%;min-height:72px;padding:10px 12px;border:1.5px solid var(--line,#E3E6EB);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#111418);font:inherit;resize:vertical}
+.svy-cnt{display:block;text-align:right;font-size:12px;color:var(--ink-soft,#4A5058)}
+.svy-err{min-height:20px;margin:10px 0 0;font-size:13px;font-weight:700;color:var(--bad,#C9333A)}
+.svy-go{width:100%;min-height:48px;margin-top:6px;border:0;border-radius:12px;background:var(--brand,#102C52);color:#fff;font:800 15px/1 var(--font,system-ui,sans-serif);cursor:pointer}
+html[data-theme=dark] .svy-go{color:#06101F}
+.svy-go:disabled{opacity:.6;cursor:wait}
+.svy-skip{display:block;width:100%;min-height:40px;margin-top:6px;border:0;background:transparent;color:var(--ink-soft,#4A5058);font:600 13px/1 var(--font,system-ui,sans-serif);cursor:pointer}
+.svy-thx{text-align:center;padding:10px 0 2px}
+.svy-thx b{font-size:32px;display:block}
+.svy-note{margin:12px 0 0;font-size:12px;color:var(--ink-soft,#4A5058)}
+</style>
+<script id="svy-js">(function(){
+"use strict";
+var EP=window.SAKU_ENDPOINT,KEY="svy-priv-v1",TUNDA=30000;
+var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var UJI=/[?&]survei=1\b/.test(location.search);   // ?survei=1 => cuma pratinjau, tidak disimpan & tidak mengunci
+
+var PERLU=[["ya","Perlu banget"],["mungkin","Mungkin, lihat dulu"],["tidak","Nggak perlu"]];
+var FORMAT=[["privat","Privat 1 lawan 1"],["grup","Kelas kecil 3–8 orang"],["besar","Kelas online besar"]];
+var SESI=[["<50rb","< Rp50rb"],["50-100rb","Rp50–100rb"],["100-150rb","Rp100–150rb"],["150-250rb","Rp150–250rb"],[">250rb","> Rp250rb"]];
+var KELAS=[["<300rb","< Rp300rb"],["300-600rb","Rp300–600rb"],["600rb-1jt","Rp600rb–1jt"],["1-2jt","Rp1–2jt"],[">2jt","> Rp2jt"]];
+var FOKUS=[["twk","TWK"],["tiu","TIU"],["tkp","TKP"],["strategi","Strategi & waktu"]];
+
+var st,ov,box;
+
+function dev(){var d=ls.get("rk-dev");if(!d||!/^[a-z0-9]{8,40}$/i.test(d)){d=Array.from({length:20},function(){return"abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random()*36)]}).join("");ls.set("rk-dev",d)}return d}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function grup(nama,arr,multi){return'<div class="svy-opts" data-g="'+nama+'" data-m="'+(multi?1:0)+'" role="group">'+arr.map(function(o){return'<button type="button" data-v="'+esc(o[0])+'" aria-pressed="false">'+esc(o[1])+'</button>'}).join("")+'</div>'}
+
+function html(){
+return'<button type="button" class="svy-x" aria-label="Tutup">✕</button>'+
+'<p class="svy-eb">Survei singkat · 1 menit</p>'+
+'<h3 id="svy-jdl">Perlu kelas private SKD nggak?</h3>'+
+'<p class="svy-lead">Ada kenalan gue, alumni Master Teacher Ruangguru dan pengajar dari lingkungan Dinas Pendidikan, yang lagi nimbang buka kelas SKD. Biar harganya nggak ngasal, gue tanya dulu ke lo. Nggak ada kewajiban beli apa pun.</p>'+
+'<p class="svy-q">Menurut lo, perlu nggak ikut kelas private / bimbingan?</p>'+grup("perlu",PERLU,false)+
+'<div id="svy-detail" hidden>'+
+'<p class="svy-q">Format yang lo mau <small>Boleh pilih lebih dari satu</small></p>'+grup("format",FORMAT,true)+
+'<p class="svy-q">Wajarnya berapa per pertemuan? <small>Sekitar 90 menit, sistem bayar per sesi</small></p>'+grup("sesi",SESI,false)+
+'<p class="svy-q">Atau berapa per kelas / paket program? <small>Misal paket sekitar 8 pertemuan sampai tryout</small></p>'+grup("kelas",KELAS,false)+
+'<p class="svy-q">Fokus materi <small>Boleh lebih dari satu</small></p>'+grup("fokus",FOKUS,true)+
+'</div>'+
+'<p class="svy-q" id="svy-cl">Catatan (opsional)</p>'+
+'<textarea id="svy-ct" maxlength="200" placeholder="Misal: lebih nyaman malam hari, atau tentang harga dan jadwal"></textarea><span class="svy-cnt" id="svy-n">0/200</span>'+
+'<input type="text" id="svy-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">'+
+'<p class="svy-err" id="svy-err" role="alert"></p>'+
+'<button type="button" class="svy-go">Kirim jawaban</button>'+
+'<button type="button" class="svy-skip">Nggak sekarang</button>'+
+'<p class="svy-note">Anonim, cuma ngitung angka. Muncul sekali aja di perangkat ini.</p>'}
+
+function bangun(){
+ov=document.createElement("div");ov.className="svy-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-labelledby","svy-jdl");
+box=document.createElement("div");box.className="svy-box";box.innerHTML=html();ov.appendChild(box);document.body.appendChild(ov);
+ov.addEventListener("click",function(e){
+ if(e.target===ov)return tutup();
+ var b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("svy-x")||b.classList.contains("svy-skip")||b.classList.contains("svy-ok"))return tutup();
+ if(b.classList.contains("svy-go"))return kirim(b);
+ var g=b.parentNode;if(!g||!g.dataset||!g.dataset.g)return;
+ var n=g.dataset.g,v=b.dataset.v;
+ if(g.dataset.m==="1"){var a=st[n],i=a.indexOf(v);if(i>-1)a.splice(i,1);else a.push(v);b.setAttribute("aria-pressed",String(i<0))}
+ else{
+  var sama=st[n]===v;st[n]=sama?"":v;
+  g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(!sama&&x===b))});
+  if(n==="perlu")lihat();
+ }
+});
+ov.addEventListener("input",function(e){if(e.target.id==="svy-ct"){var c=box.querySelector("#svy-n");if(c)c.textContent=e.target.value.length+"/200"}});
+}
+function lihat(){
+ var d=box.querySelector("#svy-detail"),l=box.querySelector("#svy-cl");
+ d.hidden=!(st.perlu==="ya"||st.perlu==="mungkin");
+ l.textContent=st.perlu==="tidak"?"Kenapa nggak perlu? (opsional)":"Catatan (opsional)";
+}
+function esKey(e){if(e.key==="Escape"&&ov&&ov.classList.contains("on"))tutup()}
+
+function buka(){
+ st={perlu:"",format:[],sesi:"",kelas:"",fokus:[]};
+ if(!ov)bangun();
+ ov.classList.add("on");document.body.style.overflow="hidden";
+ if(!UJI)ls.set(KEY,"seen");   // sekali muncul saja, walau ditutup tanpa menjawab
+ document.addEventListener("keydown",esKey);
+ var x=box.querySelector(".svy-x");if(x)x.focus();
+}
+function tutup(){
+ if(!ov)return;
+ ov.classList.remove("on");document.body.style.overflow="";
+ document.removeEventListener("keydown",esKey);
+}
+
+function kirim(btn){
+ var err=box.querySelector("#svy-err");err.textContent="";
+ if(!st.perlu){err.textContent="Pilih dulu salah satu jawaban di atas.";return}
+ var ada=st.perlu!=="tidak";
+ if(ada&&!st.sesi&&!st.kelas){err.textContent="Isi minimal salah satu: harga per pertemuan atau per kelas.";return}
+ var body={a:"survey",dev:dev(),web:box.querySelector("#svy-hp").value,uji:UJI,
+  perlu:st.perlu,format:ada?st.format:[],sesi:ada?st.sesi:"",kelas:ada?st.kelas:"",fokus:ada?st.fokus:[],
+  catatan:box.querySelector("#svy-ct").value.trim()};
+ btn.disabled=true;btn.textContent="Mengirim...";
+ var ac=typeof AbortController==="function"?new AbortController:null,t=setTimeout(function(){try{ac&&ac.abort()}catch(_){}},30000);
+ fetch(EP,{method:"POST",signal:ac?ac.signal:undefined,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
+ .then(function(r){return r.json()})
+ .then(function(j){
+  if(!j||!j.ok)throw new Error((j&&j.err)||"Gagal mengirim");
+  if(!UJI)ls.set(KEY,"done");
+  box.innerHTML='<button type="button" class="svy-x" aria-label="Tutup">✕</button><div class="svy-thx"><b aria-hidden="true">🙌</b><h3 id="svy-jdl" style="margin:8px 0 6px">Makasih, jawaban lo masuk!</h3><p class="svy-lead">Hasilnya bakal dipakai buat nentuin harga dan format kelas yang paling masuk akal.</p><button type="button" class="svy-go svy-ok">Lanjut belajar</button></div>';
+ })
+ .catch(function(x){
+  err.textContent=(x&&x.name==="AbortError")?"Server kelamaan merespons. Coba lagi ya.":"Gagal mengirim, cek koneksi lalu coba lagi.";
+  btn.disabled=false;btn.textContent="Kirim jawaban";
+ })
+ .then(function(){clearTimeout(t)});
+}
+
+// Jangan muncul kalau: sudah pernah, endpoint belum diisi, ada modal lain, atau tryout sedang berjalan.
+function boleh(){
+ if(!UJI&&ls.get(KEY))return false;
+ if(!EP||EP.indexOf("GANTI_DENGAN")>-1)return false;
+ if(document.hidden)return false;
+ if(document.querySelector(".kp-ov.is-open,.kwm,.kp-st,.svy-ov.on"))return false;
+ if(document.body.style.overflow==="hidden")return false;
+ var tm=document.querySelector(".ar-timer");if(tm&&tm.offsetParent!==null)return false;
+ return true;
+}
+function jadwal(n,tunda){
+ setTimeout(function(){
+  if(!UJI&&ls.get(KEY))return;
+  if(boleh())buka();
+  else if(n<40)jadwal(n+1,15000);
+ },tunda);
+}
+window.sakuSurveiPrivat={buka:function(){if(!ov||!ov.classList.contains("on"))buka()}};
+jadwal(0,UJI?1500:TUNDA);
+})();</script>
+<!-- ===== /SURVEI PRIVATE CLASS ===== -->
 </body>
 </html>
