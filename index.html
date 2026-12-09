@@ -8125,5 +8125,18 @@ html[data-theme=dark] body .kp-ov.is-open .kp-box .kp-nom3 .kt-r i.kt-lead .kl-i
 html[data-theme=dark] body .kp-ov.is-open .kp-box .kp-nom3 .kt-r i.kt-lead::after{background:linear-gradient(105deg,transparent 36%,rgba(255,236,170,.35) 50%,transparent 64%);background-size:280% 100%}
 @media (prefers-reduced-motion:reduce){html body .kp-ov.is-open .kp-box .kp-nom3 .kt-r i.kt-lead::after{animation:none}}
 </style>
+<script id="deret-dedupe-js">(function(){try{
+if(typeof QZ==="undefined"||!Array.isArray(QZ.deret))return;
+var txt=function(h){var d=document.createElement("div");d.innerHTML=String(h||"");return(d.textContent||"").replace(/\s+/g," ").trim()};
+var seq=function(q){var t=txt(q).replace(/^Tentukan (angka|huruf) berikutnya:\s*/i,"");var i=t.indexOf("...");if(i<0)return null;var p=t.slice(0,i).split(",").map(function(s){return s.trim()}).filter(Boolean);return p.length>=3&&p.length<=14&&p.join("").length<60?p:null};
+var run=function(a,b){var m=0;for(var i=0;i<a.length;i++)for(var j=0;j<b.length;j++){var k=0;while(i+k<a.length&&j+k<b.length&&a[i+k]===b[j+k])k++;if(k>m)m=k}return m};
+var info=QZ.deret.map(function(x){return{s:seq(x&&x.q),t:txt(x&&x.q)}});
+var keep=[],kInfo=[];
+QZ.deret.forEach(function(x,i){var n=info[i],dup=false;
+for(var j=0;j<kInfo.length&&!dup;j++){var o=kInfo[j];
+if(n.s&&o.s){var r=run(n.s,o.s),m=Math.min(n.s.length,o.s.length);dup=r>=Math.min(5,m)&&r>=.8*m}else dup=n.t===o.t}
+if(!dup){keep.push(x);kInfo.push(n)}});
+if(keep.length<QZ.deret.length){QZ.deret.length=0;keep.forEach(function(x){QZ.deret.push(x)})}
+}catch(e){console.error("deret-dedupe",e)}})();</script>
 </body>
 </html>
