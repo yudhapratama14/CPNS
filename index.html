@@ -7241,13 +7241,13 @@ function words(n){return(n.textContent||"").split(/\s+/).length}
 function stat(l){var all=[].slice.call(l.querySelectorAll("details.mc")),w=0,n=0;all.forEach(function(d){w+=words(d);if(d.classList.contains("is-read"))n++});return{t:all.length,n:n,m:Math.max(1,Math.round(w/180))}}
 function hero(){var l=L();if(!l||l.hidden)return;var h2=l.querySelector(":scope>h2");if(!h2)return;var old=l.querySelector(":scope>.lh-hero");
  var st=stat(l);if(!old){if(st.t<1)return;old=document.createElement("div");old.className="lh-hero";
-  old.innerHTML='<div class="lh-meta"><span class="lh-t"></span><i></i><span class="lh-n"></span></div><button type="button" class="btn lh-go"></button>';
+  old.innerHTML='<div class="lh-meta"><span class="lh-t"></span><i></i><span class="lh-n"></span></div><button type="button" class="lh-go"></button><div class="lh-bar" aria-hidden="true"><b></b></div>';
   h2.insertAdjacentElement("afterend",old);l.classList.add("lh-on");
   var g=l.querySelector(":scope>.goal");if(g){var d=document.createElement("details");d.className="lh-goal";d.innerHTML="<summary>Tujuan materi</summary>";var gm=l.querySelector(":scope>.gl-more");d.appendChild(g);if(gm)d.appendChild(gm);old.appendChild(d)}
   old.querySelector(".lh-go").addEventListener("click",go)}
  var et=old.querySelector(".lh-t"),en=old.querySelector(".lh-n"),t1="\u00b1"+st.m+" mnt baca",t2=st.n+"/"+st.t+" bagian";
  if(et.textContent!==t1)et.textContent=t1;if(en.textContent!==t2)en.textContent=t2;
- var b=old.querySelector(".lh-go"),tx=st.n===0?"Mulai baca":st.n>=st.t?"Baca ulang dari awal":"Lanjut baca dari sini";if(b.textContent!==tx)b.textContent=tx}
+ var b=old.querySelector(".lh-go"),tx=st.n>=st.t?"Baca ulang":"Lanjutkan \u2192";if(b.textContent!==tx)b.textContent=tx;b.hidden=st.n===0;var br=old.querySelector(".lh-bar b"),w=(st.t?Math.round(st.n/st.t*100):0)+"%";if(br&&br.style.width!==w)br.style.width=w}
 function go(){var l=L();if(!l)return;var tab=l.querySelector(".tabs2 button");if(tab&&!tab.classList.contains("is-active"))tab.click();
  var all=[].slice.call(l.querySelectorAll("details.mc"));if(!all.length)return;var d=all.filter(function(x){return!x.classList.contains("is-read")})[0]||all[0];
  var g=d.closest(".sgrp");if(g&&g.hidden){var gs=[].slice.call(l.querySelectorAll(".sgrp")),c=l.querySelectorAll(".sbt button")[gs.indexOf(g)];if(c)c.click()}
@@ -8273,5 +8273,20 @@ function note(){var l=window.__les;if(!L||!l||L.hidden)return;var o=document.get
 if(L)new MutationObserver(note).observe(L,{childList:true});
 addEventListener("focus",bar);addEventListener("skd-radar",bar);addEventListener("skd-pd-change",bar);setTimeout(function(){bar();note()},900);
 })();</script>
+<style id="lh2-css">
+#lesson.lh-on>h2{margin:8px 0 12px;font-size:clamp(28px,5vw,38px);letter-spacing:-.02em;line-height:1.15}
+#lesson .lh-hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;max-width:760px;margin:0 0 16px;padding:16px 18px;border:1px solid #8884;border-radius:18px;text-align:left}
+#lesson .lh-hero .lh-meta{margin:0;grid-column:1;grid-row:1}
+#lesson .lh-hero .lh-go{grid-column:2;grid-row:1;width:auto;margin:0;padding:8px 14px;border:0;border-radius:99px;background:#102C52;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#lesson .lh-hero .lh-go[hidden]{display:none}
+#lesson .lh-bar{grid-column:1/-1;grid-row:2;height:6px;border-radius:99px;background:#8883;overflow:hidden}
+#lesson .lh-bar b{display:block;height:100%;border-radius:99px;background:#2E9E5B;transition:width .3s}
+#lesson .lh-goal{grid-column:1/-1;margin:2px 0 0;padding:10px 0 0;border-top:1px solid #8883}
+#lesson .lh-goal summary{display:flex;justify-content:space-between;align-items:center;min-height:32px;padding:0;background:none!important;font-weight:700;font-size:14px;cursor:pointer}
+#lesson .lh-goal .goal{margin:6px 0 0;padding:0;border:0;background:none;font-size:15px;line-height:1.65;max-width:68ch}
+#lesson.lh-on>.tabs2{max-width:760px;gap:4px;padding:4px;border:0;border-radius:14px;background:#8882;box-shadow:none}
+#lesson.lh-on>.tabs2 button{border:0;border-radius:11px;box-shadow:none;background:transparent}
+#lesson.lh-on>.tabs2 button.is-active{background:#102C52;color:#fff}
+</style>
 </body>
 </html>
