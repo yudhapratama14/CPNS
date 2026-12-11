@@ -8958,6 +8958,155 @@ var d19=wrap('figan-d19',510,'Stikmen berbendera menunjukkan rotasi, refleksi, p
 Object.keys(MATERI).forEach(function(key){var v=MATERI[key];if(typeof v!=="string")return;var H="<h4>Perluasan: jenis perubahan yang umum",i=v.indexOf(H);if(i<0)return;var j=v.indexOf("<h4",i+H.length);if(j<0)j=v.length;MATERI[key]=v.slice(0,j)+d19+v.slice(j)});
 }catch(e){console.error(e)}})();
 </script>
+<script id="coret-svg-sisa">(function(){try{
+if(typeof MATERI==="undefined"||MATERI.__sisa)return;MATERI.__sisa=1;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function man(x,y,l,r,sad,c){var s=y-31,h=y-45;return (c?box('M'+(x-7)+' '+(y-34)+'h14v18h-14z',c):'')+'<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+function ins(k,h,html){var v=MATERI[k];if(typeof v!=="string")return;var i=v.indexOf(h);MATERI[k]=i<0?v+html:v.slice(0,i)+html+v.slice(i)}
+var R='#E5484D',G='#1FA971',B='#3B82F6',Y='#FFB020',g,t;
+/* 1 pancasila: perisai */
+g=box('M70 44h200v110q0 40-100 72q-100-32-100-72z',Y)+p('M70 126h200M170 44v180')+'<circle cx="170" cy="126" r="22" style="fill:#fff;fill-opacity:.9" '+S+'/>'+
+p('M112 82q12 14 24 0M104 76q-6-10 0-16M144 76q6-10 0-16')+p('M228 84v-22M212 62q16-24 32 0')+p('M112 192v-26M104 176l8-8l8 8M104 186l8-8l8 8')+'<circle cx="214" cy="170" r="6" '+N+'/><circle cx="232" cy="170" r="6" '+N+'/><circle cx="224" cy="190" r="6" '+N+'/>';
+t=tx(6,24,20,'Perisai Garuda = 5 sila','',1,'start')+tx(170,132,18,'★ 1','',1)+tx(112,104,13,'4 banteng')+tx(228,104,13,'3 beringin')+tx(116,208,13,'5 padi kapas')+tx(224,208,13,'2 rantai')+tx(170,254,16,'Urut: bintang – rantai – beringin – banteng – padi','gr',1);
+ins('pancasila','<h4>Jebakan soal Pancasila',wrap('sisa-d1',266,'Perisai Garuda dengan lima lambang sila',g,t,'Dibaca <b>mulai dari bintang tengah</b>, lalu rantai (kanan bawah), naik ke beringin (kanan atas), banteng (kiri atas), padi dan kapas (kiri bawah).'));
+/* 2 uud: pembentuk, pelaksana, penguji */
+g=box('M12 40h92v32h-92z',B)+box('M124 40h92v32h-92z',G)+box('M236 40h92v32h-92z',Y)+line('M106 56h16','#E5484D')+line('M218 56h16','#E5484D')+
+man(58,170,[-14,8],[24,-10])+p('M80 128h20v26h-20zM84 136h12M84 142h12')+man(170,170,[-14,8],[22,-14])+box('M186 118h22v14h-22z',R)+man(282,170,[-16,-14],[16,-14])+p('M258 106h48M282 106v-14')+p('M262 106l-6 14h12zM302 106l-6 14h12z');
+t=tx(6,24,20,'Siapa berbuat apa?','',1,'start')+tx(58,61,15,'DPR','',1)+tx(170,61,15,'Presiden','',1)+tx(282,61,15,'MA dan MK','',1)+tx(58,204,15,'membentuk UU','',1)+tx(170,204,15,'menjalankan UU','',1)+tx(282,204,15,'menguji','',1)+tx(58,224,13,'legislatif','sm')+tx(170,224,13,'eksekutif (PP)','sm')+tx(282,224,13,'yudikatif','sm')+tx(170,252,16,'MK: UU → UUD   |   MA: di bawah UU → UU','rd',1);
+ins('uud','<h4>Pasal 33',wrap('sisa-d2',268,'Stikmen membedakan DPR pembentuk undang-undang, Presiden pelaksana, MA dan MK penguji',g,t,'Soal kasus lembaga: tanya dulu <b>membuat, menjalankan, atau menguji</b>. Menguji UU terhadap UUD = MK.'));
+/* 3 bti: beda tetap satu */
+var cs=[R,G,B,Y];g=line('M170 30v110','#2B2F3A')+box('M170 30h54v28h-54z',R)+box('M170 58h54v14h-54z','#fff')+[[50,0],[108,1],[232,2],[290,3]].map(function(a){return man(a[0],150,[a[0]<170?18:-18,-14],[a[0]<170?24:-24,-14],0,cs[a[1]])}).join('');
+var gy='';for(var i=0;i<5;i++)gy+=man(40+i*65,250,[-13,10],[13,10],0,'#888');
+g+=gy+line('M16 196l308 66','#E5484D');
+t=tx(6,24,20,'Beda-beda, tetap satu','',1,'start')+tx(170,176,16,'warna beda, satu tujuan','gr',1)+tx(170,290,16,'dilebur sama semua = bukan Bhinneka','rd',1);
+ins('bti','<h4>Jebakan soal Bhinneka',wrap('sisa-d3',302,'Stikmen berbeda warna memegang satu bendera, dibanding stikmen yang seragam',g,t,'Bhinneka Tunggal Ika: <b>perbedaan dihargai, persatuan dijaga</b>. Menyeragamkan atau jalan sendiri-sendiri sama-sama salah.'));
+/* 4 bhs: letak kalimat utama */
+var rows=[['Deduktif','utama di awal',[0]],['Induktif','utama di akhir',[3]],['Campuran','awal dan akhir',[0,3]],['Ineratif','di tengah',[1]]];g='';t=tx(6,24,20,'Di mana kalimat utamanya?','',1,'start');
+rows.forEach(function(r,i){var y=54+i*62;g+=p('M130 '+y+'h190M130 '+(y+14)+'h190M130 '+(y+28)+'h190M130 '+(y+42)+'h190','fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".35"');r[2].forEach(function(k){g+=line('M130 '+(y+k*14)+'h190',R)+'<path d="M112 '+(y+k*14-6)+'l3 6l6 1l-5 4l1 6l-5-3l-5 3l1-6l-5-4l6-1z" fill="'+Y+'" '+S+'/>'});t+=tx(6,y+14,17,r[0],'',1,'start')+tx(6,y+34,13,r[1],'sm',0,'start')});
+ins('bhs','<h4>Simpulan paragraf',wrap('sisa-d4',304,'Empat paragraf dengan bintang di baris kalimat utama: awal, akhir, awal dan akhir, tengah',g,t,'Tebak dari <b>kalimat pertama dan terakhir</b>. Kata <i>jadi</i> atau <i>dengan demikian</i> di akhir = induktif.'));
+/* 5 induktif: tren dan peluang */
+g=p('M30 30v180h290','fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"')+p('M60 170L110 146L160 122L210 98','fill="none" stroke="#2B2F3A" stroke-width="2.4"')+[[60,170],[110,146],[160,122],[210,98]].map(function(a){return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="5" style="fill:'+G+'" '+S+'/>'}).join('')+line('M210 98L262 74','#3B82F6')+'<circle cx="262" cy="74" r="14" style="fill:#3B82F6;fill-opacity:.25;stroke-dasharray:4 4" '+S+'/>'+'<circle cx="300" cy="34" r="10" style="fill:#E5484D;fill-opacity:.25" '+S+'/>'+line('M288 22l24 24M312 22l-24 24',R);
+t=tx(6,24,20,'Tren → perkiraan','',1,'start')+tx(60,230,13,'Jan','sm')+tx(110,230,13,'Feb','sm')+tx(160,230,13,'Mar','sm')+tx(210,230,13,'Apr','sm')+tx(262,230,13,'Mei','sm')+tx(262,56,15,'sekitar','gr',1)+tx(270,100,18,'?','',1)+tx(300,64,14,'pasti','rd',1)+tx(170,262,16,'Aman: cenderung, sekitar, mungkin','gr',1)+tx(170,284,16,'Bahaya: pasti, semua, selalu, hanya','rd',1);
+ins('induktif','<h4>Jebakan penalaran induktif',wrap('sisa-d5',296,'Grafik tren naik dengan titik perkiraan sekitar dan tanda silang pada kata pasti',g,t,'Induktif itu <b>peluang, bukan kepastian</b>. Opsi dengan kata mutlak hampir selalu pengecoh.'));
+/* 6 hitung: urutan operasi */
+g=box('M6 100h80v50h80v50h80v50h88v40H6z',Y)+p('M86 100v50M166 150v50M246 200v50')+man(46,100,[-14,8],[20,-10])+p('M64 80l14 8l-4 -12');
+t=tx(6,24,20,'Urutan operasi: tangga turun','',1,'start')+tx(46,130,17,'( )','',1)+tx(126,180,15,'pangkat','',1)+tx(206,230,17,'× ÷','',1)+tx(290,280,17,'+ −','',1)+tx(46,148,13,'1','rd',1)+tx(126,198,13,'2','rd',1)+tx(206,248,13,'3','rd',1)+tx(290,298,13,'4','rd',1)+tx(170,332,15,'× ÷ sama kuat, + − sama kuat: dari kiri','gr',1);
+ins('hitung','<h4>Jebakan berhitung',wrap('sisa-d6',344,'Stikmen menuruni tangga urutan operasi: kurung, pangkat, kali bagi, tambah kurang',g,t,'Kurung dulu, pangkat, lalu kali dan bagi, terakhir tambah dan kurang. <b>Jangan menjumlah lebih dulu</b>.'));
+/* 7 banding: timbangan */
+g=p('M170 70v130M120 200h100M60 70h220')+p('M60 70v26M280 70v26')+box('M26 96q34 26 68 0z',B)+box('M246 96q34 26 68 0z',G)+man(170,60,[-10,6],[10,6]);
+t=tx(6,24,20,'Timbang P dan Q','',1,'start')+tx(60,88,18,'P','',1)+tx(280,88,18,'Q','',1)+tx(60,130,15,'P > Q','',1)+tx(170,224,15,'P = Q','',1)+tx(280,130,15,'P < Q','',1)+tx(170,250,16,'Ada huruf? uji 0,5 ; 1 ; 2','gr',1)+tx(170,272,16,'hasil beda-beda → tidak dapat ditentukan','rd',1);
+ins('banding','<h4>Jebakan perbandingan',wrap('sisa-d7',284,'Timbangan membandingkan P dan Q dengan tiga kemungkinan hasil',g,t,'Hitung kedua sisi dulu. Kalau ada variabel dan hasilnya <b>berubah-ubah</b> saat dicoba, jawabannya tidak dapat ditentukan.'));
+/* 8 cerita: senilai vs berbalik */
+g=box('M30 120h26v-30h-26zM66 120h26v-72h-26z',B)+box('M130 120h26v-24h-26zM166 120h26v-60h-26z',G)+line('M96 80h30','#E5484D')+box('M30 270h26v-30h-26zM66 270h26v-72h-26z',B)+box('M130 270h26v-72h-26zM166 270h26v-30h-26z',R)+line('M96 232h30','#E5484D')+line('M20 124h190','#2B2F3A')+line('M20 274h190','#2B2F3A');
+t=tx(6,24,20,'Senilai atau berbalik nilai?','',1,'start')+tx(268,60,15,'SENILAI','gr',1)+tx(268,82,14,'sama-sama naik','',0)+tx(268,102,14,'a ÷ b tetap','',0)+tx(268,210,15,'BERBALIK','rd',1)+tx(268,232,14,'satu naik, satu turun','',0)+tx(268,252,14,'a × b tetap','',0)+tx(60,142,12,'buku','sm')+tx(160,142,12,'tinta','sm')+tx(60,292,12,'pekerja','sm')+tx(160,292,12,'hari','sm');
+ins('cerita','<h4>Jebakan soal cerita',wrap('sisa-d8',304,'Dua pasang batang: senilai naik bersama, berbalik nilai satu naik satu turun',g,t,'Tanya dulu: kalau yang satu <b>naik</b>, yang lain ikut naik (senilai) atau turun (berbalik nilai)?'));
+/* 9 ctabel: saringan */
+g='';for(var j=0;j<5;j++)g+=box('M'+(30+j*58)+' 40h44v26h-44z',B);g+=box('M20 90h300l-100 56h-100z',Y)+box('M130 168h80l-20 36h-40z',G)+box('M120 226h100v34h-100z',G)+line('M170 70v18','#2B2F3A')+line('M170 146v20','#2B2F3A')+line('M170 204v20','#2B2F3A')+line('M148 52l20 14M168 52l-20 14',R)+line('M264 52l20 14M284 52l-20 14',R);
+t=tx(6,24,20,'Saring dulu, baru hitung','',1,'start');['A','B','C','D','E'].forEach(function(c,j){t+=tx(52+j*58,58,15,c,'',1)});t+=tx(170,108,13,'1. ketentuan (murah dicek)','',1)+tx(170,124,11,'jumlah, ukuran, batas','sm')+tx(170,192,13,'2. harga','',1)+tx(170,248,15,'termurah','gr',1)+tx(170,288,15,'opsi termurah sering gugur di ketentuan','rd',1);
+ins('ctabel','<h4>Jebakan cerita tabel',wrap('sisa-d9',300,'Saringan dua tahap: opsi disaring dengan ketentuan lalu dihitung harganya',g,t,'Ketentuan itu murah dicek, harga itu mahal dihitung. <b>Saring kasar ke halus.</b>'));
+}catch(e){console.error("coret-svg-sisa",e)}})();
+</script>
+
+<script id="coret-svg-figural">(function(){try{
+if(typeof MATERI==="undefined"||MATERI.__fig)return;MATERI.__fig=1;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function man(x,y,l,r,sad,c){var s=y-31,h=y-45;return (c?box('M'+(x-7)+' '+(y-34)+'h14v18h-14z',c):'')+'<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+function ins(k,h,html){var v=MATERI[k];if(typeof v!=="string")return;var i=v.indexOf(h);MATERI[k]=i<0?v+html:v.slice(0,i)+html+v.slice(i)}
+var R='#E5484D',G='#1FA971',B='#3B82F6',Y='#FFB020',g,t;
+function ar(x,y,a,c){return '<g transform="translate('+x+' '+y+') rotate('+a+')">'+p('M0 14V-14M-8 -6L0 -14L8 -6',c||N)+'</g>'}
+function cell(x,y,w,h,c,tt){return box('M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'z',c||'#fff')+(tt?tx(x+w/2,y+h/2+6,18,tt,'',1):'')}
+/* 1 figanalogi: 5 langkah */
+g='';var st=['Lihat A ke B','Tulis aturannya','Terapkan ke C','Coret opsi yang salah','Sisa satu = jawab'];
+st.forEach(function(s,i){var y=40+i*46;g+=box('M24 '+y+'h292v34h-292z',[B,B,G,R,Y][i]);});
+t=tx(6,24,20,'5 langkah analogi gambar','',1,'start');st.forEach(function(s,i){t+=tx(40,63+i*46,16,(i+1)+'. '+s,'',1,'start')});t+=tx(170,282,15,'aturan dari A→B dipakai persis untuk C→?','gr',1);
+g+=man(300,262,[-10,6],[12,-10]);
+ins('figanalogi','<h4>Perluasan: langkah aman',wrap('fgl-d1',296,'Lima langkah mengerjakan analogi gambar',g,t,'Tulis aturan dengan <b>kata-kata</b> dulu, baru cari di opsi. Jangan melihat opsi sebelum aturan jadi.'));
+/* 2 figmatriks: dua cara baca 3x3 */
+g='';for(var r=0;r<3;r++)for(var c=0;c<3;c++)g+=cell(70+c*62,50+r*52,54,44,(r==2&&c==2)?Y:'#fff',(r==2&&c==2)?'?':'');
+g+=line('M62 72h200','#E5484D')+p('M258 66l8 6l-8 6',N)+line('M101 40v0','#3B82F6');
+t=tx(6,24,20,'Dua cara baca 3 x 3','',1,'start')+tx(270,72,13,'baris','rd',1,'start')+tx(170,250,16,'Coba BARIS dulu; kalau buntu, coba KOLOM','gr',1)+tx(170,272,15,'aturan harus sama di semua baris / kolom','rd',1);
+ins('figmatriks','<h4>Dua cara baca',wrap('fgl-d2',284,'Matriks tiga kali tiga dibaca per baris atau per kolom',g,t,'Satu aturan yang <b>konsisten di semua baris</b> (atau semua kolom) adalah kuncinya.'));
+/* 3 figmatriks: 2x2 */
+g=cell(60,50,80,70,B,'A')+cell(150,50,80,70,B,'B')+cell(60,130,80,70,G,'C')+cell(150,130,80,70,Y,'?')+line('M144 85h0','#fff')+line('M96 124v0','#fff');
+g+=line('M148 62h0','#2B2F3A')+p('M232 85h40M268 79l8 6l-8 6',N)+p('M100 205v24',N);
+t=tx(6,24,20,'Matriks 2 x 2','',1,'start')+tx(296,72,13,'aturan','rd',1)+tx(170,250,16,'aturan A→B sama dengan C→?','gr',1)+tx(170,272,15,'cek yang mana saja: baris atau kolom','sm');
+ins('figmatriks','<h4>Contoh matriks 2x2',wrap('fgl-d3',284,'Matriks dua kali dua: A ke B sama seperti C ke tanda tanya',g,t,'Sel kosong ikut aturan <b>yang sama</b> dengan pasangan di sebelahnya.'));
+/* 4 figserial: ciri */
+g='';var cr=['bentuk','ukuran','warna','jumlah','posisi','arah'];cr.forEach(function(c,i){var x=24+(i%3)*104,y=44+Math.floor(i/3)*70;g+=box('M'+x+' '+y+'h92v46h-92z',[B,G,Y,R,B,G][i]);});
+t=tx(6,24,20,'Enam ciri, lacak satu-satu','',1,'start');cr.forEach(function(c,i){t+=tx(70+(i%3)*104,72+Math.floor(i/3)*70,16,c,'',1)});t+=tx(170,210,15,'ubah satu ciri? lacak ciri itu saja','gr',1);
+g+=man(300,222,[-10,6],[10,6]);
+ins('figserial','<h4>Enam ciri',wrap('fgl-d4',236,'Enam ciri serial gambar: bentuk, ukuran, warna, jumlah, posisi, arah',g,t,'Jangan melihat semuanya sekaligus. <b>Satu ciri, satu jalur.</b>'));
+/* 5 figserial: rotasi panah */
+g=ar(50,100,0)+ar(140,100,90)+ar(230,100,180)+ar(320,100,270);
+t=tx(6,24,20,'Putar 90° searah jarum jam','',1,'start')+tx(50,150,14,'atas','',1)+tx(140,150,14,'kanan','',1)+tx(230,150,14,'bawah','',1)+tx(320,150,14,'kiri','',1)+tx(95,106,15,'→','rd',1)+tx(185,106,15,'→','rd',1)+tx(275,106,15,'→','rd',1)+tx(170,190,16,'atas → kanan → bawah → kiri → atas','gr',1)+tx(170,212,14,'ulang tiap 4 langkah','sm');
+ins('figserial','<h4>Tabel rotasi panah',wrap('fgl-d5',224,'Panah berputar sembilan puluh derajat searah jarum jam: atas, kanan, bawah, kiri',g,t,'Kalau panah berputar <b>berlawanan</b> arah jarum jam, urutannya dibalik: atas → kiri → bawah → kanan.'));
+/* 6 figserial: siklus */
+g='<circle cx="170" cy="110" r="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 5" opacity=".5"/>';
+[[170,46,'1'],[234,110,'2'],[170,174,'3'],[106,110,'4']].forEach(function(a){g+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="17" style="fill:'+B+';fill-opacity:.28" '+S+'/>'});
+g+=p('M222 62q14 14 12 30M222 160q-14 14-30 12M118 158q-14-14-12-30M118 62q14-14 30-12');
+t=tx(6,24,20,'Rumus siklus','',1,'start')+tx(170,52,16,'1','',1)+tx(234,116,16,'2','',1)+tx(170,180,16,'3','',1)+tx(106,116,16,'4','',1)+tx(170,114,14,'siklus 4','sm')+tx(170,226,16,'langkah ke-n: bagi n dengan 4, lihat sisanya','gr',1)+tx(170,248,15,'sisa 0 = posisi 4 | contoh n = 10: sisa 2 → posisi 2','rd',1);
+ins('figserial','<h4>Rumus siklus',wrap('fgl-d6',260,'Empat posisi berputar; langkah ke-n dicari dari sisa pembagian dengan empat',g,t,'Panjang siklus 4: sisa bagi 1,2,3 = posisi itu, sisa 0 = posisi terakhir.'));
+}catch(e){console.error("coret-svg-figural",e)}})();
+</script>
+
+<script id="coret-svg-figural2">(function(){try{
+if(typeof MATERI==="undefined"||MATERI.__fig2)return;MATERI.__fig2=1;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function man(x,y,l,r,sad,c){var s=y-31,h=y-45;return (c?box('M'+(x-7)+' '+(y-34)+'h14v18h-14z',c):'')+'<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+function ins(k,h,html){var v=MATERI[k];if(typeof v!=="string")return;var i=v.indexOf(h);MATERI[k]=i<0?v+html:v.slice(0,i)+html+v.slice(i)}
+var R='#E5484D',G='#1FA971',B='#3B82F6',Y='#FFB020',g,t;
+function after(k,h,html){var v=MATERI[k];if(typeof v!=="string")return;var i=v.indexOf(h);if(i<0){MATERI[k]=v+html;return}var j=v.indexOf("<h4",i+4);if(j<0)j=v.length;MATERI[k]=v.slice(0,j)+html+v.slice(j)}
+function c(x,y,s){return box('M'+x+' '+y+'h46v46h-46z','#fff')+(s||'')}
+function A(x,y){return line('M'+(x+8)+' '+(y+23)+'h30','#3B82F6')}
+function Bv(x,y){return line('M'+(x+23)+' '+(y+8)+'v30','#E5484D')}
+/* 1 operasi gambar */
+g='';var ops=[['Gabung','A+B',[A,0],[Bv,0],[A,Bv]],['Hilang yang sama','B',[A,Bv],[A,0],[Bv,0]],['Irisan','A',[A,Bv],[A,0],[A,0]]];
+t=tx(6,24,20,'Tiga operasi gambar','',1,'start');
+ops.forEach(function(o,i){var y=64+i*84,xs=[16,96,236];t+=tx(6,y-8,14,o[0],'rd',1,'start');
+[2,3,4].forEach(function(n,k){var x=xs[k];g+=c(x,y);[o[n][0],o[n][1]].forEach(function(f2){if(f2)g+=f2(x,y)})});
+t+=tx(76,y+30,22,'+','',1)+tx(166,y+30,22,'→','rd',1);
+if(i==1)t+=tx(290,y+66,12,'yang sama hilang','sm');});
+t+=tx(170,312,15,'garis A (biru) dan B (merah): terapkan di baris kosong','gr',1);
+ins('figmatriks','<h4>Urutan memilih',wrap('fgm-d1',324,'Tiga operasi gambar pada matriks: gabung, hilang yang sama, irisan',g,t,'Sel 1 dan sel 2 diolah menjadi sel 3. <b>Cek satu garis demi satu garis.</b>'));
+/* 2 peta aturan */
+var rl=[['Progres baris','naik ke kanan'],['Progres kolom','naik ke bawah'],['Distribusi','tiap sekali'],['Operasi gambar','1 + 2 = 3'],['Rotasi diagonal','berputar diagonal'],['Simetri','saling cermin']];g='';t=tx(6,24,20,'Enam aturan matriks','',1,'start')+tx(57,204,16,'+','',1)+tx(93,204,16,'=','',1);
+rl.forEach(function(r,i){var x=16+(i%3)*110,y=44+Math.floor(i/3)*110;g+=box('M'+x+' '+y+'h98v62h-98z',[B,G,Y,R,B,G][i]);t+=tx(x+49,y+80,13,r[0],'',1)+tx(x+49,y+96,11,r[1],'sm')});
+g+='<circle cx="36" cy="75" r="3" '+N+'/><circle cx="65" cy="75" r="6" '+N+'/><circle cx="94" cy="75" r="9" '+N+'/>'+
+'<circle cx="175" cy="54" r="3" '+N+'/><circle cx="175" cy="70" r="5" '+N+'/><circle cx="175" cy="90" r="7" '+N+'/>'+
+'<circle cx="260" cy="62" r="6" '+N+'/><path d="M252 100l10-16l10 16z" '+N+'/><path d="M290 54h14v14h-14z" '+N+'/>'+
+'<path d="M30 190h18v18h-18zM66 190h18v18h-18zM102 190h18v18h-18z" '+N+'/>'+
+p('M144 206L196 172M196 172h-12M196 172v12')+
+p('M290 164v46M276 200l-14 10h14zM304 200l14 10h-14z','fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0"');
+ins('figmatriks','<h4>Operasi gambar: tiga',wrap('fgm-d2',284,'Peta enam aturan matriks dengan ikon singkat',g,t,'Cocokkan <b>ciri</b> di soal dengan salah satu dari enam kotak ini, baru isi sel kosong.'));
+/* 3 kotak angka silang */
+g=box('M120 96h100v50h-100z','#fff')+line('M120 96l100 50M220 96l-100 50','#2B2F3A')+'<circle cx="170" cy="121" r="4" '+N+'/>';
+t=tx(6,24,20,'Kotak angka silang','',1,'start')+tx(170,76,24,'7','',1)+tx(170,186,24,'3','',1)+tx(86,130,24,'6','',1)+tx(254,130,24,'4','',1)+tx(86,152,12,'kiri','sm')+tx(254,152,12,'kanan','sm')+tx(206,58,12,'atas','sm')+tx(206,206,12,'bawah','sm')+tx(170,236,17,'6 + 4 = 10   dan   7 + 3 = 10','gr',1)+tx(170,262,15,'cocok di semua kotak? baru jadi aturan','rd',1);
+g+=line('M96 124h18','#1FA971')+line('M226 124h18','#1FA971')+line('M170 76v14','#E5484D')+line('M170 152v14','#E5484D');
+ins('figmatriks','<h4>Tabel: hubungan angka',wrap('fgm-d3',276,'Kotak angka silang dengan empat angka di kiri, kanan, atas, bawah',g,t,'Coba <b>jumlah, selisih, kali</b>. Aturan yang benar harus cocok di empat kotak sekaligus.'));
+/* 4 raven */
+g='';t=tx(6,24,20,'Dua unsur, dua aturan','',1,'start');var pos=[[14,14],[42,14],[42,42],[14,42]];
+for(var i=0;i<5;i++){var x=10+i*66,y=50;g+=box('M'+x+' '+y+'h56v56h-56z','#fff');var q=pos[i%4];g+='<circle cx="'+(x+q[0])+'" cy="'+(y+q[1])+'" r="5" style="fill:'+(i==4?'none':'#E5484D')+'" '+S+'/>';g+='<circle cx="'+(x+28)+'" cy="'+(y+28)+'" r="8" style="fill:'+(i%2?'#2B2F3A':'#fff')+'" '+S+'/>';t+=tx(x+28,y+72,13,i==4?'?':(i+1),'',1)}
+g+=line('M12 166h316','#3B82F6')+line('M12 214h316','#E5484D');
+t+=tx(6,156,14,'titik tepi: geser 1 sudut searah jarum jam (siklus 4)','gr',1,'start')+tx(6,204,14,'tengah: putih – hitam bergantian (siklus 2)','rd',1,'start')+tx(170,250,16,'langkah 5 = kiri-atas, tengah putih','gr',1)+tx(170,272,14,'lacak tiap unsur sendiri-sendiri','sm');
+after('figserial','<h4>Level super sulit',wrap('fgm-d4',284,'Lima langkah dengan titik tepi bergeser searah jarum jam dan lingkaran tengah bergantian putih hitam',g,t,'Pisahkan unsur, tulis aturan tiap unsur, lalu <b>gabungkan</b> untuk langkah berikutnya.'));
+}catch(e){console.error("coret-svg-figural2",e)}})();
+</script>
+
 <style id="ux-max">/* ===== UX-MAX layer (additive, aman dihapus utuh) ===== */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;--ux-ring:#2F6FDE}
 html[data-theme=dark]{--ux-ring:#8DB8FF}
