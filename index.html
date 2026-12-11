@@ -9833,5 +9833,76 @@ window.SakuShare={open:open,close:close};
 })();
 
 })();</script>
+<style id="ux-v2-css">
+/* ===== UX v2: tambahan rapi untuk HP dan desktop (aman ditimpa/dihapus) ===== */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+*{-webkit-tap-highlight-color:transparent}
+button,a,summary,label,[role=button],.tile,.lcard,.tab{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+::selection{background:rgba(245,179,1,.35)}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--brand,#102C52);outline-offset:3px;box-shadow:0 0 0 6px rgba(245,179,1,.38)}
+html[data-theme=dark] :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline-color:#19F0D2;box-shadow:0 0 0 6px rgba(25,240,210,.22)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (hover:none){
+  .tile,.lcard,.btn,.tab,.nav-btn,.opt,.chip{transition:transform .12s ease,box-shadow .12s ease}
+  .tile:active,.lcard:active,.btn:active,.tab:active,.nav-btn:active,.opt:active{transform:scale(.97)}
+}
+@media (max-width:899px){
+  #nav{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  html.ux-nav-hide #nav{transform:translateY(calc(100% + 16px))}
+  .lf,.mkm,#pmo{transition:translate .28s cubic-bezier(.2,.8,.2,1)}
+  html.ux-nav-hide .lf,html.ux-nav-hide .mkm,html.ux-nav-hide #pmo{translate:0 calc(var(--bottombar-h,64px) - 4px)}
+  #main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+}
+@media (hover:hover){
+  .tile,.lcard{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .tile:hover,.lcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,44,82,.12)}
+  html{scrollbar-width:thin;scrollbar-color:rgba(16,44,82,.32) transparent}
+  html[data-theme=dark]{scrollbar-color:rgba(255,255,255,.28) transparent}
+}
+@media (min-width:900px){
+  html body #lesson .lh-hero,html body #lesson .tabs2{max-width:none!important}
+  .kbd-hint{position:absolute;right:10px;top:50%;translate:0 -50%;font-size:11px;opacity:.5;font-weight:600;pointer-events:none}
+  .nav-btn{position:relative}
+}
+</style>
+<script id="ux-v2-js">(function(){
+"use strict";
+var R=document.documentElement,mq=window.matchMedia("(max-width:899px)"),last=window.scrollY||0,tk=false;
+function onScroll(){
+  tk=false;
+  if(!mq.matches){R.classList.remove("ux-nav-hide");return}
+  var y=window.scrollY||0,d=y-last;
+  if(y<90||d<-7){R.classList.remove("ux-nav-hide")}
+  else if(d>9&&y>140){R.classList.add("ux-nav-hide")}
+  if(Math.abs(d)>6)last=y;
+}
+window.addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});
+window.addEventListener("resize",function(){if(!mq.matches)R.classList.remove("ux-nav-hide")});
+document.addEventListener("focusin",function(e){var t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))R.classList.remove("ux-nav-hide")});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".nav-btn"))R.classList.remove("ux-nav-hide")},true);
+function sync(){
+  var m=document.querySelector('meta[name="theme-color"]');if(!m)return;
+  m.setAttribute("content",R.getAttribute("data-theme")==="dark"?"#0B1220":"#102C52");
+}
+try{new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
+sync();
+var MAP={"1":"belajar","2":"tryout","3":"progres"};
+document.addEventListener("keydown",function(e){
+  if(!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var v=MAP[e.key];if(!v)return;
+  var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+  var b=document.querySelector('.nav-btn[data-view="'+v+'"]');
+  if(b){e.preventDefault();b.click()}
+});
+if(window.matchMedia("(hover:hover) and (min-width:900px)").matches){
+  Object.keys(MAP).forEach(function(k){
+    var b=document.querySelector('.nav-btn[data-view="'+MAP[k]+'"]');
+    if(b&&!b.querySelector(".kbd-hint")){var s=document.createElement("span");s.className="kbd-hint";s.setAttribute("aria-hidden","true");s.textContent="Alt+"+k;b.appendChild(s);b.setAttribute("aria-keyshortcuts","Alt+"+k)}
+  });
+}
+})();</script>
+
 </body>
 </html>
