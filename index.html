@@ -6457,9 +6457,11 @@ MATERI.figanalogi=M;
 
 <script id="drz-coret-svg">(function(){try{
 if(typeof MATERI==="undefined"||typeof MATERI.deret!=="string"||MATERI.deret.indexOf("drz-d1")>=0)return;
+if(!document.getElementById("drz-css")){
 var css=document.createElement("style");css.id="drz-css";
 css.textContent='.dwg.drz{--dwp:#FFFDF6;font-family:"Coret",cursive}html[data-theme=dark] .dwg.drz{--dwp:#272211}.dwg.drz svg text{font-family:"Coret Rapat",cursive;fill:currentColor}.dwg.drz svg .sm{font-size:15px;opacity:.78}.dwg.drz svg .rd{fill:#D63A3F}.dwg.drz svg .gr{fill:#0F7B52}.dwg.drz svg .bl{fill:#2563EB}html[data-theme=dark] .dwg.drz svg .rd{fill:#FF8A8F}html[data-theme=dark] .dwg.drz svg .gr{fill:#5BE3A8}html[data-theme=dark] .dwg.drz svg .bl{fill:#7FB0FF}';
 document.head.appendChild(css);
+}
 var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',
 RED='stroke="#E5484D" stroke-width="3" stroke-linecap="round" fill="none"',
 GRN='stroke="#1FA971" stroke-width="3" stroke-linecap="round" fill="none"';
@@ -9214,6 +9216,12 @@ html body #ar.ar-cat .card>.ar-row .btn{min-width:0;padding-inline:4px;font-size
 html body #ar.ar-cat .card>.ar-row #arN{grid-column:1/-1}
 html body #ar .card>.ar-row:has(#arY){grid-template-columns:1fr 1fr;position:static}
 }</style>
+<style>/* fix: opsi E ketutup tombol ragu-ragu/navigasi (sticky bar) di HP */
+@media(max-width:899px){
+html body #ar.ar-cat>.card{padding-bottom:104px!important}
+html body #ar.ar-cat .card>.ar-row{bottom:0!important}
+}
+</style>
 <style>/* fix: titik ganda di daftar materi */html body .mb ul>li{list-style:none}</style>
 <style id="shx-css">
 /* ===== Bagikan Saku CPNS ===== */
