@@ -10027,5 +10027,187 @@ if(typeof QZ!=="undefined"&&QZ.induktif)[
 ["Pemilik sebuah toko berkata, “Penjualan toko kami meningkat karena memasang iklan di media sosial. Buktinya, setelah iklan dipasang, jumlah pembeli bertambah.” Pernyataan manakah yang PALING MEMPERLEMAH argumen tersebut?",["Sebagian besar pembeli mengetahui toko tersebut dari iklan di media sosial.","Sebagian besar pembeli datang karena ada diskon besar dan tidak pernah melihat iklan toko tersebut.","Iklan toko tersebut menampilkan foto produk dan alamat toko.","Toko tersebut menjual berbagai perlengkapan rumah tangga.","Pemilik toko memasang iklan pada pagi hari."],1,"Argumennya: iklan menyebabkan pembeli bertambah. Opsi B memberi penyebab lain (diskon) dan menyatakan pembeli tidak melihat iklan, jadi hubungan iklan ke pembeli melemah. Opsi A justru memperkuat. Opsi C, D, dan E tidak menyentuh hubungan sebab-akibat."]
 ].forEach(r=>QZ.induktif.push(Q(r[0],r[1],r[2],r[3])));
 })();</script>
+<script id="coret-numerik-js">(function(){if(typeof MATERI==="undefined")return;
+const S='stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"',C='text-anchor="middle"',B='font-weight="700"',G='style="fill:#0F7B52"',R='style="fill:#C62828"';
+const W=a=>'<g filter="url(#bdwob)">'+a+'</g>';
+const T=(x,y,s,t,o="")=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${t}</text>`;
+const F=(x,y,s,t,o,mw)=>T(x,y,s,t,o+(mw&&t.length*s*.45>mw?` textLength="${mw}" lengthAdjust="spacingAndGlyphs"`:""));
+const A=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=d=>(x2-9*Math.cos(a+d)).toFixed(1)+" "+(y2-9*Math.sin(a+d)).toFixed(1);return`<path d="M${x1} ${y1}L${x2} ${y2}M${h(.5)}L${x2} ${y2}L${h(-.5)}" fill="none" ${S}/>`};
+const M=(x,y,c)=>`<circle cx="${x}" cy="${y+7}" r="7" fill="${c}" ${S}/><path d="M${x} ${y+14}v18M${x-11} ${y+22}h22M${x} ${y+32}l-8 14M${x} ${y+32}l8 14" fill="none" ${S}/>`;
+const R_=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${c}" ${S}/>`;
+const CL=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}" ${S}/>`;
+const P=d=>`<path d="${d}" fill="none" ${S}/>`;
+const D=(t,vb,lab,b,cap)=>`<div class="dwg cb"><div class="dw-t">${t}</div><svg class="dw" viewBox="${vb}" role="img" aria-label="${lab}">${b}</svg><div class="dwc">${cap}</div></div>`;
+const K=t=>`<span class="dw-k">${t}</span>`;
+const BLUE="#9FD8FF",YEL="#FFD66B",PALE="#FFE9A0",GRN="#B6E8A5",PINK="#FF9F9F";
+
+/* 1. Kerja bersama: pakai kotak */
+let c1="";for(let i=0;i<12;i++)c1+=CL(20+25*i,96,25,30,i%3<2?BLUE:YEL);
+let b1="";for(let g=0;g<4;g++)b1+=P(`M${22+75*g} 132v6h71v-6`);
+const d1=D("Kerja bersama: pakai kotak","0 0 340 214","Andi menyelesaikan 2 kotak per hari, Budi 1 kotak per hari, bersama 3 kotak per hari dari 12 kotak",
+W(M(30,8,BLUE)+M(96,8,YEL)+c1+b1)+
+T(30,70,14,"Andi",C)+T(96,70,14,"Budi",C)+
+F(238,22,14,"Andi 6 hari: 12 ÷ 6 = 2 kotak/hari",C,176)+F(238,42,14,"Budi 12 hari: 12 ÷ 12 = 1 kotak/hari",C,176)+F(238,64,14,"bersama = 3 kotak/hari",C+" "+B+" "+G,176)+
+F(170,88,13,"seluruh pekerjaan = 12 kotak",C,200)+
+[0,1,2,3].map(g=>T(57.5+75*g,156,13,"hari "+(g+1),C)).join("")+
+F(170,184,17,"12 kotak ÷ 3 kotak/hari = 4 hari",C+" "+B+" "+G,300)+
+F(170,204,13,"cara pecahan: 1/6 + 1/12 = 3/12 = 1/4 per hari, jadi 4 hari",C,310),
+`Pilih jumlah ${K("kotak")} = KPK kedua waktu (6 dan 12 jadi 12). Tiap orang dapat jatah kotak per hari. Jumlahkan jatahnya, lalu bagi total kotak dengan jatah bersama.`);
+
+/* 2. Berpapasan dan mengejar */
+const road=y=>P(`M16 ${y}H324`);
+const d2=D("Berpapasan: jumlahkan, mengejar: kurangkan","0 0 340 282","Dua orang berpapasan menjumlahkan kecepatan, dan orang yang mengejar mengurangkan kecepatan",
+W(M(40,10,BLUE)+M(300,10,YEL)+road(60)+A(62,34,116,34)+A(278,34,224,34)+A(170,78,44,78)+A(170,78,296,78)+
+`<path d="M10 146H330" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/>`+
+M(40,158,BLUE)+M(200,158,YEL)+road(208)+A(62,182,116,182)+A(222,182,266,182)+P("M40 216v6H200v-6"))+
+T(89,26,13,"60 km/jam",C)+T(251,26,13,"40 km/jam",C)+
+T(170,98,14,"jarak 300 km",C)+F(170,116,14,"tiap jam saling mendekat 60 + 40 = 100 km",C,310)+F(170,134,16,"300 ÷ 100 = 3 jam",C+" "+B+" "+G,200)+
+T(89,172,13,"60 km/jam",C)+T(244,172,13,"40 km/jam",C)+
+T(120,238,14,"jarak awal 80 km",C)+F(170,256,14,"tiap jam A menyusul 60 − 40 = 20 km",C,310)+F(170,276,16,"80 ÷ 20 = 4 jam",C+" "+B+" "+G,200),
+`Atas: dua orang ${K("berlawanan arah")}, kecepatan dijumlah. Bawah: ${K("searah")} (A mengejar B), kecepatan dikurang. Setelah itu selalu: jarak ÷ kecepatan gabungan.`);
+
+/* 3. Harga buku dan pensil */
+const bk=(x,y)=>`<rect x="${x}" y="${y}" width="18" height="14" rx="2" fill="${BLUE}" ${S}/>`;
+const pn=(x,y)=>`<path d="M${x} ${y+14}L${x+12} ${y+2}" fill="none" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/>`;
+const d3=D("Harga buku dan pensil: gabung lalu bedakan","0 0 340 238","Tiga buku dan dua pensil seharga 34.000, dua buku dan tiga pensil seharga 31.000, dari situ buku 8.000 dan pensil 5.000",
+W(bk(16,14)+bk(38,14)+bk(60,14)+pn(104,12)+pn(122,12)+bk(16,46)+bk(38,46)+pn(86,44)+pn(104,44)+pn(122,44)+
+A(170,70,170,92)+R_(20,96,300,44,PALE)+A(170,142,170,160)+R_(20,162,300,44,GRN))+
+T(160,30,18,"=",C)+T(230,30,17,"Rp34.000",C)+T(160,62,18,"=",C)+T(230,62,17,"Rp31.000",C)+
+F(170,114,14,"gabung: 5 buku + 5 pensil = 65.000",C,270)+F(170,131,14,"jadi 1 buku + 1 pensil = 13.000",C+" "+G,250)+
+F(170,180,14,"selisih dua baris: buku − pensil = 3.000",C,270)+F(170,198,15,"buku = (13.000 + 3.000) ÷ 2 = Rp8.000",C+" "+B+" "+G,280)+
+F(170,226,13,"pensil = 13.000 − 8.000 = Rp5.000",C,260),
+`Kotak biru = buku, garis merah = pensil. Kalau koefisien ${K("tertukar")} (3 dan 2, lalu 2 dan 3): jumlahkan dua persamaan untuk dapat jumlah harga, kurangkan untuk dapat selisih harga. Buku = (jumlah + selisih) ÷ 2.`);
+
+/* 4. Rasio dan selisih: batang bagian */
+let a4="";for(let i=0;i<7;i++)a4+=CL(20+28*i,44,28,30,i<4?BLUE:PINK);
+let b4="";for(let i=0;i<4;i++)b4+=CL(20+28*i,92,28,30,PALE);
+const d4=D("Rasio dan selisih: batang bagian","0 0 340 214","Batang A tujuh bagian dan batang B empat bagian, selisih tiga bagian sama dengan 18, jadi satu bagian 6 dan total 66",
+W(a4+b4+P("M132 38v-8h84v8"))+
+F(174,22,14,"selisih 3 bagian = 18",C+" "+R,170)+
+F(272,64,14,"A = 7 bagian",C,90)+F(196,112,14,"B = 4 bagian",C,90)+
+F(170,150,15,"3 bagian = 18, jadi 1 bagian = 18 ÷ 3 = 6",C,310)+
+F(170,172,15,"total = 7 + 4 = 11 bagian",C,260)+
+F(170,198,17,"11 × 6 = 66 tugas",C+" "+B+" "+G,200),
+`Yang diketahui ${K("selisih")}: pakai selisih rasio (7 − 4 = 3) untuk mencari 1 bagian. Jumlah rasio (11) baru dipakai di akhir, kalau yang ditanya total.`);
+
+/* 5. Diskon bertingkat */
+const bar=(y,w,c,v)=>CL(20,y,w,28,c)+T(20+w/2,y+20,15,v,C);
+const d5=D("Diskon bertingkat tidak dijumlah","0 0 340 226","Harga 100 turun 20 persen jadi 80 lalu turun 10 persen jadi 72, total diskon 28 persen bukan 30 persen",
+W(bar(24,200,GRN,"100")+bar(64,160,PALE,"80")+bar(104,144,BLUE,"72")+M(30,146,YEL))+
+F(280,43,13,"harga awal",C,90)+F(280,83,13,"diskon 20%",C,90)+F(272,123,13,"diskon 10% lagi",C,100)+
+F(196,160,15,"sekilas: 20% + 10% = 30%?",C+" "+R,220)+
+F(196,182,15,"benar: 100 → 80 → 72, diskon 28%",C+" "+B+" "+G,240)+
+F(170,214,13,"diskon kedua dihitung dari harga yang sudah turun",C,300),
+`Diskon ${K("bertingkat")} dihitung berurutan: 100 × 0,8 × 0,9 = 72. Jangan dijumlah jadi 30%. Cara cepat: kalikan faktor sisa (80% × 90% = 72%).`);
+
+/* 6. Kecepatan rata-rata */
+const d6=D("Kecepatan rata-rata: bukan rata-rata biasa","0 0 340 240","Pergi 120 km pada 60 km per jam selama 2 jam, pulang 120 km pada 40 km per jam selama 3 jam, rata-rata 48 km per jam",
+W(M(40,10,BLUE)+road(60)+A(64,36,150,36)+M(300,86,YEL)+road(136)+A(276,112,190,112))+
+F(250,30,14,"pergi 120 km, 60 km/jam",C,150)+T(250,48,14,"= 2 jam",C+" "+G)+
+F(100,106,14,"pulang 120 km, 40 km/jam",C,150)+T(100,124,14,"= 3 jam",C+" "+G)+
+F(170,164,15,"jarak total 240 km, waktu total 2 + 3 = 5 jam",C,310)+
+F(170,188,16,"rata-rata = 240 ÷ 5 = 48 km/jam",C+" "+B+" "+G,260)+
+F(170,212,14,"bukan (60 + 40) ÷ 2 = 50",C+" "+R,220)+
+F(170,232,13,"lebih lama di laju yang lambat, jadi hasilnya lebih rendah",C,310),
+`Rata-rata = ${K("jarak total ÷ waktu total")}. Hitung waktu tiap bagian dulu (jarak ÷ kecepatan), baru bagi. Jangan merata-ratakan kecepatan langsung.`);
+
+const html='<h4>Gambaran coretan: soal cerita</h4>'+d1+d2+d3+d4+d5+d6;
+let m=MATERI.cerita;
+if(typeof m==="string"&&m.indexOf("Gambaran coretan: soal cerita")<0){const i=m.lastIndexOf("<h4>Jebakan");MATERI.cerita=i<0?m+html:m.slice(0,i)+html+m.slice(i)}
+})();
+</script>
+
+<script id="coret-svg-numerik2">(function(){if(typeof MATERI==="undefined")return;
+const S='stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"',C='text-anchor="middle"',B='font-weight="700"',G='style="fill:#0F7B52"',R='style="fill:#C62828"';
+const W=a=>'<g filter="url(#bdwob)">'+a+'</g>';
+const T=(x,y,s,t,o="")=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${t}</text>`;
+const F=(x,y,s,t,o,mw)=>T(x,y,s,t,o+(mw&&t.length*s*.45>mw?` textLength="${mw}" lengthAdjust="spacingAndGlyphs"`:""));
+const A=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),h=d=>(x2-9*Math.cos(a+d)).toFixed(1)+" "+(y2-9*Math.sin(a+d)).toFixed(1);return`<path d="M${x1} ${y1}L${x2} ${y2}M${h(.5)}L${x2} ${y2}L${h(-.5)}" fill="none" ${S}/>`};
+const R_=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${c}" ${S}/>`;
+const P=d=>`<path d="${d}" fill="none" ${S}/>`;
+const D=(t,vb,lab,b,cap)=>`<div class="dwg cb"><div class="dw-t">${t}</div><svg class="dw" viewBox="${vb}" role="img" aria-label="${lab}">${b}</svg><div class="dwc">${cap}</div></div>`;
+const K=t=>`<span class="dw-k">${t}</span>`;
+const BLUE="#9FD8FF",YEL="#FFD66B",PALE="#FFE9A0",GRN="#B6E8A5",PINK="#FF9F9F";
+function ins(k,marker,html){const m=MATERI[k];if(typeof m!=="string"||m.indexOf(html.slice(0,24))>=0)return;const i=m.lastIndexOf(marker);MATERI[k]=i<0?m+html:m.slice(0,i)+html+m.slice(i);}
+
+/* ========== HITUNG ========== */
+const rules=[["2","akhir genap"],["3","jumlah digit habis 3"],["4","2 digit akhir habis 4"],["5","akhir 0 / 5"],["6","habis 2 dan 3"],["8","3 digit akhir habis 8"],["9","jumlah digit habis 9"],["10","akhir 0"],["11","selisih posisi, habis 11"]];
+const colsC=[BLUE,YEL,PALE,GRN,PINK,BLUE,YEL,PALE,GRN];
+let gH1="";
+rules.forEach((r,i)=>{const col=i%3,row=(i/3|0),x=14+col*100,y=14+row*90;
+ gH1+=R_(x,y,92,80,colsC[i])+T(x+46,y+34,22,r[0],C+" "+B)+F(x+46,y+62,10,r[1],C,84);});
+const dH1=D("Ciri habis dibagi: cek kilat","0 0 340 304","Sembilan kotak aturan habis dibagi untuk angka 2 3 4 5 6 8 9 10 dan 11",
+ W(gH1),
+ `Cek yang paling ${K("murah")} dulu: angka terakhir (2, 5, 10), baru jumlah digit (3, 9), baru beberapa digit terakhir (4, 8). 6 = lolos 2 <b>dan</b> 3 sekaligus.`);
+
+const nodesH2=[[170,52,"7","n=1",170,22],[244,118,"9","n=2",286,122],[170,184,"3","n=3",170,214],[96,118,"1","n=4",54,122]];
+let gH2='<circle cx="170" cy="118" r="66" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 5" opacity=".5"/>';
+gH2+=nodesH2.map(n=>`<circle cx="${n[0]}" cy="${n[1]}" r="19" style="fill:${BLUE};fill-opacity:.35" stroke="currentColor" stroke-width="2.2"/>`).join("");
+gH2+=P('M222 68q16 16 14 32M222 168q-16 16-32 14M118 166q-16-16-14-32M118 70q16-16 32-14');
+let tH2=nodesH2.map(n=>T(n[0],n[1]+7,20,n[2],C+" "+B)).join("")
+ +nodesH2.map(n=>T(n[4],n[5],12,n[3],C)).join("");
+const dH2=D("Siklus angka satuan pangkat","0 0 340 288","Empat posisi siklus angka satuan dari tujuh pangkat n: tujuh, sembilan, tiga, satu lalu berulang",
+ W(gH2)+tH2+F(170,244,13.5,"posisi = sisa (n dibagi 4); sisa 0 berarti posisi ke-4",C,320)+F(170,268,14.5,"contoh: n=23, 23÷4 sisa 3 → posisi 3 → satuan 3",C+" "+B,300),
+ `Angka satuan hasil pangkat selalu ${K("berulang tiap 4 langkah")}. Cari sisa pangkatnya dibagi 4, lalu cocokkan ke salah satu dari empat posisi.`);
+
+const fr=(cx)=>`<path d="M${cx-30} 70H${cx+30}" fill="none" ${S}/>`;
+let gH3=fr(100)+fr(260)+T(100,52,26,"3",C)+T(100,96,26,"7",C)+T(260,52,26,"4",C)+T(260,96,26,"9",C)
+ +A(112,58,248,88)+A(248,58,112,88);
+let tH3=F(100,150,14,"3×9=27",C+" "+B,110)+F(260,150,14,"4×7=28",C+" "+B,110)
+ +R_(60,172,100,36,PALE)+R_(220,172,100,36,GRN)
+ +T(110,196,19,"27",C+" "+B)+T(270,196,19,"28",C+" "+B+" "+G)
+ +F(170,230,16,"28 lebih besar, jadi 4/9 > 3/7",C+" "+B+" "+G,260);
+const dH3=D("Kali silang: bandingkan dua pecahan","0 0 340 248","Membandingkan pecahan 3 per 7 dan 4 per 9 dengan kali silang: 3 kali 9 sama dengan 27, 4 kali 7 sama dengan 28, jadi 4 per 9 lebih besar",
+ W(gH3)+tH3,
+ `Kalikan ${K("silang")}: pembilang kiri dengan penyebut kanan, dan sebaliknya. Pecahan dengan hasil kali lebih besar itulah yang nilainya lebih besar.`);
+
+ins("hitung","<h4>Jebakan berhitung",'<h4>Coret-coretan: ciri habis dibagi dan siklus pangkat</h4>'+dH1+dH2+dH3);
+
+/* ========== BANDING ========== */
+const vals=[["0","kalikan jadi 0, kuadrat hilang tanda"],["1","pangkat berapa pun tetap 1"],["0,5","dipangkatkan makin kecil, kebalikannya besar"],["-2","kuadrat positif, pangkat ganjil tetap negatif"]];
+const colsB=[BLUE,YEL,GRN,PINK];
+let gB1="";
+vals.forEach((v,i)=>{const y=16+i*62;gB1+=R_(14,y,92,46,colsB[i])+T(60,y+29,19,v[0],C+" "+B)+F(150,y+20,12,v[1],"text-anchor=\"start\"",170);});
+const dB1=D("Uji angka kunci: 0, 1, pecahan, negatif","0 0 340 266","Empat angka kunci untuk menguji perbandingan P dan Q: nol, satu, pecahan, dan negatif",
+ W(gB1),
+ `Kalau soal pakai huruf (variabel), coba keempat angka ini satu per satu. Kalau hasil P vs Q <b>berubah-ubah</b> tiap angka, jawabannya ${K("tidak dapat ditentukan")}.`);
+
+const lineY=120,ptsB2=[[30,"negatif besar"],[90,"-1"],[150,"0"],[200,"pecahan"],[260,"1"],[310,"bulat besar"]];
+let gB2=P(`M20 ${lineY}H320`)+P(`M300 ${lineY-8}L320 ${lineY}L300 ${lineY+8}`);
+ptsB2.forEach(p=>{gB2+=`<circle cx="${p[0]}" cy="${lineY}" r="5" style="fill:#fff" ${S}/>`;});
+let tB2=ptsB2.map((p,i)=>F(p[0],lineY-16,11,p[1],C,i===0||i===5?62:40)).join("")
+ +F(170,lineY+40,15,"makin ke kanan, makin besar nilainya",C,280)
+ +F(170,lineY+62,13.5,"pecahan di antara 0 dan 1 justru mengecil saat dipangkatkan",C,320);
+const dB2=D("Urutan nilai bilangan di garis bilangan","0 0 340 210","Garis bilangan dari negatif besar ke nol, pecahan antara nol dan satu, lalu bilangan bulat besar",
+ W(gB2)+tB2,
+ `Fakta kunci: ${K("negatif < 0 < pecahan < 1 < bulat besar")}. Soal sering menjebak dengan pecahan atau bilangan negatif yang arah perbandingannya terbalik dari dugaan.`);
+
+ins("banding","<h4>Jebakan perbandingan",'<h4>Coret-coretan: uji angka dan garis bilangan</h4>'+dB1+dB2);
+
+/* ========== CTABEL ========== */
+const optC=[["A","3 orang","12 kg",true],["B","5 orang","9 kg",false],["C","4 orang","11 kg",true],["D","6 orang","8 kg",false],["E","2 orang","15 kg",false]];
+let gC1="";
+optC.forEach((o,i)=>{const y=14+i*42,ok=o[3];
+ gC1+=R_(14,y,36,32,ok?GRN:PINK)+T(32,y+22,17,o[0],C+" "+B)
+  +F(66,y+14,12,o[1],"text-anchor=\"start\"",90)+F(66,y+30,12,o[2],"text-anchor=\"start\"",90)
+  +F(230,y+22,13,ok?"lolos → hitung harga":"gugur ketentuan",C+" "+(ok?G:R),180);});
+const dC1=D("Contoh lengkap: saring dulu, hitung belakangan","0 0 340 306","Lima opsi disaring dengan ketentuan jumlah orang dan berat terlebih dulu, hanya dua opsi lolos dan baru dihitung harganya",
+ W(gC1)+F(170,260,14.5,"tersisa A dan C, baru dihitung harga",C+" "+B,320)+F(170,280,14.5,"A = Rp138.000, C = Rp147.000 → termurah A",C+" "+G,320),
+ `Ketentuan (jumlah orang, batas berat) itu <b>murah dicek</b>, tapi harga itu <b>mahal dihitung</b>. Buang yang gugur dulu, baru hitung sisanya.`);
+
+let gC2=R_(20,30,130,70,PALE)+R_(190,30,130,70,GRN)
+ +T(85,56,17,"Opsi A",C+" "+B)+T(255,56,17,"Opsi C",C+" "+B)
+ +F(85,80,13,"Rp138.000",C,110)+F(255,80,13,"Rp147.000",C,110)
+ +A(150,65,190,65)
+ +F(170,124,14,"item yang sama di kedua opsi: abaikan",C,300)
+ +F(170,148,14,"item yang beda saja: selisihnya Rp9.000",C+" "+B,300)
+ +F(170,176,14.5,"tidak perlu menjumlah ulang semua item dari nol",C+" "+G,330);
+const dC2=D("Trik selisih: bandingkan, jangan hitung ulang","0 0 340 198","Membandingkan dua opsi yang lolos dengan hanya menghitung selisih item yang berbeda",
+ W(gC2),
+ `Kalau dua opsi berbagi banyak item yang sama, ${K("hitung selisihnya saja")} dari item yang beda. Lebih cepat daripada menjumlah ulang semua harga.`);
+
+ins("ctabel","<h4>Jebakan cerita tabel",'<h4>Coret-coretan: contoh lengkap dan trik selisih</h4>'+dC1+dC2);
+})();</script>
+
 </body>
 </html>
