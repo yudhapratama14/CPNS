@@ -10657,5 +10657,34 @@ function atur(){
  [].forEach.call(L.querySelectorAll("button,a"),function(b){if(/^\s*Lanjut:/.test(b.textContent))b.classList.add("dk-lanjut")})}
 new MutationObserver(function(){clearTimeout(t);t=setTimeout(atur,150)}).observe(L,{childList:true,subtree:true});atur()})();
 </script>
+<script id="tik-mudah-js">
+(function(){
+if(typeof MATERI==="undefined"||typeof OUTLINE==="undefined"||!MATERI.tik)return;
+Object.keys(MATERI).forEach(function(k){if(typeof MATERI[k]==="string")MATERI[k]=MATERI[k].replace(/<div><b>Ketentuan Kepmen 674\/2026<\/b><span>(?:(?!<\/span>)[\s\S])*<\/span><\/div>/g,"")});
+MATERI.tik=MATERI.tik.replace(/(dasarnya Perpres 95\/2018)\.?/,"$1. Kini pemerintah sedang beralih ke istilah Pemerintah Digital.");
+var G="#168A5B",O="#C58A1C",R="#C93B45";
+function t(x,y,s,c,z){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(z||12)+'" font-weight="700" stroke="none" fill="'+(c||"currentColor")+'">'+s+'</text>'}
+var gbr='<div style="margin:12px 0;padding:10px;border:2px dashed #D4A03C;border-radius:16px"><svg viewBox="0 0 320 180" role="img" aria-label="Stikman dapat tautan mencurigakan: jangan klik, cek resmi, lapor" style="display:block;width:100%;max-width:440px;margin:auto;font-family:Comic Sans MS,Chalkboard SE,cursive" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+
+'<circle cx="48" cy="62" r="11"/><path d="M48 73v34M30 96l18-12l20 4M36 134l12-27l12 27M43 66q5-4 10 0"/>'+
+'<path stroke="'+R+'" d="M8 8h104v28H62l-8 9l-3-9H8z"/>'+t(60,26,"Klik link ini!",R)+
+'<path stroke="'+G+'" d="M140 14h166v34H140zM140 66h166v34H140zM140 118h166v34H140z"/>'+t(223,36,"1. Jangan diklik",G)+t(223,88,"2. Cek ke sumber resmi",G)+t(223,140,"3. Lapor admin",G)+
+'<path d="M223 51v11M218 58l5 6l5-6M223 103v11M218 110l5 6l5-6"/>'+t(160,173,"Ragu? Jangan klik, jangan sebar.",O,13)+'</svg></div>';
+function soal(q,o,j,why){return '<div class="cs skd"><span class="skdtag">Coba tebak: mana yang nilainya 5?</span><p>'+q+'</p><ol><li>'+o.join("</li><li>")+'</li></ol><details><summary>Lihat jawaban dan pembahasan</summary><div class="jw"><b>Jawaban: '+j+'.</b> '+why+'</div></details></div>'}
+var judul="Kenalan dulu: sikap bijak pakai teknologi";
+var isi="<h4>"+judul+"</h4>"+
+"<p>Di bagian TIK, yang dinilai bukan kamu jago komputer atau tidak. Yang dilihat: <b>sikapmu</b> saat ketemu teknologi di tempat kerja.</p>"+
+'<div class="tbw"><table class="tb "><thead><tr><th>Pegangan</th><th>Artinya</th><th>Contoh</th></tr></thead><tbody>'+
+"<tr><td>Mau belajar</td><td>Tidak menolak cara baru</td><td>Pelajari aplikasi absensi baru, lalu bantu rekan</td></tr>"+
+"<tr><td>Jaga data</td><td>Rahasia tetap rahasia</td><td>Tidak membagikan OTP dan kata sandi</td></tr>"+
+"<tr><td>Cek dulu</td><td>Pastikan benar sebelum dibagikan</td><td>Lihat situs resmi instansi</td></tr>"+
+"</tbody></table></div>"+gbr+
+"<p><b>Cara memilih jawaban</b></p><ul><li>Coret dulu yang membahayakan data atau menyebarkan kabar belum jelas.</li><li>Coret yang menolak belajar atau cuma diam.</li><li>Dari sisanya, pilih yang paling lengkap: aman, mengecek, lalu membantu atau melapor.</li></ul>"+
+soal("Kantor mulai memakai aplikasi surat digital. Rekan seniormu bingung.",["Membiarkan dia belajar sendiri","Pelajari aplikasinya, lalu dampingi dia sampai bisa","Mengerjakan semua suratnya terus-menerus","Menyarankan kembali ke surat kertas","Menunggu pelatihan tanpa mencoba"],"B","Kamu belajar dan rekanmu jadi ikut bisa.")+
+soal("Ada pesan mengaku dari admin meminta kode OTP akun kerjamu.",["Kirim karena mengaku admin","Abaikan saja","Tanya teman apakah dia juga mengirim","Tolak, pastikan lewat kanal resmi, lalu laporkan","Kirim sebagian kodenya"],"D","OTP tidak dibagikan ke siapa pun, dan melapor melindungi rekan lain.")+
+soal("Kamu ingin memakai AI publik untuk merapikan laporan yang memuat data warga.",["Cek kebijakan instansi, hapus data pribadi, lalu periksa hasilnya","Unggah seluruh laporan agar cepat","Menolak memakai AI selamanya","Unggah, lalu hapus riwayat obrolan","Pakai hasilnya tanpa dibaca ulang"],"A","AI boleh jadi alat bantu selama sesuai kebijakan, data aman, dan hasilnya diperiksa.");
+var d=document.createElement("template");d.innerHTML=MATERI.tik+isi;MATERI.tik=d.innerHTML;
+var it=OUTLINE.tik[0].i,n=0;it.forEach(function(x,i){if(/^Tujuan/.test(x.t||""))n=i+1});it.splice(n,0,{t:judul});
+})();
+</script>
 </body>
 </html>
