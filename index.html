@@ -11829,5 +11829,166 @@ html body #lesson#lesson .sbt button.is-active:focus-visible{outline-color:#fff;
 html[data-theme=dark] body #lesson#lesson .sbt{background:linear-gradient(180deg,#1C2233,#141926);box-shadow:0 12px 28px -12px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06)}
 @media (prefers-reduced-motion:reduce){html body #lesson#lesson .sbt button{transition:none}}
 </style>
+<style id="ux-layer">
+/* ==========================================================
+   UX LAYER v1 — rapihin sistem visual (border, radius, shadow,
+   fokus, motion). Sengaja ditaruh PALING AKHIR biar menang cascade.
+   Hapus blok <style id="ux-layer"> ini = balik ke tampilan lama.
+   ========================================================== */
+:root{
+  --ux-r-sm:10px;--ux-r-md:14px;--ux-r-lg:18px;--ux-r-xl:24px;
+  --ux-ease:cubic-bezier(.2,.7,.2,1);
+  --ux-sh-1:0 1px 2px rgba(16,24,40,.04);
+  --ux-sh-2:0 1px 2px rgba(16,24,40,.04),0 6px 16px -4px rgba(16,24,40,.07);
+  --ux-sh-3:0 2px 4px rgba(16,24,40,.04),0 14px 32px -8px rgba(16,24,40,.16);
+  --ux-focus:#102C52;
+  --ux-ring:0 0 0 3px rgba(16,44,82,.18);
+  --out:1px solid var(--line);
+}
+html[data-theme=dark]{
+  --ux-sh-1:0 1px 2px rgba(0,0,0,.35);
+  --ux-sh-2:0 1px 2px rgba(0,0,0,.35),0 8px 20px -6px rgba(0,0,0,.5);
+  --ux-sh-3:0 2px 4px rgba(0,0,0,.4),0 16px 36px -8px rgba(0,0,0,.65);
+  --ux-focus:#5CE7FF;
+  --ux-ring:0 0 0 3px rgba(34,228,255,.25);
+}
+
+/* ---------- Dasar ---------- */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html body{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+html body :is(h1,h2,h3,.hello){text-wrap:balance}
+html body :is(p,li,.subhello){text-wrap:pretty}
+html body :is(.lcard em,.hero-clock,.stat strong,kbd,.sg-sum,#lvOn,#lvTotal){font-variant-numeric:tabular-nums}
+html body button,html body [role=button],html body a{touch-action:manipulation}
+html body ::selection{background:color-mix(in srgb,var(--ora,#E69725) 35%,transparent)}
+html body *{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink,#111) 20%,transparent) transparent}
+
+/* Latar: rata, tanpa gradien dekoratif */
+html:not([data-theme=dark]) body{background:var(--bg)}
+html body::after{display:none}
+html:not([data-theme=dark]) body header.home::before{display:none}
+
+/* ---------- Fokus keyboard: satu gaya di semua tempat ---------- */
+html body :is(a,button,summary,[role=button],[tabindex]):focus-visible{
+  outline:2px solid var(--ux-focus);outline-offset:2px}
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){
+  transition:border-color .15s var(--ux-ease),box-shadow .15s var(--ux-ease),background-color .15s}
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select):focus{
+  outline:none;border-color:var(--ux-focus);box-shadow:var(--ux-ring)}
+
+/* ---------- Border & radius: satu skala ---------- */
+html body :is(.card,.lcard,.tile,.mk-bubble,.btn,.rf-btn,.kopi,.sl,.memo){border-width:1px}
+html body :is(.card,.lcard,.tile,.sg-bar,.mk-bubble,.upd-badge){border-radius:var(--ux-r-lg)}
+html body .hero{border-radius:var(--ux-r-xl);box-shadow:var(--ux-sh-2)}
+html body .upd-badge{border-style:solid;border-color:color-mix(in srgb,var(--ok,#147B54) 22%,transparent)}
+
+/* ---------- Kartu & baris yang bisa diklik ---------- */
+html body :is(.lcard,.tile,.sg-bar){
+  box-shadow:var(--ux-sh-1);
+  transition:transform .18s var(--ux-ease),box-shadow .18s var(--ux-ease),border-color .18s,background-color .18s}
+@media (hover:hover){
+  html body :is(.lcard,.tile):hover{
+    transform:translateY(-1px);box-shadow:var(--ux-sh-2);
+    border-color:color-mix(in srgb,var(--c,var(--brand,#102C52)) 38%,var(--line))}
+  html body .sg-bar:hover{border-color:color-mix(in srgb,var(--brand,#102C52) 35%,var(--line));box-shadow:var(--ux-sh-2)}
+}
+html body :is(.lcard,.tile,.sg-bar,.btn,.nav-btn,.sg-quick button):active{transform:scale(.985)}
+html body .lcard .bar{height:5px;border-radius:99px;background:color-mix(in srgb,var(--c,#888) 16%,transparent)}
+html body .lcard .bar i{border-radius:inherit;background:var(--c,var(--brand));transition:width .5s var(--ux-ease)}
+html body .lcard em{font-size:12px;font-weight:700;color:var(--ink-faint,#5F6678)}
+html body .sg-quick button{transition:background-color .15s,border-color .15s,transform .12s var(--ux-ease)}
+@media (hover:hover){html body .sg-quick button:hover{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand,#102C52) 30%,var(--line))}}
+
+/* ---------- Tipografi: hirarki lebih jelas ---------- */
+html body .sec{font-size:calc(18px * var(--fs,1));font-weight:800;letter-spacing:-.02em}
+html body .grp-h h2{font-size:calc(20px * var(--fs,1));letter-spacing:-.02em}
+html body .grp-h p{font-size:calc(13.5px * var(--fs,1));color:var(--ink-faint,#5F6678)}
+
+/* ---------- Tombol ---------- */
+html body .btn{transition:transform .12s var(--ux-ease),box-shadow .18s var(--ux-ease),background-color .18s,border-color .18s,opacity .18s}
+@media (hover:hover){html body .btn:not(:disabled):not([disabled]):hover{box-shadow:var(--ux-sh-2)}}
+html body :is(.btn:disabled,.btn[disabled]){opacity:.5;cursor:not-allowed;box-shadow:none}
+
+/* ---------- Navigasi ---------- */
+html body #nav{backdrop-filter:saturate(1.5) blur(18px);-webkit-backdrop-filter:saturate(1.5) blur(18px)}
+@media (max-width:899px){
+  html body #nav{box-shadow:var(--ux-sh-3)}
+  html body .nav-btn span{font-size:11px;letter-spacing:0}
+}
+html body .nav-btn{transition:background-color .18s,color .18s,transform .12s var(--ux-ease)}
+
+/* ---------- Kotak donasi: lebih tenang ---------- */
+html body #kopiHome{border-width:1px;box-shadow:var(--ux-sh-2)}
+
+/* ---------- Pindah halaman: lebih singkat ---------- */
+@keyframes uxIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+html body .view.is-active{animation:uxIn .22s var(--ux-ease) both}
+
+/* ==========================================================
+   Pass 2 — halaman materi: kontrol yang lebih tenang
+   (selector sengaja sama kuat dengan blok lama + !important
+    di tempat yang dulu pakai !important)
+   ========================================================== */
+:root{--ux-seg-on:var(--surface)}
+html[data-theme=dark]{--ux-seg-on:color-mix(in srgb,var(--ink) 13%,var(--surface))}
+
+/* Segmen "Materi lengkap | Latihan soal": tab aktif = kartu terangkat */
+html body #lesson#lesson .tabs2,html body .tabs2{
+  background:color-mix(in srgb,var(--ink) 5%,var(--surface));
+  border:1px solid var(--line);border-radius:var(--ux-r-lg);box-shadow:none}
+html body #lesson#lesson .tabs2 button,html body .tabs2 button{
+  background:transparent!important;color:var(--ink-soft)!important;box-shadow:none!important;
+  border-radius:var(--ux-r-md);
+  transition:background-color .2s var(--ux-ease),color .2s,box-shadow .2s var(--ux-ease)}
+html body #lesson#lesson .tabs2 button.is-active,html body .tabs2 button.is-active{
+  background:var(--ux-seg-on)!important;color:var(--ink)!important;box-shadow:var(--ux-sh-2)!important}
+html body .tabs2 button.is-active::before{opacity:0!important}
+@media (hover:hover){
+  html body #lesson#lesson .tabs2 button:not(.is-active):hover,html body .tabs2 button:not(.is-active):hover{
+    background:color-mix(in srgb,var(--ink) 5%,transparent)!important;color:var(--ink)!important}}
+
+/* Tab bagian (Konsep / Isi / Cara mengerjakan ...): bar kaca, pil aktif = tinta */
+html body #lesson#lesson .sbt{
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid var(--line);box-shadow:var(--ux-sh-1);border-radius:var(--ux-r-lg)}
+html[data-theme=dark] body #lesson#lesson .sbt{background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:var(--ux-sh-1)}
+html body #lesson#lesson .sbt button{
+  background:transparent;color:var(--ink-soft);border-radius:var(--ux-r-md);
+  letter-spacing:0;transition:background-color .18s var(--ux-ease),color .18s}
+html body #lesson#lesson .sbt button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+html body #lesson#lesson .sbt button.is-active{
+  background:var(--ink);color:var(--surface);box-shadow:none}
+html body #lesson#lesson .sbt button:focus-visible{outline:2px solid var(--ux-focus);outline-offset:-2px}
+html body #lesson#lesson .sbt button.is-active:focus-visible{outline-color:var(--surface);outline-offset:-4px}
+
+/* Kartu analogi: sama hangatnya, tanpa bayangan berat */
+html body .analogi{box-shadow:var(--ux-sh-1)}
+
+/* Accordion bagian materi */
+html body details.mc{box-shadow:var(--ux-sh-1);transition:box-shadow .2s var(--ux-ease),border-color .2s}
+html body details.mc[open]{box-shadow:var(--ux-sh-2)}
+html body details.mc summary{cursor:pointer;transition:background-color .15s}
+@media (hover:hover){html body details.mc summary:hover{background:color-mix(in srgb,var(--ink) 3%,var(--surface))}}
+
+/* Tombol aksi di materi */
+html body :is(.dk-lanjut,.lh-go,.l-fs,.l-theme,.l-search,.back){
+  transition:transform .12s var(--ux-ease),box-shadow .18s var(--ux-ease),background-color .18s,border-color .18s}
+html body :is(.dk-lanjut,.lh-go,.l-fs,.l-theme,.l-search,.back):active{transform:scale(.97)}
+@media (hover:hover){html body :is(.l-fs,.l-theme,.l-search,.back):hover{box-shadow:var(--ux-sh-2);border-color:color-mix(in srgb,var(--brand,#102C52) 30%,var(--line))}}
+
+/* ikon di tab ikut warna teks (tab aktif sekarang terang, bukan navy) */
+html body .tabs2 button svg{stroke:currentColor!important;color:inherit}
+html body #lesson#lesson .tabs2 button.is-active svg{color:var(--brand,currentColor)}
+html[data-theme=dark] body #lesson#lesson .tabs2 button.is-active svg{color:var(--ux-focus)}
+
+/* pil aktif: navy brand di mode terang, tinta terang di mode gelap */
+:root{--ux-pill-bg:var(--brand,#102C52);--ux-pill-fg:#fff}
+html[data-theme=dark]{--ux-pill-bg:var(--ink);--ux-pill-fg:var(--surface)}
+html body #lesson#lesson .sbt button.is-active{background:var(--ux-pill-bg);color:var(--ux-pill-fg)}
+html body #lesson#lesson .sbt button.is-active:focus-visible{outline-color:var(--ux-pill-fg)}
+
+</style>
 </body>
 </html>
