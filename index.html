@@ -10624,5 +10624,20 @@ soal("● , ●● , ●●● , ... Berikutnya adalah ...",["●●","●●●
 soal("■ , □□ , ■■■ , □□□□ , ... Berikutnya adalah ...",["□□□□□","■■■■■","■■■■","□□□□","■■■■■■"],"B","Jumlah bertambah satu (jadi 5) dan warna bergantian (giliran hitam)."));
 })();
 </script>
+<script id="timer-desktop-js">
+(function(){
+function atur(){
+ var b=document.getElementById("pmo"),n=document.getElementById("nav");if(!b||!n)return;
+ var r=n.getBoundingClientRect(),samping=r.height>innerHeight*.6&&r.width<innerWidth/2&&r.right>0;
+ [["left",Math.round(r.right+2)+"px"],["right","auto"],["bottom","24px"]].forEach(function(x){samping?b.style.setProperty(x[0],x[1],"important"):b.style.removeProperty(x[0])});
+ var m=document.getElementById("main");if(m)[["margin-left",Math.round(r.right)+"px"],["padding-left","88px"],["padding-right","88px"]].forEach(function(x){samping?m.style.setProperty(x[0],x[1],"important"):m.style.removeProperty(x[0])})}
+function nanti(){atur();setTimeout(atur,350)}
+addEventListener("resize",nanti);addEventListener("load",nanti);
+document.addEventListener("click",function(e){if(e.target.closest("#navToggle,#nav"))nanti()});
+var n=document.getElementById("nav");if(n&&window.ResizeObserver)new ResizeObserver(atur).observe(n);
+new MutationObserver(function(m,o){if(document.getElementById("pmo")){atur();o.disconnect()}}).observe(document.body,{childList:true});
+nanti()})();
+</script>
+<style id="tengah-css">@media (min-width:900px){#main .view-inner{margin-left:auto!important;margin-right:auto!important}}</style>
 </body>
 </html>
