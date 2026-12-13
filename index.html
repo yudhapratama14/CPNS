@@ -10529,11 +10529,100 @@ html body #lesson .lc.materi .mb .mp-done{margin-top:16px;border:0;background:va
 html body #lesson .lc.materi .mb details.mc.mp-ok .mp-done,html body #lesson .lc.materi details.mc.mp-ok .mp-done{background:rgba(22,138,91,.14);color:#168A5B}
 </style>
 <style id="dark-fix-css">
+html body #lesson .lc.materi .mb .cs{padding:12px!important}
+html body #lesson .mb ol:not([class])>li::before,html body #lesson .mb .cs>ul>li::before,html body #lesson .mb .cs>ul>li::marker{content:""!important;display:none!important}
+html body #lesson .mb .cs>ul{list-style:none!important;padding-left:0!important}
+html body #lesson .mb .cs>ul>li{padding-left:0!important}
+html body #lesson .lc.materi .mb .kv b{background-image:none!important}
 html body #lesson .lc.materi .mb .mt-scroll{box-shadow:none!important}
 html body #lesson .lc.materi .mb .tbw{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
 html body #lesson .lc.materi .mb :is(p,li,td) :is(b,strong){background-image:none!important}
 html[data-theme=dark] body #lesson .skdtag{color:#3A2A00!important}
 html body #lesson .lc.materi .mb .tbw :is(table,tr,td){border-color:var(--line)!important;outline-color:var(--line)!important}
 </style>
+<script id="pindah-soal-js">
+(function(){
+if(typeof MATERI==="undefined"||!MATERI.silo)return;
+var d=document.createElement("template");d.innerHTML=MATERI.silo;
+var h=[].slice.call(d.content.querySelectorAll("h4")),tu,ko;
+h.forEach(function(x){if(/^Tujuan/.test(x.textContent))tu=x;if(!ko&&/^Konsep/.test(x.textContent))ko=x});
+if(!tu||!ko)return;
+var soal=[],e;for(e=tu.nextElementSibling;e&&e.tagName!=="H4";e=e.nextElementSibling)if(e.matches(".cs,.mq"))soal.push(e);
+for(e=ko.nextElementSibling;e&&e.tagName!=="H4";)e=e.nextElementSibling;
+soal.forEach(function(q){ko.parentNode.insertBefore(q,e&&e.parentNode===ko.parentNode?e:null)});
+MATERI.silo=d.innerHTML;
+})();
+</script>
+<script id="pancasila-mudah-js">
+(function(){
+if(typeof MATERI==="undefined"||!MATERI.pancasila)return;
+function man(x,y){return '<circle cx="'+x+'" cy="'+(y+9)+'" r="9"/><path d="M'+x+' '+(y+18)+'v24M'+(x-13)+' '+(y+34)+'l13-10l13 10M'+(x-10)+' '+(y+62)+'l10-20l10 20M'+(x-4)+' '+(y+11)+'q4 4 8 0"/>'}
+function t(x,y,s,c,z){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(z||12)+'" font-weight="700" stroke="none" fill="'+(c||"currentColor")+'">'+s+'</text>'}
+var G="#168A5B",O="#C58A1C";
+var gbr='<div style="margin:12px 0;padding:10px;border:2px dashed #D4A03C;border-radius:16px"><svg viewBox="0 0 320 210" role="img" aria-label="Usulan Yamin, Soepomo, Soekarno, lalu Piagam Jakarta dan pengesahan" style="display:block;width:100%;max-width:440px;margin:auto;font-family:Comic Sans MS,Chalkboard SE,cursive" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+
+man(55,26)+man(160,26)+man(265,26)+t(55,16,"29 Mei",O)+t(160,16,"31 Mei",O)+t(265,16,"1 Juni",O)+t(55,104,"Yamin")+t(160,104,"Soepomo")+t(265,104,"Soekarno")+t(265,120,"“Pancasila!”",G)+
+'<path d="M55 114q10 26 55 30M160 112v24M262 128q-14 16-52 18"/>'+t(160,160,"22 Juni: Piagam Jakarta",O,13)+'<path d="M160 167v16M154 177l6 7l6-7"/>'+t(160,202,"18 Agustus: DISAHKAN ✓",G,14)+'</svg></div>';
+function soal(q,o,j,why){return '<div class="cs skd"><span class="skdtag">Coba tebak</span><p>'+q+'</p><ol><li>'+o.join("</li><li>")+'</li></ol><details><summary>Lihat jawaban dan pembahasan</summary><div class="jw"><b>Jawaban: '+j+'.</b> '+why+'</div></details></div>'}
+var S=["Ketuhanan","Kemanusiaan","Persatuan","Kerakyatan","Keadilan sosial"];
+var isi='<h4>Kenalan dulu: apa itu Pancasila?</h4>'+
+'<p><b>Pancasila</b> adalah lima prinsip dasar negara Indonesia. Gampangnya, ini <b>pegangan bersama</b> supaya orang yang berbeda agama, suku, dan pendapat tetap bisa hidup dalam satu negara.</p>'+
+'<div class="tbw"><table class="tb "><thead><tr><th>Sila</th><th>Intinya</th><th>Contoh sehari-hari</th></tr></thead><tbody>'+
+'<tr><td>1. Bintang</td><td>Iman dan toleransi</td><td>Memberi teman waktu beribadah</td></tr>'+
+'<tr><td>2. Rantai</td><td>Memanusiakan orang</td><td>Menolong korban tanpa tanya sukunya</td></tr>'+
+'<tr><td>3. Beringin</td><td>Tetap satu</td><td>Gotong royong, cinta produk dalam negeri</td></tr>'+
+'<tr><td>4. Banteng</td><td>Berunding</td><td>Musyawarah saat beda pendapat</td></tr>'+
+'<tr><td>5. Padi dan kapas</td><td>Adil dan tidak berlebihan</td><td>Bantuan dibagi sesuai hak, tidak pamer</td></tr>'+
+'</tbody></table></div>'+
+'<p><b>Lahirnya, dalam satu gambar</b></p>'+gbr+
+'<p><b>Cara menjawab soal cerita</b></p><ol><li>Cari <b>tindakan</b> tokohnya, abaikan nama dan tempat.</li><li>Tanya: ini soal ibadah, perlakuan ke orang, kerukunan, berunding, atau pembagian yang adil?</li><li>Pilih sila yang paling langsung kena.</li></ol>'+
+'<p><b>Sering tertukar:</b> sila 2 soal <b>cara memperlakukan orang</b>. Sila 5 soal <b>pembagian hak dan gaya hidup</b>.</p>'+
+soal("Warga beda pendapat soal jadwal ronda. Ketua RT mengajak berunding sampai sepakat. Ini sila ...",S,"D","Kuncinya berunding sampai sepakat, yaitu sila ke-4.")+
+soal("Petugas loket melayani penyandang disabilitas dengan sabar dan tidak merendahkan. Ini sila ...",S,"B","Fokusnya cara memperlakukan orang, yaitu sila ke-2.")+
+soal("Seorang pejabat menahan diri untuk tidak memamerkan barang mewah. Ini sila ...",S,"E","Tidak bergaya hidup mewah termasuk butir sila ke-5.");
+var d=document.createElement("template");d.innerHTML=MATERI.pancasila;
+var h=[].filter.call(d.content.querySelectorAll("h4"),function(x){return /^Lima sila/.test(x.textContent)})[0];
+if(!h)return;
+var b=document.createElement("template");b.innerHTML=isi;h.parentNode.insertBefore(b.content,h);
+MATERI.pancasila=d.innerHTML;
+if(typeof OUTLINE!=="undefined"&&OUTLINE.pancasila)OUTLINE.pancasila[0].i.splice(1,0,{t:"Kenalan dulu: apa itu Pancasila?"});
+})();
+</script>
+<script id="hitung-figserial-mudah-js">
+(function(){
+if(typeof MATERI==="undefined"||typeof OUTLINE==="undefined")return;
+var G="#168A5B",O="#C58A1C";
+function t(x,y,s,c,z){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+(z||13)+'" font-weight="700" stroke="none" fill="'+(c||"currentColor")+'">'+s+'</text>'}
+function man(x,y,arm){return '<circle cx="'+x+'" cy="'+(y+9)+'" r="9"/><path d="M'+x+' '+(y+18)+'v24M'+(x-10)+' '+(y+62)+'l10-20l10 20M'+(x-4)+' '+(y+11)+'q4 4 8 0'+(arm||'M'+(x-13)+' '+(y+34)+'l13-10l13 10')+'"/>'}
+function svg(h,l,isi){return '<div style="margin:12px 0;padding:10px;border:2px dashed #D4A03C;border-radius:16px"><svg viewBox="0 0 320 '+h+'" role="img" aria-label="'+l+'" style="display:block;width:100%;max-width:440px;margin:auto;font-family:Comic Sans MS,Chalkboard SE,cursive" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+isi+'</svg></div>'}
+function tab(rows){return '<div class="tbw"><table class="tb "><thead><tr><th>'+rows[0].join("</th><th>")+'</th></tr></thead><tbody>'+rows.slice(1).map(function(r){return "<tr><td>"+r.join("</td><td>")+"</td></tr>"}).join("")+'</tbody></table></div>'}
+function soal(q,o,j,why){return '<div class="cs skd"><span class="skdtag">Coba tebak</span><p>'+q+'</p><ol><li>'+o.join("</li><li>")+'</li></ol><details><summary>Lihat jawaban dan pembahasan</summary><div class="jw"><b>Jawaban: '+j+'.</b> '+why+'</div></details></div>'}
+function pasang(k,judul,isi){
+ if(!MATERI[k]||!OUTLINE[k])return;
+ var d=document.createElement("template");d.innerHTML=MATERI[k]+"<h4>"+judul+"</h4>"+isi;MATERI[k]=d.innerHTML;
+ var it=OUTLINE[k][0].i,n=0;it.forEach(function(x,i){if(/^Tujuan/.test(x.t||""))n=i+1});it.splice(n,0,{t:judul})}
+
+pasang("hitung","Kenalan dulu: cara santai berhitung",
+"<p>Soal hitung bukan adu rumit. Yang dicari: <b>urutan yang benar</b> dan <b>cara paling pendek</b>.</p>"+
+"<p><b>Urutan mengerjakan</b></p>"+tab([["Giliran","Kerjakan","Contoh"],["1","Dalam kurung","(2 + 3) = 5"],["2","Pangkat dan akar","3² = 9"],["3","Kali dan bagi, dari kiri","12 ÷ 3 × 2 = 8"],["4","Tambah dan kurang, dari kiri","10 − 4 + 1 = 7"]])+
+"<p><b>Pecah angka yang susah</b></p>"+
+svg(170,"Stikman memecah 15 persen dari 80 menjadi 10 persen dan 5 persen",man(45,40)+t(45,24,"Pecah aja!",null,12)+t(195,30,"15% dari 80",null,16)+'<path d="M170 42l-30 26M220 42l30 26"/>'+t(135,90,"10% = 8",O)+t(255,90,"5% = 4",O)+'<path d="M140 100l40 24M250 100l-40 24"/>'+t(195,148,"8 + 4 = 12 ✓",G,16))+
+tab([["Ketemu","Ganti jadi"],["× 5","× 10 lalu ÷ 2"],["× 25","× 100 lalu ÷ 4"],["25%","÷ 4"],["12,5%","÷ 8"]])+
+soal("Hasil dari 8 + 4 × 3 − 6 ÷ 2 adalah ...",["15","17","33","12","21"],"B","Kali dan bagi dulu: 4 × 3 = 12 dan 6 ÷ 2 = 3. Lalu 8 + 12 − 3 = 17.")+
+soal("15% dari 240 adalah ...",["24","32","36","40","48"],"C","10% = 24, 5% = 12, jumlahnya 36.")+
+soal("25 × 48 = ...",["1.000","1.100","1.150","1.200","1.250"],"D","48 × 100 = 4.800, lalu dibagi 4 = 1.200."));
+
+var x=[45,122,199,276],a=["M45 58l18-4v-28M57 32l6-7l6 7","M122 58h30M145 52l7 6l-7 6","M199 58l20 22M211 80h8v-8"],orang="";
+a[2]="M199 58q20 4 18 30M211 82l6 7l5-8";
+x.forEach(function(p,i){orang+=man(p,34,i<3?a[i]:"M"+(p-13)+" 68l13-10")+t(p,122,["atas","kanan","bawah","?"][i],i<3?null:O)});
+pasang("figserial","Kenalan dulu: cara membaca pola gambar",
+"<p>Figural serial itu <b>gambar berurutan</b>. Tugasmu: cari <b>apa yang berubah</b> dari satu kotak ke kotak berikutnya, lalu teruskan.</p>"+
+"<p><b>Cek 4 hal ini, satu per satu</b></p>"+tab([["Cek","Pertanyaannya","Contoh"],["Putar","Arahnya berubah?","↑ → ↓ ←"],["Jumlah","Bertambah atau berkurang?","● ●● ●●●"],["Warna","Gantian hitam dan putih?","■ □ ■ □"],["Posisi","Pindah tempat?","kiri, tengah, kanan"]])+
+svg(172,"Stikman memutar tangan: atas, kanan, bawah, lalu berikutnya kiri",orang+t(160,156,"Muter searah jarum jam. Jadi ? = kiri",G,12))+
+"<p>Kalau gambarnya ramai, <b>fokus ke satu bagian dulu</b>. Coret opsi yang salah, baru cek bagian lain.</p>"+
+soal("↑ → ↓ ... Gambar berikutnya adalah ...",["↑","→","↓","←","↗"],"D","Panah berputar 90° searah jarum jam, jadi setelah bawah adalah kiri.")+
+soal("● , ●● , ●●● , ... Berikutnya adalah ...",["●●","●●●","●●●●","●●●●●","●"],"C","Jumlah titik bertambah satu tiap langkah.")+
+soal("■ , □□ , ■■■ , □□□□ , ... Berikutnya adalah ...",["□□□□□","■■■■■","■■■■","□□□□","■■■■■■"],"B","Jumlah bertambah satu (jadi 5) dan warna bergantian (giliran hitam)."));
+})();
+</script>
 </body>
 </html>
