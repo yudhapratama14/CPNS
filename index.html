@@ -10639,5 +10639,23 @@ new MutationObserver(function(m,o){if(document.getElementById("pmo")){atur();o.d
 nanti()})();
 </script>
 <style id="tengah-css">@media (min-width:900px){#main .view-inner{margin-left:auto!important;margin-right:auto!important}}</style>
+<style id="desktop-baca-css">
+html body #lesson .lc.materi details.mc .mb .mp-done{order:99;grid-column:1/-1;clear:both}
+@media (min-width:900px){
+html body #main #lesson{max-width:860px;margin-left:auto!important;margin-right:auto!important}
+html body #lesson,html body #lesson .lc.materi{--read:100%}
+html body #lesson .lc.materi details.mc .mb :is(p,li,ul,ol,.anx,.memo,.analogi,.cs){max-width:none!important}
+html body #lesson .lc.materi details.mc .mb .mp-done{width:auto;min-width:260px;margin-left:auto;margin-right:0}
+html body #lesson .dk-lanjut{width:auto!important;min-width:320px;max-width:100%;display:flex;justify-content:center;margin-left:auto!important;margin-right:auto!important}
+}
+</style>
+<script id="desktop-rapi-js">
+(function(){
+var L=document.getElementById("lesson");if(!L)return;var t;
+function atur(){
+ [].forEach.call(L.querySelectorAll(".mp-done"),function(b){var m=b.parentNode;while(m.classList.contains("mb")&&m.nextElementSibling)m.appendChild(m.nextElementSibling);if(b.nextElementSibling)m.appendChild(b)});
+ [].forEach.call(L.querySelectorAll("button,a"),function(b){if(/^\s*Lanjut:/.test(b.textContent))b.classList.add("dk-lanjut")})}
+new MutationObserver(function(){clearTimeout(t);t=setTimeout(atur,150)}).observe(L,{childList:true,subtree:true});atur()})();
+</script>
 </body>
 </html>
