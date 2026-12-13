@@ -11258,6 +11258,65 @@ tabel("Soal tabel 2: baris dan kolom",["Kolom A","Kolom B","Kolom C"],[["3","4",
 tabel("Soal tabel 3: cari p + q",["Urutan","Deret X","Deret Y"],[["1","4","2"],["2","7","6"],["3","10","18"],["4","13","54"],["5","p","q"]],[],false,["Kolom X selalu + 3, jadi p = 16","Kolom Y selalu × 3, jadi q = 162","Jawab: p + q = 178"])});
 })();</script>
 <style id="mini-css">html body table.mini{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:collapse;margin:8px 0}html body table.mini thead{display:table-header-group!important}html body table.mini tbody{display:table-row-group!important}html body table.mini tr{display:table-row!important}html body table.mini :is(th,td){display:table-cell!important;min-width:0!important;border:1px solid rgba(128,128,128,.4)!important;padding:7px 2px!important;text-align:center!important}html body table.mini :is(th,td)::before{content:none!important}html body table.mini :is(th,td):first-child{width:17%;white-space:nowrap;font-size:13px}</style>
+<script id="deret-coret-peta-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.deret!=="string"||MATERI.deret.indexOf("pc-bedah")>=0)return;
+if(typeof document!=="undefined"&&!document.getElementById("pc-css")){var st=document.createElement("style");st.id="pc-css";
+st.textContent='svg.pc text{font-family:"Coret","Coret Rapat",cursive;font-size:19px;fill:var(--ink)}svg.pc .h{font-weight:700;font-size:21px;fill:var(--brand-strong)}svg.pc .s{font-size:15px;opacity:.7}svg.pc .r{fill:var(--red);font-weight:700}svg.pc .g{fill:var(--ok);font-weight:700}svg.pc .b{fill:#2F6FE0;font-weight:700}svg.pc .f{fill:#B7791F;font-weight:700}html[data-theme=dark] svg.pc .b{fill:#7FB0FF}html[data-theme=dark] svg.pc .f{fill:#FFD166}svg.pc .bx{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:2;stroke-linejoin:round}svg.pc .q{fill:none;stroke:var(--red);stroke-width:2.4;stroke-dasharray:5 4;stroke-linecap:round}svg.pc .ar{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}svg.pc .ln{stroke:var(--line);stroke-width:2}svg.pc .x{fill:none;stroke:var(--red);stroke-width:2.4}';
+document.head.appendChild(st)}
+var W=520;
+function t(x,y,s,c,a){return '<text x="'+x+'" y="'+y+'"'+(c?' class="'+c+'"':'')+(a?' text-anchor="'+a+'"':'')+'>'+s+'</text>'}
+function box(cx,y,q){return '<rect x="'+(cx-24)+'" y="'+y+'" width="48" height="34" rx="8" class="'+(q?'q':'bx')+'"/>'}
+function arc(x1,x2,y,dir,col){var m=(x1+x2)/2,e=x2-7,s=x1+7,yy=y+dir*26,h=dir<0?'M'+(e-6)+' '+(y-8)+'L'+e+' '+y+'L'+(e+6)+' '+(y-9):'M'+(e-6)+' '+(y+8)+'L'+e+' '+y+'L'+(e+6)+' '+(y+9);
+ return '<path class="ar" stroke="'+col+'" d="M'+s+' '+y+'Q'+m+' '+yy+' '+e+' '+y+h+'"/>'}
+var RED="var(--red)",GRN="var(--ok)",BLU="#2F6FE0";
+/* satu blok bedah: judul, item, arc bawah, arc atas, pembahasan, cara cepat */
+function blok(y0,judul,it,lo,up,bahas,cepat,ans){
+ var o=t(16,y0+22,judul,"h"),x0=48,st=(W-96)/(it.length-1>6?it.length-1:6)>74?74:(W-96)/(it.length-1),cx=[];
+ st=Math.min(74,(W-80)/(it.length-1));
+ it.forEach(function(v,i){var x=40+i*st;cx.push(x);var q=v==="?";o+=box(x,y0+66,q)+t(x,y0+90,v,q?"r":"","middle")});
+ (up||[]).forEach(function(u){o+=arc(cx[u[0]],cx[u[1]],y0+62,-1,u[3]||BLU)+t((cx[u[0]]+cx[u[1]])/2,y0+42,u[2],"b","middle")});
+ (lo||[]).forEach(function(l){o+=arc(cx[l[0]],cx[l[1]],y0+104,1,l[3]||GRN)+t((cx[l[0]]+cx[l[1]])/2,y0+144,l[2],l[4]||"g","middle")});
+ o+=t(16,y0+170,bahas,"")+t(16,y0+170,"","")+t(16,y0+196,"Cepat: "+cepat,"f");
+ o+='<path class="ln" d="M16 '+(y0+212)+'H504"/>';return o}
+function seq(n,fn){var a=[];for(var i=0;i<n;i++)a.push(fn(i));return a}
+function bedah(){
+ var o='';
+ var d=function(n){return seq(n,function(i){return [i,i+1]})};
+ o+=blok(0,"1. Selisih tetap → aritmetika",["4","9","14","19","?"],d(4).map(function(p){return [p[0],p[1],"+5"]}),null,"selisih +5 terus, jadi 19 + 5 = 24","3 selisih pertama sama? Langsung tambah, stop cek.");
+ o+=blok(216,"2. Selisih naik tetap → bertingkat dua",["3","4","7","12","19","?"],[[0,1,"+1","","g"],[1,2,"+3"],[2,3,"+5"],[3,4,"+7"],[4,5,"+9","","r"]],[[0,2,"+2"],[1,3,"+2"],[2,4,"+2"]],"selisih 1,3,5,7 (naik 2) → 9, jadi 19 + 9 = 28","Selisih berikut = selisih terakhir + 2. Hasil: 28.");
+ o+=blok(432,"3. Selisih berlipat → ×2 tiap langkah",["4","7","13","25","?"],[[0,1,"+3"],[1,2,"+6"],[2,3,"+12"],[3,4,"+24","","r"]],[[0,1,"×2",RED],[1,2,"×2",RED]],"selisih 3, 6, 12 → 24, jadi 25 + 24 = 49","Tebak kali tambah: ×2 − 1. 25 × 2 − 1 = 49.");
+ o+=blok(648,"4. Selisih kuadrat → 1, 4, 9, 16, ...",["2","3","7","16","32","?"],[[0,1,"1²"],[1,2,"2²"],[2,3,"3²"],[3,4,"4²"],[4,5,"5²","","r"]],null,"selisih 1, 4, 9, 16 → 25, jadi 32 + 25 = 57","Selisih 1, 4, 9? Kuadrat berikutnya. 5² = 25.");
+ o+=blok(864,"5. Naik-turun → dua deret terjalin",["5","3","9","6","13","9","?"],[[1,3,"+3"],[3,5,"+3"]],[[0,2,"+4"],[2,4,"+4"],[4,6,"+4","","r"]],"suku ke-7 ikut ganjil: 5, 9, 13 → +4 → 17","Angka naik-turun? Pisah ganjil/genap dulu. 17.");
+ return '<div style="margin:12px 0;border:1px solid var(--line);border-radius:16px;padding:8px 0"><svg class="pc" viewBox="0 0 '+W+' 1076" role="img" aria-label="Bedah soal lima pola deret angka: selisih tetap, naik tetap, berlipat, kuadrat, dan selang-seling" style="display:block;width:100%;height:auto"><text x="260" y="0" class="s"></text>'+o+'</svg></div>'}
+function alur(){
+ var o=t(16,26,"Cara cepat: periksa dalam 10 detik","h"),y=48,rows=[
+ ["1","Naik-turun?","pisah ganjil dan genap","b"],
+ ["2","Selisih sama?","tambah selisihnya","g"],
+ ["3","Selisih naik tetap?","selisih + beda selisih","g"],
+ ["4","Selisih berlipat?","lanjut kelipatan, ×2 ± k","g"],
+ ["5","Selisih 1, 4, 9?","kuadrat berikutnya","g"]];
+ rows.forEach(function(r,i){var yy=y+i*62;
+  o+='<rect x="16" y="'+yy+'" width="204" height="40" rx="10" class="bx"/>'+t(28,yy+27,r[0]+". "+r[1],"")
+  +'<path class="ar" stroke="var(--ok)" d="M224 '+(yy+20)+'H256m-8 -7l8 7l-8 7"/>'
+  +'<rect x="262" y="'+yy+'" width="242" height="40" rx="10" class="bx" style="stroke:var(--ok)"/>'+t(274,yy+27,r[2],r[3]);
+  if(i<4)o+='<path class="ar" stroke="var(--red)" d="M118 '+(yy+42)+'V'+(yy+60)+'m-6 -7l6 7l6 -7"/>'+t(130,yy+57,"bukan","r")});
+ o+=t(16,y+5*62+14,"Nggak ada yang cocok? Hitung selisih dua kali.","r")+t(16,y+5*62+42,"Uji aturan di SEMUA suku sebelum yakin.","f");
+ return '<div style="margin:12px 0;border:1px solid var(--line);border-radius:16px;padding:8px 0"><svg class="pc" viewBox="0 0 '+W+' 430" role="img" aria-label="Alur cepat menebak pola deret: naik-turun, selisih tetap, selisih naik tetap, berlipat, kuadrat" style="display:block;width:100%;height:auto">'+o+'</svg></div>'}
+function jebak(){
+ var J=[["1. Jangan kunci pola dini","1, 2, 4, ? → 8 (kira ×2)","selisih 1, 2 bisa lanjut 3: 1,2,4,7,11"],
+ ["2. Naik-turun jangan dijadikan satu","2, 9, 4, 7, 6, 5, ? → cari selisih urut","ganjil 2,4,6 → 8 | genap 9,7,5 → 3"],
+ ["3. Kali tambah bukan aritmetika","3, 8, 18, 38 → +5 terus","selisih 5,10,20 berlipat → ×2+2 → 78"],
+ ["4. Huruf lewat Z kembali ke A","X, Z, ? → lanjut ke huruf 27","X, Z, B, D (Z ke A, loncat 2)"]],o='';
+ J.forEach(function(j,i){var y=i*104;
+  o+=t(16,y+28,j[0],"h")+t(16,y+57,"✗","r")+t(44,y+57,j[1],"r")+'<path class="x" d="M40 '+(y+53)+'q30 -7 60 0t60 0t60 0t60 0"/>'+t(16,y+86,"✓","g")+t(44,y+86,j[2],"g")+'<path class="ln" d="M16 '+(y+98)+'H504"/>'});
+ return '<div style="margin:12px 0;border:1px solid var(--line);border-radius:16px"><svg class="pc" viewBox="0 0 '+W+' 416" role="img" aria-label="Coret-coretan jebakan deret angka" style="display:block;width:100%;height:auto">'+o+'</svg></div>'}
+var A='<h4>Bedah soal: lima pola, pembahasan, dan cara cepatnya</h4>'+bedah()+'<h4>Alur cepat tebak pola</h4>'+alur();
+var m=MATERI.deret;
+m=m.replace(/(<h4>Peta selisih: tebak jenis polanya<\/h4>[\s\S]*?<h4>Jebakan tambahan<\/h4><ul>[\s\S]*?<\/ul>)/,function(x){return x+jebak()});
+m=m.replace(/(<h4>Peta selisih: tebak jenis polanya<\/h4>\s*<div class="tbw">[\s\S]*?<\/table><\/div>)/,function(x){return x+A});
+m=m.replace("<h4>Bedah soal: lima","<h4 id=\"pc-bedah\">Bedah soal: lima");
+MATERI.deret=m;
+}catch(e){console.error(e)}})();</script>
 <script id="deret-bedah-hots">(function(){if(typeof MATERI==="undefined"||!MATERI.deret)return;
 function tb(judul,rows,note){var n=rows[0].length,w=300/n,h=30,o='<text x="10" y="24" font-size="19" font-weight="700">'+judul+'</text>';
 rows.forEach(function(r,i){r.forEach(function(v,j){var x=20+j*w,y=36+i*h,q=i&&/[a-z?]/.test(v);o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(q?'rgba(255,190,40,.35)':'none')+'" stroke="currentColor" stroke-opacity=".55"/><text x="'+(x+w/2)+'" y="'+(y+21)+'" font-size="'+(i?18:15)+'" text-anchor="middle">'+v+'</text>'})});
@@ -11320,5 +11379,65 @@ html body #lesson .lc-act.endcard .ec-t+.btn::after{margin:0;opacity:.8}
 html body #lesson:has(.sbt button[data-sgi]:last-child:not(.is-active)) .endcard{display:none!important}
 </style>
 <script id="rapih-skala">(function(){var F={"12.5px":"12px","13px":"14px","13.5px":"14px","14.5px":"14px","15px":"16px","15.5px":"16px","16.5px":"16px","17px":"18px"},R={"10px":"12px","14px":"12px","15px":"12px","16px":"12px","20px":"18px","22px":"18px","24px":"18px"};function snap(list){for(var i=0;i<list.length;i++){var r=list[i],st=r.style;if(st){[["font-size",F],["border-radius",R]].forEach(function(p){var v=st.getPropertyValue(p[0]);if(p[1][v])st.setProperty(p[0],p[1][v],st.getPropertyPriority(p[0]))})}if(r.cssRules)snap(r.cssRules)}}function run(){[].forEach.call(document.styleSheets,function(x){try{snap(x.cssRules)}catch(e){}})}run();addEventListener("load",function(){run();setTimeout(run,1500)})})();</script>
+<style id="ux-max-2">/* ===== UX-MAX 2: perbesar coretan + petunjuk geser tabel (additive, aman dihapus utuh) ===== */
+html body #lesson .tbw{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+html body #lesson .tbw.ux-r{box-shadow:inset -18px 0 14px -14px rgba(16,44,82,.38)}
+html body #lesson .tbw.ux-l{box-shadow:inset 18px 0 14px -14px rgba(16,44,82,.38)}
+html body #lesson .tbw.ux-l.ux-r{box-shadow:inset 18px 0 14px -14px rgba(16,44,82,.38),inset -18px 0 14px -14px rgba(16,44,82,.38)}
+html[data-theme=dark] body #lesson .tbw.ux-r{box-shadow:inset -18px 0 14px -14px rgba(0,0,0,.7)}
+html[data-theme=dark] body #lesson .tbw.ux-l{box-shadow:inset 18px 0 14px -14px rgba(0,0,0,.7)}
+html[data-theme=dark] body #lesson .tbw.ux-l.ux-r{box-shadow:inset 18px 0 14px -14px rgba(0,0,0,.7),inset -18px 0 14px -14px rgba(0,0,0,.7)}
+html body [data-uxz]{position:relative}
+html body svg.ux-zm{cursor:zoom-in}
+html body .ux-zb{position:absolute;top:8px;right:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 11px;border-radius:17px;border:1.5px solid var(--line,#E3E6EB);background:var(--surface,#fff);color:var(--ink,#111418);font:inherit;font-size:13px;font-weight:700;cursor:pointer;opacity:.92;box-shadow:0 2px 8px rgba(16,44,82,.12)}
+html body .ux-zb:hover{opacity:1}
+html body .ux-zb:active{transform:scale(.96)}
+html.uxz-lock,html.uxz-lock body{overflow:hidden!important}
+#uxz{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;background:rgba(8,14,28,.86);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#uxz[hidden]{display:none}
+#uxz .uxz-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;color:#fff;font-size:14px;font-weight:700}
+#uxz .uxz-bar div{display:flex;align-items:center;gap:6px}
+#uxz .uxz-bar button{min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+#uxz .uxz-bar button:active{background:rgba(255,255,255,.28)}
+#uxz .uxz-bar b{min-width:48px;text-align:center;font-size:13px}
+#uxz .uxz-st{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 12px calc(18px + env(safe-area-inset-bottom,0px));touch-action:pan-x pan-y pinch-zoom}
+#uxz .uxz-in{margin:0 auto;background:var(--surface,#fff);color:var(--ink,#111418);border-radius:16px;padding:10px;box-sizing:border-box}
+#uxz .uxz-in>*{margin:0!important;max-width:none!important;width:100%!important}
+#uxz .uxz-in svg{width:100%!important;height:auto!important;display:block}
+#uxz .uxz-in .ux-zb{display:none}
+#uxz .uxz-tip{color:rgba(255,255,255,.75);font-size:12px;text-align:center;padding:0 12px 4px}
+</style>
+<script id="ux-max-2-js">(function(){try{
+var L=document.getElementById("lesson");if(!L||document.getElementById("uxz"))return;
+var SEL='svg.pc,svg.cj,svg.cp,svg.dw,.coret svg,.dwg svg,.mb svg[viewBox]',SKIP='button,a,summary,nav,.home-mascot,.mk-svg,.lt-seg,.lt-dots,#uxz';
+var LV=[1,1.5,2,3,4],zi=0,last=null,ov,inn,val;
+function ok(s){if(!s.getAttribute("viewBox")||s.closest(SKIP))return false;var r=s.getBoundingClientRect();return r.width>=220&&r.height>=90}
+function unit(s){var p=s.parentElement;if(!p)return s;if(p.matches(".mb,.lc,.mc,details,section,#lesson,.sgrp,.lc.materi")||p.children.length>3)return s;return p}
+function mark(){[].forEach.call(L.querySelectorAll(SEL),function(s){if(s.dataset.uxm)return;if(!ok(s))return;s.dataset.uxm="1";s.classList.add("ux-zm");var u=unit(s);
+ if(u!==s&&!u.querySelector(":scope>.ux-zb")){u.setAttribute("data-uxz","");var b=document.createElement("button");b.type="button";b.className="ux-zb";b.setAttribute("aria-label","Perbesar coretan");b.textContent="\u2922 Perbesar";u.appendChild(b)}})}
+function build(){ov=document.createElement("div");ov.id="uxz";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Tampilan perbesar");
+ ov.innerHTML='<div class="uxz-bar"><span>Perbesar coretan</span><div><button type="button" data-z="-" aria-label="Perkecil">\u2212</button><b aria-live="polite"></b><button type="button" data-z="+" aria-label="Perbesar">+</button><button type="button" data-z="r">Pas</button><button type="button" data-z="x" aria-label="Tutup">\u2715</button></div></div><div class="uxz-st"><div class="uxz-in"></div></div><div class="uxz-tip">Geser untuk menjelajah. Ketuk dua kali untuk zoom. Esc untuk tutup.</div>';
+ document.body.appendChild(ov);inn=ov.querySelector(".uxz-in");val=ov.querySelector("b");
+ ov.addEventListener("click",function(e){var b=e.target.closest("button[data-z]");if(b){e.stopPropagation();var z=b.dataset.z;if(z==="x")close();else if(z==="+")set(zi+1);else if(z==="-")set(zi-1);else set(fit());return}if(e.target.classList.contains("uxz-st")||e.target===ov)close()});
+ inn.addEventListener("dblclick",function(){set(zi>=2?fit():Math.max(zi+2,2))});
+ ov.addEventListener("wheel",function(e){if(e.ctrlKey||e.metaKey){e.preventDefault();set(zi+(e.deltaY<0?1:-1))}},{passive:false})}
+function fit(){return innerWidth<600?1:0}
+function set(i){zi=Math.max(0,Math.min(LV.length-1,i));var base=Math.min(innerWidth-24,1000);inn.style.width=Math.round(base*LV[zi])+"px";val.textContent=Math.round(LV[zi]*100)+"%"}
+function open(s){if(!ov)build();last=document.activeElement;var u=unit(s),c=u.cloneNode(true);[].forEach.call(c.querySelectorAll("[id]"),function(n){n.removeAttribute("id")});if(c.removeAttribute){c.removeAttribute("id");c.removeAttribute("data-uxz")}
+ [].forEach.call(c.querySelectorAll(".ux-zb"),function(n){n.remove()});inn.textContent="";inn.appendChild(c);ov.hidden=false;document.documentElement.classList.add("uxz-lock");set(innerWidth<600?2:0);var st=ov.querySelector(".uxz-st");st.scrollTop=0;st.scrollLeft=0;ov.querySelector('[data-z="x"]').focus()}
+function close(){if(!ov||ov.hidden)return;ov.hidden=true;inn.textContent="";document.documentElement.classList.remove("uxz-lock");if(last&&last.focus)try{last.focus({preventScroll:true})}catch(e){}}
+L.addEventListener("click",function(e){var b=e.target.closest(".ux-zb");var s=null;if(b){s=b.parentElement.querySelector("svg.ux-zm")}else{s=e.target.closest("svg.ux-zm")}
+ if(s){e.preventDefault();open(s)}});
+document.addEventListener("keydown",function(e){if(!ov||ov.hidden)return;var k=e.key;if(k==="Escape"){e.preventDefault();close()}else if(k==="+"||k==="="){e.preventDefault();set(zi+1)}else if(k==="-"){e.preventDefault();set(zi-1)}else if(k==="0"){e.preventDefault();set(fit())}
+ else if(k==="Tab"){var f=[].slice.call(ov.querySelectorAll("button")),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+/* petunjuk geser tabel */
+var raf=0;function upd(){raf=0;[].forEach.call(L.querySelectorAll(".tbw"),function(w){var l=w.scrollLeft>2,r=w.scrollLeft+w.clientWidth<w.scrollWidth-2;w.classList.toggle("ux-l",l);w.classList.toggle("ux-r",r)})}
+function sched(){if(!raf)raf=requestAnimationFrame(upd)}
+function all(){mark();sched()}
+L.addEventListener("scroll",sched,true);addEventListener("resize",sched);
+var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(all,120)}).observe(L,{childList:true,subtree:true});
+all();
+}catch(e){console.error(e)}})();
+</script>
 </body>
 </html>
