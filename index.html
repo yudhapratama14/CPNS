@@ -10814,7 +10814,7 @@ RED='stroke="#E5484D" stroke-width="3" stroke-linecap="round" stroke-linejoin="r
 GRN='stroke="#1FA971" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"',
 BLU='stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"';
 function tx(x,y,sz,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'"'+(b?' font-weight="700"':"")+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':"")+">"+t+"</text>"}
-function wrap(id,h,label,body,cap){return '<div class="dwg drz" id="'+id+'" style="padding:14px 14px 14px;margin:16px 0"><svg class="dw" viewBox="-12 -8 364 '+(h+20)+'" role="img" aria-label="'+label+'">'+body+'</svg><div class="dwc" style="margin-top:12px;padding:0 4px">'+cap+"</div></div>"}
+function wrap(id,h,label,body,cap){return '<div class="dwg drz" id="'+id+'" style="padding:14px;margin:16px auto;max-width:460px;box-sizing:border-box"><svg class="dw" viewBox="-12 -8 364 '+(h+20)+'" role="img" aria-label="'+label+'">'+body+'</svg><div class="dwc" style="margin-top:12px;padding:0 4px">'+cap+"</div></div>"}
 function ttl(t,w){return tx(6,26,23,t,"",1,"start")+'<g filter="url(#bdwob)"><path d="M8 33q80 5 '+w+' -1" '+RED+"/></g>"}
 /* busur loncat: dari x1 ke x2, atas (dir=-1) atau bawah (dir=1), mata panah mengarah ke bawah atau atas */
 function arc(x1,x2,y,dir,col,h){var m=(x1+x2)/2,e=x2-8,s=x1+8,yy=y+dir*h*2;
