@@ -10397,7 +10397,7 @@ function build(){
   d.querySelector(".mp-done").onclick=function(){var k=key(d);if(S[k])delete S[k];else S[k]=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}paint();if(S[k]&&i<cards.length-1){d.open=false;go(i+1)}}});
  var md=el("div","mp-modes");bar.l=el("button","","Daftar isi");bar.l.setAttribute("aria-expanded","false");bar.l.onclick=function(){var h=bar.chips.hidden=!bar.chips.hidden;bar.l.className=h?"":"on";bar.l.setAttribute("aria-expanded",!h)};bar.t=el("button","","Tebak kata kunci");md.append(bar.l,bar.t);
   bar.t.onclick=function(){tebak=!tebak;if(tebak)cards[cur].open=true;paint()};
- bar.append(top,md,bar.chips);cards[0].before(bar);
+ bar.append(top,md,bar.chips);(cards[0].parentElement.querySelector(":scope>.simhold,:scope>details.mc")||cards[0]).before(bar);
  paint()}
 L.addEventListener("click",function(e){
  if(e.target.closest(".sbt button")){setTimeout(build,80);return}
@@ -10758,6 +10758,67 @@ html body .coret .cz{padding:8px}
 @media (max-width:380px){html body .coret{--gut:46px}html body .coret .ln:not(.vr)::before{left:-26px}}
 @media print{html body .coret{break-inside:avoid}}
 </style>
+<style id="dd-css">
+html body #lesson figure.dd{grid-column:1/-1;margin:8px auto 16px;max-width:380px;width:100%}
+html body #lesson figure.dd svg{display:block;width:100%;height:auto;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body #lesson figure.dd text{fill:var(--ink);stroke:none;font:400 15px "Coret Rapat",Kalam,cursive}
+html body #lesson figure.dd text.h{fill:var(--brand-strong);font-weight:700}
+html body #lesson figure.dd path.f{fill:var(--brand-soft)}
+html body #lesson figure.dd path.a{stroke:var(--brand)}
+html body #lesson figure.dd text.e{font-size:42px}
+@media (prefers-reduced-motion:no-preference){
+.dd .bob,.dd .bob2{animation:ddBob 2.4s ease-in-out infinite}.dd .bob2{animation-delay:-1.2s}
+.dd .wave{transform-box:fill-box;transform-origin:0 100%;animation:ddWave 1.4s ease-in-out infinite}
+.dd .dash{stroke-dasharray:6 5;animation:ddDash 1s linear infinite}
+.dd .ddp{transform-origin:20% 100%;transform-box:fill-box;animation:ddPop .5s ease-out both}}
+@keyframes ddBob{50%{transform:translateY(-4px)}}@keyframes ddWave{50%{transform:rotate(-22deg)}}@keyframes ddDash{to{stroke-dashoffset:-22}}@keyframes ddPop{from{opacity:0;transform:scale(.9)}}
+html body #lesson figure.dd svg path.sh{fill:var(--brand-soft);stroke:none}
+html body #lesson figure.dd svg path.ink{fill:none;stroke-width:1.7;stroke-dasharray:1;animation:ddInk 1.1s ease-out both}
+html body #lesson figure.dd svg path.ghost{opacity:.28;stroke-width:1;fill:none}
+@keyframes ddInk{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){html body #lesson figure.dd svg path.ink{animation:none}}
+</style>
+<style id="materi-premium-v3">
+html body #lesson>h2{font-size:calc(27px*var(--fs,1));line-height:1.2;letter-spacing:-.025em;font-weight:800;margin:18px 0 6px;text-wrap:balance}
+html body #lesson>.goal{color:var(--ink-soft);line-height:1.6;margin:0 0 14px;max-width:62ch}
+html body #lesson>.bar{height:4px;border-radius:99px;background:var(--line);overflow:hidden}
+html body #lesson>.tabs2{display:flex;gap:4px;padding:4px;margin:16px 0;border:1px solid var(--line);border-radius:14px;background:var(--brand-soft)}
+html body #lesson>.tabs2 button{flex:1;min-height:40px;border:0;border-radius:10px;background:transparent;color:var(--ink-soft);font-weight:700;box-shadow:none}
+html body #lesson>.tabs2 button.is-active{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.08),0 4px 12px -6px rgba(15,23,42,.18)}
+html body #lesson .sbt{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;border:0;background:none;box-shadow:none;scrollbar-width:none}
+html body #lesson .sbt button{flex:none;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink-soft);font-weight:600;box-shadow:none}
+html body #lesson .sbt button.is-active{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+html body #lesson .lc.materi details.mc,html body #lesson .lc.materi details.mc[open]{border:1px solid var(--line);border-radius:18px;margin:12px 0;background:var(--surface);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+html body #lesson .lc.materi details.mc[open]{border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05),0 18px 40px -28px rgba(15,23,42,.35)}
+html body #lesson .lc.materi details.mc>summary,html body #lesson .lc.materi details.mc[open]>summary{background:var(--surface);color:var(--ink);padding:16px 18px;letter-spacing:-.01em;line-height:1.35}
+html body #lesson .lc.materi details.mc[open]>summary{border-bottom:1px solid var(--line)}
+html body #lesson .lc.materi details.mc[open]>summary *{color:var(--ink)}
+html body #lesson .lc.materi details.mc>summary .mn,html body #lesson .lc.materi details.mc[open]>summary .mn{background:var(--brand-soft);color:var(--brand-strong);border-radius:10px;font-weight:800;font-variant-numeric:tabular-nums}
+html body #lesson .lc.materi details.mc.mp-ok>summary .mn{background:var(--ok-soft);color:var(--ok)}
+html body #lesson .lc.materi details.mc .mb{padding:8px 18px 20px}
+html body #lesson .lc.materi details.mc .mb h4:not(.coret h4){font-size:calc(17px*var(--fs,1));color:var(--ink);letter-spacing:-.015em;margin:24px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+html body #lesson .lc.materi details.mc .mb>h4:first-child{border-top:0;padding-top:0;margin-top:12px}
+html body #lesson .lc.materi details.mc .mb :is(p,li) b:not(.coret b){color:var(--ink);font-weight:750}
+html body #lesson .lc.materi details.mc .mb .kv{gap:8px;margin:12px 0}
+html body #lesson .lc.materi details.mc .mb .kv>div{border:0;border-radius:12px;background:var(--brand-soft);padding:12px 14px;margin:0}
+html body #lesson .lc.materi details.mc .mb .kv>div>b{color:var(--brand-strong);margin-bottom:2px}
+html body #lesson .lc.materi details.mc .mb .tbw:not(.coret .tbw){border:1px solid var(--line);border-radius:14px;margin:14px 0;box-shadow:none}
+html body #lesson .lc.materi details.mc .mb table:not(.coret table){width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+html body #lesson .lc.materi details.mc .mb table:not(.coret table) th{background:var(--brand-soft);color:var(--ink);font-weight:700;text-align:left;border:0;border-bottom:1px solid var(--line);padding:10px 12px}
+html body #lesson .lc.materi details.mc .mb table:not(.coret table) th *{color:var(--ink)}
+html body #lesson .lc.materi details.mc .mb table:not(.coret table) td{border:0;border-bottom:1px solid var(--line);padding:10px 12px}
+html body #lesson .lc.materi details.mc .mb table:not(.coret table) tr:last-child td{border-bottom:0}
+html body #lesson .lc.materi .analogi,html body #lesson .lc.materi details.mc .mb .memo:not(.coret .memo){border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--brand-soft),var(--surface));box-shadow:none;padding:14px 16px;margin:14px 0}
+html body #lesson .lc.materi .analogi>b:first-child{display:block;margin-bottom:6px;color:var(--brand-strong);background:none}
+html body #lesson .subh{letter-spacing:-.02em;font-size:calc(22px*var(--fs,1))}
+html body #lesson .subg{color:var(--ink-soft);line-height:1.6}
+html body #lesson .endcard{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:22px 18px;margin-top:24px;text-align:center;box-shadow:0 18px 40px -30px rgba(15,23,42,.35)}
+html body #lesson .endcard .ec-t b{display:block;color:var(--ink);font-size:calc(18px*var(--fs,1));letter-spacing:-.015em;margin-bottom:4px}
+html body #lesson .endcard .ec-t span{color:var(--ink-soft);line-height:1.6}
+html body #lesson .endcard .btn{border-radius:12px;min-height:44px}
+html body #lesson .endcard .btn.ec-sec{background:transparent;color:var(--ink-soft);border:1px solid var(--line);box-shadow:none}
+@media (max-width:480px){html body #lesson .lc.materi details.mc .mb{padding:6px 14px 18px}html body #lesson .lc.materi details.mc>summary,html body #lesson .lc.materi details.mc[open]>summary{padding:14px}}
+</style>
 <script id="coret-rapi-js">
 (function(){
   var SEL=':scope > .ln:not(.vr),:scope > .cz,:scope > .tk-hd,:scope > .tk-opt,:scope > .tk-best,:scope > .tk-note,:scope > .tk-cmp,:scope > .memo';
@@ -10913,5 +10974,187 @@ CR("Latihan 2 (model B)",[
 "x + y = "+ok("20")]);
 MATERI.deret+="<!--materi-deret-tabel-v1-->"+h;
 }catch(e){console.error(e)}})();</script>
+<script id="tkp-jebakan-js">
+(function(){
+/* [skor3, skor4, skor5 (ciri)], lalu kasus: [judul, situasi, opsi5, kenapa, opsi4, celah, opsi3, celah, urutan A-B-C] */
+const D={
+pel:[['Melayani sesuai prosedur, lalu selesai','Membantu cepat, tapi solusinya hanya untuk satu orang','Kebutuhan warga beres, sesuai aturan, dan sistemnya diperbaiki'],
+['Berkas kurang di menit terakhir','Loket tutup 10 menit lagi. Seorang lansia dari desa jauh membawa berkas yang kurang satu surat. Surat itu bisa diverifikasi lewat sistem, tetapi SOP meminta lembar fisik.','Verifikasi di sistem, konsultasikan ke atasan soal diskresi yang dibolehkan, beri jalur susulan tanpa datang ulang, lalu usulkan perbaikan SOP.','Masalah hari ini selesai secara sah dan tidak terulang.','Verifikasi di sistem lalu langsung memprosesnya karena iba dan datanya valid.','Cepat dan empatik, tapi melangkahi aturan tanpa izin.','Jelaskan dengan ramah surat yang kurang dan minta kembali besok.','Sopan dan taat, tapi beban warga tidak berkurang.','354'],
+['Antrean dan warga yang marah','Sistem gangguan, antrean panjang, dan seorang warga memaki karena sudah dua kali datang. Perbaikan sistem belum pasti.','Akui keluhannya, catat data manual sesuai prosedur darurat, beri kepastian kapan dikabari, dan umumkan kondisi ke seluruh antrean.','Menangani satu orang dan seluruh antrean, disertai kepastian.','Dampingi warga yang marah sampai tenang dan bantu urusannya lebih dulu.','Peduli, tapi tidak adil bagi antrean lain.','Minta maaf dan minta semua menunggu sampai sistem pulih.','Aman, tapi tanpa kepastian maupun alternatif.','435']],
+jej:[['Menyelesaikan bagian sendiri dan berkoordinasi bila diminta','Berinisiatif mengajak kerja sama, tapi belum ada kesepakatan jelas','Tujuan bersama disepakati, peran dibagi, dan hubungan dirawat'],
+['Data dari unit lain terlambat','Laporan tim lo jatuh tempo lusa. Data dari unit lain belum masuk dan penanggung jawabnya dikenal sulit diajak bicara.','Temui langsung, pahami kendalanya, sepakati data prioritas dan jadwalnya, tawarkan bantuan, lalu buat format bersama untuk periode berikutnya.','Kebutuhan terpenuhi dan kerja sama jangka panjang terbangun.','Minta atasan kedua unit mengadakan rapat koordinasi secepatnya.','Terstruktur, tapi belum mencoba komunikasi langsung.','Kirim surat pengingat resmi dan kerjakan bagian lain sambil menunggu.','Tertib, tapi pasif terhadap hambatannya.','543'],
+['Mitra mengubah kesepakatan','Komunitas mitra mendadak ingin mengubah format kegiatan tiga hari sebelum acara. Sebagian permintaan melampaui anggaran.','Bahas tujuan di balik perubahan, pilah yang mungkin, tawarkan alternatif sesuai anggaran, dan tulis kesepakatan barunya.','Aturan terjaga dan mitra tetap merasa dilibatkan.','Terima perubahan yang murah dan atur sendiri agar mitra puas.','Responsif, tapi memutuskan tanpa tim dan tanpa catatan.','Tolak dengan sopan karena proposal sudah disepakati.','Konsisten, tapi hubungan dan tujuan bisa rusak.','345']],
+sos:[['Menghargai perbedaan dengan tidak ikut mencampuri','Menyesuaikan diri dan membantu, tapi hanya meredam gejala','Semua pihak dilibatkan sampai ada kesepakatan yang adil'],
+['Jadwal rapat berbenturan','Rapat mingguan selalu berbenturan dengan waktu ibadah seorang rekan. Ia diam saja, sementara rekan lain enggan jadwal diubah.','Ajak bicara rekan itu secara pribadi, lalu usulkan ke tim jadwal yang mengakomodasi semua dengan alasan kinerja.','Menghormati kenyamanannya dan menyelesaikan penyebabnya.','Langsung usulkan di rapat agar jadwal digeser demi dia.','Membela, tapi bisa membuatnya merasa disorot.','Kirimi dia notulen setiap selesai rapat.','Membantu, tapi ia tetap tersisih.','453'],
+['Gurauan soal logat','Di grup kantor, logat pegawai baru jadi bahan gurauan. Ia ikut tertawa, tetapi mulai jarang bicara di rapat.','Alihkan dengan santun, sapa dia secara pribadi, ingatkan pelaku empat mata, dan libatkan dia sesuai kekuatannya.','Menjaga martabat tanpa mempermalukan siapa pun.','Tegur pelaku di grup supaya semua tahu itu tidak pantas.','Tegas, tapi memicu konflik terbuka.','Tidak ikut bergurau dan tetap bersikap baik kepadanya.','Netral, padahal pembiaran terus berjalan.','534']],
+tik:[['Memakai teknologi sebatas untuk tugas sendiri','Menguasai alat baru dan mengerjakannya untuk orang lain','Teknologi dipakai aman, rekan diberdayakan, dan proses jadi lebih baik'],
+['Senior menolak aplikasi baru','Aplikasi arsip baru wajib dipakai. Seorang rekan senior terus menitipkan unggahan kepada lo sampai kerja lo tertunda.','Dampingi dia berlatih dengan panduan satu halaman, sepakati target mandiri, dan bagikan panduannya ke tim.','Kemampuan berpindah ke orang lain, bukan bergantung.','Buat jadwal khusus untuk mengunggahkan berkasnya secara rutin.','Rapi, tapi ketergantungan jadi permanen.','Sarankan dia ikut pelatihan resmi saat tersedia.','Benar, tapi menunda solusi.','354'],
+['Aplikasi AI dan data pribadi','Lo diminta merangkum ratusan aduan malam ini. Aplikasi AI gratis bisa melakukannya cepat, tetapi aduan memuat nama dan NIK.','Hapus atau samarkan data pribadi, pastikan alatnya diizinkan instansi, periksa hasilnya, dan laporkan cara kerjanya.','Cepat sekaligus aman dan bertanggung jawab.','Samarkan nama dan NIK lalu pakai aplikasi itu.','Data aman sebagian, tapi izin dan verifikasi terlewat.','Rangkum manual semampunya dan minta tambahan waktu.','Aman, tapi tidak memanfaatkan cara yang lebih baik.','543']],
+prof:[['Mengerjakan sesuai uraian tugas','Kerja ekstra dan tuntas, tapi ditanggung sendirian atau tanpa lapor','Tuntas, jujur, terkomunikasikan, dan risikonya dicegah'],
+['Salah hitung yang sudah terkirim','Lo menemukan salah hitung pada laporan yang sudah disetujui atasan. Belum ada yang sadar dan dampaknya kecil bulan ini.','Segera lapor, bawa versi koreksi dan dampaknya, lalu tambahkan cek silang untuk laporan berikutnya.','Jujur, solutif, dan mencegah terulang.','Segera lapor ke atasan dan minta arahan perbaikan.','Jujur, tapi belum membawa solusi.','Perbaiki pada laporan bulan depan dengan catatan koreksi.','Terkoreksi, tapi terlambat.','435'],
+['Dua tugas mendesak','Dua atasan memberi tugas dengan tenggat sore yang sama. Lo hanya sanggup menuntaskan satu dengan baik.','Sampaikan kondisi ke keduanya, usulkan urutan berdasarkan dampak dan pembagian bantuan, lalu kerjakan sesuai keputusan.','Akuntabel dan memberi pilihan sebelum terlambat.','Lembur dan kerjakan keduanya sendirian.','Berdedikasi, tapi mutu berisiko dan tidak transparan.','Kerjakan tugas atasan yang lebih tinggi dulu.','Ada dasar, tapi pihak lain tidak diberi tahu.','534']],
+anti:[['Menolak ikut dan menjaga diri sendiri','Berani membantah atau melapor, tapi tanpa klarifikasi dan dialog','Tenang, cek fakta, rangkul orangnya, dan laporkan sesuai jalur bila ada bahaya'],
+['Ajakan kajian tertutup','Rekan dekat mengajak lo ke grup tertutup yang menyebut ASN tidak perlu setia pada dasar negara. Ia sedang punya masalah pribadi.','Tolak dengan jelas, ajak dia berdialog dan tetap dampingi, lalu sampaikan ke atasan atau saluran resmi secara bertanggung jawab.','Melindungi orangnya sekaligus instansi.','Segera laporkan dia ke atasan agar ditangani.','Sesuai jalur, tapi tidak ada upaya merangkul.','Tolak dengan halus dan jaga jarak dari grup itu.','Diri aman, tapi risikonya dibiarkan.','453'],
+['Pesan provokatif di grup kantor','Seorang pegawai meneruskan pesan yang menuduh kelompok tertentu mengancam negara, tanpa sumber. Grup mulai memanas.','Minta penyebaran dihentikan dengan santun, cek sumber resmi, bagikan klarifikasi, dan hubungi pengirim secara pribadi.','Meredam, meluruskan, dan tidak mempermalukan.','Bantah keras di grup dengan data yang lo punya.','Berani, tapi bisa memperuncing perdebatan.','Tidak meneruskan pesan dan membiarkan admin bertindak.','Tidak memperparah, tapi pasif.','345']]};
+const esc=t=>t;
+for(const id in D){if(typeof MATERI[id]!=='string'||!OUTLINE[id])continue;const[r,...ks]=D[id],items=[];
+ const t0='Beda tipis skor 3, 4, dan 5';items.push({t:t0});
+ let h=`<h4>${t0}</h4><p>Ketiganya terdengar baik. Bedanya ada di seberapa tuntas masalahnya selesai.</p><div class="kv"><div><b>Skor 3: benar tapi pasif</b> ${r[0]}.</div><div><b>Skor 4: aktif tapi ada celah</b> ${r[1]}.</div><div><b>Skor 5: tuntas</b> ${r[2]}.</div></div><p><b>Tes cepat untuk opsi:</b> masalah sekarang selesai? sesuai wewenang dan aturan? pihak yang tepat dilibatkan? dicegah terulang? Opsi skor 5 biasanya lolos keempatnya.</p><p><small>Ini pola belajar. Kepmen PANRB 674/2026 menetapkan aspek dan rentang nilai 1 sampai 5, bukan kunci tiap opsi.</small></p>`;
+ ks.forEach((k,i)=>{const[j,s,a,wa,b,wb,c,wc,o]=k,t=`Kasus HOTS ${i+1}: ${j}`,m={5:[a,wa],4:[b,wb],3:[c,wc]},L='ABC';items.push({t});
+  h+=`<h4>${t}</h4><i data-sim="-"></i><p>${s}</p>`+[...o].map((n,x)=>`<p><b>${L[x]}.</b> ${m[n][0]}</p>`).join('')+`<details class="tg-kasus"><summary>Tebak dulu urutan skornya, lalu buka bedahnya</summary>`+[5,4,3].map(n=>`<p><b>Skor ${n}: opsi ${L[o.indexOf(n)]}.</b> ${m[n][1]}</p>`).join('')+`</details>`});
+ MATERI[id]+=h;OUTLINE[id].push({g:'Jebakan skor 3, 4, 5',i:items})}
+})();
+</script>
+<script id="dd-js">
+(function(){
+/* [pola judul, properti, analogi] : gambar TIDAK mengulang teks materi */
+const T=[
+[/gratifikasi/,'🎁 ⚖️','Gratifikasi itu kayak “permen” dari orang yang lagi ada urusan sama lo. Keliatannya manis, ntar lo jadi susah bilang nggak.'],
+[/korupsi|antikorupsi/,'🐜 🏚️','Korupsi kayak rayap. Gigitnya dikit-dikit, tau-tau rumahnya ambruk.'],
+[/benturan|pelapor/,'⚽ 🧑‍⚖️','Lo jadi wasit, tapi yang main adek lo. Jujur aja, mending minta wasit lain.'],
+[/berakhlak|sembilan nilai/,'🎒 🧭','Nilai ASN itu isi tas wajib lo. Ke mana pun tugasnya, jangan ada yang ketinggalan.'],
+[/tokoh teladan/,'🔦 👣','Tokoh teladan itu senter. Yang ditanya bukan cuma namanya, tapi jalan mana yang dia terangin.'],
+[/bpupki|ppki|panitia sembilan|piagam/,'📝 🏠','Anggap lagi bangun rumah: BPUPKI bikin gambar rancangan, PPKI yang ngetok palu dan nempatin.'],
+[/45 butir|pengamalan/,'✋ 📌','Lima sila kayak lima jari. Tiap kasus, cari dulu jari mana yang paling kerja.'],
+[/sejarah|tonggak|timeline|pergerakan|proklamasi/,'🌱 🌳','Sejarah itu kayak numbuhin pohon: tanam, tumbuh, baru panen. Hafalin urutannya, jangan loncat.'],
+[/grasi|amnesti|abolisi/,'🚪 🔑','Empat-empatnya kunci pintu yang beda. Cek dulu: orangnya lagi di tahap mana?'],
+[/hierarki|peraturan/,'👨‍👦 🪜','Aturan itu ada urutan senioritas. Yang di bawah nggak boleh ngelawan yang di atas.'],
+[/hak|ham|pasal 28/,'🛡️ 🧍','HAM itu helm yang nempel dari lahir. Sebagian bisa diatur talinya, sebagian nggak boleh dicopot sama sekali.'],
+[/lembaga|mpr|presiden|dpr|sistem pemerintahan/,'🍳 🤝','Negara kayak dapur resto: ada yang bikin resep, ada yang masak, ada yang nyicip. Jangan ketuker tugasnya.'],
+[/uud|pasal|angka kunci|pembukaan/,'📘 🧱','UUD itu fondasi rumah. Cat boleh ganti-ganti, fondasinya jangan asal dibongkar.'],
+[/otonomi|daerah|asas/,'🏫 🗝️','Pusat kayak kepala sekolah, daerah kayak ketua kelas: boleh ngatur kelasnya, tapi tetap satu sekolah.'],
+[/astagatra|ketahanan/,'🏋️ 🛡️','Ketahanan nasional itu daya tahan badan. Satu organ lemah, semuanya ikut meriang.'],
+[/lambang|perisai|identitas/,'🦅 🆔','Lambang negara itu KTP bangsa. Tiap detail ada artinya, bukan hiasan doang.'],
+[/ancaman/,'🦠 🩺','Ancaman negara kayak penyakit: ada yang keliatan lukanya, ada yang diem-diem kayak virus.'],
+[/komponen|pertahanan|psdn/,'⚽ 🔄','Kayak tim bola: TNI pemain inti, komponen cadangan siap masuk, komponen pendukung yang ngurus sisanya.'],
+[/paragraf|kalimat utama|simpulan/,'☂️ 📄','Kalimat utama itu payung. Kalimat lain harus muat di bawahnya.'],
+[/ejaan|kata baku/,'👔 📝','Kata baku itu baju resmi. Di tongkrongan bebas, di naskah dinas ya rapiin.'],
+[/kalimat efektif/,'✂️ 📦','Kalimat efektif kayak packing: bawa yang perlu, yang dobel tinggalin.'],
+[/gabungan|beda|banding|pembeda|salah kaprah|tukar|jebakan/,'👯 🔍','Ini soal anak kembar. Jangan liat mukanya doang, cari satu tanda yang bikin beda.']];
+const L={nas:['🏠 ❤️','Nasionalisme itu sayang rumah sendiri tanpa ngejelek-jelekin rumah tetangga.'],int:['📷 🧍','Integritas itu kelakuan lo pas CCTV mati. Sama nggak kayak pas diliatin?'],bela:['🧹 🛡️','Bela negara nggak harus angkat senjata. Kayak jaga kos: semua kebagian piket.'],pancasila:['🧭 🚢','Pancasila itu kompas kapal. Ombaknya boleh ganti, arahnya tetap.'],uud:['📘 🎲','UUD itu buku aturan main. Semua pemain tunduk, termasuk yang lagi megang dadu.'],nkri:['🧩 🗺️','NKRI itu puzzle. Ilang satu keping, gambarnya udah nggak utuh.'],bti:['🥗 🤝','Kayak gado-gado: isinya beda-beda, diiket satu bumbu, nggak ada yang harus jadi sama.'],bhs:['🔍 📰','Ngerjain bahasa itu jadi detektif: buktinya ada di teks, bukan di perasaan lo.'],induktif:['🐾 💡','Induktif itu liat jejak satu-satu, baru nebak hewannya.'],silo:['⭕ ⚪','Bayangin kotak di dalam kardus. Kalau bola ada di kotak, pasti ada di kardus. Sebaliknya belum tentu.'],analitis:['🪑 🧠','Kayak ngatur kursi kondangan: kunci dulu yang udah pasti, sisanya nyusul.'],hitung:['✂️ 🔢','Berhitung cepat itu motong jalan: sederhanain dulu, baru ngitung.'],deret:['🪜 👀','Deret itu anak tangga. Cek jarak antar anak tangganya, kadang ada dua tangga diselang-seling.'],banding:['⚖️ ❓','Ini timbangan. Lo nggak selalu perlu tau beratnya, cukup tau mana yang turun.'],ctabel:['📊 👉','Tabel itu kayak menu: langsung cari baris dan kolom yang ditanya, nggak usah dibaca semua.'],cerita:['🎬 🔢','Soal cerita itu drama. Buang bumbunya, ambil angka sama siapa ngapain.'],figanalogi:['🔑 🔒','Cari kuncinya di pasangan pertama, pakai kunci yang sama di pasangan kedua.'],figmatriks:['🧩 👀','Kayak sudoku gambar: cek per baris, lalu per kolom.'],figserial:['🎞️ ➡️','Anggap frame animasi. Apa yang gerak dari satu frame ke frame berikutnya?'],pel:['🍜 😊','Layani warga kayak warung favorit: ramah, cepet, jujur, dan besok makin enak.'],jej:['🌉 🤝','Jejaring itu jembatan. Dibangun sebelum butuh nyebrang, terus dirawat.'],sos:['🎶 🥁','Kayak main band: alatnya beda, lagunya satu. Nggak ada yang maksa semua jadi gitar.'],tik:['🔪 📱','Teknologi itu pisau dapur: bantu banget kalau dipake bener, bahaya kalau asal.'],prof:['👨‍🍳 ✅','Pro itu kayak koki: tetap masak bener walau bosnya lagi nggak liat.'],anti:['🔥 🧯','Paham radikal kayak api kecil. Jangan disiram bensin, padamin pake kepala dingin.']};
+const C=[[/beda tipis/,'🛞 🔧','Ban bocor: skor 3 lo bilang “bocor tuh”, skor 4 lo tambal, skor 5 lo tambal plus singkirin pakunya.'],
+[/tujuan/,'🗺️ 🎯','Ini kayak buka peta dulu sebelum jalan, biar lo tau yang dikejar apa.'],
+[/kasus latihan|contoh soal|latihan mandiri/,'🥊 🧠','Ini sparring. Tebak dulu, kena pukul di sini lebih enak daripada pas ujian.'],
+[/strategi|langkah|cara|uji/,'🍳 📋','Perlakuin kayak resep: urut aja. Loncat langkah, rasanya aneh.'],
+[/hafalan|tanggal|hari nasional|kata kunci/,'📌 🧠','Jangan hafal kayak nelen bulet-bulet. Kasih cerita, biar nyantol kayak lirik lagu.']];
+const V=[[/tujuan/,{
+nas:'🚩 💪|Yang dites: lo sayang Indonesia cuma pas timnas menang, atau kebawa sampai meja kerja.',
+int:'🗣️ 👣|Yang dicek: omongan sama kelakuan lo jalan bareng, atau saling ninggalin.',
+bela:'🙋 🏘️|Yang dicari: pas negara butuh, lo ambil peran apa dari posisi lo sekarang.',
+pancasila:'🤔 ⚖️|Bukan lomba hafal sila. Yang dites: pas ada ribut, sila mana yang lo pake buat mutusin.',
+uud:'🎮 📜|Targetnya lo ngerti aturan main negara: siapa boleh ngapain, dan batesnya di mana.',
+nkri:'🔗 🏝️|Lo diuji: ngerti nggak kenapa ribuan pulau ini tetap satu rumah.',
+bti:'👂 🫱|Yang diliat: lo bisa beda pendapat tanpa nganggep orang lain musuh.',
+bhs:'👓 🧾|Targetnya mata lo jeli: nangkep maksud teks dan notice kalimat yang keseleo.',
+induktif:'🔎 🧩|Lo dilatih jadi tukang nebak pola yang pakai bukti, bukan pakai feeling.',
+silo:'🚦 🧠|Yang dites: lo disiplin sama premis, nggak nambahin asumsi sendiri.',
+analitis:'🗂️ 🧵|Targetnya lo tahan ngurai info ruwet jadi urutan yang rapi.',
+hitung:'⏱️ ✏️|Kejar dua hal: hitungannya bener dan jamnya nggak habis.',
+deret:'🕵️ 🔢|Lo diminta nemu “aturan rahasia” di balik barisan angka.',
+banding:'👀 ⚖️|Yang diuji insting nimbang: mana lebih gede tanpa kebanyakan ngitung.',
+ctabel:'🧺 📈|Targetnya lo cepet mungut data yang pas dari tabel rame.',
+cerita:'💬 ➗|Lo dites nerjemahin obrolan sehari-hari jadi hitungan.',
+figanalogi:'🪞 🔷|Yang dicari: lo bisa nangkep hubungan dua gambar, terus nularin ke pasangan lain.',
+figmatriks:'🕳️ 🖼️|Tugas lo nambal satu kotak bolong pakai aturan dari kotak sekitarnya.',
+figserial:'👣 🔮|Lo diminta nebak gambar selanjutnya dari jejak geraknya.',
+pel:'🛎️ 🌟|Yang diintip: warga pulang dengan lega, atau pulang sambil ngedumel.',
+jej:'📞 🕸️|Diliat: lo tipe solo player, atau bisa ngajak orang menang bareng.',
+sos:'🏕️ 🫶|Yang diukur: lo ditaruh di lingkungan asing, bisa nyatu tanpa ilang jati diri.',
+tik:'🧓 💻|Bukan soal paling gaptek atau paling canggih, tapi teknologinya bikin kerja beres nggak.',
+prof:'⏰ 🏅|Yang dites: lo bisa diandelin pas kerjaan lagi nggak enak-enaknya.',
+anti:'📢 🧘|Diliat: pas ada yang manas-manasin, lo ikut kebakar atau mikir dulu.'}],
+[/kasus latihan/,{
+nas:'🎌 🥊|Waktunya bedain cinta tanah air sama sok paling hebat.',
+int:'💸 🙅|Anggap ada amplop nongol. Refleks lo apa?',
+bela:'🚨 🧑‍🚒|Simulasi alarm: dari kursi lo sendiri, gerak apa dulu?',
+pancasila:'🧑‍⚖️ 🖐️|Lo jadi penengah warga. Pilih sila yang paling kena.',
+uud:'📂 🔨|Lo lagi sidang mini: cari dasar aturannya, jangan main kira-kira.',
+nkri:'🗺️ ✂️|Ada yang mau “misah jalan”? Cek dulu prinsip mana yang disenggol.',
+bti:'🍢 🫂|Tetangga beda-beda, acaranya satu. Coba lo yang atur.',
+bhs:'🧐 🖊️|Lo jadi editor sehari. Coret yang janggal.'}],
+[/strategi/,{
+nas:'🎯 🇮🇩|Cari opsi yang ada aksinya buat bangsa, bukan yang cuma teriak bangga.',
+int:'🧼 🪟|Pilih jalan yang berani lo ceritain terang-terangan.',
+bela:'🧰 🛠️|Cocokin peran sama alat di tangan lo. Guru ya ngajar, bukan nyerbu.',
+pancasila:'🔍 ☝️|Temuin dulu masalah intinya, baru tunjuk silanya.',
+uud:'🏷️ 📑|Tandain kata kuncinya, terus cari “rak” babnya.',
+nkri:'🧲 🏝️|Kalau bingung, deketin opsi yang nyatuin, jauhin yang mecah.',
+bti:'🌈 🤲|Opsi yang maksa semua seragam, curigain dulu.'}],
+[/beda tipis/,{
+pel:'🚿 🔧|Keran bocor: 3 lapor, 4 tambal, 5 tambal terus cek pipa sebelahnya.',
+jej:'🚣 🚣|Satu perahu: 3 dayung sendiri, 4 nyuruh ngikut, 5 samain irama.',
+sos:'🍽️ 🪑|Makan bareng: 3 nggak ganggu, 4 ambilin piring, 5 pastiin semua dapet kursi.',
+tik:'📱 👵|Nenek bingung HP: 3 lo pake HP sendiri, 4 lo yang pencetin, 5 ajarin sampai bisa.',
+prof:'🍲 🔥|Masakan gosong: 3 masak sesuai resep, 4 diem-diem ngulang, 5 bilang, benerin, jaga apinya.',
+anti:'🧯 🏠|Ada asap: 3 menjauh, 4 teriak panik, 5 cek, padamin, lapor.'}]];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const wrap=s=>s.split(' ').reduce((o,w)=>{const l=o[o.length-1];if(l&&(l+' '+w).length<=34)o[o.length-1]+=' '+w;else o.push(w);return o},[]);
+const O=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
+const IC={
+target:O(22,26,19)+O(22,26,11)+O(22,26,3)+'M22 26L42 6M35 5l1 8 8 1',
+map:'M4 10l13-5 14 5 13-5v33l-13 5-14-5-13 5zM17 5v33M31 10v33M8 30q8-12 15-4t14-8',
+compass:O(24,24,20)+'M32 14l-5 14-11 6 5-14zM24 6v3M24 39v3',
+gift:'M7 19h34v24H7zM4 12h40v7H4zM24 12v31M24 12q-14-12-14-2t14 2q14-12 14-2t-14 2',
+scale:'M24 6v36M13 43h22M8 12h32M8 12l-6 15q6 7 12 0zM40 12l-6 15q6 7 12 0z',
+house:'M4 23L24 6l20 17M9 20v23h30V20M20 43V30h9v13M33 13V7h5v10',
+heart:'M24 42C-8 22 10-2 24 15C38-2 56 22 24 42z',
+people:O(15,13,7)+O(34,15,6)+'M3 43q1-20 12-20t12 20M29 25q14-4 16 18M21 31h11',
+book:'M24 11Q13 3 4 8v32q11-4 20 3q9-7 20-3V8q-9-5-20 3zM24 11v32M9 16q6-2 10 1M29 17q5-3 10-1M9 24q6-2 10 1M29 25q5-3 10-1',
+pencil:'M6 42l3-12L34 5l9 9-25 25zM29 10l9 9M9 30l9 9M6 42l6-2',
+scissors:O(10,35,6)+O(25,39,6)+'M14 30L38 4M26 33L14 5',
+lens:O(20,20,15)+'M31 31l13 13M12 17q3-7 10-6',
+shield:'M24 4l18 7q0 24-18 33Q6 35 6 11zM15 23l7 7 12-14',
+key:O(13,24,10)+O(13,24,3)+'M23 24h22M38 24v9M45 24v7',
+lock:'M9 21h30v23H9zM15 21v-7q9-17 18 0v7'+O(24,31,3)+'M24 34v5',
+tool:'M30 5q-12 2-9 15L5 37q-1 8 7 7l16-17q14 2 15-12l-8 7-9-3-2-9z',
+fire:'M24 4q3 12 12 19q9 20-12 22Q3 43 12 22q3 5 6 5Q14 16 24 4zM24 44q-10-4 0-18q10 14 0 18',
+ext:'M16 16q8-6 16 0v28H16zM21 12V6h9M21 9q-14-3-15 14M16 27h16',
+bulb:'M17 32Q7 24 10 15Q14 4 24 4t14 11q3 9-7 17v4H17zM18 40h12M21 44h6M20 20l4 6 4-6',
+clock:O(24,25,19)+'M24 13v13l9 5M12 6L5 12M36 6l7 6',
+phone:'M13 4h22q3 0 3 3v34q0 3-3 3H13q-3 0-3-3V7q0-3 3-3zM20 9h8M22 38h4',
+laptop:'M9 9h30v24H9zM3 39h42l-6-6H9zM16 17l6 4-6 4M25 26h8',
+flag:'M10 45V5M10 7q9-6 17 0t15 0v18q-7 6-15 0t-17 0M10 16q9-6 17 0t15 0',
+star:'M24 4l6 13 14 2-10 10 3 15-13-7-13 7 3-15L4 19l14-2z',
+puzzle:'M8 14h10q-4-10 6-10t6 10h10v10q10-4 10 6t-10 6v8H8V34q10 4 10-4t-10-6z',
+ladder:'M13 45L19 3M35 45L29 3M18 10h12M17 19h14M15 28h18M14 37h20',
+tree:'M24 45V26M16 45h16M24 32l-8-6M14 28Q2 26 8 16q0-11 12-9q9-8 17 3q12 3 6 13q-4 10-19 5q-6 3-10 0',
+ball:O(24,24,20)+'M24 15l9 7-4 10H19l-4-10zM24 15V4M33 22l10-4M29 32l6 9M19 32l-6 9M15 22L5 18',
+boat:'M4 31h40l-8 12H12zM24 31V4q16 8 17 23H24M24 10L10 27h14M2 46q6-4 11 0t11 0t11 0t11 0',
+pot:'M8 22h32v15q-2 7-16 7T8 37zM4 22h40M8 27H3M40 27h5M17 16q-4-5 0-10M25 16q-4-5 0-10M33 16q-4-5 0-10',
+money:'M4 12q20-6 40 0v24q-20 6-40 0z'+O(24,24,7)+'M10 18v2M38 28v2',
+chat:'M5 7h38v26H22L11 43v-10H5zM13 16h22M13 24h15',
+chart:'M6 4v39h39M12 43V30h7v13M22 43V20h7v23M32 43V9h7v34',
+quest:'M14 15q1-12 12-11q11 1 10 10q-1 6-10 11v8'+O(26,42,2),
+bug:O(24,28,12)+O(24,11,5)+'M24 16v24M12 22L4 17M12 30H3M14 37l-8 7M36 22l8-5M36 30h9M34 37l8 7',
+bridge:'M3 34h42M6 34V14M42 34V14M6 14q18 22 36 0M15 23v11M24 26v8M33 23v11M3 42q6-4 11 0t11 0t11 0t9 0',
+umbrella:'M4 24Q8 5 24 5t20 19q-7-6-13 0q-7-6-14 0q-7-6-13 0M24 22v18q-1 8-9 2',
+box:'M6 15l18-9 18 9v22l-18 9-18-9zM6 15l18 9 18-9M24 24v22M15 10l18 9v8',
+shirt:'M16 5L4 14l6 9 4-3v24h20V20l4 3 6-9-12-9q-8 9-16 0M24 13l-3 6 3 16 3-16z',
+bell:'M9 35q5-4 5-16q2-12 10-12t10 12q0 12 5 16zM19 39q5 8 10 0M24 7V3M6 12l-3 5M42 12l3 5',
+music:O(11,37,6)+O(34,32,6)+'M17 37V10l23-5v27M17 18l23-5',
+film:'M5 10h38v28H5zM12 10v28M36 10v28M5 19h7M5 29h7M36 19h7M36 29h7M20 18l10 6-10 6z',
+steps:'M12 27q-7-13 2-19q10 0 7 19zM13 32q7-3 8 2q-2 9-8 3zM31 40q-5-13 4-19q10 0 6 19zM31 44h9',
+hand:'M13 44q-5-10-10-18q3-5 9 3V10q4-5 6 0v12V6q4-5 6 0v16V8q4-5 6 0v15V14q4-4 6 0v18q-1 9-8 12z',
+num:'M5 17l6-5v24M19 17q9-10 10 0L18 35h13M35 13q10-2 9 4l-6 6q10 2 5 10q-4 5-9 1'};
+const MP={target:'🎯',map:'🗺',compass:'🧭',gift:'🎁',scale:'⚖',house:'🏠 🏚 🏘 🏫 🏕',heart:'❤ 🫶',people:'🤝 🫂 🫱 🙋 🤲 👯 🧍 👨‍👦 🧑‍⚖ 🧓 👵 👨‍🍳 🧑‍🚒 🏋 🪑',book:'📘 📜 📑 📰 🧾 📄 📂 📋 🏷 🆔',pencil:'📝 ✏ 🖊',scissors:'✂',lens:'🔍 🔎 🧐 🕵 👀 👓',shield:'🛡',key:'🔑 🗝',lock:'🔒 🚪',tool:'🔧 🛠 🧰 🔨 🧱 🔪 🧹 🩺',fire:'🔥',ext:'🧯 🚿',bulb:'💡 🧠 🤔',clock:'⏰ ⏱ 🔄',phone:'📱 📞',laptop:'💻',flag:'🚩 🎌 🇮🇩',star:'🌟 🏅 ✅ 🌈 🥊',puzzle:'🧩 🔷 🕳',ladder:'🪜',tree:'🌳 🌱',ball:'⚽ 🎲 ⭕ ⚪',boat:'🚣 🚢 🏝',pot:'🍳 🍲 🍜 🥗 🍢 🍽',money:'💸',chat:'💬 🗣 📢 👂',chart:'📊 📈',quest:'❓ 🔮 🪞',bug:'🐜 🦠 🐾',bridge:'🌉 🔗 🕸 🧵 🧲',umbrella:'☂',box:'📦 🎒 🧺 🗂',shirt:'👔 🦅',bell:'🛎 🚨 🚦',music:'🎶 🥁',film:'🎞 🎬 🖼 📷 🔦',steps:'👣',hand:'✋ 🖐 ☝ 👉 📌',num:'🔢 ➗ ➡'};
+const ICN=e=>{e=e.replace(/\uFE0F/g,'');return Object.keys(MP).find(k=>MP[k].split(' ').includes(e))||'star'};
+const icon=(e,x,y,c)=>{const d=IC[ICN(e)];return `<g class="${c}"><g transform="translate(${x} ${y}) scale(1.35)"><path class="sh" d="${d}" transform="translate(2.5 2)"/><path class="ink" pathLength="1" d="${d}"/><path class="ghost" d="${d}" transform="rotate(2.2 24 24)"/></g></g>`};
+const man=(y,n)=>{const arms=[`M48 ${y+36}l-17 15M48 ${y+36}q12-2 22-15`,`M48 ${y+36}l-16-14M48 ${y+36}l18-13`,`M48 ${y+36}l-17 15M48 ${y+36}l17 9l-9-19`,`M48 ${y+36}l-14 10l13 8M48 ${y+36}l27 1`][n];
+ return `<path d="M34 ${y+14}q0-14 15-13t12 15q-3 13-15 11t-12-13M38 ${y+5}q4-10 9-4q2-8 8 1M48 ${y+27}q-3 16 0 33M48 ${y+60}l-12 23h-6M48 ${y+60}l13 22h7M43 ${y+12}v2M53 ${y+12}v2M42 ${y+19}q7 7 13 0"/><path d="${arms}"/><path class="ghost" d="M18 ${y+86}q30-4 62 0M26 ${y+90}h20"/>`};
+function draw(p,t){const l=wrap(t),b=l.length*19+22,y=b+22,[a,c]=p.split(' ');
+ return `<svg viewBox="0 0 340 ${y+98}" role="img" aria-label="Analogi: ${esc(t)}"><g class="ddp"><path class="f" d="M14 8Q170 0 326 8Q338 ${b/2} 326 ${b}L100 ${b}L68 ${b+18}L72 ${b}L14 ${b-1}Q2 ${b/2} 14 8"/>${l.map((s,i)=>`<text x="170" y="${30+i*19}" text-anchor="middle">${esc(s)}</text>`).join('')}</g><g class="bob">${man(y,t.length%4)}</g>${icon(a,108,y+16,'bob2')}<path class="a dash" d="M186 ${y+50}q26-20 50-2m-11-4l11 4-5-11"/>${icon(c,248,y+16,'bob')}</svg>`}
+let busy=0;function run(){busy=0;const root=document.querySelector('#lesson');if(!root)return;
+ root.querySelectorAll('.lc.materi details.mc .mb:not([data-dd])').forEach(mb=>{mb.dataset.dd=1;
+  if(mb.querySelector('.coret,.simhold,[data-sim],.ks-sv')||[...mb.querySelectorAll('svg[viewBox]')].some(s=>+s.getAttribute('viewBox').split(/[ ,]+/)[2]>100))return;
+  const s=mb.parentElement.querySelector('summary').cloneNode(true);s.querySelectorAll('.mn,svg,small').forEach(e=>e.remove());
+  const t=s.textContent.toLowerCase(),id=(window.__les||{}).id,me=L[id];
+  const v=V.find(x=>x[0].test(t)&&x[1][id]);let h=v?v[1][id].split('|'):C[0][0].test(t)?C[0].slice(1):null;
+  if(!h&&/konsep|pahami|kilas/.test(t))h=me;
+  if(!h){const m=T.find(x=>x[0].test(t))||C.find(x=>x[0].test(t));h=m?m.slice(1):me}
+  if(!h||root.querySelector('figure.dd[data-k="'+h[0]+'"]'))return;
+  const f=document.createElement('figure');f.className='dd';f.dataset.k=h[0];f.innerHTML=draw(h[0],h[1]);mb.prepend(f)})}
+new MutationObserver(()=>{if(!busy){busy=1;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true});run();
+})();
+</script>
 </body>
 </html>
