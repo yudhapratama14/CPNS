@@ -3358,8 +3358,6 @@ html:not([data-theme=dark]) body a.bk-line.bk-line[href] .bk-go{padding:0 14px 0
 .nav-moti{display:none}
 @media (min-width:900px){
   html body #nav .nav-moti{display:block;order:3;margin:auto 2px 0;width:calc(100% - 4px);padding:16px 18px;text-align:left;border:2px solid var(--line,#E3E6EB);border-radius:18px;background:var(--cream,#FBF5EA);cursor:pointer;transition:transform .12s,border-color .15s}
-  html body #nav .nav-moti:hover{border-color:#E69725}
-  html body #nav .nav-moti:active{transform:scale(.985)}
   html body #nav .nav-moti b{display:block;margin:0 0 8px;font:800 11px/1 var(--font,inherit);letter-spacing:.14em;text-transform:uppercase;color:#E69725}
   html body #nav .nav-moti .nm-t{display:block;font-size:14px;line-height:1.5;font-weight:700;color:var(--ink,#111418)}
   html body #nav .nav-moti small{display:block;margin-top:10px;font-size:12px;font-weight:600;color:var(--ink-soft,#4A5058)}
@@ -3416,7 +3414,6 @@ html:not([data-theme=dark]) body a.bk-line.bk-line[href] .bk-go{padding:0 14px 0
   html body #nav .nav-list li:last-child{margin-top:8px;padding-top:8px;border-top:1px solid #EEF0F4}
   /* Kartu semangat */
   html body #nav .nav-moti{margin:auto 0 0;width:100%;padding:14px 16px;border:1px solid #F1E4CB;border-radius:12px;background:linear-gradient(180deg,#FFFBF2,#fff)}
-  html body #nav .nav-moti:hover{border-color:#E7C98F}
   html body #nav .nav-moti b{margin:0 0 8px;font-size:10.5px;letter-spacing:.14em;color:#C77B0F}
   html body #nav .nav-moti .nm-t{font-size:14px;line-height:1.55;font-weight:600}
   html body #nav .nav-moti small{margin-top:8px;font-size:11.5px;color:var(--ink-faint,#5F6678)}
@@ -4164,7 +4161,7 @@ if(document.readyState==="complete")init();else addEventListener("load",init);
         </li>
       </ul>
 
-      <button type="button" class="nav-moti" id="navMotiBtn" aria-label="Kata semangat hari ini, klik untuk ganti"><b>Semangat hari ini</b><span class="nm-t" id="navMoti" aria-live="polite"></span><small>Klik untuk kata semangat lain</small></button>
+      <div class="nav-moti" id="navMotiBox"><b>Semangat hari ini</b><span class="nm-t" id="navMoti"></span></div>
       <div class="nav-me"><a href="https://www.instagram.com/yud.prt/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.linkedin.com/in/muhammad-yudha-pratama-b217742b7/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="9" width="4" height="12" rx="1"/><circle cx="5" cy="5" r="2.2"/><path d="M10 9h3.8v1.8c.7-1.3 2.1-2.1 3.9-2.1 3.1 0 4.3 2 4.3 5.1V21h-4v-6.2c0-1.5-.5-2.4-1.8-2.4s-2.2.9-2.2 2.5V21h-4z"/></svg></a><a href="https://yudhapratama14.github.io/BelajarInggris/" target="_blank" rel="noopener noreferrer" aria-label="Belajar Inggris dari nol sampai jago" title="Belajar Inggris dari nol sampai jago"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg></a><a href="#traktir" data-kopi aria-label="Traktir kopi" title="Traktir kopi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/></svg></a></div>
     </nav>
 
@@ -4858,22 +4855,35 @@ MATERI.silo=parts.join("<h4>");
 
 
 
-<script id="nav-moti-js">(function(){var e=document.getElementById("navMoti"),btn=document.getElementById("navMotiBtn");if(!e||!btn)return;
-var T=["Passing grade itu bukan mantan, jangan dihindari. Kejar terus!",
-"Capek itu wajar. Yang nggak wajar itu nyerah pas tinggal dikit lagi.",
-"Soal sulit itu cuma soal yang belum lo kenal. Kenalan dulu, siapa tahu cocok.",
-"Seragam KORPRI lagi nungguin lo. Jangan bikin dia kesepian di lemari.",
-"Lo nggak harus sempurna, cukup lebih jago dari kemarin.",
-"Satu soal lagi. Cuma satu. (Bohong sih, tapi semangat ya!)",
-"Rebahan boleh, asal habis itu buka soal.",
-"Skor 450+ bukan mimpi, cuma belum lo kerjain aja.",
-"Doa orang tua plus latihan soal: kombinasi paling ampuh sedunia.",
-"TIU bikin pusing? Tenang, otak lo lagi olahraga.",
-"Salah itu biasa. Yang luar biasa kalau salahnya nggak diulang.",
-"Kopi sudah, niat sudah, tinggal buka soal. Gas!"];
-var d=new Date,i=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%T.length;
-function show(){e.textContent=T[i]}show();
-btn.addEventListener("click",function(){i=(i+1)%T.length;show()})})();</script>
+<script id="nav-moti-js">(function(){var e=document.getElementById("navMoti");if(!e)return;
+var T=["Segitu doang belajarnya? Nenek gue scroll resep aja lebih lama.",
+"Pengen lolos CPNS? Lucu. Buka materi aja masih nawar.",
+"Gue sih cuma kartu di pojokan. Tapi minimal gue kerja. Lo?",
+"Skor segitu mau dipamerin ke siapa? Ke kucing juga dia melengos.",
+"Rebahan mulu. Kasur lo udah layak dapet NIP duluan.",
+"Saingan lo udah bab 7. Lo masih milih stabilo warna apa. Kelas banget.",
+"Katanya serius. Serius apaan, notif grup aja langsung disamber.",
+"Gampang kok soalnya. Oh, buat lo belum ya? Ups.",
+"Jadwal belajar lo rapi banget. Sayang cuma jadi pajangan.",
+"KORPRI-nya keren. Yang mau pake masih level wacana.",
+"Mau nyerah? Silakan. Saingan lo kirim salam dan makasih banyak.",
+"Lo nunggu mood? Passing grade nggak nunggu lo mood, Yang Mulia.",
+"TWK salah lagi? Lo warga sini apa turis, sih?",
+"Deret angka doang kok panik. Itung kembalian bisa, giliran ini amnesia.",
+"TKP lo jawab jujur? Pantes. Instansinya kaget duluan.",
+"Screenshot materi 300 biji, dibaca nol. Kolektor, bang?",
+"Besok lagi, besok lagi. Besok lo tuh sibuk banget ya, semua ditaro di situ.",
+"Gue nggak bilang lo males. Gue cuma liat lo dari tadi di sini doang.",
+"Lulus itu buat yang latihan. Lo? Latihan alasan mulu, udah expert.",
+"Orang tua udah cerita ke tetangga. Jangan bikin mereka ralat, ya.",
+"Ayo buktiin gue salah. Kalo berani. Palingan juga buka TikTok.",
+"Santai aja, formasi masih ada tahun depan. Itu kan yang lo mau denger?",
+"Otak lo bagus, masih segelan. Sayang belum pernah dipake maksimal.",
+"Udah, kerjain 10 soal. Masa gitu aja minta disemangatin terus, manja."];
+var i=Math.floor(Math.random()*T.length);
+function show(){e.textContent=T[i]}
+function next(){setTimeout(function(){var j=Math.floor(Math.random()*(T.length-1));i=j>=i?j+1:j;show();next()},8000+Math.random()*22000)}
+show();next()})();</script>
 
 <script id="timer-saran-js">(function(){var $=function(q,r){return(r||document).querySelector(q)};var SR_URL=window.SAKU_ENDPOINT;var ls={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};var pad=function(n){return String(n).padStart(2,"0")};var dayKey=function(d){d=d||new Date;return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};var fmtMin=function(m){m=Math.round(m);if(m<60)return m+" menit";var h=Math.floor(m/60),r=m%60;return h+" jam"+(r?" "+r+" menit":"")};var KAT=[["saran","Saran"],["bug","Bug"],["soal-salah","Soal salah"],["materi-keliru","Materi keliru"],["lainnya","Lainnya"]];var ov=null,opener=null,sending=false,kat="saran";var devId=function(){try{var d=ls.get("rk-dev");if(!d||!/^[a-z0-9]{8,40}$/i.test(d)){d=Array.from({length:20},function(){return"abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random()*36)]}).join("");ls.set("rk-dev",d)}return d}catch(e){return"anon"+Math.random().toString(36).slice(2,12)}};var halNow=function(){var v=(document.querySelector(".view.is-active")||{}).id||"";v=v.replace("view-","");var t="";try{var h=document.querySelector("#lesson h1, #lesson h2");if(h&&h.offsetParent)t=h.textContent.trim()}catch(e){}return(v+(t?" · "+t:"")).slice(0,60)};function tutup(){if(!ov)return;ov.remove();ov=null;document.body.style.overflow="";document.removeEventListener("keydown",esc);if(opener&&opener.focus){try{opener.focus()}catch(e){}}}function esc(e){if(e.key==="Escape")tutup()}function buka(el){if(ov)return;opener=el||null;kat="saran";ov=document.createElement("div");ov.className="sr-ov";ov.innerHTML='<div class="sr-box" role="dialog" aria-modal="true" aria-labelledby="srT">'+'<div class="sr-top"><h3 id="srT">Kotak saran</h3><button type="button" class="sr-x" aria-label="Tutup">&times;</button></div>'+'<p class="sr-p">Ide fitur, bug, atau soal dan materi yang keliru? Tulis di sini. Dibaca langsung oleh pembuat dan tidak ditampilkan ke publik.</p>'+'<div class="sr-kat" role="group" aria-label="Jenis">'+KAT.map(function(k){return'<button type="button" data-k="'+k[0]+'"'+(k[0]===kat?' class="is-on"':"")+">"+k[1]+"</button>"}).join("")+"</div>"+'<textarea id="srMsg" maxlength="600" aria-label="Isi saran" placeholder="Tulis di sini. Kalau soal atau materi keliru, sebut nama bab atau nomor soalnya."></textarea>'+'<div class="sr-cnt"><span id="srN">0</span>/600</div>'+'<input type="text" id="srNama" maxlength="30" autocomplete="off" aria-label="Nama (opsional)" placeholder="Nama (opsional)">'+'<input type="text" class="sr-hp" id="srHp" tabindex="-1" autocomplete="off" aria-hidden="true">'+'<p class="sr-st" id="srSt" role="status" aria-live="polite"></p>'+'<div class="sr-act"><button type="button" class="btn ghost" id="srBatal">Batal</button><button type="button" class="btn" id="srKirim">Kirim</button></div></div>';document.body.appendChild(ov);document.body.style.overflow="hidden";var ta=$("#srMsg",ov),n=$("#srN",ov),st=$("#srSt",ov),kirim=$("#srKirim",ov);var d=ls.get("sr-draft");if(d){ta.value=d;n.textContent=String(d.length)}ta.addEventListener("input",function(){n.textContent=String(ta.value.length);ls.set("sr-draft",ta.value)});ov.addEventListener("click",function(e){if(e.target===ov||e.target.closest(".sr-x")||e.target.closest("#srBatal")||e.target.closest("#srTutup"))return tutup();var b=e.target.closest(".sr-kat button");if(b){kat=b.dataset.k;ov.querySelectorAll(".sr-kat button").forEach(function(x){x.classList.toggle("is-on",x===b)})}});kirim.addEventListener("click",async function(){if(sending)return;var pesan=ta.value.trim();st.className="sr-st";if(pesan.length<5){st.textContent="Tulis minimal 5 huruf.";st.className="sr-st err";return}sending=true;kirim.disabled=true;kirim.textContent="Mengirim...";st.textContent="";var ctl=new AbortController,to=setTimeout(function(){ctl.abort()},15e3);try{var r=await fetch(SR_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},signal:ctl.signal,body:JSON.stringify({a:"saran",pesan,kat,nama:$("#srNama",ov).value,hal:halNow(),dev:devId(),web:$("#srHp",ov).value})});var j=await r.json();if(j&&j.ok){ls.del("sr-draft");$(".sr-box",ov).innerHTML='<div class="sr-ok"><b>Makasih, saran lo sudah masuk.</b><p class="sr-p">Dibaca langsung oleh pembuat.</p><div class="sr-act"><button type="button" class="btn" id="srTutup">Tutup</button></div></div>';var tb=$("#srTutup",ov);if(tb)tb.focus();return}st.textContent=j&&j.err||"Gagal mengirim. Coba lagi ya.";st.className="sr-st err"}catch(e){st.textContent="Tidak bisa terhubung. Coba lagi ya, tulisan lo masih tersimpan.";st.className="sr-st err"}finally{clearTimeout(to);sending=false;if($("#srKirim",ov)){kirim.disabled=false;kirim.textContent="Kirim"}}});document.addEventListener("keydown",esc);ta.focus()}document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-saran]");if(!t)return;e.preventDefault();buka(t)})})();</script>
 <script id="hero-clock-js">(function(){var hm=document.getElementById("hcHM"),sc=document.getElementById("hcS"),dt=document.getElementById("hcD");if(!hm)return;var p2=function(n){return String(n).padStart(2,"0")},last="";var zona=function(d){var o=-d.getTimezoneOffset()/60;return o===7?"WIB":o===8?"WITA":o===9?"WIT":"UTC"+(o>=0?"+":"")+o};function draw(){var d=new Date;hm.textContent=p2(d.getHours())+":"+p2(d.getMinutes());sc.textContent=p2(d.getSeconds());var k=d.toDateString();if(k!==last){last=k;var t;try{t=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}catch(e){t=k}dt.textContent=t+" · "+zona(d)}}function loop(){if(!document.hidden&&hm.offsetParent!==null)draw();setTimeout(loop,1e3-Date.now()%1e3+20)}document.addEventListener("visibilitychange",function(){if(!document.hidden)draw()});draw();loop()})();</script>
@@ -12466,5 +12476,47 @@ it.e='<div class="coret ctk ctt"><span class="tt">Pembahasan</span><div class="t
 </script>
 <script id="prof-seimbang">(function(){try{var D={"9": [3, "Meminta instruksinya dibuat tertulis lebih dulu, lalu menjalankannya seperti biasa"], "10": [4, "Mengirim versi baru dengan nama berkas yang sama tanpa menjelaskan apa saja yang berubah"], "12": [2, "Terus menutup pekerjaannya diam-diam sebagai bentuk kepedulian kepada tim"], "15": [0, "Menerima semua kritik tanpa komentar demi menghormati pengalaman senior"], "17": [2, "Menolak secara halus dengan alasan sedang banyak pekerjaan lain yang mendesak"], "18": [4, "Membiarkannya selama hasil layanan dan kepuasan warga masih tetap baik"], "22": [2, "Memperlambat pekerjaan sendiri agar tidak terlihat punya waktu longgar"], "23": [0, "Ikut pelatihan sambil diam-diam mengerjakan tugas kantor selama sesi berlangsung"], "24": [2, "Memperbaiki celah itu sendiri tanpa mencatat atau memberi tahu siapa pun"]},K={"2": "Menegur secara pribadi sesuai aturan, lalu melapor bila berulang", "6": "Mengatur pengalihan tugas, ikut pelatihan, lalu berbagi materi"};Object.keys(D).forEach(function(i){QZ.prof[i].o[D[i][0]]=D[i][1]});Object.keys(K).forEach(function(i){var it=QZ.prof[i],old=it.o[it.a];it.o[it.a]=K[i];it.e=it.e.split(old).join(K[i])})}catch(e){console.error(e)}})();</script>
 <script id="prof-rata">(function(){try{var D={"8": [4, "Meminta tenggat diundur sampai seluruh unit mengirim data yang benar-benar lengkap"], "9": [1, "Menolak mengerjakan dan langsung melaporkan atasan tersebut kepada inspektorat"], "10": [1, "Memperbaikinya diam-diam pada laporan periode berikutnya agar tidak menimbulkan gaduh"], "11": [2, "Menolak tugas tersebut karena tidak sesuai dengan latar belakang pendidikan Anda"], "12": [4, "Melaporkan keterlambatannya kepada atasan sebagai pelanggaran disiplin kerja"], "13": [1, "Menunda pengiriman laporan sampai seluruh capaian benar-benar terpenuhi 100%"], "14": [1, "Mengerjakan tugas yang paling mudah dulu supaya jumlah tumpukannya cepat berkurang"], "15": [3, "Meminta kepada atasan agar tidak lagi dipasangkan dengan rekan senior tersebut"]};Object.keys(D).forEach(function(i){QZ.prof[i].o[D[i][0]]=D[i][1]})}catch(e){console.error(e)}})();</script>
+<script id="nas-674-luas-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof QZ==="undefined"||typeof Q==="undefined")return;
+var kv=function(r){return'<div class="kv">'+r.map(function(x){return"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("")+"</div>"};
+var cr=function(t,l,n){return'<div class="coret"><span class="tt">'+t+"</span>"+l.map(function(x){return'<div class="ln">'+x+"</div>"}).join("")+'<div class="nt">'+n+"</div></div>"};
+var S=[
+["Bedah 674: enam unsur dalam kalimat kisi-kisi","<p>Sebelum milih jawaban, tanya dulu: soal ini lagi ngetes unsur yang mana?</p>"+kv([
+["Cinta tanah air","Kata kunci: bangga, merawat, memajukan. Jawaban kuat ada <b>tindakannya</b>, bukan cuma perasaan."],
+["Kesadaran berbangsa dan bernegara","Kata kunci: taat aturan, bayar pajak, ikut pemilu. Jawaban kuat: tetap taat walau nggak diawasi."],
+["Penghargaan keberagaman","Kata kunci: beda suku, agama, budaya. Jawaban kuat: kasih ruang yang <b>setara</b>, bukan sekadar membiarkan."],
+["Persatuan dan kesatuan","Kata kunci: konflik, kubu, hoaks. Jawaban kuat: meredakan dan mempertemukan, bukan memihak atau diam."],
+["Cita-cita dan tujuan nasional","Cita-cita ada di alinea 2, tujuan di alinea 4 Pembukaan UUD 1945. Jangan ketuker."],
+["Identitas nasional","Kata kunci: bendera, bahasa, lambang, lagu, budaya. Jawaban kuat: terbuka ke dunia tanpa melepas jati diri."]])],
+["Teori bangsa: Renan, Bauer, Kohn","<p>Tiga nama ini sering dipakai buat bikin opsi ketuker.</p>"+kv([
+["Ernest Renan","Bangsa lahir dari <b>kehendak untuk hidup bersama</b>. Kata kunci: mau bersatu."],
+["Otto Bauer","Bangsa adalah kesamaan <b>karakter</b> yang tumbuh dari kesamaan <b>nasib</b>. Kata kunci: senasib."],
+["Hans Kohn","Nasionalisme: kesetiaan tertinggi individu diserahkan kepada <b>negara kebangsaan</b>."]])+
+cr("Cara gampang bedainnya",["Renan = <b>MAU</b> bareng","Bauer = <b>NASIB</b> bareng","Kohn = <b>SETIA</b> ke negara bangsa"],"Ibarat satu kos: ada yang betah karena emang mau bareng, ada yang kompak gara-gara sama-sama pernah mati listrik pas akhir bulan.")],
+["Dasar hukum identitas dan keberagaman","<p>Kalau soalnya nanya landasan, cari pasal yang objeknya paling pas.</p>"+kv([
+["Pasal 35","Bendera negara: Sang Merah Putih."],["Pasal 36","Bahasa negara: Bahasa Indonesia."],
+["Pasal 36A","Lambang negara: Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."],["Pasal 36B","Lagu kebangsaan: Indonesia Raya."],
+["UU 24/2009","Aturan lanjutan soal bendera, bahasa, lambang negara, dan lagu kebangsaan."],
+["Pasal 32","Negara memajukan kebudayaan nasional; ayat 2 menghormati dan memelihara <b>bahasa daerah</b>."],
+["Pasal 18B ayat 2","Mengakui dan menghormati <b>masyarakat hukum adat</b> beserta hak tradisionalnya, dengan syarat sesuai prinsip NKRI."],
+["Pasal 28I ayat 3","<b>Identitas budaya</b> dan hak masyarakat tradisional dihormati selaras perkembangan zaman."]])],
+["Nasionalisme ASN: perekat dan pemersatu bangsa","<p>UU 20/2023 Pasal 10: ASN berfungsi sebagai pelaksana kebijakan publik, pelayan publik, serta <b>perekat dan pemersatu bangsa</b>. Di soal kasus, wujudnya begini.</p>"+kv([
+["Melayani","Standar sama buat semua suku, agama, dan pilihan politik."],
+["Di grup kantor","Kabar pemicu perpecahan dicek dulu, diluruskan dengan sopan, nggak ikut diteruskan."],
+["Saat kebijakan diperdebatkan","Jelaskan isi dan dasarnya, jangan ikut kubu."],
+["Ditempatkan di daerah lain","Belajar kebiasaan setempat, tetap pakai standar layanan yang sama."]])+
+cr("Saringan sebelum klik jawaban",["1. Adil buat semua kelompok?","2. Bikin adem atau nambah panas?","3. Sesuai wewenang dan aturan?"],"Lo itu lem, bukan korek api. Kalau opsinya bikin orang makin berkubu, coret aja, sekeren apa pun bahasanya.")]];
+MATERI.nas+=S.map(function(s){return"<h4>"+s[0]+"</h4>"+s[1]}).join("");
+if(typeof OUTLINE!=="undefined"&&OUTLINE.nas)OUTLINE.nas.push({g:"Perluasan kisi-kisi 674",i:S.map(function(s){return{t:s[0]}})});
+[["Seorang tokoh berpendapat bahwa warga kepulauan yang berbeda bahasa tetap satu bangsa selama mereka berkehendak hidup bersama. Pendapat ini paling dekat dengan gagasan ....",["Otto Bauer tentang karakter senasib","Ernest Renan tentang kehendak bersatu","Hans Kohn tentang kesetiaan pada negara","Soepomo tentang negara integralistik","Moh. Yamin tentang kesatuan wilayah"],1,"Kuncinya kata berkehendak hidup bersama, itu Renan. Bauer menekankan karakter yang lahir dari nasib yang sama."],
+["Di grup kantor beredar video yang menyebut suatu suku menjadi penyebab kericuhan, padahal sumbernya tidak jelas. Sikap Rian sebagai ASN yang paling tepat adalah ....",["keluar dari grup agar tidak ikut terlibat","meneruskan video disertai imbauan agar tetap tenang","menegur pengirim dengan keras di hadapan anggota","memeriksa sumbernya, meluruskan dengan santun, dan meminta video tidak disebarkan","menunggu atasan bersikap karena itu bukan tugasnya"],3,"Menjadi perekat berarti aktif meredakan dengan cara yang benar. Meneruskan video tetap menyebarkan isinya."],
+["Sebuah dinas mewajibkan seluruh sekolah mengganti muatan bahasa daerah dengan bahasa asing demi daya saing. Kelemahan utama kebijakan ini adalah mengabaikan amanat ....",["Pasal 36 tentang bahasa negara","Pasal 36B tentang lagu kebangsaan","Pasal 32 ayat 2 tentang pemeliharaan bahasa daerah","Pasal 27 ayat 3 tentang bela negara","Pasal 29 tentang kemerdekaan beragama"],2,"Objeknya bahasa daerah, jadi Pasal 32 ayat 2. Pasal 36 mengatur Bahasa Indonesia sebagai bahasa negara."],
+["Desainer muda menjual produk bermotif tenun daerahnya ke luar negeri, memakai pemasaran digital, mencantumkan asal motif, dan berbagi hasil dengan para penenun. Nilai yang paling menonjol adalah ....",["memajukan identitas budaya sambil terbuka pada dunia","mengutamakan budaya daerah di atas budaya lain","mengikuti selera global demi keuntungan","menjaga tradisi dengan menolak pengaruh luar","mempromosikan diri melalui warisan leluhur"],0,"Ada pelestarian, keterbukaan, dan keadilan bagi penenun. Opsi kedua mengarah ke primordialisme."],
+["Menjelang pemilihan, dua kelompok pegawai saling menyindir soal pilihan politik hingga layanan terganggu. Sebagai koordinator loket, tindakan paling tepat adalah ....",["memindahkan salah satu kelompok ke bagian lain","membiarkan karena pilihan politik urusan pribadi","mendukung kelompok yang jumlahnya lebih banyak","melarang semua obrolan antarpegawai di kantor","mengingatkan kewajiban netral dan mengajak kedua pihak fokus pada layanan"],4,"Netralitas dan persatuan dijaga lewat ajakan yang adil. Membiarkan membuat layanan tetap terganggu."],
+["Rumusan yang termasuk tujuan negara, bukan cita-cita bangsa, adalah ....",["merdeka dan bersatu","berdaulat","mencerdaskan kehidupan bangsa","adil","makmur"],2,"Mencerdaskan kehidupan bangsa ada di alinea 4. Merdeka, bersatu, berdaulat, adil, dan makmur ada di alinea 2."],
+["Bidan asal kota ditempatkan di desa adat yang punya kebiasaan khusus seputar persalinan. Sikapnya yang paling mencerminkan nasionalisme adalah ....",["mengikuti seluruh kebiasaan agar diterima warga","menghormati kebiasaan yang aman dan berdialog dengan tokoh adat soal yang berisiko","melarang semua kebiasaan yang tidak ada dalam prosedur","melayani hanya warga yang mau meninggalkan kebiasaan adat","mengajukan pindah karena budaya kerjanya berbeda"],1,"Keberagaman dihormati tanpa mengorbankan keselamatan. Ikut semuanya atau melarang semuanya sama-sama ekstrem."],
+["Warga taat memilah sampah dan membayar retribusi meski tidak ada petugas yang mengawasi. Unsur nasionalisme yang paling tampak adalah ....",["penghargaan terhadap keberagaman","kebanggaan pada identitas nasional","pemahaman sejarah pergerakan","kesadaran berbangsa dan bernegara","komitmen mencegah separatisme"],3,"Taat kewajiban tanpa diawasi adalah kesadaran sebagai warga negara."]
+].forEach(function(r){QZ.nas.push(Q(r[0],r[1],r[2],r[3]))});
+}catch(e){console.warn("nas674",e)}})();</script>
 </body>
 </html>
