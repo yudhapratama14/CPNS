@@ -12740,5 +12740,333 @@ html body #pwaBar .how{flex-basis:100%;margin-top:2px;padding:10px 12px;border-r
 }
 </style>
 
+<script id="silo-coret-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.silo!=="string"||MATERI.silo.indexOf("silo-d1")>=0)return;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+function el(cx,cy,rx,ry,c){return box('M'+(cx-rx)+' '+cy+'a'+rx+' '+ry+' 0 1 0 '+2*rx+' 0a'+rx+' '+ry+' 0 1 0 '+(-2*rx)+' 0z',c)}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971';
+/* 1: empat bentuk pernyataan (diagram Venn stikmen) */
+var g=line('M8 33q80 5 190 -1',R)+el(105,100,52,36,B)+el(105,106,26,18,Y)+man(22,146,[-12,10],[20,-22])+
+el(222,100,30,28,Y)+el(296,100,30,28,B)+line('M251 88l16 24m0-24l-16 24',R)+
+el(78,240,38,28,Y)+el(122,240,38,28,B)+'<circle cx="100" cy="240" r="4" fill="'+G+'"/>'+
+el(236,240,38,28,Y)+el(282,240,38,28,B)+'<circle cx="210" cy="228" r="4" fill="'+R+'"/>';
+var t=tx(6,26,23,'4 bentuk pernyataan','',1,'start')+tx(142,106,15,'B')+tx(105,111,15,'A')+tx(222,105,15,'A')+tx(296,105,15,'B')+tx(64,245,15,'A')+tx(136,245,15,'B')+tx(224,252,15,'A')+tx(296,245,15,'B')+
+tx(105,172,17,'Semua A adalah B','gr',1)+tx(105,190,15,'A di dalam B')+tx(259,172,17,'Tidak ada A yang B','rd',1)+tx(259,190,15,'dua lingkaran terpisah')+
+tx(100,292,17,'Sebagian A adalah B','gr',1)+tx(100,310,15,'ada irisan (titik hijau)')+tx(259,292,17,'Sebagian A bukan B','rd',1)+tx(259,310,15,'ada A di luar B (titik merah)');
+var d1=wrap('silo-d1',326,'Diagram Venn bergaya stikmen untuk empat bentuk pernyataan: semua A adalah B, tidak ada A yang B, sebagian A adalah B, sebagian A bukan B',g,t,
+'Gambar dulu <b>lingkarannya</b>: di dalam, terpisah, beririsan, atau ada yang di luar. Kesimpulan tinggal dibaca dari gambar.');
+/* 2: jika-maka saklar dan lampu */
+function lamp(x,y,on){return box('M'+(x-12)+' '+y+'a12 12 0 1 1 24 0q-4 8-6 14h-12q-2-6-6-14z',on?Y:'#9CA3AF')+p('M'+(x-6)+' '+(y+19)+'h12')+(on?p('M'+x+' '+(y-24)+'v-7M'+(x-21)+' '+(y-12)+'l-6-4M'+(x+21)+' '+(y-12)+'l6-4'):'')}
+function sw(x,y,on){return box('M'+x+' '+y+'h24v30h-24z',on?G:R)+p('M'+(x+6)+' '+(on?y+8:y+22)+'h12')}
+function arr(x,y,back,c){return line(back?'M'+(x+40)+' '+y+'h-40m9-7l-9 7l9 7':'M'+x+' '+y+'h40m-9-7l9 7l-9 7',c)}
+var Z=[[1,1,0,G,'Tekan saklar, lampu nyala','P benar, maka Q pasti benar (✓)','gr',[-12,10],[26,-6],0],
+[0,0,1,G,'Lampu mati, saklar belum ditekan','Q salah, maka P pasti salah (✓)','gr',[-14,-8],[14,-8],0],
+[0,1,1,R,'Lampu nyala ≠ pasti ditekan','Q benar, P belum tentu (✗ jebakan)','rd',[-12,10],[12,10],1],
+[0,1,0,R,'Belum ditekan ≠ pasti mati','P salah, Q belum tentu (✗ jebakan)','rd',[-12,10],[12,10],1]];
+g=line('M8 33q80 5 220 -1',R);t=tx(6,26,23,'Saklar dan lampu','',1,'start');
+Z.forEach(function(r,n){var y=48+n*105;
+g+=man(36,y+50,r[7],r[8],r[9])+sw(70,y+20,r[0])+arr(104,y+36,r[2],r[3])+lamp(190,y+36,r[1]);
+if(n>1)g+=line('M118 '+(y+22)+'l24 28m0-28l-24 28',R);
+t+=tx(250,y+30,16,n<2?'P = tekan':'P = tekan','',0,'start')+tx(250,y+50,16,'Q = nyala','',0,'start')+tx(170,y+84,17,r[4],r[6],1)+tx(170,y+103,15,r[5]);});
+var d2=wrap('silo-d2',476,'Stikmen menekan saklar dan lampu: dua pola jika-maka yang sah dan dua jebakan yang tidak pasti',g,t,
+'Dua arah yang <b>sah</b>: P benar, Q benar; Q salah, P salah. Dua arah yang <b>jebakan</b>: balik arah, atau sama-sama dibalik.');
+/* 3: ingkaran */
+var K=[['Semua A adalah B','Ada A bukan B'],['Ada A yang B','Tidak ada A yang B'],['P dan Q','bukan P atau bukan Q'],['Jika P maka Q','P dan bukan Q']];
+g=line('M8 33q80 5 140 -1',R);t=tx(6,26,23,'Ingkaran','',1,'start');
+K.forEach(function(r,n){var y=56+n*66;
+g+=box('M8 '+y+'h138v38H8z',Y)+box('M194 '+y+'h138v38h-138z',B)+line('M152 '+(y+19)+'h36m-8-7l8 7l-8 7m-28-7l8-7m-8 7l8 7',G);
+t+=tx(77,y+25,r[0].length>16?13:15,r[0],'',1)+tx(263,y+25,r[1].length>16?13:15,r[1],'rd',1);});
+g+=man(60,372,[-22,-20],[22,-20])+man(280,372,[-16,10],[16,10],1);
+t+=tx(170,336,17,'kata kunci ditukar:','',1)+tx(60,392,15,'semua ↔ ada','gr',1)+tx(170,392,15,'dan ↔ atau','gr',1)+tx(280,392,15,'maka → dan','gr',1);
+var d3=wrap('silo-d3',404,'Pasangan pernyataan dan ingkarannya dengan stikmen: semua jadi ada yang bukan, dan jadi atau, jika maka jadi dan bukan',g,t,
+'Ingkaran bukan sekadar menambah kata “tidak”. Tukar <b>semua ↔ ada</b>, <b>dan ↔ atau</b>, lalu balik kesimpulannya.');
+var s=MATERI.silo;
+[["Empat bentuk pernyataan",d1],["Jika-maka: analogi saklar dan lampu",d2],["Ingkaran (lawan) pernyataan",d3]].forEach(function(c){var h="<h4>"+c[0]+"</h4>",i=s.indexOf(h);if(i<0){console.warn("coret: tidak ketemu",c[0]);return}var j=s.indexOf("<h4",i+h.length);if(j<0)j=s.length;s=s.slice(0,j)+c[1]+s.slice(j)});
+MATERI.silo=s;
+}catch(e){console.error(e)}})();</script>
+
+<script id="bebas-aktif-coret-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.bela!=="string"||MATERI.bela.indexOf("bela-bebas")>=0)return;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971',K='#9CA3AF',a=235,c=410;
+var g=line('M8 33q80 5 200 -1',R)+
+box('M14 140q-6-40 14-60q26-14 46 6q14 24 8 54z',K)+box('M326 140q6-40-14-60q-26-14-46 6q-14 24-8 54z',K)+
+p('M8 152q21-8 42 0t42 0t42 0t42 0t42 0t42 0t42 0t42 0','fill="none" stroke="'+B+'" stroke-width="3" stroke-linecap="round"')+
+box('M125 140h90l-14 20h-62z',Y)+man(170,140,[-18,14],[18,14])+p('M128 154L206 124')+
+/* bebas */
+man(85,a+90,[-24,-12],[24,-12])+p('M22 '+(a+90)+'v-60')+box('M22 '+(a+30)+'h24v16h-24z',R)+p('M148 '+(a+90)+'v-60')+box('M148 '+(a+30)+'h24v16h-24z',B)+
+line('M34 '+(a+66)+'l12 12m0-12l-12 12',R)+line('M126 '+(a+66)+'l12 12m0-12l-12 12',R)+
+/* aktif */
+'<circle cx="255" cy="'+(a+26)+'" r="20" style="fill:'+B+';fill-opacity:.28" '+S+'/>'+p('M235 '+(a+26)+'h40M255 '+(a+6)+'v40M247 '+(a+9)+'q-8 17 0 34M263 '+(a+9)+'q8 17 0 34')+
+man(222,a+98,[-12,10],[22,-4])+man(288,a+98,[-22,-4],[12,10])+
+/* saling memenuhi */
+man(62,c+60,[-12,10],[22,-8])+box('M86 '+(c+10)+'h26v22h-26z',Y)+man(278,c+60,[-22,-8],[12,10])+box('M228 '+(c+10)+'h26v22h-26z',B)+
+line('M122 '+(c+22)+'h96m-9-7l9 7l-9 7',G)+line('M218 '+(c+50)+'h-96m9-7l-9 7l9 7',G);
+var t=tx(6,26,23,'Bebas aktif','',1,'start')+tx(44,114,14,'Blok','rd',1)+tx(44,130,14,'Barat','rd',1)+tx(296,114,14,'Blok','rd',1)+tx(296,130,14,'Timur','rd',1)+
+tx(170,176,14,'Indonesia','gr',1)+tx(170,198,16,'“mendayung di antara dua karang”','gr',1)+tx(170,216,15,'Moh. Hatta, 1948')+
+tx(85,a+128,19,'BEBAS','gr',1)+tx(85,a+146,15,'tidak memihak blok')+tx(255,a+134,19,'AKTIF','gr',1)+tx(255,a+152,15,'ikut damaikan dunia')+
+tx(170,c+14,14,'sumber daya')+tx(170,c+68,14,'teknologi')+tx(170,c+96,17,'saling memenuhi, bukan bergantung','gr',1);
+var d=wrap('bela-bebas',c+112,'Stikmen mendayung perahu di antara dua karang blok besar, lalu bebas tidak memihak, aktif menjaga perdamaian dunia, dan dua negara saling bertukar sumber daya dan teknologi',g,t,
+'<b>Bebas</b>: tidak ikut blok mana pun. <b>Aktif</b>: ikut menjaga perdamaian dunia. Kerja sama: <b>saling melengkapi</b>, sikap tetap ditentukan kepentingan nasional.');
+var s=MATERI.bela,h="<h4>Kerja sama internasional dan politik luar negeri bebas aktif</h4>",i=s.indexOf(h);
+if(i<0){console.warn("coret: bebas aktif tidak ketemu");return}
+var j=s.indexOf("<h4",i+h.length);if(j<0)j=s.length;MATERI.bela=s.slice(0,j)+d+s.slice(j);
+}catch(e){console.error(e)}})();</script>
+
+<script id="twk-coret-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.pancasila!=="string"||typeof MATERI.uud!=="string"||MATERI.uud.indexOf("uud-hier")>=0)return;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971',K='#9CA3AF';
+/* 1: Sidang I BPUPKI */
+var C=[57,170,283],T=[['29 Mei','usul lima','asas'],['31 Mei','negara','integralistik'],['1 Juni','nama','PANCASILA ★']],NM=['M. Yamin','Soepomo','Soekarno'];
+var g=line('M8 33q80 5 220 -1',R)+man(34,104,[-12,10],[18,-20])+box('M66 52h262v50H66z',Y);
+C.forEach(function(x,n){g+=box('M'+(x-52)+' 128h104v62H'+(x-52)+'z',n==2?G:B)+p('M'+x+' 190v10')+man(x,262,[-12,10],[n==2?20:14,n==2?-24:-6])});
+var t=tx(6,26,23,'Sidang I BPUPKI','',1,'start')+tx(197,73,16,'dr. Radjiman bertanya:','',1)+tx(197,93,16,'apa dasar negara merdeka?')+tx(34,122,13,'Radjiman');
+C.forEach(function(x,n){t+=tx(x,148,16,T[n][0],n==2?'gr':'',1)+tx(x,165,14,T[n][1])+tx(x,182,14,T[n][2],n==2?'gr':'',n==2)+tx(x,284,15,NM[n],'',1)});
+t+=tx(170,318,17,'ditutup tanpa sepakat bulat','rd',1)+tx(170,338,14,'dibentuk Panitia Kecil: 8 orang, ketua Soekarno');
+var d1=wrap('pcs-sidang1',350,'Tiga pembicara Sidang I BPUPKI menjawab pertanyaan dr. Radjiman: Yamin 29 Mei lima asas, Soepomo 31 Mei integralistik, Soekarno 1 Juni bernama Pancasila',g,t,
+'Hafalan: <b>29 Mei Yamin, 31 Mei Soepomo, 1 Juni Soekarno</b>. Nama <b>Pancasila</b> baru muncul di pidato 1 Juni.');
+/* 2: Piagam Jakarta ke final */
+g=line('M8 33q80 5 260 -1',R)+box('M8 54h150v122H8z',Y)+box('M182 54h150v122H182z',G)+line('M162 112h16m-6-7l6 7l-6 7',G)+
+p('M20 117h126M20 132h126M20 147h126','fill="none" stroke="'+R+'" stroke-width="2.4" stroke-linecap="round"')+
+man(118,276,[-12,10],[30,-4])+man(182,276,[-30,-4],[12,10]);
+t=tx(6,26,23,'Tujuh kata dicoret','',1,'start')+tx(83,74,15,'Piagam Jakarta','',1)+tx(83,90,13,'22 Juni 1945')+tx(83,110,14,'Ketuhanan,')+
+tx(83,121,12,'dengan kewajiban','rd')+tx(83,136,12,'menjalankan syariat Islam','rd')+tx(83,151,12,'bagi pemeluk-pemeluknya','rd')+
+tx(257,74,15,'Rumusan final','',1)+tx(257,90,13,'18 Agustus 1945')+tx(257,120,17,'Ketuhanan','gr',1)+tx(257,142,17,'Yang Maha Esa','gr',1)+
+tx(170,212,18,'demi persatuan','gr',1)+tx(118,298,14,'Hatta','',1)+tx(182,298,14,'tokoh Islam','',1)+tx(170,326,14,'juga berubah: Mukadimah jadi Pembukaan');
+var d2=wrap('pcs-final',338,'Piagam Jakarta dengan tujuh kata dicoret, Hatta berjabat tangan dengan tokoh Islam demi persatuan, hasilnya Ketuhanan Yang Maha Esa pada 18 Agustus 1945',g,t,
+'Pagi <b>18 Agustus 1945</b>, sebelum sidang PPKI: tujuh kata dihapus karena keberatan wakil kawasan timur, tokoh Islam menerima <b>demi persatuan</b>.');
+/* 3: hierarki */
+var W=['UUD 1945','TAP MPR','UU / Perppu','PP','Perpres','Perda Provinsi','Perda Kab/Kota'],CL=[R,Y,Y,B,B,G,G];
+g=line('M8 33q80 5 220 -1',R)+man(50,128,[-12,10],[22,-24]);t=tx(6,26,23,'Hierarki peraturan','',1,'start')+tx(50,152,13,'bawah tidak','rd',1)+tx(50,168,13,'boleh melawan','rd',1)+tx(50,184,13,'atas','rd',1);
+W.forEach(function(s,n){var w=80+n*20,y=48+n*38;g+=box('M'+(215-w/2)+' '+y+'h'+w+'v32h-'+w+'z',CL[n]);t+=tx(215,y+21,14,s,'',1)});
+t+=tx(170,338,16,'UU diuji terhadap UUD → MK','bl',1)+tx(170,358,16,'di bawah UU diuji terhadap UU → MA','bl',1);
+var d3=wrap('uud-hier',370,'Tujuh tingkat hierarki peraturan perundang-undangan dari UUD 1945 di puncak sampai Perda Kabupaten atau Kota, stikmen mengingatkan aturan bawah tidak boleh melawan aturan atas',g,t,
+'Urut dari atas: <b>UUD, TAP MPR, UU/Perppu, PP, Perpres, Perda Provinsi, Perda Kab/Kota</b>. Peraturan menteri tidak masuk tujuh tingkat ini.');
+/* 4: Pasal 14 */
+g=line('M8 33q80 5 260 -1',R)+box('M12 46h146v26H12z',B)+box('M182 46h146v26H182z',B);
+t=tx(6,26,23,'Pasal 14: empat pengampunan','',1,'start')+tx(85,65,16,'pertimbangan MA','bl',1)+tx(255,65,16,'pertimbangan DPR','bl',1);
+var I=[[0,96,'Grasi','ringankan pidana','sudah divonis',1],[1,96,'Amnesti','hapus akibat pidana','',0],[0,214,'Rehabilitasi','pulihkan nama baik','',0],[1,214,'Abolisi','hentikan penuntutan','belum divonis',0]];
+I.forEach(function(r){var x0=r[0]?182:12,y=r[1],ix=x0+112,m=x0+34;
+g+=man(m,y+56,[-12,10],[20,-8],r[5]);
+if(r[2]=='Grasi')g+=box('M'+(ix-14)+' '+(y+6)+'h28v44h-28z',K)+p('M'+(ix-5)+' '+(y+6)+'v44M'+(ix+5)+' '+(y+6)+'v44');
+if(r[2]=='Rehabilitasi')g+=box('M'+ix+' '+(y+42)+'c-22-14-18-34 0-24c18-10 22 10 0 24z',R);
+if(r[2]=='Amnesti')g+=box('M'+(ix-13)+' '+(y+6)+'h26v42h-26z',Y)+p('M'+(ix-7)+' '+(y+18)+'h14M'+(ix-7)+' '+(y+28)+'h14')+line('M'+(ix-16)+' '+(y+10)+'l32 34m0-34l-32 34',R);
+if(r[2]=='Abolisi')g+='<circle cx="'+ix+'" cy="'+(y+28)+'" r="18" style="fill:'+R+';fill-opacity:.28" '+S+'/>'+line('M'+(ix-9)+' '+(y+28)+'h18',R);
+t+=tx(x0+73,y+80,17,r[2],'gr',1)+tx(x0+73,y+97,14,r[3])+(r[4]?tx(x0+73,y+113,13,r[4],'sm'):'')});
+t+=tx(170,352,20,'G-R = MA, A-A = DPR','rd',1);
+var d4=wrap('uud-pasal14',366,'Empat hak presiden di Pasal 14: grasi dan rehabilitasi dengan pertimbangan Mahkamah Agung, amnesti dan abolisi dengan pertimbangan DPR',g,t,
+'Pengingat: <b>G-R = MA</b>, <b>A-A = DPR</b>. Grasi untuk yang sudah divonis, abolisi untuk perkara yang belum diputus.');
+function ins(k,h,d){var s=MATERI[k],a="<h4>"+h+"</h4>",i=s.indexOf(a);if(i<0){console.warn("coret: tidak ketemu",h);return}var j=s.indexOf("<h4",i+a.length);if(j<0)j=s.length;MATERI[k]=s.slice(0,j)+d+s.slice(j)}
+ins("pancasila","Sidang I BPUPKI: pertanyaan dr. Radjiman dan tiga pidato",d1);
+ins("pancasila","Dari Piagam Jakarta ke rumusan final (18 Agustus 1945)",d2);
+ins("uud","Hierarki peraturan perundang-undangan (UU 12/2011)",d3);
+ins("uud","Grasi, rehabilitasi, amnesti, abolisi (Pasal 14)",d4);
+}catch(e){console.error(e)}})();</script>
+
+<script id="nas-nkri-coret-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.nas!=="string"||typeof MATERI.nkri!=="string"||MATERI.nas.indexOf("nas-era6")>=0)return;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function el(cx,cy,rx,ry,c){return box('M'+(cx-rx)+' '+cy+'a'+rx+' '+ry+' 0 1 0 '+2*rx+' 0a'+rx+' '+ry+' 0 1 0 '+(-2*rx)+' 0z',c)}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971',K='#9CA3AF';
+/* 1: enam era */
+var E=[['Pergerakan','1908–1942','Sumpah Pemuda'],['Jepang','1942–1945','PETA, BPUPKI'],['Revolusi','1945–1949','Proklamasi, KMB'],['Demokrasi','1950–1966','Liberal, Terpimpin'],['Orde Baru','1966–1998','P4, asas tunggal'],['Reformasi','1998','Soeharto mundur']];
+var g=line('M8 33q80 5 140 -1',R),t=tx(6,26,23,'Enam era','',1,'start');
+E.forEach(function(e,n){var c=[57,170,283][n%3],f=n<3?128:300,m=c-22,i=c+24;
+g+=man(m,f,[-12,10],[n==2||n==5?14:18,n==2||n==5?-26:-6]);
+if(n==0)g+=p('M'+i+' '+f+'v-58')+box('M'+i+' '+(f-58)+'h28v18h-28z',R);
+if(n==1)g+='<circle cx="'+(i+4)+'" cy="'+(f-38)+'" r="12" style="fill:'+R+';fill-opacity:.28" '+S+'/>'+p('M'+(i+4)+' '+(f-62)+'v-6M'+(i+4)+' '+(f-14)+'v6M'+(i-20)+' '+(f-38)+'h-6M'+(i+28)+' '+(f-38)+'h6');
+if(n==2)g+=p('M'+i+' '+f+'v-70')+box('M'+i+' '+(f-70)+'h30v10h-30z',R)+p('M'+i+' '+(f-60)+'h30v10h-30z');
+if(n==3)g+=box('M'+(i-4)+' '+(f-30)+'h34v30h-34z',B)+box('M'+(i+4)+' '+(f-50)+'h18v16h-18z',Y);
+if(n==4){g+=box('M'+(i-4)+' '+(f-44)+'h34v44h-34z',R);t+=tx(i+13,f-18,15,'P4','',1)}
+if(n==5){g+=p('M'+i+' '+f+'v-56')+box('M'+i+' '+(f-56)+'h40v20h-40z',G);t+=tx(i+20,f-42,13,'98','',1)}
+t+=tx(c-46,f-54,16,n+1,'rd',1)+tx(c,f+24,15,e[0],'gr',1)+tx(c,f+41,14,e[1])+tx(c,f+57,13,e[2],'sm')});
+t+=tx(170,396,16,'seperti membangun rumah','',1)+tx(170,416,13,'1908 lahan · 1928 denah · 1945 berdiri · 1998 renovasi','gr',1);
+var d1=wrap('nas-era6',428,'Enam era pergerakan nasional dengan stikmen: pergerakan nasional, pendudukan Jepang, proklamasi dan revolusi, demokrasi liberal dan terpimpin, Orde Baru, reformasi',g,t,
+'Hafalan: <b>1908 → 1942 → 1945 → 1950 → 1966 → 1998</b>. Tiap era punya kaitan kisi-kisi: persatuan, Pancasila dan UUD, bela negara, NKRI, lalu integritas.');
+/* 2: wilayah laut */
+var D='fill="none" stroke="'+B+'" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round"';
+g=line('M8 33q80 5 180 -1',R)+p('M20 72q150-40 300 0q20 40 0 86q-150 30-300 0q-20-44 0-86z','style="fill:'+B+';fill-opacity:.12" stroke="'+B+'" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round"')+
+el(66,128,28,14,G)+el(170,128,36,14,G)+el(274,128,30,14,G)+man(170,120,[-14,-10],[14,-10]);
+var y0=290;
+g+=box('M8 '+y0+'h50v90H8z',G)+box('M58 '+y0+'h72v90H58z',Y)+box('M130 '+y0+'h72v90h-72z',B)+box('M202 '+y0+'h130v90H202z',K)+man(33,y0,[-12,10],[24,-8])+line('M58 '+(y0+108)+'h262m-9-7l9 7l-9 7',G);
+t=tx(6,26,23,'Wilayah laut','',1,'start')+tx(170,204,17,'Deklarasi Djuanda','gr',1)+tx(170,222,14,'13 Des 1957: laut antar-pulau bukan laut bebas')+
+tx(230,256,17,'Zona laut dari pantai','',1)+tx(33,y0+50,12,'darat')+tx(94,y0+38,17,'12','',1)+tx(94,y0+56,13,'mil')+tx(94,y0+74,12,'teritorial')+
+tx(166,y0+38,17,'24','',1)+tx(166,y0+56,13,'mil')+tx(166,y0+74,12,'tambahan')+tx(267,y0+38,17,'200','',1)+tx(267,y0+56,13,'mil')+tx(267,y0+74,15,'ZEE','gr',1)+
+tx(195,y0+134,14,'makin jauh dari pantai')+tx(170,y0+162,14,'UNCLOS 1982, diratifikasi UU 17/1985','sm');
+var d2=wrap('nkri-laut',470,'Deklarasi Djuanda menyatukan laut dan pulau sebagai satu wilayah, lalu zona laut dari pantai: laut teritorial 12 mil, zona tambahan 24 mil, ZEE 200 mil',g,t,
+'<b>Djuanda</b>: laut antar-pulau jadi wilayah. <b>UNCLOS</b>: teritorial 12, tambahan 24, ZEE 200 mil laut. Negara kepulauan: Pasal 25A.');
+/* 3: otonomi */
+g=line('M8 33q80 5 190 -1',R)+box('M110 48h120v38h-120z',Y)+line('M170 88L57 152',G)+line('M170 88v64',G)+line('M170 88L283 152',G);
+t=tx(6,26,23,'Otonomi daerah','',1,'start')+tx(170,74,18,'PUSAT','',1);
+var O=[['Desentralisasi','urusan diserahkan','ke daerah'],['Dekonsentrasi','dilimpahkan ke','gubernur'],['Tugas pembantuan','penugasan dari','pusat ke daerah']];
+O.forEach(function(o,n){var c=[57,170,283][n],f=218,i=c+14;g+=man(c-22,f,[-12,10],[18,-6]);
+if(n==0)g+=box('M'+i+' '+(f-30)+'h30v30h-30z',G)+p('M'+(i-4)+' '+(f-30)+'l19-14l19 14');
+if(n==1)g+=p('M'+(i+8)+' '+f+'v-56')+box('M'+(i+8)+' '+(f-56)+'h26v16h-26z',R);
+if(n==2)g+=box('M'+i+' '+(f-36)+'h28v22h-28z',Y)+line('M'+(i+14)+' '+(f-52)+'v12m-6-6l6 6l6-6',G);
+t+=tx(c,f+24,n==2?13:15,o[0],'gr',1)+tx(c,f+41,13,o[1])+tx(c,f+57,13,o[2])});
+g+=box('M10 306h320v70H10z',R);
+t+=tx(170,328,17,'6 urusan ABSOLUT tetap di pusat','rd',1)+tx(170,350,14,'politik luar negeri · pertahanan · keamanan')+tx(170,368,14,'yustisi · moneter-fiskal · agama');
+var d3=wrap('nkri-otda',388,'Pusat membagi urusan lewat desentralisasi, dekonsentrasi, dan tugas pembantuan, sedangkan enam urusan absolut tetap di pemerintah pusat',g,t,
+'<b>Desentralisasi</b>: diserahkan. <b>Dekonsentrasi</b>: dilimpahkan ke gubernur. <b>Tugas pembantuan</b>: ditugasi. Kayak kepala cabang, kebijakan besar tetap dari pusat.');
+function ins(k,h,d){var s=MATERI[k],a="<h4>"+h+"</h4>",i=s.indexOf(a);if(i<0){console.warn("coret: tidak ketemu",h);return}var j=s.indexOf("<h4",i+a.length);if(j<0)j=s.length;MATERI[k]=s.slice(0,j)+d+s.slice(j)}
+ins("nas","Timeline pergerakan nasional: ringkasan enam era",d1);
+ins("nkri","Wilayah dan kedaulatan",d2);
+ins("nkri","Otonomi daerah dan pemerintahan daerah",d3);
+}catch(e){console.error(e)}})();</script>
+
+<script id="pcs-int-coret-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.pancasila!=="string"||typeof MATERI.int!=="string"||MATERI.pancasila.indexOf("pcs-sembilan")>=0)return;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function el(cx,cy,rx,ry,c){return box('M'+(cx-rx)+' '+cy+'a'+rx+' '+ry+' 0 1 0 '+2*rx+' 0a'+rx+' '+ry+' 0 1 0 '+(-2*rx)+' 0z',c)}
+function dot(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+c+';fill-opacity:.28" '+S+'/>'}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971',K='#9CA3AF';
+var SEL='fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2" stroke-dasharray="5 6"';
+/* 1: Panitia Sembilan */
+var g=line('M8 33q80 5 190 -1',R)+box('M105 46h130v46h-130z',Y),i;
+for(i=0;i<9;i++)g+=man(22+i*37,170,[-10,10],[i==0?14:10,i==0?-22:10]);
+g+=p('M8 196q162 12 324 0')+box('M8 238h130v36H8z',Y)+box('M202 238h130v36H202z',B)+line('M146 256h48',G)+line('M185 249l9 7l-9 7',G)+line('M155 249l-9 7l9 7',G);
+var t=tx(6,26,23,'Panitia Sembilan','',1,'start')+tx(170,66,15,'Piagam Jakarta','',1)+tx(170,84,13,'22 Juni 1945')+tx(22,186,12,'ketua','gr',1)+tx(59,186,12,'wakil','gr',1)+
+tx(170,222,16,'9 orang','gr',1)+tx(73,261,13,'golongan Islam','',1)+tx(267,261,13,'golongan kebangsaan','',1)+tx(170,304,16,'gentleman’s agreement','rd',1)+tx(170,324,14,'belum final: sila 1 diubah PPKI 18 Agustus 1945');
+var d1=wrap('pcs-sembilan',336,'Sembilan stikmen Panitia Sembilan menyusun Piagam Jakarta 22 Juni 1945, kesepakatan golongan Islam dan golongan kebangsaan',g,t,
+'Panitia <b>Sembilan</b>, ketua Soekarno, wakil Hatta. Hasilnya <b>Piagam Jakarta</b>: kesepakatan dua golongan, tapi belum final.');
+/* 2: PPKI dan Dalat */
+g=line('M8 33q80 5 130 -1',R)+man(34,140,[-12,10],[22,-24])+man(88,140,[-12,10],[12,10]);
+for(i=0;i<21;i++)g+=dot(170+(i%7)*24,62+Math.floor(i/7)*20,7,Y);
+for(i=0;i<6;i++)g+=dot(170+i*24,130,7,R);
+g+=box('M44 258a52 14 0 1 0 104 0a52 14 0 1 0 -104 0z',K)+p('M70 258l-16-34h22l22 34')+p('M46 252l-12-18h14l10 14')+dot(112,256,3,Y)+dot(128,256,3,Y)+
+line('M158 262h58',G)+line('M207 255l9 7l-9 7',G)+man(280,300,[-12,10],[22,-8])+p('M318 300v-60')+box('M318 240h24v18h-24z','#fff')+dot(330,249,5,R);
+t=tx(6,26,23,'PPKI dan Dalat','',1,'start')+tx(60,60,15,'7 Agustus 1945','',1)+tx(34,162,13,'ketua','gr',1)+tx(88,162,13,'wakil','gr',1)+tx(242,162,14,'21 anggota + 6 tambahan','',1)+
+tx(6,208,17,'9 Agustus: Dalat, Vietnam','rd',1,'start')+tx(96,296,13,'Soekarno, Hatta,')+tx(96,312,13,'dr. Radjiman')+tx(282,322,13,'Marsekal Terauchi')+tx(170,346,15,'kemerdekaan segera, lewat PPKI','gr',1);
+var d2=wrap('pcs-ppki',360,'PPKI dibentuk 7 Agustus 1945 dengan 21 anggota dan 6 tambahan, lalu Soekarno, Hatta, dan Radjiman terbang ke Dalat bertemu Marsekal Terauchi 9 Agustus',g,t,
+'PPKI dibentuk <b>7 Agustus</b>, ketua Soekarno, wakil Hatta. Tiga tokoh ke <b>Dalat 9 Agustus</b>: kemerdekaan akan diberikan lewat PPKI.');
+/* 3: tiga sidang */
+var Z=[['Sidang I · 18 Agustus',['sahkan UUD 1945','Soekarno–Hatta, aklamasi','bentuk Komite Nasional']],['Sidang II · 19 Agustus',['8 provinsi','12 departemen','gubernur tiap provinsi']],['Sidang III · 22 Agustus',['KNI','PNI (partai tunggal)','BKR']]];
+g=line('M8 33q80 5 220 -1',R);t=tx(6,26,23,'Tiga sidang PPKI','',1,'start');
+Z.forEach(function(z,n){var y=44+n*112;
+if(n==0)g+=man(36,y+74,[-12,10],[24,-22])+box('M66 '+(y+44)+'h34v30h-34z',B),t+=tx(83,y+64,12,'UUD','',1);
+if(n==1)g+=el(60,y+55,40,26,G),t+=tx(60,y+62,20,'8','',1);
+if(n==2)g+=man(34,y+74,[-12,10],[14,-6])+box('M68 '+(y+40)+'h30v26q-2 14-15 20q-13-6-15-20z',R),t+=tx(83,y+62,11,'BKR','',1);
+if(n<2)g+=p('M10 '+(y+104)+'q40 -5 80 0t80 0t80 0t80 0',SEL);
+t+=tx(124,y+30,16,z[0],'gr',1,'start');z[1].forEach(function(s,k){t+=tx(124,y+54+k*20,13,'• '+s,'',0,'start')})});
+var d3=wrap('pcs-sidang3',384,'Tiga sidang pertama PPKI: 18 Agustus mengesahkan UUD dan memilih presiden, 19 Agustus membagi delapan provinsi, 22 Agustus membentuk KNI, PNI, dan BKR',g,t,
+'Hafalan: <b>18 UUD + Presiden</b>, <b>19 provinsi + departemen</b>, <b>22 KNI, PNI, BKR</b>.');
+/* 4: hubungan antarsila */
+var Q=['Ketuhanan','Kemanusiaan','Persatuan','Kerakyatan','Keadilan Sosial'],CQ=[Y,Y,B,B,G];
+g=line('M8 33q80 5 90 -1',R)+man(170,86,[-20,-16],[20,-16]);t=tx(6,26,23,'Lima sila','',1,'start');
+Q.forEach(function(s,n){var w=70+n*30,y=92+n*36;g+=box('M'+(170-w/2)+' '+y+'h'+w+'v30h-'+w+'z',CQ[n]);t+=tx(170,y+20,13,(n+1)+'. '+s,'',1)});
+g+=line('M36 100v140',G)+line('M28 228l8 12l8-12',G)+line('M304 240v-140',B)+line('M296 112l8-12l8 12',B);
+t+=tx(44,262,13,'sila 1','gr',1)+tx(44,278,13,'menjiwai','gr',1)+tx(44,294,13,'sila 2–5','gr',1)+tx(298,262,13,'sila 5','bl',1)+tx(298,278,13,'dijiwai','bl',1)+tx(298,294,13,'sila 1–4','bl',1)+
+tx(170,318,17,'pilih sila yang jadi AKAR','rd',1)+tx(170,338,14,'korupsi dana bansos: sila 5, 2, dan 1');
+var d4=wrap('pcs-antarsila',352,'Lima sila disusun berjenjang seperti piramida: sila satu menjiwai sila dua sampai lima dan sila lima dijiwai sila satu sampai empat',g,t,
+'Satu kesatuan berjenjang (Notonagoro). Satu tindakan bisa menyentuh beberapa sila: pilih yang jadi <b>akar</b>, bukan yang cuma terkena akibat.');
+/* 5: gratifikasi */
+g=line('M8 33q80 5 150 -1',R)+man(36,118,[-12,10],[26,-6])+box('M68 82h24v22H68z',Y)+p('M80 82v22M68 93h24')+man(132,118,[-24,-6],[12,10])+
+line('M150 168L84 188',G)+line('M190 168L256 188',G)+box('M8 190h152v130H8z',G)+box('M180 190h152v130H180z',R)+man(84,250,[-20,-16],[20,-16])+man(256,250,[-12,10],[12,10],1);
+t=tx(6,26,23,'Gratifikasi','',1,'start')+tx(36,140,13,'rekanan','',1)+tx(132,140,13,'ASN','',1)+tx(250,70,13,'pemberian luas:')+tx(250,88,13,'uang, barang, diskon,')+tx(250,106,13,'tiket, hotel, pinjaman')+tx(170,158,16,'terima, lalu?','',1)+
+tx(84,272,16,'lapor KPK','gr',1)+tx(84,290,14,'≤ 30 hari kerja')+tx(84,308,13,'Pasal 12C: aman')+tx(256,272,16,'tidak lapor','rd',1)+tx(256,290,14,'Pasal 12B: suap')+tx(256,308,13,'penjara 4–20 th');
+var d5=wrap('int-gratif',334,'ASN menerima pemberian dari rekanan: kalau lapor KPK dalam 30 hari kerja aman, kalau tidak lapor dianggap suap menurut Pasal 12B',g,t,
+'Berhubungan dengan jabatan? <b>Lapor KPK paling lambat 30 hari kerja</b>. Lapor tepat waktu = pelindung dari pidana. Gratifikasi bukan otomatis pidana.');
+function ins(k,h,d){var s=MATERI[k],a="<h4>"+h+"</h4>",i=s.indexOf(a);if(i<0){console.warn("coret: tidak ketemu",h);return}var j=s.indexOf("<h4",i+a.length);if(j<0)j=s.length;MATERI[k]=s.slice(0,j)+d+s.slice(j)}
+ins("pancasila","Panitia Sembilan dan Piagam Jakarta (22 Juni 1945)",d1);
+ins("pancasila","PPKI: dibentuk, anggota, dan perjalanan ke Dalat",d2);
+ins("pancasila","Sidang PPKI: tiga sidang pertama",d3);
+ins("pancasila","Hubungan antarsila: saling menjiwai dan berjenjang",d4);
+ins("int","Gratifikasi",d5);
+}catch(e){console.error(e)}})();</script>
+
+<script id="sos-coret-js">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.sos!=="string"||MATERI.sos.indexOf("sos-tangga")>=0)return;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function el(cx,cy,rx,ry,c){return box('M'+(cx-rx)+' '+cy+'a'+rx+' '+ry+' 0 1 0 '+2*rx+' 0a'+rx+' '+ry+' 0 1 0 '+(-2*rx)+' 0z',c)}
+function ci(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+c+';fill-opacity:.28" '+S+'/>'}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971',K='#9CA3AF',n,g,t;
+/* 1: tangga nilai */
+var CL=[R,Y,K,B,G],AM=[[[-12,10],[12,10],1],[[-12,10],[12,10],1],[[-10,12],[10,12],0],[[-12,10],[18,-6],0],[[-22,-16],[22,-16],0]];
+g=line('M8 33q80 5 150 -1',R);t=tx(6,26,23,'Tangga nilai','',1,'start');
+for(n=1;n<=5;n++){var x=10+(n-1)*64,top=300-n*38,a=AM[n-1];
+g+=box('M'+x+' '+top+'h62v'+(300-top)+'h-62z',CL[n-1])+man(x+31,top,a[0],a[1],a[2]);t+=tx(x+31,top+26,20,n,'',1);
+if(n==5)g+=box('M'+(x+54)+' '+(top-26)+'c-9-7-7-16 0-10c7-6 9 3 0 10z',R);
+if(n==1)g+=line('M'+(x+48)+' '+(top-36)+'l10 10m0-10l-10 10',R);
+if(n==3)t+=tx(x+48,top-36,13,'zzz');}
+[[5,'rangkul aktif, tegur dengan sopan','gr'],[4,'menghargai, kurang aktif',''],[3,'netral atau diam',''],[2,'menghindar / ikut arus',''],[1,'diskriminatif / paksakan kebiasaan','rd']].forEach(function(r,k){t+=tx(18,326+k*19,14,r[0]+'  '+r[1],r[2],r[0]==5||r[0]==1,'start')});
+var d1=wrap('sos-tangga',432,'Tangga nilai sosial budaya: skor 5 merangkul aktif, 4 menghargai kurang aktif, 3 netral atau diam, 2 menghindar atau ikut arus, 1 diskriminatif',g,t,
+'Makin ke atas makin aktif merangkut. Yang <b>cuma diam</b> berhenti di tangga 3.'.replace('merangkut','merangkul'));
+/* 2: potluck */
+g=line('M8 33q80 5 140 -1',R)+box('M20 150h300v14H20z',Y)+p('M40 164v26M300 164v26');
+[48,128,208,288].forEach(function(x,i){g+=man(x,150,[-12,10],i==2?[22,-12]:[12,10])});
+g+=box('M74 150h28q0-16-14-16q-14 0-14 16z',R)+box('M156 150v-18h24v18z',B)+p('M154 132h28')+box('M236 150q0-18 12-18q12 0 12 18z',G)+p('M232 150h32');
+t=tx(6,26,23,'Potluck','',1,'start')+tx(208,178,13,'ASN','gr',1)+tx(170,206,16,'tiap orang bawa hidangan beda','gr',1)+tx(170,226,14,'meja jadi kaya karena beragam')+tx(170,252,15,'tugasmu: menata, semua kebagian','',1)+tx(170,274,14,'bukan “masakanku paling benar”','rd',1);
+var d2=wrap('sos-potluck',288,'Empat stikmen di meja potluck dengan hidangan berbeda, ASN menata agar semua kebagian dan tidak ada yang merasa masakannya paling benar',g,t,
+'Keragaman itu hidangan di satu meja: tugas ASN <b>menata</b>, bukan memilih satu yang paling benar.');
+/* 3: adaptasi daerah baru */
+var C=[57,170,283],f=124;g=line('M8 33q80 5 190 -1',R);t=tx(6,26,23,'Di daerah baru','',1,'start');
+C.forEach(function(c,i){g+=man(c-24,f,[-12,10],i==0?[22,-8]:[18,-6]);
+if(i==0)g+=ci(c+28,f-40,11,Y)+line('M'+(c+36)+' '+(f-32)+'l12 14',R);
+if(i==1)g+=p('M'+(c+22)+' '+(f-60)+'L'+(c+34)+' '+(f-6))+box('M'+(c+26)+' '+(f-8)+'h20v10H'+(c+26)+'z',Y);
+if(i==2)g+=p('M'+(c+22)+' '+f+'v-60M'+(c+4)+' '+(f-60)+'h36')+box('M'+(c+2)+' '+(f-52)+'h14v8H'+(c+2)+'z',Y)+box('M'+(c+28)+' '+(f-52)+'h14v8H'+(c+28)+'z',B);
+t+=tx(c,f+26,16,['1. Amati','2. Ikut','3. Hormati'][i],'gr',1)+tx(c,f+44,13,['tanya, belajar adat','kerja bakti, acara adat','tapi taat aturan'][i])});
+t+=tx(170,210,16,'adat bertabrakan dengan aturan?','rd',1)+tx(170,230,16,'aturan negara yang menang','rd',1);
+var d3=wrap('sos-adaptasi',246,'Tiga langkah di daerah baru: amati dan belajar adat, ikut kegiatan warga seperti kerja bakti, hormati adat tapi taat aturan negara',g,t,
+'<b>Amati, ikut, hormati</b>. Kearifan lokal dihargai, tetapi kalau bertentangan dengan aturan negara, aturan negara yang menang.');
+/* 4: gesekan */
+g=line('M8 33q80 5 150 -1',R)+man(45,150,[-14,-16],[14,-16],1)+box('M24 96h42v22H24z',R)+man(125,150,[-22,-4],[22,-4])+man(215,150,[-12,10],[16,-6])+man(295,150,[-14,-16],[14,-16],1)+box('M274 96h42v22h-42z',B)+
+box('M105 52h130v28H105z',Y)+line('M82 112l14-12l-8 20l14-10',R)+line('M262 112l-14-12l8 20l-14-10',R);
+t=tx(6,26,23,'Saat bergesekan','',1,'start')+tx(170,72,15,'dialog dulu','',1)+tx(45,172,13,'kelompok A')+tx(125,172,13,'ASN','gr',1)+tx(215,172,13,'tokoh','gr',1)+tx(215,187,13,'masyarakat','gr')+tx(295,172,13,'kelompok B')+
+tx(170,218,16,'1. netral, jangan memihak','gr',1)+tx(170,238,16,'2. ajak dialog, libatkan penengah','gr',1)+tx(170,258,16,'3. utamakan persatuan (sila 3)','gr',1);
+var d4=wrap('sos-gesekan',272,'Dua kelompok bersitegang, ASN yang netral dan tokoh masyarakat menengahi lewat dialog demi persatuan',g,t,
+'Pegangan: <b>netral, dialog, penengah, persatuan</b>. Opsi yang memihak, menghindar, atau memaksakan bernilai rendah.');
+/* 5: skor 3 4 5 */
+g=line('M8 33q80 5 190 -1',R);t=tx(6,26,23,'Beda tipis 3, 4, 5','',1,'start');
+C.forEach(function(c,i){var fx=c-26,f=150;
+g+=box('M'+(c+6)+' '+(f-86)+'h44v12H'+(c+6)+'z',K);
+if(i<2)g+=line('M'+(c+28)+' '+(f-70)+'v8',B)+el(c+28,f-6,20,5,B);
+if(i==0)g+=man(fx,f,[-10,12],[10,12]),t+=tx(c+4,f-92,12,'zzz');
+if(i==1)g+=man(fx,f,[-12,10],[16,-4])+p('M'+(c-12)+' '+(f-34)+'L'+(c+18)+' '+(f-8))+box('M'+(c+12)+' '+(f-8)+'h18v8H'+(c+12)+'z',Y);
+if(i==2)g+=man(fx,f,[-12,10],[22,-26])+line('M'+(c+8)+' '+(f-40)+'l8 10l16-20',G);
+t+=tx(c,f+26,16,'Skor '+(3+i),['','bl','gr'][i],1)+tx(c,f+44,13,['benar tapi pasif','meredam gejala','tuntas, pihak terlibat'][i])});
+t+=tx(170,222,15,'tes cepat opsi:','',1)+tx(170,240,13,'selesai? sesuai wewenang? pihak tepat? tak terulang?');
+var d5=wrap('sos-skor345',254,'Pipa bocor sebagai perumpamaan: skor 3 hanya melihat, skor 4 mengepel genangan tapi pipa tetap bocor, skor 5 memperbaiki sumbernya bersama pihak terkait',g,t,
+'Pipa bocor: skor 3 <b>melihat</b>, skor 4 <b>mengepel</b>, skor 5 <b>menambal pipanya</b> sampai tuntas.');
+function ins(h,d){var s=MATERI.sos,a="<h4>"+h+"</h4>",i=s.indexOf(a);if(i<0){console.warn("coret: tidak ketemu",h);return}var j=s.indexOf("<h4",i+a.length);if(j<0)j=s.length;MATERI.sos=s.slice(0,j)+d+s.slice(j)}
+ins("Tangga nilai: sosial budaya",d1);ins("Analogi: makan bersama (potluck)",d2);ins("Pendalaman: langkah beradaptasi di daerah baru",d3);ins("Pendalaman: kalau terjadi gesekan antarkelompok",d4);ins("Beda tipis skor 3, 4, dan 5",d5);
+}catch(e){console.error(e)}})();</script>
+
 </body>
 </html>
