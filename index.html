@@ -4114,6 +4114,77 @@ function init(){
 if(document.readyState==="complete")init();else addEventListener("load",init);
 })();
 </script>
+<style id="sidebar-v3">
+@media (min-width:900px){
+html body #nav{background:linear-gradient(180deg,#F7F9FD 0,#fff 170px);border:1px solid #E6EAF1;border-radius:22px;padding:20px 12px 12px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 18px 44px rgba(16,44,82,.08)}
+html body #nav::before{display:block;content:"";position:absolute;z-index:0;left:0;right:0;top:0;bottom:auto;width:auto;height:150px;border-radius:22px 22px 0 0;background:radial-gradient(90% 100% at 0 0,rgba(16,44,82,.08),transparent 62%),radial-gradient(70% 90% at 100% 0,rgba(230,151,37,.14),transparent 66%);pointer-events:none}
+html body #nav .brand{margin:0 0 14px;padding:2px 8px 16px;border-bottom:1px solid rgba(16,44,82,.08)}
+html body #nav .brand-txt{gap:6px}
+html body #nav .brand-txt b{font-size:17px}
+html body #nav .brand-txt small{display:inline-flex;align-items:center;gap:6px;width:max-content;padding:4px 9px;border-radius:99px;background:#FFF3DC;color:#9A5A06;font-size:11px;line-height:1;font-weight:800;letter-spacing:.02em}
+html body #nav .brand-txt small::before{content:"";width:6px;height:6px;border-radius:50%;background:#E69725}
+html body #nav .nav-list{gap:5px}
+html body #nav .nav-list::before{padding:2px 12px 8px;font-size:10.5px;letter-spacing:.18em;color:#9AA3B2}
+html body #nav li .nav-btn,html body #nav li .nav-btn[data-view="tryout"]{--nc:#102C52;--nt:#E9EEF7;min-height:54px;padding:8px 12px 8px 10px;gap:13px;border-radius:14px;font-size:14.5px;font-weight:700;color:#3F4756;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+html body #nav li .nav-btn[data-view="tryout"]{--nc:#E69725;--nt:#FFF1D9}
+html body #nav li .nav-btn[data-view="progres"]{--nc:#1E8C8E;--nt:#E3F4F4}
+html body #nav li .nav-btn[data-shx-open]{--nc:#7B5CC4;--nt:#EFE9FA}
+html body #nav li .nav-btn.nav-kopi{--nc:#B7791F;--nt:#FFEBC2}
+html body #nav li .nav-btn svg,html body #nav li .nav-btn[data-view="tryout"] svg{width:38px;height:38px;padding:9px;border-radius:12px;background:var(--nt);stroke:var(--nc);stroke-width:1.9;box-shadow:inset 0 0 0 1px rgba(16,24,40,.04)}
+html body #nav li .nav-btn:hover,html body #nav li .nav-btn[data-view="tryout"]:hover{background:color-mix(in srgb,var(--nc) 7%,#fff)!important;color:var(--ink,#111418)!important;transform:translateX(2px)}
+html body #nav li .nav-btn.is-active,html body #nav li .nav-btn[data-view="tryout"].is-active{background:linear-gradient(90deg,color-mix(in srgb,var(--nc) 12%,#fff),color-mix(in srgb,var(--nc) 3%,#fff))!important;color:var(--ink,#111418)!important;font-weight:800;box-shadow:none!important;transform:none}
+html body #nav li .nav-btn.is-active svg,html body #nav li .nav-btn[data-view="tryout"].is-active svg{background:var(--nc);stroke:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--nc) 38%,transparent)}
+html body #nav li .nav-btn.is-active::after,html body #nav li .nav-btn[data-view="tryout"].is-active::after{background:var(--nc)}
+html body #nav .nav-list li.shx-navli{margin-top:10px;padding-top:12px;border-top:1px dashed rgba(16,44,82,.14)}
+html body #nav .nav-list li.shx-navli::before{content:"LAINNYA";display:block;padding:0 12px 8px;font:800 10.5px/1 var(--font,inherit);letter-spacing:.18em;color:#9AA3B2}
+html body #nav .nav-list li:last-child{margin-top:0;padding-top:0;border-top:0}
+html body #nav li .nav-kopi{background:linear-gradient(135deg,#FFF9EA,#FFF1D2)!important;box-shadow:inset 0 0 0 1px #F3E0AE!important;color:#6B4A00!important}
+html body #nav li .nav-kopi:hover{background:linear-gradient(135deg,#FFF4DA,#FFE8B5)!important}
+html body #nav .nav-moti{position:relative;margin:auto 0 0;padding:16px 16px 15px;border:1px solid #F1E2BF;border-radius:16px;background:linear-gradient(160deg,#FFF8E6 0,#FFFDF8 70%);overflow:hidden;cursor:default;box-shadow:0 6px 16px rgba(230,151,37,.08)}
+html body #nav .nav-moti::before{content:"\201D";position:absolute;right:12px;bottom:-24px;font:800 60px/1 Georgia,serif;color:rgba(230,151,37,.16);pointer-events:none}
+html body #nav .nav-moti b{display:flex;align-items:center;gap:8px;margin:0 0 9px;font-size:10.5px;letter-spacing:.16em;color:#B26A07}
+html body #nav .nav-moti b::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#E69725;box-shadow:0 0 0 4px rgba(230,151,37,.18)}
+html body #nav .nav-moti .nm-t{position:relative;font-size:13.5px;line-height:1.6;font-weight:600;color:#2B3140}
+html body #nav .nav-moti .nm-t.nm-in{animation:nmIn .45s ease both}
+@keyframes nmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html body #nav .nav-me{display:flex;justify-content:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(16,44,82,.08)}
+html body #nav .nav-me a{width:36px;height:36px;border-radius:50%;border:1px solid #E6EAF1;background:#fff;color:#5A6376;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+html body #nav .nav-me a:hover{transform:translateY(-2px);color:var(--brand,#102C52);box-shadow:0 6px 14px rgba(16,44,82,.12)}
+html body #nav .nav-list{display:flex;flex-direction:column}
+html body #nav .nav-list>li{order:5}
+html body #nav .nav-list>li:has([data-view="belajar"]){order:1}
+html body #nav .nav-list>li:has([data-view="tryout"]){order:2}
+html body #nav .nav-list>li:has([data-view="progres"]){order:3}
+html body #nav .nav-list>li:has([data-sg="glo"]){order:4}
+html body #nav .nav-list>li.shx-navli{order:6}
+html body #nav .nav-list>li:has(.nav-kopi){order:7}
+html body #nav li .nav-btn[data-sg="glo"]{--nc:#2F6BD0;--nt:#E4EEFC}
+html body #nav li .nav-btn[data-view="tryout"]:not(.is-active):not(:hover){color:#3F4756!important}
+html[data-theme=dark] body #nav li .nav-btn[data-sg="glo"]{--nc:#5CA0FF}
+html[data-theme=dark]:not(.zz):not(.zz) body #nav li .nav-btn[data-view="tryout"]:not(.is-active):not(:hover):not(.zz):not(.zz){color:#AEBBDA!important}
+/* dark mode */
+html[data-theme=dark] body #nav{background:linear-gradient(180deg,#0F1830 0,#0A1020 190px);border-color:rgba(120,170,255,.16);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+html[data-theme=dark] body #nav::before{background:radial-gradient(90% 100% at 0 0,rgba(34,228,255,.10),transparent 62%),radial-gradient(70% 90% at 100% 0,rgba(255,62,165,.10),transparent 66%)}
+html[data-theme=dark] body #nav .brand,html[data-theme=dark] body #nav .nav-me{border-color:rgba(255,255,255,.08)}
+html[data-theme=dark] body #nav .brand-txt small{background:rgba(255,194,26,.14);color:#FFC21A}
+html[data-theme=dark] body #nav .nav-list::before,html[data-theme=dark] body #nav .nav-list li.shx-navli::before{color:#6F7DA3}
+html[data-theme=dark] body #nav .nav-list li.shx-navli{border-top-color:rgba(255,255,255,.12)}
+html[data-theme=dark] body #nav li .nav-btn,html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"]{--nc:#5CA0FF;--nt:color-mix(in srgb,var(--nc) 16%,#0A1020);color:#AEBBDA}
+html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"]{--nc:#FFB02E}
+html[data-theme=dark] body #nav li .nav-btn[data-view="progres"]{--nc:#19F0D2}
+html[data-theme=dark] body #nav li .nav-btn[data-shx-open]{--nc:#B58CFF}
+html[data-theme=dark] body #nav li .nav-btn.nav-kopi{--nc:#FFC21A}
+html[data-theme=dark] body #nav li .nav-btn:hover,html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"]:hover{background:color-mix(in srgb,var(--nc) 10%,transparent)!important;color:#fff!important}
+html[data-theme=dark] body #nav li .nav-btn.is-active,html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"].is-active{background:linear-gradient(90deg,color-mix(in srgb,var(--nc) 20%,transparent),color-mix(in srgb,var(--nc) 4%,transparent))!important;color:#fff!important}
+html[data-theme=dark] body #nav li .nav-btn.is-active svg,html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"].is-active svg{background:var(--nc);stroke:#07101F;box-shadow:0 0 16px color-mix(in srgb,var(--nc) 55%,transparent)}
+html[data-theme=dark] body #nav li .nav-kopi{background:linear-gradient(135deg,rgba(255,194,26,.14),rgba(255,194,26,.05))!important;box-shadow:inset 0 0 0 1px rgba(255,194,26,.3)!important;color:#FFD66B!important}
+html[data-theme=dark] body #nav .nav-moti{background:linear-gradient(160deg,#1B1608,#0D1322);border-color:rgba(255,194,26,.3);box-shadow:none}
+html[data-theme=dark] body #nav .nav-moti b{color:#FFC21A}
+html[data-theme=dark] body #nav .nav-moti .nm-t{color:#EDF3FF}
+html[data-theme=dark] body #nav .nav-me a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#AEBBDA}
+}
+@media (prefers-reduced-motion:reduce){html body #nav li .nav-btn,html body #nav .nav-me a{transition:none!important;transform:none!important}html body #nav .nav-moti .nm-t.nm-in{animation:none}}
+</style>
 </head>
 
 <body>
@@ -4856,32 +4927,32 @@ MATERI.silo=parts.join("<h4>");
 
 
 <script id="nav-moti-js">(function(){var e=document.getElementById("navMoti");if(!e)return;
-var T=["Segitu doang belajarnya? Nenek gue scroll resep aja lebih lama.",
-"Pengen lolos CPNS? Lucu. Buka materi aja masih nawar.",
-"Gue sih cuma kartu di pojokan. Tapi minimal gue kerja. Lo?",
-"Skor segitu mau dipamerin ke siapa? Ke kucing juga dia melengos.",
-"Rebahan mulu. Kasur lo udah layak dapet NIP duluan.",
-"Saingan lo udah bab 7. Lo masih milih stabilo warna apa. Kelas banget.",
-"Katanya serius. Serius apaan, notif grup aja langsung disamber.",
-"Gampang kok soalnya. Oh, buat lo belum ya? Ups.",
-"Jadwal belajar lo rapi banget. Sayang cuma jadi pajangan.",
-"KORPRI-nya keren. Yang mau pake masih level wacana.",
-"Mau nyerah? Silakan. Saingan lo kirim salam dan makasih banyak.",
-"Lo nunggu mood? Passing grade nggak nunggu lo mood, Yang Mulia.",
-"TWK salah lagi? Lo warga sini apa turis, sih?",
-"Deret angka doang kok panik. Itung kembalian bisa, giliran ini amnesia.",
-"TKP lo jawab jujur? Pantes. Instansinya kaget duluan.",
-"Screenshot materi 300 biji, dibaca nol. Kolektor, bang?",
-"Besok lagi, besok lagi. Besok lo tuh sibuk banget ya, semua ditaro di situ.",
-"Gue nggak bilang lo males. Gue cuma liat lo dari tadi di sini doang.",
-"Lulus itu buat yang latihan. Lo? Latihan alasan mulu, udah expert.",
-"Orang tua udah cerita ke tetangga. Jangan bikin mereka ralat, ya.",
-"Ayo buktiin gue salah. Kalo berani. Palingan juga buka TikTok.",
-"Santai aja, formasi masih ada tahun depan. Itu kan yang lo mau denger?",
-"Otak lo bagus, masih segelan. Sayang belum pernah dipake maksimal.",
-"Udah, kerjain 10 soal. Masa gitu aja minta disemangatin terus, manja."];
+var T=["Belajar 25 menit fokus tuh lebih ngena daripada 3 jam sambil scroll hp, serius deh 📱",
+"Screenshot materi doang mah belum belajar, bro. Dibaca dulu dong, baru dikoleksi 😂📸",
+"Salah soal tuh biasa banget, yang gak biasa itu salahnya diulang mulu. Baca pembahasannya yaa 📝",
+"Besok tuh bukan tanggal merah lho 😅 Kerjain sesi hari ini dulu, dikit juga gapapa.",
+"Nungguin mood? Gak bakal dateng sendiri, kebanyakan muncul abis ngerjain soal pertama wkwk 🔥",
+"TWK tuh hafalan yang dicicil, bukan SKS semalem. Nyicil dikit-dikit aja yaa 🇮🇩",
+"Deret angka tuh polanya pasti ada, tinggal dicari. Panik gak masuk rumus kok 🔢😆",
+"Di TKP, pilih jawaban yang bikin atasan adem, bukan yang jujur pas lagi bete 😌",
+"Skor tryout jelek? Santai, mending ketemu bug-nya sekarang daripada pas hari H 🐛",
+"Istirahat boleh banget, tapi pake timer yaa. Kalo gak ya namanya kabur wkwk ⏱️",
+"Jadwal belajar udah rapi banget nih. Tinggal dijalanin biar gak jadi pajangan doang 🎨",
+"Ngeliatin progres orang lain tuh kerjaan yang gak ada gajinya. Banding sama diri lo kemarin aja 📈",
+"Belajar sambil rebahan sah-sah aja, asal gak ketiduran. Duduk dulu 10 menit gih 🛏️",
+"Notif grup bisa nunggu, passing grade gak bisa 😅 Silent dulu 30 menit dong.",
+"10 soal sehari kedengerannya receh, tapi sebulan udah 300 lho. Receh yang numpuk 💰",
+"Cuma baca ulang materi tanpa latihan soal tuh kayak nonton video olahraga, gak bakar kalori sama sekali 🏃",
+"Target skor tanpa rencana tuh namanya mimpi doang. Atur dulu target di menu Progres yaa 🎯",
+"Belajar pas lagi ingat doang? Gak bisa gitu, bro. Jadwalin biar jadi kebiasaan 🧠",
+"Ketemu soal susah jangan kabur, tandain aja trus balik lagi nanti. Itu bukan nyerah kok 🚩",
+"Satu sub-materi sehari. Kecil sih, tapi dia lebih rajin dari niat lo wkwk 🐢",
+"Tryout jawab asal-asalan? Yaudah sih, tapi hasilnya jadi gak bisa dipake belajar. Rugi sendiri 🙃",
+"Buku Salah tuh bukan buat dikoleksi, tapi dibuka dan diulang. Baru deh jadi senjata 📚",
+"Passing grade gak peduli lo lagi sibuk apa nggak. Untungnya 10 soal cuma butuh 10 menit ☕",
+"Udah buka aplikasi ini aja, setengah jalan hari ini udah kelar. Sisanya tinggal soal, gas 🚀"];
 var i=Math.floor(Math.random()*T.length);
-function show(){e.textContent=T[i]}
+function show(){e.textContent=T[i];e.classList.remove("nm-in");void e.offsetWidth;e.classList.add("nm-in")}
 function next(){setTimeout(function(){var j=Math.floor(Math.random()*(T.length-1));i=j>=i?j+1:j;show();next()},8000+Math.random()*22000)}
 show();next()})();</script>
 
