@@ -1,7 +1,7 @@
 {
  "name": "Saku CPNS · Belajar & Tryout SKD 2026",
  "short_name": "Saku CPNS",
- "start_url": "./index.html",
+ "id": "./index.html",  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
  "background_color": "#102C52",
