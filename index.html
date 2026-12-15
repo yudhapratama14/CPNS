@@ -13068,5 +13068,236 @@ function ins(h,d){var s=MATERI.sos,a="<h4>"+h+"</h4>",i=s.indexOf(a);if(i<0){con
 ins("Tangga nilai: sosial budaya",d1);ins("Analogi: makan bersama (potluck)",d2);ins("Pendalaman: langkah beradaptasi di daerah baru",d3);ins("Pendalaman: kalau terjadi gesekan antarkelompok",d4);ins("Beda tipis skor 3, 4, dan 5",d5);
 }catch(e){console.error(e)}})();</script>
 
+<script id="tkp-coret-2">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.pel!=="string"||MATERI.pel.indexOf("tkp2-a")>=0)return;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function ci(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+c+';fill-opacity:.28" '+S+'/>'}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg><div class="dwc">'+cap+'</div></div>'}
+function ins(k,h,d){var s=MATERI[k],a="<h4>"+h+"</h4>",i=s.indexOf(a);if(i<0){console.warn("coret2: tidak ketemu",h);return}var j=s.indexOf("<h4",i+a.length);if(j<0)j=s.length;MATERI[k]=s.slice(0,j)+d+s.slice(j)}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971',K='#9CA3AF',g,t;
+
+/* A: pelayanan publik, asas UU 25/2009 */
+g=line('M8 33q80 5 220 -1',R)+line('M30 125h110',G)+man(55,125,[-12,10],[12,10])+man(115,125,[-12,10],[12,10])+
+box('M190 62h60v44h-60z',B)+p('M198 74h44M198 84h44M198 94h28')+man(292,125,[-24,-12],[12,10])+
+ci(60,245,24,Y)+p('M60 245v-16M60 245l12 8')+man(128,300,[-12,8],[20,-14])+
+box('M254 222h82v38h-82z',B)+man(232,300,[-12,10],[-2,-4])+
+line('M30 400H310',G)+man(60,470,[-12,10],[24,4])+p('M84 436v34')+man(120,470,[-12,10],[12,10])+ci(128,440,6,R)+man(200,470,[-10,12],[10,12],1)+man(260,470,[-10,12],[10,12],1)+line('M150 415h60m-10 -7l10 7l-10 7',G);
+t=tx(6,26,23,'5 asas di loket','',1,'start')+
+tx(85,158,19,'1. Sama rata','',1)+tx(85,176,13,'standar sama','sm')+
+tx(255,158,19,'2. Terbuka','',1)+tx(255,176,13,'syarat dan biaya jelas','sm')+
+tx(85,335,19,'3. Tepat waktu','',1)+tx(85,353,13,'sesuai janji','sm')+
+tx(255,335,19,'4. Akuntabel','',1)+tx(255,353,13,'siap dimintai laporan','sm')+
+tx(295,238,11,'saya yang')+tx(295,252,11,'bertanggung jawab')+
+tx(170,392,21,'5. Kelompok rentan dulu','gr',1)+tx(170,500,16,'lansia, disabilitas, ibu hamil maju lebih dulu','',0);
+var dA=wrap('tkp2-a',520,'Stikmen di loket pelayanan: sama rata, syarat terpampang, tepat waktu, bertanggung jawab, dan lansia serta ibu hamil didahulukan',g,t,
+'Hafalan: <b>Sama – Buka – Tepat – Tanggung – Dahulukan</b>. Di soal, jawaban terbaik hampir selalu menjaga <b>standar yang sama</b> untuk semua warga.');
+
+/* B: godaan di meja pelayanan */
+var RW=[['Warga menawarkan uang agar cepat',['Tolak sopan:','gratis / tarif resmi'],'menerima atau marah-marah','M66 #h26v16h-26z',Y],
+['Kerabat minta didahulukan',['Tetap sesuai','nomor antrean'],'menyerobotkan antrean','M66 #h26v16h-26z',B],
+['Berkas warga kurang',['Sebutkan kurangnya','+ cara melengkapi'],'menolak tanpa penjelasan','M66 #h24v20h-24z',G]];
+g=line('M8 33q80 5 160 -1',R);t=tx(6,26,23,'Godaan di meja layanan','',1,'start');
+RW.forEach(function(r,i){var y=52+i*140,f=y+100;
+g+=man(40,f,[-10,8],[26,-6],0)+box(r[3].replace('#',f-38),r[4])+man(300,f,i<2?[-26,-14]:[-22,4],[12,10])+line('M236 '+(y+34)+'l8 8l18-20',G)+line('M118 '+(y+88)+'q30 6 60 0',K);
+t+=tx(6,y+14,16,r[0],'rd',1,'start')+tx(172,y+60,14,r[1][0],'gr',1)+tx(172,y+78,14,r[1][1],'gr',1)+tx(172,y+112,13,'✗ '+r[2],'rd')});
+var dB=wrap('tkp2-b',470,'Tiga godaan di meja pelayanan: uang pelicin, kerabat menyerobot antrean, berkas kurang, dan sikap yang benar',g,t,
+'Tiga godaan, satu pola: <b>tolak sopan, tetap sesuai aturan, bantu jelaskan</b>. Menerima atau marah sama-sama bernilai rendah.');
+
+/* C: jejaring internal dan eksternal */
+g=line('M8 33q80 5 190 -1',R)+box('M12 104l74-38l74 38v88h-148z',Y)+man(46,192,[-12,10],[12,10])+man(86,192,[-12,10],[12,10])+man(126,192,[-12,10],[12,10])+
+ci(255,128,52,B)+p('M203 128h104M255 76q-24 52 0 104M255 76q24 52 0 104')+man(235,192,[-12,10],[12,10])+man(280,192,[-12,10],[12,10])+
+man(170,192,[-30,-6],[30,-6]);
+t=tx(6,26,23,'Dua arah jejaring','',1,'start')+tx(170,116,15,'kamu','rd',1)+
+tx(86,222,20,'Internal','gr',1)+tx(86,242,13,'atasan, rekan')+tx(86,259,13,'koordinasi terbuka','sm')+
+tx(255,222,20,'Eksternal','bl',1)+tx(255,242,13,'instansi, mitra')+tx(255,259,13,'sopan, lewat jalur resmi','sm')+
+tx(170,300,21,'Aktif menghubungkan','gr',1)+tx(170,322,15,'bukan menunggu dihubungi');
+var dC=wrap('tkp2-c',340,'Stikmen di tengah menghubungkan kantor sebagai jejaring internal dengan lingkaran dunia luar sebagai jejaring eksternal',g,t,
+'<b>Internal</b> dijaga dengan koordinasi terbuka, <b>eksternal</b> dijaga dengan sopan santun dan jalur resmi. Skor 5 selalu <b>aktif</b>.');
+
+/* D: BerAKHLAK ke 6 aspek TKP */
+var BA=[['Berorientasi pelayanan','Pelayanan publik'],['Akuntabel + Kompeten','Profesionalisme'],['Harmonis','Sosial budaya'],['Loyal','Anti radikalisme'],['Adaptif','Adaptasi TIK'],['Kolaboratif','Jejaring kerja']];
+g=line('M8 33q80 5 200 -1',R)+man(316,66,[-14,-14],[16,-16]);t=tx(6,26,23,'BerAKHLAK ke 6 aspek','',1,'start');
+BA.forEach(function(r,i){var y=84+i*46;g+=box('M10 '+y+'h142v34h-142z',G)+line('M158 '+(y+17)+'h26m-8 -6l8 6l-8 6',K)+box('M190 '+y+'h142v34h-142z',B);
+t+=tx(81,y+22,12,r[0],'',1)+tx(261,y+22,13,r[1],'',1)});
+t+=tx(170,386,17,'cari nilai di soal, langsung tahu aspeknya','gr',1);
+var dD=wrap('tkp2-d',404,'Peta enam nilai BerAKHLAK menuju enam aspek TKP: pelayanan publik, profesionalisme, sosial budaya, anti radikalisme, adaptasi TIK, jejaring kerja',g,t,
+'Kalau soal membahas <b>kolaborasi</b>, itu jejaring kerja. Kalau <b>adaptif</b>, itu TIK. Pasangannya gampang ditebak.');
+
+/* E: prinsip etis TIK */
+var TK=[['Jaga data','simpan di sistem resmi, kunci perangkat','flashdisk atau akun pribadi'],['Amankan akun','sandi kuat, OTP dirahasiakan','meminjamkan akun ke rekan'],['Hati-hati klik','cek pengirim dan tautan dulu','klik tautan nomor asing'],['Hak cipta','sebut sumber','menjiplak, mengaku karya sendiri'],['Sopan digital','bahasa santun, tidak sebar hoaks','membalas ribut grup dengan emosi']];
+g=line('M8 33q80 5 190 -1',R);t=tx(6,26,23,'5 etika pakai TIK','',1,'start');
+TK.forEach(function(r,i){var y=50+i*80;
+g+=[box('M14 '+(y+24)+'h32v24h-32z',Y)+p('M20 '+(y+24)+'v-8q10-14 20 0v8'),ci(26,y+30,9,Y)+p('M35 '+(y+30)+'h20m-6 0v8m-7-8v6'),p('M30 '+(y+8)+'v28q0 14 14 8q8-5 2-14')+box('M22 '+(y+6)+'h16v8h-16z',B),ci(30,y+30,17,B),box('M12 '+(y+14)+'h40v26h-28l-10 10z',G)][i];
+t+=tx(66,y+22,17,r[0],'',1,'start')+tx(66,y+42,13,'✓ '+r[1],'gr',0,'start')+tx(66,y+60,13,'✗ '+r[2],'rd',0,'start')+(i==3?tx(30,y+37,18,'©','',1):'')});
+var dE=wrap('tkp2-e',460,'Lima prinsip etis penggunaan teknologi oleh ASN: jaga data, amankan akun, hati-hati klik, hormati hak cipta, dan sopan di dunia digital',g,t,
+'Pola jawaban 5 di soal TIK: <b>rahasiakan, cek dulu, sebut sumber, santun</b>. Pilihan yang praktis tapi melanggar aturan itu jebakan.');
+
+/* F: urutan respons anti radikalisme */
+var ST=[['1. Jangan','ikut',[[-8,12],[8,12]]],['2. Tegur','&amp; rangkul',[[-12,10],[26,0]]],['3. Libatkan','atasan',[[-20,-14],[20,-14]]],['4. Lapor','ancaman',[[-14,-12],[18,-20]]]];
+g=line('M8 33q80 5 200 -1',R);t=tx(6,26,23,'4 langkah menyikapi','',1,'start');
+ST.forEach(function(r,i){var x=10+i*83,top=270-(i+1)*50;
+g+=box('M'+x+' '+top+'h80v'+(270-top)+'h-80z',[K,B,Y,R][i])+man(x+40,top,r[2][0],r[2][1],r[2][2]);
+t+=tx(x+40,298,12,r[0],'',1)+tx(x+40,316,12,r[1])});
+g+=line('M30 232l300-170m-10 2l10-2l-4 10',G);
+t+=tx(170,352,15,'makin berat ancaman, makin tinggi langkah','gr',1);
+var dF=wrap('tkp2-f',372,'Empat anak tangga: jangan ikut, tegur dan rangkul, libatkan atasan, lalu laporkan bila ada ancaman',g,t,
+'Mulai dari yang <b>paling ringan dan manusiawi</b>, naik hanya kalau perlu. Langsung melapor untuk hal sepele biasanya bukan skor 5.');
+
+ins("pel","Asas pelayanan publik (UU 25/2009)",dA);ins("pel","Perluasan: godaan di meja pelayanan",dB);
+ins("jej","Jejaring internal dan eksternal",dC);ins("prof","Peta BerAKHLAK ke enam aspek TKP",dD);
+ins("tik","Prinsip etis penggunaan TIK oleh ASN",dE);ins("anti","Urutan respons yang bernilai tinggi",dF);
+}catch(e){console.error(e)}})();</script>
+<script id="tkp-coret-3">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.pel!=="string"||MATERI.pel.indexOf("tkp3-")>=0)return;
+var MAXLEN=800;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function ci(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+c+';fill-opacity:.28" '+S+'/>'}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg>'+(cap?'<div class="dwc">'+cap+'</div>':'')+'</div>'}
+function wr(s,n){var o=[],c="";s.split(" ").forEach(function(w){if(c&&(c+" "+w).length>n){o.push(c);c=w}else c=c?c+" "+w:w});if(c)o.push(c);return o}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function insAfter(k,pre,d){var s=MATERI[k],i=s.indexOf("<h4>"+pre);if(i<0){console.warn("coret3: tidak ketemu",pre);return}var j=s.indexOf("<h4",i+5);if(j<0)j=s.length;MATERI[k]=s.slice(0,j)+d+s.slice(j)}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971',K='#9CA3AF';
+
+/* 1: Beda tipis skor 3, 4, 5 */
+function tangga(id,k,tt){var g=line('M8 33q80 5 210 -1',R),t=tx(6,26,23,'Beda tipis skor 3, 4, 5','',1,'start'),AM=[[[-8,12],[8,12]],[[-12,10],[20,-8]],[[-22,-16],[22,-16]]],LB=['pasif','ada celah','tuntas'],CL=[K,Y,G];
+for(var i=0;i<3;i++){var x=8+i*110,top=180-i*40;g+=box('M'+x+' '+top+'h104v'+(220-top)+'h-104z',CL[i])+man(x+52,top,AM[i][0],AM[i][1]);
+t+=tx(x+52,top+28,22,3+i,'',1)+tx(x+52,244,17,'Skor '+(3+i),i==2?'gr':'',1)+tx(x+52,261,13,LB[i],'sm');
+wr(tt[i],15).slice(0,6).forEach(function(l,n){t+=tx(x+52,284+n*15,12,esc(l))})}
+t+=tx(6,392,19,'Tes cepat opsi skor 5','gr',1,'start');
+['masalah beres?','sesuai aturan?','pihak tepat ikut?','dicegah terulang?'].forEach(function(l,n){var X=14+(n%2)*170,Yy=418+Math.floor(n/2)*26;g+=box('M'+X+' '+(Yy-14)+'h16v16h-16z',G)+line('M'+(X+3)+' '+(Yy-6)+'l4 5l8-11',G);t+=tx(X+24,Yy,14,l,'',0,'start')});
+return wrap(id,462,'Tiga anak tangga skor 3 pasif, skor 4 ada celah, skor 5 tuntas, dan empat tes cepat untuk opsi skor 5',g,t,'Skor 3 <b>benar tapi pasif</b>, skor 4 <b>aktif tapi ada celah</b>, skor 5 <b>tuntas</b>. Pilih opsi yang lolos keempat tes.')}
+var TG={pel:['Melayani sesuai prosedur, lalu selesai','Membantu cepat, tapi solusinya hanya untuk satu orang','Kebutuhan beres, sesuai aturan, sistem diperbaiki'],
+jej:['Beresin bagian sendiri, koordinasi kalau diminta','Mengajak kerja sama, tapi belum ada kesepakatan','Tujuan disepakati, peran dibagi, hubungan dirawat'],
+prof:['Mengerjakan sesuai uraian tugas','Kerja ekstra dan tuntas, tapi ditanggung sendiri atau tanpa lapor','Tuntas, jujur, dikomunikasikan, risiko dicegah'],
+tik:['Memakai teknologi sebatas untuk tugas sendiri','Menguasai alat baru dan mengerjakannya untuk orang lain','Dipakai aman, rekan diberdayakan, proses lebih baik'],
+anti:['Menolak ikut dan menjaga diri sendiri','Berani membantah atau melapor, tapi tanpa dialog','Tenang, cek fakta, rangkul orangnya, lapor lewat jalur bila bahaya']};
+Object.keys(TG).forEach(function(k){insAfter(k,"Beda tipis skor 3, 4, dan 5",tangga("tkp3-bt-"+k,k,TG[k]))});
+
+/* 2: Kasus HOTS (tanpa membocorkan skor) */
+function kasus(id,title,sit,o){var g=line('M8 33q80 5 150 -1',R)+man(40,130,[-12,10],[12,10],1)+box('M84 52h250v76h-250z',Y),t=tx(6,26,23,title,'',1,'start');
+wr(sit,30).slice(0,3).forEach(function(l,n){t+=tx(96,76+n*20,15,esc(l),'',1,'start')});
+t+=tx(6,166,19,'Pilihanmu?','rd',1,'start');
+for(var i=0;i<3;i++){var y=182+i*58;g+=box('M10 '+y+'h34v34h-34z',[B,G,R][i])+box('M52 '+y+'h282v44h-282z',K);t+=tx(27,y+24,20,'ABC'[i],'',1);
+wr(o[i],34).slice(0,3).forEach(function(l,n){t+=tx(62,y+18+n*15,13,esc(l),'',0,'start')})}
+t+=tx(170,376,15,'tebak urutan skornya dulu, lalu buka bedahnya','sm');
+return wrap(id,392,'Ilustrasi kasus: '+sit,g,t,'')}
+var KS=[['pel',1,'Loket tutup 10 menit lagi, lansia kurang satu surat',['Jelaskan ramah, minta kembali besok','Verifikasi di sistem, tanya atasan, usul perbaiki SOP','Verifikasi lalu proses langsung karena iba']],
+['pel',2,'Sistem gangguan, antrean panjang, warga memaki',['Dampingi warga marah sampai tenang','Minta maaf, semua diminta menunggu','Akui keluhan, catat manual, beri kepastian, umumkan']],
+['jej',1,'Laporan jatuh tempo lusa, data unit lain belum masuk',['Temui langsung, sepakati prioritas, buat format bersama','Minta atasan kedua unit rapat koordinasi','Kirim surat pengingat resmi, kerjakan bagian lain']],
+['jej',2,'Mitra mengubah format acara 3 hari sebelum hari H',['Tolak sopan karena proposal sudah disepakati','Terima yang murah, atur sendiri','Bahas tujuan, pilah yang mungkin, tulis kesepakatan baru']],
+['sos',1,'Rapat mingguan bentrok dengan waktu ibadah rekan',['Usulkan di rapat agar jadwal digeser demi dia','Ajak bicara pribadi, usul jadwal untuk semua','Kirimi dia notulen setiap selesai rapat']],
+['sos',2,'Logat pegawai baru jadi bahan gurauan di grup',['Alihkan santun, sapa pribadi, ingatkan pelaku empat mata','Tidak ikut bergurau, tetap bersikap baik','Tegur pelaku di grup supaya semua tahu']],
+['tik',1,'Senior terus menitipkan unggahan aplikasi baru ke kamu',['Sarankan ikut pelatihan resmi saat ada','Dampingi berlatih, target mandiri, bagikan panduan','Buat jadwal khusus mengunggahkan berkasnya']],
+['tik',2,'Merangkum ratusan aduan malam ini, ada NIK di dalamnya',['Samarkan data, cek izin instansi, periksa hasil, lapor','Samarkan nama dan NIK lalu pakai aplikasi AI','Rangkum manual, minta tambahan waktu']],
+['prof',1,'Salah hitung di laporan yang sudah disetujui atasan',['Segera lapor dan minta arahan','Perbaiki di laporan bulan depan','Lapor bawa versi koreksi, tambah cek silang']],
+['prof',2,'Dua atasan memberi tugas dengan tenggat sore yang sama',['Sampaikan ke keduanya, usul urutan berdasar dampak','Kerjakan tugas atasan yang lebih tinggi dulu','Lembur, kerjakan keduanya sendirian']],
+['anti',1,'Rekan dekat mengajak ke grup tertutup anti dasar negara',['Segera laporkan dia ke atasan','Tolak jelas, ajak dialog, sampaikan lewat jalur resmi','Tolak halus dan jaga jarak']],
+['anti',2,'Pesan tanpa sumber menuduh kelompok mengancam negara',['Tidak meneruskan, biarkan admin bertindak','Bantah keras di grup dengan data sendiri','Minta henti santun, cek sumber, klarifikasi, hubungi pengirim']]];
+KS.forEach(function(r){insAfter(r[0],"Kasus HOTS "+r[1]+":",kasus("tkp3-h"+r[1]+"-"+r[0],"Kasus HOTS "+r[1],r[2],r[3]))});
+
+}catch(e){console.error(e)}})();</script>
+<script id="tkp-coret-4">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.pel!=="string"||MATERI.pel.indexOf("tkp4-")>=0)return;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function ci(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+c+';fill-opacity:.28" '+S+'/>'}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg>'+(cap?'<div class="dwc">'+cap+'</div>':'')+'</div>'}
+function wr(s,n){var o=[],c="";s.split(" ").forEach(function(w){if(c&&(c+" "+w).length>n){o.push(c);c=w}else c=c?c+" "+w:w});if(c)o.push(c);return o}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function insAfter(k,pre,d){var s=MATERI[k],i=s.indexOf("<h4>"+pre);if(i<0){console.warn("coret3: tidak ketemu",pre);return}var j=s.indexOf("<h4",i+5);if(j<0)j=s.length;MATERI[k]=s.slice(0,j)+d+s.slice(j)}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971',K='#9CA3AF';
+
+
+function ico(i,x,y){return [box('M'+x+' '+(y+10)+'c-16-10-10-24 0-14c10-10 16 4 0 14z',R),box('M'+(x-14)+' '+(y-10)+'h28v22h-28z',B)+p('M'+x+' '+(y-10)+'v22'),ci(x,y-2,11,Y)+p('M'+(x-5)+' '+(y+13)+'h10'),box('M'+(x-13)+' '+(y-12)+'h26v14q0 12-13 16q-13-4-13-16z',G),ci(x,y,13,G)+p('M'+(x-6)+' '+y+'l4 5l8-10'),p('M'+(x-8)+' '+(y+14)+'v-28')+box('M'+(x-8)+' '+(y-14)+'h22v13h-22z',R),ci(x,y,15,B)+p('M'+(x-8)+' '+(y-4)+'h16M'+(x-8)+' '+(y+4)+'h16')][i]}
+function trio(it,y0){var g='',t='';it.forEach(function(r,n){var cx=57+n*113;g+=ico(r[0],cx,y0);t+=tx(cx,y0+34,15,r[1],'',1)+tx(cx,y0+50,12,r[2],'sm')});return[g,t]}
+function kon(id,title,h,sg,st,it,lb,cap){var T=trio(it,h-68);return wrap(id,h,lb,line('M8 33q80 5 230 -1',R)+sg+T[0],tx(6,26,23,title,'',1,'start')+st+T[1],cap)}
+var X=function(x,y){return line('M'+x+' '+y+'l16 16m0-16l-16 16',R)};
+/* Konsep */
+var kPel=kon('tkp4-k-pel','Konsep pelayanan publik',330,man(70,176,[-12,10],[26,-30])+box('M24 152h140v24h-140z',Y)+box('M176 150h22v16h-22z',B)+man(250,176,[-14,-4],[-20,-6])+line('M10 178H330',K),
+tx(94,198,13,'petugas','sm')+tx(250,198,13,'warga','sm')+tx(250,100,13,'UU 25/2009','sm'),[[4,'Dilayani','kebutuhan beres'],[1,'Aturan','dijaga, sesuai UU'],[2,'Solusi','bukan menolak']],'Petugas di loket melayani warga dengan aturan yang dijaga dan solusi yang ditawarkan',
+'Soal TKP menguji sikap petugas di depan warga. Pegangan: <b>warga dilayani, aturan dijaga, solusi ditawarkan</b>.');
+function pr(x,k){return [box('M'+(x-9)+' 110h18v8h-18z',Y),box('M'+(x-9)+' 118l9-14l9 14z',B),ci(x,106,6,G),p('M'+x+' 120v-20')+box('M'+x+' 100h14v9h-14z',R)][k]}
+var kSos=kon('tkp4-k-sos','Konsep sosial budaya',326,[40,105,235,300].map(function(x,k){return man(x,170,[-12,10],[12,10])+pr(x,k)}).join('')+man(170,170,[-26,-8],[26,-8])+line('M10 172H330',K),
+tx(170,200,14,'beda agama, suku, budaya, golongan','sm'),[[0,'Hormati','akui perbedaan'],[6,'Layani sama','tanpa beda'],[3,'Taat aturan','sesuai hukum']],'Stikmen dengan ciri berbeda berdiri berdampingan: hormati, layani sama, taat aturan negara',
+'Bekerja di masyarakat majemuk: <b>hormati perbedaan, layani tanpa membedakan, tetap taat aturan negara</b>.');
+var kProf=kon('tkp4-k-prof','Konsep profesionalisme',326,box('M110 150h130v14h-130z',Y)+p('M118 164v26M232 164v26')+man(170,150,[-12,10],[22,6])+box('M190 138h30v12h-30z',G)+ci(280,100,20,B)+p('M280 100v-12M280 100l10 6')+man(44,190,[-12,10],[12,10],1),
+tx(44,100,24,'!','rd',1)+tx(44,210,13,'atasan','sm')+tx(280,134,13,'tenggat','sm'),[[1,'Taat aturan','sesuai SOP'],[4,'Jujur','akui kesalahan'],[5,'Lapor dini','sebelum terlambat']],'Pegawai di meja kerja menghadapi tenggat dan perintah atasan, bekerja taat aturan, jujur, dan lapor dini',
+'Tenggat mepet, perintah bermasalah, atau salah sendiri: <b>taat aturan, jujur, laporkan kendala sejak dini</b>.');
+var kAnti=kon('tkp4-k-anti','Konsep anti radikalisme',326,man(60,180,[-14,10],[26,0])+box('M96 108h72v28h-72z',B)+man(230,180,[-12,10],[-22,-2],1)+box('M290 130h40v50h-40z',K)+p('M298 180v-14h8v14')+line('M254 150h26m-6-6l6 6l-6 6',K)+line('M10 182H330',K),
+tx(132,126,11,'dialog santun')+tx(310,122,12,'resmi','sm')+tx(230,200,13,'menyebar intoleransi','rd'),[[0,'Rangkul','dialog santun'],[3,'Tegas','pada aturan'],[5,'Lapor','jalur resmi']],'Stikmen merangkul rekan dengan dialog santun dan melapor lewat jalur resmi bila perlu',
+'Setia pada Pancasila dan menolak kekerasan. Pegangan: <b>rangkul dengan dialog, tegas pada aturan, lapor lewat jalur resmi</b>.');
+/* Analogi */
+function sc(x,y){return ci(x,y,10,K)+ci(x+44,y,10,K)+p('M'+(x+10)+' '+y+'h24l8-20h-18M'+(x+42)+' '+(y-20)+'v-12')}
+var aPel=kon('tkp4-a-pel','Loket = restoran',330,box('M10 70h100v90h-100z',K)+p('M26 90q10-14 20 0M60 92q10-14 20 0')+man(150,160,[-12,10],[26,-4])+box('M236 130h70v8h-70z',Y)+p('M244 138v22M298 138v22')+man(270,160,[-14,0],[14,0])+ci(292,124,7,B)+X(52,96),
+tx(60,182,15,'dapur ribet','',1)+tx(60,198,12,'bukan urusan warga','sm')+tx(270,182,15,'pelanggan','',1),[[0,'Ramah','dilayani sopan'],[2,'Cepat','tepat waktu'],[1,'Sesuai tarif','daftar harga']],'Loket pelayanan seperti restoran: pelanggan tidak peduli dapur ribet, maunya dilayani ramah, cepat, sesuai daftar harga',
+'Warga tidak peduli ribetnya dapur kantor. Yang dia mau: <b>dilayani ramah, cepat, dan sesuai tarif</b>.');
+var aJej=wrap('tkp4-a-jej',316,'Satu pemain jago bermain sendirian tidak jadi musik yang bagus, tim yang saling mendengar baru harmonis',
+line('M8 33q80 5 160 -1',R)+man(70,120,[-16,-12],[22,2])+X(190,70)+[50,120,190,260].map(function(x){return man(x,250,[-12,8],[12,8])}).join('')+[0,1,2].map(function(k){return line('M'+(64+k*70)+' 218q'+(14)+' -12 28 0',G)}).join('')+line('M10 252H330',K),
+tx(6,26,23,'Tim = orkestra','',1,'start')+tx(130,88,26,'♪ ♪ ♪','rd',1)+tx(130,115,13,'keras, tapi sendirian','sm')+tx(70,146,15,'1 pemain jago','',1)+tx(270,92,16,'bukan musik','rd',1)+tx(170,284,17,'saling mendengar = harmonis','gr',1)+tx(170,304,13,'satu pemain jago tidak cukup','sm'),
+'Satu pemain jago saja tidak membuat musik bagus. Tim harus <b>saling mendengar</b>, seperti orkestra.');
+var aTik=wrap('tkp4-a-tik',310,'Aplikasi baru seperti motor matic: awalnya asing, setelah bisa pekerjaan lebih cepat, yang menolak tertinggal',
+line('M8 33q80 5 230 -1',R)+sc(20,110)+man(42,106,[-8,10],[20,-14],1)+line('M100 90h40m-8-6l8 6l-8 6',G)+sc(190,110)+man(212,106,[-8,10],[20,-14])+line('M170 100h-20M172 112h-24',K)+line('M10 252H330',K)+man(60,250,[-12,8],[10,12],1)+sc(236,236)+line('M226 222h-20M228 234h-24',K),
+tx(6,26,23,'Aplikasi baru = motor matic','',1,'start')+tx(50,142,15,'awalnya asing','',1)+tx(215,142,15,'setelah bisa, ngebut','gr',1)+tx(50,92,22,'?','rd',1)+tx(10,286,14,'yang menolak, tertinggal','rd',1,'start')+tx(330,304,13,'yang belajar, jalan terus','sm',0,'end'),
+'Awalnya terasa asing, tapi setelah bisa kerja jadi lebih cepat. Yang <b>menolak</b> malah tertinggal.');
+var aAnti=wrap('tkp4-a-anti',345,'Pancasila seperti imunitas tubuh, bukan tembok: membangun daya tahan, dan penyakit serius diserahkan ke pihak berwenang',
+line('M8 33q80 5 190 -1',R)+ci(100,130,50,G)+man(100,170,[-12,10],[12,10])+ci(30,100,7,R)+ci(40,160,6,R)+line('M40 104h20m-6-5l6 5l-6 5',K)+box('M240 90h70v90h-70z',K)+p('M240 120h70M240 150h70M270 90v30M255 120v30M285 120v30')+line('M255 100l40 70m0-70l-40 70',R)+
+man(50,320,[-12,10],[24,0])+box('M90 290h30v30h-30z',R)+p('M105 296v18M96 305h18'),
+tx(6,26,23,'Pancasila = imunitas','',1,'start')+tx(100,200,16,'Pancasila','gr',1)+tx(100,218,13,'daya tahan','sm')+tx(275,200,16,'bukan tembok','rd',1)+tx(6,256,17,'Sudah jadi penyakit?','',1,'start')+tx(130,298,15,'serahkan ke','',0,'start')+tx(130,316,15,'pihak berwenang','',1,'start'),
+'Tubuh sehat membangun imunitas, bukan menutup diri. Paham yang sudah jadi penyakit diserahkan ke <b>pihak berwenang</b>.');
+insAfter("pel","Konsep</h4>",kPel);insAfter("sos","Konsep</h4>",kSos);insAfter("prof","Konsep</h4>",kProf);insAfter("anti","Konsep</h4>",kAnti);
+insAfter("pel","Analogi</h4>",aPel);insAfter("jej","Analogi</h4>",aJej);insAfter("tik","Analogi</h4>",aTik);insAfter("anti","Analogi: imunitas tubuh",aAnti);
+}catch(e){console.error(e)}})();</script>
+<script id="tkp-coret-5">(function(){try{
+if(typeof MATERI==="undefined"||typeof MATERI.pel!=="string"||MATERI.pel.indexOf("tkp5-")>=0)return;
+var S='stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"',N='fill="none" '+S;
+function tx(x,y,z,t,c,b,a){return '<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':'')+'>'+t+'</text>'}
+function p(d,e){return '<path d="'+d+'" '+(e||N)+'/>'}
+function line(d,c){return p(d,'fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"')}
+function box(d,c){return p(d,'style="fill:'+c+';fill-opacity:.28" '+S)}
+function ci(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="fill:'+c+';fill-opacity:.28" '+S+'/>'}
+function man(x,y,l,r,sad){var s=y-31,h=y-45;return '<circle cx="'+x+'" cy="'+h+'" r="9" style="fill:var(--dwp)" '+S+'/>'+p('M'+x+' '+(y-36)+'V'+(y-16)+'L'+(x-8)+' '+y+'M'+x+' '+(y-16)+'L'+(x+8)+' '+y+'M'+(x+l[0])+' '+(s+l[1])+'L'+x+' '+s+'L'+(x+r[0])+' '+(s+r[1]))+p('M'+(x-3)+' '+(h-2)+'v.1M'+(x+3)+' '+(h-2)+'v.1M'+(x-4)+' '+(h+(sad?5:2))+'q4 '+(sad?-4:4)+' 8 0','fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"')}
+function wrap(id,h,lb,g,t,cap){return '<div class="dwg drz" id="'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+lb+'"><g filter="url(#bdwob)">'+g+'</g>'+t+'</svg>'+(cap?'<div class="dwc">'+cap+'</div>':'')+'</div>'}
+function wr(s,n){var o=[],c="";s.split(" ").forEach(function(w){if(c&&(c+" "+w).length>n){o.push(c);c=w}else c=c?c+" "+w:w});if(c)o.push(c);return o}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function insAfter(k,pre,d){var s=MATERI[k],i=s.indexOf("<h4>"+pre);if(i<0){console.warn("coret3: tidak ketemu",pre);return}var j=s.indexOf("<h4",i+5);if(j<0)j=s.length;MATERI[k]=s.slice(0,j)+d+s.slice(j)}
+var Y='#FFB020',B='#3B82F6',R='#E5484D',G='#1FA971',K='#9CA3AF';
+
+
+var XX=function(x,y){return line('M'+x+' '+y+'l16 16m0-16l-16 16',R)};
+function j5(id,gd,bd,cap){var hh=function(l){return l.reduce(function(a,w){return a+Math.min(wr(w,16).length,3)*15+12},0)},h=176+Math.max(hh(gd),hh(bd))+4,g=line('M8 33q80 5 220 -1',R)+box('M8 56h160v'+(h-66)+'h-160z',G)+box('M172 56h160v'+(h-66)+'h-160z',R)+man(88,132,[-22,-16],[22,-16])+man(252,132,[-10,12],[10,12],1),t=tx(6,26,23,'Jawaban 5 biasanya','',1,'start')+tx(88,152,17,'Skor 5','gr',1)+tx(252,152,17,'Rendah','rd',1);
+[[gd,18,'✓','gr'],[bd,182,'✗','rd']].forEach(function(c){var off=0;c[0].forEach(function(w){var y=176+off,L=wr(w,16).slice(0,3);off+=L.length*15+12;t+=tx(c[1],y,15,c[2],c[3],1,'start');L.forEach(function(l,k){t+=tx(c[1]+16,y+k*15,13,esc(l),'',0,'start')})})});
+return wrap(id,h,'Perbandingan jawaban skor 5 dengan jawaban rendah',g,t,cap)}
+function jb(id,rows,cap){var g=line('M8 33q80 5 150 -1',R),t=tx(6,26,23,'Jebakan','',1,'start');
+rows.forEach(function(r,i){var y=48+i*112;g+=man(38,y+84,[-12,10],[22,-14],1)+box('M70 '+(y+8)+'h200v52h-200z',Y)+XX(284,y+26);
+wr('“'+r[0]+'”',26).slice(0,3).forEach(function(l,k){t+=tx(80,y+28+k*16,14,esc(l),'',1,'start')});
+wr(r[1],38).slice(0,2).forEach(function(l,k){t+=tx(70,y+80+k*15,13,esc(l),'rd',0,'start')})});
+return wrap(id,48+rows.length*112+8,'Dua jawaban jebakan yang terdengar wajar tetapi bernilai rendah',g,t,cap)}
+var J5={jej:[['Berinisiatif bicara','Mengajak diskusi','Cari solusi bersama'],['Menghindar','Bergosip','Menyalahkan','Kerja sendiri-sendiri']],
+sos:[['Pelajari kebiasaan setempat','Hormati','Ajak bekerja bersama'],['Memaksakan kebiasaan sendiri','Memandang rendah','Menghindari']],
+tik:[['Mau belajar','Teknologi mempercepat kerja','Membantu rekan'],['Menolak teknologi','Data lewat jalur tak resmi','Sebar info tanpa cek']],
+prof:[['Tuntas sesuai aturan','Tolak yang melanggar dengan sopan, beri solusi','Lapor lebih awal'],['Menutupi kesalahan','Menurut tanpa lihat aturan','Lalai']],
+anti:[['Dialog santun','Perkuat nilai Pancasila','Lapor bila perlu'],['Membiarkan','Ikut menyebarkan','Membalas dengan kekerasan']]};
+var JB={jej:[['Langsung lapor atasan saja','rendah: belum bicara dengan rekan'],['Biar cepat, kukerjakan sendiri','rendah: tidak ada kolaborasi']],
+sos:[['Ikut kebiasaan setempat saja','rendah bila melanggar aturan negara'],['Bela kelompok sendiri dulu','selalu rendah, walau terasa wajar']],
+tik:[['Sudah nyaman cara lama','rendah: ASN diharapkan mau belajar'],['Pakai aplikasi tak resmi biar cepat','rendah: berisiko bagi data']],
+prof:[['Ini salah keadaan dan rekan','rendah: menyalahkan setelah membuat salah'],['Perintah atasan, ya kuturuti','rendah: patuh buta pada yang melanggar aturan']],
+anti:[['Bukan urusan saya','rendah: membiarkan saja'],['Kuhajar, kusebar identitasnya','rendah: main hakim sendiri, melanggar hukum']]};
+Object.keys(J5).forEach(function(k){insAfter(k,"Jawaban 5 biasanya</h4>",j5("tkp5-j-"+k,J5[k][0],J5[k][1],'Skor 5: <b>aktif, sopan, sesuai aturan</b>. Jawaban rendah: <b>menghindar, membiarkan, atau melanggar</b>.'));
+insAfter(k,"Jebakan</h4>",jb("tkp5-b-"+k,JB[k],'Terdengar wajar, tapi <b>bernilai rendah</b>. Cek dulu apakah ada aturan yang dilanggar atau langkah yang dilewati.'))});
+}catch(e){console.error(e)}})();</script>
 </body>
 </html>
