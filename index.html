@@ -4223,6 +4223,16 @@ html[data-theme=dark] body .mk-bubble .mk-prev:hover:not(:disabled){background:r
 html[data-theme=dark] body .home-mascot::before{background:radial-gradient(closest-side,rgba(143,131,255,.22),rgba(143,131,255,0))}
 @media (prefers-reduced-motion:reduce){html body .mk-bubble .mk-next.mk-duel{animation:none}html body .mk-dots i,html body .mk-bubble .mk-acts .btn{transition:none}}
 </style>
+<style id="pwa-install-css">
+html body #nav li .nav-btn#pwaNavBtn{--nc:#1FA971;--nt:#DFF5EA}
+html[data-theme=dark] body #nav li .nav-btn#pwaNavBtn{--nc:#5CCB94}
+html body .pwa-ov{position:fixed;inset:0;background:rgba(10,14,20,.55);display:grid;place-items:center;z-index:9999;padding:20px}
+html body .pwa-modal{width:100%;max-width:360px;background:var(--surface);border-radius:var(--radius-lg,20px);padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+html body .pwa-modal h2{margin:0 0 10px;font-size:17px;color:var(--ink)}
+html body .pwa-modal ol{margin:0 0 16px;padding-left:20px;font-size:14px;line-height:1.7;color:var(--ink-soft)}
+html body .pwa-modal ol b{color:var(--ink)}
+html body .pwa-modal .btn{width:100%}
+</style>
 </head>
 
 <body>
@@ -4266,6 +4276,12 @@ html[data-theme=dark] body .home-mascot::before{background:radial-gradient(close
           <button type="button" class="nav-btn nav-kopi" data-kopi data-src="menu" aria-label="Traktir kopi">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><g class="nk-steam"><path d="M7 6.6c-1.1-1 1.1-1.9 0-3.4"/><path d="M10 6.6c-1.1-1 1.1-1.9 0-3.4"/><path d="M13 6.6c-1.1-1 1.1-1.9 0-3.4"/></g></svg>
             <span>Traktir kopi</span>
+          </button>
+        </li>
+        <li id="pwaNavLi">
+          <button type="button" class="nav-btn" id="pwaNavBtn" aria-label="Install aplikasi Saku CPNS ke perangkat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+            <span>Install App</span>
           </button>
         </li>
       </ul>
@@ -4961,8 +4977,70 @@ MATERI.silo=parts.join("<h4>");
 <script id="tkp-latihan-kepmen">(function(){try{if(typeof QZ==="undefined")return;var D={pel:[{q:"Seorang warga lansia datang tanpa salah satu persyaratan ketika loket hampir tutup. Tindakan Anda ....",o:["Menolak karena persyaratan tidak lengkap","Menjelaskan kekurangannya dengan ramah, mencatat berkas yang sudah ada, dan memberi tahu cara serta jadwal melengkapinya","Meminta warga kembali besok tanpa penjelasan","Memproses berkas apa adanya agar warga tidak repot","Menyuruh warga bertanya ke petugas lain"],a:1,e:"Nilai 5: ramah, jelas, dan memberi solusi tanpa melanggar standar pelayanan. Memproses berkas tidak lengkap melanggar aturan."},{q:"Pengaduan warga di kanal daring belum ditanggapi selama seminggu. Sebagai pengelola kanal, tindakan Anda ....",o:["Menanggapi, meminta maaf atas keterlambatan, meneruskan ke unit terkait, dan mengabari warga perkembangannya","Menunggu petugas lain menanggapinya","Menutup pengaduan karena sudah lama","Menanggapi singkat tanpa tindak lanjut","Meminta warga mengajukan ulang"],a:0,e:"Nilai 5: mengakui keterlambatan, menindaklanjuti, dan menjaga komunikasi dengan warga."},{q:"Seorang warga menawarkan uang terima kasih agar urusannya diprioritaskan. Anda ....",o:["Menerima karena diberikan dengan ikhlas","Menolak dengan ketus dan menyuruh warga pergi","Menerima lalu melaporkannya setelahnya","Menolak dengan sopan, menjelaskan bahwa layanan tanpa biaya tambahan, dan tetap melayani sesuai antrean","Menyarankan warga memberikannya kepada rekan"],a:3,e:"Nilai 5: tegas menolak imbalan, tetap santun, dan tetap melayani tanpa diskriminasi."},{q:"Formulir layanan membingungkan sehingga banyak warga salah mengisi. Tindakan Anda ....",o:["Membiarkan karena formulir sudah ditetapkan","Menyalahkan warga yang kurang teliti","Membantu warga mengisi dan mengusulkan perbaikan formulir beserta contoh kesalahan yang sering terjadi","Memperbaiki formulir sendiri tanpa izin","Menunggu ada keluhan resmi"],a:2,e:"Nilai 5: membantu saat itu juga dan memperbaiki sistem lewat jalur resmi."}],jej:[{q:"Anda butuh data dari instansi lain untuk laporan, tetapi tidak mengenal siapa pun di sana. Tindakan Anda ....",o:["Mengirim surat permintaan resmi lewat atasan dan menghubungi petugas yang ditunjuk untuk koordinasi teknis","Mencari data dari sumber tidak resmi","Menunda laporan sampai ada yang mengenalkan","Meminta teman di instansi itu mengirim data secara tidak resmi","Menyusun laporan tanpa data tersebut"],a:0,e:"Nilai 5: membangun kolaborasi eksternal lewat jalur resmi dan koordinasi langsung."},{q:"Dalam kerja kelompok lintas unit, seorang anggota tidak pernah hadir rapat. Sikap Anda ....",o:["Mengeluh kepada anggota lain","Menghubunginya, menanyakan kendala, menawarkan jadwal alternatif, dan merangkum hasil rapat untuknya","Mengerjakan bagiannya tanpa memberi tahu","Melaporkan ke atasan tanpa menghubunginya","Mengeluarkannya dari kelompok"],a:1,e:"Nilai 5: komunikasi langsung dan solusi bersama sebelum eskalasi."},{q:"Mitra eksternal meminta informasi yang tidak boleh dibuka. Anda ....",o:["Memberikan sebagian informasi","Menolak tanpa penjelasan","Menjelaskan batasan informasi, menawarkan informasi publik yang tersedia, dan mengarahkan ke mekanisme permintaan resmi","Memberikan karena mitra sudah lama bekerja sama","Meminta mitra bertanya ke unit lain"],a:2,e:"Nilai 5: menjaga data sambil tetap membantu kerja sama."},{q:"Dua rekan memiliki cara kerja berbeda yang membuat tugas tim tersendat. Sebagai koordinator, Anda ....",o:["Memihak yang lebih senior","Meminta keduanya bekerja sendiri-sendiri","Mengabaikan sampai selesai sendiri","Mempertemukan keduanya, menyepakati alur kerja berdasarkan tujuan tim, dan memantau pelaksanaannya","Melaporkan keduanya kepada atasan"],a:3,e:"Nilai 5: fasilitasi kolaborasi berbasis tujuan bersama."}],sos:[{q:"Rekan Anda memakai simbol keagamaan yang berbeda dari mayoritas dan beberapa orang berkomentar sinis. Sikap Anda ....",o:["Diam karena bukan urusan Anda","Menegur komentar sinis dengan santun dan menegaskan pentingnya saling menghormati","Ikut berkomentar agar tidak canggung","Menyarankan rekan itu melepas simbolnya","Melaporkan rekan itu kepada atasan"],a:1,e:"Nilai 5: menghargai keberagaman dan menghentikan sikap merendahkan dengan santun."},{q:"Di daerah tugas baru, ketua adat mengundang Anda ke acara penyambutan. Sikap Anda ....",o:["Hadir, mengikuti tata cara yang tidak bertentangan dengan aturan, dan memperkenalkan diri dengan santun","Menolak karena sibuk","Hadir tetapi hanya sebentar","Mewakilkan kepada rekan","Hadir sambil menyebut adat itu kuno"],a:0,e:"Nilai 5: menghormati kearifan lokal tanpa melanggar aturan negara."},{q:"Dalam rapat, seorang rekan perempuan sering dipotong ketika berbicara. Sikap Anda ....",o:["Membiarkan","Ikut memotong","Mengingatkan dengan santun agar semua mendapat giliran dan mempersilakan rekan itu menyelesaikan pendapatnya","Menyarankan rekan itu bicara lebih singkat","Menunda rapat"],a:2,e:"Nilai 5: inklusif dan memastikan semua suara didengar."},{q:"Seorang warga tuli kesulitan berkomunikasi di loket. Tindakan Anda ....",o:["Meminta warga membawa penerjemah","Melayani dengan suara lebih keras","Menyuruh warga datang bersama keluarga","Berkomunikasi lewat tulisan, gestur, atau aplikasi bantuan, dan melayani dengan sabar","Meminta warga menunggu rekan yang bisa bahasa isyarat tanpa melayani"],a:3,e:"Nilai 5: solusi langsung dan ramah disabilitas."}],tik:[{q:"Anda diminta memakai aplikasi pelaporan kinerja baru yang belum Anda kuasai. Tindakan Anda ....",o:["Mengerjakan seperti biasa dengan cara lama","Mempelajari panduan resmi, mencoba pada data contoh, dan bertanya kepada admin bila ada kendala","Menunggu pelatihan tanpa mencoba","Meminta rekan menginput laporan","Menolak memakai aplikasi baru"],a:1,e:"Nilai 5: adaptif, mencoba aman, dan memakai jalur bantuan resmi."},{q:"Anda menerima pesan berantai tentang kebijakan baru yang belum jelas kebenarannya. Tindakan Anda ....",o:["Meneruskan ke grup agar semua tahu","Mengabaikan tanpa memeriksa","Mempercayainya karena banyak yang membagikan","Memeriksa ke situs atau kanal resmi sebelum menyebarkan, dan meluruskan bila terbukti keliru","Meneruskan dengan tanda tanya"],a:3,e:"Nilai 5: verifikasi (tabayun) ke sumber resmi sebelum menyebarkan."},{q:"Perangkat kantor meminta pembaruan keamanan saat Anda dikejar tenggat. Tindakan Anda ....",o:["Menunda pembaruan sampai tenggat selesai","Mengabaikan karena tidak terlihat penting","Mematikan fitur pembaruan otomatis","Meminta rekan menjalankannya","Menyimpan pekerjaan lalu segera menjalankan pembaruan agar perangkat tetap aman"],a:4,e:"Nilai 5: keamanan perangkat tidak ditunda, pekerjaan tetap diamankan."},{q:"Anda ingin memakai AI untuk membantu menyusun surat yang memuat data warga. Tindakan Anda ....",o:["Memakai AI hanya untuk kerangka surat tanpa memasukkan data pribadi, lalu mengisi data manual dan memeriksa hasilnya","Menempelkan data warga lengkap ke AI publik","Meminta AI membuat seluruh surat tanpa dibaca ulang","Melarang rekan memakai AI","Memakai AI di akun pribadi dengan data samaran seadanya"],a:0,e:"Nilai 5: memanfaatkan TIK dengan bijak, menjaga data pribadi, dan tetap memeriksa hasil."}],prof:[{q:"Anda menemukan kesalahan hitung pada laporan yang sudah dikirim ke atasan. Tindakan Anda ....",o:["Menunggu ada yang menyadari","Segera melapor, mengirim revisi yang benar, dan menjelaskan penyebab kesalahan","Memperbaiki diam-diam pada laporan berikutnya","Menyalahkan data dari unit lain","Menganggap kesalahan kecil tidak perlu dilaporkan"],a:1,e:"Nilai 5: akuntabel, jujur, dan memperbaiki segera."},{q:"Atasan meminta Anda memproses surat tugas perjalanan dinas yang tidak memiliki kegiatan nyata. Sikap Anda ....",o:["Memproses karena perintah atasan","Memproses lalu melapor ke inspektorat","Menolak dengan sopan, menjelaskan aturan perjalanan dinas, dan mengusulkan perjalanan sesuai kegiatan yang nyata","Menunda tanpa penjelasan","Meminta rekan memprosesnya"],a:2,e:"Nilai 5: integritas: menolak perintah yang melanggar aturan sambil menawarkan alternatif yang benar."},{q:"Rekan mengerjakan tugas dengan cara yang menyalahi prosedur karena menurutnya lebih cepat. Sikap Anda ....",o:["Membiarkan","Ikut memakai caranya","Melaporkan tanpa bicara dengannya","Mengingatkan prosedur yang benar dan mengusulkan penyederhanaan lewat jalur resmi","Menertawakannya"],a:3,e:"Nilai 5: taat prosedur dan mendorong perbaikan lewat jalur resmi."},{q:"Anda diberi tugas baru yang belum dikuasai dengan tenggat dua minggu. Sikap Anda ....",o:["Meminta tugas dialihkan","Mengerjakan seadanya","Menunggu arahan","Menyerahkan kepada rekan","Mempelajari, meminta bimbingan, menyusun rencana kerja bertahap, dan melaporkan kemajuan"],a:4,e:"Nilai 5: komitmen, mau belajar, dan akuntabel pada progres."}],anti:[{q:"Rekan Anda sering memposting ujaran kebencian terhadap kelompok tertentu di media sosial pribadinya. Sikap Anda ....",o:["Membiarkan karena akun pribadi","Menegur secara pribadi, mengingatkan kewajiban ASN dan dampak hukumnya, dan melapor ke atasan bila berlanjut","Ikut menyukai unggahan","Membalas dengan ujaran serupa","Memblokir tanpa berbuat apa pun"],a:1,e:"Nilai 5: menolak intoleransi dengan teguran santun dan jalur resmi."},{q:"Seorang kenalan mengajak Anda bergabung ke kelompok yang menolak Pancasila dengan iming-iming bantuan ekonomi. Sikap Anda ....",o:["Bergabung untuk mendapatkan bantuan","Menolak tanpa menjelaskan","Menolak tegas, menjelaskan alasan, dan melapor kepada pihak berwenang","Mempertimbangkan dahulu","Menceritakan kepada banyak orang"],a:2,e:"Nilai 5: menolak tegas dan memakai jalur resmi, bukan tergoda iming-iming."},{q:"Dalam diskusi, rekan menyebut kelompok agama tertentu sebagai penyebab semua masalah bangsa. Sikap Anda ....",o:["Setuju agar diskusi cepat selesai","Meninggalkan diskusi","Membalas dengan menyalahkan kelompok lain","Meluruskan bahwa radikalisme tidak melekat pada agama atau kelompok tertentu, dan mengajak berpikir kritis","Diam"],a:3,e:"Nilai 5: menghindari stereotip dan meluruskan dengan argumen."},{q:"Anda mengetahui ada pegawai yang diduga menyebarkan paham radikal di kantor. Tindakan Anda ....",o:["Menyebarkan kecurigaan ke seluruh pegawai","Mengabaikan karena belum pasti","Menghadapi sendiri pegawai itu dengan ancaman","Memberi tahu pegawai itu bahwa ia diawasi","Mengumpulkan informasi yang benar, melapor lewat jalur resmi, dan tidak menghakimi sebelum ada pembuktian"],a:4,e:"Nilai 5: melapor lewat jalur resmi dengan prinsip praduga tak bersalah."}]};Object.keys(D).forEach(function(k){var a=QZ[k]=QZ[k]||[];D[k].forEach(function(x){if(!a.some(function(y){return y.q===x.q}))a.push(x)})})}catch(e){}})();</script>
 
 
-<script id="pwa-install-js">(function(){try{var sa=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(sa)return;var K="pwa-dismiss",t=+localStorage.getItem(K)||0;if(Date.now()-t<7*864e5)return;var bar=document.createElement("div");bar.id="pwaBar";bar.setAttribute("role","region");bar.setAttribute("aria-label","Pasang aplikasi");document.body.appendChild(bar);var def=null,hide=function(save){bar.classList.remove("on");if(save){try{localStorage.setItem(K,Date.now())}catch(e){}}};var show=function(html,bind){bar.innerHTML=html;bar.classList.add("on");bind&&bind();var x=bar.querySelector(".x");if(x)x.onclick=function(){hide(true)}};window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();def=e;show('<b>Pasang Saku CPNS<small>Buka dari layar utama, bisa dipakai offline.</small></b><button type="button" id="pwaGo">Pasang</button><button type="button" class="x">Nanti</button>',function(){bar.querySelector("#pwaGo").onclick=function(){if(!def)return;def.prompt();def.userChoice.then(function(){def=null;hide(false)})}})});window.addEventListener("appinstalled",function(){hide(false)});var ua=navigator.userAgent||"",ios=/iphone|ipad|ipod/i.test(ua)&&!/crios|fxios|edgios/i.test(ua);if(ios)setTimeout(function(){show('<b>Pasang Saku CPNS<small>Di iPhone, pasangnya lewat menu Safari.</small></b><button type="button" id="pwaHow">Caranya</button><button type="button" class="x">Nanti</button>',function(){bar.querySelector("#pwaHow").onclick=function(){if(bar.querySelector(".how"))return;var d=document.createElement("div");d.className="how";d.textContent="Ketuk tombol Bagikan (kotak dengan panah ke atas) di Safari, lalu pilih Tambah ke Layar Utama.";bar.appendChild(d)}})},3e3)}catch(e){}})();</script>
+<script id="pwa-install-js">(function(){try{var sa=window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(sa)return;var K="pwa-dismiss",t=+localStorage.getItem(K)||0;if(Date.now()-t<7*864e5)return;var bar=document.createElement("div");bar.id="pwaBar";bar.setAttribute("role","region");bar.setAttribute("aria-label","Pasang aplikasi");document.body.appendChild(bar);var def=null,hide=function(save){bar.classList.remove("on");if(save){try{localStorage.setItem(K,Date.now())}catch(e){}}};var show=function(html,bind){bar.innerHTML=html;bar.classList.add("on");bind&&bind();var x=bar.querySelector(".x");if(x)x.onclick=function(){hide(true)}};window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();def=e;window.__pwaEvt=e;show('<b>Pasang Saku CPNS<small>Buka dari layar utama, bisa dipakai offline.</small></b><button type="button" id="pwaGo">Pasang</button><button type="button" class="x">Nanti</button>',function(){bar.querySelector("#pwaGo").onclick=function(){if(!def)return;def.prompt();def.userChoice.then(function(){def=null;window.__pwaEvt=null;hide(false)})}})});window.addEventListener("appinstalled",function(){window.__pwaEvt=null;hide(false)});var ua=navigator.userAgent||"",ios=/iphone|ipad|ipod/i.test(ua)&&!/crios|fxios|edgios/i.test(ua);if(ios)setTimeout(function(){show('<b>Pasang Saku CPNS<small>Di iPhone, pasangnya lewat menu Safari.</small></b><button type="button" id="pwaHow">Caranya</button><button type="button" class="x">Nanti</button>',function(){bar.querySelector("#pwaHow").onclick=function(){if(bar.querySelector(".how"))return;var d=document.createElement("div");d.className="how";d.textContent="Ketuk tombol Bagikan (kotak dengan panah ke atas) di Safari, lalu pilih Tambah ke Layar Utama.";bar.appendChild(d)}})},3e3)}catch(e){}})();</script>
 <script id="pwa-js">if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}})}</script>
+<script id="pwa-nav-install-js">(function(){
+  // Tombol "Install App" permanen di sidebar: tetap ada kapan pun, beda dari
+  // #pwaBar (banner auto-popup yang sudah ada) yang cuma muncul sekali dan
+  // bisa didismiss. Pakai event beforeinstallprompt yang sama kalau tersedia;
+  // kalau tidak (browser belum izinkan / sudah pernah ditolak), tampilkan
+  // panduan manual.
+  var deferredPrompt=null;
+  var LS_INSTALLED="pwaInstalled";
+  function isStandalone(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}
+  function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream}
+  function markInstalled(){try{localStorage.setItem(LS_INSTALLED,"1")}catch(e){}}
+  function wasInstalled(){try{return localStorage.getItem(LS_INSTALLED)==="1"}catch(e){return false}}
+
+  var navLi=document.getElementById("pwaNavLi");
+  var navBtn=document.getElementById("pwaNavBtn");
+  // Udah pernah diinstall (ketauan dari display-mode standalone ATAU dari flag
+  // yang kesimpen pas event appinstalled) -> entry ini nggak perlu lagi, sekali
+  // pakai aja, langsung disembunyikan dan nggak balik lagi di kunjungan berikutnya.
+  if(isStandalone()){markInstalled();if(navLi)navLi.hidden=true;return}
+  if(wasInstalled()){if(navLi)navLi.hidden=true;return}
+
+  window.addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault();
+    deferredPrompt=e;
+  });
+  window.addEventListener("appinstalled",function(){
+    deferredPrompt=null;
+    window.__pwaEvt=null;
+    markInstalled();
+    if(navLi)navLi.hidden=true;
+  });
+
+  function openHelp(){
+    var steps=isIOS()
+      ?'<li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di bar Safari.</li><li>Gulir lalu pilih <b>Tambah ke Layar Utama</b>.</li><li>Ketuk <b>Tambah</b> di pojok kanan atas.</li>'
+      :'<li>Buka menu browser (ikon titik tiga di pojok kanan atas).</li><li>Pilih <b>Install aplikasi</b> atau <b>Tambahkan ke layar Utama</b>.</li><li>Ikuti konfirmasi yang muncul.</li>';
+    var ov=document.createElement("div");
+    ov.className="pwa-ov";
+    ov.innerHTML='<div class="pwa-modal" role="dialog" aria-modal="true" aria-label="Cara install Saku CPNS">'+
+      "<h2>Install Saku CPNS</h2>"+
+      "<ol>"+steps+"</ol>"+
+      '<button type="button" class="btn" data-pwa-close>Oke, mengerti</button></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener("click",function(e){
+      if(e.target===ov||e.target.closest("[data-pwa-close]"))ov.remove();
+    });
+  }
+
+  function doInstall(){
+    var p=deferredPrompt||window.__pwaEvt;
+    if(p){
+      deferredPrompt=null;
+      window.__pwaEvt=null;
+      p.prompt();
+      p.userChoice.catch(function(){});
+    } else {
+      openHelp();
+    }
+  }
+
+  if(navBtn)navBtn.addEventListener("click",doInstall);
+})();</script>
 
 
 
