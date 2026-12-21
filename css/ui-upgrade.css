@@ -114,9 +114,22 @@ html[data-theme=dark] body {
     gap: 5px !important;
   }
 
-  #nav .nav-btn {
+  /* Collapsed rail fixes: never squish icons or wrap "LAINNYA" */
+  body.nav-collapsed #nav .nav-btn {
+    padding: 8px 0 !important;
     border-radius: 14px !important;
-    padding: 11px 14px !important;
+  }
+  body.nav-collapsed #nav .nav-list li.shx-navli::before {
+    display: none !important;
+  }
+  body.nav-collapsed #nav .nav-btn.is-active::before {
+    display: none !important;
+  }
+
+  /* Expanded sidebar polish */
+  body:not(.nav-collapsed) #nav .nav-btn {
+    border-radius: 14px !important;
+    padding: 10px 12px !important;
     font-weight: 650 !important;
     border: 1px solid transparent !important;
     position: relative;
@@ -127,46 +140,24 @@ html[data-theme=dark] body {
     transition: transform 0.2s var(--ui-ease);
   }
 
-  #nav .nav-btn:hover:not(.is-active) {
+  body:not(.nav-collapsed) #nav .nav-btn:hover:not(.is-active) {
     background: rgba(16, 44, 82, 0.055) !important;
     border-color: var(--ui-border-soft) !important;
-    transform: translateX(3px);
+    transform: translateX(2px);
   }
   #nav .nav-btn:hover:not(.is-active) svg {
-    transform: scale(1.08);
+    transform: scale(1.06);
   }
-  html[data-theme=dark] #nav .nav-btn:hover:not(.is-active) {
+  html[data-theme=dark] body:not(.nav-collapsed) #nav .nav-btn:hover:not(.is-active) {
     background: rgba(148, 163, 184, 0.1) !important;
   }
 
-  #nav .nav-btn.is-active {
-    background: linear-gradient(135deg, var(--ui-navy) 0%, var(--ui-navy-2) 100%) !important;
-    color: #fff !important;
-    border-color: transparent !important;
-    box-shadow: var(--ui-shadow-btn), var(--ui-inner-glow) !important;
-  }
-  #nav .nav-btn.is-active svg {
-    stroke: #fff !important;
-    color: #fff !important;
-  }
-  #nav .nav-btn.is-active::before {
-    content: "";
-    position: absolute;
-    left: -10px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 4px;
-    height: 22px;
-    border-radius: var(--ui-radius-pill);
-    background: var(--ui-amber);
-  }
-
   /* Subtle warm accent for Traktir Kopi item */
-  #nav .nav-btn.nav-kopi:not(.is-active) {
+  body:not(.nav-collapsed) #nav .nav-btn.nav-kopi:not(.is-active) {
     background: linear-gradient(135deg, rgba(245, 166, 35, 0.11), rgba(245, 166, 35, 0.04)) !important;
     border-color: rgba(245, 166, 35, 0.24) !important;
   }
-  #nav .nav-btn.nav-kopi:hover:not(.is-active) {
+  body:not(.nav-collapsed) #nav .nav-btn.nav-kopi:hover:not(.is-active) {
     background: linear-gradient(135deg, rgba(245, 166, 35, 0.2), rgba(245, 166, 35, 0.08)) !important;
   }
 
