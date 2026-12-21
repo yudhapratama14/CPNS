@@ -1,1 +1,1 @@
-window.sakuSetText=function(el,t){var n=el.firstChild;if(n&&n.nodeType===3&&n===el.lastChild){if(n.nodeValue!==t)n.nodeValue=t}else el.textContent=t};window.SAKU_ENDPOINT="https://script.google.com/macros/s/AKfycbyHIdUqPZ1nqMXkeIFB79hpuxAR7iN_fs01jaWoxtYK3hE7I8BW3HmiCzpoyDQ1up88_A/exec";
+window.sakuSetText=function(el,t){var n=el.firstChild;if(n&&n.nodeType===3&&n===el.lastChild){if(n.nodeValue!==t)n.nodeValue=t}else el.textContent=t};window.SAKU_ENDPOINT="https://script.google.com/macros/s/AKfycbx00_FfeFMkaH4cJRoQ-J9m78qTUVKQwKoSwzBIQOESa5VYQpBojy8Y6wjEyfj5ljGXGQ/exec";
