@@ -1,0 +1,1 @@
+window.sakuSetText=function(el,t){var n=el.firstChild;if(n&&n.nodeType===3&&n===el.lastChild){if(n.nodeValue!==t)n.nodeValue=t}else el.textContent=t};window.SAKU_ENDPOINT="https://script.google.com/macros/s/AKfycbyHIdUqPZ1nqMXkeIFB79hpuxAR7iN_fs01jaWoxtYK3hE7I8BW3HmiCzpoyDQ1up88_A/exec";

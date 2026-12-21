@@ -1,0 +1,4 @@
+/* === script#16 #kisah-detail === */
+window.__kDT=(function(){var o='';[[14,1],[466,-1]].forEach(function(t){var x=t[0],f=t[1];o+='<g stroke="none" opacity=".85"><path d="M'+x+' 216q'+(8*f)+' -40 '+(2*f)+' -82" stroke="#7A5230" stroke-width="6" fill="none"/>';[[-30,8],[-20,-16],[4,-22],[28,-10],[30,12]].forEach(function(l){o+='<path d="M'+(x+2*f)+' 134q'+(l[0]/2)+' '+(l[1]-10)+' '+l[0]+' '+l[1]+'q'+(-l[0]/2)+' -6 '+(-l[0])+' '+(-l[1])+'z" fill="#3F8F5B"/>'});o+='</g>'});
+for(var k=0;k<11;k++){var x=12+k*45;o+='<path d="M'+x+' 225q1 -7 3 -9q0 5 1 8q2 -6 5 -7q-2 4 -2 8z" fill="#5C9E55" stroke="none"/>';if(k%3==1)o+='<circle cx="'+(x+18)+'" cy="224" r="2.4" fill="#F8B03A" stroke="none"/>';if(k%4==2)o+='<ellipse cx="'+(x+24)+'" cy="232" rx="6" ry="3" fill="#A8977A" stroke="none"/>'}return o})();
+;
