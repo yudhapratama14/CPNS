@@ -134,24 +134,24 @@ let ov=null,appEl=null,gagal=0,mengirim=false,prevOverflow="";
 
 const HTML='<div class="sv-box" role="dialog" aria-modal="true" aria-labelledby="sv-jd">'+
 '<div class="sv-head"><span class="sv-tag">Survei singkat</span><h2 id="sv-jd" tabindex="-1">Bantu kami rancang private class SKD</h2>'+
-'<p>Kami lagi menimbang membuka private class SKD CPNS. Jawab dulu beberapa pertanyaan ini ya. Cuma muncul sekali, dan lo tidak perlu mengisi nama.</p>'+
+'<p>Kami lagi menimbang membuka private class SKD CPNS. Jawab dulu beberapa pertanyaan ini ya. Cuma muncul sekali, dan lu tidak perlu mengisi nama.</p>'+
 (preview?'<p class="sv-prev">Mode pratinjau (?survei=1): jawaban tidak disimpan.</p>':"")+"</div>"+
 '<div class="sv-body">'+
-'<div class="sv-q" data-q="perlu"><div class="sv-lab" id="svl-perlu">Apakah lo butuh private class untuk persiapan SKD?</div>'+chips("perlu","radio",O_PERLU)+"</div>"+
+'<div class="sv-q" data-q="perlu"><div class="sv-lab" id="svl-perlu">Apakah lu butuh private class untuk persiapan SKD?</div>'+chips("perlu","radio",O_PERLU)+"</div>"+
 '<div class="sv-more" id="sv-more" hidden>'+
-'<div class="sv-q" data-q="format"><div class="sv-lab" id="svl-format">Format kelas yang lo mau?</div><div class="sv-sub">Boleh pilih lebih dari satu.</div>'+chips("format","checkbox",O_FORMAT)+"</div>"+
-'<div class="sv-q" data-q="harga"><div class="sv-lab" id="svl-sesi">Harga per pertemuan yang masih masuk akal buat lo?</div>'+chips("sesi","radio",O_SESI)+
+'<div class="sv-q" data-q="format"><div class="sv-lab" id="svl-format">Format kelas yang lu mau?</div><div class="sv-sub">Boleh pilih lebih dari satu.</div>'+chips("format","checkbox",O_FORMAT)+"</div>"+
+'<div class="sv-q" data-q="harga"><div class="sv-lab" id="svl-sesi">Harga per pertemuan yang masih masuk akal buat lu?</div>'+chips("sesi","radio",O_SESI)+
 '<div class="sv-lab" id="svl-kelas" style="margin-top:6px">Harga per kelas (paket lengkap) yang masih masuk akal?</div><div class="sv-sub">Isi minimal salah satu dari dua pertanyaan harga ini.</div>'+chips("kelas","radio",O_KELAS)+"</div>"+
-'<div class="sv-q" data-q="fokus"><div class="sv-lab" id="svl-fokus">Materi apa yang paling lo butuhkan?</div><div class="sv-sub">Boleh pilih lebih dari satu.</div>'+chips("fokus","checkbox",O_FOKUS)+"</div>"+
+'<div class="sv-q" data-q="fokus"><div class="sv-lab" id="svl-fokus">Materi apa yang paling lu butuhkan?</div><div class="sv-sub">Boleh pilih lebih dari satu.</div>'+chips("fokus","checkbox",O_FOKUS)+"</div>"+
 "</div>"+
-'<div class="sv-note" id="sv-note" hidden><div class="sv-q"><label class="sv-lab" for="sv-cat">Ada masukan lain? (boleh dikosongkan)</label><textarea id="sv-cat" maxlength="200" rows="3" placeholder="Misal: jadwal, tutor, atau materi yang lo harapkan"></textarea><span class="sv-cnt" id="sv-cnt">0/200</span></div></div>'+
+'<div class="sv-note" id="sv-note" hidden><div class="sv-q"><label class="sv-lab" for="sv-cat">Ada masukan lain? (boleh dikosongkan)</label><textarea id="sv-cat" maxlength="200" rows="3" placeholder="Misal: jadwal, tutor, atau materi yang lu harapkan"></textarea><span class="sv-cnt" id="sv-cnt">0/200</span></div></div>'+
 '<input class="sv-hp" id="sv-hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
 "</div>"+
 '<div class="sv-foot"><p class="sv-err" id="sv-err" role="alert"></p><button type="button" class="sv-send" id="sv-send">Kirim jawaban</button>'+
 '<button type="button" class="sv-skip" id="sv-skip" hidden>Koneksi bermasalah? Lewati dulu, nanti muncul lagi</button>'+
 '<p class="sv-fine">Semua pertanyaan di atas wajib dijawab (kecuali masukan).</p></div></div>';
 
-const THX='<div class="sv-box" role="dialog" aria-modal="true" aria-label="Terima kasih"><div class="sv-thx"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"/><path d="M16 29l8 8 16-18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Makasih banyak!</h2><p>Jawaban lo sudah masuk. Survei ini tidak akan muncul lagi.</p></div></div>';
+const THX='<div class="sv-box" role="dialog" aria-modal="true" aria-label="Terima kasih"><div class="sv-thx"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="3" opacity=".25"/><path d="M16 29l8 8 16-18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Makasih banyak!</h2><p>Jawaban lu sudah masuk. Survei ini tidak akan muncul lagi.</p></div></div>';
 
 const q=(s,r)=>(r||ov).querySelector(s);
 const baca=()=>{
@@ -170,11 +170,11 @@ const tandai=(kunci,pesan)=>{
   q("#sv-err").textContent=pesan;
 };
 const cek=()=>{
-  if(!S.perlu)return["perlu","Jawab dulu: apakah lo butuh private class?"];
+  if(!S.perlu)return["perlu","Jawab dulu: apakah lu butuh private class?"];
   if(S.perlu!=="tidak"){
     if(!S.format.length)return["format","Pilih minimal satu format kelas."];
     if(!S.sesi&&!S.kelas)return["harga","Pilih minimal satu kisaran harga (per pertemuan atau per kelas)."];
-    if(!S.fokus.length)return["fokus","Pilih minimal satu materi yang lo butuhkan."];
+    if(!S.fokus.length)return["fokus","Pilih minimal satu materi yang lu butuhkan."];
   }
   return null;
 };
@@ -342,7 +342,7 @@ scan()})();
 if(typeof MATERI==="undefined"||!MATERI.silo)return;
 var lama="<p>Silogisme: menarik kesimpulan yang pasti benar dari dua premis.</p>";
 var baru=
-"<p><b>Silogisme</b> adalah cara menarik kesimpulan dari dua pernyataan (premis). Premis dianggap benar, walaupun di dunia nyata terdengar aneh. Tugas lo cuma mencari apa yang <b>pasti mengikuti</b> dari keduanya.</p>"+
+"<p><b>Silogisme</b> adalah cara menarik kesimpulan dari dua pernyataan (premis). Premis dianggap benar, walaupun di dunia nyata terdengar aneh. Tugas lu cuma mencari apa yang <b>pasti mengikuti</b> dari keduanya.</p>"+
 "<p><b>Tiga bagiannya</b></p><ul><li><b>Premis 1 (P1):</b> Semua ASN menerima NIP.</li><li><b>Premis 2 (P2):</b> Budi adalah ASN.</li><li><b>Kesimpulan:</b> Budi menerima NIP.</li></ul>"+
 "<p>Kata <b>ASN</b> muncul di kedua premis. Itu <b>penghubungnya</b> (term penengah). Di kesimpulan, penghubung dibuang, lalu sisanya disambung: Budi → menerima NIP.</p>"+
 "<p><b>Deduktif vs induktif</b></p><p><b>Deduktif</b> berangkat dari aturan umum ke kasus khusus. Kalau premisnya benar dan polanya sah, kesimpulannya <b>pasti benar</b>. <b>Silogisme termasuk deduktif.</b></p>"+
@@ -460,7 +460,7 @@ var x=[45,122,199,276],a=["M45 58l18-4v-28M57 32l6-7l6 7","M122 58h30M145 52l7 6
 a[2]="M199 58q20 4 18 30M211 82l6 7l5-8";
 x.forEach(function(p,i){orang+=man(p,34,i<3?a[i]:"M"+(p-13)+" 68l13-10")+t(p,122,["atas","kanan","bawah","?"][i],i<3?null:O)});
 pasang("figserial","Kenalan dulu: cara membaca pola gambar",
-"<p>Figural serial itu <b>gambar berurutan</b>. Tugas lo: cari <b>apa yang berubah</b> dari satu kotak ke kotak berikutnya, lalu teruskan.</p>"+
+"<p>Figural serial itu <b>gambar berurutan</b>. Tugas lu: cari <b>apa yang berubah</b> dari satu kotak ke kotak berikutnya, lalu teruskan.</p>"+
 "<p><b>Cek 4 hal ini, satu per satu</b></p>"+tab([["Cek","Pertanyaannya","Contoh"],["Putar","Arahnya berubah?","↑ → ↓ ←"],["Jumlah","Bertambah atau berkurang?","● ●● ●●●"],["Warna","Gantian hitam dan putih?","■ □ ■ □"],["Posisi","Pindah tempat?","kiri, tengah, kanan"]])+
 svg(172,"Stikman memutar tangan: atas, kanan, bawah, lalu berikutnya kiri",orang+t(160,156,"Muter searah jarum jam. Jadi ? = kiri",G,12))+
 "<p>Kalau gambarnya ramai, <b>fokus ke satu bagian dulu</b>. Coret opsi yang salah, baru cek bagian lain.</p>"+
@@ -512,16 +512,16 @@ var gbr='<div style="margin:12px 0;padding:10px;border:2px dashed #D4A03C;border
 function soal(q,o,j,why){return '<div class="cs skd"><span class="skdtag">Coba tebak: mana yang nilainya 5?</span><p>'+q+'</p><ol><li>'+o.join("</li><li>")+'</li></ol><details><summary>Lihat jawaban dan pembahasan</summary><div class="jw"><b>Jawaban: '+j+'.</b> '+why+'</div></details></div>'}
 var judul="Kenalan dulu: sikap bijak pakai teknologi";
 var isi="<h4>"+judul+"</h4>"+
-"<p>Di bagian TIK, yang dinilai bukan lo jago komputer atau tidak. Yang dilihat: <b>sikap lo</b> saat ketemu teknologi di tempat kerja.</p>"+
+"<p>Di bagian TIK, yang dinilai bukan lu jago komputer atau tidak. Yang dilihat: <b>sikap lu</b> saat ketemu teknologi di tempat kerja.</p>"+
 '<div class="tbw"><table class="tb "><thead><tr><th>Pegangan</th><th>Artinya</th><th>Contoh</th></tr></thead><tbody>'+
 "<tr><td>Mau belajar</td><td>Tidak menolak cara baru</td><td>Pelajari aplikasi absensi baru, lalu bantu rekan</td></tr>"+
 "<tr><td>Jaga data</td><td>Rahasia tetap rahasia</td><td>Tidak membagikan OTP dan kata sandi</td></tr>"+
 "<tr><td>Cek dulu</td><td>Pastikan benar sebelum dibagikan</td><td>Lihat situs resmi instansi</td></tr>"+
 "</tbody></table></div>"+gbr+
 "<p><b>Cara memilih jawaban</b></p><ul><li>Coret dulu yang membahayakan data atau menyebarkan kabar belum jelas.</li><li>Coret yang menolak belajar atau cuma diam.</li><li>Dari sisanya, pilih yang paling lengkap: aman, mengecek, lalu membantu atau melapor.</li></ul>"+
-soal("Kantor mulai memakai aplikasi surat digital. Rekan senior lo bingung.",["Membiarkan dia belajar sendiri","Pelajari aplikasinya, lalu dampingi dia sampai bisa","Mengerjakan semua suratnya terus-menerus","Menyarankan kembali ke surat kertas","Menunggu pelatihan tanpa mencoba"],"B","Lo belajar dan rekan lo jadi ikut bisa.")+
-soal("Ada pesan mengaku dari admin meminta kode OTP akun kerja lo.",["Kirim karena mengaku admin","Abaikan saja","Tanya teman apakah dia juga mengirim","Tolak, pastikan lewat kanal resmi, lalu laporkan","Kirim sebagian kodenya"],"D","OTP tidak dibagikan ke siapa pun, dan melapor melindungi rekan lain.")+
-soal("Lo ingin memakai AI publik untuk merapikan laporan yang memuat data warga.",["Cek kebijakan instansi, hapus data pribadi, lalu periksa hasilnya","Unggah seluruh laporan agar cepat","Menolak memakai AI selamanya","Unggah, lalu hapus riwayat obrolan","Pakai hasilnya tanpa dibaca ulang"],"A","AI boleh jadi alat bantu selama sesuai kebijakan, data aman, dan hasilnya diperiksa.");
+soal("Kantor mulai memakai aplikasi surat digital. Rekan senior lu bingung.",["Membiarkan dia belajar sendiri","Pelajari aplikasinya, lalu dampingi dia sampai bisa","Mengerjakan semua suratnya terus-menerus","Menyarankan kembali ke surat kertas","Menunggu pelatihan tanpa mencoba"],"B","Lu belajar dan rekan lu jadi ikut bisa.")+
+soal("Ada pesan mengaku dari admin meminta kode OTP akun kerja lu.",["Kirim karena mengaku admin","Abaikan saja","Tanya teman apakah dia juga mengirim","Tolak, pastikan lewat kanal resmi, lalu laporkan","Kirim sebagian kodenya"],"D","OTP tidak dibagikan ke siapa pun, dan melapor melindungi rekan lain.")+
+soal("Lu ingin memakai AI publik untuk merapikan laporan yang memuat data warga.",["Cek kebijakan instansi, hapus data pribadi, lalu periksa hasilnya","Unggah seluruh laporan agar cepat","Menolak memakai AI selamanya","Unggah, lalu hapus riwayat obrolan","Pakai hasilnya tanpa dibaca ulang"],"A","AI boleh jadi alat bantu selama sesuai kebijakan, data aman, dan hasilnya diperiksa.");
 var d=document.createElement("template");d.innerHTML=MATERI.tik+isi;MATERI.tik=d.innerHTML;
 var it=OUTLINE.tik[0].i,n=0;it.forEach(function(x,i){if(/^Tujuan/.test(x.t||""))n=i+1});it.splice(n,0,{t:judul});
 })();
@@ -693,7 +693,7 @@ CR("Contoh soal: cari p + n",[
 "Cek: U11 = 8 + (11 − 1) × 3 = 38, cocok",
 "p + n = 26 + 11 = "+ok("37"),
 ">Jebakan: selisih urutan dari 1 ke 4 itu 3, bukan 1. Kalau 9 langsung dianggap beda, p dan n jadi salah semua.",
-">Cek akhir: n harus bilangan bulat positif. Kalau hasilnya pecahan, beda atau hitungan lo keliru."])+
+">Cek akhir: n harus bilangan bulat positif. Kalau hasilnya pecahan, beda atau hitungan lu keliru."])+
 CR("Variasi: deret turun (beda negatif)",[
 "Urutan 3 → 40, urutan 5 → 32, urutan 8 → p, urutan n → 0. p + n = ...",
 "b = (32 − 40) ÷ (5 − 3) = −8 ÷ 2 = −4",
@@ -715,7 +715,7 @@ CR("Contoh soal: cari x + y",[
 "x + y = 12 + 22 = "+ok("34"),
 ">Petunjuk kuat selang-seling: dua kotak kosong ada di posisi yang beda jenis (ke-3 ganjil, ke-6 genap).",
 ">Jebakan: jangan menghitung x dari selisih 30 ke x. Selisih itu belum diketahui, pisahkan jalurnya dulu."])+
-"<h4>Peta cepat: tabel apa yang sedang lo hadapi</h4>"+
+"<h4>Peta cepat: tabel apa yang sedang lu hadapi</h4>"+
 T(["Yang tampak di tabel","Kemungkinan jenisnya","Langkah"],[
 ["Kolom urutan loncat (1, 4, 7, n) dan ada kalimat selisih tiap satu urutan tetap","Aritmetika, urutan acuan","b = selisih nilai ÷ selisih urutan, lalu geser dari baris lengkap"],
 ["Suku urut 1, 2, 3, ... dan nilai naik-turun","Selang-seling","Pisahkan ganjil dan genap"],
@@ -748,20 +748,20 @@ pel:[['Melayani sesuai prosedur, lalu selesai','Membantu cepat, tapi solusinya h
 ['Berkas kurang di menit terakhir','Loket tutup 10 menit lagi. Seorang lansia dari desa jauh membawa berkas yang kurang satu surat. Surat itu bisa diverifikasi lewat sistem, tetapi SOP meminta lembar fisik.','Verifikasi di sistem, konsultasikan ke atasan soal diskresi yang dibolehkan, beri jalur susulan tanpa datang ulang, lalu usulkan perbaikan SOP.','Masalah hari ini selesai secara sah dan tidak terulang.','Verifikasi di sistem lalu langsung memprosesnya karena iba dan datanya valid.','Cepat dan empatik, tapi melangkahi aturan tanpa izin.','Jelaskan dengan ramah surat yang kurang dan minta kembali besok.','Sopan dan taat, tapi beban warga tidak berkurang.','354'],
 ['Antrean dan warga yang marah','Sistem gangguan, antrean panjang, dan seorang warga memaki karena sudah dua kali datang. Perbaikan sistem belum pasti.','Akui keluhannya, catat data manual sesuai prosedur darurat, beri kepastian kapan dikabari, dan umumkan kondisi ke seluruh antrean.','Menangani satu orang dan seluruh antrean, disertai kepastian.','Dampingi warga yang marah sampai tenang dan bantu urusannya lebih dulu.','Peduli, tapi tidak adil bagi antrean lain.','Minta maaf dan minta semua menunggu sampai sistem pulih.','Aman, tapi tanpa kepastian maupun alternatif.','435']],
 jej:[['Menyelesaikan bagian sendiri dan berkoordinasi bila diminta','Berinisiatif mengajak kerja sama, tapi belum ada kesepakatan jelas','Tujuan bersama disepakati, peran dibagi, dan hubungan dirawat'],
-['Data dari unit lain terlambat','Laporan tim lo jatuh tempo lusa. Data dari unit lain belum masuk dan penanggung jawabnya dikenal sulit diajak bicara.','Temui langsung, pahami kendalanya, sepakati data prioritas dan jadwalnya, tawarkan bantuan, lalu buat format bersama untuk periode berikutnya.','Kebutuhan terpenuhi dan kerja sama jangka panjang terbangun.','Minta atasan kedua unit mengadakan rapat koordinasi secepatnya.','Terstruktur, tapi belum mencoba komunikasi langsung.','Kirim surat pengingat resmi dan kerjakan bagian lain sambil menunggu.','Tertib, tapi pasif terhadap hambatannya.','543'],
+['Data dari unit lain terlambat','Laporan tim lu jatuh tempo lusa. Data dari unit lain belum masuk dan penanggung jawabnya dikenal sulit diajak bicara.','Temui langsung, pahami kendalanya, sepakati data prioritas dan jadwalnya, tawarkan bantuan, lalu buat format bersama untuk periode berikutnya.','Kebutuhan terpenuhi dan kerja sama jangka panjang terbangun.','Minta atasan kedua unit mengadakan rapat koordinasi secepatnya.','Terstruktur, tapi belum mencoba komunikasi langsung.','Kirim surat pengingat resmi dan kerjakan bagian lain sambil menunggu.','Tertib, tapi pasif terhadap hambatannya.','543'],
 ['Mitra mengubah kesepakatan','Komunitas mitra mendadak ingin mengubah format kegiatan tiga hari sebelum acara. Sebagian permintaan melampaui anggaran.','Bahas tujuan di balik perubahan, pilah yang mungkin, tawarkan alternatif sesuai anggaran, dan tulis kesepakatan barunya.','Aturan terjaga dan mitra tetap merasa dilibatkan.','Terima perubahan yang murah dan atur sendiri agar mitra puas.','Responsif, tapi memutuskan tanpa tim dan tanpa catatan.','Tolak dengan sopan karena proposal sudah disepakati.','Konsisten, tapi hubungan dan tujuan bisa rusak.','345']],
 sos:[['Menghargai perbedaan dengan tidak ikut mencampuri','Menyesuaikan diri dan membantu, tapi hanya meredam gejala','Semua pihak dilibatkan sampai ada kesepakatan yang adil'],
 ['Jadwal rapat berbenturan','Rapat mingguan selalu berbenturan dengan waktu ibadah seorang rekan. Ia diam saja, sementara rekan lain enggan jadwal diubah.','Ajak bicara rekan itu secara pribadi, lalu usulkan ke tim jadwal yang mengakomodasi semua dengan alasan kinerja.','Menghormati kenyamanannya dan menyelesaikan penyebabnya.','Langsung usulkan di rapat agar jadwal digeser demi dia.','Membela, tapi bisa membuatnya merasa disorot.','Kirimi dia notulen setiap selesai rapat.','Membantu, tapi ia tetap tersisih.','453'],
 ['Gurauan soal logat','Di grup kantor, logat pegawai baru jadi bahan gurauan. Ia ikut tertawa, tetapi mulai jarang bicara di rapat.','Alihkan dengan santun, sapa dia secara pribadi, ingatkan pelaku empat mata, dan libatkan dia sesuai kekuatannya.','Menjaga martabat tanpa mempermalukan siapa pun.','Tegur pelaku di grup supaya semua tahu itu tidak pantas.','Tegas, tapi memicu konflik terbuka.','Tidak ikut bergurau dan tetap bersikap baik kepadanya.','Netral, padahal pembiaran terus berjalan.','534']],
 tik:[['Memakai teknologi sebatas untuk tugas sendiri','Menguasai alat baru dan mengerjakannya untuk orang lain','Teknologi dipakai aman, rekan diberdayakan, dan proses jadi lebih baik'],
-['Senior menolak aplikasi baru','Aplikasi arsip baru wajib dipakai. Seorang rekan senior terus menitipkan unggahan kepada lo sampai kerja lo tertunda.','Dampingi dia berlatih dengan panduan satu halaman, sepakati target mandiri, dan bagikan panduannya ke tim.','Kemampuan berpindah ke orang lain, bukan bergantung.','Buat jadwal khusus untuk mengunggahkan berkasnya secara rutin.','Rapi, tapi ketergantungan jadi permanen.','Sarankan dia ikut pelatihan resmi saat tersedia.','Benar, tapi menunda solusi.','354'],
-['Aplikasi AI dan data pribadi','Lo diminta merangkum ratusan aduan malam ini. Aplikasi AI gratis bisa melakukannya cepat, tetapi aduan memuat nama dan NIK.','Hapus atau samarkan data pribadi, pastikan alatnya diizinkan instansi, periksa hasilnya, dan laporkan cara kerjanya.','Cepat sekaligus aman dan bertanggung jawab.','Samarkan nama dan NIK lalu pakai aplikasi itu.','Data aman sebagian, tapi izin dan verifikasi terlewat.','Rangkum manual semampunya dan minta tambahan waktu.','Aman, tapi tidak memanfaatkan cara yang lebih baik.','543']],
+['Senior menolak aplikasi baru','Aplikasi arsip baru wajib dipakai. Seorang rekan senior terus menitipkan unggahan kepada lu sampai kerja lu tertunda.','Dampingi dia berlatih dengan panduan satu halaman, sepakati target mandiri, dan bagikan panduannya ke tim.','Kemampuan berpindah ke orang lain, bukan bergantung.','Buat jadwal khusus untuk mengunggahkan berkasnya secara rutin.','Rapi, tapi ketergantungan jadi permanen.','Sarankan dia ikut pelatihan resmi saat tersedia.','Benar, tapi menunda solusi.','354'],
+['Aplikasi AI dan data pribadi','Lu diminta merangkum ratusan aduan malam ini. Aplikasi AI gratis bisa melakukannya cepat, tetapi aduan memuat nama dan NIK.','Hapus atau samarkan data pribadi, pastikan alatnya diizinkan instansi, periksa hasilnya, dan laporkan cara kerjanya.','Cepat sekaligus aman dan bertanggung jawab.','Samarkan nama dan NIK lalu pakai aplikasi itu.','Data aman sebagian, tapi izin dan verifikasi terlewat.','Rangkum manual semampunya dan minta tambahan waktu.','Aman, tapi tidak memanfaatkan cara yang lebih baik.','543']],
 prof:[['Mengerjakan sesuai uraian tugas','Kerja ekstra dan tuntas, tapi ditanggung sendirian atau tanpa lapor','Tuntas, jujur, terkomunikasikan, dan risikonya dicegah'],
-['Salah hitung yang sudah terkirim','Lo menemukan salah hitung pada laporan yang sudah disetujui atasan. Belum ada yang sadar dan dampaknya kecil bulan ini.','Segera lapor, bawa versi koreksi dan dampaknya, lalu tambahkan cek silang untuk laporan berikutnya.','Jujur, solutif, dan mencegah terulang.','Segera lapor ke atasan dan minta arahan perbaikan.','Jujur, tapi belum membawa solusi.','Perbaiki pada laporan bulan depan dengan catatan koreksi.','Terkoreksi, tapi terlambat.','435'],
-['Dua tugas mendesak','Dua atasan memberi tugas dengan tenggat sore yang sama. Lo hanya sanggup menuntaskan satu dengan baik.','Sampaikan kondisi ke keduanya, usulkan urutan berdasarkan dampak dan pembagian bantuan, lalu kerjakan sesuai keputusan.','Akuntabel dan memberi pilihan sebelum terlambat.','Lembur dan kerjakan keduanya sendirian.','Berdedikasi, tapi mutu berisiko dan tidak transparan.','Kerjakan tugas atasan yang lebih tinggi dulu.','Ada dasar, tapi pihak lain tidak diberi tahu.','534']],
+['Salah hitung yang sudah terkirim','Lu menemukan salah hitung pada laporan yang sudah disetujui atasan. Belum ada yang sadar dan dampaknya kecil bulan ini.','Segera lapor, bawa versi koreksi dan dampaknya, lalu tambahkan cek silang untuk laporan berikutnya.','Jujur, solutif, dan mencegah terulang.','Segera lapor ke atasan dan minta arahan perbaikan.','Jujur, tapi belum membawa solusi.','Perbaiki pada laporan bulan depan dengan catatan koreksi.','Terkoreksi, tapi terlambat.','435'],
+['Dua tugas mendesak','Dua atasan memberi tugas dengan tenggat sore yang sama. Lu hanya sanggup menuntaskan satu dengan baik.','Sampaikan kondisi ke keduanya, usulkan urutan berdasarkan dampak dan pembagian bantuan, lalu kerjakan sesuai keputusan.','Akuntabel dan memberi pilihan sebelum terlambat.','Lembur dan kerjakan keduanya sendirian.','Berdedikasi, tapi mutu berisiko dan tidak transparan.','Kerjakan tugas atasan yang lebih tinggi dulu.','Ada dasar, tapi pihak lain tidak diberi tahu.','534']],
 anti:[['Menolak ikut dan menjaga diri sendiri','Berani membantah atau melapor, tapi tanpa klarifikasi dan dialog','Tenang, cek fakta, rangkul orangnya, dan laporkan sesuai jalur bila ada bahaya'],
-['Ajakan kajian tertutup','Rekan dekat mengajak lo ke grup tertutup yang menyebut ASN tidak perlu setia pada dasar negara. Ia sedang punya masalah pribadi.','Tolak dengan jelas, ajak dia berdialog dan tetap dampingi, lalu sampaikan ke atasan atau saluran resmi secara bertanggung jawab.','Melindungi orangnya sekaligus instansi.','Segera laporkan dia ke atasan agar ditangani.','Sesuai jalur, tapi tidak ada upaya merangkul.','Tolak dengan halus dan jaga jarak dari grup itu.','Diri aman, tapi risikonya dibiarkan.','453'],
-['Pesan provokatif di grup kantor','Seorang pegawai meneruskan pesan yang menuduh kelompok tertentu mengancam negara, tanpa sumber. Grup mulai memanas.','Minta penyebaran dihentikan dengan santun, cek sumber resmi, bagikan klarifikasi, dan hubungi pengirim secara pribadi.','Meredam, meluruskan, dan tidak mempermalukan.','Bantah keras di grup dengan data yang lo punya.','Berani, tapi bisa memperuncing perdebatan.','Tidak meneruskan pesan dan membiarkan admin bertindak.','Tidak memperparah, tapi pasif.','345']]};
+['Ajakan kajian tertutup','Rekan dekat mengajak lu ke grup tertutup yang menyebut ASN tidak perlu setia pada dasar negara. Ia sedang punya masalah pribadi.','Tolak dengan jelas, ajak dia berdialog dan tetap dampingi, lalu sampaikan ke atasan atau saluran resmi secara bertanggung jawab.','Melindungi orangnya sekaligus instansi.','Segera laporkan dia ke atasan agar ditangani.','Sesuai jalur, tapi tidak ada upaya merangkul.','Tolak dengan halus dan jaga jarak dari grup itu.','Diri aman, tapi risikonya dibiarkan.','453'],
+['Pesan provokatif di grup kantor','Seorang pegawai meneruskan pesan yang menuduh kelompok tertentu mengancam negara, tanpa sumber. Grup mulai memanas.','Minta penyebaran dihentikan dengan santun, cek sumber resmi, bagikan klarifikasi, dan hubungi pengirim secara pribadi.','Meredam, meluruskan, dan tidak mempermalukan.','Bantah keras di grup dengan data yang lu punya.','Berani, tapi bisa memperuncing perdebatan.','Tidak meneruskan pesan dan membiarkan admin bertindak.','Tidak memperparah, tapi pasif.','345']]};
 const esc=t=>t;
 for(const id in D){if(typeof MATERI[id]!=='string'||!OUTLINE[id])continue;const[r,...ks]=D[id],items=[];
  const t0='Beda tipis skor 3, 4, dan 5';items.push({t:t0});
@@ -777,10 +777,10 @@ for(const id in D){if(typeof MATERI[id]!=='string'||!OUTLINE[id])continue;const[
 (function(){
 /* [pola judul, properti, analogi] : gambar TIDAK mengulang teks materi */
 const T=[
-[/gratifikasi/,'🎁 ⚖️','Gratifikasi itu kayak “permen” dari orang yang lagi ada urusan sama lo. Keliatannya manis, ntar lo jadi susah bilang nggak.'],
+[/gratifikasi/,'🎁 ⚖️','Gratifikasi itu kayak “permen” dari orang yang lagi ada urusan sama lu. Keliatannya manis, ntar lu jadi susah bilang nggak.'],
 [/korupsi|antikorupsi/,'🐜 🏚️','Korupsi kayak rayap. Gigitnya dikit-dikit, tau-tau rumahnya ambruk.'],
-[/benturan|pelapor/,'⚽ 🧑‍⚖️','Lo jadi wasit, tapi yang main adek lo. Jujur aja, mending minta wasit lain.'],
-[/berakhlak|sembilan nilai/,'🎒 🧭','Nilai ASN itu isi tas wajib lo. Ke mana pun tugasnya, jangan ada yang ketinggalan.'],
+[/benturan|pelapor/,'⚽ 🧑‍⚖️','Lu jadi wasit, tapi yang main adek lu. Jujur aja, mending minta wasit lain.'],
+[/berakhlak|sembilan nilai/,'🎒 🧭','Nilai ASN itu isi tas wajib lu. Ke mana pun tugasnya, jangan ada yang ketinggalan.'],
 [/tokoh teladan/,'🔦 👣','Tokoh teladan itu senter. Yang ditanya bukan cuma namanya, tapi jalan mana yang dia terangin.'],
 [/bpupki|ppki|panitia sembilan|piagam/,'📝 🏠','Anggap lagi bangun rumah: BPUPKI bikin gambar rancangan, PPKI yang ngetok palu dan nempatin.'],
 [/45 butir|pengamalan/,'✋ 🔍','Lima sila kayak lima jari. Tiap kasus, cari dulu jari mana yang paling kerja.'],
@@ -799,51 +799,51 @@ const T=[
 [/ejaan|kata baku/,'👔 📝','Kata baku itu baju resmi. Di tongkrongan bebas, di naskah dinas ya rapiin.'],
 [/kalimat efektif/,'✂️ 📦','Kalimat efektif kayak packing: bawa yang perlu, yang dobel tinggalin.'],
 [/gabungan|beda|banding|pembeda|salah kaprah|tukar|jebakan/,'👯 🔍','Ini soal anak kembar. Jangan liat mukanya doang, cari satu tanda yang bikin beda.']];
-const L={nas:['🏠 ❤️','Nasionalisme itu sayang rumah sendiri tanpa ngejelek-jelekin rumah tetangga.'],int:['📷 🧍','Integritas itu kelakuan lo pas CCTV mati. Sama nggak kayak pas diliatin?'],bela:['🧹 🛡️','Bela negara nggak harus angkat senjata. Kayak jaga kos: semua kebagian piket.'],pancasila:['🧭 🚢','Pancasila itu kompas kapal. Ombaknya boleh ganti, arahnya tetap.'],uud:['📘 🎲','UUD itu buku aturan main. Semua pemain tunduk, termasuk yang lagi megang dadu.'],nkri:['🧩 🗺️','NKRI itu puzzle. Ilang satu keping, gambarnya udah nggak utuh.'],bti:['🥗 🤝','Kayak gado-gado: isinya beda-beda, diiket satu bumbu, nggak ada yang harus jadi sama.'],bhs:['🔍 📰','Ngerjain bahasa itu jadi detektif: buktinya ada di teks, bukan di perasaan lo.'],induktif:['🐾 💡','Induktif itu liat jejak satu-satu, baru nebak hewannya.'],silo:['⚪ 📦','Bayangin kotak di dalam kardus. Kalau bola ada di kotak, pasti ada di kardus. Sebaliknya belum tentu.'],analitis:['🪑 🧠','Kayak ngatur kursi kondangan: kunci dulu yang udah pasti, sisanya nyusul.'],hitung:['✂️ 🔢','Berhitung cepat itu motong jalan: sederhanain dulu, baru ngitung.'],deret:['🪜 👀','Deret itu anak tangga. Cek jarak antar anak tangganya, kadang ada dua tangga diselang-seling.'],banding:['⚖️ ❓','Ini timbangan. Lo nggak selalu perlu tau beratnya, cukup tau mana yang turun.'],ctabel:['📊 👉','Tabel itu kayak menu: langsung cari baris dan kolom yang ditanya, nggak usah dibaca semua.'],cerita:['🎬 🔢','Soal cerita itu drama. Buang bumbunya, ambil angka sama siapa ngapain.'],figanalogi:['🔑 🔒','Cari kuncinya di pasangan pertama, pakai kunci yang sama di pasangan kedua.'],figmatriks:['🧩 👀','Kayak sudoku gambar: cek per baris, lalu per kolom.'],figserial:['🎞️ ➡️','Anggap frame animasi. Apa yang gerak dari satu frame ke frame berikutnya?'],pel:['🍜 😊','Layani warga kayak warung favorit: ramah, cepet, jujur, dan besok makin enak.'],jej:['🌉 🤝','Jejaring itu jembatan. Dibangun sebelum butuh nyebrang, terus dirawat.'],sos:['🥁 🎶','Kayak main band: alatnya beda, lagunya satu. Nggak ada yang maksa semua jadi gitar.'],tik:['🔪 📱','Teknologi itu pisau dapur: bantu banget kalau dipake bener, bahaya kalau asal.'],prof:['👨‍🍳 ✅','Pro itu kayak koki: tetap masak bener walau bosnya lagi nggak liat.'],anti:['🔥 🧯','Paham radikal kayak api kecil. Jangan disiram bensin, padamin pake kepala dingin.']};
-const C=[[/beda tipis/,'🛞 🔧','Ban bocor: skor 3 lo bilang “bocor tuh”, skor 4 lo tambal, skor 5 lo tambal plus singkirin pakunya.'],
-[/tujuan/,'🗺️ 🎯','Ini kayak buka peta dulu sebelum jalan, biar lo tau yang dikejar apa.'],
+const L={nas:['🏠 ❤️','Nasionalisme itu sayang rumah sendiri tanpa ngejelek-jelekin rumah tetangga.'],int:['📷 🧍','Integritas itu kelakuan lu pas CCTV mati. Sama nggak kayak pas diliatin?'],bela:['🧹 🛡️','Bela negara nggak harus angkat senjata. Kayak jaga kos: semua kebagian piket.'],pancasila:['🧭 🚢','Pancasila itu kompas kapal. Ombaknya boleh ganti, arahnya tetap.'],uud:['📘 🎲','UUD itu buku aturan main. Semua pemain tunduk, termasuk yang lagi megang dadu.'],nkri:['🧩 🗺️','NKRI itu puzzle. Ilang satu keping, gambarnya udah nggak utuh.'],bti:['🥗 🤝','Kayak gado-gado: isinya beda-beda, diiket satu bumbu, nggak ada yang harus jadi sama.'],bhs:['🔍 📰','Ngerjain bahasa itu jadi detektif: buktinya ada di teks, bukan di perasaan lu.'],induktif:['🐾 💡','Induktif itu liat jejak satu-satu, baru nebak hewannya.'],silo:['⚪ 📦','Bayangin kotak di dalam kardus. Kalau bola ada di kotak, pasti ada di kardus. Sebaliknya belum tentu.'],analitis:['🪑 🧠','Kayak ngatur kursi kondangan: kunci dulu yang udah pasti, sisanya nyusul.'],hitung:['✂️ 🔢','Berhitung cepat itu motong jalan: sederhanain dulu, baru ngitung.'],deret:['🪜 👀','Deret itu anak tangga. Cek jarak antar anak tangganya, kadang ada dua tangga diselang-seling.'],banding:['⚖️ ❓','Ini timbangan. Lu nggak selalu perlu tau beratnya, cukup tau mana yang turun.'],ctabel:['📊 👉','Tabel itu kayak menu: langsung cari baris dan kolom yang ditanya, nggak usah dibaca semua.'],cerita:['🎬 🔢','Soal cerita itu drama. Buang bumbunya, ambil angka sama siapa ngapain.'],figanalogi:['🔑 🔒','Cari kuncinya di pasangan pertama, pakai kunci yang sama di pasangan kedua.'],figmatriks:['🧩 👀','Kayak sudoku gambar: cek per baris, lalu per kolom.'],figserial:['🎞️ ➡️','Anggap frame animasi. Apa yang gerak dari satu frame ke frame berikutnya?'],pel:['🍜 😊','Layani warga kayak warung favorit: ramah, cepet, jujur, dan besok makin enak.'],jej:['🌉 🤝','Jejaring itu jembatan. Dibangun sebelum butuh nyebrang, terus dirawat.'],sos:['🥁 🎶','Kayak main band: alatnya beda, lagunya satu. Nggak ada yang maksa semua jadi gitar.'],tik:['🔪 📱','Teknologi itu pisau dapur: bantu banget kalau dipake bener, bahaya kalau asal.'],prof:['👨‍🍳 ✅','Pro itu kayak koki: tetap masak bener walau bosnya lagi nggak liat.'],anti:['🔥 🧯','Paham radikal kayak api kecil. Jangan disiram bensin, padamin pake kepala dingin.']};
+const C=[[/beda tipis/,'🛞 🔧','Ban bocor: skor 3 lu bilang “bocor tuh”, skor 4 lu tambal, skor 5 lu tambal plus singkirin pakunya.'],
+[/tujuan/,'🗺️ 🎯','Ini kayak buka peta dulu sebelum jalan, biar lu tau yang dikejar apa.'],
 [/kasus latihan|contoh soal|latihan mandiri/,'🥊 🧠','Ini sparring. Tebak dulu, kena pukul di sini lebih enak daripada pas ujian.'],
 [/strategi|langkah|cara|uji/,'🍳 📋','Perlakuin kayak resep: urut aja. Loncat langkah, rasanya aneh.'],
 [/hafalan|tanggal|hari nasional|kata kunci/,'📌 🧠','Jangan hafal kayak nelen bulet-bulet. Kasih cerita, biar nyantol kayak lirik lagu.']];
 const V=[[/tujuan/,{
-nas:'⚽ 💼|Yang dites: lo sayang Indonesia cuma pas timnas menang, atau kebawa sampai meja kerja.',
-int:'🗣️ 👣|Yang dicek: omongan sama kelakuan lo jalan bareng, atau saling ninggalin.',
-bela:'🙋 🏘️|Yang dicari: pas negara butuh, lo ambil peran apa dari posisi lo sekarang.',
-pancasila:'🤔 ⚖️|Bukan lomba hafal sila. Yang dites: pas ada ribut, sila mana yang lo pake buat mutusin.',
-uud:'🎲 📜|Targetnya lo ngerti aturan main negara: siapa boleh ngapain, dan batesnya di mana.',
-nkri:'🔗 🏝️|Lo diuji: ngerti nggak kenapa ribuan pulau ini tetap satu rumah.',
-bti:'💬 🤝|Yang diliat: lo bisa beda pendapat tanpa nganggep orang lain musuh.',
-bhs:'👓 🧾|Targetnya mata lo jeli: nangkep maksud teks dan notice kalimat yang keseleo.',
-induktif:'🔎 🧩|Lo dilatih jadi tukang nebak pola yang pakai bukti, bukan pakai feeling.',
-silo:'🚦 🧠|Yang dites: lo disiplin sama premis, nggak nambahin asumsi sendiri.',
-analitis:'🗂️ 🧵|Targetnya lo tahan ngurai info ruwet jadi urutan yang rapi.',
+nas:'⚽ 💼|Yang dites: lu sayang Indonesia cuma pas timnas menang, atau kebawa sampai meja kerja.',
+int:'🗣️ 👣|Yang dicek: omongan sama kelakuan lu jalan bareng, atau saling ninggalin.',
+bela:'🙋 🏘️|Yang dicari: pas negara butuh, lu ambil peran apa dari posisi lu sekarang.',
+pancasila:'🤔 ⚖️|Bukan lomba hafal sila. Yang dites: pas ada ribut, sila mana yang lu pake buat mutusin.',
+uud:'🎲 📜|Targetnya lu ngerti aturan main negara: siapa boleh ngapain, dan batesnya di mana.',
+nkri:'🔗 🏝️|Lu diuji: ngerti nggak kenapa ribuan pulau ini tetap satu rumah.',
+bti:'💬 🤝|Yang diliat: lu bisa beda pendapat tanpa nganggep orang lain musuh.',
+bhs:'👓 🧾|Targetnya mata lu jeli: nangkep maksud teks dan notice kalimat yang keseleo.',
+induktif:'🔎 🧩|Lu dilatih jadi tukang nebak pola yang pakai bukti, bukan pakai feeling.',
+silo:'🚦 🧠|Yang dites: lu disiplin sama premis, nggak nambahin asumsi sendiri.',
+analitis:'🗂️ 🧵|Targetnya lu tahan ngurai info ruwet jadi urutan yang rapi.',
 hitung:'⏱️ ✏️|Kejar dua hal: hitungannya bener dan jamnya nggak habis.',
-deret:'🕵️ 🔢|Lo diminta nemu “aturan rahasia” di balik barisan angka.',
+deret:'🕵️ 🔢|Lu diminta nemu “aturan rahasia” di balik barisan angka.',
 banding:'👀 ⚖️|Yang diuji insting nimbang: mana lebih gede tanpa kebanyakan ngitung.',
-ctabel:'🧺 📈|Targetnya lo cepet mungut data yang pas dari tabel rame.',
-cerita:'💬 ➗|Lo dites nerjemahin obrolan sehari-hari jadi hitungan.',
-figanalogi:'🪞 🔷|Yang dicari: lo bisa nangkep hubungan dua gambar, terus nularin ke pasangan lain.',
-figmatriks:'🕳️ 🖼️|Tugas lo nambal satu kotak bolong pakai aturan dari kotak sekitarnya.',
-figserial:'👣 🔮|Lo diminta nebak gambar selanjutnya dari jejak geraknya.',
+ctabel:'🧺 📈|Targetnya lu cepet mungut data yang pas dari tabel rame.',
+cerita:'💬 ➗|Lu dites nerjemahin obrolan sehari-hari jadi hitungan.',
+figanalogi:'🪞 🔷|Yang dicari: lu bisa nangkep hubungan dua gambar, terus nularin ke pasangan lain.',
+figmatriks:'🕳️ 🖼️|Tugas lu nambal satu kotak bolong pakai aturan dari kotak sekitarnya.',
+figserial:'👣 🔮|Lu diminta nebak gambar selanjutnya dari jejak geraknya.',
 pel:'🛎️ 🌟|Yang diintip: warga pulang dengan lega, atau pulang sambil ngedumel.',
-jej:'📞 🤝|Diliat: lo tipe solo player, atau bisa ngajak orang menang bareng.',
-sos:'🏕️ 🫶|Yang diukur: lo ditaruh di lingkungan asing, bisa nyatu tanpa ilang jati diri.',
+jej:'📞 🤝|Diliat: lu tipe solo player, atau bisa ngajak orang menang bareng.',
+sos:'🏕️ 🫶|Yang diukur: lu ditaruh di lingkungan asing, bisa nyatu tanpa ilang jati diri.',
 tik:'🧓 💻|Bukan soal paling gaptek atau paling canggih, tapi teknologinya bikin kerja beres nggak.',
-prof:'⏰ 🏅|Yang dites: lo bisa diandelin pas kerjaan lagi nggak enak-enaknya.',
-anti:'🔥 🤔|Diliat: pas ada yang manas-manasin, lo ikut kebakar atau mikir dulu.'}],
+prof:'⏰ 🏅|Yang dites: lu bisa diandelin pas kerjaan lagi nggak enak-enaknya.',
+anti:'🔥 🤔|Diliat: pas ada yang manas-manasin, lu ikut kebakar atau mikir dulu.'}],
 [/kasus latihan/,{
 nas:'🎌 🥊|Waktunya bedain cinta tanah air sama sok paling hebat.',
-int:'💸 ✋|Anggap ada amplop nongol. Refleks lo apa?',
-bela:'🚨 🧑‍🚒|Simulasi alarm: dari kursi lo sendiri, gerak apa dulu?',
-pancasila:'🧑‍⚖️ 🖐️|Lo jadi penengah warga. Pilih sila yang paling kena.',
-uud:'📂 🔨|Lo lagi sidang mini: cari dasar aturannya, jangan main kira-kira.',
+int:'💸 ✋|Anggap ada amplop nongol. Refleks lu apa?',
+bela:'🚨 🧑‍🚒|Simulasi alarm: dari kursi lu sendiri, gerak apa dulu?',
+pancasila:'🧑‍⚖️ 🖐️|Lu jadi penengah warga. Pilih sila yang paling kena.',
+uud:'📂 🔨|Lu lagi sidang mini: cari dasar aturannya, jangan main kira-kira.',
 nkri:'🗺️ ✂️|Ada yang mau “misah jalan”? Cek dulu prinsip mana yang disenggol.',
-bti:'🍢 🫂|Tetangga beda-beda, acaranya satu. Coba lo yang atur.',
-bhs:'🧐 🖊️|Lo jadi editor sehari. Coret yang janggal.'}],
+bti:'🍢 🫂|Tetangga beda-beda, acaranya satu. Coba lu yang atur.',
+bhs:'🧐 🖊️|Lu jadi editor sehari. Coret yang janggal.'}],
 [/strategi/,{
 nas:'🎯 🇮🇩|Cari opsi yang ada aksinya buat bangsa, bukan yang cuma teriak bangga.',
-int:'🔒 🪟|Pilih jalan yang berani lo ceritain terang-terangan.',
-bela:'🧰 🙋|Cocokin peran sama alat di tangan lo. Guru ya ngajar, bukan nyerbu.',
+int:'🔒 🪟|Pilih jalan yang berani lu ceritain terang-terangan.',
+bela:'🧰 🙋|Cocokin peran sama alat di tangan lu. Guru ya ngajar, bukan nyerbu.',
 pancasila:'🔍 ☝️|Temuin dulu masalah intinya, baru tunjuk silanya.',
 uud:'🏷️ 📘|Tandain kata kuncinya, terus cari “rak” babnya.',
 nkri:'🧲 🧩|Kalau bingung, deketin opsi yang nyatuin, jauhin yang mecah.',
@@ -852,7 +852,7 @@ bti:'🌈 🤲|Opsi yang maksa semua seragam, curigain dulu.'}],
 pel:'🚰 🔧|Keran bocor: 3 lapor, 4 tambal, 5 tambal terus cek pipa sebelahnya.',
 jej:'🚣 🎶|Satu perahu: 3 dayung sendiri, 4 nyuruh ngikut, 5 samain irama.',
 sos:'🍽️ 🪑|Makan bareng: 3 nggak ganggu, 4 ambilin piring, 5 pastiin semua dapet kursi.',
-tik:'📱 👵|Nenek bingung HP: 3 lo pake HP sendiri, 4 lo yang pencetin, 5 ajarin sampai bisa.',
+tik:'📱 👵|Nenek bingung HP: 3 lu pake HP sendiri, 4 lu yang pencetin, 5 ajarin sampai bisa.',
 prof:'🍲 🔥|Masakan gosong: 3 masak sesuai resep, 4 diem-diem ngulang, 5 bilang, benerin, jaga apinya.',
 anti:'🧯 🏠|Ada asap: 3 menjauh, 4 teriak panik, 5 cek, padamin, lapor.'}]];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -991,7 +991,7 @@ let busy=0;function run(){busy=0;const root=document.querySelector('#lesson');if
    const e=document.createElement('div');e.className='dwg drz';e.innerHTML=`<svg class="dw" viewBox="0 0 340 402" role="img" aria-label="Analogi drum: ritme rata berarti selisih tetap, lompatan makin besar berarti bertingkat, dua drummer berarti selang-seling">${o}</svg><div class="dwc">Lingkaran = ketukan (suku). Angka merah = jarak antar ketukan (selisih). Dengerin jaraknya, bukan cuma angkanya.</div>`;
    const q=mb.querySelector('.anx');q?q.after(e):mb.append(e);return}
   if(id==='deret'&&/tujuan/.test(t)){const x=[36,103,170,237,304];let g='',n='';['2','5','8','11','?'].forEach((v,i)=>{g+=`<rect x="${x[i]-24}" y="66" width="48" height="42" rx="9" fill="none" stroke="${i<4?'currentColor':'#E5484D'}" stroke-width="2.4"${i<4?'':' stroke-dasharray="5 4"'}/>`;n+=`<text x="${x[i]}" y="96" font-size="26" text-anchor="middle"${i<4?'':' class="rd"'}>${v}</text>`;if(i<4){g+=`<path d="M${x[i]+8} 60q25-26 50 0m-10-4l10 4-1-11" fill="none" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"/>`;n+=`<text x="${x[i]+33}" y="36" font-size="19" text-anchor="middle" class="bl">+3</text>`}});
-   const tx=(y,v,c,z)=>`<text x="170" y="${y}" font-size="${z||19}" text-anchor="middle" class="${c||''}">${v}</text>`,d=document.createElement('div');d.className='dwg drz';d.innerHTML=`<svg class="dw" viewBox="0 0 340 208" role="img" aria-label="Barisan 2, 5, 8, 11 selalu ditambah 3, jadi angka berikutnya 14">${g}${n}${tx(138,'aturannya: selalu tambah 3')}${tx(166,'jadi ? = 11 + 3 = 14','gr',22)}${tx(196,'cari aturannya dulu, baru hitung','rd')}</svg><div class="dwc">Yang dites: lo bisa nemu hubungan antarangka atau nggak. Bisa tambah, kurang, kali, bagi, atau selang-seling.</div>`;mb.prepend(d);return}
+   const tx=(y,v,c,z)=>`<text x="170" y="${y}" font-size="${z||19}" text-anchor="middle" class="${c||''}">${v}</text>`,d=document.createElement('div');d.className='dwg drz';d.innerHTML=`<svg class="dw" viewBox="0 0 340 208" role="img" aria-label="Barisan 2, 5, 8, 11 selalu ditambah 3, jadi angka berikutnya 14">${g}${n}${tx(138,'aturannya: selalu tambah 3')}${tx(166,'jadi ? = 11 + 3 = 14','gr',22)}${tx(196,'cari aturannya dulu, baru hitung','rd')}</svg><div class="dwc">Yang dites: lu bisa nemu hubungan antarangka atau nggak. Bisa tambah, kurang, kali, bagi, atau selang-seling.</div>`;mb.prepend(d);return}
   const sk=SCN(id,t,h===me);if(sk){if(root.querySelector('figure.dd[data-k="'+sk.k+'"]'))return;const g=document.createElement('figure');g.className='dd sk';g.dataset.k=sk.k;g.innerHTML=sk.svg;mb.prepend(g);return}
   /* gambar bubble analogi generik dimatikan: isinya cuma ngulang analogi, nggak njelasin materi */ return;
   const f=document.createElement('figure');f.className='dd';f.dataset.k=h[0];f.innerHTML=draw(h[0],h[1]);mb.prepend(f)})}
@@ -1023,7 +1023,7 @@ n.forEach(function(v,i){var q=v==="?";if(q)o+='<circle cx="'+X(i)+'" cy="80" r="
 note.forEach(function(v,i){o+=tx(10,142+i*20,14,v,i===note.length-1?C[2]:I,"start")});
 var H=150+note.length*20;return'<svg viewBox="0 0 360 '+H+'" role="img" aria-label="'+judul+": "+n.join(", ")+". "+note.join(" ")+'" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto 12px;background:#FFFDF5;border:1px solid #E6DFC8;border-radius:12px">'+o+"</svg>"}
 function rantai(l,k){return l.map(function(v,i){return[i,i+1,v,k||0]})}
-add("Jenis dan hafalan deret","Tabel baca cepat: dari ciri angka ke dugaan pola",tb(["Yang lo lihat","Curigai","Cek pertama"],["Naik pelan dan teratur|Aritmetika atau bertingkat|Kurangkan suku berurutan","Melonjak cepat|Geometri, pangkat, atau faktorial|Bagi suku dengan suku sebelumnya","Naik turun bergantian|Selang-seling atau dua operasi|Loncat satu suku","Suku banyak (8 atau lebih)|Dua atau tiga deret terjalin|Kelompokkan per 2 atau per 3","Dekat 1, 4, 9, 16 atau 1, 8, 27|Kuadrat atau kubik ± k|Kurangi dengan kuadrat terdekat","Pecahan|Pembilang dan penyebut terpisah|Baca atas dan bawah sendiri-sendiri"]));
+add("Jenis dan hafalan deret","Tabel baca cepat: dari ciri angka ke dugaan pola",tb(["Yang lu lihat","Curigai","Cek pertama"],["Naik pelan dan teratur|Aritmetika atau bertingkat|Kurangkan suku berurutan","Melonjak cepat|Geometri, pangkat, atau faktorial|Bagi suku dengan suku sebelumnya","Naik turun bergantian|Selang-seling atau dua operasi|Loncat satu suku","Suku banyak (8 atau lebih)|Dua atau tiga deret terjalin|Kelompokkan per 2 atau per 3","Dekat 1, 4, 9, 16 atau 1, 8, 27|Kuadrat atau kubik ± k|Kurangi dengan kuadrat terdekat","Pecahan|Pembilang dan penyebut terpisah|Baca atas dan bawah sendiri-sendiri"]));
 add("Jenis dan hafalan deret","Tabel hafalan: kuadrat dan kubik yang digeser",tb(["Rumus","Suku-sukunya","Tanda pengenal"],["n² + 2|3, 6, 11, 18, 27, 38|selisih 3, 5, 7, 9","n² − n|0, 2, 6, 12, 20, 30|selisih 2, 4, 6, 8","n² + n + 1|3, 7, 13, 21, 31, 43|selisih 4, 6, 8, 10","n³ + 1|2, 9, 28, 65, 126, 217|satu di atas kubik","n³ − 1|0, 7, 26, 63, 124, 215|satu di bawah kubik","n³ − n|0, 6, 24, 60, 120, 210|habis dibagi 6"]));
 add("Jenis dan hafalan deret","Tabel pola lanjutan",tb(["Pola","Contoh","Lanjutan"],["Selisihnya kuadrat|2, 3, 7, 16, 32|57","Selisihnya dikali 2|5, 7, 11, 19, 35|67","Dua operasi (×2, −2)|3, 6, 4, 8, 6, 12, 10|20","Tiga deret terjalin|2, 10, 30, 4, 20, 27, 6, 30, 24|8","Jumlah tiga suku|1, 1, 2, 4, 7, 13|24","Pengali naik, lalu + 1|4, 5, 11, 34, 137|686","Pecahan|1/2, 3/4, 5/8, 7/16|9/32","Huruf dan angka|A2, C4, E8, G16|I32"]));
 add("Cara mengerjakan","Coret-coretan lanjutan: 6 pola tingkat tinggi",
@@ -1539,7 +1539,7 @@ cr("Cara gampang bedainnya",["Renan = <b>MAU</b> bareng","Bauer = <b>NASIB</b> b
 ["Di grup kantor","Kabar pemicu perpecahan dicek dulu, diluruskan dengan sopan, nggak ikut diteruskan."],
 ["Saat kebijakan diperdebatkan","Jelaskan isi dan dasarnya, jangan ikut kubu."],
 ["Ditempatkan di daerah lain","Belajar kebiasaan setempat, tetap pakai standar layanan yang sama."]])+
-cr("Saringan sebelum klik jawaban",["1. Adil buat semua kelompok?","2. Bikin adem atau nambah panas?","3. Sesuai wewenang dan aturan?"],"Lo itu lem, bukan korek api. Kalau opsinya bikin orang makin berkubu, coret aja, sekeren apa pun bahasanya.")]];
+cr("Saringan sebelum klik jawaban",["1. Adil buat semua kelompok?","2. Bikin adem atau nambah panas?","3. Sesuai wewenang dan aturan?"],"Lu itu lem, bukan korek api. Kalau opsinya bikin orang makin berkubu, coret aja, sekeren apa pun bahasanya.")]];
 MATERI.nas+=S.map(function(s){return"<h4>"+s[0]+"</h4>"+s[1]}).join("");
 if(typeof OUTLINE!=="undefined"&&OUTLINE.nas)OUTLINE.nas.push({g:"Perluasan kisi-kisi 674",i:S.map(function(s){return{t:s[0]}})});
 [["Seorang tokoh berpendapat bahwa warga kepulauan yang berbeda bahasa tetap satu bangsa selama mereka berkehendak hidup bersama. Pendapat ini paling dekat dengan gagasan ....",["Otto Bauer tentang karakter senasib","Ernest Renan tentang kehendak bersatu","Hans Kohn tentang kesetiaan pada negara","Soepomo tentang negara integralistik","Moh. Yamin tentang kesatuan wilayah"],1,"Kuncinya kata berkehendak hidup bersama, itu Renan. Bauer menekankan karakter yang lahir dari nasib yang sama."],
@@ -1586,7 +1586,7 @@ var t=tx(6,26,23,'Saringan 3 lapis','',1,'start')+
 tx(57,176,17,'1. Adil?','',1)+tx(57,196,14,'semua pihak','sm')+
 tx(170,176,17,'2. Adem?','',1)+tx(170,196,14,'bukan panas','sm')+
 tx(278,176,17,'3. Wewenang?','',1)+tx(278,196,14,'sesuai aturan','sm')+
-tx(6,236,23,'Lo itu lem, bukan korek api','gr',1,'start')+
+tx(6,236,23,'Lu itu lem, bukan korek api','gr',1,'start')+
 tx(95,368,18,'LEM = nyatuin','gr',1)+tx(255,368,18,'KOREK = panasin','rd',1)+
 tx(6,402,22,'Opsi bikin berkubu? Coret!','rd',1,'start')+tx(218,446,15,'“Kubu sebelah salah semua!”','',0)+
 tx(170,500,18,'Sekeren apa pun bahasanya: coret','gr',1);
@@ -2315,7 +2315,7 @@ var CX=[44,156,268],FY=[124,256,388],g=ul(250),t=tx(6,26,23,'Sembilan nilai anti
 NI.forEach(function(n,i){var x=CX[i%3],f=FY[(i/3)|0],l=(i+1)+'. '+n[0];g+=n[2](x,f);t+=tx(x+14,f+22,l.length>15?14:17,l,'gr',1)+tx(x+14,f+39,14,n[1])});
 t+=tx(170,450,18,'satu tiang goyah = atap miring','rd',1);
 var d1=wrap('twk7-int1',462,'Sembilan stikmen nilai antikorupsi KPK: jujur, peduli, mandiri, disiplin, tanggung jawab, kerja keras, sederhana, berani, adil',g,t,
-'<b>Jujur, Peduli, Mandiri, Disiplin, Tanggung jawab, Kerja keras, Sederhana, Berani, Adil.</b> Soal biasanya memberi contoh perilaku, lo tinggal cocokkan ke nilainya.');
+'<b>Jujur, Peduli, Mandiri, Disiplin, Tanggung jawab, Kerja keras, Sederhana, Berani, Adil.</b> Soal biasanya memberi contoh perilaku, lu tinggal cocokkan ke nilainya.');
 
 /* 2: int - tujuh kelompok korupsi */
 var K7=['Kerugian keuangan negara','Suap-menyuap','Penggelapan dalam jabatan','Pemerasan','Perbuatan curang','Benturan kepentingan pengadaan','Gratifikasi'],HX=[80,115,150,185,220,255,290];

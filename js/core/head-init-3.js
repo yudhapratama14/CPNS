@@ -36,10 +36,10 @@ function rapih(ov){
   var isi=ov.querySelector("#kp-isi");if(!isi||isi.querySelector(".kp-claim"))return;
   var pc=isi.querySelector(".kp-pdfcek");if(!pc)return;
   var pro=isi.querySelector(".kp-pdfpromo"),hero=isi.querySelector(".kp-hero p");
-  if(hero)hero.textContent="Materi dan soal gratis. Kalau kepake, traktir kopi biar gue terus nambah soal baru.";
+  if(hero)hero.textContent="Materi dan soal gratis. Kalau kepake, traktir kopi biar gw terus nambah soal baru.";
   if(pro&&!isi.querySelector(".kp-nom3")){
     var t=document.createElement("div");t.className="kp-nom3";
-    t.innerHTML='<span class="kt-h">Nominal bebas, nama lo tetap tampil di daftar</span><div class="kt-r"><i>Rp20rb = PDF TKP</i><i>Rp25rb = TKP + TIU</i><i style="grid-column:1/-1">Rp30rb = TKP + TIU + TWK</i><i class="kt-lead" style="grid-column:1/-1"><span class="kl-top"><span class="kl-cr">♛</span><b class="kl-pr">Rp50rb</b></span><span class="kl-in">= TKP + TIU + TWK</span><span class="kl-tag">+ Gelar The Leader</span></i></div>';
+    t.innerHTML='<span class="kt-h">Nominal bebas, nama lu tetap tampil di daftar</span><div class="kt-r"><i>Rp20rb = PDF TKP</i><i>Rp25rb = TKP + TIU</i><i style="grid-column:1/-1">Rp30rb = TKP + TIU + TWK</i><i class="kt-lead" style="grid-column:1/-1"><span class="kl-top"><span class="kl-cr">♛</span><b class="kl-pr">Rp50rb</b></span><span class="kl-in">= TKP + TIU + TWK</span><span class="kl-tag">+ Gelar The Leader</span></i></div>';
     pro.insertAdjacentElement("beforebegin",t)}
   var d=document.createElement("details");d.className="kp-claim";
   var sdh=false;try{sdh=localStorage.getItem("kopi-done")==="1"||!!localStorage.getItem("kopi-kode")}catch(_){}
@@ -62,7 +62,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 /* === script#13 #kx-js === */
 (function(){
-var M=['Hihi, geli! 😆','Eh eh, jangan dicolek terus 😳','Mmm, wangi kopi~ ☕','Lo baik banget, makasih ya 🥹','Gue haus nih... traktir kopi dong? ☕'],
+var M=['Hihi, geli! 😆','Eh eh, jangan dicolek terus 😳','Mmm, wangi kopi~ ☕','Lu baik banget, makasih ya 🥹','Gw haus nih... traktir kopi dong? ☕'],
 F=['♥','✨','☕','♥'],MO={w:'M22.1 33.3a1.4 1.9 0 1 0 2.8 0a1.4 1.9 0 1 0-2.8 0z',l:'M19.4 33q4.1 6.6 8.2 0z'},
 n=0,tm,tn,raf,closed=false,look={x:0,y:0};
 function ss(){return [].slice.call(document.querySelectorAll('.kopi-ic svg'))}

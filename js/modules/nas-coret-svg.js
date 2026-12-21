@@ -104,7 +104,7 @@ tx(169,186,21,'1928','',1)+tx(169,207,15,'1 tanah air,')+tx(169,225,15,'1 bahasa
 tx(279,162,21,'1945','',1)+tx(279,185,15,'berani')+tx(279,203,15,'merdeka')+
 tx(6,276,23,'Kerja bakti = nasionalisme','gr',1,'start')+
 tx(170,444,18,'rumah beda, got dibersihkan bareng','',1)+
-tx(6,476,23,'Chauvinisme','rd',1,'start')+tx(161,508,18,'“Kampung lo jelek!”','rd',1)+
+tx(6,476,23,'Chauvinisme','rd',1,'start')+tx(161,508,18,'“Kampung lu jelek!”','rd',1)+
 tx(170,598,20,'Di soal: menyatukan atau memecah?','',1)+tx(100,621,19,'satu = ✓','gr',1)+tx(240,621,19,'pecah = ✗','rd',1);
 var d2=wrap('nas-d2',632,'Stikmen menaiki tangga sejarah 1908, 1928, 1945, kerja bakti membersihkan got, dan contoh chauvinisme menghina kampung sebelah',g,t,
 'Nasionalisme itu bukan sekadar bangga, tapi mau <b>mendahulukan kepentingan bangsa</b>. Kalau sampai merendahkan yang lain, itu chauvinisme.');
@@ -212,7 +212,7 @@ t=tx(6,26,23,'Lima sisi integritas','',1,'start')+tx(170,306,19,'ASN','',1)+
 tx(170,134,17,'Kejujuran','gr',1)+tx(285,234,16,'Tanggung','gr',1)+tx(285,251,16,'jawab','gr',1)+tx(265,390,17,'Konsistensi','gr',1)+
 tx(72,390,17,'Keteguhan moral','gr',1)+tx(58,234,16,'Komitmen','gr',1)+tx(58,251,16,'bangsa/negara','gr',1);
 var d8=wrap('int-d8',398,'Stikmen ASN dikelilingi lima sisi integritas: kejujuran, tanggung jawab, konsistensi, keteguhan moral, komitmen pada bangsa dan negara',g,t,
-'Kembalikan yang bukan hak, pikul tugas lo, langkah tetap sama, tahan godaan, setia pada negara.');
+'Kembalikan yang bukan hak, pikul tugas lu, langkah tetap sama, tahan godaan, setia pada negara.');
 
 /* 9: satu bangunan lima tiang */
 var X=[40,105,170,235,300],K5=['jujur','tanggung','konsisten','moral','bangsa'];

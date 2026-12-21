@@ -421,7 +421,7 @@ function copyImage(){
 }
 function download(){
   if(!state.blob){say("Gambar belum siap, tunggu sebentar.");return}
-  var a=document.createElement("a");a.href=state.blobUrl;a.download="saku-cpns-bagikan.png";document.body.appendChild(a);a.click();a.remove();say("Gambar diunduh. Lampirkan di postingan lo.");
+  var a=document.createElement("a");a.href=state.blobUrl;a.download="saku-cpns-bagikan.png";document.body.appendChild(a);a.click();a.remove();say("Gambar diunduh. Lampirkan di postingan lu.");
 }
 
 /* ---------- tampilan thread ---------- */
@@ -435,7 +435,7 @@ function drawThread(){
 function setView(v){
   state.view=v;box.setAttribute("data-view",v);
   var t=$("#shxT",box);t.textContent=v==="thread"?"Thread di X":"Bagikan Saku CPNS";
-  var s=$("[data-sub]",box);s.textContent=v==="thread"?"Edit dulu kalau perlu. Mulai dari tweet pertama, lalu tambahkan sisanya lewat tombol + di X.":"Ajak teman lo belajar bareng lewat link.";
+  var s=$("[data-sub]",box);s.textContent=v==="thread"?"Edit dulu kalau perlu. Mulai dari tweet pertama, lalu tambahkan sisanya lewat tombol + di X.":"Ajak teman lu belajar bareng lewat link.";
   if(v==="thread"){drawThread();syncLinks();$("[data-back]",box).focus()}
   else $("[data-close]",box).focus();
 }
@@ -449,7 +449,7 @@ function build(){
    '<button type="button" class="shx-x" data-close aria-label="Tutup">'+svg("xx")+'</button>'+
    '<button type="button" class="shx-back" data-back aria-label="Kembali">'+svg("bk")+'<span>Kembali</span></button>'+
    '<h2 id="shxT" class="shx-t">Bagikan Saku CPNS</h2>'+
-   '<p class="shx-sub" data-sub>Ajak teman lo belajar bareng lewat link.</p>'+
+   '<p class="shx-sub" data-sub>Ajak teman lu belajar bareng lewat link.</p>'+
    '<div class="shx-pane shx-main">'+
     '<div class="shx-pv"><div class="shx-skel" aria-hidden="true"></div><img alt="Pratinjau gambar bagikan Saku CPNS" width="1080" height="1350" data-img>'+
      '<button type="button" class="shx-re" data-re>'+svg("rf")+'<span>Ganti materi</span></button></div>'+

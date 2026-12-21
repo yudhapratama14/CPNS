@@ -215,18 +215,18 @@ function missions(){var n=todayN(),g=goalQ(),st=ls("skd-streak")||{},pl=plan(),p
   else M.push({t:"Buat rencana belajar",s:"Atur tanggal ujian di tab Rencana",ok:!!pl,e:pl?"Aktif":"Belum"});
   M.push({t:"Satu sesi fokus 25 menit",s:"Pakai timer di tab Rencana",ok:pm.n>=1,e:pm.n+" sesi"});return M}
 function missionCard(){var M=missions(),d=M.filter(function(m){return m.ok}).length;
-  return'<section class="pg4-c"><div class="pg4-h"><h3>Misi hari ini</h3><span class="pg4-chip">'+d+' dari '+M.length+'</span></div><p class="pg4-sub">'+(d===M.length?"Semua misi tuntas. Mantap, istirahat yang cukup ya.":"Selesaikan semuanya untuk menjaga ritme belajar lo.")+'</p><div class="pg4-ms">'
+  return'<section class="pg4-c"><div class="pg4-h"><h3>Misi hari ini</h3><span class="pg4-chip">'+d+' dari '+M.length+'</span></div><p class="pg4-sub">'+(d===M.length?"Semua misi tuntas. Mantap, istirahat yang cukup ya.":"Selesaikan semuanya untuk menjaga ritme belajar lu.")+'</p><div class="pg4-ms">'
    +M.map(function(m){return'<div class="pg4-m'+(m.ok?" ok":"")+'"><span class="k" aria-hidden="true">✓</span><div><b>'+esc(m.t)+'</b><small>'+esc(m.s)+'</small></div><em>'+esc(m.e)+'</em></div>'}).join("")+'</div></section>'}
 
 /* ---- insight otomatis ---- */
 function insightCard(){var L=log(),a=ls("skd-actlog")||{},T=tgt(),I=[],t0=new Date();
   var wd=[0,0,0,0,0,0,0],wc=[0,0,0,0,0,0,0];Object.keys(a).forEach(function(k){var d=new Date(k+"T12:00:00");if(!isNaN(d)&&a[k]>0){wd[d.getDay()]+=+a[k];wc[d.getDay()]++}});
   var NM=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],act14=0,q14=0;for(var i=0;i<14;i++){var x=new Date(t0);x.setDate(t0.getDate()-i);var v=+a[ymd(x)]||0;if(v>0){act14++;q14+=v}}
-  I.push(["📅","Lo aktif <b>"+act14+" dari 14 hari</b> terakhir"+(act14?", rata-rata <b>"+Math.round(q14/act14)+" soal</b> per hari aktif.":". Mulai dengan 10 soal hari ini.")]);
-  var bi=-1,bv=0;wd.forEach(function(v,k){var av=wc[k]?v/wc[k]:0;if(av>bv){bv=av;bi=k}});if(bi>=0&&Object.keys(a).length>=5)I.push(["⏰","Hari paling produktif lo <b>"+NM[bi]+"</b> (rata-rata "+Math.round(bv)+" soal)."]);
+  I.push(["📅","Lu aktif <b>"+act14+" dari 14 hari</b> terakhir"+(act14?", rata-rata <b>"+Math.round(q14/act14)+" soal</b> per hari aktif.":". Mulai dengan 10 soal hari ini.")]);
+  var bi=-1,bv=0;wd.forEach(function(v,k){var av=wc[k]?v/wc[k]:0;if(av>bv){bv=av;bi=k}});if(bi>=0&&Object.keys(a).length>=5)I.push(["⏰","Hari paling produktif lu <b>"+NM[bi]+"</b> (rata-rata "+Math.round(bv)+" soal)."]);
   if(L.length>=2){var d=tot(L[L.length-1])-tot(L[L.length-2]);I.push([d>=0?"📈":"📉","Tryout terakhir "+(d>=0?"naik <b>+":"turun <b>")+d+" poin</b> dari sebelumnya."])}
   if(L.length){var last=L[L.length-1],w=null;GK.forEach(function(g){var r=sc(last,g)/T[g];if(!w||r<w.r)w={g:g,r:r,gap:T[g]-sc(last,g)}});
-    if(w)I.push(["🎯",w.gap>0?"Selisih terbesar ke target ada di <b>"+GN[w.g]+"</b>, kurang <b>"+w.gap+" poin</b>.":"Semua subtes sudah mencapai target. Naikkan target lo."])}
+    if(w)I.push(["🎯",w.gap>0?"Selisih terbesar ke target ada di <b>"+GN[w.g]+"</b>, kurang <b>"+w.gap+" poin</b>.":"Semua subtes sudah mencapai target. Naikkan target lu."])}
   else I.push(["📝","Belum ada tryout lengkap. Kerjakan satu untuk membuka analisis skor."]);
   return'<section class="pg4-c"><div class="pg4-h"><h3>Insight buat lo</h3><span class="pg4-chip">otomatis</span></div><div class="pg4-ins">'+I.map(function(x){return'<div class="pg4-in"><span aria-hidden="true">'+x[0]+'</span><p>'+x[1]+'</p></div>'}).join("")+'</div></section>'}
 
@@ -235,7 +235,7 @@ var SC=null;
 function scInit(){var L=log(),T=tgt();SC={};GK.forEach(function(g){SC[g]=L.length?sc(L[L.length-1],g):T[g]})}
 function scRes(){var pf=prof(),h="",all=true,sum=0;
   GK.forEach(function(g){var v=SC[g],th=pf.t[g];sum+=v;if(!th){h+='<div class="pg4-r"><span>'+GN[g]+' · '+v+'</span><i class="mid">tanpa ambang</i></div>';return}
-    var gp=v-th,c=gp<0?"lo":gp<=Math.round(FULL[g]*.05)?"mid":"ok";if(gp<0)all=false;
+    var gp=v-th,c=gp<0?"lu":gp<=Math.round(FULL[g]*.05)?"mid":"ok";if(gp<0)all=false;
     h+='<div class="pg4-r"><span>'+GN[g]+' · '+v+' <small style="color:var(--ink-soft)">/ ambang '+th+'</small></span><i class="'+c+'">'+(gp<0?"Kurang "+(-gp):gp<=Math.round(FULL[g]*.05)?"Tipis +"+gp:"Aman +"+gp)+'</i></div>'});
   if(pf.cum){var cg=sum-pf.cum;if(cg<0)all=false;h+='<div class="pg4-r"><span>Total · '+sum+' <small style="color:var(--ink-soft)">/ '+pf.cum+'</small></span><i class="'+(cg<0?"lo":"ok")+'">'+(cg<0?"Kurang "+(-cg):"Aman +"+cg)+'</i></div>'}
   return h+'<div class="pg4-tot"><b>'+sum+'</b><span>'+(all?"Skenario ini melewati ambang":"Skenario ini belum melewati ambang")+' · dari 550</span></div>'}
@@ -258,7 +258,7 @@ function tmTxt(){return p2(Math.floor(PM.left/60))+":"+p2(PM.left%60)}
 function ringOff(){var C=2*Math.PI*78;return(C*(1-(PM.left/dur()))).toFixed(1)}
 function focusCard(){var k=daysLeft(),pm=pomo(),C=(2*Math.PI*78).toFixed(1);
   var cd=k==null?'<div class="pg4-cd"><b>–</b><div><strong>Countdown ujian</strong><small>Atur tanggal ujian di bagian rencana belajar</small></div></div>'
-   :'<div class="pg4-cd"><b>H-'+k+'</b><div><strong>menuju hari ujian</strong><small>'+(k>60?"Waktu masih lega. Bangun fondasi materi.":k>14?"Fase latihan intensif dan tryout rutin.":k>0?"Fase akhir. Fokus ulang titik lemah.":"Hari ini ujian lo. Percaya pada persiapan lo!")+'</small></div></div>';
+   :'<div class="pg4-cd"><b>H-'+k+'</b><div><strong>menuju hari ujian</strong><small>'+(k>60?"Waktu masih lega. Bangun fondasi materi.":k>14?"Fase latihan intensif dan tryout rutin.":k>0?"Fase akhir. Fokus ulang titik lemah.":"Hari ini ujian lu. Percaya pada persiapan lu!")+'</small></div></div>';
   return'<section class="pg4-c"><div class="pg4-h"><h3>Mode fokus</h3><span class="pg4-chip">'+pm.n+' sesi · '+pm.m+' menit hari ini</span></div>'+cd
    +'<div class="pg4-tm" style="--tc:'+(PM.mode==="f"?"#35A7A9":"#D9892A")+'"><div class="pg4-ring"><svg viewBox="0 0 176 176" aria-hidden="true"><circle class="t" cx="88" cy="88" r="78"/><circle class="v" id="pg4rv" cx="88" cy="88" r="78" stroke-dasharray="'+C+'" stroke-dashoffset="'+ringOff()+'"/></svg><div><b id="pg4t" role="timer">'+tmTxt()+'</b><small>'+(PM.mode==="f"?"Fokus":"Istirahat")+'</small></div></div></div>'
    +'<div class="pg4-row"><button type="button" class="pg4-b pri" data-pg4="'+(PM.run?"pause":"start")+'">'+(PM.run?"Jeda":"Mulai")+'</button><button type="button" class="pg4-b" data-pg4="reset">Ulang</button><button type="button" class="pg4-b'+(PM.cfg===25?" on":"")+'" data-pg4="c25">25 / 5</button><button type="button" class="pg4-b'+(PM.cfg===45?" on":"")+'" data-pg4="c45">45 / 10</button></div>'
