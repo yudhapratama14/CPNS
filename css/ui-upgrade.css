@@ -1,120 +1,365 @@
 /* ==========================================================================
-   Saku CPNS — Unified UI/UX Upgrade Layer (Light & Dark Mode)
-   Aesthetic: Crisp Editorial Cards · Korpri Navy (#102C52) · Warm Amber (#F5A623)
+   Saku CPNS — Modern 2026 UI/UX Design System (Light & Dark Mode)
+   Trends: Soft Bento Surfaces · Frosted Glass Sidebar & Dock · Luminous Borders
+           Tactile Micro-Springs · Korpri Navy (#102C52) · Warm Amber (#F5A623)
    ========================================================================== */
 
 :root {
-  --ui-radius-lg: 22px;
-  --ui-radius-md: 16px;
-  --ui-radius-sm: 12px;
+  --ui-radius-xl: 24px;
+  --ui-radius-lg: 20px;
+  --ui-radius-md: 15px;
+  --ui-radius-sm: 11px;
   --ui-radius-pill: 999px;
   --ui-navy: #102C52;
-  --ui-navy-hover: #173B6D;
+  --ui-navy-2: #1B4278;
   --ui-amber: #F5A623;
-  --ui-border-soft: rgba(16, 44, 82, 0.09);
-  --ui-shadow-card: 0 2px 6px rgba(16, 24, 40, 0.04), 0 10px 26px rgba(16, 24, 40, 0.05);
-  --ui-shadow-lift: 0 6px 16px rgba(16, 44, 82, 0.09), 0 16px 32px rgba(16, 24, 40, 0.07);
-  --ui-shadow-btn: 0 4px 12px rgba(16, 44, 82, 0.22);
+  --ui-amber-soft: rgba(245, 166, 35, 0.14);
+  --ui-glass: rgba(255, 255, 255, 0.82);
+  --ui-glass-strong: rgba(255, 255, 255, 0.92);
+  --ui-border-soft: rgba(16, 44, 82, 0.085);
+  --ui-border-strong: rgba(16, 44, 82, 0.15);
+  --ui-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ui-shadow-xs: 0 1px 3px rgba(16, 24, 40, 0.04);
+  --ui-shadow-card: 0 2px 6px rgba(16, 24, 40, 0.035), 0 12px 28px -6px rgba(16, 44, 82, 0.065);
+  --ui-shadow-lift: 0 8px 20px -4px rgba(16, 44, 82, 0.11), 0 18px 36px -10px rgba(16, 24, 40, 0.09);
+  --ui-shadow-btn: 0 4px 14px -2px rgba(16, 44, 82, 0.28);
   --ui-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html[data-theme=dark] {
   --ui-navy: #3B82FF;
-  --ui-navy-hover: #5897FF;
+  --ui-navy-2: #2563EB;
   --ui-amber: #FFC21A;
-  --ui-border-soft: rgba(148, 163, 184, 0.16);
-  --ui-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.22);
-  --ui-shadow-lift: 0 8px 22px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(92, 240, 255, 0.14);
-  --ui-shadow-btn: 0 6px 16px rgba(59, 130, 255, 0.32);
+  --ui-amber-soft: rgba(255, 194, 26, 0.14);
+  --ui-glass: rgba(13, 19, 34, 0.8);
+  --ui-glass-strong: rgba(13, 19, 34, 0.92);
+  --ui-border-soft: rgba(148, 163, 184, 0.14);
+  --ui-border-strong: rgba(148, 163, 184, 0.24);
+  --ui-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ui-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --ui-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32), 0 14px 32px -6px rgba(0, 0, 0, 0.35);
+  --ui-shadow-lift: 0 10px 26px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(92, 240, 255, 0.18);
+  --ui-shadow-btn: 0 6px 18px -2px rgba(59, 130, 255, 0.38);
 }
 
-/* Smooth scrolling & crisp text rendering */
+/* --- Modern Ambient Canvas & Crisp Typography --- */
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Accessible focus rings everywhere */
+body {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 20% -5%, rgba(53, 167, 169, 0.075), transparent 60%),
+    radial-gradient(ellipse 65% 40% at 88% 0%, rgba(245, 166, 35, 0.085), transparent 55%) !important;
+  background-attachment: fixed;
+}
+
+html[data-theme=dark] body {
+  background-image:
+    radial-gradient(ellipse 80% 45% at 18% -5%, rgba(59, 130, 255, 0.13), transparent 60%),
+    radial-gradient(ellipse 65% 40% at 88% 0%, rgba(139, 92, 246, 0.11), transparent 55%) !important;
+}
+
+/* Accessible focus rings */
 :is(button, a, input, select, textarea, [tabindex]):focus-visible {
   outline: 2.5px solid var(--ui-amber) !important;
   outline-offset: 2px !important;
 }
 
-/* --- Top Reading Progress Bar (shown only inside #lesson) --- */
-#uiReadBar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3.5px;
-  width: 0%;
-  z-index: 999;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--ui-navy) 0%, var(--ui-amber) 100%);
-  border-radius: 0 999px 999px 0;
-  opacity: 0;
-  transition: opacity 0.25s ease, width 0.08s linear;
-}
-#uiReadBar.is-on {
-  opacity: 1;
-}
-
-/* --- Elevated Cards & Surfaces --- */
-.lc,
-.card,
-.live-card,
-.lt-res,
-.endcard,
-.home-mascot .mk-bubble,
-.sr-box {
-  border-radius: var(--ui-radius-lg) !important;
+/* ==========================================================================
+   1. MODERN SIDEBAR (Desktop) & FLOATING GLASS DOCK (Mobile)
+   ========================================================================== */
+#nav {
+  background: var(--ui-glass) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
   border-color: var(--ui-border-soft) !important;
-  box-shadow: var(--ui-shadow-card) !important;
-  transition: transform 0.22s var(--ui-ease), box-shadow 0.22s var(--ui-ease), border-color 0.2s ease;
 }
 
-/* Subtle hover lift on interactive tiles & cards */
-#tiles > *,
-.tile,
-.grp-card,
-.card.clickable {
-  border-radius: var(--ui-radius-md) !important;
-  transition: transform 0.22s var(--ui-ease), box-shadow 0.22s var(--ui-ease), border-color 0.2s ease;
-}
-@media (hover: hover) {
-  #tiles > *:hover,
-  .tile:hover {
+/* Desktop Sidebar Polish */
+@media (min-width: 901px) {
+  #nav {
+    box-shadow: 1px 0 0 var(--ui-border-soft), 8px 0 32px -12px rgba(16, 44, 82, 0.08) !important;
+  }
+
+  #nav .brand {
+    padding-bottom: 14px !important;
+    margin-bottom: 10px !important;
+    border-bottom: 1px dashed var(--ui-border-strong);
+  }
+
+  #nav .brand-txt b {
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+
+  #nav .brand-txt small {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 2px 8px;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-amber-soft);
+    color: var(--ui-navy);
+    font-weight: 700;
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+  }
+  html[data-theme=dark] #nav .brand-txt small {
+    color: var(--ui-amber);
+  }
+
+  #nav .nav-list {
+    gap: 5px !important;
+  }
+
+  #nav .nav-btn {
+    border-radius: 14px !important;
+    padding: 11px 14px !important;
+    font-weight: 650 !important;
+    border: 1px solid transparent !important;
+    position: relative;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s var(--ui-ease), box-shadow 0.22s var(--ui-ease), border-color 0.2s ease !important;
+  }
+
+  #nav .nav-btn svg {
+    transition: transform 0.2s var(--ui-ease);
+  }
+
+  #nav .nav-btn:hover:not(.is-active) {
+    background: rgba(16, 44, 82, 0.055) !important;
+    border-color: var(--ui-border-soft) !important;
+    transform: translateX(3px);
+  }
+  #nav .nav-btn:hover:not(.is-active) svg {
+    transform: scale(1.08);
+  }
+  html[data-theme=dark] #nav .nav-btn:hover:not(.is-active) {
+    background: rgba(148, 163, 184, 0.1) !important;
+  }
+
+  #nav .nav-btn.is-active {
+    background: linear-gradient(135deg, var(--ui-navy) 0%, var(--ui-navy-2) 100%) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    box-shadow: var(--ui-shadow-btn), var(--ui-inner-glow) !important;
+  }
+  #nav .nav-btn.is-active svg {
+    stroke: #fff !important;
+    color: #fff !important;
+  }
+  #nav .nav-btn.is-active::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 22px;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-amber);
+  }
+
+  /* Subtle warm accent for Traktir Kopi item */
+  #nav .nav-btn.nav-kopi:not(.is-active) {
+    background: linear-gradient(135deg, rgba(245, 166, 35, 0.11), rgba(245, 166, 35, 0.04)) !important;
+    border-color: rgba(245, 166, 35, 0.24) !important;
+  }
+  #nav .nav-btn.nav-kopi:hover:not(.is-active) {
+    background: linear-gradient(135deg, rgba(245, 166, 35, 0.2), rgba(245, 166, 35, 0.08)) !important;
+  }
+
+  /* Modern Bento Motivation Card inside Sidebar */
+  #nav .nav-moti {
+    border-radius: var(--ui-radius-md) !important;
+    padding: 13px 14px !important;
+    background: linear-gradient(145deg, #FFFDF7 0%, #FFF4D9 100%) !important;
+    border: 1px solid rgba(245, 166, 35, 0.28) !important;
+    box-shadow: var(--ui-shadow-xs), var(--ui-inner-glow) !important;
+    line-height: 1.5 !important;
+  }
+  html[data-theme=dark] #nav .nav-moti {
+    background: linear-gradient(145deg, rgba(255, 194, 26, 0.1), rgba(13, 19, 34, 0.7)) !important;
+    border-color: rgba(255, 194, 26, 0.22) !important;
+  }
+  #nav .nav-moti b {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #B45309;
+    margin-bottom: 4px;
+  }
+  html[data-theme=dark] #nav .nav-moti b {
+    color: var(--ui-amber);
+  }
+
+  /* Modern Squircle Social Buttons */
+  #nav .nav-me {
+    gap: 8px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid var(--ui-border-soft);
+  }
+  #nav .nav-me a {
+    border-radius: 12px !important;
+    border: 1px solid var(--ui-border-soft) !important;
+    background: var(--ui-glass-strong) !important;
+    transition: transform 0.18s var(--ui-ease), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease !important;
+  }
+  #nav .nav-me a:hover {
     transform: translateY(-2px);
-    box-shadow: var(--ui-shadow-lift) !important;
+    background: var(--ui-navy) !important;
+    color: #fff !important;
+    border-color: var(--ui-navy) !important;
+    box-shadow: 0 4px 12px rgba(16, 44, 82, 0.22);
   }
 }
 
-/* --- Tactile Pill Buttons --- */
+/* Mobile Floating Glass Bottom Dock */
+@media (max-width: 900px) {
+  #nav {
+    box-shadow: 0 -4px 24px rgba(16, 24, 40, 0.09) !important;
+    border-top: 1px solid var(--ui-border-soft) !important;
+  }
+  #nav .nav-btn {
+    border-radius: 14px !important;
+    transition: background-color 0.18s ease, transform 0.15s var(--ui-ease), color 0.18s ease !important;
+  }
+  #nav .nav-btn:active {
+    transform: scale(0.93);
+  }
+  #nav .nav-btn.is-active {
+    background: rgba(16, 44, 82, 0.09) !important;
+  }
+  html[data-theme=dark] #nav .nav-btn.is-active {
+    background: rgba(59, 130, 255, 0.18) !important;
+  }
+}
+
+/* ==========================================================================
+   2. HERO, BENTO TILES & LEARNING CARDS
+   ========================================================================== */
+.hero-clock {
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--ui-radius-pill) !important;
+  border: 1px solid var(--ui-border-soft) !important;
+  background: var(--ui-glass-strong) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--ui-shadow-xs) !important;
+}
+
+.hello {
+  letter-spacing: -0.025em !important;
+}
+
+.live-card {
+  border-radius: var(--ui-radius-pill) !important;
+  background: var(--ui-glass-strong) !important;
+  border: 1px solid var(--ui-border-soft) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--ui-shadow-xs) !important;
+}
+
+@keyframes uiPulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+.lv-dot {
+  animation: uiPulseDot 2.2s infinite;
+}
+
+.hero-chips span {
+  border-radius: var(--ui-radius-pill) !important;
+  border: 1px solid var(--ui-border-soft) !important;
+  background: var(--ui-glass-strong) !important;
+  box-shadow: var(--ui-shadow-xs) !important;
+  transition: transform 0.18s var(--ui-ease), box-shadow 0.18s ease;
+}
+@media (hover: hover) {
+  .hero-chips span:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--ui-shadow-card) !important;
+  }
+}
+
+.upd-badge {
+  border-radius: var(--ui-radius-md) !important;
+  border: 1px solid var(--ui-border-soft) !important;
+  box-shadow: var(--ui-shadow-xs), var(--ui-inner-glow) !important;
+}
+
+/* Elevated Bento Cards & Surfaces */
+.lc,
+.card,
+.lt-res,
+.endcard,
+.home-mascot .mk-bubble,
+.lcard,
+.sr-box,
+.kp-box,
+.pd-box {
+  border-radius: var(--ui-radius-lg) !important;
+  border-color: var(--ui-border-soft) !important;
+  box-shadow: var(--ui-shadow-card), var(--ui-inner-glow) !important;
+  transition: transform 0.22s var(--ui-ease), box-shadow 0.22s var(--ui-ease), border-color 0.2s ease;
+}
+
+#tiles > *,
+.tile,
+.lcard {
+  border-radius: var(--ui-radius-md) !important;
+  transition: transform 0.22s var(--ui-ease), box-shadow 0.22s var(--ui-ease), border-color 0.2s ease !important;
+}
+@media (hover: hover) {
+  #tiles > *:hover,
+  .tile:hover,
+  .lcard:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--ui-shadow-lift) !important;
+    border-color: var(--ui-border-strong) !important;
+  }
+}
+#tiles > *:active,
+.lcard:active {
+  transform: scale(0.985);
+}
+
+/* ==========================================================================
+   3. TACTILE PILL BUTTONS, TABS, CHIPS & FAB
+   ========================================================================== */
 .btn,
-.cta-latih {
+.cta-latih,
+#fab {
   border-radius: var(--ui-radius-pill) !important;
   font-weight: 700 !important;
   letter-spacing: 0.01em;
   transition: transform 0.16s var(--ui-ease), box-shadow 0.2s var(--ui-ease), background-color 0.18s ease, border-color 0.18s ease !important;
 }
-.btn:not(.ec-sec):not(.ghost):not(.sec) {
-  box-shadow: var(--ui-shadow-btn);
+.btn:not(.ec-sec):not(.ghost):not(.sec),
+#fab {
+  box-shadow: var(--ui-shadow-btn) !important;
 }
 @media (hover: hover) {
-  .btn:hover:not(:disabled) {
-    transform: translateY(-1px);
+  .btn:hover:not(:disabled),
+  #fab:hover {
+    transform: translateY(-1.5px);
   }
 }
-.btn:active:not(:disabled) {
-  transform: scale(0.97) !important;
+.btn:active:not(:disabled),
+#fab:active {
+  transform: scale(0.965) !important;
 }
 
-/* --- Tabs, Segmented Controls & Filter Chips --- */
 .tabs2,
 .seg {
   border-radius: var(--ui-radius-pill) !important;
   padding: 4px !important;
   border: 1px solid var(--ui-border-soft) !important;
+  background: var(--ui-glass-strong) !important;
+  box-shadow: var(--ui-shadow-xs) !important;
 }
 .tabs2 button,
 .seg button,
@@ -125,7 +370,7 @@ html {
 }
 .tabs2 button.is-active,
 .seg button.is-active {
-  box-shadow: 0 2px 8px rgba(16, 44, 82, 0.16) !important;
+  box-shadow: 0 3px 10px rgba(16, 44, 82, 0.18) !important;
 }
 .qf button:active,
 .tabs2 button:active,
@@ -133,26 +378,28 @@ html {
   transform: scale(0.96);
 }
 
-/* --- Quiz & Tryout Option Cards (.opt) --- */
+/* ==========================================================================
+   4. QUIZ, TRYOUT OPTIONS, PROGRESS DOTS & READING COMFORT
+   ========================================================================== */
 .qz .opt,
 #ar .opt {
   border-radius: var(--ui-radius-md) !important;
   border-width: 1.5px !important;
   padding: 13px 15px !important;
-  line-height: 1.55 !important;
+  line-height: 1.58 !important;
   transition: transform 0.16s var(--ui-ease), border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 @media (hover: hover) {
   .qz .opt:hover:not(:disabled),
   #ar .opt:hover:not(:disabled) {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(16, 44, 82, 0.08);
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 16px -4px rgba(16, 44, 82, 0.1);
     border-color: var(--ui-navy) !important;
   }
 }
 .qz .opt:active:not(:disabled),
 #ar .opt:active:not(:disabled) {
-  transform: scale(0.988);
+  transform: scale(0.986);
 }
 .qz .opt .ol,
 #ar .opt .ol {
@@ -162,14 +409,14 @@ html {
 }
 .qz .opt.sel,
 #ar .opt.sel {
-  box-shadow: 0 0 0 2.5px rgba(16, 44, 82, 0.18) !important;
+  box-shadow: 0 0 0 2.5px rgba(16, 44, 82, 0.2) !important;
 }
 html[data-theme=dark] .qz .opt.sel,
 html[data-theme=dark] #ar .opt.sel {
-  box-shadow: 0 0 0 2.5px rgba(59, 130, 255, 0.35) !important;
+  box-shadow: 0 0 0 2.5px rgba(59, 130, 255, 0.38) !important;
 }
 
-/* --- Progress Dots (.lt-dots) inspired by Mascot Bubble Amber Pill --- */
+/* Progress Dots (.lt-dots) — Mascot Amber Pill Style */
 .lt-dots {
   gap: 6px !important;
   padding: 6px 2px !important;
@@ -178,42 +425,54 @@ html[data-theme=dark] #ar .opt.sel {
   height: 9px !important;
   min-width: 9px !important;
   border-radius: var(--ui-radius-pill) !important;
-  transition: width 0.22s var(--ui-ease), transform 0.18s var(--ui-ease), background-color 0.18s ease !important;
+  transition: width 0.24s var(--ui-ease), transform 0.18s var(--ui-ease), background-color 0.18s ease !important;
 }
 .lt-dots button.now {
-  width: 26px !important;
+  width: 28px !important;
   background: var(--ui-amber) !important;
   border-color: var(--ui-amber) !important;
-  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.22) !important;
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.24) !important;
 }
 
-/* --- Feedback & Explanation Reveal (.qfb, .pk-detail) --- */
+/* Reveal & Modal Spring Animations */
 @keyframes uiFadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes uiModalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 .pk-detail,
 .lt-res {
   animation: uiFadeSlideUp 0.24s var(--ui-ease);
 }
-.qfb {
+.kp-ov.is-open,
+.sr-ov,
+#pdOv:not([hidden]),
+#arExit {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+.kp-ov.is-open .kp-box,
+.sr-ov .sr-box,
+#pdOv:not([hidden]) .pd-box,
+#arExit .card {
+  animation: uiModalPop 0.24s var(--ui-ease);
+}
+
+.qfb,
+.pk-detail {
   border-radius: var(--ui-radius-md) !important;
 }
 .pk-detail {
-  border-radius: var(--ui-radius-md) !important;
-  line-height: 1.68 !important;
+  line-height: 1.7 !important;
 }
 
-/* --- Reading Comfort: Callouts & Tables --- */
+/* Reading Comfort: Callouts & Tables */
 .lc p,
 .lc li {
-  line-height: 1.7;
+  line-height: 1.72;
 }
 .analogi,
 .memo {
@@ -238,19 +497,30 @@ html[data-theme=dark] #ar .opt.sel {
     background-color: rgba(16, 44, 82, 0.035);
   }
   html[data-theme=dark] .tb tbody tr:hover {
-    background-color: rgba(148, 163, 184, 0.07);
+    background-color: rgba(148, 163, 184, 0.08);
   }
 }
 
-/* --- Frosted Glass Navigation Bars --- */
-#nav,
-.mob-bar,
-.bottombar {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+/* ==========================================================================
+   5. TOP READING PROGRESS BAR & FLOATING SCROLL-TO-TOP PILL
+   ========================================================================== */
+#uiReadBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  z-index: 999;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ui-navy) 0%, var(--ui-amber) 100%);
+  border-radius: 0 999px 999px 0;
+  opacity: 0;
+  transition: opacity 0.25s ease, width 0.08s linear;
+}
+#uiReadBar.is-on {
+  opacity: 1;
 }
 
-/* --- Floating Scroll-to-Top Pill --- */
 #uiTopBtn {
   position: fixed;
   right: 14px;
@@ -260,7 +530,7 @@ html[data-theme=dark] #ar .opt.sel {
   height: 40px;
   border-radius: var(--ui-radius-pill);
   border: 1.5px solid var(--ui-border-soft);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--ui-glass-strong);
   color: var(--ui-navy);
   font-size: 17px;
   font-weight: 800;
@@ -269,12 +539,12 @@ html[data-theme=dark] #ar .opt.sel {
   justify-content: center;
   cursor: pointer;
   box-shadow: var(--ui-shadow-card);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   opacity: 0;
   transform: translateY(10px) scale(0.92);
   pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s var(--ui-ease), background-color 0.18s ease;
+  transition: opacity 0.22s ease, transform 0.22s var(--ui-ease), background-color 0.18s ease, color 0.18s ease;
 }
 #uiTopBtn.is-show {
   opacity: 1;
@@ -286,16 +556,11 @@ html[data-theme=dark] #ar .opt.sel {
   color: #fff;
 }
 html[data-theme=dark] #uiTopBtn {
-  background: rgba(13, 19, 34, 0.9);
   color: #EDF3FF;
-  border-color: rgba(148, 163, 184, 0.22);
-}
-html[data-theme=dark] #uiTopBtn:hover {
-  background: var(--ui-navy);
-  color: #fff;
+  border-color: var(--ui-border-strong);
 }
 
-/* --- Reduced Motion Respect --- */
+/* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
