@@ -5,8 +5,8 @@
   Object.keys(D).forEach(function(k){
     var h = MATERI[k];
     if (typeof h !== "string" || h.indexOf("Dijabarin pelan-pelan") > -1) return;
-    var first = h.indexOf("<h4");
-    var second = first > -1 ? h.indexOf("<h4", first + 3) : -1;
+    var first = h.indexOf("<h4>Tujuan materi");
+    var second = first > -1 ? h.indexOf("<h4", first + 4) : -1;
     if (second > -1) {
       MATERI[k] = h.slice(0, second) + D[k] + h.slice(second);
     } else {
