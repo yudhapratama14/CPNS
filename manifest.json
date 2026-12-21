@@ -1,12 +1,15 @@
 {
  "name": "Saku CPNS · Belajar & Tryout SKD 2026",
  "short_name": "Saku CPNS",
+ "description": "Aplikasi belajar materi, latihan soal, dan simulasi Tryout SKD CPNS 2026 (TWK, TIU, TKP).",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
+ "orientation": "portrait-primary",
  "background_color": "#102C52",
  "theme_color": "#102C52",
  "lang": "id",
+ "categories": ["education"],
  "icons": [
   {
    "src": "icon-192.png",
@@ -19,6 +22,20 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Mulai Tryout",
+   "short_name": "Tryout",
+   "url": "./index.html#tryout",
+   "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+  },
+  {
+   "name": "Baca Materi",
+   "short_name": "Materi",
+   "url": "./index.html#materi",
+   "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
   }
  ]
 }
