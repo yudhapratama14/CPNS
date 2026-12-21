@@ -1862,7 +1862,7 @@ addEventListener("focus",bar);addEventListener("skd-radar",bar);addEventListener
   var mode="idle",end=0,left=25*60,iv=0,press=0;
   function fmt(s){s=Math.max(0,s);return ("0"+Math.floor(s/60)).slice(-2)+":"+("0"+(s%60)).slice(-2)}
   function say(t){toast.textContent=t;toast.style.display="block";setTimeout(function(){toast.style.display="none"},3500)}
-  function draw(){b.className=mode==="focus"?"run":mode==="rest"?"rest":"";b.textContent=(mode==="rest"?"☕ ":"⏱ ")+fmt(left)}
+  function draw(){b.className=mode==="focus"?"run":mode==="rest"?"rest":mode.indexOf("paused-")===0?"paused":"";b.textContent=(mode==="rest"?"☕ ":mode.indexOf("paused-")===0?"▶ ":"⏱ ")+fmt(left)}
   function tick(){
     left=Math.round((end-Date.now())/1000);
     if(left<=0){
@@ -1878,7 +1878,7 @@ addEventListener("focus",bar);addEventListener("skd-radar",bar);addEventListener
   b.onclick=function(){
     if(mode==="idle"){start();return}
     if(mode.indexOf("paused-")===0){mode=b.dataset.m;end=Date.now()+left*1000;clearInterval(iv);iv=setInterval(tick,1000);draw();return}
-    clearInterval(iv);left=Math.max(1,Math.round((end-Date.now())/1000));b.dataset.m=mode;mode="paused-"+mode;b.className="";b.textContent="▶ "+fmt(left);
+    clearInterval(iv);left=Math.max(1,Math.round((end-Date.now())/1000));b.dataset.m=mode;mode="paused-"+mode;draw();
   };
   draw();
 })();
