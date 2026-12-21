@@ -24,6 +24,8 @@
   topBtn.textContent = "↑";
   topBtn.onclick = function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
+    var main = document.getElementById("main");
+    if (main && main.scrollTop > 0) main.scrollTo({ top: 0, behavior: "smooth" });
   };
   document.body.appendChild(topBtn);
 

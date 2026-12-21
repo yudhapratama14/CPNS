@@ -215,6 +215,20 @@ html[data-theme=dark] body {
     box-shadow: 0 -4px 24px rgba(16, 24, 40, 0.09) !important;
     border-top: 1px solid var(--ui-border-soft) !important;
   }
+  #view-progres .view-inner,
+  #view-tryout .view-inner {
+    padding-bottom: calc(var(--bottombar-h, 64px) + 52px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #uiTopBtn {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    right: 10px;
+    bottom: calc(var(--bottombar-h, 64px) + 14px + env(safe-area-inset-bottom, 0px));
+  }
+  #uiTopBtn.is-show {
+    opacity: 0.78;
+  }
   #nav .nav-btn {
     border-radius: 14px !important;
     transition: background-color 0.18s ease, transform 0.15s var(--ui-ease), color 0.18s ease !important;
