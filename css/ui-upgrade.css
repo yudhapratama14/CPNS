@@ -803,3 +803,154 @@ html[data-theme=dark] #uiTopBtn {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   6. COMPACT DROPDOWN FOR RIWAYAT TRYOUT (.ar-hist)
+   ========================================================================== */
+html body #ar details.ar-hist {
+  padding: 0 !important;
+  margin: 0 0 16px !important;
+  overflow: hidden;
+  border-radius: 18px !important;
+  border: 1px solid var(--ui-border-soft) !important;
+  background: var(--ui-glass-strong) !important;
+  box-shadow: var(--ui-shadow-xs), var(--ui-inner-glow) !important;
+}
+html body #ar details.ar-hist summary.ar-hist-sum {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  user-select: none;
+  transition: background-color 0.16s ease;
+}
+html body #ar details.ar-hist summary.ar-hist-sum::-webkit-details-marker {
+  display: none;
+}
+@media (hover: hover) {
+  html body #ar details.ar-hist summary.ar-hist-sum:hover {
+    background: rgba(16, 44, 82, 0.035);
+  }
+  html[data-theme=dark] body #ar details.ar-hist summary.ar-hist-sum:hover {
+    background: rgba(148, 163, 184, 0.08);
+  }
+}
+html body #ar .ar-hist-hd {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+html body #ar .ar-hist-hd b {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink, #14161C);
+}
+html body #ar .ar-hist-hd small {
+  font-size: 12px;
+  color: var(--ink-soft, #5B6472);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html body #ar .ar-hist-chv {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(16, 44, 82, 0.07);
+  color: var(--ui-navy);
+  font-size: 13px;
+  transition: transform 0.2s var(--ui-ease);
+}
+html[data-theme=dark] body #ar .ar-hist-chv {
+  background: rgba(59, 130, 255, 0.16);
+  color: #93C5FD;
+}
+html body #ar details.ar-hist[open] .ar-hist-chv {
+  transform: rotate(180deg);
+}
+html body #ar .ar-hist-body {
+  padding: 0 16px 14px;
+  border-top: 1px solid var(--ui-border-soft);
+  animation: uiFadeSlideUp 0.2s var(--ui-ease);
+}
+html body #ar .ar-hist-sub {
+  margin: 10px 0 8px !important;
+  font-size: 12.5px !important;
+  color: var(--ink-soft, #5B6472);
+}
+html body #ar .ar-hist-list {
+  display: grid;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+html body #ar .ar-hist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--ui-border-soft);
+  background: rgba(16, 44, 82, 0.025);
+}
+html[data-theme=dark] body #ar .ar-hist-row {
+  background: rgba(255, 255, 255, 0.035);
+}
+html body #ar .ar-hist-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+html body #ar .ar-hist-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+html body #ar .ar-hist-top b {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+html body #ar .ar-hist-sc {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  background: rgba(16, 44, 82, 0.08);
+  color: var(--ui-navy);
+}
+html body #ar .ar-hist-sc.ok {
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+html[data-theme=dark] body #ar .ar-hist-sc {
+  background: rgba(59, 130, 255, 0.18);
+  color: #93C5FD;
+}
+html[data-theme=dark] body #ar .ar-hist-sc.ok {
+  background: rgba(43, 255, 166, 0.15);
+  color: #2BFFA6;
+}
+html body #ar .ar-hist-meta small {
+  font-size: 11.5px;
+  color: var(--ink-soft, #5B6472);
+}
+html body #ar .ar-hist-btn {
+  flex: 0 0 auto;
+  padding: 7px 13px !important;
+  min-height: 34px !important;
+  font-size: 12.5px !important;
+  white-space: nowrap;
+}
