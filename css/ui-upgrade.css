@@ -564,7 +564,7 @@ html[data-theme=dark] #ar .opt.sel {
   line-height: 1.7 !important;
 }
 
-/* Reading Comfort: Callouts & Tables */
+/* Reading Comfort: Callouts, Analogi/HOTS Example Box (.anx), & Tables */
 .lc p,
 .lc li {
   line-height: 1.72;
@@ -574,6 +574,146 @@ html[data-theme=dark] #ar .opt.sel {
   border-radius: var(--ui-radius-md) !important;
   border-left: 4px solid var(--ui-amber) !important;
   padding: 14px 16px !important;
+}
+
+/* Premium .anx Card (Analogi + Contoh Soal HOTS Kepmen 674/2026) */
+html body #lesson .lc.materi .mb .anx,
+html body #lesson .anx {
+  position: relative;
+  border-radius: 18px !important;
+  padding: 18px 18px 18px 20px !important;
+  margin: 14px 0 !important;
+  border: 1px solid rgba(230, 151, 37, 0.34) !important;
+  border-left: 4px solid var(--ui-amber) !important;
+  background: linear-gradient(155deg, #FFFDF8 0%, #FFF7E4 100%) !important;
+  box-shadow: 0 2px 10px rgba(16, 44, 82, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+html[data-theme=dark] body #lesson .lc.materi .mb .anx,
+html[data-theme=dark] body #lesson .anx {
+  background: linear-gradient(155deg, rgba(38, 33, 17, 0.85) 0%, rgba(20, 24, 38, 0.95) 100%) !important;
+  border-color: rgba(255, 194, 26, 0.25) !important;
+  border-left: 4px solid var(--ui-amber) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Kill the ugly half-highlight stripe on .mb b inside .anx and make crisp pills! */
+html body #lesson .mb .anx > b,
+html body #lesson .anx > b {
+  display: inline-flex !important;
+  align-items: center;
+  width: fit-content !important;
+  margin: 14px 0 6px !important;
+  padding: 4px 11px !important;
+  border-radius: var(--ui-radius-pill) !important;
+  border: 1px solid rgba(230, 151, 37, 0.35) !important;
+  background: #FEF0C7 !important;
+  background-image: none !important;
+  color: #7A4B00 !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+}
+html body #lesson .mb .anx > b:first-child,
+html body #lesson .anx > b:first-child {
+  margin-top: 0 !important;
+}
+html body #lesson .mb .anx > b:not(:first-child),
+html body #lesson .anx > b:not(:first-child) {
+  display: flex !important;
+  background: rgba(16, 44, 82, 0.08) !important;
+  border-color: rgba(16, 44, 82, 0.16) !important;
+  color: var(--ui-navy) !important;
+}
+html[data-theme=dark] body #lesson .mb .anx > b,
+html[data-theme=dark] body #lesson .anx > b {
+  background: rgba(255, 194, 26, 0.18) !important;
+  border-color: rgba(255, 194, 26, 0.35) !important;
+  color: #FFD666 !important;
+}
+html[data-theme=dark] body #lesson .mb .anx > b:not(:first-child),
+html[data-theme=dark] body #lesson .anx > b:not(:first-child) {
+  background: rgba(59, 130, 255, 0.18) !important;
+  border-color: rgba(59, 130, 255, 0.32) !important;
+  color: #93C5FD !important;
+}
+
+html body #lesson .anx .anx-q {
+  display: block;
+  margin: 6px 0 12px !important;
+  font-weight: 700 !important;
+  font-size: 15.5px !important;
+  line-height: 1.62 !important;
+  color: var(--ink, #14161C);
+}
+html body #lesson .anx .anx-o {
+  display: grid;
+  gap: 8px !important;
+  margin: 0 0 12px !important;
+}
+html body #lesson .anx .anx-o i {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-style: normal;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(16, 44, 82, 0.1) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+  line-height: 1.52 !important;
+  transition: transform 0.15s var(--ui-ease), border-color 0.15s ease;
+}
+@media (hover: hover) {
+  html body #lesson .anx .anx-o i:hover {
+    border-color: var(--ui-amber) !important;
+    transform: translateX(2px);
+  }
+}
+html[data-theme=dark] body #lesson .anx .anx-o i {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+html body #lesson .anx .anx-o em {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px !important;
+  background: var(--ui-navy) !important;
+  color: #fff !important;
+  font-weight: 800;
+  font-size: 12px;
+}
+html body #lesson .anx .anx-d {
+  border-radius: 13px !important;
+  border: 1px solid rgba(16, 44, 82, 0.14) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+html[data-theme=dark] body #lesson .anx .anx-d {
+  background: rgba(13, 19, 34, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html body #lesson .anx .anx-d summary {
+  font-weight: 700 !important;
+  color: var(--ui-navy) !important;
+  padding: 11px 14px !important;
+}
+html[data-theme=dark] body #lesson .anx .anx-d summary {
+  color: #93C5FD !important;
+}
+html body #lesson .anx .anx-a,
+html body #lesson .anx .anx-j {
+  border-radius: 12px !important;
+  font-size: 14.5px !important;
+  line-height: 1.62 !important;
+}
+html body #lesson .anx .anx-a strong,
+html body #lesson .anx .anx-j strong {
+  background: none !important;
+  padding: 0 !important;
+  font-weight: 800 !important;
 }
 .tbw {
   border-radius: var(--ui-radius-sm) !important;
