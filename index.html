@@ -47,7 +47,7 @@
 
 <script src="js/core/head-init-3.js"></script><link rel="stylesheet" href="css/core.css">
 <link rel="stylesheet" href="css/body.css?v=23">
-<link rel="stylesheet" href="css/ui-upgrade.css?v=28">
+<link rel="stylesheet" href="css/ui-upgrade.css?v=32"><link rel="stylesheet" href="css/sidebar.css?v=2">
 </head>
 
 <body>
@@ -339,7 +339,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
 </button>
 
-<script src="js/modules/stikman-and-live.js"></script><script src="js/data/materi-kisi.js"></script>
+<script src="js/modules/stikman-and-live.js?v=2"></script><script src="js/data/materi-kisi.js"></script>
 
 <script src="js/modules/nas-coret-svg.js"></script><script src="js/data/coret-svg-sisa.js"></script>
 
@@ -356,7 +356,7 @@
 <script src="js/modules/survey-and-coret-patches.js"></script><script src="js/data/pancasila-lambang.js"></script>
 
 <script src="js/modules/hots-sulit-and-extras.js"></script>
-<script src="js/modules/ui-ux-upgrade.js?v=23"></script>
+<script src="js/modules/ui-ux-upgrade.js?v=24"></script>
 <script>/* self-heal: kalau skrip gagal termuat (cache/koneksi), bersihkan cache sekali lalu muat ulang */window.addEventListener("load",function(){setTimeout(function(){var ok=typeof QZ!=="undefined"&&typeof MATERI!=="undefined"&&typeof window.__arVis!=="undefined";if(ok){try{sessionStorage.removeItem("skd-heal")}catch(e){}return}try{if(sessionStorage.getItem("skd-heal"))return;sessionStorage.setItem("skd-heal","1")}catch(e){}var go=function(){location.reload()};var p=[];if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));Promise.all(p).then(go,go)},2500)});</script>
 </body>
 </html>

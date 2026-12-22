@@ -1,0 +1,298 @@
+/* ==========================================================================
+   SIDEBAR v4 (desktop saja, >= 900px): minimalis, putih bersih, aksen per-menu.
+   Mobile / dock bawah TIDAK disentuh.
+   ========================================================================== */
+@media (min-width: 900px) {
+  /* ---------- Panel ---------- */
+  html body #nav,
+  html[data-theme=dark] body #nav {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(16, 44, 82, 0.08) !important;
+    border-radius: 28px !important;
+    padding: 22px 14px 14px !important;
+    color: #1F2A3D !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 20px 44px -20px rgba(16, 44, 82, 0.22) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html[data-theme=dark] body #nav {
+    background: #101827 !important;
+    border-color: rgba(148, 163, 184, 0.16) !important;
+    color: #E5E9F2 !important;
+  }
+  html body #nav::before,
+  html body #nav::after { display: none !important; }
+
+  /* ---------- Brand ---------- */
+  html body #nav .brand {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px !important;
+    padding: 0 6px 18px !important;
+    background: none !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(16, 44, 82, 0.08) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  html body #nav .brand .brand-mark {
+    flex: none;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    border-radius: 15px !important;
+    background-color: #fff !important;
+    background-size: 80% auto !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border: 1px solid rgba(16, 44, 82, 0.1) !important;
+    box-shadow: 0 6px 14px -8px rgba(16, 44, 82, 0.35) !important;
+  }
+  html body #nav .brand-txt { display: flex !important; flex-direction: column; gap: 4px; min-width: 0; }
+  html body #nav .brand-txt b {
+    color: #102C52 !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  html body #nav .brand-txt small {
+    align-self: flex-start;
+    margin: 0 !important;
+    padding: 2px 9px !important;
+    border-radius: 999px !important;
+    background: rgba(245, 166, 35, 0.14) !important;
+    border: 0 !important;
+    color: #9A5B00 !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Menu ---------- */
+  html body #nav .nav-list { gap: 4px !important; padding: 0 !important; }
+  html body #nav li .nav-btn,
+  html body #nav li .nav-btn[data-view="tryout"],
+  html[data-theme=dark] body #nav li .nav-btn {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    padding: 8px 14px !important;
+    border-radius: 14px !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #5B6577 !important;
+    font-size: 14.5px !important;
+    font-weight: 650 !important;
+    transform: none !important;
+    transition: background-color 0.18s ease, color 0.18s ease !important;
+  }
+  html body #nav li .nav-btn svg,
+  html body #nav li .nav-btn[data-view="tryout"] svg,
+  html[data-theme=dark] body #nav li .nav-btn svg {
+    flex: none !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    stroke: currentColor !important;
+    stroke-width: 1.9 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    animation: none !important;
+    transform: none !important;
+    color: var(--nc, #5B6577);
+    transition: color 0.18s ease !important;
+  }
+  html body #nav li .nav-btn svg * { stroke: currentColor !important; }
+  html body #nav li .nav-btn span { color: inherit !important; opacity: 1 !important; }
+
+  html body #nav li .nav-btn:hover:not(.is-active) {
+    background: #F4F6FA !important;
+    color: #102C52 !important;
+  }
+  html[data-theme=dark] body #nav li .nav-btn:hover:not(.is-active) { background: rgba(255, 255, 255, 0.06) !important; color: #fff !important; }
+
+  /* Aktif: teks tebal navy, ikon berwarna, bar aksen di tepi kiri panel */
+  html body #nav li .nav-btn.is-active,
+  html body #nav li .nav-btn[data-view="tryout"].is-active {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--nc, #102C52) 11%, #fff), color-mix(in srgb, var(--nc, #102C52) 2%, #fff)) !important;
+    color: #0A1F3D !important;
+    font-weight: 800 !important;
+  }
+  html[data-theme=dark] body #nav li .nav-btn.is-active { background: rgba(255, 255, 255, 0.08) !important; color: #fff !important; }
+  html body #nav li .nav-btn.is-active svg { color: var(--nc, #102C52); }
+  html body #nav li .nav-btn.is-active::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: -14px;
+    right: auto;
+    top: 50%;
+    width: 4px;
+    height: 26px;
+    margin: 0;
+    transform: translateY(-50%);
+    border-radius: 0 6px 6px 0;
+    background: var(--nc, #102C52) !important;
+  }
+  html body #nav li .nav-btn.is-active::before { display: none !important; }
+
+  /* Hint keyboard */
+  html body #nav .nav-btn kbd,
+  html body #nav .nav-btn .nav-kbd {
+    margin-left: auto;
+    padding: 2px 7px;
+    border-radius: 8px;
+    border: 1px solid rgba(16, 44, 82, 0.12) !important;
+    background: transparent !important;
+    color: #98A2B3 !important;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Seksi LAINNYA */
+  html body #nav li.shx-navli { margin-top: 12px; }
+  html body #nav li.shx-navli::before {
+    color: #98A2B3 !important;
+    border-top: 1px solid rgba(16, 44, 82, 0.08) !important;
+    letter-spacing: 0.16em;
+  }
+
+  /* Traktir kopi: aksen amber halus */
+  html body #nav .nav-btn.nav-kopi {
+    margin-top: 2px;
+    background: linear-gradient(90deg, rgba(245, 166, 35, 0.16), rgba(245, 166, 35, 0.04)) !important;
+    color: #8A5200 !important;
+  }
+  html body #nav .nav-btn.nav-kopi svg { color: #D98A00 !important; }
+  html body #nav .nav-btn.nav-kopi:hover { background: linear-gradient(90deg, rgba(245, 166, 35, 0.26), rgba(245, 166, 35, 0.08)) !important; }
+
+  /* ---------- Footer ---------- */
+  html body #nav .nav-moti {
+    padding: 13px 15px !important;
+    border-radius: 18px !important;
+    background: linear-gradient(145deg, #FFFBEF, #FFF3D6) !important;
+    border: 1px solid rgba(245, 166, 35, 0.28) !important;
+    box-shadow: none !important;
+    color: #4A3B1D !important;
+  }
+  html body #nav .nav-moti b { color: #B45309 !important; font-size: 11px; letter-spacing: 0.08em; display: inline-flex; margin-bottom: 6px; }
+  html body #nav .nav-moti .nm-t,
+  html body #nav .nav-moti span { color: #4A3B1D !important; opacity: 1 !important; font-weight: 500; line-height: 1.5; }
+  html[data-theme=dark] body #nav .nav-moti { background: rgba(245, 166, 35, 0.1) !important; }
+  html[data-theme=dark] body #nav .nav-moti .nm-t,
+  html[data-theme=dark] body #nav .nav-moti span { color: #F4E6C4 !important; }
+
+  html body #nav .nav-me {
+    gap: 8px !important;
+    margin-top: 10px;
+    padding-top: 12px !important;
+    border-top: 1px solid rgba(16, 44, 82, 0.08) !important;
+  }
+  html body #nav .nav-me a {
+    background: #F4F6FA !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    color: #5B6577 !important;
+  }
+  html body #nav .nav-me a:hover { background: #102C52 !important; color: #fff !important; transform: translateY(-2px); }
+
+  /* ---------- Toggle ---------- */
+  html body #navToggle {
+    background: #fff !important;
+    color: #102C52 !important;
+    border: 1px solid rgba(16, 44, 82, 0.1) !important;
+    box-shadow: 0 6px 16px -6px rgba(16, 44, 82, 0.35) !important;
+  }
+  html body #navToggle:focus:not(:focus-visible) { outline: none !important; }
+
+  /* ==================== MODE CIUT: RAIL PUTIH ==================== */
+  html body.nav-collapsed #nav {
+    width: 72px !important;
+    padding: 16px 0 14px !important;
+    border-radius: 36px !important;
+    align-items: center;
+  }
+  html body.nav-collapsed #nav .brand {
+    width: 100%;
+    justify-content: center;
+    margin: 0 0 12px !important;
+    padding: 0 0 14px !important;
+    border-bottom: 0 !important;
+  }
+  html body.nav-collapsed #nav .brand-txt,
+  html body.nav-collapsed #nav .nav-moti,
+  html body.nav-collapsed #nav .nav-me,
+  html body.nav-collapsed #nav .nav-btn span,
+  html body.nav-collapsed #nav .nav-btn kbd,
+  html body.nav-collapsed #nav .nav-btn .nav-kbd { display: none !important; }
+
+  html body.nav-collapsed #nav .brand .brand-mark {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    background-image: none !important;
+    display: grid !important;
+    place-items: center;
+  }
+  html body.nav-collapsed #nav .brand .brand-mark::after {
+    content: "SC";
+    font: 900 18px/1 "Figtree", "DM Sans", system-ui, sans-serif;
+    letter-spacing: -0.04em;
+    background: linear-gradient(90deg, #102C52 50%, #F5A623 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: block !important;
+  }
+
+  html body.nav-collapsed #nav .nav-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: 10px !important;
+  }
+  html body.nav-collapsed #nav .nav-list li { width: 100%; display: flex; justify-content: center; }
+  html body.nav-collapsed #nav li .nav-btn,
+  html body.nav-collapsed #nav li .nav-btn[data-view="tryout"] {
+    width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    border-radius: 16px !important;
+  }
+  html body.nav-collapsed #nav li .nav-btn svg { width: 24px !important; height: 24px !important; min-width: 24px !important; }
+  html body.nav-collapsed #nav li .nav-btn.is-active::after { left: -12px; }
+
+  html body.nav-collapsed #nav li.shx-navli { margin-top: auto !important; }
+  html body.nav-collapsed #nav li.shx-navli::before {
+    content: "" !important;
+    display: block !important;
+    width: 26px;
+    height: 0 !important;
+    margin: 0 auto 12px;
+    font-size: 0 !important;
+    border-top: 1px solid rgba(16, 44, 82, 0.12) !important;
+  }
+  html body.nav-collapsed #nav .nav-btn.nav-kopi { width: 48px !important; margin: 0 !important; }
+
+  html body.nav-collapsed #navToggle { left: 72px !important; top: 36px !important; width: 30px !important; height: 30px !important; }
+}
+
+@media (min-width: 900px) {
+  html body:not(.nav-collapsed) #nav li.shx-navli { border-top: 0 !important; }
+  html body:not(.nav-collapsed) #nav li.shx-navli::before { border-top: 0 !important; }
+}

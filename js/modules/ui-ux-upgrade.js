@@ -109,3 +109,5 @@
     }
   });
 })();
+
+;(function(){try{function railTitles(){document.querySelectorAll("#nav .nav-btn").forEach(function(b){var s=b.querySelector("span");var t=(b.getAttribute("aria-label")||(s&&s.textContent)||"").trim();if(t){b.title=t;if(!b.getAttribute("aria-label"))b.setAttribute("aria-label",t)}})}railTitles();document.addEventListener("DOMContentLoaded",railTitles)}catch(e){}})();
