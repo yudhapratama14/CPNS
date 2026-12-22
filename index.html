@@ -357,5 +357,6 @@
 
 <script src="js/modules/hots-sulit-and-extras.js"></script>
 <script src="js/modules/ui-ux-upgrade.js?v=23"></script>
+<script>/* self-heal: kalau skrip gagal termuat (cache/koneksi), bersihkan cache sekali lalu muat ulang */window.addEventListener("load",function(){setTimeout(function(){var ok=typeof QZ!=="undefined"&&typeof MATERI!=="undefined"&&typeof window.__arVis!=="undefined";if(ok){try{sessionStorage.removeItem("skd-heal")}catch(e){}return}try{if(sessionStorage.getItem("skd-heal"))return;sessionStorage.setItem("skd-heal","1")}catch(e){}var go=function(){location.reload()};var p=[];if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));Promise.all(p).then(go,go)},2500)});</script>
 </body>
 </html>
