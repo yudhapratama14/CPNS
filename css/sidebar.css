@@ -7,11 +7,15 @@
    ========================================================================== */
 @media (min-width: 900px) {
   /* ---------- 1. Seamless Pure White Shell (html/body/#app/#nav menyatu) + Kanvas #main Oval ---------- */
+  html:not([data-theme=dark]),
+  html:not([data-theme=dark]) body,
+  html:not([data-theme=dark]) body #app,
   html,
   html body,
   html body #app {
-    --sidebar-w: 244px;
+    --sidebar-w: 212px !important;
     background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
     background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -19,11 +23,13 @@
   html[data-theme=dark],
   html[data-theme=dark] body,
   html[data-theme=dark] body #app {
+    --sidebar-w: 212px !important;
     background: #0A101D !important;
+    background-color: #0A101D !important;
   }
 
   html body:not(.ex-focus) #main {
-    margin: 14px 14px 14px var(--sidebar-w, 244px) !important;
+    margin: 14px 14px 14px var(--sidebar-w, 212px) !important;
     padding: 32px clamp(24px, 3vw, 44px) 64px !important;
     border: 0 !important;
     border-radius: 34px !important;
@@ -66,8 +72,8 @@
     left: 0 !important;
     bottom: 0 !important;
     height: 100vh !important;
-    width: var(--sidebar-w, 244px) !important;
-    padding: 20px 14px 14px !important;
+    width: var(--sidebar-w, 212px) !important;
+    padding: 18px 12px 14px !important;
     border: 0 !important;
     border-right: 0 !important;
     outline: 0 !important;
@@ -89,8 +95,10 @@
   html body:not(.nav-collapsed) #nav .nav-btn,
   html body:not(.nav-collapsed) #nav li .nav-btn[data-view="tryout"] {
     border-radius: 999px !important;
-    padding: 7px 14px 7px 8px !important;
-    min-height: 48px !important;
+    padding: 6px 10px 6px 6px !important;
+    gap: 10px !important;
+    font-size: 13.5px !important;
+    min-height: 44px !important;
   }
   html body:not(.nav-collapsed) #nav li .nav-btn svg,
   html body:not(.nav-collapsed) #nav li .nav-btn[data-view="tryout"] svg {
@@ -120,7 +128,7 @@
   /* ---------- 4. Tombol Toggle Duduk Pas di Sambungan ---------- */
   html body #navToggle {
     top: 28px !important;
-    left: calc(var(--sidebar-w, 244px) - 14px) !important;
+    left: calc(var(--sidebar-w, 212px) - 14px) !important;
     width: 28px !important;
     height: 28px !important;
     background: #FFFFFF !important;
