@@ -292,7 +292,8 @@
       '<div class="sset-row"><span>Tema warna</span><button type="button" id="ssetTheme">' + (isDark ? "🌙 Gelap" : "☀️ Terang") + '</button></div>' +
       '<div class="sset-row"><span>Mode Kertas Sepia</span><button type="button" id="ssetSepia">' + (curSepia ? "ON" : "OFF") + '</button></div>' +
       '<div class="sset-row"><span>Font baca</span><select id="ssetFont"><option value="default"' + (curFont === "default" ? " selected" : "") + '>Figtree (Default)</option><option value="serif"' + (curFont === "serif" ? " selected" : "") + '>Georgia (Serif)</option><option value="lexend"' + (curFont === "lexend" ? " selected" : "") + '>Lega (Easy Read)</option></select></div>' +
-      '<div class="sset-row"><span>Mode Hemat CPU</span><button type="button" id="ssetEco">' + (curEco ? "⚡ ON" : "OFF") + '</button></div>';
+      '<div class="sset-row"><span>Mode Hemat CPU</span><button type="button" id="ssetEco">' + (curEco ? "⚡ ON" : "OFF") + '</button></div>' +
+      '<div class="sset-row"><span>Panduan awal</span><button type="button" id="ssetOnb">Lihat ulang</button></div>';
     ov.hidden = false;
     ov.querySelector("#ssetX").onclick = function () { ov.hidden = true; };
     ov.querySelector("#ssetTheme").onclick = function () {
@@ -311,6 +312,11 @@
       var eb = document.getElementById("skdEcoBtn");
       if (eb) eb.click();
       openSettings();
+    };
+    var onb = ov.querySelector("#ssetOnb");
+    if (onb) onb.onclick = function () {
+      ov.hidden = true;
+      if (typeof window.__skdOpenOnboarding === "function") window.__skdOpenOnboarding();
     };
   }
 
