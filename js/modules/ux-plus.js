@@ -152,8 +152,10 @@
     try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
     if (btn) {
       btn.classList.remove("is-on");
-      btn.textContent = "🔊 Dengar";
+      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Dengar</span>';
     }
+    var spd = document.getElementById("skdTtsSpd");
+    if (spd) spd.hidden = true;
   }
 
   function extractCleanLessonText(area) {
@@ -181,6 +183,7 @@
     return cleanSpeechText(raw);
   }
 
+  var ttsRate = 0.94;
   function startSpeaking(btn, txt) {
     var picked = pickIdMaleVoice();
     speakQueue = splitSentences(txt);
@@ -189,21 +192,23 @@
     window.speechSynthesis.cancel();
     speaking = true;
     btn.classList.add("is-on");
-    btn.textContent = "⏹ Stop";
+    var spd = document.getElementById("skdTtsSpd");
+    if (spd) { spd.hidden = false; spd.textContent = (ttsRate > 1 ? "1.15×" : "1×"); }
 
     var idx = 0;
+    var total = speakQueue.length;
     function nextChunk() {
-      if (!speaking || idx >= speakQueue.length) { stopSpeak(btn); return; }
+      if (!speaking || idx >= total) { stopSpeak(btn); return; }
+      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg><span>Stop · ' + (idx + 1) + '/' + total + '</span>';
       var u = new SpeechSynthesisUtterance(speakQueue[idx++]);
       u.lang = "id-ID";
       if (picked.voice) u.voice = picked.voice;
-      // Tempo natural manusia & timbre suara pria Indonesia yang hangat
-      u.rate = 0.94;
+      u.rate = ttsRate;
       u.pitch = picked.isMale ? 0.95 : 0.76;
       u.volume = 1;
       u.onend = function () {
         if (!speaking) return;
-        speakTimer = setTimeout(nextChunk, 180);
+        speakTimer = setTimeout(nextChunk, 170);
       };
       u.onerror = function () { stopSpeak(btn); };
       window.speechSynthesis.speak(u);
@@ -320,18 +325,51 @@
     }
     mb.querySelector(".smb-t").textContent = title;
 
-    // Toolbar (#15, #16, #23, #25, #28, #29)
-    if (!lesson.querySelector(".skd-ltool")) {
-      var tb = document.createElement("div");
+    // Toolbar Premium (#15, #16, #23, #25, #28, #29) — grup rapi + ikon SVG seragam + indikator aktif
+    var tb = lesson.querySelector(".skd-ltool");
+    if (!tb) {
+      tb = document.createElement("div");
       tb.className = "skd-ltool";
+      tb.setAttribute("role", "toolbar");
+      tb.setAttribute("aria-label", "Alat bantu baca materi");
+      var curFzPct = Math.round((parseFloat(lsGet("skd-fz")) || 1) * 100);
       tb.innerHTML =
-        '<button type="button" data-act="focus">Fokus</button>' +
-        '<button type="button" data-act="fz-" title="Kecilkan font">A-</button>' +
-        '<button type="button" data-act="fz+" title="Besarkan font">A+</button>' +
-        '<button type="button" data-act="sepia">Sepia</button>' +
-        '<button type="button" data-act="tts">🔊 Dengar</button>' +
-        '<button type="button" data-act="note">📝 Catatan</button>' +
-        '<button type="button" data-act="print" title="Cetak ringkasan bab ke PDF">🖨 Cetak Bab</button>';
+        '<div class="ltool-grp">' +
+          '<button type="button" data-act="focus" title="Mode fokus bebas gangguan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg><span>Fokus</span></button>' +
+          '<div class="ltool-fz" role="group" aria-label="Ukuran teks">' +
+            '<button type="button" data-act="fz-" title="Perkecil teks" aria-label="Perkecil teks">A−</button>' +
+            '<button type="button" data-act="fz0" class="fz-val" title="Reset ke 100%">' + curFzPct + '%</button>' +
+            '<button type="button" data-act="fz+" title="Perbesar teks" aria-label="Perbesar teks">A+</button>' +
+          '</div>' +
+          '<button type="button" data-act="sepia" title="Mode kertas hangat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4z"/><path d="M15 4v5h5"/></svg><span>Sepia</span></button>' +
+        '</div>' +
+        '<span class="ltool-sep" aria-hidden="true"></span>' +
+        '<div class="ltool-grp">' +
+          '<button type="button" data-act="tts" title="Bacakan materi dengan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Dengar</span></button>' +
+          '<button type="button" data-act="ttsspd" id="skdTtsSpd" hidden title="Ubah kecepatan suara">1×</button>' +
+          '<button type="button" data-act="note" title="Catatan pribadi bab ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Catatan</span><i class="note-dot" aria-hidden="true"></i></button>' +
+          '<button type="button" data-act="print" title="Cetak ringkasan bab ke PDF A4"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Cetak Bab</span></button>' +
+        '</div>';
+
+      function syncFocusExit(on) {
+        var ex = document.getElementById("skdFocusExit");
+        if (on && !ex) {
+          ex = document.createElement("button");
+          ex.type = "button";
+          ex.id = "skdFocusExit";
+          ex.textContent = "✕ Keluar Mode Fokus";
+          ex.onclick = function () {
+            document.documentElement.classList.remove("focus-study");
+            var fb = tb.querySelector('[data-act="focus"]');
+            if (fb) fb.classList.remove("is-on");
+            ex.remove();
+          };
+          document.body.appendChild(ex);
+        } else if (!on && ex) {
+          ex.remove();
+        }
+      }
+
       tb.addEventListener("click", function (e) {
         var b = e.target.closest("button");
         if (!b) return;
@@ -339,12 +377,19 @@
         if (a === "focus") {
           var on = document.documentElement.classList.toggle("focus-study");
           b.classList.toggle("is-on", on);
-        } else if (a === "fz-" || a === "fz+") {
+          syncFocusExit(on);
+        } else if (a === "fz-" || a === "fz+" || a === "fz0") {
           var cur = parseFloat(lsGet("skd-fz")) || 1;
-          var pos = FZ_STEPS.indexOf(cur);
-          if (pos < 0) pos = 1;
-          pos = Math.max(0, Math.min(FZ_STEPS.length - 1, pos + (a === "fz+" ? 1 : -1)));
-          applyFz(FZ_STEPS[pos]);
+          var next = 1;
+          if (a !== "fz0") {
+            var pos = FZ_STEPS.indexOf(cur);
+            if (pos < 0) pos = 1;
+            pos = Math.max(0, Math.min(FZ_STEPS.length - 1, pos + (a === "fz+" ? 1 : -1)));
+            next = FZ_STEPS[pos];
+          }
+          applyFz(next);
+          var fv = tb.querySelector(".fz-val");
+          if (fv) fv.textContent = Math.round(next * 100) + "%";
         } else if (a === "sepia") {
           var sp = !document.documentElement.classList.contains("skd-sepia");
           if (sp && document.documentElement.getAttribute("data-theme") === "dark") {
@@ -357,24 +402,73 @@
           lsSet("skd-sepia", sp ? "1" : "0");
         } else if (a === "tts") {
           toggleSpeak(b);
+        } else if (a === "ttsspd") {
+          ttsRate = ttsRate > 1 ? 0.94 : 1.15;
+          b.textContent = ttsRate > 1 ? "1.15×" : "1×";
         } else if (a === "note") {
           var nb = document.getElementById("skdNoteBox");
-          if (nb) { nb.hidden = !nb.hidden; return; }
+          if (nb) {
+            nb.hidden = !nb.hidden;
+            b.classList.toggle("is-on", !nb.hidden);
+            return;
+          }
           nb = document.createElement("div");
           nb.id = "skdNoteBox";
           var k = getTopicKey();
-          nb.innerHTML = '<b>Catatan pribadi bab ini</b><textarea placeholder="Tulis poin penting atau hafalan di sini..."></textarea>';
+          var savedTxt = lsGet(k) || "";
+          nb.innerHTML =
+            '<div class="nb-hd"><b>📝 Catatan pribadi bab ini</b><span class="nb-st" id="skdNbSt">' + (savedTxt ? "Tersimpan ✓" : "Otomatis tersimpan") + '</span></div>' +
+            '<textarea placeholder="Tulis poin penting, rumus cepat, atau jembatan keledai bab ini..."></textarea>' +
+            '<div class="nb-ft"><small id="skdNbCnt">' + savedTxt.length + ' karakter</small><div class="nb-acts">' +
+            '<button type="button" data-nb="copy">Salin</button>' +
+            '<button type="button" data-nb="dl">Unduh .txt</button>' +
+            '<button type="button" data-nb="close">Tutup</button>' +
+            '</div></div>';
           var ta = nb.querySelector("textarea");
-          ta.value = lsGet(k) || "";
-          ta.addEventListener("input", function () { lsSet(k, ta.value); });
+          ta.value = savedTxt;
+          var stEl = nb.querySelector("#skdNbSt");
+          var cntEl = nb.querySelector("#skdNbCnt");
+          ta.addEventListener("input", function () {
+            lsSet(k, ta.value);
+            if (cntEl) cntEl.textContent = ta.value.length + " karakter";
+            if (stEl) stEl.textContent = "Tersimpan ✓";
+            b.classList.toggle("has-note", ta.value.trim().length > 0);
+          });
+          nb.addEventListener("click", function (ev) {
+            var ab = ev.target.closest("button[data-nb]");
+            if (!ab) return;
+            var act = ab.dataset.nb;
+            if (act === "close") { nb.hidden = true; b.classList.remove("is-on"); }
+            else if (act === "copy") {
+              if (!ta.value.trim()) { if (stEl) stEl.textContent = "Catatan masih kosong"; return; }
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ta.value).then(function () { if (stEl) stEl.textContent = "Disalin ke clipboard ✓"; });
+              }
+            } else if (act === "dl") {
+              if (!ta.value.trim()) { if (stEl) stEl.textContent = "Catatan masih kosong"; return; }
+              var blob = new Blob(["CATATAN SAKU CPNS — " + title + "\n\n" + ta.value], { type: "text/plain;charset=utf-8" });
+              var url = URL.createObjectURL(blob);
+              var dl = document.createElement("a");
+              dl.href = url;
+              dl.download = "catatan-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) + ".txt";
+              document.body.appendChild(dl); dl.click(); dl.remove();
+              setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+              if (stEl) stEl.textContent = "File .txt diunduh ✓";
+            }
+          });
           tb.parentNode.insertBefore(nb, tb.nextSibling);
+          b.classList.add("is-on");
+          ta.focus();
         } else if (a === "print") {
           printLessonClean(title);
         }
       });
       if (document.documentElement.classList.contains("sepia-read")) tb.querySelector('[data-act="sepia"]').classList.add("is-on");
+      if (document.documentElement.classList.contains("focus-study")) tb.querySelector('[data-act="focus"]').classList.add("is-on");
       mb.parentNode.insertBefore(tb, mb.nextSibling);
     }
+    var noteBtn = tb.querySelector('[data-act="note"]');
+    if (noteBtn) noteBtn.classList.toggle("has-note", (lsGet(getTopicKey()) || "").trim().length > 0);
 
     // #24 Jump-to-Section TOC (pakai details.mc > summary atau h4 yang aktif di DOM)
     var oldToc = document.getElementById("skdToc");
