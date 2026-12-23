@@ -45,9 +45,9 @@
 
 <script src="js/core/config.js?v=34"></script>
 
-<script src="js/core/head-init-3.js"></script><link rel="stylesheet" href="css/core.css">
+<script src="js/core/head-init-3.js"></script><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/font-95441060.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/font-252063af.woff2"><link rel="stylesheet" href="css/core.css">
 <link rel="stylesheet" href="css/body.css?v=23">
-<link rel="stylesheet" href="css/ui-upgrade.css?v=32"><link rel="stylesheet" href="css/sidebar.css?v=11">
+<link rel="stylesheet" href="css/ui-upgrade.css?v=32"><link rel="stylesheet" href="css/sidebar.css?v=12">
 </head>
 
 <body>
@@ -307,8 +307,8 @@
 
 <script src="js/modules/figural-and-fixes.js"></script><script src="js/data/deret2.js"></script>
 <script src="js/data/arena-soal.js"></script>
-<script src="js/data/paket-19-20.js?v=37"></script>
-<script src="js/core/arena.js?v=29"></script>
+<script fetchpriority="low" src="js/data/paket-19-20.js?v=37"></script>
+<script src="js/core/arena.js?v=30"></script>
 
 <script src="js/modules/tkp-extra-and-wrongbook.js"></script><script src="js/data/outline.js"></script>
 
@@ -358,5 +358,6 @@
 <script src="js/modules/hots-sulit-and-extras.js"></script>
 <script src="js/modules/ui-ux-upgrade.js?v=24"></script>
 <script>/* self-heal: kalau skrip gagal termuat (cache/koneksi), bersihkan cache sekali lalu muat ulang */window.addEventListener("load",function(){setTimeout(function(){var ok=typeof QZ!=="undefined"&&typeof MATERI!=="undefined"&&typeof window.__arVis!=="undefined";if(ok){try{sessionStorage.removeItem("skd-heal")}catch(e){}return}try{if(sessionStorage.getItem("skd-heal"))return;sessionStorage.setItem("skd-heal","1")}catch(e){}var go=function(){location.reload()};var p=[];if(window.caches)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));Promise.all(p).then(go,go)},2500)});</script>
+<script src="js/modules/perf-and-pdf.js?v=1"></script>
 </body>
 </html>
