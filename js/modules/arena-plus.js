@@ -194,11 +194,48 @@
     host.appendChild(card);
   }
 
+  /* ---- Upgrade Riwayat Tryout: judul lebih jelas + tombol langsung ⬇ PDF ---- */
+  function enhanceHistPdf() {
+    var box = document.querySelector("#view-tryout details.ar-hist");
+    if (!box) return;
+    var titleEl = box.querySelector("summary strong, summary b");
+    if (titleEl && titleEl.textContent.indexOf("Pembahasan") < 0) {
+      titleEl.textContent = "📄 Riwayat & Pembahasan Tryout";
+    }
+    box.querySelectorAll("button").forEach(function (btn) {
+      if (btn.classList.contains("skd-hist-pdf") || btn.dataset.skdPdfAdded) return;
+      if (!/Pembahasan/i.test(btn.textContent || "")) return;
+      btn.dataset.skdPdfAdded = "1";
+      var wrap = document.createElement("span");
+      wrap.className = "skd-hist-acts";
+      var pdfBtn = document.createElement("button");
+      pdfBtn.type = "button";
+      pdfBtn.className = "skd-hist-pdf";
+      pdfBtn.textContent = "⬇ PDF";
+      pdfBtn.title = "Buka & langsung download PDF pembahasan tryout ini";
+      pdfBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        btn.click();
+        setTimeout(function () {
+          var go = document.getElementById("arPdfBtn");
+          if (go) {
+            go.scrollIntoView({ behavior: "smooth", block: "center" });
+            if (/Download PDF/i.test(go.textContent || "")) go.click();
+          }
+        }, 320);
+      });
+      btn.parentNode.insertBefore(wrap, btn);
+      wrap.appendChild(btn);
+      wrap.appendChild(pdfBtn);
+    });
+  }
+
   function tick() {
     mountArenaTools();
     mountCompare();
     mountReportBtns();
     mountEmailRecovery();
+    enhanceHistPdf();
   }
   function init() {
     updateOnlineBar();
