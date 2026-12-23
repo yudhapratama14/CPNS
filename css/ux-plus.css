@@ -647,10 +647,32 @@ html body #ar .coret::after,
 html body .coret .ln::before,
 html body .coret .ln::after,
 html body #lesson .coret .ln::before,
-html body #ar .coret .ln::before {
+html body #ar .coret .ln::before,
+html body .coret .vr::before,
+html body .coret .vr::after {
   content: none !important;
   display: none !important;
   background: none !important;
+}
+/* Rapikan jarak sticky note ANALOGI di dalam .coret supaya tidak nabrak kotak Jebakan di atasnya */
+html body #ar .coret .analogi,
+html body #lesson .coret .analogi,
+html body #ar .coret .anx {
+  margin-top: 18px !important;
+  margin-bottom: 10px !important;
+  transform: none !important;
+  border-radius: 14px !important;
+}
+html body #ar .coret .analogi::before,
+html body #lesson .coret .analogi::before,
+html body #ar .coret .anx::before {
+  display: none !important;
+}
+/* Beri ruang napas antara badge Jawaban terbaik dan baris sorotan */
+html body #ar .coret .ok,
+html body #lesson .coret .ok {
+  margin-top: 2px;
+  margin-bottom: 2px;
 }
 html[data-theme=dark] body #lesson .coret,
 html[data-theme=dark] body #ar .coret {
