@@ -587,7 +587,8 @@
     ov.querySelector("#ssLeave").onclick = function () { ov.hidden = true; onLeave && onLeave(); };
   }
   window.addEventListener("beforeunload", function (e) {
-    if (isTryoutActive() || !isInStudy()) return;
+    if (isTryoutActive()) return;
+    if (!isInStudy()) return;
     e.preventDefault();
     e.returnValue = "";
   });
@@ -600,6 +601,7 @@
       }
     } catch (e) {}
   }
+  armBackGuard();
   document.addEventListener("pointerdown", armBackGuard, { once: true, passive: true });
   window.addEventListener("popstate", function () {
     if (allowExitBack || isTryoutActive()) return;
