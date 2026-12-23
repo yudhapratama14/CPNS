@@ -413,3 +413,74 @@ html[data-theme=dark] body #lesson .lc-act.endcard > button.ec-next {
   border-color: rgba(148, 163, 184, 0.2) !important;
   color: #E2E8F0 !important;
 }
+
+/* ==========================================================================
+   HERO HOME UPGRADE: Editorial Bento + Navy Digital Clock Tile (Light & Dark)
+   ========================================================================== */
+html body header.home .hero {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 26px !important;
+  border: 1px solid rgba(16, 44, 82, 0.09) !important;
+  background:
+    radial-gradient(65% 85% at 100% 0%, rgba(245, 166, 35, 0.16), transparent 62%),
+    radial-gradient(50% 70% at 0% 100%, rgba(16, 44, 82, 0.06), transparent 60%),
+    linear-gradient(160deg, #FFFFFF 0%, #FAFBFD 100%) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 14px 36px -16px rgba(16, 44, 82, 0.16) !important;
+}
+html[data-theme=dark] body header.home .hero {
+  background:
+    radial-gradient(65% 85% at 100% 0%, rgba(255, 194, 26, 0.14), transparent 62%),
+    radial-gradient(50% 70% at 0% 100%, rgba(59, 130, 246, 0.12), transparent 60%),
+    linear-gradient(160deg, #131D31 0%, #0D1424 100%) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+/* Live user card: crisp white elevated tile */
+html body header.home #liveCard.live-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(16, 44, 82, 0.09) !important;
+  border-radius: 14px !important;
+  padding: 9px 14px !important;
+  box-shadow: 0 4px 14px -6px rgba(16, 44, 82, 0.12) !important;
+}
+html[data-theme=dark] body header.home #liveCard.live-card {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+/* Jam digital: kartu Korpri Navy kontras tinggi + detik amber */
+html body header.home #heroClock.hero-clock {
+  background: linear-gradient(145deg, #102C52 0%, #1B4278 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 18px !important;
+  padding: 12px 18px !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 14px 28px -12px rgba(16, 44, 82, 0.55) !important;
+}
+html body header.home #heroClock .hc-t,
+html body header.home #heroClock #hcHM {
+  color: #FFFFFF !important;
+  letter-spacing: -0.02em;
+}
+html body header.home #heroClock #hcS {
+  color: #FBBF24 !important;
+  font-weight: 800 !important;
+}
+html body header.home #heroClock .hc-d,
+html body header.home #heroClock #hcD {
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-weight: 500 !important;
+}
+
+/* Chips subtes lebih rapi */
+html body header.home .hero-chips span {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(16, 44, 82, 0.1) !important;
+  box-shadow: 0 2px 6px rgba(16, 44, 82, 0.05) !important;
+  font-weight: 700 !important;
+}
+html[data-theme=dark] body header.home .hero-chips span {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
