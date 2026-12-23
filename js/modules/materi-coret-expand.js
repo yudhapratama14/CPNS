@@ -206,6 +206,78 @@
       ],
       "Jangan menebak langsung di kepala — coretan 10 detik di kertas/tombol Coret-coret jauh lebih cepat dan anti-ketuker!"
     ));
+
+    /* ---- 7. STIKMAN KHUSUS: PETA ANALOGI INTEGRITAS (Timbangan vs Bisik Gratifikasi) ---- */
+    var intPetaSvg =
+      '<div class="int-peta-stik" style="margin:12px 0 4px;padding:12px;border-radius:14px;background:#FFFFFF;border:1.5px solid rgba(217,119,6,.32);box-shadow:0 6px 16px -12px rgba(16,44,82,.2)">' +
+      '<svg viewBox="0 0 460 156" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      /* Panel Kiri: Timbangan Seimbang */
+      '<rect x="6" y="8" width="216" height="140" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>' +
+      '<text x="114" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">✓ KONSISTEN (TANPA DILIHAT)</text>' +
+      /* Timbangan */
+      '<line x1="68" y1="68" x2="160" y2="68" stroke="#0F2744" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<line x1="114" y1="48" x2="114" y2="108" stroke="#0F2744" stroke-width="2.6"/>' +
+      '<path d="M98 108h32" stroke="#0F2744" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="114" cy="48" r="5" fill="#F59E0B"/>' +
+      /* Piring kiri */
+      '<path d="M68 68l-10 20h20z" fill="none" stroke="#15803D" stroke-width="1.6"/>' +
+      '<rect x="52" y="88" width="32" height="14" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>' +
+      '<text x="68" y="98" text-anchor="middle" font-size="7.5" font-weight="800" fill="#166534">UCAPAN</text>' +
+      /* Piring kanan */
+      '<path d="M160 68l-10 20h20z" fill="none" stroke="#15803D" stroke-width="1.6"/>' +
+      '<rect x="142" y="88" width="36" height="14" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>' +
+      '<text x="160" y="98" text-anchor="middle" font-size="7.5" font-weight="800" fill="#166534">TINDAKAN</text>' +
+      /* Stikman kecil tenang */
+      '<circle cx="32" cy="78" r="7" fill="#DCFCE7" stroke="#166534" stroke-width="1.8"/>' +
+      '<path d="M32 85v20m0-13l-8 7m8-7l9-4m-9 17l-7 13m7-13l7 13" stroke="#166534" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<text x="114" y="130" text-anchor="middle" font-size="9.2" font-weight="700" fill="#166534">Pikiran = Ucapan = Tindakan</text>' +
+      '<text x="114" y="142" text-anchor="middle" font-size="8.2" fill="#475569">Angka tetap = jujur meski sendiri</text>' +
+      /* Panel Kanan: Godaan Bisik Gratifikasi */
+      '<rect x="238" y="8" width="216" height="140" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>' +
+      '<text x="346" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991B1B">✕ GODAAN GRATIFIKASI</text>' +
+      /* Stikman Pembisik + Kado */
+      '<circle cx="282" cy="68" r="8" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>' +
+      '<path d="M282 76v24m0-16l-10 8m10-8l18 2m-18 14l-8 16m8-16l8 16" stroke="#475569" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="297" y="76" width="18" height="14" rx="2" fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/>' +
+      '<path d="M306 76v14M297 83h18" stroke="#DC2626" stroke-width="1.4"/>' +
+      /* Balon bisik */
+      '<rect x="250" y="34" width="98" height="22" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>' +
+      '<text x="299" y="48" text-anchor="middle" font-size="7.8" font-weight="700" fill="#92400E">"Cuma sedikit, biasa!"</text>' +
+      /* Stikman ASN Menolak */
+      '<circle cx="384" cy="66" r="8" fill="#DBEAFE" stroke="#102C52" stroke-width="1.9"/>' +
+      '<path d="M384 74v26m0-18l-18-2m18 2l14-6m-14 20l-9 16m9-16l9 16" stroke="#102C52" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="352" y="68" width="22" height="14" rx="4" fill="#DC2626"/>' +
+      '<text x="363" y="78" text-anchor="middle" font-size="7" font-weight="800" fill="#FFFFFF">STOP!</text>' +
+      /* Papan Lapor */
+      '<rect x="394" y="40" width="52" height="26" rx="5" fill="#102C52"/>' +
+      '<text x="420" y="51" text-anchor="middle" font-size="6.8" font-weight="800" fill="#FDE68A">LAPOR KPK</text>' +
+      '<text x="420" y="61" text-anchor="middle" font-size="6.8" font-weight="700" fill="#FFFFFF">≤ 30 hari</text>' +
+      '<text x="346" y="130" text-anchor="middle" font-size="9.2" font-weight="700" fill="#991B1B">Terkait jabatan = WAJIB tolak/lapor</text>' +
+      '<text x="346" y="142" text-anchor="middle" font-size="8.2" fill="#475569">Sekecil apa pun tetap bukan hak pribadi</text>' +
+      '</svg>' +
+      '</div>';
+
+    function mountIntPetaStik() {
+      var lesson = document.getElementById("lesson");
+      if (!lesson || lesson.querySelector(".int-peta-stik")) return;
+      var nodes = lesson.querySelectorAll(".analogi, .anx, p, div");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.children.length > 4) continue;
+        var txt = el.textContent || "";
+        if (txt.indexOf("Timbangan = pikiran, ucapan, tindakan") >= 0) {
+          el.insertAdjacentHTML("afterend", intPetaSvg);
+          return;
+        }
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountIntPetaStik);
+    } else {
+      mountIntPetaStik();
+    }
+    new MutationObserver(window.__debounce ? window.__debounce(mountIntPetaStik, 220) : mountIntPetaStik)
+      .observe(document.body, { childList: true, subtree: true });
   } catch (e) {
     try { console.error("materi-coret-expand", e); } catch (_) {}
   }
