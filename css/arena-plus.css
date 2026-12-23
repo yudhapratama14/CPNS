@@ -1,20 +1,64 @@
 /* ==========================================================================
    Saku CPNS — Arena Plus (#41, #42, #45, #46, #50, #55, #57, #76, #98)
    ========================================================================== */
-/* #41: Mode Tampilan CAT BKN Asli */
+/* #41: Mode Tampilan CAT BKN Asli (hanya warna & sudut; jangan rusak varian .ghost / #arE!) */
 html.cat-bkn-mode #view-tryout,
 html.cat-bkn-mode #ar {
   background: #F1F5F9 !important;
 }
 html.cat-bkn-mode #ar .card,
-html.cat-bkn-mode #ar .q-card {
+html.cat-bkn-mode #ar .q-card,
+html.cat-bkn-mode #ar .ar-side {
   border-radius: 6px !important;
   border: 1.5px solid #94A3B8 !important;
   box-shadow: none !important;
 }
-html.cat-bkn-mode #ar .btn {
-  border-radius: 4px !important;
+html.cat-bkn-mode #ar .btn:not(.ghost) {
+  border-radius: 6px !important;
   background: #0F4C81 !important;
+  border-color: #0F4C81 !important;
+  color: #FFFFFF !important;
+}
+html.cat-bkn-mode #ar .btn.ghost {
+  border-radius: 6px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #94A3B8 !important;
+  color: #1E293B !important;
+}
+html.cat-bkn-mode #ar .btn.ghost:hover:not(:disabled) {
+  background: #F8FAFC !important;
+  border-color: #0F4C81 !important;
+  color: #0F4C81 !important;
+}
+html.cat-bkn-mode #ar .btn:disabled {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #94A3B8 !important;
+  opacity: 1 !important;
+}
+html.cat-bkn-mode #ar #arR.on {
+  background: #FEF3C7 !important;
+  border-color: #D97706 !important;
+  color: #92400E !important;
+}
+html.cat-bkn-mode #ar #arE {
+  background: #FEF2F2 !important;
+  border: 1.5px solid #DC2626 !important;
+  color: #B91C1C !important;
+  font-weight: 800 !important;
+}
+html.cat-bkn-mode #ar #arE:hover {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme=dark].cat-bkn-mode #view-tryout,
+html[data-theme=dark].cat-bkn-mode #ar {
+  background: #0F172A !important;
+}
+html[data-theme=dark].cat-bkn-mode #ar .btn.ghost {
+  background: #1E293B !important;
+  border-color: #475569 !important;
+  color: #E2E8F0 !important;
 }
 
 /* Toolbar ringkas Arena Tryout (#41, #50, #94) — full width di atas grid paket */
