@@ -170,3 +170,22 @@ html[data-theme=dark] .skd-bundle-box b { color: #FDE68A; }
 #view-progres .pg4-c:has(.pg4-tm) {
   display: none !important;
 }
+
+/* Layout 2-kolom Bento rapi untuk Progres Plus + rapatkan Rekap Minggu Ini */
+@media (min-width: 720px) {
+  #skdPgPlus {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  #skdPgPlus .pgx-wide,
+  #skdPgPlus #skdSm2Card,
+  #skdPgPlus #skdEmailRec {
+    grid-column: 1 / -1 !important;
+  }
+}
+#view-progres #pg4week {
+  margin-bottom: 12px !important;
+}
+#view-progres #pg4week .pg4-bars {
+  min-height: 48px !important;
+  height: auto !important;
+}

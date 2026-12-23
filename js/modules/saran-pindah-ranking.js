@@ -874,7 +874,7 @@ function trendPreviewHtml(){
   var Y=function(v){return(H-8-v/F*(H-16)).toFixed(1)},X=function(i){return(px+i*(W-px-10)/(V.length-1)).toFixed(1)};
   var sv='<svg viewBox="0 0 '+W+' '+H+'" class="pg3p-s"><line x1="'+px+'" x2="'+(W-4)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="currentColor" opacity=".25"/><line x1="'+px+'" x2="'+(W-4)+'" y1="'+Y(th)+'" y2="'+Y(th)+'" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.6"/><text x="2" y="'+(+Y(th)+3)+'" font-size="8" fill="currentColor">'+th+'</text><line x1="'+px+'" x2="'+(W-4)+'" y1="'+Y(tg)+'" y2="'+Y(tg)+'" stroke="#E69725" stroke-dasharray="2 3" stroke-width="1.8"/><text x="2" y="'+(+Y(tg)+3)+'" font-size="8" fill="#E69725">'+tg+'</text><polyline fill="none" stroke="#35A7A9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="'+V.map(function(v,i){return X(i)+","+Y(v)}).join(" ")+'"/>'+V.map(function(v,i){return'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.6" fill="#35A7A9" stroke="#fff" stroke-width="1.5"/>'}).join("")+'</svg>';
   var b='<div class="pg3p-ch"><h4><span style="color:#35A7A9">TWK</span><small>terakhir 118 dari 150</small></h4>'+sv+'</div><div class="pg3p-lg"><span><i style="border-top-style:dashed"></i>Ambang</span><span><i style="border-color:#E69725;border-top-style:dotted"></i>Target</span></div>';
-  return pvCard("Contoh tren per subtes","Grafik skor TWK, TIU, dan TKP dari tryout ke tryout, lengkap dengan garis ambang dan target lo.",b,"Angka hanya contoh. Grafik asli lo terisi dari 8 tryout terakhir yang lo selesaikan.")}
+  return pvCard("Contoh tren per subtes","Grafik skor TWK, TIU, dan TKP dari tryout ke tryout, lengkap dengan garis ambang dan target lu.",b,"Angka hanya contoh. Grafik asli lo terisi dari 8 tryout terakhir yang lo selesaikan.")}
 function errPreviewHtml(){
   var E=[["Terburu-buru",6,"#F59E0B"],["Kena jebakan",9,"#7F63C4"],["Konsep atau bingung",14,"#E5484D"],["Tidak terjawab",3,"#8D96A3"]];
   var b=pgRows([["TWK","48 detik per soal","ok","Aman"],["TIU","71 detik per soal","mid","Pas-pasan"],["TKP","39 detik per soal","ok","Aman"]])+'<div class="pg3p-stk">'+E.map(function(e){return'<i style="flex:'+e[1]+';background:'+e[2]+'"></i>'}).join("")+'</div><div class="pg3p-lg">'+E.map(function(e){return'<span><i style="border-color:'+e[2]+'"></i>'+e[0]+' '+e[1]+'</span>'}).join("")+'</div><div class="pg3p-tip"><b>Yang paling sering: Konsep atau bingung</b><p>Banyak salah setelah berpikir lama. Konsepnya belum kuat, buka materi topik yang lemah di Peta.</p></div>';
@@ -1007,7 +1007,7 @@ function personSub(){var plan=readPlan(),bits=[];if(plan){try{var c=compute(plan
 function coach(nm){
   var who=nm||"Pejuang",R=radar(),have=[],lg=readLog(),t=todayN(),hr=hrTarget(),s=streakNow();
   GK.forEach(function(g){AX[g].forEach(function(a){var v=R[a[0]];if(v&&v[1]>=MINDATA)have.push({name:a[1],p:v[0]/v[1]})})});
-  if(!have.length&&!lg.length&&!t)return"Belum ada data nih, "+who+". Kerjain satu tryout atau 10 soal dulu, nanti peta dan target lo terisi sendiri.";
+  if(!have.length&&!lg.length&&!t)return"Belum ada data nih, "+who+". Kerjain satu tryout atau 10 soal dulu, nanti peta dan target lu terisi sendiri.";
   if(hr&&t<hr)return"Tinggal "+(hr-t)+" soal lagi buat nutup target hari ini, "+who+". Dikit lagi.";
   if(hr&&t>=hr&&s>=2)return"Target hari ini kelar dan streak lo "+s+" hari. Konsisten banget, "+who+".";
   if(lg.length>=2){var d=logTotal(lg[lg.length-1])-logTotal(lg[lg.length-2]);if(d>0)return"Skor tryout terakhir naik "+d+" poin dari sebelumnya. Pertahankan ritmenya, "+who+".";if(d<0)return"Skor tryout terakhir turun "+(-d)+" poin. Wajar kok, cek Buku Salah dulu baru ulang lagi."}
@@ -1024,7 +1024,7 @@ function personCard(){
      +'<label class="pp-lb">Alasan lu belajar<input class="pp-in" id="ppWhy" maxlength="120" autocomplete="off" value="'+esc(dr.why)+'" placeholder="Contoh: Biar bisa bantu keluarga"><small>Muncul sebagai pengingat di kartu ini.</small></label>'
      +persExtra(dr,P)+'<p class="pp-err" id="ppErr" role="alert"></p><div class="pp-row"><button type="button" class="bp-btn pri sm" id="ppSave">Simpan</button><button type="button" class="bp-btn sm" id="ppCancel">Batal</button></div></div>'}
   h+='<div class="pp-stats"><div class="pp-st pp-s1"><span>Streak</span><b>'+s+'<small>hari</small></b></div><div class="pp-st pp-s2"><span>Hari ini</span><b>'+t+'<small>'+(hr?"/ "+hr+" soal":"soal")+'</small></b></div><div class="pp-st pp-s3"><span>Tryout</span><b>'+lg.length+'<small>selesai</small></b></div><div class="pp-st pp-s4"><span>Akurasi</span><b>'+(acc==null?"-":pc(acc)+"%")+'</b></div></div>';
-  h+='<div class="pp-say"><span class="pp-ic" aria-hidden="true">\ud83d\udcac</span><div><b>'+(nm?"Buat "+esc(nm):"Buat lo")+'</b><p>'+esc(coach(nm))+'</p>'+chipsHtml()+'</div></div>';
+  h+='<div class="pp-say"><span class="pp-ic" aria-hidden="true">\ud83d\udcac</span><div><b>'+(nm?"Buat "+esc(nm):"Buat lu")+'</b><p>'+esc(coach(nm))+'</p>'+chipsHtml()+'</div></div>';
   if(P.goal||P.why){h+='<div class="pp-goal">'+(P.goal?'<p><span>Impian</span><b>'+esc(P.goal)+'</b></p>':"")+(P.why?'<blockquote>\u201c'+esc(P.why)+'\u201d</blockquote>':"")+'</div>'}
   else if(!ui.pp)h+='<button type="button" class="pp-link" id="ppSet">Tulis impian dan alasan belajar lu</button>';
   return h+"</section>"}
