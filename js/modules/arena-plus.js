@@ -575,7 +575,30 @@
     e.returnValue = "";
   });
 
-  var allowHomeOnce = false;
+  var allowHomeOnce = false, allowExitBack = false;
+  function armBackGuard() {
+    try {
+      if (!history.state || !history.state.skdStayGuard) {
+        history.pushState({ skdStayGuard: 1 }, "");
+      }
+    } catch (e) {}
+  }
+  document.addEventListener("pointerdown", armBackGuard, { once: true, passive: true });
+  window.addEventListener("popstate", function () {
+    if (allowExitBack || isTryoutActive()) return;
+    /* Hanya tahan kalau user benar-benar di layar Beranda (Home) dan tidak sedang buka Glosarium/Lesson */
+    var vh = document.getElementById("view-home");
+    var inHome = !!(vh && vh.classList.contains("is-active"));
+    var sgOpen = document.querySelector(".sg-ov.is-open");
+    if (!inHome || isInStudy() || sgOpen) return;
+    try { history.pushState({ skdStayGuard: 1 }, ""); } catch (e) {}
+    showStayModal(function () {
+      allowExitBack = true;
+      history.back();
+      setTimeout(function () { allowExitBack = false; }, 1200);
+    });
+  });
+
   document.addEventListener("click", function (e) {
     var b = e.target.closest('.nav-btn[data-view="home"]');
     if (!b) return;
