@@ -291,7 +291,20 @@
     });
   }
 
+  function isProgresPro() {
+    try { return typeof window.__pdKode === "function" && !!window.__pdKode(); } catch (e) { return false; }
+  }
+
   function printLessonClean(title) {
+    if (!isProgresPro()) {
+      if (typeof window.__pdOpen === "function") {
+        window.__pdOpen();
+      } else {
+        var pb = document.querySelector('.nav-btn[data-view="progres"]');
+        if (pb) pb.click();
+      }
+      return;
+    }
     var materi = document.querySelector("#lesson .lc.materi");
     if (!materi) { window.print(); return; }
     // Buka semua <details> sementara agar seluruh sub-materi ikut tercetak rapi
@@ -307,15 +320,20 @@
     }
     var dt = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
     hdr.innerHTML =
-      '<div class="sph-kicker">SAKU CPNS · RINGKASAN MATERI SKD 2026</div>' +
-      '<div class="sph-title">' + escHtml(title || "Ringkasan Materi") + '</div>' +
-      '<div class="sph-meta">Acuan resmi: Kepmen PANRB 674/2026 · Dicetak ' + escHtml(dt) + '</div>';
+      '<div class="sph-top">' +
+        '<div>' +
+          '<div class="sph-kicker">SAKU CPNS · MODUL RINGKASAN SKD 2026</div>' +
+          '<div class="sph-title">' + escHtml(title || "Ringkasan Materi") + '</div>' +
+        '</div>' +
+        '<div class="sph-badge">PRO · KEPMEN 674/2026</div>' +
+      '</div>' +
+      '<div class="sph-meta">Acuan resmi Kepmen PANRB 674/2026 · Dicetak ' + escHtml(dt) + ' · yudhapratama14.github.io/CPNS</div>';
 
     var ftr = document.getElementById("skdPrintFtr");
     if (!ftr) {
       ftr = document.createElement("div");
       ftr.id = "skdPrintFtr";
-      ftr.textContent = "Saku CPNS (yudhapratama14.github.io/CPNS) — Belajar & Tryout SKD CPNS 2026 Gratis";
+      ftr.textContent = "Modul Saku CPNS PRO · yudhapratama14.github.io/CPNS — Hak guna pribadi untuk persiapan SKD CPNS 2026";
       materi.appendChild(ftr);
     }
 
@@ -464,6 +482,15 @@
         hasF5 = !!(lid && allN && allN[lid] && String(allN[lid]).trim());
       } catch (e) {}
       noteBtn.classList.toggle("has-note", hasF5);
+    }
+    var prBtn = tb.querySelector('[data-act="print"]');
+    if (prBtn) {
+      var pro = isProgresPro();
+      prBtn.classList.toggle("is-locked", !pro);
+      prBtn.title = pro ? "Cetak ringkasan bab ke PDF A4" : "Fitur Progres PRO (Rp5.000 sekali bayar)";
+      prBtn.innerHTML = pro
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Cetak Bab</span>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Cetak Bab · Rp5rb</span>';
     }
 
     // #24 Jump-to-Section TOC (pakai details.mc > summary atau h4 yang aktif di DOM)
@@ -696,6 +723,7 @@
     var obs = new MutationObserver(window.__debounce ? window.__debounce(tick, 220) : tick);
     obs.observe(document.body, { childList: true, subtree: true });
   }
+  window.addEventListener("skd-pd-change", function () { try { enhanceLesson(); } catch (e) {} });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
