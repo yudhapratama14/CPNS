@@ -406,59 +406,12 @@
           ttsRate = ttsRate > 1 ? 0.94 : 1.15;
           b.textContent = ttsRate > 1 ? "1.15×" : "1×";
         } else if (a === "note") {
-          var nb = document.getElementById("skdNoteBox");
-          if (nb) {
-            nb.hidden = !nb.hidden;
-            b.classList.toggle("is-on", !nb.hidden);
-            return;
+          var f5 = document.getElementById("f5note");
+          if (f5) {
+            f5.scrollIntoView({ behavior: "smooth", block: "center" });
+            var ta5 = f5.querySelector("textarea");
+            if (ta5) setTimeout(function () { ta5.focus(); }, 280);
           }
-          nb = document.createElement("div");
-          nb.id = "skdNoteBox";
-          var k = getTopicKey();
-          var savedTxt = lsGet(k) || "";
-          nb.innerHTML =
-            '<div class="nb-hd"><b>📝 Catatan pribadi bab ini</b><span class="nb-st" id="skdNbSt">' + (savedTxt ? "Tersimpan ✓" : "Otomatis tersimpan") + '</span></div>' +
-            '<textarea placeholder="Tulis poin penting, rumus cepat, atau jembatan keledai bab ini..."></textarea>' +
-            '<div class="nb-ft"><small id="skdNbCnt">' + savedTxt.length + ' karakter</small><div class="nb-acts">' +
-            '<button type="button" data-nb="copy">Salin</button>' +
-            '<button type="button" data-nb="dl">Unduh .txt</button>' +
-            '<button type="button" data-nb="close">Tutup</button>' +
-            '</div></div>';
-          var ta = nb.querySelector("textarea");
-          ta.value = savedTxt;
-          var stEl = nb.querySelector("#skdNbSt");
-          var cntEl = nb.querySelector("#skdNbCnt");
-          ta.addEventListener("input", function () {
-            lsSet(k, ta.value);
-            if (cntEl) cntEl.textContent = ta.value.length + " karakter";
-            if (stEl) stEl.textContent = "Tersimpan ✓";
-            b.classList.toggle("has-note", ta.value.trim().length > 0);
-          });
-          nb.addEventListener("click", function (ev) {
-            var ab = ev.target.closest("button[data-nb]");
-            if (!ab) return;
-            var act = ab.dataset.nb;
-            if (act === "close") { nb.hidden = true; b.classList.remove("is-on"); }
-            else if (act === "copy") {
-              if (!ta.value.trim()) { if (stEl) stEl.textContent = "Catatan masih kosong"; return; }
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(ta.value).then(function () { if (stEl) stEl.textContent = "Disalin ke clipboard ✓"; });
-              }
-            } else if (act === "dl") {
-              if (!ta.value.trim()) { if (stEl) stEl.textContent = "Catatan masih kosong"; return; }
-              var blob = new Blob(["CATATAN SAKU CPNS — " + title + "\n\n" + ta.value], { type: "text/plain;charset=utf-8" });
-              var url = URL.createObjectURL(blob);
-              var dl = document.createElement("a");
-              dl.href = url;
-              dl.download = "catatan-" + title.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) + ".txt";
-              document.body.appendChild(dl); dl.click(); dl.remove();
-              setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-              if (stEl) stEl.textContent = "File .txt diunduh ✓";
-            }
-          });
-          tb.parentNode.insertBefore(nb, tb.nextSibling);
-          b.classList.add("is-on");
-          ta.focus();
         } else if (a === "print") {
           printLessonClean(title);
         }
@@ -468,7 +421,15 @@
       mb.parentNode.insertBefore(tb, mb.nextSibling);
     }
     var noteBtn = tb.querySelector('[data-act="note"]');
-    if (noteBtn) noteBtn.classList.toggle("has-note", (lsGet(getTopicKey()) || "").trim().length > 0);
+    if (noteBtn) {
+      var hasF5 = false;
+      try {
+        var lid = window.__les && window.__les.id;
+        var allN = JSON.parse(localStorage.getItem("skd-notes") || "{}");
+        hasF5 = !!(lid && allN && allN[lid] && String(allN[lid]).trim());
+      } catch (e) {}
+      noteBtn.classList.toggle("has-note", hasF5);
+    }
 
     // #24 Jump-to-Section TOC (pakai details.mc > summary atau h4 yang aktif di DOM)
     var oldToc = document.getElementById("skdToc");
