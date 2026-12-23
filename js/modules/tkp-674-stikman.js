@@ -192,3 +192,55 @@
     });
   } catch (e) { try { console.error("tkp-comic", e); } catch (_) {} }
 })();
+
+/* ---- Sisipkan komik Stikman animasi BENAR vs JEBAKAN di semua 8 bab TWK ---- */
+(function () {
+  "use strict";
+  try {
+    if (typeof MATERI === "undefined") return;
+    function twkComic(goodLbl, badLbl) {
+      return (
+        '<div class="twk-comic" style="background:#FFFDF5;border:1.5px solid #F2D9A0;border-radius:16px;padding:12px 14px;margin:10px 0 12px;color:#111827">' +
+        '<svg viewBox="0 0 360 96" width="360" height="96" style="display:block;margin:0 auto;max-width:100%;height:auto" role="img" aria-label="Perbandingan stikman sikap benar TWK dan jebakan">' +
+        '<rect x="4" y="4" width="168" height="88" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>' +
+        '<g class="stk-bob"><circle cx="38" cy="28" r="9" fill="#fff" stroke="#111827" stroke-width="2.2"/>' +
+        '<path d="M35 27h1M41 27h1M35 31q3 2.5 6 0" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<path d="M38 37v22M38 44l14-6M38 44l-10 8M38 59l-8 18M38 59l8 18" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/></g>' +
+        '<g class="stk-pop"><circle cx="56" cy="34" r="8" fill="#10B981"/><path d="M52 34l3 3 5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>' +
+        '<text x="114" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065F46">SIKAP BENAR ✓</text>' +
+        '<text x="114" y="48" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">' + goodLbl[0] + '</text>' +
+        '<text x="114" y="64" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">' + goodLbl[1] + '</text>' +
+        '<rect x="188" y="4" width="168" height="88" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.6"/>' +
+        '<g class="stk-wave"><circle cx="222" cy="28" r="9" fill="#fff" stroke="#111827" stroke-width="2.2"/>' +
+        '<path d="M219 27h1M225 27h1M219 33q3-2.5 6 0" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>' +
+        '<path d="M222 37v22M222 44l12 8M222 44l-12 8M222 59l-8 18M222 59l8 18" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/></g>' +
+        '<circle cx="240" cy="34" r="8" fill="#EF4444"/><path d="M237 31l6 6M243 31l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' +
+        '<text x="298" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991B1B">JEBAKAN ✕</text>' +
+        '<text x="298" y="48" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">' + badLbl[0] + '</text>' +
+        '<text x="298" y="64" text-anchor="middle" font-size="11" font-weight="600" fill="#111827">' + badLbl[1] + '</text>' +
+        '</svg></div>'
+      );
+    }
+
+    var TWK_SCENES = {
+      nas: [["Nasionalisme sipil:", "terbuka dan inklusif"], ["Chauvinisme /", "anti bangsa lain"]],
+      int: [["Tolak suap + lapor", "gratifikasi ≤30 hari"], ["Terima hadiah", "karena sungkan"]],
+      bela: [["Sesuai profesi dan", "jalur hukum resmi"], ["Main hakim sendiri", "atas nama patriot"]],
+      pancasila: [["Bedakan sila 2, 3,", "4, dan 5 di kasus"], ["Semua kebaikan", "dianggap Sila 2"]],
+      uud: [["Semua lembaga", "sejajar (amandemen)"], ["MPR masih lembaga", "tertinggi negara"]],
+      nkri: [["Otonomi daerah", "dalam bingkai NKRI"], ["Putra daerah", "menutup akses luar"]],
+      bti: [["Beda tapi setara", "dan saling hormat"], ["Mayoritas paksa", "minoritas ikut"]],
+      bhs: [["Hemat, baku EYD V,", "dan jelas S–P-nya"], ["Pleonasme: para", "hadirin sekalian"]]
+    };
+
+    Object.keys(TWK_SCENES).forEach(function (id) {
+      var m = MATERI[id];
+      if (typeof m !== "string" || m.indexOf("twk-comic") >= 0) return;
+      var rx = /<h4>(?:Contoh berpembahasan|Contoh[^<]*|Jebakan[^<]*)<\/h4>/i;
+      var mt = rx.exec(m);
+      if (!mt) return;
+      var pos = mt.index + mt[0].length;
+      MATERI[id] = m.slice(0, pos) + twkComic(TWK_SCENES[id][0], TWK_SCENES[id][1]) + m.slice(pos);
+    });
+  } catch (e) { try { console.error("twk-comic", e); } catch (_) {} }
+})();
