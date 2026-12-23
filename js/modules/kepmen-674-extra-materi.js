@@ -148,6 +148,54 @@
       '</svg>',
       "<b>Prinsip utama:</b> Bantu kelompok rentan secara <b>bermartabat, transparan ke antrean lain, dan tetap patuh prosedur</b>!"
     ));
+    /* 7. TWK pancasila: Lambang ASLI Garuda Pancasila + 5 Perisai Resmi (bukan coretan!) */
+    var garudaHtml =
+      '<div class="mc-cx" style="margin:14px 0;padding:16px;border-radius:18px;background:radial-gradient(75% 55% at 50% 0%,rgba(245,166,35,.14),transparent 70%),#FFFEFA;border:1.5px solid rgba(217,119,6,.36);box-shadow:0 10px 26px -16px rgba(16,44,82,.22);color:#0F172A">' +
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
+      '<span style="padding:3px 10px;border-radius:999px;background:#102C52;color:#FDE68A;font-size:10.5px;font-weight:800;letter-spacing:.04em">LAMBANG RESMI</span>' +
+      '<b style="font-size:15px;color:#102C52">Garuda Pancasila &amp; Makna 17 · 8 · 19 · 45</b>' +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;background:#FFFFFF;border:1px solid rgba(16,44,82,.08);border-radius:14px;padding:14px">' +
+      '<img src="assets/images/svg-ac795b92.svg" alt="Lambang Garuda Pancasila" style="width:170px;height:auto;max-width:100%;display:block" loading="lazy">' +
+      '<div style="flex:1 1 200px;min-width:190px;font-size:13px;line-height:1.55;color:#1E293B">' +
+      '<div style="font-weight:800;color:#102C52;margin-bottom:6px">Jumlah Bulu = Proklamasi 17 Agustus 1945</div>' +
+      '<div>• <b>17</b> helai bulu pada masing-masing sayap</div>' +
+      '<div>• <b>8</b> helai bulu pada ekor</div>' +
+      '<div>• <b>19</b> helai bulu pangkal ekor (bawah perisai)</div>' +
+      '<div>• <b>45</b> helai bulu pada leher</div>' +
+      '<div style="margin-top:8px;padding:6px 10px;border-radius:9px;background:#FFFBEB;border-left:3px solid #D97706;font-size:12px;color:#78350F"><b>Dasar hukum:</b> Pasal 36A UUD NRI 1945 &amp; UU 24/2009 (kepala menoleh ke kanan).</div>' +
+      '</div></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px">' +
+      [
+        ["assets/images/svg-53494d11.svg", "#0F172A", "Sila 1", "Bintang Emas"],
+        ["assets/images/svg-a9731c6e.svg", "#B91C1C", "Sila 2", "Rantai"],
+        ["assets/images/svg-cbcb484f.svg", "#F8FAFC", "Sila 3", "Pohon Beringin"],
+        ["assets/images/svg-7d5c3e8a.svg", "#B91C1C", "Sila 4", "Kepala Banteng"],
+        ["assets/images/svg-ae618ac2.svg", "#F8FAFC", "Sila 5", "Padi &amp; Kapas"]
+      ].map(function (it) {
+        return '<div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:#FFFFFF;border:1px solid rgba(16,44,82,.1)">' +
+          '<span style="width:36px;height:36px;flex:none;border-radius:9px;background:' + it[1] + ';border:1px solid rgba(16,44,82,.16);display:grid;place-items:center;padding:4px">' +
+          '<img src="' + it[0] + '" alt="' + it[3] + '" style="width:100%;height:100%;object-fit:contain" loading="lazy">' +
+          '</span>' +
+          '<div style="line-height:1.25"><b style="display:block;font-size:11.5px;color:#102C52">' + it[2] + '</b><span style="font-size:11px;color:#475569">' + it[3] + '</span></div>' +
+          '</div>';
+      }).join("") +
+      '</div></div>';
+
+    if (typeof MATERI.pancasila === "string" && MATERI.pancasila.indexOf("Garuda Pancasila &amp; Makna") < 0) {
+      /* Tampilkan tepat di bagian atas materi Pancasila agar langsung terlihat */
+      var rx = /(<\/h4>)/i;
+      var m = rx.exec(MATERI.pancasila);
+      if (m) {
+        var at = m.index + m[0].length;
+        MATERI.pancasila = MATERI.pancasila.slice(0, at) + garudaHtml + MATERI.pancasila.slice(at);
+      } else {
+        MATERI.pancasila = garudaHtml + MATERI.pancasila;
+      }
+      if (typeof OUTLINE !== "undefined" && Array.isArray(OUTLINE.pancasila)) {
+        OUTLINE.pancasila.push({ g: "Ekspansi 674/2026", i: [{ t: "Garuda Pancasila dan 5 Simbol Resmi" }] });
+      }
+    }
   } catch (e) {
     try { console.error("kepmen-674-extra-materi", e); } catch (_) {}
   }
