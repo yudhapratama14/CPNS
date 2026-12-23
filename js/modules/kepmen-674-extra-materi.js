@@ -77,19 +77,21 @@
     add("int", "Stikman 9 nilai integritas KPK dan 3 delik kembar", card(
       "STIKMAN TWK · INTEGRITAS", "#0F766E",
       "9 Nilai KPK + Suap vs Gratifikasi vs Pemerasan",
-      '<svg viewBox="0 0 460 120" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
-      '<rect x="6" y="8" width="448" height="36" rx="9" fill="#102C52"/>' +
-      '<text x="230" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FDE68A">9 Nilai: Ju-Pe-Man-Di-Ta-Ke-Seder-Be-Ad (Jujur · Peduli · Mandiri · Disiplin · Tanggung jawab · Kerja keras · Sederhana · Berani · Adil)</text>' +
-      '<rect x="6" y="52" width="144" height="60" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>' +
-      '<text x="78" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991B1B">SUAP</text>' +
-      '<text x="78" y="89" text-anchor="middle" font-size="8.6" fill="#334155">Ada kesepakatan</text><text x="78" y="102" text-anchor="middle" font-size="8.6" fill="#991B1B">timbal balik (deal)</text>' +
-      '<rect x="158" y="52" width="144" height="60" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>' +
-      '<text x="230" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400E">GRATIFIKASI</text>' +
-      '<text x="230" y="89" text-anchor="middle" font-size="8.6" fill="#334155">Tanpa deal awal,</text><text x="230" y="102" text-anchor="middle" font-size="8.6" fill="#92400E">lapor ≤ 30 hari kerja</text>' +
-      '<rect x="310" y="52" width="144" height="60" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>' +
-      '<text x="382" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338CA">PEMERASAN</text>' +
-      '<text x="382" y="89" text-anchor="middle" font-size="8.6" fill="#334155">Pejabat memaksa</text><text x="382" y="102" text-anchor="middle" font-size="8.6" fill="#4338CA">warga membayar</text>' +
-      '</svg>',
+      '<svg viewBox="0 0 480 148" width="100%" style="max-width:480px;display:block;margin:0 auto" font-family="Coret,cursive">' +
+      '<g filter="url(#ddWob)">' +
+      '<rect x="8" y="6" width="464" height="50" rx="10" fill="#FEF3C7" fill-opacity=".65" stroke="#1E293B" stroke-width="2"/>' +
+      '<text x="240" y="26" text-anchor="middle" font-size="14.5" font-weight="700" fill="#102C52">9 Nilai KPK: Ju-Pe-Man-Di-Ta-Ke-Seder-Be-Ad</text>' +
+      '<text x="240" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">Jujur · Peduli · Mandiri · Disiplin · Tanggung jawab · Kerja keras · Sederhana · Berani · Adil</text>' +
+      '<rect x="8" y="68" width="146" height="70" rx="10" fill="#FEE2E2" fill-opacity=".65" stroke="#DC2626" stroke-width="2"/>' +
+      '<text x="81" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#991B1B">1. SUAP</text>' +
+      '<text x="81" y="110" text-anchor="middle" font-size="13" fill="#1E293B">Ada deal awal</text><text x="81" y="128" text-anchor="middle" font-size="12.5" fill="#DC2626">(timbal balik)</text>' +
+      '<rect x="167" y="68" width="146" height="70" rx="10" fill="#FEF3C7" fill-opacity=".65" stroke="#D97706" stroke-width="2"/>' +
+      '<text x="240" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#92400E">2. GRATIFIKASI</text>' +
+      '<text x="240" y="110" text-anchor="middle" font-size="13" fill="#1E293B">Terkait jabatan</text><text x="240" y="128" text-anchor="middle" font-size="12.5" fill="#B45309">(lapor ≤ 30 HK)</text>' +
+      '<rect x="326" y="68" width="146" height="70" rx="10" fill="#E0F2FE" fill-opacity=".65" stroke="#2563EB" stroke-width="2"/>' +
+      '<text x="399" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#1D4ED8">3. PEMERASAN</text>' +
+      '<text x="399" y="110" text-anchor="middle" font-size="13" fill="#1E293B">Pejabat memaksa</text><text x="399" y="128" text-anchor="middle" font-size="12.5" fill="#1D4ED8">(malak warga)</text>' +
+      '</g></svg>',
       "<b>Cara bedain 3 detik:</b> <b>Deal awal</b> = Suap · <b>Kasih cuma-cuma terkait jabatan</b> = Gratifikasi · <b>Pejabat malak duluan</b> = Pemerasan!"
     ));
 
