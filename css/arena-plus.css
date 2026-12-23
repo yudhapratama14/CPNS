@@ -490,3 +490,51 @@ html[data-theme=dark] .skd-hist-pdf.is-locked {
   color: #64748B;
   margin: 0 0 8px;
 }
+
+/* Banner kecil izin Notif Lucu di Beranda */
+.skd-notif-ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #EFF6FF, #FFFBEB);
+  border: 1px solid rgba(16, 44, 82, 0.14);
+  font-size: 12.5px;
+  color: #102C52;
+}
+html[data-theme=dark] .skd-notif-ask {
+  background: #131C2E;
+  border-color: rgba(245, 166, 35, 0.28);
+  color: #FDE68A;
+}
+.skd-notif-ask .sna-acts { display: inline-flex; align-items: center; gap: 6px; }
+.skd-notif-ask .sna-ok {
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.skd-notif-ask .sna-ok:hover { background: #1A4074; }
+.skd-notif-ask .sna-x {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(16, 44, 82, 0.1);
+  color: #102C52;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html[data-theme=dark] .skd-notif-ask .sna-x {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FDE68A;
+}

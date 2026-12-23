@@ -406,6 +406,7 @@
     mountRankTabs();
     mountLessonGreeting();
     trackPracticeStreak();
+    mountNotifAsk();
   }
   /* ---- Personalisasi akrab memakai nama panggilan user ---- */
   function userNick() {
@@ -427,9 +428,60 @@
     "Fokus bentar yuk, {N} — bagian ini langganan keluar di SKD!",
     "Santai tapi serius ya {N}, jangan ketipu opsi jebakan!"
   ];
-  var lastNudgeAt = 0, hiddenAt = 0, origTitle = document.title, okStreak = 0;
+  var lastNudgeAt = 0, hiddenAt = 0, origTitle = document.title, okStreak = 0, titleTimer = null;
   function pickNudge() {
     return NUDGE_MSGS[Math.floor(Math.random() * NUDGE_MSGS.length)].replace(/\{N\}/g, userNick());
+  }
+  function stopTitleBlink() {
+    if (titleTimer) { clearInterval(titleTimer); titleTimer = null; }
+    try { document.title = origTitle; } catch (e) {}
+  }
+  function startTitleBlink() {
+    if (titleTimer) return;
+    var msgs = ["Balik belajar woy 👀 — Saku CPNS", "Saingan lu gaspol 🔥 — Saku CPNS"];
+    var k = 0;
+    try { document.title = msgs[0]; } catch (e) {}
+    titleTimer = setInterval(function () {
+      k = 1 - k;
+      try { document.title = msgs[k]; } catch (e) {}
+    }, 1800);
+  }
+  function mountNotifAsk() {
+    if (typeof Notification === "undefined" || Notification.permission !== "default") return;
+    if (sessionStorage.getItem("skd-notif-dismiss") === "1") return;
+    var host = document.querySelector("#view-home .view-inner");
+    if (!host || document.getElementById("skdNotifAsk")) return;
+    var bar = document.createElement("div");
+    bar.id = "skdNotifAsk";
+    bar.className = "skd-notif-ask";
+    bar.innerHTML =
+      '<span>🔔 <b>Aktifin notif lucu</b> biar langsung ditegur kalau lu kabur pindah tab!</span>' +
+      '<div class="sna-acts">' +
+      '<button type="button" class="sna-ok">Aktifkan Notif</button>' +
+      '<button type="button" class="sna-x" aria-label="Tutup">×</button>' +
+      '</div>';
+    bar.querySelector(".sna-ok").addEventListener("click", function () {
+      Notification.requestPermission().then(function (perm) {
+        bar.remove();
+        if (perm === "granted") {
+          try {
+            new Notification("Saku CPNS 👀", {
+              body: "Mantap " + userNick() + "! Kalau lu pindah tab nanti langsung gw tegur wkwk.",
+              icon: "icon-192.png",
+              tag: "skd-nudge-test"
+            });
+          } catch (e) {}
+          toast("✓ Notif aktif! Coba pindah tab buat tes.", 3600);
+        } else {
+          toast("Izin notif ditolak — judul tab & toast tetap jalan kok.", 3600);
+        }
+      });
+    });
+    bar.querySelector(".sna-x").addEventListener("click", function () {
+      try { sessionStorage.setItem("skd-notif-dismiss", "1"); } catch (e) {}
+      bar.remove();
+    });
+    host.insertBefore(bar, host.firstChild);
   }
   function mountLessonGreeting() {
     var lesson = document.getElementById("lesson");
@@ -465,7 +517,7 @@
   function fireNudge(msg, allowOsNotif) {
     if (isTryoutActive()) return;
     var now = Date.now();
-    if (now - lastNudgeAt < 45000) return;
+    if (now - lastNudgeAt < 12000) return;
     lastNudgeAt = now;
     toast(msg, 4800);
     if (allowOsNotif && typeof Notification !== "undefined" && Notification.permission === "granted") {
@@ -478,14 +530,13 @@
     if (isTryoutActive()) return;
     if (document.hidden) {
       hiddenAt = Date.now();
-      var m = pickNudge();
-      try { document.title = "Balik belajar woy 👀 — Saku CPNS"; } catch (e) {}
+      startTitleBlink();
       if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-        fireNudge(m, true);
+        fireNudge(pickNudge(), true);
       }
     } else {
-      try { document.title = origTitle; } catch (e) {}
-      if (hiddenAt && Date.now() - hiddenAt >= 3500) {
+      stopTitleBlink();
+      if (hiddenAt && Date.now() - hiddenAt >= 1200) {
         fireNudge(pickNudge(), false);
       }
       hiddenAt = 0;
