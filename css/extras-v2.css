@@ -131,6 +131,32 @@ html[data-theme=dark] #skdBatBox { background: #131C2E; color: #F1F5F9; }
 .bat-opts button:hover { border-color: #102C52; }
 .bat-opts button.ok { background: #DCFCE7; border-color: #16A34A; color: #166534; font-weight: 700; }
 .bat-opts button.bad { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+.bat-sub { font-size: 13.5px; line-height: 1.55; color: #475569; margin: 4px 0 12px; }
+html[data-theme=dark] .bat-sub { color: #CBD5E1; }
+.bat-target { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: #FFFBEB; border: 1.5px solid #F59E0B; color: #78350F; font-size: 13px; margin-bottom: 10px; }
+.bat-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 14px; }
+.bat-meta span { padding: 4px 10px; border-radius: 999px; background: #F1F5F9; }
+html[data-theme=dark] .bat-meta span { background: rgba(255,255,255,.08); color: #E2E8F0; }
+.bat-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.bat-msg { font-size: 12px; font-weight: 600; color: #15803D; margin: 8px 0 0; }
+.bat-prog { height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; margin: 0 0 10px; }
+.bat-prog i { display: block; height: 100%; background: linear-gradient(90deg, #102C52, #F5A623); transition: width 0.25s ease; }
+.bat-verdict { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px; border-radius: 14px; margin-bottom: 10px; text-align: center; }
+.bat-verdict b { font-size: 20px; font-weight: 900; }
+.bat-verdict span { font-size: 12.5px; opacity: 0.9; }
+.bat-verdict.win { background: #DCFCE7; color: #166534; border: 1.5px solid #16A34A; }
+.bat-verdict.lose { background: #FEE2E2; color: #991B1B; border: 1.5px solid #DC2626; }
+.bat-verdict.draw { background: #FEF3C7; color: #92400E; border: 1.5px solid #D97706; }
+.bat-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 8px 0; }
+.bat-vs.one { grid-template-columns: 1fr; }
+.bat-vcol { padding: 12px; border-radius: 14px; background: #F8FAFC; border: 1px solid rgba(16,44,82,.1); text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.bat-vcol.me { background: #EFF6FF; border-color: #102C52; }
+html[data-theme=dark] .bat-vcol { background: rgba(255,255,255,.06); border-color: rgba(148,163,184,.2); }
+.bat-vcol small { font-size: 11px; font-weight: 700; opacity: 0.75; }
+.bat-vcol strong { font-size: 22px; font-weight: 900; color: #102C52; }
+html[data-theme=dark] .bat-vcol strong { color: #F8FAFC; }
+.bat-vcol span { font-size: 12px; opacity: 0.8; }
+.bat-vsep { font-weight: 900; font-size: 13px; color: #D97706; }
 
 /* #32: SM-2 review modal/box */
 .sm2-qbox {
