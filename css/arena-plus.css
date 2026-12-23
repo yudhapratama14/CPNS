@@ -17,28 +17,49 @@ html.cat-bkn-mode #ar .btn {
   background: #0F4C81 !important;
 }
 
-/* Toolbar ringkas Arena Tryout (#41, #50) */
+/* Toolbar ringkas Arena Tryout (#41, #50, #94) — full width di atas grid paket */
 .skd-ar-tools {
+  grid-column: 1 / -1 !important;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin: 8px 0 12px;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 82, 0.09);
+  box-shadow: 0 4px 14px -10px rgba(16, 44, 82, 0.16);
+}
+html[data-theme=dark] .skd-ar-tools {
+  background: #131C2E;
+  border-color: rgba(148, 163, 184, 0.16);
 }
 .skd-ar-tools button {
-  padding: 5px 11px;
+  padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(16, 44, 82, 0.16);
-  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 82, 0.15);
+  background: #F8FAFC;
   color: #334155;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+}
+.skd-ar-tools button:hover {
+  border-color: #102C52;
+  color: #102C52;
 }
 .skd-ar-tools button.is-on {
   background: #102C52;
   color: #FFFFFF;
   border-color: #102C52;
+}
+.skd-ar-tools #skdBatBtn {
+  margin-left: auto;
+}
+@media (max-width: 720px) {
+  .skd-ar-tools #skdBatBtn { margin-left: 0; }
 }
 html[data-theme=dark] .skd-ar-tools button {
   background: #162036;
@@ -51,30 +72,76 @@ html[data-theme=dark] .skd-ar-tools button.is-on {
   border-color: #F5A623;
 }
 
-/* #46: Compare 2 tryout card */
+/* #46: Compare 2 tryout card — full width, sleek compact */
 #skdCmpBox {
-  margin: 10px 0 14px;
-  padding: 10px 14px;
-  border-radius: 14px;
+  grid-column: 1 / -1 !important;
+  margin: 0 0 4px;
+  padding: 0;
+  border-radius: 16px;
   background: #FFFFFF;
-  border: 1px solid rgba(16, 44, 82, 0.1);
-  font-size: 12.5px;
+  border: 1px solid rgba(16, 44, 82, 0.09);
+  box-shadow: 0 4px 14px -10px rgba(16, 44, 82, 0.14);
+  font-size: 13px;
+  overflow: hidden;
 }
 html[data-theme=dark] #skdCmpBox { background: #131C2E; border-color: rgba(148, 163, 184, 0.16); color: #E2E8F0; }
-#skdCmpBox summary { cursor: pointer; font-weight: 700; color: #102C52; }
+#skdCmpBox summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #102C52;
+}
+#skdCmpBox summary::-webkit-details-marker { display: none; }
+#skdCmpBox summary::after {
+  content: "▾";
+  font-size: 13px;
+  opacity: 0.6;
+  margin-left: 6px;
+  transition: transform 0.2s ease;
+}
+#skdCmpBox[open] summary::after { transform: rotate(180deg); }
 html[data-theme=dark] #skdCmpBox summary { color: #FDE68A; }
+.skd-cmp-diff {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-left: auto;
+  background: #F1F5F9;
+  color: #334155;
+}
+.skd-cmp-diff.up { background: #DCFCE7; color: #166534; }
+.skd-cmp-diff.dn { background: #FEE2E2; color: #991B1B; }
 .skd-cmp-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 10px;
+  padding: 0 14px 14px;
+}
+@media (max-width: 520px) {
+  .skd-cmp-grid { grid-template-columns: 1fr; }
 }
 .skd-cmp-col {
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: rgba(16, 44, 82, 0.04);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 44, 82, 0.08);
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-html[data-theme=dark] .skd-cmp-col { background: rgba(255, 255, 255, 0.05); }
+.skd-cmp-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; }
+.skd-cmp-sc { font-size: 20px; font-weight: 800; color: #102C52; line-height: 1.2; }
+.skd-cmp-sc small { font-size: 12px; font-weight: 600; color: #64748B; margin-left: 2px; }
+.skd-cmp-sub { font-size: 11.5px; color: #475569; margin-top: 2px; }
+html[data-theme=dark] .skd-cmp-col { background: rgba(255, 255, 255, 0.05); border-color: rgba(148, 163, 184, 0.14); }
+html[data-theme=dark] .skd-cmp-sc { color: #F8FAFC; }
 
 /* #55: Tombol Laporkan Soal 1 klik */
 .skd-rep-btn {

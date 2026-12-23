@@ -124,20 +124,50 @@
   function mountCompare() {
     var root = document.querySelector("#view-tryout .view-inner");
     if (!root || document.getElementById("skdCmpBox")) return;
-    var logs = jget("skd-skorlog", []);
-    if (!Array.isArray(logs) || logs.length < 2) return;
-    var a = logs[logs.length - 1], b = logs[logs.length - 2];
+    var hist = jget("skd-ar-hist", []);
+    var items = [];
+    if (Array.isArray(hist) && hist.length >= 2) {
+      /* skd-ar-hist terbaru ada di index 0 */
+      items = [hist[1], hist[0]].map(function (h) {
+        var sc = h.sc || {};
+        var w = +(h.twk || sc.twk || 0);
+        var i = +(h.tiu || sc.tiu || 0);
+        var k = +(h.tkp || sc.tkp || 0);
+        var tot = +(typeof h.total === "number" ? h.total : (w + i + k));
+        var mx = +(h.tmax || 550);
+        var nm = h.pk === "acak" ? "Paket Acak" : (h.pk ? "Paket " + h.pk : "Tryout");
+        return { nm: nm, tot: tot, mx: mx, w: w, i: i, k: k };
+      });
+    } else {
+      var logs = jget("skd-skorlog", []);
+      if (Array.isArray(logs) && logs.length >= 2) {
+        var a = logs[logs.length - 1], b = logs[logs.length - 2];
+        var norm = function (s) {
+          var w = +s.twk || +s.w || 0, i = +s.tiu || +s.i || 0, k = +s.tkp || +s.k || 0;
+          var tot = (typeof s.total === "number" && s.total <= 550) ? s.total : (w + i + k);
+          return { nm: s.label || s.paket || "Tryout", tot: tot, mx: 550, w: w, i: i, k: k };
+        };
+        items = [norm(b), norm(a)];
+      }
+    }
+    if (items.length < 2) return;
+    var prev = items[0], curr = items[1];
+    if (curr.tot > 550 || prev.tot > 550) return;
+    var diff = curr.tot - prev.tot;
+    if (Math.abs(diff) > 550) return;
+    var sign = diff > 0 ? "+" : "";
+    var diffCls = diff > 0 ? "up" : (diff < 0 ? "dn" : "eq");
     var d = document.createElement("details");
     d.id = "skdCmpBox";
-    var fmt = function (s) {
-      var w = +s.twk || +s.w || 0, i = +s.tiu || +s.i || 0, k = +s.tkp || +s.k || 0;
-      var t = +s.total || +s.t || (w + i + k);
-      return '<b>' + (s.label || s.paket || "Tryout") + '</b><br>Total: <b>' + t + '</b><br>TWK ' + w + ' · TIU ' + i + ' · TKP ' + k;
+    var fmt = function (s, tag) {
+      return '<div class="skd-cmp-col"><span class="skd-cmp-tag">' + tag + '</span><b>' + s.nm + '</b>' +
+        '<div class="skd-cmp-sc">' + s.tot + '<small>/' + s.mx + '</small></div>' +
+        ((s.w || s.i || s.k) ? '<div class="skd-cmp-sub">TWK ' + s.w + ' · TIU ' + s.i + ' · TKP ' + s.k + '</div>' : '') +
+        '</div>';
     };
-    var diff = (+a.total || +a.t || 0) - (+b.total || +b.t || 0);
     d.innerHTML =
-      '<summary>Bandingkan 2 tryout terakhir (selisih ' + (diff >= 0 ? "+" : "") + diff + ' poin)</summary>' +
-      '<div class="skd-cmp-grid"><div class="skd-cmp-col">' + fmt(b) + '</div><div class="skd-cmp-col">' + fmt(a) + '</div></div>';
+      '<summary><span>Bandingkan 2 tryout terakhir</span><em class="skd-cmp-diff ' + diffCls + '">' + sign + diff + ' poin</em></summary>' +
+      '<div class="skd-cmp-grid">' + fmt(prev, "Sebelumnya") + fmt(curr, "Terakhir") + '</div>';
     var tgt = document.getElementById("skdArTools") || getPkCards(root)[0];
     if (tgt && tgt.parentNode) tgt.parentNode.insertBefore(d, tgt);
   }
