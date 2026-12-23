@@ -307,18 +307,17 @@
     }
     var materi = document.querySelector("#lesson .lc.materi");
     if (!materi) { window.print(); return; }
-    // Buka semua <details> sementara agar seluruh sub-materi ikut tercetak rapi
-    var closed = [];
-    materi.querySelectorAll("details").forEach(function (d) {
-      if (!d.open) { d.open = true; closed.push(d); }
-    });
-    var hdr = document.getElementById("skdPrintHdr");
-    if (!hdr) {
-      hdr = document.createElement("div");
-      hdr.id = "skdPrintHdr";
-      materi.insertBefore(hdr, materi.firstChild);
-    }
+
+    // Kloning konten materi ke wadah top-level #skdBabPrint agar 100% bebas offset sidebar 240px & bebas elemen nyasar!
+    var old = document.getElementById("skdBabPrint");
+    if (old) old.remove();
+
+    var wrap = document.createElement("div");
+    wrap.id = "skdBabPrint";
+
     var dt = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    var hdr = document.createElement("div");
+    hdr.className = "sph-hdr";
     hdr.innerHTML =
       '<div class="sph-top">' +
         '<div>' +
@@ -328,27 +327,37 @@
         '<div class="sph-badge">PRO · KEPMEN 674/2026</div>' +
       '</div>' +
       '<div class="sph-meta">Acuan resmi Kepmen PANRB 674/2026 · Dicetak ' + escHtml(dt) + ' · yudhapratama14.github.io/CPNS</div>';
+    wrap.appendChild(hdr);
 
-    var ftr = document.getElementById("skdPrintFtr");
-    if (!ftr) {
-      ftr = document.createElement("div");
-      ftr.id = "skdPrintFtr";
-      ftr.textContent = "Modul Saku CPNS PRO · yudhapratama14.github.io/CPNS — Hak guna pribadi untuk persiapan SKD CPNS 2026";
-      materi.appendChild(ftr);
-    }
+    var bodyClone = materi.cloneNode(true);
+    // Buka semua <details> di kloning agar seluruh sub-materi tercetak lengkap
+    bodyClone.querySelectorAll("details").forEach(function (d) { d.open = true; });
+    // Buang semua tombol, toolbar, simulasi interaktif, progress bar baca, & catatan duplikat
+    bodyClone.querySelectorAll("button, .sim, .sx-w, .fl-ctl, .ks-bar, .hs-dots, .ks-era, .skd-ltool, .skd-tb, .skd-toc, #skdMiniBar, #skdNoteBox, #f5note, #skdPrintHdr, #skdPrintFtr, .mc-prog, .mc-bar, .rd-prog, .skd-rtime, [hidden]").forEach(function (n) {
+      n.remove();
+    });
+    wrap.appendChild(bodyClone);
 
+    var ftr = document.createElement("div");
+    ftr.className = "sph-ftr";
+    ftr.textContent = "Modul Saku CPNS PRO · yudhapratama14.github.io/CPNS — Hak guna pribadi untuk persiapan SKD CPNS 2026";
+    wrap.appendChild(ftr);
+
+    document.body.appendChild(wrap);
     document.body.classList.add("skd-printing-bab");
+
     var cleaned = false;
     function cleanup() {
       if (cleaned) return;
       cleaned = true;
       document.body.classList.remove("skd-printing-bab");
-      closed.forEach(function (d) { d.open = false; });
+      var w = document.getElementById("skdBabPrint");
+      if (w) w.remove();
       window.removeEventListener("afterprint", cleanup);
     }
     window.addEventListener("afterprint", cleanup);
     setTimeout(function () { window.print(); }, 80);
-    setTimeout(cleanup, 4000);
+    setTimeout(cleanup, 6000);
   }
 
   function enhanceLesson() {

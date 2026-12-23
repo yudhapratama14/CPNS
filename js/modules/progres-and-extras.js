@@ -131,7 +131,7 @@
       d.className = "skd-bundle-box";
       d.innerHTML =
         '<summary style="cursor:pointer;font-weight:700;color:#102C52">Bedanya Progres Rp5rb vs Traktir PDF?</summary>' +
-        '<div style="margin-top:6px">• <b>Rp5.000 (Progres Saya):</b> buka analitik + download <b>PDF Pembahasan Tryout</b> + sync lintas HP/laptop.<br>' +
+        '<div style="margin-top:6px">• <b>Rp5.000 (Progres PRO):</b> buka analitik Progres Saya + download <b>PDF Pembahasan Tryout</b> + <b>Cetak PDF Ringkasan Bab Materi</b> + sync lintas HP/laptop.<br>' +
         '• <b>Rp20rb / 25rb / 30rb (Traktir Kopi):</b> bonus <b>PDF Jurus Kilat</b> (20rb: TKP · 25rb: TKP+TIU · 30rb: TKP+TIU+TWK).</div>';
       box.appendChild(d);
     });
