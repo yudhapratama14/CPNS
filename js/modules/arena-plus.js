@@ -98,7 +98,7 @@
 
     bar.addEventListener("click", function (e) {
       var b = e.target.closest("button");
-      if (!b || b.id === "skdBatBtn") return;
+      if (!b || b.id === "skdBatBtn" || b.id === "skdLiveBatBtn" || b.id === "skdMiniToBtn") return;
       if (b.dataset.cat) {
         var on = document.documentElement.classList.toggle("cat-bkn-mode");
         b.classList.toggle("is-on", on);
@@ -123,6 +123,12 @@
       });
     });
     firstCard.parentNode.insertBefore(bar, firstCard);
+    try {
+      if (typeof window.__skdMountMiniTo === "function") window.__skdMountMiniTo();
+      if (typeof window.__skdMountBattle === "function") window.__skdMountBattle();
+      if (typeof window.__skdMountLiveBattle === "function") window.__skdMountLiveBattle();
+      window.dispatchEvent(new Event("skd-artools-ready"));
+    } catch (e) {}
   }
 
   /* ---- #46: Bandingkan 2 Tryout Berdampingan ---- */

@@ -236,6 +236,10 @@
   }
 
   function launchBattle(seed, challenger, targetSc, targetTm) {
+    if (!window.__ARENA_NEW && typeof window.__skdLoadArena === "function") {
+      window.__skdLoadArena(function () { launchBattle(seed, challenger, targetSc, targetTm); });
+      return;
+    }
     var qs = getBattlePool(seed, 15);
     if (!qs.length) {
       alert("Soal battle sedang dimuat, tunggu 1–2 detik lalu klik lagi ya.");
@@ -418,6 +422,11 @@
     renderIntro();
   }
 
+  function openNewLinkBattle() {
+    var seed = Math.floor(100000 + Math.random() * 900000);
+    launchBattle(seed, "", null, null);
+  }
+
   function mountBattleBtn() {
     var bar = document.getElementById("skdArTools");
     if (!bar || document.getElementById("skdBatBtn")) return;
@@ -426,12 +435,13 @@
     btn.id = "skdBatBtn";
     btn.textContent = "⚔️ Tantang Teman (1v1)";
     btn.title = "Kerjain 15 soal sama & kirim link skor ke teman";
-    btn.addEventListener("click", function () {
-      var seed = Math.floor(100000 + Math.random() * 900000);
-      launchBattle(seed, "", null, null);
-    });
+    btn.addEventListener("click", openNewLinkBattle);
     bar.appendChild(btn);
   }
+
+  window.__skdMountBattle = mountBattleBtn;
+  window.__skdOpenLinkBattle = openNewLinkBattle;
+  window.addEventListener("skd-artools-ready", mountBattleBtn);
 
   function cleanBattleName(raw) {
     return String(raw || "").replace(/[\u0000-\u001f\u007f<>"'`]/g, "").trim().slice(0, 20);

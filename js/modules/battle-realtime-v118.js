@@ -70,6 +70,9 @@
   }
 
   function openRoomModal() {
+    if (!window.__ARENA_NEW && typeof window.__skdLoadArena === "function") {
+      window.__skdLoadArena();
+    }
     var ov = document.getElementById("skdBatOv");
     if (!ov) {
       ov = document.createElement("div");
@@ -249,21 +252,58 @@
   }
 
   function mountLiveBtn() {
+    /* 1. Di toolbar daftar paket Arena Tryout (#skdArTools) */
     var bar = document.getElementById("skdArTools");
-    if (!bar || document.getElementById("skdLiveBatBtn")) return;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "skdLiveBatBtn";
-    btn.textContent = "🌐 Duel Live (Room)";
-    btn.title = "Duel online realtime 1v1 pakai kode room 6 huruf";
-    btn.style.cssText = "background:#ECFDF5;border-color:#059669;color:#065F46;font-weight:800";
-    btn.addEventListener("click", openRoomModal);
-    bar.appendChild(btn);
+    if (bar && !document.getElementById("skdLiveBatBtn")) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "skdLiveBatBtn";
+      btn.textContent = "🌐 Duel Live (Room)";
+      btn.title = "Duel online realtime 1v1 pakai kode room 6 huruf";
+      btn.style.cssText = "background:#ECFDF5;border-color:#059669;color:#065F46;font-weight:800";
+      btn.addEventListener("click", openRoomModal);
+      bar.appendChild(btn);
+    }
+
+    /* 2. Banner cepat di paling atas Arena Tryout (muncul langsung bahkan sebelum isi nama / pilih paket!) */
+    var ar = document.getElementById("ar");
+    var inExam = ar && ar.querySelector("#arT, .ar-o");
+    var existingHub = document.getElementById("skdDuelBanner");
+    if (ar && !inExam && !existingHub) {
+      var lead = ar.querySelector(".ex-rule") || ar.querySelector(".ar-lead") || ar.querySelector("h1");
+      if (lead) {
+        var bnr = document.createElement("div");
+        bnr.id = "skdDuelBanner";
+        bnr.className = "card";
+        bnr.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;margin:0 0 14px;border:1.5px solid rgba(5,150,105,.28);background:linear-gradient(135deg,#F0FDF4 0%,#ECFDF5 100%)";
+        bnr.innerHTML =
+          '<div style="min-width:200px;flex:1">' +
+            '<b style="display:block;font-size:14px;color:#064E3B">⚔️ Battle 1v1 Online Realtime</b>' +
+            '<span style="font-size:12.5px;color:#047857">Adu cepat 15 soal HOTS live pakai kode Room 6 huruf atau kirim link tantangan!</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '<button type="button" id="skdBnrLive" style="padding:8px 13px;border-radius:10px;border:0;background:#059669;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer">🌐 Duel Live (Room)</button>' +
+            '<button type="button" id="skdBnrLink" style="padding:8px 13px;border-radius:10px;border:1px solid rgba(15,23,42,.15);background:#fff;color:#0F172A;font-size:12.5px;font-weight:700;cursor:pointer">⚔️ Tantang via Link</button>' +
+          '</div>';
+        bnr.querySelector("#skdBnrLive").onclick = openRoomModal;
+        bnr.querySelector("#skdBnrLink").onclick = function () {
+          if (typeof window.__skdOpenLinkBattle === "function") window.__skdOpenLinkBattle();
+        };
+        lead.insertAdjacentElement("afterend", bnr);
+      }
+    } else if (inExam && existingHub) {
+      existingHub.remove();
+    }
   }
+
+  window.__skdMountLiveBattle = mountLiveBtn;
+  window.__skdOpenLiveBattle = openRoomModal;
+  window.addEventListener("skd-artools-ready", mountLiveBtn);
 
   function init() {
     mountLiveBtn();
-    new MutationObserver(window.__debounce ? window.__debounce(mountLiveBtn, 300) : mountLiveBtn)
+    if (typeof window.__skdWatch === "function") window.__skdWatch(mountLiveBtn);
+    new MutationObserver(window.__debounce ? window.__debounce(mountLiveBtn, 250) : mountLiveBtn)
       .observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

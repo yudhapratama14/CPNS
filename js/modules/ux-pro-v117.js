@@ -240,6 +240,9 @@
     else bar.appendChild(btn);
   }
 
+  window.__skdMountMiniTo = mountMiniToBtn;
+  window.addEventListener("skd-artools-ready", mountMiniToBtn);
+
   function tick() {
     mountResultBento();
     enhanceRevBar();

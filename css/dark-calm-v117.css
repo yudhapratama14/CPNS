@@ -405,6 +405,22 @@ html[data-theme=dark] #view-tryout #skdArTools #skdBatBtn {
   border-color: rgba(201, 162, 85, 0.4) !important;
   color: #E2C583 !important;
 }
+html[data-theme=dark] #skdDuelBanner {
+  background: linear-gradient(135deg, #132220 0%, #152825 100%) !important;
+  border-color: rgba(82, 165, 130, 0.35) !important;
+}
+html[data-theme=dark] #skdDuelBanner b { color: #9BD4BA !important; }
+html[data-theme=dark] #skdDuelBanner span { color: #CBD5E1 !important; }
+html[data-theme=dark] #skdDuelBanner #skdBnrLink {
+  background: #1B2433 !important;
+  border-color: rgba(226, 232, 240, 0.16) !important;
+  color: #F1F5F9 !important;
+}
+html.skd-sepia #skdDuelBanner,
+html.sepia-read #skdDuelBanner {
+  background: #FFFDF9 !important;
+  border-color: rgba(92, 68, 38, 0.2) !important;
+}
 
 /* Kartu Paket 1–20: tinggi seragam, tombol bawah selalu sejajar rata */
 #view-tryout #ar > .card.pk {

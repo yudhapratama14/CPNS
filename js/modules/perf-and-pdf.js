@@ -6,13 +6,24 @@
 (function () {
   "use strict";
 
-  /* ---- #9: Debounce & Throttle helpers ---- */
+  /* ---- #9: Debounce & Throttle helpers (dengan maxWait agar tetap jalan saat jam detik berdetak!) ---- */
   window.__debounce = function (fn, wait) {
-    var t;
+    var t, lastRun = 0;
+    var w = wait || 150;
+    var maxW = Math.max(w * 2, 420);
     return function () {
-      var a = arguments, ctx = this;
+      var a = arguments, ctx = this, now = Date.now();
       clearTimeout(t);
-      t = setTimeout(function () { fn.apply(ctx, a); }, wait || 150);
+      if (lastRun && (now - lastRun >= maxW)) {
+        lastRun = now;
+        fn.apply(ctx, a);
+        return;
+      }
+      if (!lastRun) lastRun = now;
+      t = setTimeout(function () {
+        lastRun = 0;
+        fn.apply(ctx, a);
+      }, w);
     };
   };
   window.__throttle = function (fn, wait) {
