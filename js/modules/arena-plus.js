@@ -416,12 +416,28 @@
 
   /* ---- Pengingat lucu saat pindah tab / klik Home / balik ke Beranda ---- */
   var NUDGE_MSGS = [
+    "Emang betah bengong? Belajar lah, {N}!",
+    "Masih betah tuh di kantor lama? Wkwk belajar lah, {N}",
     "Lah emang udah kelar belajarnya, {N}? Saingan lu noh pada belajar wkwk",
-    "Masih betah di kantor lama emang, {N}? Kok udahan belajarnya",
     "Woy {N}, passing grade nggak bakal nungguin lu rebahan nih",
     "Baru segini doang, {N}? TKP skor 5 masih nungguin lu tuh!",
     "Saingan lu lagi ngulik TWK & TIU, lu malah mau kabur nih {N}?",
-    "Eits {N}, bentar lagi dong — 5 soal lagi biar makin pede lulus SKD!"
+    "Eits {N}, bentar lagi dong — 5 soal lagi biar makin pede lulus SKD!",
+    "Gaji bulan depan nggak naik sendiri kalau lu tutup tab sekarang, {N} wkwk",
+    "Scroll medsos bentar nanti jadi sejam lho, {N}. Mending 3 soal dulu!"
+  ];
+  var STAY_TITLES = [
+    "Tunggu dulu, {N}!",
+    "Eits, mau ke mana {N}?",
+    "Serius udahan, {N}?",
+    "Woy, {N}!",
+    "Yakin cabut nih, {N}?"
+  ];
+  var STAY_EMOJIS = ["👀", "😏", "🚨", "🔥", "🤭"];
+  var STAY_BTNS = [
+    "🔥 Gas Lanjut Belajar",
+    "Oke deh, 5 soal lagi!",
+    "Balik belajar sekarang"
   ];
   var STUDY_CHEEERS = [
     "Gas tipis-tipis, {N}! 1 bab beres = selangkah lebih dekat ke NIP.",
@@ -556,13 +572,14 @@
       ov.innerHTML = '<div id="skdStayBox"></div>';
       document.body.appendChild(ov);
     }
+    var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)].replace(/\{N\}/g, userNick()); };
     var msg = pickNudge();
     ov.querySelector("#skdStayBox").innerHTML =
-      '<div class="ss-em">👀</div>' +
-      '<h3>Tunggu dulu, ' + escHtml(userNick()) + '!</h3>' +
+      '<div class="ss-em">' + pick(STAY_EMOJIS) + '</div>' +
+      '<h3>' + escHtml(pick(STAY_TITLES)) + '</h3>' +
       '<p>' + escHtml(msg) + '</p>' +
       '<div class="ss-acts">' +
-      '<button type="button" class="ss-stay" id="ssStay">🔥 Gas Lanjut Belajar</button>' +
+      '<button type="button" class="ss-stay" id="ssStay">' + escHtml(pick(STAY_BTNS)) + '</button>' +
       '<button type="button" class="ss-go" id="ssLeave">Ya udah, keluar dulu</button>' +
       '</div>';
     ov.hidden = false;
