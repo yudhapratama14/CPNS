@@ -1,298 +1,350 @@
 /* ==========================================================================
-   SIDEBAR v4 (desktop saja, >= 900px): minimalis, putih bersih, aksen per-menu.
-   Mobile / dock bawah TIDAK disentuh.
+   SIDEBAR v5 (desktop saja, >= 900px)
+   Minimalis editorial flush-left putih bersih, tanpa kotak/clutter:
+   - Panel putih full-height menempel tepi kiri (tanpa card/shadow berat)
+   - Logo center bersih di atas, tanpa teks ganda/pill/garis pemisah
+   - Menu polos (ikon garis gelap + teks), tanpa header MENU/LAINNYA & tanpa Alt+1
+   - Item aktif: TANPA background fill — hanya bar vertikal di tepi kiri + ikon & teks aksen amber Saku CPNS
+   - Traktir kopi duduk rapi di bawah (gaya "Log out" di referensi)
+   - Mobile (< 900px) TIDAK disentuh sama sekali.
    ========================================================================== */
 @media (min-width: 900px) {
-  /* ---------- Panel ---------- */
-  html body #nav,
-  html[data-theme=dark] body #nav {
+  /* ---------- 1. Flush Full-Height Sidebar Panel ---------- */
+  html body #nav {
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    height: 100vh !important;
+    width: var(--sidebar-w, 240px) !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-right: 1px solid rgba(16, 44, 82, 0.065) !important;
+    border-radius: 0 !important;
     background: #FFFFFF !important;
-    border: 1px solid rgba(16, 44, 82, 0.08) !important;
-    border-radius: 28px !important;
-    padding: 22px 14px 14px !important;
-    color: #1F2A3D !important;
-    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 20px 44px -20px rgba(16, 44, 82, 0.22) !important;
+    box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+    color: #1F2937 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
   }
   html[data-theme=dark] body #nav {
-    background: #101827 !important;
-    border-color: rgba(148, 163, 184, 0.16) !important;
-    color: #E5E9F2 !important;
+    background: #0D1424 !important;
+    border-right-color: rgba(148, 163, 184, 0.12) !important;
+    color: #E2E8F0 !important;
   }
   html body #nav::before,
   html body #nav::after { display: none !important; }
 
-  /* ---------- Brand ---------- */
+  /* ---------- 2. Centered Minimal Brand Logo ---------- */
   html body #nav .brand {
     display: flex !important;
-    align-items: center;
-    gap: 12px;
-    margin: 0 0 18px !important;
-    padding: 0 6px 18px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 32px 20px 30px !important;
     background: none !important;
     border: 0 !important;
-    border-bottom: 1px solid rgba(16, 44, 82, 0.08) !important;
     border-radius: 0 !important;
     box-shadow: none !important;
   }
   html body #nav .brand .brand-mark {
-    flex: none;
-    width: 48px !important;
-    height: 48px !important;
+    flex: none !important;
+    width: 72px !important;
+    height: 50px !important;
     margin: 0 !important;
-    border-radius: 15px !important;
-    background-color: #fff !important;
-    background-size: 80% auto !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: transparent !important;
+    background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-    border: 1px solid rgba(16, 44, 82, 0.1) !important;
-    box-shadow: 0 6px 14px -8px rgba(16, 44, 82, 0.35) !important;
   }
-  html body #nav .brand-txt { display: flex !important; flex-direction: column; gap: 4px; min-width: 0; }
-  html body #nav .brand-txt b {
-    color: #102C52 !important;
-    font-size: 17px !important;
-    font-weight: 800 !important;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+  html[data-theme=dark] body #nav .brand .brand-mark {
+    background-color: #FFFFFF !important;
+    border-radius: 12px !important;
+    padding: 4px !important;
+    background-size: 80% auto !important;
   }
-  html body #nav .brand-txt small {
-    align-self: flex-start;
+  html body #nav .brand-txt { display: none !important; }
+
+  /* ---------- 3. Clean Menu List (zero section headers / kbd clutter) ---------- */
+  html body #nav .nav-list {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    flex: 1 1 auto !important;
+    gap: 6px !important;
+    padding: 8px 0 0 !important;
     margin: 0 !important;
-    padding: 2px 9px !important;
-    border-radius: 999px !important;
-    background: rgba(245, 166, 35, 0.14) !important;
+    list-style: none !important;
+  }
+  html body #nav .nav-list::before,
+  html body #nav li.shx-navli::before {
+    display: none !important;
+    content: none !important;
+  }
+  html body #nav .nav-list > li {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
     border: 0 !important;
-    color: #9A5B00 !important;
-    font-size: 10.5px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.04em;
+  }
+  html body #nav li.shx-navli {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+  /* Push bottom utility (Traktir kopi) to bottom like "Log out" in reference */
+  html body #nav .nav-list > li:has(.nav-kopi) {
+    margin-top: auto !important;
+    padding-top: 12px !important;
+    padding-bottom: 8px !important;
   }
 
-  /* ---------- Menu ---------- */
-  html body #nav .nav-list { gap: 4px !important; padding: 0 !important; }
+  /* Hide keyboard shortcut hints (Alt+1, Alt+2, Alt+3) */
+  html body #nav .nav-btn .kbd-hint,
+  html body #nav .nav-btn kbd,
+  html body #nav .nav-btn .nav-kbd {
+    display: none !important;
+  }
+
+  /* ---------- 4. Minimalist Menu Button (No Pill / No Box) ---------- */
+  html body:not(.nav-collapsed) #nav li .nav-btn,
+  html body:not(.nav-collapsed) #nav li .nav-btn[data-view="tryout"],
+  html body:not(.nav-collapsed) #nav li .nav-btn.nav-kopi,
+  html body:not(.nav-collapsed) #nav li .nav-btn.nav-kopi:not(.is-active),
   html body #nav li .nav-btn,
   html body #nav li .nav-btn[data-view="tryout"],
-  html[data-theme=dark] body #nav li .nav-btn {
-    position: relative;
+  html body #nav li .nav-btn.nav-kopi {
+    position: relative !important;
     display: flex !important;
     align-items: center !important;
+    justify-content: flex-start !important;
     gap: 14px !important;
     width: 100% !important;
-    min-height: 48px !important;
-    padding: 8px 14px !important;
-    border-radius: 14px !important;
+    min-height: 44px !important;
+    padding: 10px 20px 10px 28px !important;
     border: 0 !important;
+    border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #5B6577 !important;
-    font-size: 14.5px !important;
-    font-weight: 650 !important;
+    color: #1F2937 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.005em !important;
     transform: none !important;
-    transition: background-color 0.18s ease, color 0.18s ease !important;
+    transition: color 0.18s ease, background-color 0.18s ease !important;
   }
+  html[data-theme=dark] body #nav li .nav-btn,
+  html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"],
+  html[data-theme=dark] body #nav li .nav-btn.nav-kopi {
+    color: #CBD5E1 !important;
+  }
+
   html body #nav li .nav-btn svg,
   html body #nav li .nav-btn[data-view="tryout"] svg,
-  html[data-theme=dark] body #nav li .nav-btn svg {
+  html body #nav li .nav-btn.nav-kopi svg {
     flex: none !important;
-    width: 24px !important;
-    height: 24px !important;
-    min-width: 24px !important;
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px !important;
     padding: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
-    stroke: currentColor !important;
-    stroke-width: 1.9 !important;
     box-shadow: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.75 !important;
+    color: #111827 !important;
     opacity: 1 !important;
     filter: none !important;
     animation: none !important;
     transform: none !important;
-    color: var(--nc, #5B6577);
     transition: color 0.18s ease !important;
+  }
+  html[data-theme=dark] body #nav li .nav-btn svg,
+  html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"] svg,
+  html[data-theme=dark] body #nav li .nav-btn.nav-kopi svg {
+    color: #CBD5E1 !important;
   }
   html body #nav li .nav-btn svg * { stroke: currentColor !important; }
   html body #nav li .nav-btn span { color: inherit !important; opacity: 1 !important; }
 
-  html body #nav li .nav-btn:hover:not(.is-active) {
-    background: #F4F6FA !important;
+  /* Subtle hover */
+  html body:not(.nav-collapsed) #nav li .nav-btn:hover:not(.is-active),
+  html body:not(.nav-collapsed) #nav li .nav-btn.nav-kopi:hover:not(.is-active),
+  html body #nav li .nav-btn:hover:not(.is-active),
+  html body #nav li .nav-btn.nav-kopi:hover:not(.is-active) {
+    background: rgba(16, 44, 82, 0.03) !important;
     color: #102C52 !important;
+    transform: none !important;
   }
-  html[data-theme=dark] body #nav li .nav-btn:hover:not(.is-active) { background: rgba(255, 255, 255, 0.06) !important; color: #fff !important; }
+  html body #nav li .nav-btn:hover:not(.is-active) svg,
+  html body #nav li .nav-btn.nav-kopi:hover:not(.is-active) svg {
+    color: #102C52 !important;
+    transform: none !important;
+  }
+  html[data-theme=dark] body #nav li .nav-btn:hover:not(.is-active),
+  html[data-theme=dark] body #nav li .nav-btn.nav-kopi:hover:not(.is-active) {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #FFFFFF !important;
+  }
+  html[data-theme=dark] body #nav li .nav-btn:hover:not(.is-active) svg,
+  html[data-theme=dark] body #nav li .nav-btn.nav-kopi:hover:not(.is-active) svg {
+    color: #FFFFFF !important;
+  }
 
-  /* Aktif: teks tebal navy, ikon berwarna, bar aksen di tepi kiri panel */
+  /* ---------- 5. Active State: Flush Left Accent Bar + Accent Icon & Text (No Fill!) ---------- */
   html body #nav li .nav-btn.is-active,
   html body #nav li .nav-btn[data-view="tryout"].is-active {
-    background: linear-gradient(90deg, color-mix(in srgb, var(--nc, #102C52) 11%, #fff), color-mix(in srgb, var(--nc, #102C52) 2%, #fff)) !important;
-    color: #0A1F3D !important;
-    font-weight: 800 !important;
+    background: transparent !important;
+    color: #D97706 !important;
+    font-weight: 650 !important;
+    box-shadow: none !important;
   }
-  html[data-theme=dark] body #nav li .nav-btn.is-active { background: rgba(255, 255, 255, 0.08) !important; color: #fff !important; }
-  html body #nav li .nav-btn.is-active svg { color: var(--nc, #102C52); }
-  html body #nav li .nav-btn.is-active::after {
+  html body #nav li .nav-btn.is-active svg,
+  html body #nav li .nav-btn[data-view="tryout"].is-active svg {
+    background: transparent !important;
+    color: #D97706 !important;
+    box-shadow: none !important;
+  }
+  html[data-theme=dark] body #nav li .nav-btn.is-active,
+  html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"].is-active,
+  html[data-theme=dark] body #nav li .nav-btn.is-active svg,
+  html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"].is-active svg {
+    color: #FBBF24 !important;
+  }
+
+  html body #nav li .nav-btn.is-active::after,
+  html body #nav li .nav-btn[data-view="tryout"].is-active::after {
     content: "" !important;
     display: block !important;
-    position: absolute;
-    left: -14px;
-    right: auto;
-    top: 50%;
-    width: 4px;
-    height: 26px;
-    margin: 0;
-    transform: translateY(-50%);
-    border-radius: 0 6px 6px 0;
-    background: var(--nc, #102C52) !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: auto !important;
+    top: 50% !important;
+    width: 4px !important;
+    height: 28px !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important;
+    border-radius: 0 6px 6px 0 !important;
+    background: #E59418 !important;
+    box-shadow: none !important;
+  }
+  html[data-theme=dark] body #nav li .nav-btn.is-active::after,
+  html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"].is-active::after {
+    background: #FBBF24 !important;
   }
   html body #nav li .nav-btn.is-active::before { display: none !important; }
 
-  /* Hint keyboard */
-  html body #nav .nav-btn kbd,
-  html body #nav .nav-btn .nav-kbd {
-    margin-left: auto;
-    padding: 2px 7px;
-    border-radius: 8px;
-    border: 1px solid rgba(16, 44, 82, 0.12) !important;
-    background: transparent !important;
-    color: #98A2B3 !important;
-    font-size: 11px;
-    font-weight: 600;
-  }
-
-  /* Seksi LAINNYA */
-  html body #nav li.shx-navli { margin-top: 12px; }
-  html body #nav li.shx-navli::before {
-    color: #98A2B3 !important;
-    border-top: 1px solid rgba(16, 44, 82, 0.08) !important;
-    letter-spacing: 0.16em;
-  }
-
-  /* Traktir kopi: aksen amber halus */
-  html body #nav .nav-btn.nav-kopi {
-    margin-top: 2px;
-    background: linear-gradient(90deg, rgba(245, 166, 35, 0.16), rgba(245, 166, 35, 0.04)) !important;
-    color: #8A5200 !important;
-  }
-  html body #nav .nav-btn.nav-kopi svg { color: #D98A00 !important; }
-  html body #nav .nav-btn.nav-kopi:hover { background: linear-gradient(90deg, rgba(245, 166, 35, 0.26), rgba(245, 166, 35, 0.08)) !important; }
-
-  /* ---------- Footer ---------- */
-  html body #nav .nav-moti {
-    padding: 13px 15px !important;
-    border-radius: 18px !important;
-    background: linear-gradient(145deg, #FFFBEF, #FFF3D6) !important;
-    border: 1px solid rgba(245, 166, 35, 0.28) !important;
-    box-shadow: none !important;
-    color: #4A3B1D !important;
-  }
-  html body #nav .nav-moti b { color: #B45309 !important; font-size: 11px; letter-spacing: 0.08em; display: inline-flex; margin-bottom: 6px; }
-  html body #nav .nav-moti .nm-t,
-  html body #nav .nav-moti span { color: #4A3B1D !important; opacity: 1 !important; font-weight: 500; line-height: 1.5; }
-  html[data-theme=dark] body #nav .nav-moti { background: rgba(245, 166, 35, 0.1) !important; }
-  html[data-theme=dark] body #nav .nav-moti .nm-t,
-  html[data-theme=dark] body #nav .nav-moti span { color: #F4E6C4 !important; }
-
+  /* ---------- 6. Hide Cluttered Motivation Card; Keep Whisper-Quiet Social Footer ---------- */
+  html body #nav .nav-moti { display: none !important; }
   html body #nav .nav-me {
-    gap: 8px !important;
-    margin-top: 10px;
-    padding-top: 12px !important;
-    border-top: 1px solid rgba(16, 44, 82, 0.08) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 6px 24px 20px !important;
+    border: 0 !important;
+    background: none !important;
   }
   html body #nav .nav-me a {
-    background: #F4F6FA !important;
+    width: 30px !important;
+    height: 30px !important;
     border: 0 !important;
-    border-radius: 12px !important;
-    color: #5B6577 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: #94A3B8 !important;
+    box-shadow: none !important;
+    transition: color 0.18s ease, background-color 0.18s ease !important;
   }
-  html body #nav .nav-me a:hover { background: #102C52 !important; color: #fff !important; transform: translateY(-2px); }
-
-  /* ---------- Toggle ---------- */
-  html body #navToggle {
-    background: #fff !important;
+  html body #nav .nav-me a svg { width: 16px !important; height: 16px !important; }
+  html body #nav .nav-me a:hover {
+    background: rgba(16, 44, 82, 0.06) !important;
     color: #102C52 !important;
-    border: 1px solid rgba(16, 44, 82, 0.1) !important;
-    box-shadow: 0 6px 16px -6px rgba(16, 44, 82, 0.35) !important;
+    transform: none !important;
+    box-shadow: none !important;
   }
+  html[data-theme=dark] body #nav .nav-me a:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+  }
+
+  /* ---------- 7. Subtle Collapse Toggle on Right Edge ---------- */
+  html body #navToggle {
+    top: 32px !important;
+    left: calc(var(--sidebar-w, 240px) - 13px) !important;
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    background: #FFFFFF !important;
+    color: #64748B !important;
+    border: 1px solid rgba(16, 44, 82, 0.1) !important;
+    box-shadow: 0 2px 6px rgba(16, 24, 40, 0.08) !important;
+    transition: left 0.2s ease, color 0.18s ease, border-color 0.18s ease !important;
+  }
+  html body #navToggle:hover {
+    color: #102C52 !important;
+    border-color: rgba(16, 44, 82, 0.22) !important;
+  }
+  html[data-theme=dark] body #navToggle {
+    background: #162036 !important;
+    color: #94A3B8 !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+  }
+  html body #navToggle svg { width: 13px !important; height: 13px !important; }
   html body #navToggle:focus:not(:focus-visible) { outline: none !important; }
 
-  /* ==================== MODE CIUT: RAIL PUTIH ==================== */
+  /* ---------- 8. Collapsed Rail (Flush Full-Height Minimal White Rail) ---------- */
   html body.nav-collapsed #nav {
     width: 72px !important;
-    padding: 16px 0 14px !important;
-    border-radius: 36px !important;
-    align-items: center;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    align-items: center !important;
   }
   html body.nav-collapsed #nav .brand {
-    width: 100%;
-    justify-content: center;
-    margin: 0 0 12px !important;
-    padding: 0 0 14px !important;
-    border-bottom: 0 !important;
+    width: 100% !important;
+    padding: 28px 0 26px !important;
   }
-  html body.nav-collapsed #nav .brand-txt,
-  html body.nav-collapsed #nav .nav-moti,
-  html body.nav-collapsed #nav .nav-me,
-  html body.nav-collapsed #nav .nav-btn span,
-  html body.nav-collapsed #nav .nav-btn kbd,
-  html body.nav-collapsed #nav .nav-btn .nav-kbd { display: none !important; }
-
   html body.nav-collapsed #nav .brand .brand-mark {
-    width: 48px !important;
-    height: 48px !important;
-    border-radius: 50% !important;
-    background-image: none !important;
-    display: grid !important;
-    place-items: center;
+    width: 44px !important;
+    height: 36px !important;
   }
-  html body.nav-collapsed #nav .brand .brand-mark::after {
-    content: "SC";
-    font: 900 18px/1 "Figtree", "DM Sans", system-ui, sans-serif;
-    letter-spacing: -0.04em;
-    background: linear-gradient(90deg, #102C52 50%, #F5A623 50%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    display: block !important;
-  }
+  html body.nav-collapsed #nav .nav-me,
+  html body.nav-collapsed #nav .nav-btn span { display: none !important; }
 
   html body.nav-collapsed #nav .nav-list {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex: 1 1 auto;
-    gap: 10px !important;
+    width: 100% !important;
+    align-items: center !important;
+    gap: 6px !important;
   }
-  html body.nav-collapsed #nav .nav-list li { width: 100%; display: flex; justify-content: center; }
+  html body.nav-collapsed #nav .nav-list li {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
   html body.nav-collapsed #nav li .nav-btn,
-  html body.nav-collapsed #nav li .nav-btn[data-view="tryout"] {
-    width: 48px !important;
-    height: 48px !important;
-    min-height: 48px !important;
+  html body.nav-collapsed #nav li .nav-btn[data-view="tryout"],
+  html body.nav-collapsed #nav li .nav-btn.nav-kopi {
+    width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
     padding: 0 !important;
     gap: 0 !important;
     justify-content: center !important;
-    border-radius: 16px !important;
   }
-  html body.nav-collapsed #nav li .nav-btn svg { width: 24px !important; height: 24px !important; min-width: 24px !important; }
-  html body.nav-collapsed #nav li .nav-btn.is-active::after { left: -12px; }
-
-  html body.nav-collapsed #nav li.shx-navli { margin-top: auto !important; }
-  html body.nav-collapsed #nav li.shx-navli::before {
-    content: "" !important;
-    display: block !important;
-    width: 26px;
-    height: 0 !important;
-    margin: 0 auto 12px;
-    font-size: 0 !important;
-    border-top: 1px solid rgba(16, 44, 82, 0.12) !important;
+  html body.nav-collapsed #nav li .nav-btn.is-active::after { left: 0 !important; }
+  html body.nav-collapsed #nav .nav-list > li:has(.nav-kopi) {
+    margin-top: auto !important;
+    padding-bottom: 20px !important;
   }
-  html body.nav-collapsed #nav .nav-btn.nav-kopi { width: 48px !important; margin: 0 !important; }
-
-  html body.nav-collapsed #navToggle { left: 72px !important; top: 36px !important; width: 30px !important; height: 30px !important; }
-}
-
-@media (min-width: 900px) {
-  html body:not(.nav-collapsed) #nav li.shx-navli { border-top: 0 !important; }
-  html body:not(.nav-collapsed) #nav li.shx-navli::before { border-top: 0 !important; }
+  html body.nav-collapsed #navToggle {
+    left: 59px !important;
+    top: 32px !important;
+  }
 }
