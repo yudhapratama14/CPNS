@@ -153,16 +153,16 @@
     });
   }
 
-  /* ---- #79 & #80: Kejelasan Bundle (Rp5rb vs Rp20/25/30rb) di Traktir Kopi ---- */
+  /* ---- #79 & #80: Kejelasan Bundle ringkas (collapsed) agar QRIS tetap terlihat di atas ---- */
   function mountBundleNote() {
     document.querySelectorAll(".kp-pdfpromo").forEach(function (box) {
       if (box.querySelector(".skd-bundle-box")) return;
-      var d = document.createElement("div");
+      var d = document.createElement("details");
       d.className = "skd-bundle-box";
       d.innerHTML =
-        '<b>Bedanya apa?</b><br>' +
-        '• <b>Rp5.000 (Progres Saya):</b> buka analitik + download <b>PDF Pembahasan Tryout</b> + sync lintas HP/laptop.<br>' +
-        '• <b>Rp20rb / 25rb / 30rb (Traktir Kopi):</b> bonus <b>PDF Jurus Kilat</b> (20rb: TKP · 25rb: TKP+TIU · 30rb: TKP+TIU+TWK) + badge spesial di daftar kontributor.';
+        '<summary style="cursor:pointer;font-weight:700;color:#102C52">Bedanya Progres Rp5rb vs Traktir PDF?</summary>' +
+        '<div style="margin-top:6px">• <b>Rp5.000 (Progres Saya):</b> buka analitik + download <b>PDF Pembahasan Tryout</b> + sync lintas HP/laptop.<br>' +
+        '• <b>Rp20rb / 25rb / 30rb (Traktir Kopi):</b> bonus <b>PDF Jurus Kilat</b> (20rb: TKP · 25rb: TKP+TIU · 30rb: TKP+TIU+TWK).</div>';
       box.appendChild(d);
     });
   }
