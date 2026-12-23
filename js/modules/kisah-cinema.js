@@ -61,7 +61,8 @@
       }
     });
 
-    // 2) Tambahkan lapisan efek atmosfer sesuai era cerita
+    // 2) Tambahkan lapisan efek atmosfer sesuai era cerita (hapus yang lama jika ada)
+    sv.querySelectorAll(".ks-fx-layer").forEach(function (old) { old.remove(); });
     var era = detectEra(sv);
     var fx = el("g", { "class": "ks-fx-layer", "pointer-events": "none" });
 
@@ -106,13 +107,38 @@
     sv.appendChild(fx);
   }
 
+  function safeAnimate(sv) {
+    if (!sv || sv._ksBusy) return;
+    if (sv.querySelector(".ks-fx-layer") && sv.dataset.ksCin === "1") return;
+    sv._ksBusy = true;
+    try {
+      delete sv.dataset.ksCin;
+      animateStage(sv);
+      if (sv._ksObs) sv._ksObs.takeRecords();
+    } finally {
+      sv._ksBusy = false;
+    }
+  }
+
   function watchAll() {
     document.querySelectorAll("svg.ks-sv").forEach(function (sv) {
-      if (sv._ksObs) { animateStage(sv); return; }
-      animateStage(sv);
-      sv._ksObs = new MutationObserver(function () {
-        delete sv.dataset.ksCin;
-        animateStage(sv);
+      if (sv._ksObs) {
+        if (!sv.querySelector(".ks-fx-layer")) safeAnimate(sv);
+        return;
+      }
+      safeAnimate(sv);
+      sv._ksObs = new MutationObserver(function (muts) {
+        if (sv._ksBusy) return;
+        // Abaikan jika mutasi hanya berasal dari .ks-fx-layer milik kita sendiri
+        var realChange = muts.some(function (m) {
+          return Array.from(m.addedNodes).some(function (n) {
+            return !(n.classList && n.classList.contains("ks-fx-layer"));
+          }) || Array.from(m.removedNodes).some(function (n) {
+            return !(n.classList && n.classList.contains("ks-fx-layer"));
+          });
+        });
+        if (!realChange) return;
+        safeAnimate(sv);
       });
       sv._ksObs.observe(sv, { childList: true });
     });
