@@ -156,17 +156,35 @@
     }
   }
 
-  function toggleSpeak(btn) {
-    if (!("speechSynthesis" in window)) { alert("Browser ini belum mendukung baca suara."); return; }
-    if (speaking) { stopSpeak(btn); return; }
-    var area = document.querySelector("#lesson .lc.materi");
-    if (!area) return;
-    var txt = cleanSpeechText(area.innerText || area.textContent || "");
-    if (!txt) return;
+  function extractCleanLessonText(area) {
+    if (!area) return "";
+    // Ambil HANYA teks materi yang terlihat & berurutan (judul, paragraf, poin) — buang tombol, SVG, toolbar, & simulasi!
+    var skipSel = "button, svg, script, style, select, input, textarea, .skd-tb, .skd-toc, .sim, .sx-w, .hs-dots, .ks-bar, .ks-era, .tuj-art, .tuj-pill, [hidden], [aria-hidden='true']";
+    var clone = area.cloneNode(true);
+    clone.querySelectorAll(skipSel).forEach(function (n) { n.remove(); });
 
+    var blocks = [];
+    var seen = new Set();
+    var nodes = clone.querySelectorAll("h1, h2, h3, h4, p, li, summary");
+    nodes.forEach(function (el) {
+      // Hindari duplikasi nested element (mis. <p> di dalam <li>)
+      if (el.querySelector("p, li, h2, h3, h4")) return;
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (t.length < 4 || seen.has(t)) return;
+      seen.add(t);
+      // Tambahkan titik di akhir judul/poin supaya intonasi jedanya jelas & tidak nyambung
+      if (!/[.!?]$/.test(t)) t += ".";
+      blocks.push(t);
+    });
+
+    var raw = blocks.length ? blocks.join(" ") : (clone.textContent || "");
+    return cleanSpeechText(raw);
+  }
+
+  function startSpeaking(btn, txt) {
     var picked = pickIdMaleVoice();
     speakQueue = splitSentences(txt);
-    if (!speakQueue.length) return;
+    if (!speakQueue.length) { stopSpeak(btn); return; }
 
     window.speechSynthesis.cancel();
     speaking = true;
@@ -179,18 +197,35 @@
       var u = new SpeechSynthesisUtterance(speakQueue[idx++]);
       u.lang = "id-ID";
       if (picked.voice) u.voice = picked.voice;
-      // Ritme santai & hangat ala pembicara laki-laki Indonesia (tidak kaku/robotik)
-      u.rate = 0.95;
-      u.pitch = picked.isMale ? 0.96 : 0.84;
+      // Tempo natural manusia & timbre suara pria Indonesia yang hangat
+      u.rate = 0.94;
+      u.pitch = picked.isMale ? 0.95 : 0.76;
       u.volume = 1;
       u.onend = function () {
         if (!speaking) return;
-        speakTimer = setTimeout(nextChunk, 120);
+        speakTimer = setTimeout(nextChunk, 180);
       };
       u.onerror = function () { stopSpeak(btn); };
       window.speechSynthesis.speak(u);
     }
     nextChunk();
+  }
+
+  function toggleSpeak(btn) {
+    if (!("speechSynthesis" in window)) { alert("Browser ini belum mendukung baca suara."); return; }
+    if (speaking) { stopSpeak(btn); return; }
+    var area = document.querySelector("#lesson .lc.materi");
+    if (!area) return;
+    var txt = extractCleanLessonText(area);
+    if (!txt) return;
+
+    // Pastikan daftar voice browser sudah termuat agar tidak jatuh ke default cewek
+    if (!loadVoices().length) {
+      btn.textContent = "⏳ Menyiapkan...";
+      setTimeout(function () { startSpeaking(btn, txt); }, 180);
+    } else {
+      startSpeaking(btn, txt);
+    }
   }
 
   /* ---- #27: Kartu Hafalan Harian di beranda ---- */
