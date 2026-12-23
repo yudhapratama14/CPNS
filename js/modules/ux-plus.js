@@ -67,8 +67,10 @@
   var savedFz = parseFloat(lsGet("skd-fz"));
   if (!isNaN(savedFz)) document.documentElement.style.setProperty("--skd-fz", String(savedFz));
 
-  /* ---- #25: Mode Sepia ---- */
-  if (lsGet("skd-sepia") === "1") document.documentElement.classList.add("sepia-read");
+  /* ---- #25: Mode Sepia (sinkron dengan Pengaturan Tampilan) ---- */
+  if (lsGet("skd-sepia") === "1") {
+    document.documentElement.classList.add("sepia-read", "skd-sepia");
+  }
 
   /* ---- #28: Indonesian Text-to-Speech ---- */
   var speaking = false;
@@ -166,7 +168,13 @@
           pos = Math.max(0, Math.min(FZ_STEPS.length - 1, pos + (a === "fz+" ? 1 : -1)));
           applyFz(FZ_STEPS[pos]);
         } else if (a === "sepia") {
-          var sp = document.documentElement.classList.toggle("sepia-read");
+          var sp = !document.documentElement.classList.contains("skd-sepia");
+          if (sp && document.documentElement.getAttribute("data-theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "light");
+            lsSet("skd-theme", "light");
+          }
+          document.documentElement.classList.toggle("sepia-read", sp);
+          document.documentElement.classList.toggle("skd-sepia", sp);
           b.classList.toggle("is-on", sp);
           lsSet("skd-sepia", sp ? "1" : "0");
         } else if (a === "tts") {

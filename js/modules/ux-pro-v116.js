@@ -259,8 +259,15 @@
     lsSet("skd-font", f || "default");
   }
   function applySepia(on) {
-    document.documentElement.classList.toggle("skd-sepia", !!on);
-    lsSet("skd-sepia", on ? "1" : "0");
+    var active = !!on;
+    if (active && document.documentElement.getAttribute("data-theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "light");
+      lsSet("skd-theme", "light");
+    }
+    document.documentElement.classList.toggle("skd-sepia", active);
+    document.documentElement.classList.toggle("sepia-read", active);
+    lsSet("skd-sepia", active ? "1" : "0");
+    document.querySelectorAll('[data-act="sepia"]').forEach(function (b) { b.classList.toggle("is-on", active); });
   }
   function mountSettingsBtn() {
     var nav = document.getElementById("nav");
@@ -297,12 +304,13 @@
     ov.hidden = false;
     ov.querySelector("#ssetX").onclick = function () { ov.hidden = true; };
     ov.querySelector("#ssetTheme").onclick = function () {
+      var nextDark = document.documentElement.getAttribute("data-theme") !== "dark";
+      if (nextDark) applySepia(false);
       var t = document.querySelector("[data-theme-toggle], #themeBtn, .theme-btn");
       if (t) t.click();
       else {
-        var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        lsSet("skd-theme", next);
+        document.documentElement.setAttribute("data-theme", nextDark ? "dark" : "light");
+        lsSet("skd-theme", nextDark ? "dark" : "light");
       }
       openSettings();
     };
