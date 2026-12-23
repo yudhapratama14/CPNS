@@ -36,6 +36,17 @@
   #app #nav .nav-btn.is-active {
     background: #102C52 !important;
     color: #FFFFFF !important;
+    box-shadow: 0 8px 18px -10px rgba(16, 44, 82, 0.55) !important;
+  }
+  /* Hapus garis vertikal luar (::before / ::after) di tepi kiri tombol aktif */
+  #app #nav .nav-btn::before,
+  #app #nav .nav-btn.is-active::before,
+  #app #nav li::before,
+  #app #nav li.is-active::before,
+  #app #nav .nav-btn::after,
+  #app #nav .nav-btn.is-active::after {
+    content: none !important;
+    display: none !important;
   }
   #app #nav #skdEcoBtn[aria-pressed="true"] {
     background: rgba(13, 148, 136, 0.12) !important;
