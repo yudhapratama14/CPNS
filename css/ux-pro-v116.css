@@ -23,25 +23,25 @@ table th {
 /* #28/#100: Pilihan font baca & mode sepia global */
 html.skd-font-serif body { font-family: Georgia, "Times New Roman", serif !important; }
 html.skd-font-lexend body { font-family: "Figtree", system-ui, -apple-system, sans-serif !important; letter-spacing: 0.015em; }
-/* Mode Kertas Sepia (Kindle Warm Paper — menyeluruh di seluruh halaman) */
+/* Mode Kertas Sepia (Kindle Warm Paper — cerah hangat & ramah mata) */
 html.skd-sepia,
 html.sepia-read {
-  --bg: #F3EBD8;
-  --paper: #FBF5E6;
-  --ink: #2C2115;
-  --ink-soft: #6E5840;
+  --bg: #F9F5EB;
+  --paper: #FFFDF9;
+  --ink: #292016;
+  --ink-soft: #6B5742;
 }
 html.skd-sepia body,
 html.sepia-read body {
   background: #FFFFFF !important;
-  color: #2C2115 !important;
+  color: #292016 !important;
 }
 html.skd-sepia #main,
 html.sepia-read #main,
 html.skd-sepia #lesson,
 html.sepia-read #lesson {
-  background: #F3EBD8 !important;
-  color: #2C2115 !important;
+  background: #F9F5EB !important;
+  color: #292016 !important;
 }
 html.skd-sepia #nav,
 html.sepia-read #nav {
@@ -62,31 +62,31 @@ html.skd-sepia #view-progres .pg4-c,
 html.skd-sepia #view-progres .pgx-card,
 html.skd-sepia #view-progres .pg-sync,
 html.skd-sepia #view-progres #pgRadar .rdr-card {
-  background: #FBF5E6 !important;
+  background: #FFFDF9 !important;
   background-image: none !important;
-  border-color: rgba(92, 68, 38, 0.16) !important;
-  color: #2C2115 !important;
+  border-color: rgba(92, 68, 38, 0.13) !important;
+  color: #292016 !important;
 }
 html.skd-sepia #view-progres .pg-seg,
 html.skd-sepia #view-progres .pp-st,
 html.skd-sepia #view-progres .pg-mini,
 html.skd-sepia #view-progres .pp-say {
-  background: #EFE5CE !important;
-  border-color: rgba(92, 68, 38, 0.14) !important;
+  background: #F4EFE2 !important;
+  border-color: rgba(92, 68, 38, 0.13) !important;
 }
 html.skd-sepia #view-progres .pg-tab.is-on,
 html.skd-sepia #view-progres.pg4-on .pg-tab.is-on {
-  background: #FBF5E6 !important;
-  color: #2C2115 !important;
+  background: #FFFDF9 !important;
+  color: #292016 !important;
 }
 html.skd-sepia .sg-bar,
 html.skd-sepia .sg-in,
 html.skd-sepia input,
 html.skd-sepia select,
 html.skd-sepia textarea {
-  background-color: #FFFBF0 !important;
-  border-color: rgba(92, 68, 38, 0.22) !important;
-  color: #2C2115 !important;
+  background-color: #FFFFFF !important;
+  border-color: rgba(92, 68, 38, 0.18) !important;
+  color: #292016 !important;
 }
 
 /* #31: Hover & elevasi premium kartu Belajar */

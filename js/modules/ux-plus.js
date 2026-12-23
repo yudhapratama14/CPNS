@@ -354,8 +354,26 @@
 
   function executePrintBab(title, opts) {
     if (!isProgresPro()) return;
-    var materi = document.querySelector("#lesson .lc.materi");
-    if (!materi) { window.print(); return; }
+    var lesson = document.getElementById("lesson");
+    if (!lesson || lesson.hidden) { window.print(); return; }
+
+    var materiNodes = Array.from(lesson.querySelectorAll(".lc.materi"));
+    var sourceNode = null;
+    if (materiNodes.length) {
+      sourceNode = materiNodes[materiNodes.length - 1];
+    } else {
+      sourceNode = lesson.querySelector(".lc:not([hidden])") || lesson;
+    }
+
+    var subHead = lesson.querySelector(".sub-sec .subh");
+    if (subHead) {
+      var subClone = subHead.cloneNode(true);
+      subClone.querySelectorAll(".subn").forEach(function (n) { n.remove(); });
+      var subTitle = (subClone.textContent || "").replace(/\s+/g, " ").trim();
+      if (subTitle && title && title.toLowerCase().indexOf(subTitle.toLowerCase()) === -1) {
+        title = title + " — " + subTitle;
+      }
+    }
 
     var old = document.getElementById("skdBabPrint");
     if (old) old.remove();
@@ -385,19 +403,29 @@
       '</div>';
     wrap.appendChild(hdr);
 
-    var bodyClone = materi.cloneNode(true);
+    var bodyClone = sourceNode.cloneNode(true);
+    bodyClone.removeAttribute("id");
+    bodyClone.classList.add("sph-body");
+    bodyClone.hidden = false;
+    bodyClone.style.display = "block";
     bodyClone.querySelectorAll("details").forEach(function (d) { d.open = true; });
-    bodyClone.querySelectorAll("button, .sim, .sx-w, .fl-ctl, .ks-bar, .hs-dots, .ks-era, .skd-ltool, .skd-tb, .skd-toc, #skdMiniBar, #skdNoteBox, #f5note, #skdPrintHdr, #skdPrintFtr, .mc-prog, .mc-bar, .rd-prog, .skd-rtime, [hidden]").forEach(function (n) {
+    bodyClone.querySelectorAll(".lrow, .lh, .ltabs, .tabs2, .bar, .goal, .mctl, .sbx-w, .sbx, .sbt, .sgrp-nav, .lc-act, .endcard, .kopi-inline, .saran-strip, button, .sim, .sx-w, .fl-ctl, .ks-bar, .hs-dots, .ks-era, .skd-ltool, .skd-tb, .skd-toc, #skdMiniBar, #skdNoteBox, #f5note, #skdPrintHdr, #skdPrintFtr, .mc-prog, .mc-bar, .rd-prog, .skd-rtime, [hidden]").forEach(function (n) {
       n.remove();
     });
+    /* Strip filter="url(#ddWob)" pada SVG di mode cetak agar garis tidak pernah transparan/hilang di PDF Chrome */
+    bodyClone.querySelectorAll("[filter]").forEach(function (n) { n.removeAttribute("filter"); });
     if (!opts.art) {
       bodyClone.querySelectorAll("svg, .tuj-art, .stk-box, .stk-stage, .anx-svg").forEach(function (n) { n.remove(); });
     }
 
-    // Mini Daftar Isi Bab di halaman 1
+    // Mini Daftar Isi Bab di halaman 1 (bersihkan badge nomor .mn / .subn supaya teks judul bersih)
     if (opts.toc) {
-      var headings = Array.from(bodyClone.querySelectorAll("details.mc > summary, h3, h4"))
-        .map(function (el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); })
+      var headings = Array.from(bodyClone.querySelectorAll("details.mc > summary, h4"))
+        .map(function (el) {
+          var c = el.cloneNode(true);
+          c.querySelectorAll(".mn, .subn, .mc-ic, .mc-ck").forEach(function (x) { x.remove(); });
+          return (c.textContent || "").replace(/\s+/g, " ").trim();
+        })
         .filter(function (t, idx, arr) { return t.length > 2 && t.length < 95 && arr.indexOf(t) === idx; })
         .slice(0, 12);
       if (headings.length >= 2) {
@@ -435,13 +463,12 @@
       if (cleaned) return;
       cleaned = true;
       document.body.classList.remove("skd-printing-bab");
-      var w = document.getElementById("skdBabPrint");
-      if (w) w.remove();
       window.removeEventListener("afterprint", cleanup);
     }
     window.addEventListener("afterprint", cleanup);
-    setTimeout(function () { window.print(); }, 90);
-    setTimeout(cleanup, 6000);
+    requestAnimationFrame(function () {
+      setTimeout(function () { window.print(); }, 80);
+    });
   }
 
   function printLessonClean(title) {

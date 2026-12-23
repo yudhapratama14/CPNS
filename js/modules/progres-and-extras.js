@@ -137,26 +137,9 @@
     });
   }
 
-  /* ---- #97: Smooth Pull-to-Refresh untuk PWA Mobile ---- */
+  /* ---- #97: Pull-to-Refresh dinonaktifkan (mencegah reload mendadak saat scroll di iPad / Pembahasan) ---- */
   function initPullToRefresh() {
-    if (!("ontouchstart" in window)) return;
-    var ind = document.createElement("div");
-    ind.id = "skdPtr";
-    ind.textContent = "↓ Lepas untuk muat ulang";
-    document.body.appendChild(ind);
-    var startY = 0, pulling = false;
-    window.addEventListener("touchstart", function (e) {
-      if (window.scrollY <= 0 && e.touches.length === 1) { startY = e.touches[0].clientY; pulling = true; }
-    }, { passive: true });
-    window.addEventListener("touchmove", function (e) {
-      if (!pulling) return;
-      if (e.touches[0].clientY - startY > 95 && window.scrollY <= 0) ind.classList.add("show");
-      else ind.classList.remove("show");
-    }, { passive: true });
-    window.addEventListener("touchend", function () {
-      if (pulling && ind.classList.contains("show")) { ind.textContent = "Memuat ulang..."; setTimeout(function () { location.reload(); }, 180); }
-      pulling = false; ind.classList.remove("show");
-    }, { passive: true });
+    /* Browser & PWA sudah punya pull-to-refresh bawaan; handler touchmove kustom berbahaya pada container scroll internal & iPad */
   }
 
   function init() {

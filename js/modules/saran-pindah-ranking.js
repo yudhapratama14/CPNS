@@ -277,7 +277,7 @@ MATERI.silo=parts.join("<h4>");
 ;
 
 /* === script#78 #pwa-js === */
-if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){var _swRel=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_swRel)return;try{if(sessionStorage.getItem("saku-sw-rel")==="1")return;sessionStorage.setItem("saku-sw-rel","1")}catch(_){}_swRel=true;location.reload()});window.addEventListener("load",function(){try{sessionStorage.removeItem("saku-sw-rel")}catch(_){}try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(_){}}).catch(function(){})}catch(e){}})}
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)){var _swRel=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(_swRel)return;var les=document.getElementById("lesson"),vt=document.getElementById("view-tryout"),vp=document.getElementById("view-progres");if((les&&!les.hidden)||(vt&&vt.classList.contains("is-active"))||(vp&&vp.classList.contains("is-active")))return;try{if(sessionStorage.getItem("saku-sw-rel")==="1")return;sessionStorage.setItem("saku-sw-rel","1")}catch(_){}_swRel=true;location.reload()});window.addEventListener("load",function(){try{sessionStorage.removeItem("saku-sw-rel")}catch(_){}try{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){try{r.update()}catch(_){}}).catch(function(){})}catch(e){}})}
 ;
 
 /* === script#79 #desktop-v2-js === */

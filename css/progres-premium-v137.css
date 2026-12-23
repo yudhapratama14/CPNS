@@ -696,21 +696,21 @@ html[data-theme="dark"] .skd-tab-intro {
 }
 
 /* ==========================================================================
-   Mode Kertas Sepia (v146 — Leak-Proof, Final Cascade Layer)
-   Menutup seluruh celah putih di Sidebar, Home, Materi, Tryout, Progres & Modal
+   Mode Kertas Sepia (v164 — Cerah Hangat / Bright Warm Cream, Leak-Proof)
+   Menutup seluruh celah di Home, Materi, Tryout, Progres & Modal dengan krem terang ramah mata
    ========================================================================== */
 html.skd-sepia,
 html.sepia-read {
-  --bg: #F2E9D5 !important;
-  --paper: #FAF3E3 !important;
-  --surface: #FAF3E3 !important;
-  --card: #FAF3E3 !important;
-  --ink: #2B2014 !important;
-  --ink-soft: #6C563E !important;
-  --line: rgba(92, 68, 38, 0.16) !important;
+  --bg: #F9F5EB !important;
+  --paper: #FFFDF9 !important;
+  --surface: #FFFDF9 !important;
+  --card: #FFFDF9 !important;
+  --ink: #292016 !important;
+  --ink-soft: #6B5742 !important;
+  --line: rgba(92, 68, 38, 0.13) !important;
 }
 
-/* Outer frame (body, #app, #nav) TETAP PUTIH bersih; hanya lembar isi #main yang jadi kertas sepia hangat */
+/* Outer frame (body, #app, #nav) TETAP PUTIH bersih; hanya lembar isi #main yang jadi kertas sepia cerah */
 html.skd-sepia body,
 html.sepia-read body,
 html.skd-sepia body #app,
@@ -729,18 +729,18 @@ html.skd-sepia body #lesson,
 html.sepia-read body #lesson,
 html.skd-sepia body #ar,
 html.sepia-read body #ar {
-  background: #F2E9D5 !important;
+  background: #F9F5EB !important;
   background-image: none !important;
-  color: #2B2014 !important;
+  color: #292016 !important;
 }
 
 html.skd-sepia body #navToggle,
 html.sepia-read body #navToggle,
 html.skd-sepia body #navMiniLogo,
 html.sepia-read body #navMiniLogo {
-  background: #FAF3E3 !important;
-  border-color: rgba(92, 68, 38, 0.2) !important;
-  color: #2B2014 !important;
+  background: #FFFDF9 !important;
+  border-color: rgba(92, 68, 38, 0.16) !important;
+  color: #292016 !important;
 }
 
 /* Hero & Lanjut Baca tetap PUTIH bersih di Mode Sepia; Maskot tanpa kotak pinggir */
@@ -767,7 +767,7 @@ html body .home-mascot .mk-btn {
   box-shadow: none !important;
 }
 
-/* Seluruh kartu Materi, Search, Balon Maskot, Update Badge, Pomodoro dalam Sepia */
+/* Seluruh kartu Materi, Search, Balon Maskot, Update Badge, Pomodoro dalam Sepia Cerah */
 html.skd-sepia body .card,
 html.sepia-read body .card,
 html.skd-sepia body .tile,
@@ -808,10 +808,10 @@ html.skd-sepia body #ar .card,
 html.sepia-read body #ar .card,
 html.skd-sepia body #ar .pk,
 html.sepia-read body #ar .pk {
-  background: #FAF3E3 !important;
+  background: #FFFDF9 !important;
   background-image: none !important;
-  border-color: rgba(92, 68, 38, 0.16) !important;
-  color: #2B2014 !important;
+  border-color: rgba(92, 68, 38, 0.13) !important;
+  color: #292016 !important;
 }
 
 /* Override khusus elemen kecil di dalam kartu biar nggak ke-override backgroundnya */
@@ -843,12 +843,12 @@ html.skd-sepia body .home .chip,
 html.sepia-read body .home .chip,
 html.skd-sepia body #lesson .kv.skd-tujuan-card > div:not(.tuj-head),
 html.sepia-read body #lesson .kv.skd-tujuan-card > div:not(.tuj-head) {
-  background: #EFE5CE !important;
-  border-color: rgba(92, 68, 38, 0.18) !important;
-  color: #3B2B1A !important;
+  background: #F4EFE2 !important;
+  border-color: rgba(92, 68, 38, 0.15) !important;
+  color: #382A1A !important;
 }
 
-/* Progres Saya dalam mode Sepia */
+/* Progres Saya dalam mode Sepia Cerah */
 html.skd-sepia body #view-progres .pp-card,
 html.sepia-read body #view-progres .pp-card,
 html.skd-sepia body #view-progres .bp-hero,
@@ -865,10 +865,10 @@ html.skd-sepia body #view-progres .pg-sync,
 html.sepia-read body #view-progres .pg-sync,
 html.skd-sepia body #view-progres #pgRadar .rdr-card,
 html.sepia-read body #view-progres #pgRadar .rdr-card {
-  background: #FAF3E3 !important;
+  background: #FFFDF9 !important;
   background-image: none !important;
-  border-color: rgba(92, 68, 38, 0.16) !important;
-  color: #2B2014 !important;
+  border-color: rgba(92, 68, 38, 0.13) !important;
+  color: #292016 !important;
 }
 html.skd-sepia body #view-progres .pg-seg,
 html.sepia-read body #view-progres .pg-seg,
@@ -878,13 +878,13 @@ html.skd-sepia body #view-progres .pg-mini,
 html.sepia-read body #view-progres .pg-mini,
 html.skd-sepia body #view-progres .pp-say,
 html.sepia-read body #view-progres .pp-say {
-  background: #EFE5CE !important;
-  border-color: rgba(92, 68, 38, 0.15) !important;
+  background: #F4EFE2 !important;
+  border-color: rgba(92, 68, 38, 0.13) !important;
 }
 html.skd-sepia body #view-progres .pg-tab.is-on,
 html.sepia-read body #view-progres .pg-tab.is-on,
 html.skd-sepia body #view-progres.pg4-on .pg-tab.is-on,
 html.sepia-read body #view-progres.pg4-on .pg-tab.is-on {
-  background: #FAF3E3 !important;
-  color: #2B2014 !important;
+  background: #FFFDF9 !important;
+  color: #292016 !important;
 }

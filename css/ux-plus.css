@@ -1872,8 +1872,8 @@ html[data-theme="dark"] #lesson .skd-ltool {
   box-shadow: none !important;
 }
 html.skd-sepia #lesson .skd-ltool {
-  background: #FAF3E3 !important;
-  border-color: rgba(92, 68, 38, 0.16) !important;
+  background: #FFFDF8 !important;
+  border-color: rgba(92, 68, 38, 0.14) !important;
 }
 
 .skd-ltool .ltool-grp {
@@ -2102,13 +2102,16 @@ html[data-theme="dark"] #skdFocusExit {
 #skdBabPrint { display: none; }
 
 @media print {
-  body.skd-printing-bab > *:not(#skdBabPrint) {
+  body.skd-printing-bab > *:not(#skdBabPrint):not(svg) {
     display: none !important;
   }
   body.skd-printing-bab > #skdBabPrint {
     display: block !important;
+    position: static !important;
     width: 100% !important;
     max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #FFFFFF !important;
@@ -2116,16 +2119,29 @@ html[data-theme="dark"] #skdFocusExit {
     box-sizing: border-box !important;
     font-size: 10.5pt !important;
     line-height: 1.55 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    content-visibility: visible !important;
+    transform: none !important;
+    animation: none !important;
   }
   body.skd-printing-bab #skdBabPrint * {
     box-sizing: border-box !important;
     max-width: 100% !important;
+    content-visibility: visible !important;
+    contain: none !important;
+    visibility: visible !important;
+    animation: none !important;
+    transition: none !important;
   }
-  body.skd-printing-bab #skdBabPrint .lc.materi {
+  body.skd-printing-bab #skdBabPrint .lc.materi,
+  body.skd-printing-bab #skdBabPrint .sph-body {
+    display: block !important;
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
+    opacity: 1 !important;
   }
   body.skd-printing-bab #skdBabPrint .sph-hdr {
     display: block !important;
@@ -2335,9 +2351,12 @@ html[data-theme="dark"] .po-btn.pri { background: #C9A255; color: #0F172A; borde
 /* ==========================================================================
    GAYA KERTAS BUKU TULIS CORET-CORETAN (v161 — Ala 'Tujuh lubang di satu kapal')
    Berlaku untuk seluruh kartu .mc-cx (Stikman/Coretan) & .skd-uret-card (Hafalan)
+   di layar (#lesson) MAUPUN di PDF Cetak Bab (#skdBabPrint)!
    ========================================================================== */
 html body #lesson .mc-cx,
-html body #lesson .skd-uret-card {
+html body #lesson .skd-uret-card,
+html body #skdBabPrint .mc-cx,
+html body #skdBabPrint .skd-uret-card {
   position: relative !important;
   margin: 16px 0 20px !important;
   padding: 20px 22px 18px !important;
@@ -2366,16 +2385,21 @@ html[data-theme="dark"] body #lesson .skd-uret-card {
 
 /* Header: judul tulisan tangan Coret + garis bawah merah ala coretan spidol (hapus pill kaku!) */
 html body #lesson .mc-cx > div:first-child > span,
-html body #lesson .skd-uret-card .uret-pill {
+html body #lesson .skd-uret-card .uret-pill,
+html body #skdBabPrint .mc-cx > div:first-child > span,
+html body #skdBabPrint .skd-uret-card .uret-pill {
   display: none !important;
 }
-html body #lesson .mc-cx > div:first-child {
+html body #lesson .mc-cx > div:first-child,
+html body #skdBabPrint .mc-cx > div:first-child {
   margin-bottom: 12px !important;
   justify-content: center !important;
   text-align: center !important;
 }
 html body #lesson .mc-cx > div:first-child > b,
-html body #lesson .skd-uret-card h4 {
+html body #lesson .skd-uret-card h4,
+html body #skdBabPrint .mc-cx > div:first-child > b,
+html body #skdBabPrint .skd-uret-card h4 {
   display: inline-block !important;
   font-family: "Coret", cursive !important;
   font-size: clamp(20px, 2.8vw, 24px) !important;
@@ -2393,7 +2417,8 @@ html[data-theme="dark"] body #lesson .skd-uret-card h4 {
   color: #F8FAFC !important;
   border-bottom-color: #E2C583 !important;
 }
-html body #lesson .skd-uret-card .uret-hd {
+html body #lesson .skd-uret-card .uret-hd,
+html body #skdBabPrint .skd-uret-card .uret-hd {
   align-items: center !important;
   text-align: center !important;
   margin-bottom: 6px !important;
@@ -2401,7 +2426,9 @@ html body #lesson .skd-uret-card .uret-hd {
 
 /* Hilangkan kotak putih-di-dalam-kotak di sekitar SVG supaya sketsa menyatu di atas kertas bergaris */
 html body #lesson .mc-cx > div:nth-child(2),
-html body #lesson .skd-uret-card .uret-svg {
+html body #lesson .skd-uret-card .uret-svg,
+html body #skdBabPrint .mc-cx > div:nth-child(2),
+html body #skdBabPrint .skd-uret-card .uret-svg {
   background: transparent !important;
   border: 0 !important;
   padding: 6px 0 !important;
@@ -2409,17 +2436,22 @@ html body #lesson .skd-uret-card .uret-svg {
   box-shadow: none !important;
 }
 html body #lesson .mc-cx svg text,
-html body #lesson .skd-uret-card svg text {
+html body #lesson .skd-uret-card svg text,
+html body #skdBabPrint .mc-cx svg text,
+html body #skdBabPrint .skd-uret-card svg text {
   font-family: "Coret", cursive !important;
 }
-html body #lesson .skd-uret-card .uret-svg svg > rect:first-child {
+html body #lesson .skd-uret-card .uret-svg svg > rect:first-child,
+html body #skdBabPrint .skd-uret-card .uret-svg svg > rect:first-child {
   fill: transparent !important;
   stroke: none !important;
 }
 
 /* Catatan bawah: tulisan tangan Coret + stabilo hangat di kata kunci (persis gambar 2!) */
 html body #lesson .mc-cx > div:last-child,
-html body #lesson .skd-uret-card .uret-sub {
+html body #lesson .skd-uret-card .uret-sub,
+html body #skdBabPrint .mc-cx > div:last-child,
+html body #skdBabPrint .skd-uret-card .uret-sub {
   margin: 10px 0 0 !important;
   padding: 6px 2px 0 !important;
   background: transparent !important;
@@ -2431,7 +2463,9 @@ html body #lesson .skd-uret-card .uret-sub {
   color: #1E293B !important;
 }
 html body #lesson .mc-cx > div:last-child b,
-html body #lesson .skd-uret-card .uret-sub b {
+html body #lesson .skd-uret-card .uret-sub b,
+html body #skdBabPrint .mc-cx > div:last-child b,
+html body #skdBabPrint .skd-uret-card .uret-sub b {
   font-weight: 700 !important;
   background: linear-gradient(transparent 52%, rgba(251, 191, 36, 0.34) 52%) !important;
   padding: 0 3px !important;

@@ -562,7 +562,7 @@
   function isInStudy() {
     var vb = document.getElementById("view-belajar");
     var ls = document.getElementById("lesson");
-    return !!(vb && !vb.hidden && ls && !ls.hidden);
+    return !!(vb && vb.classList.contains("is-active") && ls && !ls.hidden);
   }
   function showStayModal(onLeave) {
     var ov = document.getElementById("skdStayOv");
@@ -596,8 +596,14 @@
   var allowHomeOnce = false, allowExitBack = false;
   function armBackGuard() {
     try {
+      var vb = document.getElementById("view-belajar");
+      var ls = document.getElementById("lesson");
+      if (!vb || !vb.classList.contains("is-active") || (ls && !ls.hidden)) return;
       if (!history.state || !history.state.skdStayGuard) {
-        history.pushState({ skdStayGuard: 1 }, "");
+        var curSt = (history.state && typeof history.state === "object") ? Object.assign({}, history.state) : { view: "belajar", home: 1 };
+        curSt.skdStayGuard = 1;
+        if (!curSt.view && !curSt.home) curSt.view = "belajar";
+        history.pushState(curSt, "");
       }
     } catch (e) {}
   }
@@ -605,12 +611,12 @@
   document.addEventListener("pointerdown", armBackGuard, { once: true, passive: true });
   window.addEventListener("popstate", function () {
     if (allowExitBack || isTryoutActive()) return;
-    /* Hanya tahan kalau user benar-benar di layar Beranda (Home) dan tidak sedang buka Glosarium/Lesson */
-    var vh = document.getElementById("view-home");
-    var inHome = !!(vh && vh.classList.contains("is-active"));
+    /* Hanya tahan kalau user benar-benar di layar Beranda (#view-belajar peta) dan tidak sedang buka Glosarium/Lesson */
+    var vb = document.getElementById("view-belajar");
+    var inHome = !!(vb && vb.classList.contains("is-active"));
     var sgOpen = document.querySelector(".sg-ov.is-open");
     if (!inHome || isInStudy() || sgOpen) return;
-    try { history.pushState({ skdStayGuard: 1 }, ""); } catch (e) {}
+    try { history.pushState({ view: "belajar", home: 1, skdStayGuard: 1 }, ""); } catch (e) {}
     showStayModal(function () {
       allowExitBack = true;
       history.back();
@@ -619,7 +625,7 @@
   });
 
   document.addEventListener("click", function (e) {
-    var b = e.target.closest('.nav-btn[data-view="home"]');
+    var b = e.target.closest('.nav-btn[data-view="belajar"]');
     if (!b) return;
     if (allowHomeOnce) { allowHomeOnce = false; return; }
     if (isInStudy() && !isTryoutActive()) {
