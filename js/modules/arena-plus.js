@@ -404,19 +404,59 @@
     mountEmailRecovery();
     enhanceHistPdf();
     mountRankTabs();
+    mountLessonGreeting();
+    trackPracticeStreak();
   }
+  /* ---- Personalisasi akrab memakai nama panggilan user ---- */
+  function userNick() {
+    var n = (lsGet("skd-nama") || lsGet("rk-nama") || "").trim().slice(0, 18);
+    return n || "Pejuang";
+  }
+
   /* ---- Pengingat lucu saat pindah tab / klik Home / balik ke Beranda ---- */
   var NUDGE_MSGS = [
-    "Lah emang udah kelar belajarnya? Saingan lu noh pada belajar wkwk",
-    "Masih betah di kantor lama emang? Kok udahan belajarnya",
-    "Woy, passing grade nggak bakal nungguin lu rebahan nih",
-    "Baru segini doang? TKP skor 5 masih nungguin lu tuh!",
-    "Saingan lu lagi ngulik TWK & TIU, lu malah mau kabur nih?",
-    "Eits, bentar lagi dong — 5 soal lagi biar makin pede lulus SKD!"
+    "Lah emang udah kelar belajarnya, {N}? Saingan lu noh pada belajar wkwk",
+    "Masih betah di kantor lama emang, {N}? Kok udahan belajarnya",
+    "Woy {N}, passing grade nggak bakal nungguin lu rebahan nih",
+    "Baru segini doang, {N}? TKP skor 5 masih nungguin lu tuh!",
+    "Saingan lu lagi ngulik TWK & TIU, lu malah mau kabur nih {N}?",
+    "Eits {N}, bentar lagi dong — 5 soal lagi biar makin pede lulus SKD!"
   ];
-  var lastNudgeAt = 0, hiddenAt = 0, origTitle = document.title;
+  var STUDY_CHEEERS = [
+    "Gas tipis-tipis, {N}! 1 bab beres = selangkah lebih dekat ke NIP.",
+    "Fokus bentar yuk, {N} — bagian ini langganan keluar di SKD!",
+    "Santai tapi serius ya {N}, jangan ketipu opsi jebakan!"
+  ];
+  var lastNudgeAt = 0, hiddenAt = 0, origTitle = document.title, okStreak = 0;
   function pickNudge() {
-    return NUDGE_MSGS[Math.floor(Math.random() * NUDGE_MSGS.length)];
+    return NUDGE_MSGS[Math.floor(Math.random() * NUDGE_MSGS.length)].replace(/\{N\}/g, userNick());
+  }
+  function mountLessonGreeting() {
+    var lesson = document.getElementById("lesson");
+    if (!lesson || lesson.hidden || lesson.querySelector(".skd-greet-pill")) return;
+    var h = lesson.querySelector("h2, h3");
+    if (!h) return;
+    var msg = STUDY_CHEEERS[Math.floor(Math.random() * STUDY_CHEEERS.length)].replace(/\{N\}/g, userNick());
+    var pill = document.createElement("div");
+    pill.className = "skd-greet-pill";
+    pill.textContent = "👋 " + msg;
+    var rt = lesson.querySelector(".skd-read-time");
+    if (rt && rt.parentNode) rt.insertAdjacentElement("afterend", pill);
+    else h.insertAdjacentElement("afterend", pill);
+  }
+  function trackPracticeStreak() {
+    var okEl = document.querySelector("#lesson .qfb.ok");
+    if (!okEl || okEl.dataset.skdStrk) return;
+    okEl.dataset.skdStrk = "1";
+    okStreak++;
+    if (okStreak > 0 && okStreak % 3 === 0) {
+      toast("🔥 Mantap " + userNick() + "! " + okStreak + " benar beruntun — gas terus!", 3400);
+    }
+    var badEl = document.querySelector("#lesson .qfb.bad");
+    if (badEl && !badEl.dataset.skdStrk) {
+      badEl.dataset.skdStrk = "1";
+      okStreak = 0;
+    }
   }
   function isTryoutActive() {
     var ar = document.getElementById("ar");
