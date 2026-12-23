@@ -825,3 +825,62 @@ html[data-theme=dark] body header.home .hero .t-btn {
   background: rgba(255, 255, 255, 0.08) !important;
   border-color: rgba(148, 163, 184, 0.2) !important;
 }
+
+/* ==========================================================================
+   MOBILE TKP CONTOH BERPEMBAHASAN (.tb.st / .tb.c): Kartu Skor Ringkas & Modern
+   ========================================================================== */
+@media (max-width: 560px) {
+  html body #lesson .tbw table.tb.st tbody tr,
+  html body #lesson .tbw table.tb.c tbody tr {
+    border-radius: 16px !important;
+    border: 1px solid rgba(16, 44, 82, 0.1) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 14px -8px rgba(16, 44, 82, 0.14) !important;
+    margin: 0 0 10px !important;
+    overflow: hidden !important;
+  }
+  html[data-theme=dark] body #lesson .tbw table.tb.st tbody tr,
+  html[data-theme=dark] body #lesson .tbw table.tb.c tbody tr {
+    background: #131C2E !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+  }
+  /* Baris pertama (Skor 5) diberi aksen garis kiri hijau */
+  html body #lesson .tbw table.tb.st tbody tr:first-child,
+  html body #lesson .tbw table.tb.c tbody tr:first-child {
+    border-left: 4px solid #10B981 !important;
+  }
+  /* Header pilihan: lebih ringkas & tajam (tidak lagi raksasa) */
+  html body #lesson .tbw table.tb.st tbody td:first-child,
+  html body #lesson .tbw table.tb.c tbody td:first-child {
+    padding: 10px 13px !important;
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+    font-weight: 700 !important;
+    background: #F8FAFC !important;
+    color: #102C52 !important;
+    border-bottom: 1px solid rgba(16, 44, 82, 0.06) !important;
+  }
+  html[data-theme=dark] body #lesson .tbw table.tb.st tbody td:first-child,
+  html[data-theme=dark] body #lesson .tbw table.tb.c tbody td:first-child {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #F1F5F9 !important;
+  }
+  /* Baris Nilai & Alasan: rapat & rapi */
+  html body #lesson .tbw table.tb.st tbody td:not(:first-child),
+  html body #lesson .tbw table.tb.c tbody td:not(:first-child) {
+    padding: 7px 13px !important;
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+  html body #lesson .tbw table.tb.st tbody td:nth-child(2),
+  html body #lesson .tbw table.tb.c tbody td:nth-child(2) {
+    font-weight: 800 !important;
+    color: #0F766E !important;
+  }
+  html body #lesson .tbw table.tb.st tbody td::before,
+  html body #lesson .tbw table.tb.c tbody td::before {
+    font-size: 10.5px !important;
+    letter-spacing: 0.06em !important;
+    opacity: 0.65 !important;
+  }
+}
