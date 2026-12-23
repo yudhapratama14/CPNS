@@ -200,10 +200,61 @@
     }
   }
 
+  /* ---- 6. Sub-filter cepat di Tab Analisis agar 12 kartu rapi & mudah dipilih ---- */
+  var AN_CAT = "all";
+  function applyAnalisisFilter() {
+    var pane = document.querySelector("#bpPanel .pg-pane");
+    var isAn = !!document.querySelector('#bpPanel .pg-tab.is-on[data-pgtab="analisis"]');
+    var bar = document.getElementById("skdAnFilter");
+    if (!pane || !isAn) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "skdAnFilter";
+      bar.setAttribute("role", "tablist");
+      bar.setAttribute("aria-label", "Filter bagian analisis");
+      var pills = [
+        ["all", "Semua"],
+        ["pred", "Prediksi & Tren"],
+        ["err", "Kecepatan & Salah"],
+        ["hist", "Riwayat & Ambang"],
+        ["bak", "Ekspor & Backup"]
+      ];
+      bar.innerHTML = pills.map(function (p) {
+        return '<button type="button" data-anf="' + p[0] + '" class="' + (p[0] === AN_CAT ? "is-on" : "") + '">' + p[1] + '</button>';
+      }).join("");
+      bar.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-anf]");
+        if (!b) return;
+        AN_CAT = b.dataset.anf;
+        bar.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x.dataset.anf === AN_CAT); });
+        applyAnalisisFilter();
+      });
+      pane.insertBefore(bar, pane.firstChild);
+    }
+    var cards = Array.from(pane.querySelectorAll(".bp-card, .pg4-c"));
+    cards.forEach(function (c) {
+      if (c.querySelector(".pgx-bdg")) return; // tetap sembunyikan badge duplikat
+      var t = ((c.querySelector("h3,.bp-t") || {}).textContent || "").toLowerCase();
+      var cat = "hist";
+      if (/prediksi|tren/.test(t)) cat = "pred";
+      else if (/kecepatan|kesalahan|akurasi|alasan salah|bab terlemah|posisi/.test(t)) cat = "err";
+      else if (/bagikan|cadangan|ekspor/.test(t)) cat = "bak";
+      c.style.display = (AN_CAT === "all" || AN_CAT === cat) ? "" : "none";
+    });
+    var plus = document.getElementById("skdPgPlus");
+    if (plus) {
+      ["skdEmailRec", "skdFaqCard"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = (AN_CAT === "all" || AN_CAT === "bak") ? "" : "none";
+      });
+    }
+  }
+
   function tick() {
     ensureRadarMounted();
     mountFavListCard();
     scopeProgresCardsByTab();
+    applyAnalisisFilter();
     captureWrongPractice();
     mountPasalIndex();
   }

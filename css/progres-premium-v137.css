@@ -427,17 +427,36 @@ html[data-theme="dark"] #view-progres.pg4-on .pg-tab.is-on {
 }
 
 @media (min-width: 820px) {
-  /* Tab Peta: Radar (kiri) + Titik Lemah (kanan) langsung di baris 1, tanpa stretch kosong! */
+  /* Tab Peta: Radar flagship full-width 2-kolom (SVG kiri, Prioritas kanan) -> ZERO lubang kosong! */
   #view-progres .pg-pane:has(#pgRadar) {
-    grid-template-columns: 1.28fr 0.72fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 16px !important;
-    align-items: start !important;
+    align-items: stretch !important;
   }
   #view-progres .pg-pane:has(#pgRadar) > #pgRadar {
-    grid-column: 1 / 2 !important;
+    grid-column: 1 / -1 !important;
   }
+  #view-progres #pgRadar .rdr-card {
+    display: grid !important;
+    grid-template-columns: 1.05fr 0.95fr !important;
+    grid-template-areas:
+      "head head"
+      "tabs tabs"
+      "fig note"
+      "foot foot" !important;
+    column-gap: 24px !important;
+    row-gap: 10px !important;
+    align-items: center !important;
+  }
+  #view-progres #pgRadar .rdr-h { grid-area: head !important; }
+  #view-progres #pgRadar .rdr-tabs { grid-area: tabs !important; margin: 0 !important; }
+  #view-progres #pgRadar .rdr-fig { grid-area: fig !important; margin: 0 !important; }
+  #view-progres #pgRadar .rdr-note { grid-area: note !important; margin: 0 !important; align-self: start !important; }
+  #view-progres #pgRadar .rdr-ft { grid-area: foot !important; margin-top: 4px !important; }
+
+  /* Titik lemah full-width ramping di bawah Radar, lalu #pg4 (Level + Misi + Insight) 2 kolom seimbang */
   #view-progres .pg-pane:has(#pgRadar) > .bp-weak {
-    grid-column: 2 / 3 !important;
+    grid-column: 1 / -1 !important;
     height: auto !important;
   }
   #view-progres .pg-pane:has(#pgRadar) > #pg4 {
@@ -462,8 +481,19 @@ html[data-theme="dark"] #view-progres.pg4-on .pg-tab.is-on {
   #view-progres #pg3 > .bp-card:has(.pg3-btns):last-child,
   #view-progres #pg3 > :last-child:nth-child(odd),
   #view-progres #pg4 > :last-child:nth-child(odd),
+  #view-progres #pg4extra > .bp-card:first-child,
   #view-progres #pg4extra > :last-child:nth-child(odd) {
     grid-column: 1 / -1 !important;
+  }
+  /* Peta bab terlemah: scroll horizontal halus agar tidak pernah terpotong */
+  #view-progres .pg4-hm {
+    overflow-x: auto !important;
+    padding-bottom: 4px !important;
+  }
+  /* Heatmap 16 minggu: ukuran kotak proporsional & rapi di desktop */
+  #view-progres .pgx-hm {
+    max-width: 620px !important;
+    gap: 5px !important;
   }
   /* Tren per subtes 3 grafik sejajar rapi dalam 3 kolom */
   #view-progres .pg3-row {
@@ -471,6 +501,41 @@ html[data-theme="dark"] #view-progres.pg4-on .pg-tab.is-on {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 12px !important;
   }
+}
+
+/* Sub-filter bar di Tab Analisis */
+#skdAnFilter {
+  grid-column: 1 / -1 !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0 2px;
+}
+#skdAnFilter button {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #FFFFFF;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+#skdAnFilter button.is-on {
+  background: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+}
+html[data-theme="dark"] #skdAnFilter button {
+  background: #141B26;
+  color: #94A3B8;
+  border-color: rgba(226, 232, 240, 0.12);
+}
+html[data-theme="dark"] #skdAnFilter button.is-on {
+  background: #C9A255;
+  color: #0F172A;
+  border-color: #C9A255;
 }
 
 /* Cegah clipping horizontal di seluruh kartu Progres Saya */
