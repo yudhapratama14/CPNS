@@ -106,21 +106,7 @@
     ["Ambang Batas Umum", "TWK min 65 (13 benar) · TIU min 80 (16 benar) · TKP min 166 · Target aman 450+"],
     ["Rumus Cepat Aljabar", "(a+b)² − (a−b)² = 4ab · a² − b² = (a+b)(a−b) · (a+b)² = a² + 2ab + b²"]
   ];
-  function mountHafalan() {
-    var peta = document.querySelector("#peta .home");
-    if (!peta || document.getElementById("skdHafal")) return;
-    var dayIdx = Math.floor(Date.now() / 86400000) % HAFAL.length;
-    var idx = dayIdx;
-    var box = document.createElement("div");
-    box.id = "skdHafal";
-    var draw = function () {
-      var h = HAFAL[idx % HAFAL.length];
-      box.innerHTML = '<div><b>Hafalan Harian · ' + h[0] + '</b><span>' + h[1] + '</span></div><button type="button">Berikutnya →</button>';
-      box.querySelector("button").addEventListener("click", function () { idx++; draw(); });
-    };
-    draw();
-    peta.appendChild(box);
-  }
+  function mountHafalan() { /* dihapus agar beranda tetap bersih dan tidak menumpuk */ }
 
   /* ---- #19, #22, #23, #24, #26, #29: Toolbar, Sticky Mini-Bar, Stabilo, Catatan, TOC ---- */
   function getTopicKey() {
