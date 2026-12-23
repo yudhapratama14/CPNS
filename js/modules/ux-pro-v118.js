@@ -1,0 +1,174 @@
+/* ==========================================================================
+   Saku CPNS — v118:
+   - Daftar ★ Soal Favoritku di Progres Saya (baca skd-fav-q)
+   - Mode 'Coba Ulang Soal Salah Saja' di Latihan Soal
+   - Indeks Pasal UUD 1945 & UU Penting di dalam Modal Glosarium
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var lsGet = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var lsSet = function (k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} };
+  function jget(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  /* ---- 1. Daftar ★ Soal Favoritku di Progres Saya ---- */
+  var FAV_KEY = "skd-fav-q";
+  function mountFavListCard() {
+    var host = document.getElementById("skdPgPlus");
+    if (!host || document.getElementById("skdFavCard")) return;
+    var card = document.createElement("div");
+    card.id = "skdFavCard";
+    card.className = "pgx-card";
+    function draw() {
+      var arr = jget(FAV_KEY, []);
+      if (!Array.isArray(arr)) arr = [];
+      var head = '<h3><span>★ Soal Favoritku</span><small style="opacity:.75">' + arr.length + ' tersimpan</small></h3>';
+      if (!arr.length) {
+        card.innerHTML = head + '<p class="pgx-sub" style="margin:0">Belum ada soal favorit. Klik tombol <b>☆ Simpan</b> di kartu pembahasan tryout untuk menyimpan soal sulit di sini.</p>';
+        return;
+      }
+      card.innerHTML =
+        head +
+        '<div style="display:grid;gap:6px;margin-top:8px;max-height:240px;overflow-y:auto">' +
+        arr.map(function (q, i) {
+          return '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(16,44,82,.05);font-size:12.5px;line-height:1.45">' +
+            '<span>' + escHtml(q) + '</span>' +
+            '<button type="button" data-fdel="' + i + '" class="skd-hist-del" aria-label="Hapus favorit" style="flex:none;width:24px;height:24px;font-size:13px">×</button>' +
+            '</div>';
+        }).join("") +
+        '</div>' +
+        '<div class="pgx-acts" style="margin-top:8px"><button type="button" class="pgx-btn" id="skdFavClr">Hapus semua favorit</button></div>';
+      card.querySelectorAll("[data-fdel]").forEach(function (b) {
+        b.onclick = function () {
+          var idx = parseInt(b.dataset.fdel, 10);
+          var list = jget(FAV_KEY, []);
+          if (Array.isArray(list)) { list.splice(idx, 1); lsSet(FAV_KEY, JSON.stringify(list)); }
+          draw();
+        };
+      });
+      var clr = card.querySelector("#skdFavClr");
+      if (clr) clr.onclick = function () {
+        if (!confirm("Hapus semua soal favorit tersimpan?")) return;
+        lsSet(FAV_KEY, "[]");
+        draw();
+      };
+    }
+    draw();
+    host.appendChild(card);
+  }
+
+  /* ---- 2. Mode 'Coba Ulang Soal Salah Saja' di Latihan ---- */
+  var WRONG_SESS = [];
+  function captureWrongPractice() {
+    var bad = document.querySelector("#lesson .qfb.bad");
+    if (!bad || bad.dataset.skdWrCap) return;
+    bad.dataset.skdWrCap = "1";
+    var qEl = document.querySelector("#lesson .qq, #lesson .q-stem, #lesson .q-text");
+    var qTxt = ((qEl && qEl.textContent) || "").replace(/\s+/g, " ").trim().slice(0, 180);
+    if (qTxt.length < 10) return;
+    if (!WRONG_SESS.some(function (x) { return x.q === qTxt; })) {
+      WRONG_SESS.push({ q: qTxt, at: Date.now() });
+    }
+    mountWrongRetryBtn();
+  }
+  function mountWrongRetryBtn() {
+    var lesson = document.getElementById("lesson");
+    if (!lesson || lesson.hidden || !WRONG_SESS.length) return;
+    var btn = document.getElementById("skdWrRetryBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "skdWrRetryBtn";
+      btn.style.cssText = "position:fixed;left:16px;bottom:84px;z-index:890;padding:8px 13px;border-radius:999px;border:1.5px solid #D97706;background:#FFFBEB;color:#92400E;font-size:12px;font-weight:800;box-shadow:0 8px 20px -8px rgba(180,83,9,.35);cursor:pointer";
+      btn.addEventListener("click", function () {
+        var ov = document.getElementById("skdBatOv");
+        if (!ov) {
+          ov = document.createElement("div");
+          ov.id = "skdBatOv";
+          ov.innerHTML = '<div id="skdBatBox"></div>';
+          ov.addEventListener("click", function (e) { if (e.target === ov) ov.hidden = true; });
+          document.body.appendChild(ov);
+        }
+        ov.hidden = false;
+        var box = ov.querySelector("#skdBatBox");
+        box.innerHTML =
+          '<div class="bat-head"><h3>🔁 Ulang Soal Salah (' + WRONG_SESS.length + ')</h3><button type="button" class="pgx-btn" id="wrX">Tutup</button></div>' +
+          '<p class="bat-sub">Daftar soal yang tadi salah di sesi latihan ini. Baca ulang intinya sebelum lanjut!</p>' +
+          '<ol style="margin:8px 0 12px;padding-left:18px;display:grid;gap:8px;max-height:55vh;overflow-y:auto">' +
+          WRONG_SESS.map(function (w) { return '<li style="font-size:13px;line-height:1.5">' + escHtml(w.q) + '</li>'; }).join("") +
+          '</ol>' +
+          '<div class="pgx-acts bat-acts"><button type="button" class="pgx-btn pri" id="wrClr">✓ Sudah Paham (Kosongkan)</button></div>';
+        box.querySelector("#wrX").onclick = function () { ov.hidden = true; };
+        box.querySelector("#wrClr").onclick = function () { WRONG_SESS = []; ov.hidden = true; btn.remove(); };
+      });
+      document.body.appendChild(btn);
+    }
+    btn.textContent = "🔁 Soal Salah (" + WRONG_SESS.length + ")";
+  }
+
+  /* ---- 3. Indeks Pasal UUD 1945 & UU Penting di Modal Glosarium ---- */
+  var PASAL_IDX = [
+    ["Pasal 1 ayat (3) UUD 1945", "Negara Indonesia adalah negara hukum."],
+    ["Pasal 18B ayat (2) UUD 1945", "Negara mengakui & menghormati kesatuan masyarakat hukum adat beserta hak tradisionalnya sesuai prinsip NKRI."],
+    ["Pasal 20 ayat (5) UUD 1945", "RUU yang disetujui bersama namun tidak disahkan Presiden dalam 30 hari otomatis sah menjadi UU."],
+    ["Pasal 22 UUD 1945 (Perppu)", "Kegentingan memaksa: Perppu harus mendapat persetujuan DPR pada masa sidang berikutnya; jika ditolak wajib dicabut."],
+    ["Pasal 24A UUD 1945 (MA)", "Mahkamah Agung berwenang menguji peraturan perundang-undangan di bawah UU terhadap UU."],
+    ["Pasal 24C UUD 1945 (MK)", "Mahkamah Konstitusi berwenang menguji UU terhadap UUD NRI 1945 & memutus sengketa kewenangan lembaga negara."],
+    ["Pasal 27 ayat (3) & 30(1)", "Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara & pertahanan keamanan negara."],
+    ["Pasal 28I ayat (3) UUD 1945", "Identitas budaya dan hak masyarakat tradisional dihormati selaras dengan perkembangan zaman dan peradaban."],
+    ["Pasal 29 ayat (2) UUD 1945", "Negara menjamin kemerdekaan tiap penduduk untuk memeluk agama dan beribadat menurut agamanya masing-masing."],
+    ["Pasal 35–36B UUD 1945", "Identitas negara: 35 Bendera Merah Putih · 36 Bahasa Indonesia · 36A Garuda Pancasila · 36B Lagu Indonesia Raya."],
+    ["UU 12/2011 (Hierarki)", "Pasal 7(1): UUD 1945 → TAP MPR → UU/Perppu (setara) → PP → Perpres → Perda Provinsi → Perda Kab/Kota."],
+    ["UU 20/2023 (ASN)", "Mengatur manajemen ASN (PNS & PPPK) serta nilai dasar BerAKHLAK (Bangga Melayani Bangsa)."],
+    ["UU 23/2014 (Pemda)", "6 urusan absolut pusat: politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal, agama."],
+    ["UU 27/2022 (PDP)", "Pelindungan Data Pribadi warga negara — melarang penyebaran/unggahan data rahasia tanpa dasar hukum."],
+    ["UU 20/2001 (Tipikor)", "Gratifikasi terkait jabatan wajib dilaporkan ke KPK maksimal 30 hari kerja sejak diterima (Pasal 12C)."],
+    ["UU 3/2002 & UU 23/2019", "4 jalur bela negara resmi: PKn, Latsarmil, prajurit TNI, dan pengabdian sesuai profesi."],
+    ["Deklarasi Djuanda / UNCLOS", "Batas laut teritorial RI = 12 mil laut (mengganti Ordonansi 1939: 3 mil) dan ZEE 200 mil laut."]
+  ];
+
+  function mountPasalIndex() {
+    var sgRes = document.querySelector(".sg-ov.is-open .sg-res");
+    if (!sgRes) return;
+    var inp = document.querySelector(".sg-ov.is-open input");
+    var q = ((inp && inp.value) || "").trim().toLowerCase();
+    var ex = sgRes.querySelector("#skdPasalIdx");
+    var hits = q
+      ? PASAL_IDX.filter(function (p) { return (p[0] + " " + p[1]).toLowerCase().indexOf(q) >= 0; })
+      : PASAL_IDX.slice(0, 6);
+    if (!hits.length) { if (ex) ex.remove(); return; }
+    if (!ex) {
+      ex = document.createElement("div");
+      ex.id = "skdPasalIdx";
+      ex.style.cssText = "margin:0 0 12px;padding:12px;border-radius:14px;background:rgba(16,44,82,.04);border:1px solid rgba(16,44,82,.12)";
+      sgRes.insertBefore(ex, sgRes.firstChild);
+    }
+    ex.innerHTML =
+      '<div style="font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#0F766E;margin-bottom:6px">INDEKS PASAL &amp; UU PENTING (' + hits.length + ')</div>' +
+      '<div style="display:grid;gap:6px">' +
+      hits.map(function (p) {
+        return '<div style="padding:7px 10px;border-radius:10px;background:#FFFFFF;border:1px solid rgba(16,44,82,.08);font-size:12.5px;line-height:1.45;color:#1E293B">' +
+          '<b style="color:#102C52">' + escHtml(p[0]) + '</b><br>' + escHtml(p[1]) +
+          '</div>';
+      }).join("") +
+      '</div>';
+  }
+
+  function tick() {
+    mountFavListCard();
+    captureWrongPractice();
+    mountPasalIndex();
+  }
+  function init() {
+    tick();
+    new MutationObserver(window.__debounce ? window.__debounce(tick, 260) : tick)
+      .observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
