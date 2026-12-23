@@ -292,11 +292,64 @@
     return null;
   }
 
+  /* Coret-coretan buku tulis khusus di dalam accordion 'Logika dasar' (TIU Silogisme) */
+  var LOGIKA_DASAR_HTML =
+    '<div class="mc-cx skd-logika-coret">' +
+      '<div><span>CORETAN TIU</span><b>Cara cepat ingkaran (negasi)</b></div>' +
+      '<div>' +
+        '<svg viewBox="0 0 560 225" width="100%" style="max-width:560px;display:block;margin:0 auto" font-family="Coret,cursive" role="img" aria-label="Coretan ingkaran logika dasar">' +
+        '<g filter="url(#ddWob)">' +
+          /* Stikman kiri pegang tanda NOT / ingkar janji */
+          '<circle cx="48" cy="48" r="14" fill="#DBEAFE" stroke="#111827" stroke-width="2.4"/>' +
+          '<circle cx="43" cy="45" r="1.6" fill="#111827"/><circle cx="53" cy="45" r="1.6" fill="#111827"/>' +
+          '<path d="M43 54 Q48 50 53 54" stroke="#111827" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+          '<path d="M48 62 L48 112 M48 76 L26 92 M48 76 L76 68 M48 112 L34 146 M48 112 L62 146" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<rect x="72" y="42" width="44" height="30" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>' +
+          '<text x="94" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">¬ NOT</text>' +
+          '<text x="48" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#DC2626">Ingkar =</text>' +
+          '<text x="48" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#DC2626">Bantah!</text>' +
+
+          /* 3 Aturan Emas Ingkaran (kanan) */
+          '<rect x="136" y="14" width="412" height="54" rx="11" fill="#EFF6FF" fill-opacity=".75" stroke="#2563EB" stroke-width="2"/>' +
+          '<text x="152" y="37" font-size="15.5" font-weight="700" fill="#111827">1. "Semua A adalah B"</text>' +
+          '<text x="344" y="37" font-size="15.5" font-weight="700" fill="#DC2626">→ Ada A yang BUKAN B</text>' +
+          '<text x="152" y="57" font-size="13.5" fill="#475569">Cukup 1 pengecualian buat ngebantah kata "semua"!</text>' +
+
+          '<rect x="136" y="80" width="412" height="54" rx="11" fill="#ECFDF5" fill-opacity=".75" stroke="#059669" stroke-width="2"/>' +
+          '<text x="152" y="103" font-size="15.5" font-weight="700" fill="#111827">2. "Ada A yang B"</text>' +
+          '<text x="344" y="103" font-size="15.5" font-weight="700" fill="#0F766E">→ TIDAK ADA A yang B</text>' +
+          '<text x="152" y="123" font-size="13.5" fill="#475569">(Sama artinya dengan: Semua A bukan B)</text>' +
+
+          '<rect x="136" y="146" width="412" height="66" rx="11" fill="#FFFBEB" fill-opacity=".85" stroke="#D97706" stroke-width="2.2"/>' +
+          '<text x="152" y="169" font-size="15.5" font-weight="700" fill="#111827">3. "Jika P maka Q" (P → Q)</text>' +
+          '<text x="358" y="169" font-size="15.5" font-weight="700" fill="#B45309">→ P, TAPI bukan Q</text>' +
+          '<text x="152" y="190" font-size="13.5" fill="#78350F">Contoh: "Jika hujan, bawa payung"</text>' +
+          '<text x="152" y="205" font-size="13.5" font-weight="700" fill="#DC2626">Ingkar janji: Hujan (P terjadi), TAPI nggak bawa payung (¬Q)!</text>' +
+        '</g></svg>' +
+      '</div>' +
+      '<div>Ingat trik <b>ingkar janji</b>: ingkaran <b>Jika P maka Q</b> bukan pakai "jika... maka..." lagi, tapi <b>P terjadi DAN Q tidak terjadi (P ∧ ¬Q)</b>!</div>' +
+    '</div>';
+
+  function mountLogikaDasarCoret(materi) {
+    materi.querySelectorAll("details.mc").forEach(function (d) {
+      var sum = d.querySelector("summary");
+      if (!sum || !/Logika\s+dasar/i.test(sum.textContent || "")) return;
+      if (d.querySelector(".skd-logika-coret")) return;
+      var doneBtn = d.querySelector("button");
+      var tmp = document.createElement("div");
+      tmp.innerHTML = LOGIKA_DASAR_HTML;
+      var node = tmp.firstChild;
+      if (doneBtn && doneBtn.parentNode) doneBtn.parentNode.insertBefore(node, doneBtn);
+      else d.appendChild(node);
+    });
+  }
+
   function mountUretCard() {
     var lesson = document.getElementById("lesson");
     if (!lesson || lesson.hidden) return;
     var materi = lesson.querySelector(".lc.materi");
     if (!materi) return;
+    mountLogikaDasarCoret(materi);
     var lid = (window.__les && window.__les.id) || "";
     var data = pickUret(lid);
     if (!data) return;
