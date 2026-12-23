@@ -35,15 +35,8 @@
     });
   }
 
-  /* ---- #17: Auto theme ikut OS jika user belum pernah memilih manual ---- */
-  function initAutoTheme() {
-    if (lsGet("skd-theme") !== null) return;
-    if (!window.matchMedia) return;
-    var mq = window.matchMedia("(prefers-color-scheme: dark)");
-    var apply = function (dark) { document.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); };
-    if (mq.matches) apply(true);
-    try { mq.addEventListener("change", function (e) { if (lsGet("skd-theme") === null) apply(e.matches); }); } catch (e) {}
-  }
+  /* ---- Default selalu mode terang (dark mode hanya bila user klik tombol bulan) ---- */
+  function initAutoTheme() { /* sengaja dinonaktifkan agar default awal selalu terang */ }
 
   /* ---- #13: Simpan & pulihkan posisi scroll #main per tab ---- */
   var scrollMem = {};
