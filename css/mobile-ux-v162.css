@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Saku CPNS — Mobile UI/UX Flagship Upgrade (v162)
+   Native-app polish for <= 768px:
+   - Fix [hidden] override on toolbar buttons (#skdTtsSpd)
+   - Single-row swipeable lesson toolbar (.skd-ltool)
+   - Eliminate overlapping floating widgets (.mkm, #skdPadBtn on Home/Progres)
+   - Glassmorphic iOS/Android floating bottom nav + safe-area padding
+   - Bottom-sheet style modals on mobile + >=44px touch targets + zero overflow
+   ========================================================================== */
+
+/* Fix global: tombol hidden di toolbar wajib benar-benar tersembunyi */
+#lesson .skd-ltool button[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  /* 1. Native touch feel & safe spacing above floating bottom nav */
+  html, body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  #main {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .view-inner {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  /* 2. Floating Glassmorphic Bottom Nav Dock */
+  html body #nav {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 6px !important;
+    border-radius: 22px !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border: 1px solid rgba(15, 23, 42, 0.09) !important;
+    box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.22), 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  html[data-theme="dark"] body #nav {
+    background: rgba(20, 27, 38, 0.92) !important;
+    border-color: rgba(226, 232, 240, 0.11) !important;
+    box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  html body #nav .nav-btn {
+    border-radius: 16px !important;
+    min-height: 52px !important;
+    transition: transform 0.12s ease, background 0.16s ease !important;
+  }
+
+  html body #nav .nav-btn:active {
+    transform: scale(0.94) !important;
+  }
+
+  html body #nav .nav-btn.is-active {
+    background: #EAF1FA !important;
+    color: #0F294A !important;
+  }
+
+  html[data-theme="dark"] body #nav .nav-btn.is-active {
+    background: rgba(201, 162, 85, 0.18) !important;
+    color: #E2C583 !important;
+  }
+
+  /* 3. Lesson Toolbar: 1 baris horizontal swipeable mulus (tidak pecah 2 baris!) */
+  #lesson .skd-ltool {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 6px !important;
+    padding: 6px 8px !important;
+    margin: 8px 0 12px !important;
+    border-radius: 14px !important;
+  }
+  #lesson .skd-ltool::-webkit-scrollbar { display: none !important; }
+  #lesson .skd-ltool .ltool-grp {
+    flex-wrap: nowrap !important;
+    flex: none !important;
+  }
+  #lesson .skd-ltool button {
+    flex: none !important;
+    white-space: nowrap !important;
+    height: 36px !important;
+    padding: 0 11px !important;
+    font-size: 12px !important;
+  }
+
+  /* 4. Hilangkan elemen melayang yang menimpa teks & tab di layar kecil */
+  .mkm {
+    display: none !important;
+  }
+
+  /* Coret-coret FAB: HANYA tampil di dalam materi/tryout, sembunyikan di Beranda & Progres Saya */
+  body:has(#view-progres.is-active) #skdPadBtn,
+  body:has(#view-belajar.is-active #lesson[hidden]) #skdPadBtn {
+    display: none !important;
+  }
+
+  /* Posisikan FAB Coret-coret & Pomodoro rapi di atas bottom nav tanpa tumpang tindih */
+  #skdPadBtn {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.28) !important;
+  }
+
+  #skdPomo,
+  .pomo-pill {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 12px !important;
+    opacity: 0.92;
+  }
+
+  /* Sembunyikan tombol play melayang jika bertabrakan dengan kartu buku di Home */
+  #view-belajar .bk-line {
+    padding-right: 14px !important;
+  }
+
+  /* 5. Tipografi & Kartu Home / Materi lebih lega & pas di genggaman */
+  .home .hero {
+    padding: 18px 16px !important;
+    border-radius: 20px !important;
+  }
+  .home .hero h1 {
+    font-size: 24px !important;
+    line-height: 1.18 !important;
+  }
+  #lesson .lh h1,
+  #lesson h1 {
+    font-size: 23px !important;
+    line-height: 1.2 !important;
+  }
+  #lesson .lc.materi {
+    font-size: calc(15px * var(--skd-fz, 1)) !important;
+    line-height: 1.65 !important;
+  }
+  #lesson .mc-cx,
+  #lesson .skd-uret-card {
+    padding: 14px 14px 14px !important;
+    border-radius: 14px !important;
+  }
+  #lesson .skd-tujuan-card {
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  /* 6. Bottom-Sheet Style Modals di Mobile (Pengaturan Tampilan, Cetak Bab, Battle 1v1) */
+  #skdSetOv,
+  #skdPrOptOv,
+  #skdBatOv {
+    align-items: end !important;
+    padding: 0 !important;
+  }
+  #skdSetBox,
+  #skdPrOptBox,
+  #skdBatBox {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 24px 24px 0 0 !important;
+    padding: 20px 18px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+    max-height: 86vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    animation: skdSheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  @keyframes skdSheetUp {
+    from { transform: translateY(36px); opacity: 0.6; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* 7. Arena Tryout Mobile: kartu paket & filter swipeable rapi */
+  #skdArTools {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding-bottom: 4px !important;
+  }
+  #skdArTools::-webkit-scrollbar { display: none !important; }
+  #skdArTools button {
+    flex: none !important;
+    white-space: nowrap !important;
+    min-height: 36px !important;
+  }
+
+  /* 8. Progres Saya Mobile: sticky tab bar & sub-filter Analisis swipeable */
+  #view-progres .pg-seg {
+    top: 6px !important;
+    border-radius: 14px !important;
+  }
+  #skdAnFilter {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding-bottom: 4px !important;
+  }
+  #skdAnFilter::-webkit-scrollbar { display: none !important; }
+  #skdAnFilter button {
+    flex: none !important;
+    white-space: nowrap !important;
+    min-height: 36px !important;
+  }
+}
