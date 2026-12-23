@@ -712,14 +712,14 @@ html.sepia-read {
 
 html.skd-sepia body,
 html.sepia-read body,
-html.skd-sepia #app,
-html.sepia-read #app,
-html.skd-sepia #main,
-html.sepia-read #main,
-html.skd-sepia #lesson,
-html.sepia-read #lesson,
-html.skd-sepia #ar,
-html.sepia-read #ar {
+html.skd-sepia body #app,
+html.sepia-read body #app,
+html.skd-sepia body #main,
+html.sepia-read body #main,
+html.skd-sepia body #lesson,
+html.sepia-read body #lesson,
+html.skd-sepia body #ar,
+html.sepia-read body #ar {
   background: #F2E9D5 !important;
   background-image: none !important;
   color: #2B2014 !important;

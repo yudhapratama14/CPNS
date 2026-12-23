@@ -166,12 +166,12 @@ html[data-theme=dark] .skd-hl { background: #854D0E !important; color: #FEF9C3 !
 }
 #skdToc a:hover { border-color: #E59418; color: #B45309; }
 
-/* #25: Mode Baca Malam (Sepia) */
+/* #25: Mode Baca Malam (Sepia — diselaraskan dengan layer akhir progres-premium-v137.css) */
 html.sepia-read body #main,
 html.sepia-read #lesson,
 html.sepia-read #lesson .lc.materi {
-  background: #FBF4E4 !important;
-  color: #3B2F1E !important;
+  background: #F2E9D5 !important;
+  color: #2B2014 !important;
 }
 html.sepia-read #lesson .card {
   background: #FFF9EE !important;
