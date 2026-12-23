@@ -1367,17 +1367,26 @@ html[data-theme=dark] .tuj-head { border-bottom-color: rgba(220, 227, 236, 0.14)
 }
 html[data-theme=dark] .tuj-art { background: #DCE3EC; }
 .tuj-hd-tx { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.tuj-pill {
+html body #lesson .kv.skd-tujuan-card .tuj-pill {
   align-self: flex-start;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: #102C52;
-  color: #FDE68A;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px !important;
+  border-radius: 999px !important;
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+  border: 1px solid rgba(217, 119, 6, 0.28) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.2 !important;
 }
-html[data-theme=dark] .tuj-pill { background: rgba(201, 162, 85, 0.2); color: #E2C583; }
+html[data-theme=dark] body #lesson .kv.skd-tujuan-card .tuj-pill {
+  background: rgba(201, 162, 85, 0.18) !important;
+  color: #E2C583 !important;
+  border-color: rgba(201, 162, 85, 0.3) !important;
+}
 .tuj-doodle {
   font-family: "Coret", cursive !important;
   font-size: 17px !important;
