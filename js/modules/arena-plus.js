@@ -199,7 +199,18 @@
     host.appendChild(card);
   }
 
-  /* ---- Upgrade Riwayat Tryout: judul lebih jelas + tombol langsung ⬇ PDF ---- */
+  /* ---- Upgrade Riwayat Tryout: judul lebih jelas + tombol ⬇ PDF (wajib PRO Rp5.000) ---- */
+  function isProPaid() {
+    try { return typeof window.__pdKode === "function" && !!window.__pdKode(); } catch (e) { return false; }
+  }
+  function syncHistPdfBtn(pdfBtn) {
+    var paid = isProPaid();
+    pdfBtn.classList.toggle("is-locked", !paid);
+    pdfBtn.textContent = paid ? "⬇ PDF" : "🔒 PDF · Rp5rb";
+    pdfBtn.title = paid
+      ? "Buka & langsung download PDF pembahasan tryout ini"
+      : "Wajib aktifkan Progres Saya (Rp5.000 sekali bayar) untuk download PDF";
+  }
   function enhanceHistPdf() {
     var box = document.querySelector("#view-tryout details.ar-hist");
     if (!box) return;
@@ -207,6 +218,7 @@
     if (titleEl && titleEl.textContent.indexOf("Pembahasan") < 0) {
       titleEl.textContent = "📄 Riwayat & Pembahasan Tryout";
     }
+    box.querySelectorAll(".skd-hist-pdf").forEach(syncHistPdfBtn);
     box.querySelectorAll("button").forEach(function (btn) {
       if (btn.classList.contains("skd-hist-pdf") || btn.dataset.skdPdfAdded) return;
       if (!/Pembahasan/i.test(btn.textContent || "")) return;
@@ -216,10 +228,21 @@
       var pdfBtn = document.createElement("button");
       pdfBtn.type = "button";
       pdfBtn.className = "skd-hist-pdf";
-      pdfBtn.textContent = "⬇ PDF";
-      pdfBtn.title = "Buka & langsung download PDF pembahasan tryout ini";
+      syncHistPdfBtn(pdfBtn);
       pdfBtn.addEventListener("click", function (ev) {
         ev.stopPropagation();
+        if (!isProPaid()) {
+          if (typeof window.__pdOpen === "function") {
+            window.__pdOpen();
+            return;
+          }
+          btn.click();
+          setTimeout(function () {
+            var go = document.getElementById("arPdfBtn");
+            if (go) go.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 200);
+          return;
+        }
         btn.click();
         var tries = 0;
         var waitPdf = function () {
@@ -238,6 +261,9 @@
       wrap.appendChild(pdfBtn);
     });
   }
+  window.addEventListener("skd-pd-change", function () {
+    document.querySelectorAll(".skd-hist-pdf").forEach(syncHistPdfBtn);
+  });
 
   function tick() {
     mountArenaTools();

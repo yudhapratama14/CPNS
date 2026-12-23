@@ -321,6 +321,21 @@ html[data-theme=dark] #view-tryout details.ar-hist > summary b {
   background: #F59E0B !important;
   color: #FFFFFF !important;
 }
+.skd-hist-pdf.is-locked {
+  border-color: rgba(100, 116, 139, 0.45) !important;
+  background: #F1F5F9 !important;
+  color: #334155 !important;
+}
+.skd-hist-pdf.is-locked:hover {
+  border-color: #D97706 !important;
+  background: #FFFBEB !important;
+  color: #92400E !important;
+}
+html[data-theme=dark] .skd-hist-pdf.is-locked {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+}
 #view-tryout details.ar-hist .ar-hist-row {
   flex-wrap: wrap !important;
   gap: 8px !important;
