@@ -72,30 +72,125 @@
     document.documentElement.classList.add("sepia-read", "skd-sepia");
   }
 
-  /* ---- #28: Indonesian Text-to-Speech ---- */
+  /* ---- #28: Indonesian Male Natural Text-to-Speech ---- */
   var speaking = false;
-  function toggleSpeak(btn) {
-    if (!("speechSynthesis" in window)) { alert("Browser ini belum mendukung baca suara."); return; }
-    if (speaking) {
-      window.speechSynthesis.cancel();
-      speaking = false;
+  var speakQueue = [];
+  var speakTimer = 0;
+  var cachedVoices = [];
+
+  function loadVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    var v = window.speechSynthesis.getVoices() || [];
+    if (v.length) cachedVoices = v;
+    return cachedVoices;
+  }
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+  }
+
+  function pickIdMaleVoice() {
+    var voices = loadVoices();
+    if (!voices.length) return { voice: null, isMale: false };
+    var idVoices = voices.filter(function (v) {
+      return /^id([-_]|$)/i.test(v.lang || "") || /indonesi/i.test(v.name || "");
+    });
+    if (!idVoices.length) return { voice: null, isMale: false };
+
+    var isMaleName = function (n) { return /\b(ardi|andika|budi|dimas|bagas|male|pria|laki|man)\b/i.test(n || ""); };
+    var isNatural = function (n) { return /\b(natural|online|neural|google|wavenet|studio)\b/i.test(n || ""); };
+
+    // 1. Prioritas utama: suara Indonesia Laki-laki Natural/Neural (mis. Microsoft Ardi Online Natural)
+    var best = idVoices.find(function (v) { return isMaleName(v.name) && isNatural(v.name); });
+    if (best) return { voice: best, isMale: true };
+    // 2. Suara Indonesia Laki-laki lokal
+    best = idVoices.find(function (v) { return isMaleName(v.name); });
+    if (best) return { voice: best, isMale: true };
+    // 3. Suara Indonesia Natural/Google (bukan female spesifik kalau ada)
+    best = idVoices.find(function (v) { return isNatural(v.name) && !/gadis|damayanti|siti|female/i.test(v.name || ""); });
+    if (best) return { voice: best, isMale: false };
+    // 4. Suara Indonesia Natural terbaik yang tersedia
+    best = idVoices.find(function (v) { return isNatural(v.name); }) || idVoices[0];
+    return { voice: best, isMale: isMaleName(best.name) };
+  }
+
+  function cleanSpeechText(raw) {
+    return String(raw || "")
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, " ")
+      .replace(/[•·|▪▸►✓✕×★☆🔒⚡🎯📝🔊⏹🖨]/g, ", ")
+      .replace(/→|⇒|➔/g, ", menjadi ")
+      .replace(/–|—/g, ", ")
+      .replace(/%/g, " persen")
+      .replace(/\s*,\s*,+/g, ", ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 4200);
+  }
+
+  function splitSentences(txt) {
+    var parts = txt.split(/(?<=[.!?])\s+/);
+    var out = [];
+    parts.forEach(function (p) {
+      p = p.trim();
+      if (!p) return;
+      if (p.length <= 220) { out.push(p); return; }
+      var sub = p.split(/,\s+/);
+      var buf = "";
+      sub.forEach(function (s) {
+        if ((buf + ", " + s).length > 220 && buf) { out.push(buf); buf = s; }
+        else buf = buf ? buf + ", " + s : s;
+      });
+      if (buf) out.push(buf);
+    });
+    return out;
+  }
+
+  function stopSpeak(btn) {
+    clearTimeout(speakTimer);
+    speakQueue = [];
+    speaking = false;
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+    if (btn) {
       btn.classList.remove("is-on");
       btn.textContent = "🔊 Dengar";
-      return;
     }
+  }
+
+  function toggleSpeak(btn) {
+    if (!("speechSynthesis" in window)) { alert("Browser ini belum mendukung baca suara."); return; }
+    if (speaking) { stopSpeak(btn); return; }
     var area = document.querySelector("#lesson .lc.materi");
     if (!area) return;
-    var txt = (area.innerText || area.textContent || "").replace(/\s+/g, " ").slice(0, 3500);
+    var txt = cleanSpeechText(area.innerText || area.textContent || "");
     if (!txt) return;
-    var u = new SpeechSynthesisUtterance(txt);
-    u.lang = "id-ID";
-    u.rate = 1.02;
-    u.onend = function () { speaking = false; btn.classList.remove("is-on"); btn.textContent = "🔊 Dengar"; };
+
+    var picked = pickIdMaleVoice();
+    speakQueue = splitSentences(txt);
+    if (!speakQueue.length) return;
+
     window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
     speaking = true;
     btn.classList.add("is-on");
     btn.textContent = "⏹ Stop";
+
+    var idx = 0;
+    function nextChunk() {
+      if (!speaking || idx >= speakQueue.length) { stopSpeak(btn); return; }
+      var u = new SpeechSynthesisUtterance(speakQueue[idx++]);
+      u.lang = "id-ID";
+      if (picked.voice) u.voice = picked.voice;
+      // Ritme santai & hangat ala pembicara laki-laki Indonesia (tidak kaku/robotik)
+      u.rate = 0.95;
+      u.pitch = picked.isMale ? 0.96 : 0.84;
+      u.volume = 1;
+      u.onend = function () {
+        if (!speaking) return;
+        speakTimer = setTimeout(nextChunk, 120);
+      };
+      u.onerror = function () { stopSpeak(btn); };
+      window.speechSynthesis.speak(u);
+    }
+    nextChunk();
   }
 
   /* ---- #27: Kartu Hafalan Harian di beranda ---- */
