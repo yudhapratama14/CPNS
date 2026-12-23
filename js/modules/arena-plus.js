@@ -405,6 +405,61 @@
     enhanceHistPdf();
     mountRankTabs();
   }
+  /* ---- Pengingat lucu saat pindah tab / klik Home / balik ke Beranda ---- */
+  var NUDGE_MSGS = [
+    "Lah emang udah kelar belajarnya? Saingan lu noh pada belajar wkwk",
+    "Masih betah di kantor lama emang? Kok udahan belajarnya",
+    "Woy, passing grade nggak bakal nungguin lu rebahan nih",
+    "Baru segini doang? TKP skor 5 masih nungguin lu tuh!",
+    "Saingan lu lagi ngulik TWK & TIU, lu malah mau kabur nih?",
+    "Eits, bentar lagi dong — 5 soal lagi biar makin pede lulus SKD!"
+  ];
+  var lastNudgeAt = 0, hiddenAt = 0, origTitle = document.title;
+  function pickNudge() {
+    return NUDGE_MSGS[Math.floor(Math.random() * NUDGE_MSGS.length)];
+  }
+  function isTryoutActive() {
+    var ar = document.getElementById("ar");
+    return !!(ar && ar.querySelector("#arT, .ar-o"));
+  }
+  function fireNudge(msg, allowOsNotif) {
+    if (isTryoutActive()) return;
+    var now = Date.now();
+    if (now - lastNudgeAt < 45000) return;
+    lastNudgeAt = now;
+    toast(msg, 4800);
+    if (allowOsNotif && typeof Notification !== "undefined" && Notification.permission === "granted") {
+      try {
+        new Notification("Saku CPNS 👀", { body: msg, icon: "icon-192.png", tag: "skd-nudge" });
+      } catch (e) {}
+    }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (isTryoutActive()) return;
+    if (document.hidden) {
+      hiddenAt = Date.now();
+      var m = pickNudge();
+      try { document.title = "Balik belajar woy 👀 — Saku CPNS"; } catch (e) {}
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        fireNudge(m, true);
+      }
+    } else {
+      try { document.title = origTitle; } catch (e) {}
+      if (hiddenAt && Date.now() - hiddenAt >= 3500) {
+        fireNudge(pickNudge(), false);
+      }
+      hiddenAt = 0;
+    }
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest('.nav-btn[data-view="home"]');
+    if (!b) return;
+    var inStudy = !document.getElementById("view-belajar").hidden || !document.getElementById("view-tryout").hidden;
+    if (inStudy && !isTryoutActive()) {
+      setTimeout(function () { fireNudge(pickNudge(), false); }, 250);
+    }
+  });
+
   function init() {
     updateOnlineBar();
     tick();
