@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Saku CPNS — Arena Plus (#41, #42, #45, #46, #50, #55, #57, #76, #98)
+   ========================================================================== */
+/* #41: Mode Tampilan CAT BKN Asli */
+html.cat-bkn-mode #view-tryout,
+html.cat-bkn-mode #ar {
+  background: #F1F5F9 !important;
+}
+html.cat-bkn-mode #ar .card,
+html.cat-bkn-mode #ar .q-card {
+  border-radius: 6px !important;
+  border: 1.5px solid #94A3B8 !important;
+  box-shadow: none !important;
+}
+html.cat-bkn-mode #ar .btn {
+  border-radius: 4px !important;
+  background: #0F4C81 !important;
+}
+
+/* Toolbar ringkas Arena Tryout (#41, #50) */
+.skd-ar-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+.skd-ar-tools button {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.16);
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.skd-ar-tools button.is-on {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+html[data-theme=dark] .skd-ar-tools button {
+  background: #162036;
+  color: #CBD5E1;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+html[data-theme=dark] .skd-ar-tools button.is-on {
+  background: #F5A623;
+  color: #0A1F3D;
+  border-color: #F5A623;
+}
+
+/* #46: Compare 2 tryout card */
+#skdCmpBox {
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 82, 0.1);
+  font-size: 12.5px;
+}
+html[data-theme=dark] #skdCmpBox { background: #131C2E; border-color: rgba(148, 163, 184, 0.16); color: #E2E8F0; }
+#skdCmpBox summary { cursor: pointer; font-weight: 700; color: #102C52; }
+html[data-theme=dark] #skdCmpBox summary { color: #FDE68A; }
+.skd-cmp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.skd-cmp-col {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(16, 44, 82, 0.04);
+}
+html[data-theme=dark] .skd-cmp-col { background: rgba(255, 255, 255, 0.05); }
+
+/* #55: Tombol Laporkan Soal 1 klik */
+.skd-rep-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(220, 38, 38, 0.35);
+  background: transparent;
+  color: #B91C1C;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.skd-rep-btn:hover { background: #FEF2F2; }
+.skd-rep-btn.done { border-style: solid; border-color: #16A34A; color: #166534; }
+
+/* #42 & #98: Toast peringatan waktu / offline banner */
+#skdToast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10001;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(16, 44, 82, 0.3);
+}
+#skdToast[hidden] { display: none !important; }
+#skdOfflineBar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #92400E;
+  color: #FFFBEB;
+  font-size: 12px;
+  font-weight: 700;
+}
+#skdOfflineBar[hidden] { display: none !important; }
+
+/* #76: Email recovery input di Progres Saya */
+.skd-email-rec {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.skd-email-rec input {
+  flex: 1 1 180px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 44, 82, 0.18);
+  font: inherit;
+  font-size: 12.5px;
+  background: transparent;
+  color: inherit;
+}

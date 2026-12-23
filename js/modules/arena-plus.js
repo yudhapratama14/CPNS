@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Saku CPNS — Arena Plus (#41, #42, #45, #46, #50, #55, #57, #76, #98)
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var lsGet = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var lsSet = function (k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} };
+  function jget(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+
+  function toast(msg, ms) {
+    var el = document.getElementById("skdToast");
+    if (!el) { el = document.createElement("div"); el.id = "skdToast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.hidden = true; }, ms || 3800);
+  }
+
+  /* ---- #98: Offline Tryout Queue & Auto-Sync ---- */
+  var QKEY = "skd-offline-q";
+  window.__queueOffline = function (payload) {
+    var q = jget(QKEY, []);
+    if (!Array.isArray(q)) q = [];
+    q.push({ at: Date.now(), body: payload });
+    lsSet(QKEY, JSON.stringify(q.slice(-20)));
+  };
+  function flushOffline() {
+    if (!navigator.onLine || !window.SAKU_ENDPOINT) return;
+    var q = jget(QKEY, []);
+    if (!Array.isArray(q) || !q.length) return;
+    lsSet(QKEY, "[]");
+    var left = [];
+    Promise.all(q.map(function (it) {
+      return fetch(window.SAKU_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(it.body)
+      }).catch(function () { left.push(it); });
+    })).then(function () {
+      if (left.length) lsSet(QKEY, JSON.stringify(left));
+      else toast("✓ Data offline berhasil disinkronkan!");
+    });
+  }
+  function updateOnlineBar() {
+    var bar = document.getElementById("skdOfflineBar");
+    if (!bar) { bar = document.createElement("div"); bar.id = "skdOfflineBar"; bar.textContent = "Mode offline aktif — tryout tetap bisa jalan & sync otomatis nanti"; document.body.appendChild(bar); }
+    bar.hidden = navigator.onLine !== false;
+    if (navigator.onLine) flushOffline();
+  }
+  window.addEventListener("online", updateOnlineBar);
+  window.addEventListener("offline", updateOnlineBar);
+
+  /* ---- #42: Peringatan waktu halus saat Tryout (30, 10, 5 menit) ---- */
+  var warned = {};
+  setInterval(function () {
+    var tEl = document.querySelector("#ar .timer, #ar [role='timer'], .ex-timer");
+    if (!tEl) { warned = {}; return; }
+    var m = (tEl.textContent || "").match(/(\d{1,3}):(\d{2})/);
+    if (!m) return;
+    var mins = parseInt(m[1], 10);
+    if ((mins === 30 || mins === 10 || mins === 5) && !warned[mins]) {
+      warned[mins] = true;
+      toast("⏰ Sisa waktu " + mins + " menit — tetap tenang & cek soal ragu-ragu ya!", 4500);
+    }
+  }, 5000);
+
+  /* ---- #41 & #50: Toggle Mode CAT BKN Asli + Filter Paket 1–20 ---- */
+  function mountArenaTools() {
+    var root = document.querySelector("#view-tryout .view-inner");
+    if (!root || document.getElementById("skdArTools")) return;
+    var grid = root.querySelector(".ar-pks, .ar-grid");
+    if (!grid) return;
+
+    var bar = document.createElement("div");
+    bar.id = "skdArTools";
+    bar.className = "skd-ar-tools";
+    bar.innerHTML =
+      '<button type="button" data-f="all" class="is-on">Semua Paket</button>' +
+      '<button type="button" data-f="hots">HOTS (15–20)</button>' +
+      '<button type="button" data-f="done">Sudah Dikerjakan</button>' +
+      '<button type="button" data-f="todo">Belum Dikerjakan</button>' +
+      '<button type="button" data-cat="1">🖥 Mode CAT BKN</button>';
+
+    if (lsGet("skd-cat-mode") === "1") {
+      document.documentElement.classList.add("cat-bkn-mode");
+      bar.querySelector('[data-cat="1"]').classList.add("is-on");
+    }
+
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.cat) {
+        var on = document.documentElement.classList.toggle("cat-bkn-mode");
+        b.classList.toggle("is-on", on);
+        lsSet("skd-cat-mode", on ? "1" : "0");
+        toast(on ? "Mode tampilan CAT BKN aktif." : "Mode tampilan normal aktif.");
+        return;
+      }
+      var f = b.dataset.f;
+      bar.querySelectorAll("[data-f]").forEach(function (x) { x.classList.remove("is-on"); });
+      b.classList.add("is-on");
+      Array.from(grid.children).forEach(function (card) {
+        var txt = (card.textContent || "");
+        var numM = txt.match(/Paket\s*(\d+)/i);
+        var num = numM ? parseInt(numM[1], 10) : 0;
+        var hasBest = /Skor terbaik/i.test(txt);
+        var show = true;
+        if (f === "hots") show = num >= 15 || !num;
+        else if (f === "done") show = hasBest;
+        else if (f === "todo") show = !hasBest;
+        card.style.display = show ? "" : "none";
+      });
+    });
+    grid.parentNode.insertBefore(bar, grid);
+  }
+
+  /* ---- #46: Bandingkan 2 Tryout Berdampingan ---- */
+  function mountCompare() {
+    var root = document.querySelector("#view-tryout .view-inner");
+    if (!root || document.getElementById("skdCmpBox")) return;
+    var logs = jget("skd-skorlog", []);
+    if (!Array.isArray(logs) || logs.length < 2) return;
+    var a = logs[logs.length - 1], b = logs[logs.length - 2];
+    var d = document.createElement("details");
+    d.id = "skdCmpBox";
+    var fmt = function (s) {
+      var w = +s.twk || +s.w || 0, i = +s.tiu || +s.i || 0, k = +s.tkp || +s.k || 0;
+      var t = +s.total || +s.t || (w + i + k);
+      return '<b>' + (s.label || s.paket || "Tryout") + '</b><br>Total: <b>' + t + '</b><br>TWK ' + w + ' · TIU ' + i + ' · TKP ' + k;
+    };
+    var diff = (+a.total || +a.t || 0) - (+b.total || +b.t || 0);
+    d.innerHTML =
+      '<summary>Bandingkan 2 tryout terakhir (selisih ' + (diff >= 0 ? "+" : "") + diff + ' poin)</summary>' +
+      '<div class="skd-cmp-grid"><div class="skd-cmp-col">' + fmt(b) + '</div><div class="skd-cmp-col">' + fmt(a) + '</div></div>';
+    var tgt = document.getElementById("skdArTools") || root.querySelector(".ar-pks");
+    if (tgt && tgt.parentNode) tgt.parentNode.insertBefore(d, tgt);
+  }
+
+  /* ---- #55: Tombol Laporkan Soal 1 Klik ---- */
+  function mountReportBtns() {
+    document.querySelectorAll("#ar .rev details, #lesson .qfb").forEach(function (el) {
+      if (el.dataset.skdRep) return;
+      el.dataset.skdRep = "1";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "skd-rep-btn";
+      btn.textContent = "⚑ Laporkan soal ini";
+      btn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var reason = prompt("Tulis singkat masalah soal ini (mis. salah kunci / typo / pembahasan beda):", "");
+        if (!reason || !reason.trim()) return;
+        var snippet = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 140);
+        var payload = { a: "lapor-soal", alasan: reason.trim().slice(0, 240), cuplikan: snippet, at: Date.now() };
+        var saved = jget("skd-reports", []);
+        if (!Array.isArray(saved)) saved = [];
+        saved.push(payload);
+        lsSet("skd-reports", JSON.stringify(saved.slice(-30)));
+        if (navigator.onLine && window.SAKU_ENDPOINT) {
+          fetch(window.SAKU_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          }).catch(function () { window.__queueOffline(payload); });
+        } else {
+          window.__queueOffline(payload);
+        }
+        btn.textContent = "✓ Laporan terkirim";
+        btn.classList.add("done");
+        btn.disabled = true;
+      });
+      el.appendChild(btn);
+    });
+  }
+
+  /* ---- #76: Simpan Email Pemulihan Kode Progres ---- */
+  function mountEmailRecovery() {
+    var host = document.getElementById("skdPgPlus");
+    if (!host || document.getElementById("skdEmailRec")) return;
+    var card = document.createElement("div");
+    card.id = "skdEmailRec";
+    card.className = "pgx-card";
+    var savedEmail = lsGet("skd-recovery-email") || "";
+    card.innerHTML =
+      '<h3><span>Email Pemulihan Kode Progres</span></h3>' +
+      '<p class="pgx-sub">Simpan email cadangan supaya kode 8 karakter lu gampang dicari kalau ganti HP.</p>' +
+      '<div class="skd-email-rec"><input type="email" id="skdRecIn" value="' + savedEmail.replace(/"/g, "") + '" placeholder="nama@email.com"><button type="button" class="pgx-btn pri" id="skdRecSave">Simpan Email</button></div>';
+    card.querySelector("#skdRecSave").addEventListener("click", function () {
+      var em = card.querySelector("#skdRecIn").value.trim();
+      if (!em || em.indexOf("@") < 1) { toast("Masukkan email yang valid ya."); return; }
+      lsSet("skd-recovery-email", em);
+      toast("✓ Email pemulihan tersimpan di perangkat ini.");
+    });
+    host.appendChild(card);
+  }
+
+  function tick() {
+    mountArenaTools();
+    mountCompare();
+    mountReportBtns();
+    mountEmailRecovery();
+  }
+  function init() {
+    updateOnlineBar();
+    tick();
+    var obs = new MutationObserver(window.__debounce ? window.__debounce(tick, 260) : tick);
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
