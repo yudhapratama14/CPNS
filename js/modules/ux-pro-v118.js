@@ -192,9 +192,35 @@
     }
   }
 
+  /* ---- 5. Pisahkan kartu #skdPgPlus agar HANYA tampil di tab Progres yang sesuai! ---- */
+  function scopeProgresCardsByTab() {
+    var host = document.getElementById("skdPgPlus");
+    if (!host) return;
+    var activeTabEl = document.querySelector("#bpPanel .pg-tab.is-on");
+    var tab = activeTabEl ? (activeTabEl.dataset.pgtab || "peta") : "peta";
+    Array.from(host.children).forEach(function (card) {
+      var id = card.id || "";
+      var txt = (card.querySelector("h3") || {}).textContent || "";
+      var show = false;
+      if (id === "skdSm2Card" || id === "skdFavCard") {
+        show = (tab === "peta");
+      } else if (/Heatmap/i.test(txt)) {
+        show = (tab === "rencana");
+      } else if (/Lencana|Alat Cepat/i.test(txt)) {
+        show = (tab === "target");
+      } else if (id === "skdEmailRec" || id === "skdFaqCard") {
+        show = (tab === "analisis");
+      } else {
+        show = (tab === "peta");
+      }
+      card.style.display = show ? "" : "none";
+    });
+  }
+
   function tick() {
     ensureRadarMounted();
     mountFavListCard();
+    scopeProgresCardsByTab();
     captureWrongPractice();
     mountPasalIndex();
   }
