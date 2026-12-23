@@ -50,7 +50,7 @@
       '</svg>';
     addSec(
       "silo",
-      "Coret-coretan Stikman: Venn & Rantai Implikasi",
+      "Coret-coretan Stikman: Venn dan Rantai Implikasi",
       stikCard(
         "Konsep Cepat Silogisme",
         "Gambar lingkaran di dalam lingkaran untuk <b>Semua A adalah B</b>. Kalau ada rantai <b>P → Q → R</b>, negasinya selalu dibalik dari belakang: <b>~R ⇒ ~P</b>. Jangan pernah menyimpulkan <b>~P ⇒ ~R</b> (jebakan sesat pikir!).",
@@ -113,7 +113,7 @@
       '</g></svg>';
     addSec(
       "figmatriks",
-      "Jaring-jaring Kubus & Lipatan Kertas (CAT BKN)",
+      "Jaring-jaring Kubus dan Lipatan Kertas (CAT BKN)",
       stikCard(
         "Trik Kilat Jaring Kubus",
         "Dua sisi yang <b>loncat 1 kotak lurus</b> pasti <b>berhadapan</b>, jadi <b>tidak mungkin terlihat bersamaan</b> di kubus! Untuk <b>lipatan kertas</b>, setiap kali dibuka, lubang selalu terpantul simetris terhadap garis lipatan.",

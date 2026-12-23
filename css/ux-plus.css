@@ -59,22 +59,19 @@ html.focus-study body #main {
   }
 }
 
-/* #19: Sticky mini-bar judul + progress baca di #lesson */
+/* #19: Compact inline reading bar (non-sticky agar TIDAK pernah menimpa tab .sbt!) */
 #skdMiniBar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
+  position: static !important;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 7px 12px;
-  margin: -6px 0 10px;
+  padding: 6px 12px;
+  margin: 0 0 8px;
   border-radius: 12px;
   background: #FFFFFF;
   border: 1px solid rgba(16, 44, 82, 0.08);
-  box-shadow: 0 4px 12px rgba(16, 44, 82, 0.06);
-  font-size: 12.5px;
+  font-size: 12px;
 }
 html[data-theme=dark] #skdMiniBar { background: #162036; border-color: rgba(148, 163, 184, 0.16); color: #E2E8F0; }
 #skdMiniBar .smb-prog {

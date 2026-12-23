@@ -136,12 +136,22 @@
   }
   function enhanceLesson() {
     var lesson = document.getElementById("lesson");
-    if (!lesson || lesson.hidden) return;
-    var titleEl = lesson.querySelector("h1, h2");
+    if (!lesson || lesson.hidden) {
+      if (speaking && "speechSynthesis" in window) { window.speechSynthesis.cancel(); speaking = false; }
+      return;
+    }
+    var titleEl = lesson.querySelector(".lh-t h1, .lh-t h2, h1, h2");
     var title = titleEl ? titleEl.textContent.trim() : "Materi";
     var materi = lesson.querySelector(".lc.materi");
+    var changed = lesson.dataset.skdTopic !== title;
+    if (changed) {
+      lesson.dataset.skdTopic = title;
+      if (speaking && "speechSynthesis" in window) { window.speechSynthesis.cancel(); speaking = false; }
+      var oldNb = document.getElementById("skdNoteBox");
+      if (oldNb) oldNb.remove();
+    }
 
-    // #19 Sticky Mini-Bar
+    // #19 Inline reading bar (non-sticky supaya tidak pernah menutupi tab .sbt)
     var mb = document.getElementById("skdMiniBar");
     if (!mb) {
       mb = document.createElement("div");
@@ -201,22 +211,38 @@
       mb.parentNode.insertBefore(tb, mb.nextSibling);
     }
 
-    // #24 Jump-to-Section TOC
+    // #24 Jump-to-Section TOC (pakai details.mc > summary atau h4 yang aktif di DOM)
+    var oldToc = document.getElementById("skdToc");
     if (materi) {
-      var hs = Array.from(materi.querySelectorAll("h4")).slice(0, 14);
-      var toc = document.getElementById("skdToc");
-      if (hs.length >= 3) {
+      var targets = Array.from(materi.querySelectorAll("details.mc > summary, h4")).filter(function (el) {
+        return el.offsetParent !== null && (el.textContent || "").trim().length > 2;
+      }).slice(0, 14);
+      if (targets.length >= 6) {
+        var toc = oldToc;
         if (!toc) {
           toc = document.createElement("details");
           toc.id = "skdToc";
-          lesson.insertBefore(toc, materi);
+          materi.parentNode.insertBefore(toc, materi);
         }
-        var links = hs.map(function (h, i) {
-          if (!h.id) h.id = "skd-sec-" + i;
-          return '<a href="#' + h.id + '">' + h.textContent.trim().slice(0, 38) + '</a>';
-        }).join("");
         toc.className = "has-items";
-        toc.innerHTML = '<summary>Lompat cepat ke bagian (' + hs.length + ')</summary><div class="toc-links">' + links + '</div>';
+        var links = targets.map(function (el, i) {
+          if (!el.id) el.id = "skd-sec-" + i;
+          var txt = el.textContent.replace(/^\d+\s*/, "").trim().slice(0, 36);
+          return '<a href="#' + el.id + '" data-ti="' + i + '">' + txt + '</a>';
+        }).join("");
+        toc.innerHTML = '<summary>Lompat cepat ke bagian (' + targets.length + ')</summary><div class="toc-links">' + links + '</div>';
+        toc.querySelectorAll("a").forEach(function (a, i) {
+          a.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var t = targets[i];
+            if (!t) return;
+            var det = t.closest("details");
+            if (det) det.open = true;
+            t.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+      } else if (oldToc) {
+        oldToc.remove();
       }
 
       // #22 Double-click stabilo paragraf
@@ -227,6 +253,8 @@
           if (el) el.classList.toggle("skd-hl");
         });
       }
+    } else if (oldToc) {
+      oldToc.remove();
     }
   }
 
