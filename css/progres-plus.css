@@ -164,3 +164,9 @@ html[data-theme=dark] .skd-bundle-box b { color: #FDE68A; }
   pointer-events: none;
 }
 #skdPtr.show { transform: translate(-50%, 14px); }
+
+/* Sembunyikan kartu Mode fokus (H-21 + ring 25:00) di Progres Saya */
+#view-progres section.pg4-c:has(.pg4-cd),
+#view-progres .pg4-c:has(.pg4-tm) {
+  display: none !important;
+}
