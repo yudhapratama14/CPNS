@@ -159,7 +159,16 @@
       '</div>';
   }
 
+  /* ---- 4. Pastikan Diagram Radar Peta Kelemahan (#pgRadar) SELALU tampil ---- */
+  function ensureRadarMounted() {
+    var slot = document.getElementById("pgRadar");
+    if (slot && !slot.querySelector(".rdr-card") && typeof window.__rdrMount === "function") {
+      try { window.__rdrMount(); } catch (e) {}
+    }
+  }
+
   function tick() {
+    ensureRadarMounted();
     mountFavListCard();
     captureWrongPractice();
     mountPasalIndex();

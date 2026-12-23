@@ -171,14 +171,35 @@ html[data-theme=dark] .skd-bundle-box b { color: #FDE68A; }
   display: none !important;
 }
 
-/* Layout 2-kolom Bento rapi untuk Progres Plus + rapatkan Rekap Minggu Ini */
-@media (min-width: 720px) {
+/* Layout 2-kolom Bento bersih & terstruktur untuk Progres Plus */
+#skdPgPlus {
+  margin: 18px 0 28px !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+  align-items: start !important;
+}
+#skdPgPlus > .pgx-card {
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+/* Urutan rapi: SM-2 -> Heatmap -> Badges -> Favorit -> Email/Backup -> FAQ */
+#skdSm2Card { order: 1; }
+#skdPgPlus > .pgx-card:not(#skdSm2Card):not(#skdFavCard):not(#skdEmailRec):not(#skdFaqCard) { order: 2; }
+#skdFavCard { order: 4; }
+#skdEmailRec { order: 5; }
+#skdFaqCard { order: 6; }
+
+@media (min-width: 760px) {
   #skdPgPlus {
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
   #skdPgPlus .pgx-wide,
   #skdPgPlus #skdSm2Card,
-  #skdPgPlus #skdEmailRec {
+  #skdPgPlus #skdEmailRec,
+  #skdPgPlus #skdFaqCard {
     grid-column: 1 / -1 !important;
   }
 }
@@ -187,5 +208,18 @@ html[data-theme=dark] .skd-bundle-box b { color: #FDE68A; }
 }
 #view-progres #pg4week .pg4-bars {
   min-height: 48px !important;
+  height: auto !important;
+}
+/* Pastikan diagram radar Peta Kelemahan selalu penuh & rata tengah */
+#view-progres #pgRadar,
+#view-progres #pgRadar .rdr-card {
+  display: block !important;
+  width: 100% !important;
+  margin-bottom: 14px !important;
+}
+#view-progres #pgRadar svg {
+  display: block !important;
+  margin: 0 auto !important;
+  max-width: 100% !important;
   height: auto !important;
 }
