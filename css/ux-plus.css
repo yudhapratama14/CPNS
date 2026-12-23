@@ -1329,6 +1329,76 @@ html[data-theme=dark] .skd-greet-pill {
   background: rgba(245, 166, 35, 0.12);
   color: #FDE68A;
 }
+
+/* Upgrade desain kartu 'Tujuan materi' dengan stikman & aksen coret-coretan */
+html body #lesson .kv.skd-tujuan-card {
+  position: relative !important;
+  padding: 16px 18px !important;
+  margin: 10px 0 16px !important;
+  border-radius: 20px !important;
+  background:
+    radial-gradient(75% 60% at 100% 0%, rgba(245, 166, 35, 0.13), transparent 65%),
+    #FFFEFA !important;
+  border: 1.5px solid rgba(16, 44, 82, 0.13) !important;
+  box-shadow: 0 10px 26px -18px rgba(16, 44, 82, 0.25) !important;
+  display: grid !important;
+  gap: 10px !important;
+}
+html[data-theme=dark] body #lesson .kv.skd-tujuan-card {
+  background: #161E2A !important;
+  background-image: none !important;
+  border-color: rgba(220, 227, 236, 0.12) !important;
+  box-shadow: none !important;
+}
+.tuj-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px dashed rgba(16, 44, 82, 0.14);
+}
+html[data-theme=dark] .tuj-head { border-bottom-color: rgba(220, 227, 236, 0.14); }
+.tuj-art {
+  flex: none;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 82, 0.08);
+  border-radius: 14px;
+  padding: 4px 6px;
+}
+html[data-theme=dark] .tuj-art { background: #DCE3EC; }
+.tuj-hd-tx { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.tuj-pill {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #102C52;
+  color: #FDE68A;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+html[data-theme=dark] .tuj-pill { background: rgba(201, 162, 85, 0.2); color: #E2C583; }
+.tuj-doodle {
+  font-family: "Coret", cursive !important;
+  font-size: 17px !important;
+  line-height: 1.35 !important;
+  color: #0F766E;
+  font-weight: 700;
+}
+html[data-theme=dark] .tuj-doodle { color: #9BD4BA; }
+html body #lesson .kv.skd-tujuan-card > div:not(.tuj-head) {
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(16, 44, 82, 0.07) !important;
+}
+html[data-theme=dark] body #lesson .kv.skd-tujuan-card > div:not(.tuj-head) {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(220, 227, 236, 0.08) !important;
+}
+@media (max-width: 520px) {
+  .tuj-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
 html[data-theme=dark] body #lesson .coret,
 html[data-theme=dark] body #ar .coret {
   background: #131C2E !important;

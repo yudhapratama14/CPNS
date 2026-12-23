@@ -239,6 +239,51 @@
         OUTLINE[id].push({ g: "Ringkasan H-1", i: [{ t: "3 hal wajib ingat dan jebakan nomor 1" }] });
       }
     });
+
+    /* ---- Upgrade desain blok 'Tujuan materi (Kepmen PANRB 674/2026)' + Stikman & Coretan ---- */
+    var TUJ_SVG =
+      '<div class="tuj-art" aria-hidden="true">' +
+      '<svg viewBox="0 0 116 96" width="106" height="88" fill="none">' +
+      /* Target bullseye */
+      '<circle cx="84" cy="36" r="24" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/>' +
+      '<circle cx="84" cy="36" r="14" fill="#FFFFFF" stroke="#102C52" stroke-width="2"/>' +
+      '<circle cx="84" cy="36" r="5" fill="#DC2626"/>' +
+      /* Panah coret menancap */
+      '<path d="M48 48 L80 37" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M74 34 L82 36 L76 42" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      /* Stikman semangat */
+      '<circle cx="28" cy="30" r="9" fill="#DBEAFE" stroke="#102C52" stroke-width="2.2"/>' +
+      '<path d="M25 28.5h.5m5 0h.5M25.5 33c1.6 1.5 3.4 1.5 5 0" stroke="#102C52" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M28 39v24m0-16l-11 8m11-8l18-3m-18 19l-9 17m9-17l9 17" stroke="#102C52" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      /* Garis coretan bawah tangan */
+      '<path d="M8 86 Q 36 81 62 86 T 108 84" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>' +
+      '</svg>' +
+      '</div>';
+
+    function enhanceTujuanDom() {
+      var lesson = document.getElementById("lesson");
+      if (!lesson || lesson.hidden) return;
+      lesson.querySelectorAll(".kv").forEach(function (kv) {
+        if (kv.dataset.skdTuj) return;
+        var firstB = kv.querySelector("b");
+        if (!firstB || !/Tujuan/i.test(firstB.textContent || "")) return;
+        kv.dataset.skdTuj = "1";
+        kv.classList.add("skd-tujuan-card");
+        kv.insertAdjacentHTML("afterbegin",
+          '<div class="tuj-head">' +
+          TUJ_SVG +
+          '<div class="tuj-hd-tx">' +
+          '<span class="tuj-pill">🎯 TARGET KEPMEN PANRB 674/2026</span>' +
+          '<div class="tuj-doodle">Pahami inti bab ini dulu sebelum ngebut latihan soal!</div>' +
+          '</div></div>'
+        );
+      });
+    }
+    if (typeof window.__skdWatch === "function") window.__skdWatch(enhanceTujuanDom);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enhanceTujuanDom);
+    else enhanceTujuanDom();
+    new MutationObserver(window.__debounce ? window.__debounce(enhanceTujuanDom, 240) : enhanceTujuanDom)
+      .observe(document.body, { childList: true, subtree: true });
   } catch (e) {
     try { console.error("mastery-98", e); } catch (_) {}
   }
