@@ -321,10 +321,18 @@ html[data-theme=dark] #view-tryout details.ar-hist > summary b {
   background: #F59E0B !important;
   color: #FFFFFF !important;
 }
+#view-tryout details.ar-hist .ar-hist-row {
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+#view-tryout details.ar-hist .ar-hist-btn,
 #view-tryout details.ar-hist button[data-rev],
 #view-tryout details.ar-hist .ar-hbtn {
   background: #102C52 !important;
   color: #FFFFFF !important;
   border-color: #102C52 !important;
   font-weight: 700 !important;
+}
+#view-tryout details.ar-hist .ar-hist-btn:hover {
+  background: #1A3F73 !important;
 }

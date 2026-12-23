@@ -66,11 +66,15 @@
   }, 5000);
 
   /* ---- #41 & #50: Toggle Mode CAT BKN Asli + Filter Paket 1–20 ---- */
+  function getPkCards(root) {
+    return Array.from(root.querySelectorAll("#ar > .card.pk, .ar-pks > *, .ar-grid > *"));
+  }
   function mountArenaTools() {
     var root = document.querySelector("#view-tryout .view-inner");
     if (!root || document.getElementById("skdArTools")) return;
-    var grid = root.querySelector(".ar-pks, .ar-grid");
-    if (!grid) return;
+    var cards = getPkCards(root);
+    if (!cards.length) return;
+    var firstCard = cards[0];
 
     var bar = document.createElement("div");
     bar.id = "skdArTools";
@@ -89,7 +93,7 @@
 
     bar.addEventListener("click", function (e) {
       var b = e.target.closest("button");
-      if (!b) return;
+      if (!b || b.id === "skdBatBtn") return;
       if (b.dataset.cat) {
         var on = document.documentElement.classList.toggle("cat-bkn-mode");
         b.classList.toggle("is-on", on);
@@ -98,13 +102,14 @@
         return;
       }
       var f = b.dataset.f;
+      if (!f) return;
       bar.querySelectorAll("[data-f]").forEach(function (x) { x.classList.remove("is-on"); });
       b.classList.add("is-on");
-      Array.from(grid.children).forEach(function (card) {
+      getPkCards(root).forEach(function (card) {
         var txt = (card.textContent || "");
         var numM = txt.match(/Paket\s*(\d+)/i);
         var num = numM ? parseInt(numM[1], 10) : 0;
-        var hasBest = /Skor terbaik/i.test(txt);
+        var hasBest = /Skor terbaik|Terbaik\s*:/i.test(txt);
         var show = true;
         if (f === "hots") show = num >= 15 || !num;
         else if (f === "done") show = hasBest;
@@ -112,7 +117,7 @@
         card.style.display = show ? "" : "none";
       });
     });
-    grid.parentNode.insertBefore(bar, grid);
+    firstCard.parentNode.insertBefore(bar, firstCard);
   }
 
   /* ---- #46: Bandingkan 2 Tryout Berdampingan ---- */
@@ -133,7 +138,7 @@
     d.innerHTML =
       '<summary>Bandingkan 2 tryout terakhir (selisih ' + (diff >= 0 ? "+" : "") + diff + ' poin)</summary>' +
       '<div class="skd-cmp-grid"><div class="skd-cmp-col">' + fmt(b) + '</div><div class="skd-cmp-col">' + fmt(a) + '</div></div>';
-    var tgt = document.getElementById("skdArTools") || root.querySelector(".ar-pks");
+    var tgt = document.getElementById("skdArTools") || getPkCards(root)[0];
     if (tgt && tgt.parentNode) tgt.parentNode.insertBefore(d, tgt);
   }
 
@@ -216,13 +221,17 @@
       pdfBtn.addEventListener("click", function (ev) {
         ev.stopPropagation();
         btn.click();
-        setTimeout(function () {
+        var tries = 0;
+        var waitPdf = function () {
           var go = document.getElementById("arPdfBtn");
           if (go) {
             go.scrollIntoView({ behavior: "smooth", block: "center" });
             if (/Download PDF/i.test(go.textContent || "")) go.click();
+          } else if (++tries < 10) {
+            setTimeout(waitPdf, 120);
           }
-        }, 320);
+        };
+        setTimeout(waitPdf, 180);
       });
       btn.parentNode.insertBefore(wrap, btn);
       wrap.appendChild(btn);

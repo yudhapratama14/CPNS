@@ -81,7 +81,19 @@ html[data-theme=dark] #skdPadBtn { background: #162036; color: #F8FAFC; border-c
   background-size: 20px 20px;
 }
 
-/* #94: Modal Mode Tantang Teman (1v1 Battle) */
+/* #94: Tombol & Modal Mode Tantang Teman (1v1 Battle) */
+#skdArTools #skdBatBtn {
+  background: linear-gradient(135deg, #102C52 0%, #1D4B86 100%) !important;
+  color: #FFFFFF !important;
+  border-color: #102C52 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px -4px rgba(16, 44, 82, 0.45);
+}
+#skdArTools #skdBatBtn:hover {
+  background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%) !important;
+  border-color: #D97706 !important;
+  color: #FFFFFF !important;
+}
 #skdBatOv {
   position: fixed;
   inset: 0;

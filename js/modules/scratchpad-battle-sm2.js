@@ -213,11 +213,36 @@
     return copy.slice(0, Math.min(count || 15, copy.length));
   }
 
+  function copyText(txt, cb) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { cb && cb(); }, function () { fallbackCopy(txt, cb); });
+    } else {
+      fallbackCopy(txt, cb);
+    }
+  }
+  function fallbackCopy(txt, cb) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy");
+      document.body.removeChild(ta); cb && cb();
+    } catch (e) {}
+  }
+
   function launchBattle(seed, challenger) {
     var qs = getBattlePool(seed, 15);
-    if (!qs.length) return;
+    if (!qs.length) {
+      alert("Soal battle sedang dimuat, tunggu 1–2 detik lalu klik lagi ya.");
+      return;
+    }
     var ov = document.getElementById("skdBatOv");
-    if (!ov) { ov = document.createElement("div"); ov.id = "skdBatOv"; ov.innerHTML = '<div id="skdBatBox"></div>'; document.body.appendChild(ov); }
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "skdBatOv";
+      ov.innerHTML = '<div id="skdBatBox"></div>';
+      ov.addEventListener("click", function (e) { if (e.target === ov) ov.hidden = true; });
+      document.body.appendChild(ov);
+    }
     ov.hidden = false;
     var box = ov.querySelector("#skdBatBox");
     var idx = 0, score = 0, t0 = Date.now(), locked = false;
@@ -231,14 +256,15 @@
         box.innerHTML =
           '<div class="bat-head"><h3>⚔️ Hasil 1v1 Battle</h3><button type="button" class="pgx-btn" id="batX">Tutup</button></div>' +
           '<p style="font-size:18px;font-weight:800;margin:8px 0">' + score + ' / ' + qs.length + ' Benar (' + (score * 5) + ' poin) · ' + secs + ' dtk</p>' +
-          '<p style="font-size:13px;opacity:.8">Bagikan hasil + link ini ke temanmu supaya dia mengerjakan 15 soal yang sama persis!</p>' +
+          '<p style="font-size:13px;opacity:.8">Bagikan hasil + link ini ke teman lu supaya dia mengerjakan 15 soal yang sama persis!</p>' +
           '<div class="pgx-acts"><button type="button" class="pgx-btn pri" id="batShare">📋 Salin Hasil &amp; Link Tantangan</button></div>' +
           '<p id="batMsg" style="font-size:12px;margin-top:8px"></p>';
         box.querySelector("#batX").addEventListener("click", function () { ov.hidden = true; });
         box.querySelector("#batShare").addEventListener("click", function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareTxt).then(function () { box.querySelector("#batMsg").textContent = "✓ Tersalin! Paste ke WA / IG Story sekarang."; });
-          }
+          copyText(shareTxt, function () {
+            var m = box.querySelector("#batMsg");
+            if (m) m.textContent = "✓ Tersalin! Paste ke WA / IG Story sekarang.";
+          });
         });
         return;
       }
@@ -278,9 +304,7 @@
       var seed = Math.floor(100000 + Math.random() * 900000);
       var nama = (lsGet("skd-nama") || "Teman").slice(0, 20);
       var url = location.origin + location.pathname + "?battle=" + seed + "&vs=" + encodeURIComponent(nama);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).catch(function () {});
-      }
+      copyText(url);
       launchBattle(seed, "");
     });
     bar.appendChild(btn);

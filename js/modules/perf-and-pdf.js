@@ -216,50 +216,43 @@
     });
   }
 
-  /* ---- #74: Lazy-load html2pdf.js untuk unduh langsung file .pdf ---- */
-  var h2pProm = null;
-  function loadHtml2Pdf() {
-    if (window.html2pdf) return Promise.resolve(window.html2pdf);
-    if (h2pProm) return h2pProm;
-    h2pProm = new Promise(function (resolve, reject) {
-      var s = document.createElement("script");
-      s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
-      s.async = true;
-      s.onload = function () { window.html2pdf ? resolve(window.html2pdf) : reject(new Error("no html2pdf")); };
-      s.onerror = function () { h2pProm = null; reject(new Error("cdn failed")); };
-      document.head.appendChild(s);
-    });
-    return h2pProm;
-  }
-
+  /* ---- #74: Export PDF pembahasan instan & anti-hang via native print-to-PDF ---- */
   window.__arPdfDirect = function (el, filename, onMsg, onFallback) {
+    try {
+      if (el) {
+        el.querySelectorAll("details").forEach(function (d) { d.open = true; });
+      }
+    } catch (e) {}
+
     if (isInApp) {
-      onMsg && onMsg("Dibuka dari IG/TikTok — kalau PDF tidak terunduh, salin link dan buka di Chrome/Safari ya.");
+      onMsg && onMsg("Dibuka dari IG/TikTok — kalau dialog PDF tidak muncul, salin link dan buka di Chrome/Safari ya.");
     } else {
-      onMsg && onMsg("Menyiapkan file PDF... tunggu sebentar.");
+      onMsg && onMsg("Membuka dialog PDF — pilih 'Simpan sebagai PDF' ya.");
     }
-    loadHtml2Pdf().then(function (html2pdf) {
-      var clone = el.cloneNode(true);
-      clone.querySelectorAll("details").forEach(function (d) { d.open = true; });
-      clone.style.display = "block";
-      clone.style.position = "static";
-      clone.style.background = "#FFFFFF";
-      clone.style.color = "#111827";
-      clone.style.padding = "16px";
-      return html2pdf().set({
-        margin: [8, 8, 8, 8],
-        filename: (filename || "pembahasan-tryout-saku-cpns") + ".pdf",
-        image: { type: "jpeg", quality: 0.9 },
-        html2canvas: { scale: 1.5, useCORS: true, logging: false },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-        pagebreak: { mode: ["avoid-all", "css", "legacy"] }
-      }).from(clone).save();
-    }).then(function () {
-      onMsg && onMsg("✓ File PDF berhasil diunduh!");
-    }).catch(function () {
-      onMsg && onMsg("Membuka dialog cetak — pilih Simpan sebagai PDF.");
-      onFallback && onFallback();
-    });
+
+    var prevTitle = document.title;
+    if (filename) {
+      try { document.title = String(filename).replace(/\.pdf$/i, ""); } catch (e) {}
+    }
+
+    if (typeof onFallback === "function") {
+      onFallback();
+      var cleanup = function () {
+        document.title = prevTitle;
+        window.removeEventListener("afterprint", cleanup);
+      };
+      window.addEventListener("afterprint", cleanup);
+      /* Pengaman untuk browser mobile yang tidak memicu event afterprint */
+      setTimeout(function () {
+        document.title = prevTitle;
+        if (document.body.classList.contains("ar-printing")) {
+          document.body.classList.remove("ar-printing");
+        }
+      }, 60000);
+    } else {
+      try { window.print(); } catch (e) {}
+      setTimeout(function () { document.title = prevTitle; }, 1500);
+    }
   };
 
   function init() {
