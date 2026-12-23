@@ -713,3 +713,115 @@ html[data-theme=dark] body #ar .coret .vr {
   background: rgba(245, 166, 35, 0.12) !important;
   color: #FDE68A !important;
 }
+
+/* ==========================================================================
+   LUXURY BENTO POLISH: Traktir Kopi (#kopiHome) + Wall Kontributor + Hero
+   ========================================================================== */
+/* 1. Kartu Traktir Kopi Beranda: ganti border hitam kaku -> kaca halus & tombol Navy */
+html body #kopiHome {
+  border-radius: 24px !important;
+  border: 1px solid rgba(217, 119, 6, 0.22) !important;
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgba(245, 166, 35, 0.16), transparent 65%),
+    linear-gradient(180deg, #FFFDF7 0%, #FFF9EA 100%) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 30px -16px rgba(180, 83, 9, 0.22) !important;
+}
+html[data-theme=dark] body #kopiHome {
+  background: linear-gradient(160deg, #1B1810 0%, #131826 100%) !important;
+  border-color: rgba(245, 166, 35, 0.25) !important;
+}
+
+/* Inner PDF Jurus Kilat box: hapus garis hitam keras -> border halus + latar putih */
+html body #kopiHome .kopi-pdf,
+html body #kopiHome .pv-strip,
+html body #kopiHome [class*="pdf"] {
+  border: 1px solid rgba(16, 44, 82, 0.12) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 4px 12px -6px rgba(16, 44, 82, 0.1) !important;
+}
+html[data-theme=dark] body #kopiHome .kopi-pdf,
+html[data-theme=dark] body #kopiHome .pv-strip {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+/* Tombol "Contoh" & "Traktir kopi ->": lebih tegas & modern */
+html body #kopiHome .pv-btn {
+  border: 1px solid rgba(16, 44, 82, 0.16) !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  color: #102C52 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 6px rgba(16, 44, 82, 0.06) !important;
+}
+html body #kopiHome .kopi-btn {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #102C52 0%, #1C447A 100%) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 0 10px 22px -10px rgba(16, 44, 82, 0.6) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+html body #kopiHome .kopi-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -10px rgba(16, 44, 82, 0.7) !important;
+}
+
+/* 2. Wall Kontributor: lembutkan kartu, hilangkan shadow berat berlebihan */
+html body .kopi-wall-wrap,
+html body #kopiWallBox,
+html body .kw-box {
+  border-radius: 24px !important;
+  border: 1px solid rgba(16, 44, 82, 0.08) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 12px 32px -18px rgba(16, 44, 82, 0.16) !important;
+}
+html[data-theme=dark] body .kopi-wall-wrap,
+html[data-theme=dark] body #kopiWallBox,
+html[data-theme=dark] body .kw-box {
+  background: #131C2E !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+/* Kartu The Leader & Kontributor */
+html body .kw-card,
+html body .kw-lead {
+  border-radius: 18px !important;
+  box-shadow: 0 8px 22px -12px rgba(16, 44, 82, 0.25) !important;
+}
+html body .kopi-wall {
+  border-radius: 16px !important;
+  border: 1px solid rgba(217, 119, 6, 0.28) !important;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%) !important;
+  box-shadow: 0 6px 18px -10px rgba(180, 83, 9, 0.22) !important;
+}
+html[data-theme=dark] body .kopi-wall {
+  background: linear-gradient(135deg, rgba(245, 166, 35, 0.18), rgba(245, 166, 35, 0.08)) !important;
+}
+
+/* 3. Hero Polish: eyebrow badge & tombol tema/refresh lebih presisi */
+html body header.home .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(16, 44, 82, 0.055) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(135deg, transparent 35%, rgba(0, 0, 0, 0.7) 100%);
+  -webkit-mask-image: linear-gradient(135deg, transparent 35%, rgba(0, 0, 0, 0.7) 100%);
+  pointer-events: none;
+}
+html body header.home .hero > * { position: relative; z-index: 1; }
+html body header.home .hero .hero-acts button,
+html body header.home .hero .t-btn {
+  border-radius: 12px !important;
+  border: 1px solid rgba(16, 44, 82, 0.1) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 3px 8px rgba(16, 44, 82, 0.06) !important;
+}
+html[data-theme=dark] body header.home .hero .hero-acts button,
+html[data-theme=dark] body header.home .hero .t-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
