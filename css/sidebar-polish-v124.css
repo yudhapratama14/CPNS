@@ -152,3 +152,17 @@
 @media screen and (max-width: 899px) {
   #app #nav .skd-kbd { display: none !important; }
 }
+
+/* Mobile: sembunyikan tombol ekstra sidebar (#skdSetBtn / #skdEcoBtn) dari bottom nav agar SVG tidak melebar */
+#nav #skdSetBtn svg,
+#nav #skdEcoBtn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+@media (max-width: 900px) {
+  #nav #skdSetBtn,
+  #nav #skdEcoBtn {
+    display: none !important;
+  }
+}

@@ -427,42 +427,64 @@ html[data-theme="dark"] #view-progres.pg4-on .pg-tab.is-on {
 }
 
 @media (min-width: 820px) {
-  /* Tab Peta: Radar (kiri) + Titik Lemah (kanan) langsung di baris 1! */
+  /* Tab Peta: Radar (kiri) + Titik Lemah (kanan) langsung di baris 1, tanpa stretch kosong! */
   #view-progres .pg-pane:has(#pgRadar) {
-    grid-template-columns: 1.25fr 0.75fr !important;
+    grid-template-columns: 1.28fr 0.72fr !important;
     gap: 16px !important;
+    align-items: start !important;
   }
   #view-progres .pg-pane:has(#pgRadar) > #pgRadar {
     grid-column: 1 / 2 !important;
-    height: 100%;
   }
   #view-progres .pg-pane:has(#pgRadar) > .bp-weak {
     grid-column: 2 / 3 !important;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    height: auto !important;
   }
   #view-progres .pg-pane:has(#pgRadar) > #pg4 {
     grid-column: 1 / -1 !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
   }
   #view-progres .pg-pane:has(#pgRadar) > #pg4 > :last-child:nth-child(odd) {
     grid-column: 1 / -1 !important;
   }
 
-  /* Tab Analisis: 2-kolom Bento bersih */
+  /* Tab Analisis: 2-kolom Bento bersih, kartu grafik/tabel lebar otomatis full-width (anti-clipping!) */
   #view-progres #pg3,
   #view-progres #pg4,
   #view-progres #pg4extra {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 16px !important;
+    align-items: start !important;
   }
+  #view-progres #pg3 > .bp-card:first-child,
+  #view-progres #pg3 > .bp-card:has(.pg3-row),
+  #view-progres #pg3 > .bp-card:has(.pg3-btns):last-child,
   #view-progres #pg3 > :last-child:nth-child(odd),
   #view-progres #pg4 > :last-child:nth-child(odd),
   #view-progres #pg4extra > :last-child:nth-child(odd) {
     grid-column: 1 / -1 !important;
   }
+  /* Tren per subtes 3 grafik sejajar rapi dalam 3 kolom */
+  #view-progres .pg3-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+/* Cegah clipping horizontal di seluruh kartu Progres Saya */
+#view-progres .bp-card,
+#view-progres .pg4-c,
+#view-progres .pgx-card {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+#view-progres .pg3-s,
+#view-progres .pgx-hist {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
 }
 
 /* Radar Card Polish */
@@ -507,13 +529,11 @@ html[data-theme="dark"] #view-progres.pg4-on .pg-tab.is-on {
     gap: 16px !important;
   }
   /* Kartu yang sendirian di tab (misal Heatmap di Rencana) selalu full-width */
-  #view-progres #skdPgPlus > .pgx-card.pgx-full,
-  #view-progres #skdPgPlus > #skdFaqCard {
+  #view-progres #skdPgPlus > .pgx-card.pgx-full {
     grid-column: 1 / -1 !important;
   }
-  /* SM-2 + Favorit di Tab Peta sejajar 2 kolom! */
-  #view-progres #skdPgPlus > #skdSm2Card,
-  #view-progres #skdPgPlus > #skdFavCard {
+  /* Pasangan kartu di tiap tab selalu sejajar 2 kolom seimbang (tanpa lubang kosong!) */
+  #view-progres #skdPgPlus > .pgx-card:not(.pgx-full) {
     grid-column: auto !important;
   }
 }

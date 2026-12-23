@@ -213,7 +213,7 @@ function missions(){var n=todayN(),g=goalQ(),st=ls("skd-streak")||{},pl=plan(),p
   M.push({t:"Jaga streak belajar",s:"Satu soal saja sudah cukup",ok:n>0,e:(+st.n||0)+" hari"});
   if(pl&&pl.snap&&Array.isArray(pl.snap.ids)&&pl.snap.ids.length){var dn=pl.snap.ids.filter(function(id){return pl.done&&pl.done[id]}).length;M.push({t:"Selesaikan tugas rencana",s:"Dari tab Rencana",ok:dn>=pl.snap.ids.length,e:dn+"/"+pl.snap.ids.length})}
   else M.push({t:"Buat rencana belajar",s:"Atur tanggal ujian di tab Rencana",ok:!!pl,e:pl?"Aktif":"Belum"});
-  M.push({t:"Satu sesi fokus 25 menit",s:"Pakai timer di tab Rencana",ok:pm.n>=1,e:pm.n+" sesi"});return M}
+  M.push({t:"Satu sesi fokus 25 menit",s:"Pakai timer fokus di pojok kiri bawah",ok:pm.n>=1,e:pm.n+" sesi"});return M}
 function missionCard(){var M=missions(),d=M.filter(function(m){return m.ok}).length;
   return'<section class="pg4-c"><div class="pg4-h"><h3>Misi hari ini</h3><span class="pg4-chip">'+d+' dari '+M.length+'</span></div><p class="pg4-sub">'+(d===M.length?"Semua misi tuntas. Mantap, istirahat yang cukup ya.":"Selesaikan semuanya untuk menjaga ritme belajar lu.")+'</p><div class="pg4-ms">'
    +M.map(function(m){return'<div class="pg4-m'+(m.ok?" ok":"")+'"><span class="k" aria-hidden="true">✓</span><div><b>'+esc(m.t)+'</b><small>'+esc(m.s)+'</small></div><em>'+esc(m.e)+'</em></div>'}).join("")+'</div></section>'}
@@ -228,14 +228,14 @@ function insightCard(){var L=log(),a=ls("skd-actlog")||{},T=tgt(),I=[],t0=new Da
   if(L.length){var last=L[L.length-1],w=null;GK.forEach(function(g){var r=sc(last,g)/T[g];if(!w||r<w.r)w={g:g,r:r,gap:T[g]-sc(last,g)}});
     if(w)I.push(["🎯",w.gap>0?"Selisih terbesar ke target ada di <b>"+GN[w.g]+"</b>, kurang <b>"+w.gap+" poin</b>.":"Semua subtes sudah mencapai target. Naikkan target lu."])}
   else I.push(["📝","Belum ada tryout lengkap. Kerjakan satu untuk membuka analisis skor."]);
-  return'<section class="pg4-c"><div class="pg4-h"><h3>Insight buat lo</h3><span class="pg4-chip">otomatis</span></div><div class="pg4-ins">'+I.map(function(x){return'<div class="pg4-in"><span aria-hidden="true">'+x[0]+'</span><p>'+x[1]+'</p></div>'}).join("")+'</div></section>'}
+  return'<section class="pg4-c"><div class="pg4-h"><h3>Insight buat lu</h3><span class="pg4-chip">otomatis</span></div><div class="pg4-ins">'+I.map(function(x){return'<div class="pg4-in"><span aria-hidden="true">'+x[0]+'</span><p>'+x[1]+'</p></div>'}).join("")+'</div></section>'}
 
 /* ---- simulator skenario ---- */
 var SC=null;
 function scInit(){var L=log(),T=tgt();SC={};GK.forEach(function(g){SC[g]=L.length?sc(L[L.length-1],g):T[g]})}
 function scRes(){var pf=prof(),h="",all=true,sum=0;
   GK.forEach(function(g){var v=SC[g],th=pf.t[g];sum+=v;if(!th){h+='<div class="pg4-r"><span>'+GN[g]+' · '+v+'</span><i class="mid">tanpa ambang</i></div>';return}
-    var gp=v-th,c=gp<0?"lu":gp<=Math.round(FULL[g]*.05)?"mid":"ok";if(gp<0)all=false;
+    var gp=v-th,c=gp<0?"lo":gp<=Math.round(FULL[g]*.05)?"mid":"ok";if(gp<0)all=false;
     h+='<div class="pg4-r"><span>'+GN[g]+' · '+v+' <small style="color:var(--ink-soft)">/ ambang '+th+'</small></span><i class="'+c+'">'+(gp<0?"Kurang "+(-gp):gp<=Math.round(FULL[g]*.05)?"Tipis +"+gp:"Aman +"+gp)+'</i></div>'});
   if(pf.cum){var cg=sum-pf.cum;if(cg<0)all=false;h+='<div class="pg4-r"><span>Total · '+sum+' <small style="color:var(--ink-soft)">/ '+pf.cum+'</small></span><i class="'+(cg<0?"lo":"ok")+'">'+(cg<0?"Kurang "+(-cg):"Aman +"+cg)+'</i></div>'}
   return h+'<div class="pg4-tot"><b>'+sum+'</b><span>'+(all?"Skenario ini melewati ambang":"Skenario ini belum melewati ambang")+' · dari 550</span></div>'}
@@ -249,7 +249,7 @@ function cmpCard(){var L=log();if(!L.length)return'<section class="pg4-c"><div c
   var T=tgt(),rows=GK.map(function(g){var v=L.map(function(e){return sc(e,g)}),b=Math.max.apply(null,v),av=Math.round(v.reduce(function(a,c){return a+c},0)/v.length),la=v[v.length-1],F=FULL[g];
     return'<div class="pg4-cr" style="--c:'+COL[g]+'"><b><span>'+GN[g]+'</span><em>terakhir '+la+' · rata-rata '+av+' · terbaik '+b+'</em></b><div class="pg4-tr" role="img" aria-label="'+GN[g]+' terakhir '+la+', terbaik '+b+', target '+T[g]+'"><i style="width:'+(b/F*100)+'%"></i><u style="width:'+(la/F*100)+'%"></u><s style="left:calc('+clamp(T[g]/F*100,0,100)+'% - 1px)"></s></div></div>'}).join("");
   var tb=Math.max.apply(null,L.map(tot));
-  return'<section class="pg4-c"><div class="pg4-h"><h3>Perbandingan tryout</h3><span class="pg4-chip">'+L.length+' tryout</span></div><p class="pg4-sub">Rekor total terbaik lo <b>'+tb+'</b> dari 550.</p><div class="pg4-cmp">'+rows+'</div><div class="pg4-lg"><span>▬ terakhir</span><span style="opacity:.6">▬ terbaik</span><span>| target</span></div></section>'}
+  return'<section class="pg4-c"><div class="pg4-h"><h3>Perbandingan tryout</h3><span class="pg4-chip">'+L.length+' tryout</span></div><p class="pg4-sub">Rekor total terbaik lu <b>'+tb+'</b> dari 550.</p><div class="pg4-cmp">'+rows+'</div><div class="pg4-lg"><span>▬ terakhir</span><span style="opacity:.6">▬ terbaik</span><span>| target</span></div></section>'}
 
 /* ---- countdown + fokus ---- */
 var PM={cfg:25,mode:"f",left:25*60,end:0,run:false};
@@ -278,7 +278,7 @@ function pm(a){
   redraw()}
 
 /* ---- ekspor / cadangan ---- */
-function exportCard(){return'<section class="pg4-c"><div class="pg4-h"><h3>Cadangan data</h3><span class="pg4-chip">offline</span></div><p class="pg4-sub">Simpan salinan progres lo di perangkat ini, atau pulihkan dari file cadangan.</p><div class="pg4-exp"><button type="button" class="pg4-b pri" data-pg4="bak">Unduh cadangan (.json)</button><button type="button" class="pg4-b" data-pg4="csv">Unduh riwayat (.csv)</button><button type="button" class="pg4-b" data-pg4="rest">Pulihkan cadangan</button></div><input type="file" id="pg4f" accept="application/json,.json" hidden><p class="pg4-note" id="pg4m" role="status" aria-live="polite"></p></section>'}
+function exportCard(){return'<section class="pg4-c"><div class="pg4-h"><h3>Cadangan data</h3><span class="pg4-chip">offline</span></div><p class="pg4-sub">Simpan salinan progres lu di perangkat ini, atau pulihkan dari file cadangan.</p><div class="pg4-exp"><button type="button" class="pg4-b pri" data-pg4="bak">Unduh cadangan (.json)</button><button type="button" class="pg4-b" data-pg4="csv">Unduh riwayat (.csv)</button><button type="button" class="pg4-b" data-pg4="rest">Pulihkan cadangan</button></div><input type="file" id="pg4f" accept="application/json,.json" hidden><p class="pg4-note" id="pg4m" role="status" aria-live="polite"></p></section>'}
 function okKey(k){return/^(skd-|arena-|rk-nama$|wrong-book$|mat-read$|sk-done$)/.test(k)&&k!=="skd-pd-token"}
 function dl(name,text,type){var b=new Blob([text],{type:type}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4e3)}
 function msg(t){var m=document.getElementById("pg4m");if(m)m.textContent=t}

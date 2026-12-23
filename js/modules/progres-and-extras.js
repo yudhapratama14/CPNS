@@ -24,7 +24,10 @@
     var all = hist.concat(logs);
     var act = jget("skd-actlog", {});
     if (!act || typeof act !== "object") act = {};
-    var streak = parseInt(lsGet("skd-streak") || "0", 10) || 0;
+    var skRaw = jget("skd-streak", null);
+    var streak = (skRaw && typeof skRaw === "object")
+      ? (+skRaw.n || +skRaw.best || 0)
+      : (parseInt(lsGet("skd-streak") || "0", 10) || 0);
     var best = { twk: 0, tiu: 0, tkp: 0, tot: 0 };
     all.forEach(function (s) {
       if (!s || typeof s !== "object") return;
