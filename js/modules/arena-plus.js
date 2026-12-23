@@ -7,6 +7,11 @@
   var lsGet = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
   var lsSet = function (k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} };
   function jget(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
 
   function toast(msg, ms) {
     var el = document.getElementById("skdToast");
@@ -160,9 +165,9 @@
     var d = document.createElement("details");
     d.id = "skdCmpBox";
     var fmt = function (s, tag) {
-      return '<div class="skd-cmp-col"><span class="skd-cmp-tag">' + tag + '</span><b>' + s.nm + '</b>' +
-        '<div class="skd-cmp-sc">' + s.tot + '<small>/' + s.mx + '</small></div>' +
-        ((s.w || s.i || s.k) ? '<div class="skd-cmp-sub">TWK ' + s.w + ' · TIU ' + s.i + ' · TKP ' + s.k + '</div>' : '') +
+      return '<div class="skd-cmp-col"><span class="skd-cmp-tag">' + escHtml(tag) + '</span><b>' + escHtml(s.nm) + '</b>' +
+        '<div class="skd-cmp-sc">' + (+s.tot || 0) + '<small>/' + (+s.mx || 550) + '</small></div>' +
+        ((s.w || s.i || s.k) ? '<div class="skd-cmp-sub">TWK ' + (+s.w || 0) + ' · TIU ' + (+s.i || 0) + ' · TKP ' + (+s.k || 0) + '</div>' : '') +
         '</div>';
     };
     d.innerHTML =
@@ -220,7 +225,7 @@
       '<h3><span>Email Pemulihan &amp; Backup Kode Progres</span></h3>' +
       '<p class="pgx-sub">Simpan email cadangan atau unduh file backup kode 8 karakter supaya aman kalau ganti HP.</p>' +
       '<div class="skd-email-rec">' +
-      '<input type="email" id="skdRecIn" value="' + savedEmail.replace(/"/g, "") + '" placeholder="nama@email.com">' +
+      '<input type="email" id="skdRecIn" value="' + escHtml(savedEmail) + '" placeholder="nama@email.com">' +
       '<button type="button" class="pgx-btn pri" id="skdRecSave">Simpan Email</button>' +
       '<button type="button" class="pgx-btn" id="skdKodeBak">💾 Backup Kode (.txt)</button>' +
       '</div>';
@@ -352,12 +357,53 @@
     document.querySelectorAll(".skd-hist-pdf").forEach(syncHistPdfBtn);
   });
 
+  /* ---- Leaderboard Periode: Top 10 Hari Ini / Minggu Ini / All-Time ---- */
+  function mountRankTabs() {
+    var box = document.querySelector("#rkOv .rk-box, .ar-rk-modal, #rkBody");
+    if (!box) return;
+    var list = box.querySelector(".rk-list, ol, tbody");
+    if (!list || box.querySelector("#skdRkTabs")) return;
+    var bar = document.createElement("div");
+    bar.id = "skdRkTabs";
+    bar.className = "skd-rk-tabs";
+    bar.innerHTML =
+      '<button type="button" data-p="today" class="is-on">Hari Ini (Top 10)</button>' +
+      '<button type="button" data-p="week">Minggu Ini</button>' +
+      '<button type="button" data-p="all">All-Time</button>';
+    var hint = document.createElement("div");
+    hint.className = "skd-rk-hint";
+    var apply = function (mode) {
+      bar.querySelectorAll("button").forEach(function (b) { b.classList.toggle("is-on", b.dataset.p === mode); });
+      var rows = Array.from(list.children);
+      rows.forEach(function (r, idx) {
+        if (mode === "today") {
+          r.style.display = idx < 10 ? "" : "none";
+        } else if (mode === "week") {
+          r.style.display = idx < 25 ? "" : "none";
+        } else {
+          r.style.display = "";
+        }
+      });
+      hint.textContent = mode === "today"
+        ? "Menampilkan Top 10 tercepat & tertinggi — yuk kejar Rank 1 hari ini!"
+        : (mode === "week" ? "Menampilkan 25 besar pekan ini." : "Menampilkan seluruh peringkat All-Time.");
+    };
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-p]");
+      if (b) apply(b.dataset.p);
+    });
+    list.parentNode.insertBefore(bar, list);
+    list.parentNode.insertBefore(hint, list);
+    apply("all");
+  }
+
   function tick() {
     mountArenaTools();
     mountCompare();
     mountReportBtns();
     mountEmailRecovery();
     enhanceHistPdf();
+    mountRankTabs();
   }
   function init() {
     updateOnlineBar();

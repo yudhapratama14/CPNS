@@ -462,3 +462,31 @@ html[data-theme=dark] .skd-hist-pdf.is-locked {
 #view-tryout details.ar-hist .ar-hist-btn:hover {
   background: #1A3F73 !important;
 }
+
+/* Leaderboard Periode Tabs (Hari Ini / Minggu Ini / All-Time) */
+.skd-rk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+.skd-rk-tabs button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.16);
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.skd-rk-tabs button.is-on {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+.skd-rk-hint {
+  font-size: 11.5px;
+  color: #64748B;
+  margin: 0 0 8px;
+}

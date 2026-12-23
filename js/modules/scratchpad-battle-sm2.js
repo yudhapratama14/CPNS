@@ -162,7 +162,7 @@
       var it = db[k];
       var nextDays = INTERVALS[Math.min(INTERVALS.length - 1, (it.step || 0) + 1)];
       card.innerHTML = head +
-        '<div class="sm2-qbox">' + it.q + '</div>' +
+        '<div class="sm2-qbox">' + escHtml(it.q) + '</div>' +
         '<div class="pgx-acts">' +
         '<button type="button" class="pgx-btn pri" id="sm2Ok">✓ Sudah Hafal (ulang ' + nextDays + ' hari lagi)</button>' +
         '<button type="button" class="pgx-btn" id="sm2No">✕ Masih Lupa (ulang besok)</button>' +
@@ -433,17 +433,23 @@
     bar.appendChild(btn);
   }
 
+  function cleanBattleName(raw) {
+    return String(raw || "").replace(/[\u0000-\u001f\u007f<>"'`]/g, "").trim().slice(0, 20);
+  }
   function checkBattleUrl() {
     try {
       var p = new URLSearchParams(location.search);
-      var b = parseInt(p.get("battle"), 10);
-      if (b > 0) {
-        var vs = (p.get("vs") || "").slice(0, 20);
-        var scRaw = p.get("sc"), tmRaw = p.get("tm");
-        var sc = scRaw !== null ? parseInt(scRaw, 10) : null;
-        var tm = tmRaw !== null ? parseInt(tmRaw, 10) : null;
-        setTimeout(function () { launchBattle(b, vs, sc, tm); }, 900);
-      }
+      var bRaw = p.get("battle");
+      if (!bRaw || !/^\d+$/.test(bRaw)) return;
+      var b = parseInt(bRaw, 10);
+      if (!(b >= 1 && b <= 999999999)) return;
+      var vs = cleanBattleName(p.get("vs"));
+      var scRaw = p.get("sc"), tmRaw = p.get("tm");
+      var sc = (scRaw !== null && /^\d+$/.test(scRaw)) ? parseInt(scRaw, 10) : null;
+      if (sc !== null && (sc < 0 || sc > 15)) sc = null;
+      var tm = (tmRaw !== null && /^\d+$/.test(tmRaw)) ? parseInt(tmRaw, 10) : null;
+      if (tm !== null && (tm < 1 || tm > 7200)) tm = null;
+      setTimeout(function () { launchBattle(b, vs, sc, tm); }, 900);
     } catch (e) {}
   }
 
