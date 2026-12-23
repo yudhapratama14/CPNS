@@ -31,17 +31,18 @@
     if (!sv.children || sv.children.length < 2) return;
     sv.dataset.ksCin = "1";
 
-    // 1) Hidupkan elemen bawaan tiap adegan berdasarkan posisi & bentuknya
+    // 1) Hidupkan elemen bawaan tiap adegan TANPA menimpa atribut SVG transform="translate(...)"!
     var marchIdx = 0;
     Array.from(sv.children).forEach(function (node) {
       if (node.classList && node.classList.contains("ks-fx-layer")) return;
       var tag = (node.tagName || "").toLowerCase();
       var fill = (node.getAttribute("fill") || "").toLowerCase();
-      if (tag === "circle") {
+      var hasTf = node.hasAttribute && node.hasAttribute("transform");
+      if (tag === "circle" && !hasTf) {
         var r = parseFloat(node.getAttribute("r") || "0");
         var cy = parseFloat(node.getAttribute("cy") || "200");
         if (r >= 16 && cy < 160) node.classList.add("ks-anim-sun");
-      } else if (tag === "path" || tag === "ellipse") {
+      } else if ((tag === "path" || tag === "ellipse") && !hasTf) {
         var d = node.getAttribute("d") || "";
         if ((fill === "#fff" || fill === "#ffffff" || fill.indexOf("255,255,255") >= 0) && /q|c|a/i.test(d)) {
           node.classList.add("ks-anim-cloud");
@@ -51,10 +52,22 @@
           node.style.animationDelay = ((marchIdx++ % 3) * 1.3) + "s";
         }
       } else if (tag === "g") {
-        // Stikman / kerumunan / objek beraksi -> kasih gerak langkah/ayun bergantian!
-        node.classList.add("ks-anim-march");
-        node.style.animationDelay = ((marchIdx++ % 5) * 0.22).toFixed(2) + "s";
+        // Jangan goyang balon teks / judul!
+        if (node.querySelector("text")) return;
+        // Jika <g> punya SVG transform="translate(...)", bungkus isi di <g> dalam agar posisi asli TIDAK ketimpa CSS transform!
+        if (hasTf) {
+          if (!node.querySelector(":scope > g.ks-anim-march")) {
+            var inner = el("g", { "class": "ks-anim-march" });
+            inner.style.animationDelay = ((marchIdx++ % 5) * 0.22).toFixed(2) + "s";
+            while (node.firstChild) inner.appendChild(node.firstChild);
+            node.appendChild(inner);
+          }
+        } else {
+          node.classList.add("ks-anim-march");
+          node.style.animationDelay = ((marchIdx++ % 5) * 0.22).toFixed(2) + "s";
+        }
         node.querySelectorAll("rect, polygon").forEach(function (sh) {
+          if (sh.hasAttribute("transform")) return;
           var sf = (sh.getAttribute("fill") || "").toLowerCase();
           if (/^(#e|#d|#c|#b|red|crimson)/.test(sf)) sh.classList.add("ks-anim-flag");
         });
