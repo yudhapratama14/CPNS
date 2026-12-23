@@ -743,9 +743,31 @@ html.sepia-read body #navMiniLogo {
   color: #2B2014 !important;
 }
 
-/* Seluruh kartu Home, Lanjut Baca, Hero, Search, Maskot, Update Badge, Pomodoro */
+/* Hero & Lanjut Baca tetap PUTIH bersih di Mode Sepia; Maskot tanpa kotak pinggir */
 html.skd-sepia body .home .hero,
 html.sepia-read body .home .hero,
+html.skd-sepia body .lb,
+html.sepia-read body .lb,
+html.skd-sepia body .lb-card,
+html.sepia-read body .lb-card {
+  background: #FFFFFF !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  color: #0F172A !important;
+}
+html.skd-sepia body .home-mascot,
+html.sepia-read body .home-mascot,
+html.skd-sepia body .home-mascot .mk-btn,
+html.sepia-read body .home-mascot .mk-btn,
+html.skd-sepia body .mk-row,
+html.sepia-read body .mk-row,
+html body .home-mascot,
+html body .home-mascot .mk-btn {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Seluruh kartu Materi, Search, Balon Maskot, Update Badge, Pomodoro dalam Sepia */
 html.skd-sepia body .card,
 html.sepia-read body .card,
 html.skd-sepia body .tile,
@@ -766,20 +788,8 @@ html.skd-sepia body #skdSetBox,
 html.sepia-read body #skdSetBox,
 html.skd-sepia body #skdBatBox,
 html.sepia-read body #skdBatBox,
-html.skd-sepia body [class*="lb-"],
-html.sepia-read body [class*="lb-"],
-html.skd-sepia body .lb,
-html.sepia-read body .lb,
-html.skd-sepia body .home [class*="mascot"],
-html.sepia-read body .home [class*="mascot"],
-html.skd-sepia body .mk-bub,
-html.sepia-read body .mk-bub,
-html.skd-sepia body .mk-card,
-html.sepia-read body .mk-card,
-html.skd-sepia body .ms-bub,
-html.sepia-read body .ms-bub,
-html.skd-sepia body .sb-bub,
-html.sepia-read body .sb-bub,
+html.skd-sepia body .mk-bubble,
+html.sepia-read body .mk-bubble,
 html.skd-sepia body #skdPomo,
 html.sepia-read body #skdPomo,
 html.skd-sepia body .pomo-pill,
