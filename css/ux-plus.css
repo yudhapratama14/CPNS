@@ -2174,3 +2174,160 @@ html[data-theme="dark"] #skdFocusExit {
     height: auto !important;
   }
 }
+
+/* ==========================================================================
+   MODAL OPSI CETAK BAB PRO + MINI TOC + CATATAN + MODE HEMAT TINTA (v160)
+   ========================================================================== */
+#skdPrOptOv {
+  position: fixed;
+  inset: 0;
+  z-index: 10090;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+#skdPrOptOv[hidden] { display: none !important; }
+#skdPrOptBox {
+  width: min(440px, 100%);
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: #0F172A;
+  padding: 20px 22px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.35);
+}
+html[data-theme="dark"] #skdPrOptBox {
+  background: #141B26;
+  color: #F1F5F9;
+  border-color: rgba(226, 232, 240, 0.12);
+}
+.po-hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.po-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  color: #92400E;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+html[data-theme="dark"] .po-tag { background: rgba(201, 162, 85, 0.18); color: #E2C583; }
+.po-hd h3 { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.3; }
+.po-x {
+  width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.12);
+  background: transparent; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; flex: none;
+}
+.po-sub { margin: 0 0 12px; font-size: 12.5px; color: #64748B; line-height: 1.45; }
+html[data-theme="dark"] .po-sub { color: #94A3B8; }
+.po-list { display: grid; gap: 8px; margin-bottom: 16px; }
+.po-ck {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: 12px;
+  background: #F8FAFC; border: 1px solid rgba(15, 23, 42, 0.07);
+  cursor: pointer;
+}
+html[data-theme="dark"] .po-ck { background: #1B2433; border-color: rgba(226, 232, 240, 0.08); }
+.po-ck input { margin-top: 3px; width: 16px; height: 16px; accent-color: #0F294A; flex: none; }
+.po-ck span { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.po-ck small { font-size: 11.5px; color: #64748B; }
+html[data-theme="dark"] .po-ck small { color: #94A3B8; }
+.po-acts { display: flex; justify-content: flex-end; gap: 8px; }
+.po-btn {
+  padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+  border: 1px solid rgba(15, 23, 42, 0.14); background: #FFFFFF; color: #0F172A;
+}
+.po-btn.pri { background: #0F294A; color: #FFFFFF; border-color: #0F294A; }
+html[data-theme="dark"] .po-btn { background: #1B2433; color: #E2E8F0; border-color: rgba(226, 232, 240, 0.14); }
+html[data-theme="dark"] .po-btn.pri { background: #C9A255; color: #0F172A; border-color: #C9A255; }
+
+@media print {
+  /* Mini Daftar Isi Bab */
+  body.skd-printing-bab #skdBabPrint .sph-toc {
+    padding: 10px 14px !important;
+    margin: 0 0 14px !important;
+    border-radius: 10px !important;
+    background: #F8FAFC !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid !important;
+  }
+  body.skd-printing-bab #skdBabPrint .sph-toc-t {
+    font-size: 8.5pt !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    color: #0F766E !important;
+    margin-bottom: 6px !important;
+  }
+  body.skd-printing-bab #skdBabPrint .sph-toc ol {
+    margin: 0 !important;
+    padding-left: 18px !important;
+    columns: 2 !important;
+    column-gap: 18px !important;
+    font-size: 9.2pt !important;
+    line-height: 1.45 !important;
+    color: #1E293B !important;
+  }
+
+  /* Kotak Catatan Pribadiku di akhir modul cetak */
+  body.skd-printing-bab #skdBabPrint .sph-note {
+    margin-top: 16px !important;
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+    background: #FFFBEB !important;
+    border: 1.5px dashed #D97706 !important;
+    break-inside: avoid !important;
+  }
+  body.skd-printing-bab #skdBabPrint .sph-note-t {
+    font-size: 8.5pt !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.07em !important;
+    color: #92400E !important;
+    margin-bottom: 6px !important;
+  }
+  body.skd-printing-bab #skdBabPrint .sph-note-b {
+    font-size: 10pt !important;
+    line-height: 1.55 !important;
+    color: #1E293B !important;
+  }
+
+  /* Tabel cetak rapi (header berulang jika lintas halaman) */
+  body.skd-printing-bab #skdBabPrint table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9.5pt !important;
+  }
+  body.skd-printing-bab #skdBabPrint thead { display: table-header-group !important; }
+  body.skd-printing-bab #skdBabPrint th,
+  body.skd-printing-bab #skdBabPrint td {
+    border: 1px solid #CBD5E1 !important;
+    padding: 6px 8px !important;
+  }
+
+  /* Mode Hemat Tinta (Hitam-Putih / Printer Rumah) */
+  body.skd-printing-bab #skdBabPrint.is-inksave .sph-hdr {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F172A !important;
+    border: 2px solid #0F172A !important;
+  }
+  body.skd-printing-bab #skdBabPrint.is-inksave .sph-kicker,
+  body.skd-printing-bab #skdBabPrint.is-inksave .sph-title,
+  body.skd-printing-bab #skdBabPrint.is-inksave .sph-meta {
+    color: #0F172A !important;
+  }
+  body.skd-printing-bab #skdBabPrint.is-inksave .sph-badge {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: #0F172A !important;
+  }
+  body.skd-printing-bab #skdBabPrint.is-inksave .sph-toc,
+  body.skd-printing-bab #skdBabPrint.is-inksave .sph-note,
+  body.skd-printing-bab #skdBabPrint.is-inksave .kv,
+  body.skd-printing-bab #skdBabPrint.is-inksave .card {
+    background: #FFFFFF !important;
+    background-image: none !important;
+  }
+}

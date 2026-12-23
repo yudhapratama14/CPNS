@@ -295,7 +295,7 @@
     try { return typeof window.__pdKode === "function" && !!window.__pdKode(); } catch (e) { return false; }
   }
 
-  function printLessonClean(title) {
+  function openPrintModal(title) {
     if (!isProgresPro()) {
       if (typeof window.__pdOpen === "function") {
         window.__pdOpen();
@@ -305,17 +305,70 @@
       }
       return;
     }
+    var ov = document.getElementById("skdPrOptOv");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "skdPrOptOv";
+      ov.innerHTML = '<div id="skdPrOptBox"></div>';
+      ov.addEventListener("click", function (e) { if (e.target === ov) ov.hidden = true; });
+      document.body.appendChild(ov);
+    }
+    var lid = (window.__les && window.__les.id) || "";
+    var myNote = "";
+    try {
+      var allN = JSON.parse(localStorage.getItem("skd-notes") || "{}");
+      myNote = (lid && allN && allN[lid]) ? String(allN[lid]).trim() : "";
+    } catch (e) {}
+    var nama = (lsGet("rk-nama") || "").trim();
+
+    ov.querySelector("#skdPrOptBox").innerHTML =
+      '<div class="po-hd"><div><span class="po-tag">PRO · CETAK MODUL A4</span><h3>Cetak Bab: ' + escHtml(title || "Materi") + '</h3></div><button type="button" class="po-x" id="poClose" aria-label="Tutup">×</button></div>' +
+      '<p class="po-sub">Atur tampilan PDF modul belajarmu sebelum dicetak atau disimpan sebagai PDF.</p>' +
+      '<div class="po-list">' +
+        '<label class="po-ck"><input type="checkbox" id="poToc" checked><span><b>Sertakan Daftar Isi Bab</b><small>Ringkasan urutan sub-materi di halaman pertama</small></span></label>' +
+        '<label class="po-ck"><input type="checkbox" id="poArt" checked><span><b>Sertakan Ilustrasi Stikman &amp; Coretan</b><small>Matikan jika ingin modul lebih ringkas</small></span></label>' +
+        '<label class="po-ck"><input type="checkbox" id="poNote"' + (myNote ? " checked" : "") + '><span><b>Sertakan Catatan Pribadiku</b><small>' + (myNote ? "Ada catatan tersimpan untuk bab ini ✓" : "Belum ada catatan tertulis di bab ini") + '</small></span></label>' +
+        '<label class="po-ck"><input type="checkbox" id="poInk"><span><b>Mode Hemat Tinta (Printer Rumah)</b><small>Tanpa blok warna gelap, tajam di cetak hitam-putih</small></span></label>' +
+      '</div>' +
+      '<div class="po-acts">' +
+        '<button type="button" class="po-btn" id="poCancel">Batal</button>' +
+        '<button type="button" class="po-btn pri" id="poGo">🖨 Cetak / Simpan PDF A4</button>' +
+      '</div>';
+
+    ov.hidden = false;
+    ov.querySelector("#poClose").onclick = function () { ov.hidden = true; };
+    ov.querySelector("#poCancel").onclick = function () { ov.hidden = true; };
+    ov.querySelector("#poGo").onclick = function () {
+      var opts = {
+        toc: !!ov.querySelector("#poToc").checked,
+        art: !!ov.querySelector("#poArt").checked,
+        note: !!ov.querySelector("#poNote").checked,
+        ink: !!ov.querySelector("#poInk").checked,
+        noteText: myNote,
+        nama: nama
+      };
+      ov.hidden = true;
+      executePrintBab(title, opts);
+    };
+  }
+
+  function executePrintBab(title, opts) {
+    if (!isProgresPro()) return;
     var materi = document.querySelector("#lesson .lc.materi");
     if (!materi) { window.print(); return; }
 
-    // Kloning konten materi ke wadah top-level #skdBabPrint agar 100% bebas offset sidebar 240px & bebas elemen nyasar!
     var old = document.getElementById("skdBabPrint");
     if (old) old.remove();
 
     var wrap = document.createElement("div");
     wrap.id = "skdBabPrint";
+    if (opts.ink) wrap.classList.add("is-inksave");
 
+    var kode = "";
+    try { kode = typeof window.__pdKode === "function" ? (window.__pdKode() || "") : ""; } catch (e) {}
+    var kodeMask = kode ? "•••• " + kode.slice(-4) : "PRO";
     var dt = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
     var hdr = document.createElement("div");
     hdr.className = "sph-hdr";
     hdr.innerHTML =
@@ -326,21 +379,52 @@
         '</div>' +
         '<div class="sph-badge">PRO · KEPMEN 674/2026</div>' +
       '</div>' +
-      '<div class="sph-meta">Acuan resmi Kepmen PANRB 674/2026 · Dicetak ' + escHtml(dt) + ' · yudhapratama14.github.io/CPNS</div>';
+      '<div class="sph-meta">' +
+        (opts.nama ? 'Disusun untuk <b>' + escHtml(opts.nama) + '</b> · ' : '') +
+        'Acuan resmi Kepmen PANRB 674/2026 · Dicetak ' + escHtml(dt) +
+      '</div>';
     wrap.appendChild(hdr);
 
     var bodyClone = materi.cloneNode(true);
-    // Buka semua <details> di kloning agar seluruh sub-materi tercetak lengkap
     bodyClone.querySelectorAll("details").forEach(function (d) { d.open = true; });
-    // Buang semua tombol, toolbar, simulasi interaktif, progress bar baca, & catatan duplikat
     bodyClone.querySelectorAll("button, .sim, .sx-w, .fl-ctl, .ks-bar, .hs-dots, .ks-era, .skd-ltool, .skd-tb, .skd-toc, #skdMiniBar, #skdNoteBox, #f5note, #skdPrintHdr, #skdPrintFtr, .mc-prog, .mc-bar, .rd-prog, .skd-rtime, [hidden]").forEach(function (n) {
       n.remove();
     });
+    if (!opts.art) {
+      bodyClone.querySelectorAll("svg, .tuj-art, .stk-box, .stk-stage, .anx-svg").forEach(function (n) { n.remove(); });
+    }
+
+    // Mini Daftar Isi Bab di halaman 1
+    if (opts.toc) {
+      var headings = Array.from(bodyClone.querySelectorAll("details.mc > summary, h3, h4"))
+        .map(function (el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); })
+        .filter(function (t, idx, arr) { return t.length > 2 && t.length < 95 && arr.indexOf(t) === idx; })
+        .slice(0, 12);
+      if (headings.length >= 2) {
+        var tocBox = document.createElement("div");
+        tocBox.className = "sph-toc";
+        tocBox.innerHTML =
+          '<div class="sph-toc-t">DAFTAR ISI BAB INI</div>' +
+          '<ol>' + headings.map(function (h) { return '<li>' + escHtml(h) + '</li>'; }).join("") + '</ol>';
+        wrap.appendChild(tocBox);
+      }
+    }
+
     wrap.appendChild(bodyClone);
+
+    // Sertakan Catatan Pribadiku jika dicentang & ada isinya
+    if (opts.note && opts.noteText) {
+      var nBox = document.createElement("div");
+      nBox.className = "sph-note";
+      nBox.innerHTML =
+        '<div class="sph-note-t">CATATAN PRIBADIKU · ' + escHtml(title || "") + '</div>' +
+        '<div class="sph-note-b">' + escHtml(opts.noteText).replace(/\n/g, "<br>") + '</div>';
+      wrap.appendChild(nBox);
+    }
 
     var ftr = document.createElement("div");
     ftr.className = "sph-ftr";
-    ftr.textContent = "Modul Saku CPNS PRO · yudhapratama14.github.io/CPNS — Hak guna pribadi untuk persiapan SKD CPNS 2026";
+    ftr.textContent = "Modul Saku CPNS PRO (" + kodeMask + ")" + (opts.nama ? " · Pemilik: " + opts.nama : "") + " · yudhapratama14.github.io/CPNS";
     wrap.appendChild(ftr);
 
     document.body.appendChild(wrap);
@@ -356,8 +440,12 @@
       window.removeEventListener("afterprint", cleanup);
     }
     window.addEventListener("afterprint", cleanup);
-    setTimeout(function () { window.print(); }, 80);
+    setTimeout(function () { window.print(); }, 90);
     setTimeout(cleanup, 6000);
+  }
+
+  function printLessonClean(title) {
+    openPrintModal(title);
   }
 
   function enhanceLesson() {
