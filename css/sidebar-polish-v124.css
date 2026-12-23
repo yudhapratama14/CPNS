@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Saku CPNS — Unified Sidebar Style & Keyboard Shortcut Badges (v124)
+   Menyamakan seluruh tombol sidebar (utama + Glosarium + Tampilan + Hemat CPU)
+   agar konsisten ukuran, sudut, spasi, hover, active, collapsed rail, & dark mode.
+   ========================================================================== */
+@media screen and (min-width: 900px) {
+  #app #nav .nav-btn,
+  #app #nav #skdSetBtn,
+  #app #nav #skdEcoBtn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 0 12px !important;
+    margin: 2px 0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    color: #334155 !important;
+    font-family: inherit !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease !important;
+  }
+  #app #nav .nav-btn:hover,
+  #app #nav #skdSetBtn:hover,
+  #app #nav #skdEcoBtn:hover {
+    background: rgba(16, 44, 82, 0.06) !important;
+    color: #102C52 !important;
+  }
+  #app #nav .nav-btn.is-active {
+    background: #102C52 !important;
+    color: #FFFFFF !important;
+  }
+  #app #nav #skdEcoBtn[aria-pressed="true"] {
+    background: rgba(13, 148, 136, 0.12) !important;
+    border-color: rgba(13, 148, 136, 0.28) !important;
+    color: #0F766E !important;
+  }
+  #app #nav .nav-btn svg {
+    flex: none;
+    width: 19px;
+    height: 19px;
+  }
+
+  /* Badge <kbd> shortcut rapi di kanan item sidebar */
+  #app #nav .skd-kbd {
+    margin-left: auto !important;
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+    border: 1px solid rgba(16, 44, 82, 0.14) !important;
+    background: rgba(16, 44, 82, 0.04) !important;
+    color: #64748B !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.02em;
+    flex: none;
+  }
+  #app #nav .nav-btn.is-active .skd-kbd {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: #FDE68A !important;
+  }
+
+  /* Saat sidebar di-collapse (72px rail), sembunyikan teks & <kbd> */
+  html body.nav-collapsed #app #nav .skd-kbd {
+    display: none !important;
+  }
+  html body.nav-collapsed #app #nav #skdSetBtn,
+  html body.nav-collapsed #app #nav #skdEcoBtn {
+    justify-content: center !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+  }
+  html body.nav-collapsed #app #nav #skdSetBtn span:first-child {
+    font-size: 16px !important;
+  }
+
+  /* Dark mode kalem */
+  html[data-theme=dark] #app #nav .nav-btn,
+  html[data-theme=dark] #app #nav #skdSetBtn,
+  html[data-theme=dark] #app #nav #skdEcoBtn {
+    color: #B8C4D4 !important;
+  }
+  html[data-theme=dark] #app #nav .nav-btn:hover,
+  html[data-theme=dark] #app #nav #skdSetBtn:hover,
+  html[data-theme=dark] #app #nav #skdEcoBtn:hover {
+    background: rgba(220, 227, 236, 0.07) !important;
+    color: #DCE3EC !important;
+  }
+  html[data-theme=dark] #app #nav .nav-btn.is-active {
+    background: rgba(201, 162, 85, 0.18) !important;
+    color: #E2C583 !important;
+  }
+  html[data-theme=dark] #app #nav .skd-kbd {
+    background: rgba(220, 227, 236, 0.06) !important;
+    border-color: rgba(220, 227, 236, 0.14) !important;
+    color: #8E9EB3 !important;
+  }
+}
+@media screen and (max-width: 899px) {
+  #app #nav .skd-kbd { display: none !important; }
+}
