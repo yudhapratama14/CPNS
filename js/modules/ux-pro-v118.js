@@ -159,11 +159,36 @@
       '</div>';
   }
 
-  /* ---- 4. Pastikan Diagram Radar Peta Kelemahan (#pgRadar) SELALU tampil ---- */
+  /* ---- 4. Pastikan Diagram Radar Peta Kelemahan (#pgRadar) SELALU tampil & mudah dijangkau ---- */
   function ensureRadarMounted() {
     var slot = document.getElementById("pgRadar");
     if (slot && !slot.querySelector(".rdr-card") && typeof window.__rdrMount === "function") {
       try { window.__rdrMount(); } catch (e) {}
+    }
+    var head = document.querySelector("#view-progres .pg-head");
+    if (head && !head.querySelector("#skdJumpRadar")) {
+      var hasPro = false;
+      try { hasPro = typeof window.__pdKode === "function" && !!window.__pdKode(); } catch (e) {}
+      if (hasPro) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.id = "skdJumpRadar";
+        b.className = "pgx-btn pri";
+        b.style.marginTop = "8px";
+        b.textContent = "🕸️ Lihat Diagram Peta Kelemahan";
+        b.onclick = function () {
+          var petaTab = document.querySelector('#bpPanel .pg-tab[data-pgtab="peta"]');
+          if (petaTab && !petaTab.classList.contains("is-on")) petaTab.click();
+          setTimeout(function () {
+            var r = document.getElementById("pgRadar");
+            if (r && !r.querySelector(".rdr-card") && typeof window.__rdrMount === "function") {
+              try { window.__rdrMount(); } catch (e) {}
+            }
+            if (r) r.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 120);
+        };
+        head.appendChild(b);
+      }
     }
   }
 

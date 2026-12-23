@@ -210,16 +210,19 @@ html[data-theme=dark] .skd-bundle-box b { color: #FDE68A; }
   min-height: 48px !important;
   height: auto !important;
 }
-/* Pastikan diagram radar Peta Kelemahan selalu penuh & rata tengah */
+/* Pastikan diagram radar Peta Kelemahan selalu penuh, jelas, & rata tengah */
 #view-progres #pgRadar,
 #view-progres #pgRadar .rdr-card {
   display: block !important;
   width: 100% !important;
-  margin-bottom: 14px !important;
+  margin: 12px 0 16px !important;
+  border: 1.5px solid rgba(13, 148, 136, 0.28) !important;
+  border-radius: 20px !important;
 }
 #view-progres #pgRadar svg {
   display: block !important;
   margin: 0 auto !important;
-  max-width: 100% !important;
+  max-width: 420px !important;
+  width: 100% !important;
   height: auto !important;
 }
