@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Saku CPNS — Extras v2 (#37 Mini Scratchpad, #32 SM-2, #94 1v1 Battle Link)
+   ========================================================================== */
+/* #37: Tombol Pena Coret-Coretan Mengambang & Modal Canvas */
+#skdPadBtn {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(16, 44, 82, 0.16);
+  background: #FFFFFF;
+  color: #102C52;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(16, 44, 82, 0.2);
+  cursor: pointer;
+}
+#skdPadBtn[hidden] { display: none !important; }
+#skdPadBtn:hover { background: #FFFBEB; border-color: #F59E0B; }
+html[data-theme=dark] #skdPadBtn { background: #162036; color: #F8FAFC; border-color: rgba(148, 163, 184, 0.25); }
+
+#skdPadOv {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+#skdPadOv[hidden] { display: none !important; }
+#skdPadWrap {
+  width: min(760px, 100%);
+  height: min(520px, 78vh);
+  background: #FFFDF7;
+  border-radius: 18px;
+  border: 2px solid #102C52;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#skdPadBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 12.5px;
+}
+#skdPadBar .sp-g { display: flex; align-items: center; gap: 6px; }
+#skdPadBar button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#skdPadBar button.sp-col { width: 22px; height: 22px; padding: 0; border-radius: 50%; }
+#skdPadBar button.sp-col.on { outline: 2.5px solid #FBBF24; outline-offset: 2px; }
+#skdPadCvs {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  background-image: radial-gradient(rgba(16, 44, 82, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* #94: Modal Mode Tantang Teman (1v1 Battle) */
+#skdBatOv {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  background: rgba(10, 20, 38, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+#skdBatOv[hidden] { display: none !important; }
+#skdBatBox {
+  width: min(640px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: #111827;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+html[data-theme=dark] #skdBatBox { background: #131C2E; color: #F1F5F9; }
+.bat-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.bat-q { font-size: 14.5px; line-height: 1.55; margin: 8px 0 12px; }
+.bat-opts { display: grid; gap: 7px; }
+.bat-opts button {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(16, 44, 82, 0.14);
+  background: transparent;
+  color: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.bat-opts button:hover { border-color: #102C52; }
+.bat-opts button.ok { background: #DCFCE7; border-color: #16A34A; color: #166534; font-weight: 700; }
+.bat-opts button.bad { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+
+/* #32: SM-2 review modal/box */
+.sm2-qbox {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(16, 44, 82, 0.04);
+  font-size: 13px;
+}
+html[data-theme=dark] .sm2-qbox { background: rgba(255, 255, 255, 0.05); }
