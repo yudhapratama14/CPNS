@@ -542,14 +542,53 @@
       hiddenAt = 0;
     }
   });
+  /* ---- Modal Konfirmasi Keluar Belajar + Guard beforeunload (tutup/reload tab) ---- */
+  function isInStudy() {
+    var vb = document.getElementById("view-belajar");
+    var ls = document.getElementById("lesson");
+    return !!(vb && !vb.hidden && ls && !ls.hidden);
+  }
+  function showStayModal(onLeave) {
+    var ov = document.getElementById("skdStayOv");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "skdStayOv";
+      ov.innerHTML = '<div id="skdStayBox"></div>';
+      document.body.appendChild(ov);
+    }
+    var msg = pickNudge();
+    ov.querySelector("#skdStayBox").innerHTML =
+      '<div class="ss-em">👀</div>' +
+      '<h3>Tunggu dulu, ' + escHtml(userNick()) + '!</h3>' +
+      '<p>' + escHtml(msg) + '</p>' +
+      '<div class="ss-acts">' +
+      '<button type="button" class="ss-stay" id="ssStay">🔥 Gas Lanjut Belajar</button>' +
+      '<button type="button" class="ss-go" id="ssLeave">Ya udah, keluar dulu</button>' +
+      '</div>';
+    ov.hidden = false;
+    ov.querySelector("#ssStay").onclick = function () { ov.hidden = true; };
+    ov.querySelector("#ssLeave").onclick = function () { ov.hidden = true; onLeave && onLeave(); };
+  }
+  window.addEventListener("beforeunload", function (e) {
+    if (isTryoutActive() || !isInStudy()) return;
+    e.preventDefault();
+    e.returnValue = "";
+  });
+
+  var allowHomeOnce = false;
   document.addEventListener("click", function (e) {
     var b = e.target.closest('.nav-btn[data-view="home"]');
     if (!b) return;
-    var inStudy = !document.getElementById("view-belajar").hidden || !document.getElementById("view-tryout").hidden;
-    if (inStudy && !isTryoutActive()) {
-      setTimeout(function () { fireNudge(pickNudge(), false); }, 250);
+    if (allowHomeOnce) { allowHomeOnce = false; return; }
+    if (isInStudy() && !isTryoutActive()) {
+      e.preventDefault();
+      e.stopPropagation();
+      showStayModal(function () {
+        allowHomeOnce = true;
+        b.click();
+      });
     }
-  });
+  }, true);
 
   function init() {
     updateOnlineBar();
