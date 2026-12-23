@@ -306,9 +306,51 @@
 <script src="js/modules/maskot-and-twk-core.js?v=23"></script><script src="js/data/tkp16-hots.js"></script>
 
 <script src="js/modules/figural-and-fixes.js"></script><script src="js/data/deret2.js"></script>
-<script src="js/data/arena-soal.js"></script>
-<script src="js/data/paket-19-20.js?v=38"></script>
-<script src="js/core/arena.js?v=32"></script>
+<script>
+/* Lazy-load bundle Arena Tryout (1.9 MB) agar Beranda & Belajar terbuka jauh lebih cepat */
+(function(){
+  var loaded=false, loading=false, cbs=[];
+  var FILES=["js/data/arena-soal.js","js/data/paket-19-20.js?v=38","js/core/arena.js?v=32"];
+  window.__skdLoadArena=function(cb){
+    if(loaded){cb&&cb();return;}
+    if(cb)cbs.push(cb);
+    if(loading)return;
+    loading=true;
+    var i=0;
+    function next(){
+      if(i>=FILES.length){
+        loaded=true; loading=false;
+        window.dispatchEvent(new Event("skd-arena-ready"));
+        var q=cbs.slice(); cbs=[];
+        q.forEach(function(fn){try{fn();}catch(e){}});
+        return;
+      }
+      var s=document.createElement("script");
+      s.src=FILES[i++];
+      s.async=false;
+      s.onload=next;
+      s.onerror=next;
+      document.body.appendChild(s);
+    }
+    next();
+  };
+  document.addEventListener("pointerdown",function(e){
+    if(e.target&&e.target.closest('[data-view="tryout"]'))window.__skdLoadArena();
+  },{passive:true});
+  document.addEventListener("click",function(e){
+    if(e.target&&e.target.closest('[data-view="tryout"]'))window.__skdLoadArena();
+  },true);
+  if(/[?&]battle=\d+/.test(location.search)||location.hash==="#tryout"){
+    window.__skdLoadArena();
+  }else{
+    window.addEventListener("load",function(){
+      var go=function(){window.__skdLoadArena();};
+      if(typeof requestIdleCallback==="function")requestIdleCallback(go,{timeout:3000});
+      else setTimeout(go,2000);
+    },{once:true});
+  }
+})();
+</script>
 
 <script src="js/modules/tkp-extra-and-wrongbook.js"></script><script src="js/data/outline.js"></script>
 
