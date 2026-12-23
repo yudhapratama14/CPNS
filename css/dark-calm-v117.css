@@ -1,0 +1,265 @@
+/* ==========================================================================
+   Saku CPNS — Calm Dark Mode (Anti-Neon) + v117 Components
+   Palet mata nyaman: Slate Charcoal (#0F141C / #161E2A), teks lembut (#DCE3EC),
+   emas hangat redup (#D4A853), teal kalem (#64A89F), nol glow/neon menyilaukan.
+   ========================================================================== */
+html[data-theme=dark],
+html[data-theme=dark] body,
+html[data-theme=dark] #main {
+  background: #0F141C !important;
+  color: #DCE3EC !important;
+}
+html[data-theme=dark] #nav,
+html[data-theme=dark] .card,
+html[data-theme=dark] .pgx-card,
+html[data-theme=dark] #ar .ar-rev,
+html[data-theme=dark] #ar .ar-revcard,
+html[data-theme=dark] #ar .coret,
+html[data-theme=dark] #view-tryout #arTg.atg,
+html[data-theme=dark] #view-tryout details.ar-hist,
+html[data-theme=dark] .skd-ar-tools,
+html[data-theme=dark] #skdCmpBox,
+html[data-theme=dark] .sg-box,
+html[data-theme=dark] .sg-r.sg-g,
+html[data-theme=dark] .sg-fc,
+html[data-theme=dark] #skdBatBox,
+html[data-theme=dark] #skdStayBox,
+html[data-theme=dark] #skdEndBox,
+html[data-theme=dark] #skdSetBox {
+  background: #161E2A !important;
+  background-image: none !important;
+  border-color: rgba(220, 227, 236, 0.1) !important;
+  color: #DCE3EC !important;
+  box-shadow: 0 6px 18px -12px rgba(0, 0, 0, 0.5) !important;
+}
+/* Redam semua kuning/amber neon -> emas hangat kalem */
+html[data-theme=dark] h1,
+html[data-theme=dark] h2,
+html[data-theme=dark] h3,
+html[data-theme=dark] #ar .coret .tt,
+html[data-theme=dark] .skd-greet-pill,
+html[data-theme=dark] .skd-read-time,
+html[data-theme=dark] .sg-ltr,
+html[data-theme=dark] #skdStayBox h3,
+html[data-theme=dark] #skdEndBox h3,
+html[data-theme=dark] .sset-hd h3,
+html[data-theme=dark] .bat-cd strong,
+html[data-theme=dark] #view-tryout details.ar-hist > summary b {
+  color: #E2C583 !important;
+  text-shadow: none !important;
+}
+/* Redam tombol aktif neon oranye -> slate-emas lembut */
+html[data-theme=dark] .skd-ar-tools button.is-on,
+html[data-theme=dark] #ar .skd-rev-flt button.is-on,
+html[data-theme=dark] .sg-seg button.on,
+html[data-theme=dark] .sg-chips button.on,
+html[data-theme=dark] .skd-rk-tabs button.is-on {
+  background: #C9A255 !important;
+  border-color: #C9A255 !important;
+  color: #10161F !important;
+  box-shadow: none !important;
+}
+/* Redam kotak kuning/hijau/merah terang di dalam kartu materi & pembahasan */
+html[data-theme=dark] #ar .coret .ok,
+html[data-theme=dark] #lesson .coret .ok {
+  background: rgba(82, 165, 130, 0.18) !important;
+  color: #9BD4BA !important;
+}
+html[data-theme=dark] #ar .coret .nt,
+html[data-theme=dark] #ar .coret .vr,
+html[data-theme=dark] #lesson .coret .nt,
+html[data-theme=dark] #lesson .coret .vr {
+  background: rgba(201, 162, 85, 0.12) !important;
+  border-left-color: #B8934A !important;
+  color: #DEC899 !important;
+}
+html[data-theme=dark] .mc-cx > div:nth-child(2),
+html[data-theme=dark] .twk-up-card > div:nth-child(2),
+html[data-theme=dark] .int-peta-stik {
+  background: #DCE3EC !important;
+  filter: brightness(0.9) contrast(0.96);
+}
+html[data-theme=dark] .skd-greet-pill,
+html[data-theme=dark] .skd-notif-ask,
+html[data-theme=dark] .skd-resume-card {
+  background: #1B2535 !important;
+  background-image: none !important;
+  border-color: rgba(201, 162, 85, 0.28) !important;
+  box-shadow: none !important;
+}
+html[data-theme=dark] .skd-res-go,
+html[data-theme=dark] .sg-gt .sg-kk {
+  background: #C9A255 !important;
+  color: #10161F !important;
+}
+html[data-theme=dark] .sg-gt {
+  background: #1B2535 !important;
+  box-shadow: none !important;
+}
+html[data-theme=dark] * {
+  text-shadow: none !important;
+}
+/* Matikan backdrop-filter tersisa di overlay umum agar ringan di GPU */
+html body .sg-ov,
+html body #skdPadOv,
+html body #skdBatOv,
+html body #skdStayOv,
+html body #skdEndOv,
+html body #skdSetOv,
+html body #skdZoomOv,
+html body .kp-ov,
+html body .modal {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ---- v117 Components ---- */
+/* Dashboard Hasil Tryout Bento 4 Kartu */
+#skdResBento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 14px;
+}
+@media (max-width: 680px) {
+  #skdResBento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.srb-card {
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 82, 0.1);
+  border-top: 4px solid #102C52;
+  box-shadow: 0 6px 18px -12px rgba(16, 44, 82, 0.18);
+}
+.srb-card.twk { border-top-color: #0D9488; }
+.srb-card.tiu { border-top-color: #D97706; }
+.srb-card.tkp { border-top-color: #6366F1; }
+html[data-theme=dark] .srb-card {
+  background: #161E2A;
+  border-color: rgba(220, 227, 236, 0.1);
+  box-shadow: none;
+}
+.srb-card small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: #64748B; text-transform: uppercase; }
+.srb-card strong { display: block; font-size: 24px; font-weight: 900; color: #102C52; font-variant-numeric: tabular-nums; line-height: 1.2; margin: 2px 0; }
+html[data-theme=dark] .srb-card strong { color: #DCE3EC; }
+.srb-diff { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.srb-diff.ok { background: #DCFCE7; color: #166534; }
+.srb-diff.no { background: #FEE2E2; color: #991B1B; }
+html[data-theme=dark] .srb-diff.ok { background: rgba(82, 165, 130, 0.2); color: #9BD4BA; }
+html[data-theme=dark] .srb-diff.no { background: rgba(209, 107, 107, 0.2); color: #E5A0A0; }
+
+/* Tombol Lompat ke Soal Salah & Bookmark ⭐ */
+.skd-jump-bad {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #DC2626;
+  background: #FEF2F2;
+  color: #B91C1C;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html[data-theme=dark] .skd-jump-bad {
+  background: rgba(209, 107, 107, 0.16);
+  border-color: rgba(209, 107, 107, 0.45);
+  color: #E5A0A0;
+}
+.skd-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.16);
+  background: transparent;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.skd-fav-btn.on {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #92400E;
+}
+
+/* Preview Contoh PDF Pembahasan */
+.skd-pdf-prev-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.2);
+  background: #FFFFFF;
+  color: #102C52;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+html[data-theme=dark] .skd-pdf-prev-btn {
+  background: #1B2535;
+  border-color: rgba(220, 227, 236, 0.18);
+  color: #DCE3EC;
+}
+#skdPdfPrevOv {
+  position: fixed;
+  inset: 0;
+  z-index: 10090;
+  background: rgba(10, 18, 30, 0.78);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+#skdPdfPrevOv[hidden] { display: none !important; }
+#skdPdfPrevBox {
+  width: min(520px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #111827;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.spp-sheet {
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 10px 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #FFFFFF;
+}
+.spp-sheet table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 11.5px; }
+.spp-sheet th, .spp-sheet td { border: 1px solid #CBD5E1; padding: 4px 6px; text-align: left; }
+
+/* FAQ Super Ringkas */
+#skdFaqCard details {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(16, 44, 82, 0.08);
+  font-size: 12.8px;
+}
+#skdFaqCard details:last-child { border-bottom: 0; }
+#skdFaqCard summary { cursor: pointer; font-weight: 700; color: #102C52; }
+html[data-theme=dark] #skdFaqCard summary { color: #E2C583; }
+#skdFaqCard p { margin: 5px 0 2px; line-height: 1.5; opacity: 0.88; }
+
+/* Tombol Mini TO (30 Soal) di toolbar Arena */
+#skdMiniToBtn {
+  background: #F0FDFA !important;
+  border-color: #0D9488 !important;
+  color: #0F766E !important;
+  font-weight: 800 !important;
+}
+html[data-theme=dark] #skdMiniToBtn {
+  background: rgba(100, 168, 159, 0.16) !important;
+  border-color: rgba(100, 168, 159, 0.45) !important;
+  color: #9BD4BA !important;
+}
