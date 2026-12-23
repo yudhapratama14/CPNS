@@ -13,7 +13,7 @@
   html,
   html body,
   html body #app {
-    --sidebar-w: 212px !important;
+    --sidebar-w: 212px;
     background: #FFFFFF !important;
     background-color: #FFFFFF !important;
     background-image: none !important;
@@ -23,9 +23,15 @@
   html[data-theme=dark],
   html[data-theme=dark] body,
   html[data-theme=dark] body #app {
-    --sidebar-w: 212px !important;
+    --sidebar-w: 212px;
     background: #0A101D !important;
     background-color: #0A101D !important;
+  }
+  html body.nav-collapsed,
+  html body.nav-collapsed #app,
+  html:has(body.nav-collapsed) {
+    --sidebar-w: 72px !important;
+    --dk-w: 1280px !important;
   }
 
   html body:not(.ex-focus) #main {
@@ -142,9 +148,12 @@
   html body #navToggle svg { width: 14px !important; height: 14px !important; }
   html body #navToggle:focus:not(:focus-visible) { outline: none !important; }
 
-  /* ---------- 5. Mode Ciut (Rail 72px Bersih & Tidak Gepeng) ---------- */
-  html body.nav-collapsed #nav {
+  /* ---------- 5. Mode Ciut (Rail 72px Bersih & #main Benar-benar Melebar) ---------- */
+  html body.nav-collapsed #nav,
+  html body.nav-collapsed #app #nav {
     width: 72px !important;
+    min-width: 72px !important;
+    max-width: 72px !important;
     padding: 18px 0 14px !important;
     align-items: center !important;
   }
@@ -152,10 +161,12 @@
     width: 100% !important;
     justify-content: center !important;
     padding: 0 0 14px !important;
+    margin: 0 !important;
   }
   html body.nav-collapsed #nav .nav-list {
     width: 100% !important;
     align-items: center !important;
+    padding: 4px 0 0 !important;
   }
   html body.nav-collapsed #nav .nav-list > li {
     width: 100% !important;
@@ -182,11 +193,17 @@
   }
   html body.nav-collapsed #nav li .nav-btn.is-active::after,
   html body.nav-collapsed #nav li .nav-btn[data-view="tryout"].is-active::after {
-    left: -12px !important;
+    display: none !important;
   }
-  html body.nav-collapsed #navToggle {
+  html body.nav-collapsed #navToggle,
+  html body.nav-collapsed #app #navToggle {
     left: 58px !important;
     top: 28px !important;
+  }
+  html body.nav-collapsed:not(.ex-focus) #main {
+    margin: 14px 14px 14px 72px !important;
+    width: calc(100vw - 86px) !important;
+    max-width: none !important;
   }
 }
 
