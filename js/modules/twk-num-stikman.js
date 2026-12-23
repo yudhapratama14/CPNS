@@ -189,3 +189,68 @@
 
   } catch (e) { try { console.error("twk-num-stikman", e); } catch (_) {} }
 })();
+
+/* ---- Coret-coretan Stikman khusus "Dasar hukum identitas dan keberagaman" (nas) ---- */
+(function () {
+  "use strict";
+  try {
+    if (typeof MATERI === "undefined" || typeof MATERI.nas !== "string") return;
+    if (MATERI.nas.indexOf("nas-hukum-stik") >= 0) return;
+    var anchor = "<h4>Dasar hukum identitas dan keberagaman</h4>";
+    var idx = MATERI.nas.indexOf(anchor);
+    if (idx < 0) return;
+
+    var card =
+      '<div id="nas-hukum-stik" style="background:#FFFDF5;border:1.5px solid #F2D9A0;border-radius:18px;padding:14px 16px;margin:10px 0 14px;color:#111827">' +
+      '<div style="font-family:Caveat,\'Coret\',cursive;font-size:21px;font-weight:700;color:#0F8A5F;margin-bottom:8px;border-bottom:2px solid #EF4444;display:inline-block">Peta Stikman: Pasal = Objeknya (UU 24/2009)</div>' +
+      '<svg viewBox="0 0 360 218" width="360" height="218" style="display:block;margin:4px auto;max-width:100%;height:auto" role="img" aria-label="Coretan stikman Pasal 35, 36, 36A, 36B, 32, 18B ayat 2, dan 28I ayat 3">' +
+      /* Baris 1: 4 Identitas Negara */
+      '<rect x="4" y="4" width="82" height="96" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>' +
+      '<g class="stk-bob"><circle cx="28" cy="24" r="6.5" fill="#fff" stroke="#111827" stroke-width="2"/><path d="M28 31v16M28 37l12-4M28 47l-6 12M28 47l6 12" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/></g>' +
+      '<line x1="42" y1="16" x2="42" y2="56" stroke="#111827" stroke-width="2"/>' +
+      '<g class="stk-wave"><rect x="42" y="16" width="32" height="9" fill="#DC2626"/><rect x="42" y="25" width="32" height="9" fill="#fff" stroke="#111827" stroke-width="1"/></g>' +
+      '<text x="45" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991B1B">Pasal 35</text>' +
+      '<text x="45" y="91" text-anchor="middle" font-size="10" fill="#334155">Bendera RI</text>' +
+
+      '<rect x="94" y="4" width="82" height="96" rx="10" fill="#EFF6FF" stroke="#102C52" stroke-width="1.5"/>' +
+      '<g class="stk-bob"><circle cx="116" cy="30" r="6.5" fill="#fff" stroke="#111827" stroke-width="2"/><path d="M116 37v14M116 42l10-4M116 51l-5 10M116 51l5 10" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/></g>' +
+      '<g class="stk-pop"><rect x="128" y="14" width="42" height="22" rx="6" fill="#fff" stroke="#102C52" stroke-width="1.4"/><text x="149" y="28" text-anchor="middle" font-size="9" font-weight="800" fill="#102C52">B. INDO</text></g>' +
+      '<text x="135" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#102C52">Pasal 36</text>' +
+      '<text x="135" y="91" text-anchor="middle" font-size="10" fill="#334155">Bahasa Negara</text>' +
+
+      '<rect x="184" y="4" width="82" height="96" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>' +
+      '<g class="stk-pop"><path d="M225 14 L244 21 V38 C244 49 235 56 225 60 C215 56 206 49 206 38 V21 Z" fill="#FDE68A" stroke="#B45309" stroke-width="1.8"/><text x="225" y="41" text-anchor="middle" font-size="14" fill="#92400E">★</text></g>' +
+      '<text x="225" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">Pasal 36A</text>' +
+      '<text x="225" y="91" text-anchor="middle" font-size="10" fill="#334155">Garuda &amp; BTI</text>' +
+
+      '<rect x="274" y="4" width="82" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>' +
+      '<g class="stk-wave"><circle cx="298" cy="30" r="6.5" fill="#fff" stroke="#111827" stroke-width="2"/><path d="M298 37v14M298 42l12-6M298 51l-5 10M298 51l5 10" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/></g>' +
+      '<text x="330" y="34" text-anchor="middle" font-size="22" font-weight="800" fill="#059669" class="stk-pop">♫</text>' +
+      '<text x="315" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065F46">Pasal 36B</text>' +
+      '<text x="315" y="91" text-anchor="middle" font-size="10" fill="#334155">Indonesia Raya</text>' +
+
+      /* Strip UU 24/2009 */
+      '<rect x="4" y="106" width="352" height="22" rx="8" fill="#102C52"/>' +
+      '<text x="180" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FDE68A">Keempatnya diatur lanjut di UU 24/2009 (Bendera, Bahasa, Lambang, Lagu)</text>' +
+
+      /* Baris 2: 3 Pilar Keberagaman & Budaya */
+      '<rect x="4" y="136" width="112" height="78" rx="10" fill="#EFF6FF" stroke="#102C52" stroke-width="1.4"/>' +
+      '<text x="60" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#102C52">Pasal 32</text>' +
+      '<text x="60" y="178" text-anchor="middle" font-size="10.5" fill="#334155">Kebudayaan &amp;</text>' +
+      '<text x="60" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#102C52">Bahasa Daerah</text>' +
+
+      '<rect x="124" y="136" width="112" height="78" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>' +
+      '<text x="180" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">Pasal 18B (2)</text>' +
+      '<text x="180" y="178" text-anchor="middle" font-size="10.5" fill="#334155">Masyarakat</text>' +
+      '<text x="180" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">Hukum Adat</text>' +
+
+      '<rect x="244" y="136" width="112" height="78" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>' +
+      '<text x="300" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">Pasal 28I (3)</text>' +
+      '<text x="300" y="178" text-anchor="middle" font-size="10.5" fill="#334155">Identitas Budaya</text>' +
+      '<text x="300" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">&amp; Hak Tradisional</text>' +
+      '</svg></div>';
+
+    var pos = idx + anchor.length;
+    MATERI.nas = MATERI.nas.slice(0, pos) + card + MATERI.nas.slice(pos);
+  } catch (e) { try { console.error("nas-hukum-stik", e); } catch (_) {} }
+})();
