@@ -36,13 +36,13 @@
     /* 1. PELAYANAN PUBLIK (pel) */
     var svgPel =
       '<svg viewBox="0 0 110 92" width="104" height="86" aria-hidden="true">' +
-      '<circle cx="28" cy="20" r="10" fill="#fff" stroke="#111827" stroke-width="2.6"/>' +
-      '<path d="M24 19h1M31 19h1M24 23q4 3 8 0" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>' +
+      '<g class="stk-wave"><circle cx="28" cy="20" r="10" fill="#fff" stroke="#111827" stroke-width="2.6"/>' +
+      '<path d="M24 19h1M31 19h1M24 23q4 3 8 0" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/></g>' +
       '<path d="M28 30v26M28 38l24 4M28 38l-12 10M28 56l-10 24M28 56l10 24" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>' +
-      '<rect x="52" y="34" width="22" height="15" rx="3" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>' +
-      '<path d="M58 41l3 3 6-6" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<circle cx="88" cy="24" r="9" fill="#FEF3C7" stroke="#111827" stroke-width="2.4"/>' +
-      '<path d="M88 33v23M88 41l-12 2M88 56l-8 22M88 56l8 22" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<g class="stk-pop"><rect x="52" y="34" width="22" height="15" rx="3" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>' +
+      '<path d="M58 41l3 3 6-6" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round"/></g>' +
+      '<g class="stk-bob"><circle cx="88" cy="24" r="9" fill="#FEF3C7" stroke="#111827" stroke-width="2.4"/>' +
+      '<path d="M88 33v23M88 41l-12 2M88 56l-8 22M88 56l8 22" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/></g>' +
       '</svg>';
     add("pel", "Kompas Skor 5 vs 4 Pelayanan Publik (Kepmen 674/2026)",
       tkpCard("Pelayanan Publik = Solutif dan Inklusif",
@@ -55,12 +55,12 @@
     /* 2. JEJARING KERJA (jej) */
     var svgJej =
       '<svg viewBox="0 0 110 92" width="104" height="86" aria-hidden="true">' +
-      '<circle cx="24" cy="22" r="9" fill="#fff" stroke="#111827" stroke-width="2.5"/>' +
-      '<path d="M24 31v24M24 39l26 4M24 55l-8 22M24 55l8 22" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<circle cx="86" cy="22" r="9" fill="#fff" stroke="#111827" stroke-width="2.5"/>' +
-      '<path d="M86 31v24M86 39l-26 4M86 55l-8 22M86 55l8 22" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>' +
-      '<circle cx="55" cy="43" r="9" fill="#DBEAFE" stroke="#102C52" stroke-width="2"/>' +
-      '<path d="M51 43h8M55 39v8" stroke="#102C52" stroke-width="2" stroke-linecap="round"/>' +
+      '<g class="stk-bob"><circle cx="24" cy="22" r="9" fill="#fff" stroke="#111827" stroke-width="2.5"/>' +
+      '<path d="M24 31v24M24 39l26 4M24 55l-8 22M24 55l8 22" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/></g>' +
+      '<g class="stk-wave"><circle cx="86" cy="22" r="9" fill="#fff" stroke="#111827" stroke-width="2.5"/>' +
+      '<path d="M86 31v24M86 39l-26 4M86 55l-8 22M86 55l8 22" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/></g>' +
+      '<g class="stk-pop"><circle cx="55" cy="43" r="9" fill="#DBEAFE" stroke="#102C52" stroke-width="2"/>' +
+      '<path d="M51 43h8M55 39v8" stroke="#102C52" stroke-width="2" stroke-linecap="round"/></g>' +
       '</svg>';
     add("jej", "Kompas Skor 5 vs 4 Jejaring Kerja (Kepmen 674/2026)",
       tkpCard("Jejaring Kerja = Kolaborasi Aktif Lintas Tim",
@@ -73,11 +73,11 @@
     /* 3. SOSIAL BUDAYA (sos) */
     var svgSos =
       '<svg viewBox="0 0 110 92" width="104" height="86" aria-hidden="true">' +
-      '<circle cx="55" cy="46" r="32" fill="#EFF6FF" stroke="#102C52" stroke-width="1.8" stroke-dasharray="4 3"/>' +
-      '<circle cx="34" cy="34" r="8" fill="#FEF3C7" stroke="#111827" stroke-width="2.2"/>' +
-      '<path d="M34 42v18M26 48l16 0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>' +
-      '<circle cx="76" cy="34" r="8" fill="#DCFCE7" stroke="#111827" stroke-width="2.2"/>' +
-      '<path d="M76 42v18M68 48l16 0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle class="stk-spin" cx="55" cy="46" r="32" fill="#EFF6FF" stroke="#102C52" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+      '<g class="stk-bob"><circle cx="34" cy="34" r="8" fill="#FEF3C7" stroke="#111827" stroke-width="2.2"/>' +
+      '<path d="M34 42v18M26 48l16 0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/></g>' +
+      '<g class="stk-wave"><circle cx="76" cy="34" r="8" fill="#DCFCE7" stroke="#111827" stroke-width="2.2"/>' +
+      '<path d="M76 42v18M68 48l16 0" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/></g>' +
       '<path d="M44 50q11 8 22 0" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>' +
       '</svg>';
     add("sos", "Kompas Skor 5 vs 4 Sosial Budaya (Kepmen 674/2026)",
@@ -91,11 +91,11 @@
     /* 4. TEKNOLOGI INFORMASI DAN KOMUNIKASI (tik) */
     var svgTik =
       '<svg viewBox="0 0 110 92" width="104" height="86" aria-hidden="true">' +
-      '<circle cx="28" cy="22" r="9" fill="#fff" stroke="#111827" stroke-width="2.5"/>' +
-      '<path d="M28 31v25M28 40l24 2M28 56l-9 22M28 56l9 22" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<g class="stk-wave"><circle cx="28" cy="22" r="9" fill="#fff" stroke="#111827" stroke-width="2.5"/>' +
+      '<path d="M28 31v25M28 40l24 2M28 56l-9 22M28 56l9 22" fill="none" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/></g>' +
       '<rect x="52" y="24" width="46" height="32" rx="5" fill="#102C52"/>' +
       '<rect x="56" y="28" width="38" height="22" rx="2" fill="#E0F2FE"/>' +
-      '<path d="M63 39l6 5 12-10" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path class="stk-pop" d="M63 39l6 5 12-10" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>' +
       '<path d="M46 60h58" stroke="#111827" stroke-width="3" stroke-linecap="round"/>' +
       '</svg>';
     add("tik", "Kompas Skor 5 vs 4 TIK dan Keamanan Digital (Kepmen 674/2026)",
@@ -109,11 +109,11 @@
     /* 5. PROFESIONALISME (prof) */
     var svgProf =
       '<svg viewBox="0 0 110 92" width="104" height="86" aria-hidden="true">' +
-      '<circle cx="30" cy="20" r="10" fill="#fff" stroke="#111827" stroke-width="2.6"/>' +
-      '<path d="M30 30v26M30 39l24-5M30 39l-12 10M30 56l-9 24M30 56l9 24" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<g class="stk-bob"><circle cx="30" cy="20" r="10" fill="#fff" stroke="#111827" stroke-width="2.6"/>' +
+      '<path d="M30 30v26M30 39l24-5M30 39l-12 10M30 56l-9 24M30 56l9 24" fill="none" stroke="#111827" stroke-width="2.8" stroke-linecap="round"/></g>' +
       '<rect x="56" y="18" width="36" height="44" rx="5" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
       '<path d="M64 30h20M64 40h20M64 50h12" stroke="#102C52" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<circle cx="88" cy="58" r="10" fill="#059669"/><path d="M84 58l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<g class="stk-pop"><circle cx="88" cy="58" r="10" fill="#059669"/><path d="M84 58l3 3 6-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>' +
       '</svg>';
     add("prof", "Kompas Skor 5 vs 4 Profesionalisme (Kepmen 674/2026)",
       tkpCard("Profesionalisme = Tuntas, Objektif, dan Berintegritas",
@@ -126,9 +126,9 @@
     /* 6. ANTI RADIKALISME (anti) */
     var svgAnti =
       '<svg viewBox="0 0 110 92" width="104" height="86" aria-hidden="true">' +
-      '<path d="M55 8 L88 20 V46 C88 66 72 79 55 86 C38 79 22 66 22 46 V20 Z" fill="#EFF6FF" stroke="#102C52" stroke-width="2.4"/>' +
-      '<circle cx="55" cy="34" r="8" fill="#fff" stroke="#111827" stroke-width="2.2"/>' +
-      '<path d="M55 42v18M44 48h22M55 60l-7 12M55 60l7 12" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<g class="stk-pop"><path d="M55 8 L88 20 V46 C88 66 72 79 55 86 C38 79 22 66 22 46 V20 Z" fill="#EFF6FF" stroke="#102C52" stroke-width="2.4"/></g>' +
+      '<g class="stk-bob"><circle cx="55" cy="34" r="8" fill="#fff" stroke="#111827" stroke-width="2.2"/>' +
+      '<path d="M55 42v18M44 48h22M55 60l-7 12M55 60l7 12" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/></g>' +
       '</svg>';
     add("anti", "Kompas Skor 5 vs 4 Anti Radikalisme (Kepmen 674/2026)",
       tkpCard("Anti Radikalisme = Tegas, Terukur, dan Sesuai Hukum",

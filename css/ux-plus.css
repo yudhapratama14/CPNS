@@ -605,3 +605,16 @@ html body .kp-ov.is-open .kp-box .kp-isi > .kp-pdfpromo { order: 6 !important; }
 html body .kp-ov.is-open .kp-box .kp-isi > .kp-proof { order: 7 !important; }
 html body .kp-ov.is-open .kp-box .kp-isi > .kp-after { order: 8 !important; }
 html body .kp-ov.is-open .kp-box .kp-isi > .kp-trust { order: 10 !important; }
+
+/* ==========================================================================
+   ANIMASI LUCU STIKMAN TKP (ringan GPU-only transform, otomatis mati di Eco CPU)
+   ========================================================================== */
+@keyframes stkBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes stkWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+@keyframes stkPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes stkSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.stk-bob { transform-box: fill-box; transform-origin: center; animation: stkBob 2.4s ease-in-out infinite; }
+.stk-wave { transform-box: fill-box; transform-origin: 50% 80%; animation: stkWave 2.2s ease-in-out infinite; }
+.stk-pop { transform-box: fill-box; transform-origin: center; animation: stkPop 2s ease-in-out infinite; }
+.stk-spin { transform-box: fill-box; transform-origin: center; animation: stkSpin 18s linear infinite; }
