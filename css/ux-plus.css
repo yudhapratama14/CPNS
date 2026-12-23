@@ -544,3 +544,64 @@ html body .kp-ov.is-open .kp-box > .kp-after {
 html body .kp-ov.is-open .kp-box > .kp-trust {
   order: 10 !important;
 }
+
+/* ==========================================================================
+   MOBILE AUDIT FIXES (< 900px) — 0 overlap, solid dock, clean Traktir modal
+   ========================================================================== */
+@media (max-width: 899px) {
+  /* #1: Solid crisp bottom dock (no text bleed-through when blur is off) */
+  html body #nav {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(16, 44, 82, 0.1) !important;
+    box-shadow: 0 -2px 22px rgba(16, 24, 40, 0.14) !important;
+  }
+  html[data-theme=dark] body #nav {
+    background: #0F172A !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+  }
+
+  /* #2: Clean mobile lesson header (hide redundant #skdMiniBar & duplicate A-/A+/Fokus) */
+  #skdMiniBar { display: none !important; }
+  .skd-ltool {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    padding: 2px 0 4px !important;
+    margin: 0 0 8px !important;
+  }
+  .skd-ltool::-webkit-scrollbar { display: none; }
+  .skd-ltool button { flex: none !important; white-space: nowrap !important; }
+  .skd-ltool button[data-act="focus"],
+  .skd-ltool button[data-act="fz-"],
+  .skd-ltool button[data-act="fz+"] { display: none !important; }
+
+  /* #5: Compact Scratchpad button above bottom dock */
+  #skdPadBtn {
+    right: 12px !important;
+    bottom: calc(var(--bottombar-h, 64px) + 20px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 7px 11px !important;
+    font-size: 11.5px !important;
+  }
+}
+
+/* #3: Traktir Kopi modal — reorder inside .kp-isi / .kp-box so QRIS is ALWAYS on top & button never overlaps QRIS */
+html body .kp-ov.is-open .kp-box .kp-isi {
+  display: flex !important;
+  flex-direction: column !important;
+}
+html body .kp-ov.is-open .kp-box .kp-isi > * { order: 9 !important; }
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-hero { order: 1 !important; }
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-sec { order: 2 !important; }
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-tabs { order: 3 !important; }
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-pane { order: 4 !important; }
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-done,
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-udah,
+html body .kp-ov.is-open .kp-box .kp-done {
+  order: 5 !important;
+  position: static !important;
+  margin-top: 10px !important;
+}
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-pdfpromo { order: 6 !important; }
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-proof { order: 7 !important; }
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-after { order: 8 !important; }
+html body .kp-ov.is-open .kp-box .kp-isi > .kp-trust { order: 10 !important; }
