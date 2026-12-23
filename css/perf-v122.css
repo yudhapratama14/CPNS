@@ -44,3 +44,50 @@ html.eco-cpu .card {
     contain: none !important;
   }
 }
+
+/* ==========================================================================
+   UNIFIED TYPOGRAPHY SCALE (v133) — Ukuran font seragam & rapi di seluruh web
+   ========================================================================== */
+html body #main .view > .view-inner > h1,
+html body #ar > h1,
+html body .pg-head h1 {
+  font-size: clamp(24px, 3vw, 30px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.025em !important;
+  text-wrap: balance;
+}
+html body #main .card h3,
+html body #main .pgx-card h3,
+html body #main .bp-t,
+html body #ar > .card.pk h3,
+html body #skdOnbBox h2,
+html body #skdBatBox h3,
+html body #skdEndBox h3,
+html body #skdStayBox h3 {
+  font-size: 15.5px !important;
+  line-height: 1.32 !important;
+  font-weight: 800 !important;
+}
+html body #skdOnbBox h2 {
+  font-size: 20px !important;
+}
+html body #main .pgx-sub,
+html body #main .bp-sub,
+html body #main .nm-d,
+html body #main .bat-sub,
+html body #ar > .card.pk > p {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+}
+html body #main .btn,
+html body #main .pgx-btn,
+html body .skd-ar-tools > button,
+html body .skd-rev-flt > button {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+html body #nav .nav-btn,
+html body #nav #skdSetBtn,
+html body #nav #skdEcoBtn {
+  font-size: 13.5px !important;
+}
