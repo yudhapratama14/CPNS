@@ -19,6 +19,8 @@
   function decorateSidebar() {
     var nav = document.getElementById("nav");
     if (!nav) return;
+    /* Bersihkan .kbd-hint lama ('Alt+2', 'Alt+3') agar tidak tumpang tindih */
+    nav.querySelectorAll(".kbd-hint").forEach(function (old) { old.remove(); });
     addKbd(nav.querySelector('.nav-btn[data-view="home"]'), "H");
     addKbd(nav.querySelector('.nav-btn[data-view="belajar"]'), "B");
     addKbd(nav.querySelector('.nav-btn[data-view="tryout"]'), "T");
