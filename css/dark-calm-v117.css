@@ -3,11 +3,61 @@
    Palet mata nyaman: Slate Charcoal (#0F141C / #161E2A), teks lembut (#DCE3EC),
    emas hangat redup (#D4A853), teal kalem (#64A89F), nol glow/neon menyilaukan.
    ========================================================================== */
+/* Override SEMUA token warna neon dari core.css:49 -> Matte Slate & Warm Gold */
+html[data-theme=dark] {
+  --twk: #6EA8A1 !important;
+  --tiu: #C9A255 !important;
+  --tkp: #9A96C4 !important;
+  --ora: #C9A255 !important;
+  --mint: #6EA8A1 !important;
+  --brand: #C9A255 !important;
+  --brand-soft: rgba(201, 162, 85, 0.14) !important;
+  --edge: rgba(220, 227, 236, 0.1) !important;
+  --edge-hot: rgba(201, 162, 85, 0.35) !important;
+  --bg: #0F141C !important;
+  --surface: #161E2A !important;
+  --ink: #DCE3EC !important;
+  --ink-soft: #9AA9BC !important;
+  --line: rgba(220, 227, 236, 0.1) !important;
+  --n-bg: #0F141C !important;
+  --n-card: #161E2A !important;
+  --n-line: rgba(220, 227, 236, 0.1) !important;
+  --n-ink: #DCE3EC !important;
+  --n-soft: #9AA9BC !important;
+  scrollbar-color: #334155 #0F141C !important;
+}
 html[data-theme=dark],
 html[data-theme=dark] body,
+html[data-theme=dark] #app,
 html[data-theme=dark] #main {
   background: #0F141C !important;
+  background-image: none !important;
   color: #DCE3EC !important;
+}
+/* Redam neon cyan/ungu/amber di hero, sidebar, tiles, & tombol */
+html[data-theme=dark] header.home .hero,
+html[data-theme=dark] #tiles .tile,
+html[data-theme=dark] #peta .tile,
+html[data-theme=dark] #kopiHome,
+html[data-theme=dark] .kopi-inline,
+html[data-theme=dark] .btn.ghost {
+  background: #161E2A !important;
+  background-image: none !important;
+  border-color: rgba(220, 227, 236, 0.1) !important;
+  color: #DCE3EC !important;
+  box-shadow: none !important;
+}
+html[data-theme=dark] .btn:not(.ghost):not(.danger) {
+  box-shadow: none !important;
+}
+html[data-theme=dark] #nav .nav-btn.is-active {
+  background: rgba(201, 162, 85, 0.16) !important;
+  color: #E2C583 !important;
+  box-shadow: none !important;
+}
+html[data-theme=dark] .nav-btn svg,
+html[data-theme=dark] #nav .brand-word {
+  filter: none !important;
 }
 html[data-theme=dark] #nav,
 html[data-theme=dark] .card,
