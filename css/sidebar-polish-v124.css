@@ -53,10 +53,19 @@
     border-color: rgba(13, 148, 136, 0.28) !important;
     color: #0F766E !important;
   }
-  #app #nav .nav-btn svg {
-    flex: none;
-    width: 19px;
-    height: 19px;
+  #app #nav .nav-btn svg,
+  #app #nav #skdSetBtn svg,
+  #app #nav #skdEcoBtn svg {
+    flex: none !important;
+    width: 19px !important;
+    height: 19px !important;
+    display: block !important;
+  }
+  #app #nav #skdSetBtn span,
+  #app #nav #skdEcoBtn span {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 
   /* Sembunyikan badge lama (.kbd-hint 'Alt+2/3') agar TIDAK pernah numpuk */
@@ -99,10 +108,10 @@
   html body.nav-collapsed #app #nav #skdEcoBtn {
     justify-content: center !important;
     padding: 0 !important;
-    font-size: 0 !important;
   }
-  html body.nav-collapsed #app #nav #skdSetBtn span:first-child {
-    font-size: 16px !important;
+  html body.nav-collapsed #app #nav #skdSetBtn span,
+  html body.nav-collapsed #app #nav #skdEcoBtn span {
+    display: none !important;
   }
 
   /* Dark mode kalem */

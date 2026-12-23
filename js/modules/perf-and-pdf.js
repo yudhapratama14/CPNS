@@ -115,12 +115,15 @@
 
   /* ---- #2: Mode Hemat CPU toggle (respects prefers-reduced-motion) ---- */
   var ECO_KEY = "skd-eco-cpu";
+  var ECO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>';
   function applyEco(on) {
     document.documentElement.classList.toggle("eco-cpu", !!on);
     var btn = document.getElementById("skdEcoBtn");
     if (btn) {
       btn.setAttribute("aria-pressed", String(!!on));
-      btn.textContent = on ? "⚡ Mode hemat: ON" : "⚡ Mode hemat CPU";
+      var lbl = btn.querySelector(".eco-lbl");
+      if (lbl) lbl.textContent = on ? "Hemat: ON" : "Hemat CPU";
+      else btn.innerHTML = ECO_SVG + '<span class="eco-lbl">' + (on ? "Hemat: ON" : "Hemat CPU") + '</span>';
     }
   }
   try {
@@ -140,7 +143,7 @@
     btn.title = "Matikan semua animasi & efek berat biar ringan di perangkat lama";
     var on = document.documentElement.classList.contains("eco-cpu");
     btn.setAttribute("aria-pressed", String(on));
-    btn.textContent = on ? "⚡ Mode hemat: ON" : "⚡ Mode hemat CPU";
+    btn.innerHTML = ECO_SVG + '<span class="eco-lbl">' + (on ? "Hemat: ON" : "Hemat CPU") + '</span>';
     btn.addEventListener("click", function () {
       var next = !document.documentElement.classList.contains("eco-cpu");
       applyEco(next);
