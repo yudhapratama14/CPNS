@@ -1147,6 +1147,116 @@ html body .sg-fc .sg-act .go[data-a="ok"] {
   html body .sg-res { padding: 12px 13px 20px !important; }
   html body .sg-r.sg-g { padding: 12px 13px !important; }
 }
+
+/* ==========================================================================
+   KELOMPOK A: Hemat CPU (#1), Dark Mode Visual Baru (#10), Exam Header (#11)
+   ========================================================================== */
+/* #1: Matikan backdrop-filter berat di mode hemat CPU & bar navigasi */
+html.eco-cpu *,
+html.eco-cpu *::before,
+html.eco-cpu *::after,
+html body #nav,
+html body #nav *,
+html body #ar .ar-top,
+html body .sg-ov {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.eco-cpu *,
+html.eco-cpu *::before,
+html.eco-cpu *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* #11: Header Sisa Waktu tryout selalu solid opaque & tidak memotong atas soal */
+html body #ar .ar-top {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid rgba(16, 44, 82, 0.1) !important;
+  z-index: 40 !important;
+}
+html[data-theme=dark] body #ar .ar-top {
+  background: #0F172A !important;
+  border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+}
+html body #ar .ar-q,
+html body #ar .q-card,
+html body #ar .ar-side {
+  scroll-margin-top: 96px !important;
+}
+
+/* #10: Dark mode penuh untuk kartu SVG visual baru (.mc-cx, .twk-up-card, .int-peta-stik) */
+html[data-theme=dark] body .mc-cx,
+html[data-theme=dark] body .twk-up-card,
+html[data-theme=dark] body .int-peta-stik {
+  background: #131C2E !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #E2E8F0 !important;
+  box-shadow: none !important;
+}
+html[data-theme=dark] body .mc-cx > div:nth-child(2),
+html[data-theme=dark] body .twk-up-card > div:nth-child(2) {
+  background: #F8FAFC !important;
+}
+html[data-theme=dark] body .mc-cx b,
+html[data-theme=dark] body .twk-up-card b {
+  color: #FDE68A !important;
+}
+html[data-theme=dark] body .mc-cx ul,
+html[data-theme=dark] body .mc-cx li {
+  color: #CBD5E1 !important;
+}
+
+/* #4: Badge 'Tidak selesai' & tombol hapus 1 riwayat tryout */
+.skd-hist-inc {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  color: #92400E;
+  font-size: 10px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+.skd-hist-del {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: #FEF2F2;
+  color: #B91C1C;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.skd-hist-del:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+/* #34: Badge estimasi waktu baca di header materi */
+.skd-read-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 0 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 44, 82, 0.06);
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+html[data-theme=dark] .skd-read-time {
+  background: rgba(245, 166, 35, 0.14);
+  color: #FDE68A;
+}
 html[data-theme=dark] body #lesson .coret,
 html[data-theme=dark] body #ar .coret {
   background: #131C2E !important;

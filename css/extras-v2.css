@@ -157,6 +157,22 @@ html[data-theme=dark] .bat-vcol { background: rgba(255,255,255,.06); border-colo
 html[data-theme=dark] .bat-vcol strong { color: #F8FAFC; }
 .bat-vcol span { font-size: 12px; opacity: 0.8; }
 .bat-vsep { font-weight: 900; font-size: 13px; color: #D97706; }
+.bat-cd { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 16px; text-align: center; }
+.bat-cd small { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #D97706; }
+.bat-cd strong { font-size: 76px; line-height: 1.05; font-weight: 900; color: #102C52; margin: 6px 0; }
+html[data-theme=dark] .bat-cd strong { color: #FDE68A; }
+.bat-cd span { font-size: 13.5px; color: #64748B; font-weight: 600; }
+.bat-rev { margin-top: 12px; border: 1px solid rgba(16,44,82,.12); border-radius: 14px; background: #F8FAFC; padding: 8px 12px; }
+html[data-theme=dark] .bat-rev { background: rgba(255,255,255,.04); border-color: rgba(148,163,184,.18); }
+.bat-rev summary { cursor: pointer; font-size: 13px; font-weight: 800; color: #102C52; padding: 4px 0; }
+html[data-theme=dark] .bat-rev summary { color: #FDE68A; }
+.bat-rev-list { list-style: none; margin: 8px 0 2px; padding: 0; display: grid; gap: 6px; max-height: 240px; overflow-y: auto; }
+.bat-rev-list li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #FFFFFF; border: 1px solid rgba(16,44,82,.08); font-size: 12px; }
+html[data-theme=dark] .bat-rev-list li { background: #131C2E; border-color: rgba(148,163,184,.14); }
+.bat-rev-list li.ok .br-st { color: #15803D; font-weight: 900; }
+.bat-rev-list li.bad .br-st { color: #DC2626; font-weight: 900; }
+.bat-rev-list p { margin: 0 0 2px; color: inherit; line-height: 1.4; }
+.bat-rev-list small { color: #64748B; }
 
 /* #32: SM-2 review modal/box */
 .sm2-qbox {

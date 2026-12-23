@@ -256,7 +256,27 @@
     }
     ov.hidden = false;
     var box = ov.querySelector("#skdBatBox");
-    var idx = 0, score = 0, t0 = Date.now(), locked = false;
+    var idx = 0, score = 0, t0 = Date.now(), locked = false, picks = [];
+
+    function renderCountdown() {
+      var n = 3;
+      var tick = function () {
+        if (n > 0) {
+          box.innerHTML =
+            '<div class="bat-cd">' +
+            '<small>' + (challenger ? 'VS ' + escHtml(vsName) : '15 SOAL TWK &amp; TIU') + '</small>' +
+            '<strong>' + n + '</strong>' +
+            '<span>Siap-siap fokus…</span>' +
+            '</div>';
+          n--;
+          setTimeout(tick, 680);
+        } else {
+          idx = 0; score = 0; picks = []; t0 = Date.now();
+          renderQ();
+        }
+      };
+      tick();
+    }
 
     function buildShareUrl(sc, tm) {
       var u = location.origin + location.pathname + "?battle=" + seed + "&vs=" + encodeURIComponent(myName);
@@ -282,8 +302,7 @@
         '<p id="batMsg" class="bat-msg"></p>';
       box.querySelector("#batX").addEventListener("click", function () { ov.hidden = true; });
       box.querySelector("#batStart").addEventListener("click", function () {
-        idx = 0; score = 0; t0 = Date.now();
-        renderQ();
+        renderCountdown();
       });
       box.querySelector("#batCopyPre").addEventListener("click", function () {
         copyText(plainUrl, function () {
@@ -333,6 +352,18 @@
         ? "⚔️ Hasil Battle 1v1 Saku CPNS vs " + vsName + " (Seed #" + seed + ")\nSkor gw: " + score + "/" + qs.length + " (" + secs + " dtk) vs " + vsName + ": " + targetSc + "/" + qs.length + (hasTm ? " (" + targetTm + " dtk)" : "") + "\nMau coba juga? Klik: " + shareUrl
         : "⚔️ Tantangan Battle 1v1 Saku CPNS (Seed #" + seed + ")\nSkor gw: " + score + "/" + qs.length + " benar (" + (score * 5) + " poin) dalam " + secs + " detik!\nBerani ngalahin gw? Klik: " + shareUrl;
 
+      var L = ["A", "B", "C", "D", "E"];
+      var revHtml =
+        '<details class="bat-rev"><summary>Lihat ringkasan kunci &amp; jawaban (' + score + '/' + qs.length + ' benar)</summary>' +
+        '<ol class="bat-rev-list">' +
+        qs.map(function (it, i) {
+          var p = picks[i];
+          var ok = p === it.a;
+          var qShort = String(it.q || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 110);
+          return '<li class="' + (ok ? "ok" : "bad") + '"><span class="br-st">' + (ok ? "✓" : "✕") + '</span><div><p>' + escHtml(qShort) + (qShort.length >= 110 ? "…" : "") + '</p><small>Lu: <b>' + (p >= 0 ? L[p] : "-") + '</b> · Kunci: <b>' + L[it.a] + '</b> (' + escHtml(String(it.o[it.a] || "").slice(0, 48)) + ')</small></div></li>';
+        }).join("") +
+        '</ol></details>';
+
       box.innerHTML =
         '<div class="bat-head"><h3>⚔️ Hasil 1v1 Battle</h3><button type="button" class="pgx-btn" id="batX">Tutup</button></div>' +
         verdictHtml +
@@ -341,7 +372,8 @@
         '<button type="button" class="pgx-btn pri" id="batShare">📋 Salin Hasil &amp; Link Tantangan</button>' +
         '<button type="button" class="pgx-btn" id="batNew">🔁 Tantang Baru</button>' +
         '</div>' +
-        '<p id="batMsg" class="bat-msg"></p>';
+        '<p id="batMsg" class="bat-msg"></p>' +
+        revHtml;
       box.querySelector("#batX").addEventListener("click", function () { ov.hidden = true; });
       box.querySelector("#batShare").addEventListener("click", function () {
         copyText(shareTxt, function () {
@@ -372,6 +404,7 @@
           if (locked) return;
           locked = true;
           var pick = parseInt(b.dataset.i, 10);
+          picks[idx] = pick;
           if (pick === it.a) { score++; b.classList.add("ok"); }
           else {
             b.classList.add("bad");

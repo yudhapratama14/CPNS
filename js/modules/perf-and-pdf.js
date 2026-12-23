@@ -126,7 +126,8 @@
   try {
     var saved = localStorage.getItem(ECO_KEY);
     var prefReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (saved === "1" || (saved === null && prefReduce)) applyEco(true);
+    var lowCpu = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4;
+    if (saved === "1" || (saved === null && (prefReduce || lowCpu))) applyEco(true);
   } catch (e) {}
 
   function mountEcoBtn() {

@@ -207,6 +207,61 @@
       "Jangan menebak langsung di kepala — coretan 10 detik di kertas/tombol Coret-coret jauh lebih cepat dan anti-ketuker!"
     ));
 
+    /* ---- 8. BONUS #29: Core Values BerAKHLAK + Stikman 7 Nilai Inti ASN (prof) ---- */
+    var berSvg =
+      '<svg viewBox="0 0 460 112" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      '<rect x="6" y="10" width="60" height="72" rx="9" fill="#EFF6FF" stroke="#102C52" stroke-width="1.4"/><text x="36" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#102C52">Ber</text><text x="36" y="52" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Berorientasi</text><text x="36" y="63" text-anchor="middle" font-size="7.5" fill="#475569">Pelayanan</text>' +
+      '<rect x="70" y="10" width="60" height="72" rx="9" fill="#F0FDF4" stroke="#15803D" stroke-width="1.4"/><text x="100" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#166534">A</text><text x="100" y="52" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Akuntabel</text><text x="100" y="63" text-anchor="middle" font-size="7" fill="#475569">jujur &amp; cermat</text>' +
+      '<rect x="134" y="10" width="60" height="72" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/><text x="164" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#92400E">K</text><text x="164" y="52" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Kompeten</text><text x="164" y="63" text-anchor="middle" font-size="7" fill="#475569">terus belajar</text>' +
+      '<rect x="198" y="10" width="60" height="72" rx="9" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/><text x="228" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#991B1B">H</text><text x="228" y="52" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Harmonis</text><text x="228" y="63" text-anchor="middle" font-size="7" fill="#475569">saling peduli</text>' +
+      '<rect x="262" y="10" width="60" height="72" rx="9" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/><text x="292" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#4338CA">L</text><text x="292" y="52" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Loyal</text><text x="292" y="63" text-anchor="middle" font-size="7" fill="#475569">setia NKRI</text>' +
+      '<rect x="326" y="10" width="60" height="72" rx="9" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4"/><text x="356" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#0F766E">A</text><text x="356" y="52" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Adaptif</text><text x="356" y="63" text-anchor="middle" font-size="7" fill="#475569">inovatif</text>' +
+      '<rect x="390" y="10" width="64" height="72" rx="9" fill="#FDF4FF" stroke="#A21CAF" stroke-width="1.4"/><text x="422" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#86198F">K</text><text x="422" y="52" text-anchor="middle" font-size="7.5" font-weight="700" fill="#334155">Kolaboratif</text><text x="422" y="63" text-anchor="middle" font-size="7" fill="#475569">sinergi tim</text>' +
+      '<text x="230" y="100" text-anchor="middle" font-size="9.5" font-weight="700" fill="#102C52">Employer Branding ASN: Bangga Melayani Bangsa (UU 20/2023)</text>' +
+      '</svg>';
+
+    add("prof", "Kompas Core Values BerAKHLAK (UU 20/2023)", box(
+      "7 Nilai Inti ASN: Kunci Jawaban Skor 5 di Semua TKP",
+      berSvg,
+      [
+        "<b>Berorientasi Pelayanan:</b> ramah, cekatan, solutif, tanpa diskriminasi.",
+        "<b>Akuntabel &amp; Loyal:</b> berani menolak manipulasi data/suap dan tetap menjaga rahasia jabatan.",
+        "<b>Adaptif &amp; Kolaboratif:</b> proaktif belajar teknologi baru dan terbuka bekerja sama lintas unit."
+      ],
+      "Opsi skor 5 di TKP selalu selaras dengan minimal 2 nilai BerAKHLAK sekaligus (mis. solutif + patuh prosedur)."
+    ));
+
+    /* ---- 9. BONUS #28: Keamanan Data PDP, AI, & Phishing QR/PDF (tik) ---- */
+    var pdpSvg =
+      '<svg viewBox="0 0 460 106" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      '<rect x="6" y="10" width="144" height="86" rx="11" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>' +
+      '<text x="78" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="#991B1B">PHISHING QR / PDF</text>' +
+      '<text x="78" y="48" text-anchor="middle" font-size="8.6" fill="#334155">Tautan .apk / form NIP</text>' +
+      '<text x="78" y="61" text-anchor="middle" font-size="8.6" fill="#334155">mengatasnamakan BKN</text>' +
+      '<text x="78" y="79" text-anchor="middle" font-size="8.4" font-weight="800" fill="#991B1B">Verifikasi + Lapor TI!</text>' +
+      '<rect x="158" y="10" width="144" height="86" rx="11" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>' +
+      '<text x="230" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="#92400E">ETIKA AI DI KANTOR</text>' +
+      '<text x="230" y="48" text-anchor="middle" font-size="8.6" fill="#334155">Boleh bantu draf,</text>' +
+      '<text x="230" y="61" text-anchor="middle" font-size="8.6" fill="#334155">JANGAN unggah data NIK</text>' +
+      '<text x="230" y="79" text-anchor="middle" font-size="8.4" font-weight="800" fill="#92400E">Wajib cek fakta ulang!</text>' +
+      '<rect x="310" y="10" width="144" height="86" rx="11" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>' +
+      '<text x="382" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">UU PDP (27/2022)</text>' +
+      '<text x="382" y="48" text-anchor="middle" font-size="8.6" fill="#334155">Data pribadi warga</text>' +
+      '<text x="382" y="61" text-anchor="middle" font-size="8.6" fill="#334155">wajib terenkripsi &amp; aman</text>' +
+      '<text x="382" y="79" text-anchor="middle" font-size="8.4" font-weight="800" fill="#166534">Dilarang share ke grup!</text>' +
+      '</svg>';
+
+    add("tik", "Panduan aman AI, UU PDP, dan phishing QR/PDF", box(
+      "Literasi Keamanan Digital ASN (Kepmen PANRB 674/2026)",
+      pdpSvg,
+      [
+        "<b>Anti-Phishing:</b> jangan pernah klik tautan OTP/NIP atau file `.apk` asing — selalu konfirmasi lewat kanal resmi instansi.",
+        "<b>Privasi UU PDP 27/2022:</b> dilarang mengunggah dokumen rahasia/NIK warga ke AI publik atau membagikannya ke grup chat bebas.",
+        "<b>Akses Cloud:</b> aktifkan verifikasi 2 langkah (2FA) dan lapor tim TI segera bila ada email mencurigakan."
+      ],
+      "Opsi 'hapus email diam-diam' biasanya hanya bernilai 3–4; skor 5 selalu menyertakan <b>lapor ke tim TI / peringatan rekan</b>!"
+    ));
+
     /* ---- 7. STIKMAN KHUSUS: PETA ANALOGI INTEGRITAS (Timbangan vs Bisik Gratifikasi) ---- */
     var intPetaSvg =
       '<div class="int-peta-stik" style="margin:12px 0 4px;padding:12px;border-radius:14px;background:#FFFFFF;border:1.5px solid rgba(217,119,6,.32);box-shadow:0 6px 16px -12px rgba(16,44,82,.2)">' +
@@ -271,12 +326,29 @@
         }
       }
     }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", mountIntPetaStik);
-    } else {
-      mountIntPetaStik();
+    function mountReadTime() {
+      var lesson = document.getElementById("lesson");
+      if (!lesson || lesson.hidden || lesson.querySelector(".skd-read-time")) return;
+      var h = lesson.querySelector("h2, h3");
+      if (!h) return;
+      var words = (lesson.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+      if (words < 80) return;
+      var mins = Math.max(2, Math.round(words / 180));
+      var b = document.createElement("div");
+      b.className = "skd-read-time";
+      b.textContent = "⏱ Estimasi baca ±" + mins + " menit";
+      h.insertAdjacentElement("afterend", b);
     }
-    new MutationObserver(window.__debounce ? window.__debounce(mountIntPetaStik, 220) : mountIntPetaStik)
+    function tickMateri() {
+      mountIntPetaStik();
+      mountReadTime();
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", tickMateri);
+    } else {
+      tickMateri();
+    }
+    new MutationObserver(window.__debounce ? window.__debounce(tickMateri, 220) : tickMateri)
       .observe(document.body, { childList: true, subtree: true });
   } catch (e) {
     try { console.error("materi-coret-expand", e); } catch (_) {}

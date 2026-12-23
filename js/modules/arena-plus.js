@@ -208,7 +208,7 @@
     });
   }
 
-  /* ---- #76: Simpan Email Pemulihan Kode Progres ---- */
+  /* ---- #76 & #37: Simpan Email Pemulihan + Backup Kode Progres (.txt) ---- */
   function mountEmailRecovery() {
     var host = document.getElementById("skdPgPlus");
     if (!host || document.getElementById("skdEmailRec")) return;
@@ -217,14 +217,39 @@
     card.className = "pgx-card";
     var savedEmail = lsGet("skd-recovery-email") || "";
     card.innerHTML =
-      '<h3><span>Email Pemulihan Kode Progres</span></h3>' +
-      '<p class="pgx-sub">Simpan email cadangan supaya kode 8 karakter lu gampang dicari kalau ganti HP.</p>' +
-      '<div class="skd-email-rec"><input type="email" id="skdRecIn" value="' + savedEmail.replace(/"/g, "") + '" placeholder="nama@email.com"><button type="button" class="pgx-btn pri" id="skdRecSave">Simpan Email</button></div>';
+      '<h3><span>Email Pemulihan &amp; Backup Kode Progres</span></h3>' +
+      '<p class="pgx-sub">Simpan email cadangan atau unduh file backup kode 8 karakter supaya aman kalau ganti HP.</p>' +
+      '<div class="skd-email-rec">' +
+      '<input type="email" id="skdRecIn" value="' + savedEmail.replace(/"/g, "") + '" placeholder="nama@email.com">' +
+      '<button type="button" class="pgx-btn pri" id="skdRecSave">Simpan Email</button>' +
+      '<button type="button" class="pgx-btn" id="skdKodeBak">💾 Backup Kode (.txt)</button>' +
+      '</div>';
     card.querySelector("#skdRecSave").addEventListener("click", function () {
       var em = card.querySelector("#skdRecIn").value.trim();
       if (!em || em.indexOf("@") < 1) { toast("Masukkan email yang valid ya."); return; }
       lsSet("skd-recovery-email", em);
       toast("✓ Email pemulihan tersimpan di perangkat ini.");
+    });
+    card.querySelector("#skdKodeBak").addEventListener("click", function () {
+      var kode = "";
+      try { kode = typeof window.__pdKode === "function" ? (window.__pdKode() || "") : ""; } catch (e) {}
+      if (!kode) { toast("Belum ada kode Progres aktif di perangkat ini."); return; }
+      var em = (lsGet("skd-recovery-email") || "-");
+      var txt = "BACKUP KODE PROGRES SAKU CPNS\n==============================\nKode Akses (8 karakter): " + kode + "\nEmail Cadangan         : " + em + "\nDisimpan pada          : " + new Date().toLocaleString("id-ID") + "\n\nSimpan file ini dengan aman untuk mengaktifkan ulang Progres Saya & Download PDF di HP/laptop lain.\n";
+      try {
+        var blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "backup-kode-saku-cpns.txt";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        toast("✓ File backup kode berhasil diunduh!");
+      } catch (e) {
+        toast("Gagal mengunduh file — catat kode lu: " + kode);
+      }
     });
     host.appendChild(card);
   }
@@ -289,6 +314,38 @@
       btn.parentNode.insertBefore(wrap, btn);
       wrap.appendChild(btn);
       wrap.appendChild(pdfBtn);
+      /* #4: Tandai skor 0/550 sebagai 'Tidak selesai' & beri tombol hapus 1 riwayat */
+      var row = wrap.closest(".ar-hist-row");
+      var hid = btn.dataset.hid;
+      if (row) {
+        var scEl = row.querySelector(".ar-hist-sc");
+        if (scEl && /^0\s*\//.test((scEl.textContent || "").trim()) && !row.querySelector(".skd-hist-inc")) {
+          var badge = document.createElement("span");
+          badge.className = "skd-hist-inc";
+          badge.textContent = "Tidak selesai";
+          scEl.parentNode.appendChild(badge);
+        }
+        if (hid && !row.querySelector(".skd-hist-del")) {
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "skd-hist-del";
+          del.title = "Hapus riwayat ini";
+          del.setAttribute("aria-label", "Hapus riwayat ini");
+          del.textContent = "×";
+          del.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            if (!confirm("Hapus riwayat tryout ini?")) return;
+            var arr = jget("skd-ar-hist", []);
+            if (Array.isArray(arr)) {
+              arr = arr.filter(function (r) { return String(r.id) !== String(hid); });
+              lsSet("skd-ar-hist", JSON.stringify(arr));
+            }
+            row.remove();
+            toast("✓ Riwayat tryout dihapus.");
+          });
+          wrap.appendChild(del);
+        }
+      }
     });
   }
   window.addEventListener("skd-pd-change", function () {

@@ -1064,7 +1064,7 @@ function chipsHtml(){
   var R=radar(),w=null;
   GK.forEach(function(g){AX[g].forEach(function(a){var v=R[a[0]];if(v&&v[1]>=MINDATA&&hasLesson(a[0])){var p=v[0]/v[1];if(p<.8&&(!w||p<w.p))w={id:a[0],name:a[1],p:p}}})});
   return'<div class="pgx-chips pgx-act">'+(w?'<button type="button" class="pm-chip" data-pm="'+w.id+'">Buka materi '+esc(w.name)+'</button>':"")+'<button type="button" class="pm-chip" data-act="weak">Latih titik lemah</button><button type="button" class="pm-chip" data-act="share">Bagikan ringkasan</button></div><p class="bp-note" id="pgxMsg" role="status" aria-live="polite"></p>'}
-function summaryTxt(){var lg=readLog(),a=accAll();return"Progres belajar SKD "+(userName()||"gue")+": streak "+streakNow()+" hari, "+lg.length+" tryout"+(lg.length?", skor terakhir "+logTotal(lg[lg.length-1])+"/550":"")+(a!=null?", akurasi "+pc(a)+"%":"")+". Belajar bareng di Saku CPNS."}
+function summaryTxt(){var lg=readLog(),a=accAll();return"Progres belajar SKD "+(userName()||"gw")+": streak "+streakNow()+" hari, "+lg.length+" tryout"+(lg.length?", skor terakhir "+logTotal(lg[lg.length-1])+"/550":"")+(a!=null?", akurasi "+pc(a)+"%":"")+". Belajar bareng di Saku CPNS."}
 function shareSum(){
   var m=$("#pgxMsg",panel),x=summaryTxt(),f=function(t){if(m)m.textContent=t};
   if(navigator.share){navigator.share({text:x}).catch(function(){})}
