@@ -91,33 +91,68 @@
 
   function pickIdMaleVoice() {
     var voices = loadVoices();
-    if (!voices.length) return { voice: null, isMale: false };
+    if (!voices.length) return { voice: null, isMale: false, list: [] };
     var idVoices = voices.filter(function (v) {
       return /^id([-_]|$)/i.test(v.lang || "") || /indonesi/i.test(v.name || "");
     });
-    if (!idVoices.length) return { voice: null, isMale: false };
+    if (!idVoices.length) return { voice: null, isMale: false, list: [] };
 
-    var isMaleName = function (n) { return /\b(ardi|andika|budi|dimas|bagas|male|pria|laki|man)\b/i.test(n || ""); };
-    var isNatural = function (n) { return /\b(natural|online|neural|google|wavenet|studio)\b/i.test(n || ""); };
+    // Cek pilihan manual user yang tersimpan
+    var pref = lsGet("skd-tts-voice") || "";
+    if (pref) {
+      var manual = idVoices.find(function (v) { return v.name === pref; });
+      if (manual) return { voice: manual, isMale: isMaleIdVoice(manual.name), list: idVoices };
+    }
 
-    // 1. Prioritas utama: suara Indonesia Laki-laki Natural/Neural (mis. Microsoft Ardi Online Natural)
-    var best = idVoices.find(function (v) { return isMaleName(v.name) && isNatural(v.name); });
-    if (best) return { voice: best, isMale: true };
-    // 2. Suara Indonesia Laki-laki lokal
-    best = idVoices.find(function (v) { return isMaleName(v.name); });
-    if (best) return { voice: best, isMale: true };
-    // 3. Suara Indonesia Natural/Google (bukan female spesifik kalau ada)
-    best = idVoices.find(function (v) { return isNatural(v.name) && !/gadis|damayanti|siti|female/i.test(v.name || ""); });
-    if (best) return { voice: best, isMale: false };
-    // 4. Suara Indonesia Natural terbaik yang tersedia
+    var isNatural = function (n) { return /\b(natural|online|neural|google|wavenet|studio|network)\b/i.test(n || ""); };
+
+    // 1. Prioritas utama: Suara Pria Indonesia Natural/Neural (Edge Ardi / Android id-id-x-idd / id-id-x-ide)
+    var best = idVoices.find(function (v) { return isMaleIdVoice(v.name) && isNatural(v.name); });
+    if (best) return { voice: best, isMale: true, list: idVoices };
+    // 2. Suara Pria Indonesia lokal (Andika, Budi, id-id-x-idd-local, dll.)
+    best = idVoices.find(function (v) { return isMaleIdVoice(v.name); });
+    if (best) return { voice: best, isMale: true, list: idVoices };
+    // 3. Suara Indonesia yang BUKAN nama perempuan jelas
+    best = idVoices.find(function (v) { return !/\b(gadis|damayanti|siti|putri|female|woman|id-id-x-idc|id-id-x-idg)\b/i.test(v.name || ""); });
+    if (best) return { voice: best, isMale: false, list: idVoices };
+    // 4. Fallback suara Indonesia terbaik (dengan pitch pria hangat)
     best = idVoices.find(function (v) { return isNatural(v.name); }) || idVoices[0];
-    return { voice: best, isMale: isMaleName(best.name) };
+    return { voice: best, isMale: false, list: idVoices };
+  }
+
+  function isMaleIdVoice(name) {
+    return /\b(ardi|andika|budi|dimas|bagas|rama|arif|reza|male|pria|laki|man)\b|id-id-x-id[de]|id-id-x-dfz/i.test(name || "");
   }
 
   function cleanSpeechText(raw) {
     return String(raw || "")
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, " ")
-      .replace(/[•·|▪▸►✓✕×★☆🔒⚡🎯📝🔊⏹🖨]/g, ", ")
+      // Ubah singkatan hukum, CPNS & simbol agar diucapkan dengan bahasa Indonesia yang natural
+      .replace(/\bUUD\s*NRI\s*1945\b/gi, "Undang-Undang Dasar Negara Republik Indonesia tahun 1945")
+      .replace(/\bUUD\s*1945\b/gi, "Undang-Undang Dasar 1945")
+      .replace(/\bUU\s+(\d+)\/(\d{4})\b/gi, "Undang-Undang nomor $1 tahun $2")
+      .replace(/\bUU\b/g, "Undang-Undang")
+      .replace(/\bKepmen\s*PANRB\s*(\d+)\/(\d{4})\b/gi, "Kepmen PAN RB nomor $1 tahun $2")
+      .replace(/\bKepmenpan\s*RB\b/gi, "Kepmen PAN RB")
+      .replace(/\bEYD\s*V\b/g, "E Y D lima")
+      .replace(/\bBerAKHLAK\b/gi, "Berakhlak")
+      .replace(/\bPerppu\b/gi, "Perpu")
+      .replace(/\bTAP\s*MPR\b/gi, "Tap M P R")
+      .replace(/\bvs\.?\b/gi, "dibanding")
+      .replace(/\bmis\./gi, "misalnya")
+      .replace(/\bdll\./gi, "dan lain-lain")
+      .replace(/\bdst\./gi, "dan seterusnya")
+      .replace(/\bdkk\./gi, "dan kawan-kawan")
+      .replace(/\bS-P\b/g, "subjek predikat")
+      .replace(/\b(\d+)\/(\d{4})\b/g, "nomor $1 tahun $2")
+      .replace(/¬/g, "bukan ")
+      .replace(/≠/g, " tidak sama dengan ")
+      .replace(/≤/g, " kurang dari atau sama dengan ")
+      .replace(/≥/g, " lebih dari atau sama dengan ")
+      .replace(/×/g, " kali ")
+      .replace(/÷/g, " dibagi ")
+      .replace(/&/g, " dan ")
+      .replace(/[•·|▪▸►✓✕★☆🔒⚡🎯📝🔊⏹🖨]/g, ", ")
       .replace(/→|⇒|➔/g, ", menjadi ")
       .replace(/–|—/g, ", ")
       .replace(/%/g, " persen")
