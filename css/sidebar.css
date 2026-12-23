@@ -419,3 +419,17 @@ html[data-theme=dark] .skd-pdf-list li { background: rgba(15, 23, 42, 0.55); }
   border: 0; background: none; padding: 0; color: #B45309;
   font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 11.5px;
 }
+
+/* Hapus kotak/outline tipis di sekitar logo Saku CPNS agar ngeblend mulus */
+html body #nav .brand-mark,
+html body #nav .brand .brand-mark {
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+html[data-theme=dark] body #nav .brand-mark,
+html[data-theme=dark] body #nav .brand .brand-mark {
+  background-color: #FFFFFF !important;
+  border-radius: 10px !important;
+}
