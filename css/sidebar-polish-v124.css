@@ -34,9 +34,10 @@
     color: #102C52 !important;
   }
   #app #nav .nav-btn.is-active {
-    background: #102C52 !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 8px 18px -10px rgba(16, 44, 82, 0.55) !important;
+    background: #EEF3F9 !important;
+    color: #102C52 !important;
+    border-color: rgba(16, 44, 82, 0.09) !important;
+    box-shadow: none !important;
   }
   /* Hapus garis vertikal luar (::before / ::after) di tepi kiri tombol aktif */
   #app #nav .nav-btn::before,
@@ -95,9 +96,9 @@
     position: static !important;
   }
   #app #nav .nav-btn.is-active .skd-kbd {
-    background: rgba(255, 255, 255, 0.18) !important;
-    border-color: rgba(255, 255, 255, 0.3) !important;
-    color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    border-color: rgba(16, 44, 82, 0.16) !important;
+    color: #102C52 !important;
   }
 
   /* Saat sidebar di-collapse (72px rail), sembunyikan teks & <kbd> */
