@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Saku CPNS — Ekspansi Materi Khusus Kepmen PANRB 674/2026 (v1)
+   TIU (Coretan): figanalogi, figmatriks, banding
+   TWK (Stikman): int (9 Nilai KPK + Suap/Gratifikasi/Pemerasan), nas (Tri/Pancagatra)
+   TKP (Stikman): jej (Lintas Instansi), sos (Layanan Inklusif & Disabilitas)
+   ========================================================================== */
+(function () {
+  "use strict";
+  try {
+    if (typeof MATERI === "undefined") return;
+
+    function card(badge, bg, title, svg, tip) {
+      return (
+        '<div class="mc-cx" style="margin:14px 0;padding:15px 16px;border-radius:18px;background:#FFFEFA;border:1.5px solid rgba(16,44,82,.12);box-shadow:0 8px 22px -14px rgba(16,44,82,.18);color:#0F172A">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
+        '<span style="padding:3px 10px;border-radius:999px;background:' + bg + ';color:#FFFFFF;font-size:10.5px;font-weight:800;letter-spacing:.04em">' + badge + '</span>' +
+        '<b style="font-size:14.5px;color:#102C52">' + title + '</b>' +
+        '</div>' +
+        '<div style="background:#FFFFFF;border:1px solid rgba(16,44,82,.08);border-radius:14px;padding:10px;overflow-x:auto">' + svg + '</div>' +
+        '<div style="margin-top:9px;padding:8px 11px;border-radius:10px;background:#FFFBEB;border-left:3.5px solid #F59E0B;font-size:12.5px;line-height:1.55;color:#78350F">' + tip + '</div>' +
+        '</div>'
+      );
+    }
+
+    function add(id, heading, html) {
+      if (typeof MATERI[id] !== "string") return;
+      if (MATERI[id].indexOf(heading) >= 0) return;
+      MATERI[id] += '<h4>' + heading + '</h4>' + html;
+      if (typeof OUTLINE !== "undefined" && Array.isArray(OUTLINE[id])) {
+        OUTLINE[id].push({ g: "Ekspansi 674/2026", i: [{ t: heading }] });
+      }
+    }
+
+    /* 1. TIU figanalogi: Coretan 4 Langkah Eliminasi Figural */
+    add("figanalogi", "Coretan 4 detik eliminasi figural 674/2026", card(
+      "CORETAN TIU · FIGURAL", "#102C52",
+      "Urutan Cek Anti-Ketipu: Bentuk → Arah → Arsiran → Titik",
+      '<svg viewBox="0 0 460 104" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      '<rect x="6" y="10" width="106" height="84" rx="10" fill="#EFF6FF" stroke="#102C52" stroke-width="1.5"/>' +
+      '<text x="59" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#102C52">1. BENTUK</text>' +
+      '<text x="59" y="54" text-anchor="middle" font-size="9" fill="#334155">Jumlah sisi:</text>' +
+      '<text x="59" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F766E">3 → 4 → 5 → 6</text>' +
+      '<rect x="120" y="10" width="106" height="84" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>' +
+      '<text x="173" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#92400E">2. ARAH</text>' +
+      '<text x="173" y="54" text-anchor="middle" font-size="9" fill="#334155">Rotasi 45°/90°</text>' +
+      '<text x="173" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400E">vs Cermin (flip)!</text>' +
+      '<rect x="234" y="10" width="106" height="84" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>' +
+      '<text x="287" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#166534">3. ARSIRAN</text>' +
+      '<text x="287" y="54" text-anchor="middle" font-size="9" fill="#334155">Kosong ↔ penuh</text>' +
+      '<text x="287" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">atau geser 1 slot</text>' +
+      '<rect x="348" y="10" width="106" height="84" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>' +
+      '<text x="401" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#991B1B">4. ELEMEN</text>' +
+      '<text x="401" y="54" text-anchor="middle" font-size="9" fill="#334155">Hitung titik/garis</text>' +
+      '<text x="401" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991B1B">ganjil vs genap</text>' +
+      '</svg>',
+      "<b>Trik cepat:</b> Jangan melihat seluruh gambar sekaligus. Kunci <b>1 titik patokan</b> dulu, coret 2–3 opsi salah, lalu cek atribut ke-2!"
+    ));
+
+    /* 2. TIU banding: Coretan Uji Nilai Ekstrem P & Q */
+    add("banding", "Coretan uji nilai ekstrem pada soal P dan Q", card(
+      "CORETAN TIU · P vs Q", "#102C52",
+      "Senilai vs Berbalik Nilai + Trik Uji 4 Angka",
+      '<svg viewBox="0 0 460 104" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      '<rect x="6" y="10" width="218" height="84" rx="11" fill="#0F2744"/>' +
+      '<text x="115" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FDE68A">SENILAI vs BERBALIK NILAI</text>' +
+      '<text x="20" y="52" font-size="9.5" fill="#FFFFFF">• <b>Senilai:</b> A↑ B↑ → kali silang (a₁/b₁ = a₂/b₂)</text>' +
+      '<text x="20" y="72" font-size="9.5" fill="#86EFAC">• <b>Berbalik:</b> A↑ B↓ → kali lurus (a₁×b₁ = a₂×b₂)</text>' +
+      '<rect x="236" y="10" width="218" height="84" rx="11" fill="#EFF6FF" stroke="#102C52" stroke-width="1.5"/>' +
+      '<text x="345" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#102C52">UJI 4 ANGKA (SOAL P vs Q)</text>' +
+      '<text x="345" y="54" text-anchor="middle" font-size="12" font-weight="900" fill="#D97706">x = -2  ·  0  ·  1/2  ·  2</text>' +
+      '<text x="345" y="75" text-anchor="middle" font-size="9" fill="#334155">Beda hasil? → Pilih <b>Tidak dapat ditentukan</b>!</text>' +
+      '</svg>',
+      "<b>Jebakan klasik:</b> Jika soal hanya bilang <i>'x bilangan real'</i>, wajib uji <b>pecahan positif (1/2)</b> dan <b>bilangan negatif (-2)</b> sebelum yakin P &gt; Q!"
+    ));
+
+    /* 3. TWK int: Stikman 9 Nilai KPK + Suap vs Gratifikasi vs Pemerasan */
+    add("int", "Stikman 9 nilai integritas KPK dan 3 delik kembar", card(
+      "STIKMAN TWK · INTEGRITAS", "#0F766E",
+      "9 Nilai KPK + Suap vs Gratifikasi vs Pemerasan",
+      '<svg viewBox="0 0 460 120" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      '<rect x="6" y="8" width="448" height="36" rx="9" fill="#102C52"/>' +
+      '<text x="230" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FDE68A">9 Nilai: Ju-Pe-Man-Di-Ta-Ke-Seder-Be-Ad (Jujur · Peduli · Mandiri · Disiplin · Tanggung jawab · Kerja keras · Sederhana · Berani · Adil)</text>' +
+      '<rect x="6" y="52" width="144" height="60" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>' +
+      '<text x="78" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991B1B">SUAP</text>' +
+      '<text x="78" y="89" text-anchor="middle" font-size="8.6" fill="#334155">Ada kesepakatan</text><text x="78" y="102" text-anchor="middle" font-size="8.6" fill="#991B1B">timbal balik (deal)</text>' +
+      '<rect x="158" y="52" width="144" height="60" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>' +
+      '<text x="230" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400E">GRATIFIKASI</text>' +
+      '<text x="230" y="89" text-anchor="middle" font-size="8.6" fill="#334155">Tanpa deal awal,</text><text x="230" y="102" text-anchor="middle" font-size="8.6" fill="#92400E">lapor ≤ 30 hari kerja</text>' +
+      '<rect x="310" y="52" width="144" height="60" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>' +
+      '<text x="382" y="72" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4338CA">PEMERASAN</text>' +
+      '<text x="382" y="89" text-anchor="middle" font-size="8.6" fill="#334155">Pejabat memaksa</text><text x="382" y="102" text-anchor="middle" font-size="8.6" fill="#4338CA">warga membayar</text>' +
+      '</svg>',
+      "<b>Cara bedain 3 detik:</b> <b>Deal awal</b> = Suap · <b>Kasih cuma-cuma terkait jabatan</b> = Gratifikasi · <b>Pejabat malak duluan</b> = Pemerasan!"
+    ));
+
+    /* 4. TWK nas: Stikman Trigatra vs Pancagatra (Wawasan Nusantara) */
+    add("nas", "Stikman Trigatra vs Pancagatra Wawasan Nusantara", card(
+      "STIKMAN TWK · NASIONALISME", "#0F766E",
+      "Aspek Alamiah (Trigatra) vs Sosial (Pancagatra)",
+      '<svg viewBox="0 0 460 112" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      '<rect x="6" y="10" width="218" height="92" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>' +
+      '<text x="115" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#0F766E">TRIGATRA (ALAMIAH — 3)</text>' +
+      '<text x="24" y="52" font-size="9.5" fill="#1E293B">1. <b>Geografi</b> (letak &amp; batas wilayah)</text>' +
+      '<text x="24" y="70" font-size="9.5" fill="#1E293B">2. <b>Demografi</b> (jumlah &amp; mutu penduduk)</text>' +
+      '<text x="24" y="88" font-size="9.5" fill="#1E293B">3. <b>Sumber Kekayaan Alam (SKA)</b></text>' +
+      '<rect x="236" y="10" width="218" height="92" rx="12" fill="#EFF6FF" stroke="#102C52" stroke-width="1.6"/>' +
+      '<text x="345" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#102C52">PANCAGATRA (SOSIAL — 5)</text>' +
+      '<text x="345" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1D4ED8">I · P · E · K · S · H</text>' +
+      '<text x="345" y="72" text-anchor="middle" font-size="9" fill="#334155">Ideologi · Politik · Ekonomi</text>' +
+      '<text x="345" y="87" text-anchor="middle" font-size="9" fill="#334155">Sosial Budaya · Pertahanan Keamanan</text>' +
+      '</svg>',
+      "<b>Jebakan langganan:</b> Gabungan Trigatra + Pancagatra disebut <b>Astagatra (3 + 5 = 8 aspek)</b>. Jangan ketuker Demografi (Trigatra) dengan Sosial Budaya (Pancagatra)!"
+    ));
+
+    /* 5. TKP jej: Stikman Jejaring Lintas Instansi */
+    add("jej", "Stikman kolaborasi lintas instansi tanpa drama", card(
+      "STIKMAN TKP · JEJARING", "#4338CA",
+      "Alur Skor 5 Menghadapi Unit Lain yang Pasif",
+      '<svg viewBox="0 0 460 100" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      '<circle cx="48" cy="40" r="9" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/><path d="M48 49v22m0-15l-10 8m10-8l12-2m-12 17l-8 13m8-13l8 13" stroke="#4338CA" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="74" y="20" width="114" height="58" rx="10" fill="#EFF6FF" stroke="#102C52" stroke-width="1.4"/>' +
+      '<text x="131" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#102C52">1. KOMUNIKASI</text>' +
+      '<text x="131" y="58" text-anchor="middle" font-size="8.4" fill="#334155">Tanya hambatan</text><text x="131" y="70" text-anchor="middle" font-size="8.4" fill="#334155">secara asertif</text>' +
+      '<rect x="200" y="20" width="118" height="58" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>' +
+      '<text x="259" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400E">2. KOORDINASI</text>' +
+      '<text x="259" y="58" text-anchor="middle" font-size="8.4" fill="#334155">Selaraskan prioritas</text><text x="259" y="70" text-anchor="middle" font-size="8.4" fill="#334155">lewat pimpinan unit</text>' +
+      '<rect x="330" y="20" width="122" height="58" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>' +
+      '<text x="391" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">3. SEPAKAT</text>' +
+      '<text x="391" y="58" text-anchor="middle" font-size="8.4" fill="#166534">Tenggat jelas &amp;</text><text x="391" y="70" text-anchor="middle" font-size="8.4" fill="#166534">pantau bersama ✓</text>' +
+      '</svg>',
+      "<b>Jebakan skor 3–4:</b> <i>'Mengerjakan semua bagian mereka sendiri'</i> terlihat rajin tapi gagal membangun kolaborasi lintas unit!"
+    ));
+
+    /* 6. TKP sos: Stikman Layanan Inklusif & Kelompok Rentan */
+    add("sos", "Stikman layanan inklusif untuk lansia dan disabilitas", card(
+      "STIKMAN TKP · SOSIAL BUDAYA", "#4338CA",
+      "Standar Skor 5 Kepmen 674/2026: Akses Setara Tanpa Diskriminasi",
+      '<svg viewBox="0 0 460 100" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      '<rect x="6" y="12" width="144" height="76" rx="11" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>' +
+      '<text x="78" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">PRIORITAS RENTAN</text>' +
+      '<text x="78" y="53" text-anchor="middle" font-size="8.6" fill="#334155">Lansia, ibu hamil,</text><text x="78" y="66" text-anchor="middle" font-size="8.6" fill="#334155">disabilitas → jalur ramah</text>' +
+      '<rect x="158" y="12" width="144" height="76" rx="11" fill="#EFF6FF" stroke="#102C52" stroke-width="1.5"/>' +
+      '<text x="230" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#102C52">KOMUNIKASI SETARA</text>' +
+      '<text x="230" y="53" text-anchor="middle" font-size="8.6" fill="#334155">Sapa ramah, bahasa</text><text x="230" y="66" text-anchor="middle" font-size="8.6" fill="#334155">sederhana &amp; hormat</text>' +
+      '<rect x="310" y="12" width="144" height="76" rx="11" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      '<text x="382" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#991B1B">✕ HINDARI</text>' +
+      '<text x="382" y="53" text-anchor="middle" font-size="8.6" fill="#991B1B">Mengasihani berlebihan</text><text x="382" y="66" text-anchor="middle" font-size="8.6" fill="#991B1B">atau abaikan prosedur</text>' +
+      '</svg>',
+      "<b>Prinsip utama:</b> Bantu kelompok rentan secara <b>bermartabat, transparan ke antrean lain, dan tetap patuh prosedur</b>!"
+    ));
+  } catch (e) {
+    try { console.error("kepmen-674-extra-materi", e); } catch (_) {}
+  }
+})();
