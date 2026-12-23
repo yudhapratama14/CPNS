@@ -189,3 +189,86 @@
     top: 28px !important;
   }
 }
+
+/* ==========================================================================
+   PERF FIX: Hentikan CPU tinggi di #nav (hapus backdrop-filter & animasi infinite)
+   ========================================================================== */
+html body #nav,
+html body #nav *,
+html body #nav *::before,
+html body #nav *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body #nav .nav-btn[data-view="tryout"]:not(.is-active) svg {
+  animation: none !important;
+}
+
+/* ==========================================================================
+   ARENA TRYOUT COMPACT: Target SKD mini & spacing lebih rapat
+   ========================================================================== */
+#view-tryout .atg,
+#view-tryout #arTg {
+  padding: 10px 14px !important;
+  margin: 10px 0 12px !important;
+  border-radius: 16px !important;
+}
+#view-tryout .atg-head {
+  gap: 8px !important;
+  margin-bottom: 6px !important;
+  align-items: center !important;
+}
+#view-tryout .atg-eb {
+  font-size: 9.5px !important;
+  letter-spacing: 0.08em !important;
+}
+#view-tryout .atg-head h3 {
+  font-size: 13.5px !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+#view-tryout .atg-tot {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+}
+#view-tryout .atg-tot b {
+  font-size: 18px !important;
+  line-height: 1 !important;
+}
+#view-tryout .atg-tot small {
+  font-size: 10.5px !important;
+}
+#view-tryout .atg-seg {
+  margin: 6px 0 8px !important;
+  padding: 3px !important;
+  border-radius: 10px !important;
+}
+#view-tryout .atg-seg button {
+  padding: 4px 8px !important;
+  font-size: 11.5px !important;
+  min-height: 28px !important;
+  border-radius: 8px !important;
+}
+#view-tryout .atg-rows {
+  gap: 4px !important;
+}
+#view-tryout .atg-row {
+  padding: 2px 0 !important;
+  gap: 8px !important;
+  font-size: 12px !important;
+}
+#view-tryout .atg-bar {
+  height: 5px !important;
+}
+#view-tryout .atg-key,
+#view-tryout .atg-note {
+  display: none !important;
+}
+#view-tryout .atg-more {
+  margin-top: 4px !important;
+  font-size: 11.5px !important;
+}
+#view-tryout .atg-more summary {
+  padding: 2px 0 !important;
+}
