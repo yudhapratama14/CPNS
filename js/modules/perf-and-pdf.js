@@ -226,30 +226,8 @@
   }
 
   function mountResumeCard() {
-    var peta = document.getElementById("peta");
-    if (!peta || peta.hidden) return;
-    var raw = null;
-    try { raw = JSON.parse(localStorage.getItem(LAST_KEY) || "null"); } catch (e) {}
-    if (!raw || !raw.id) return;
     var ex = document.getElementById("skdResumeCard");
-    var label = raw.t === "latihan" ? "Latihan Soal" : "Materi";
-    if (!ex) {
-      ex = document.createElement("div");
-      ex.id = "skdResumeCard";
-      ex.className = "skd-resume-card";
-      peta.insertBefore(ex, peta.firstChild);
-    }
-    var titleEsc = String(raw.title || raw.id).replace(/[&<>"]/g, function (c) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
-    });
-    ex.innerHTML =
-      '<div class="skd-res-txt"><small>PROGRES TERSIMPAN DI PERANGKAT INI</small><b>Lanjutkan ' + label + ': ' + titleEsc + '</b></div>' +
-      '<button type="button" class="skd-res-go">▶ Lanjutkan</button>';
-    ex.querySelector(".skd-res-go").onclick = function () {
-      if (typeof window.__openLesson === "function") {
-        window.__openLesson(raw.id, raw.i || 0, raw.t || "materi", raw.sub ? { sub: raw.sub } : undefined);
-      }
-    };
+    if (ex) ex.remove();
   }
   function fallbackCopy(txt, cb) {
     try {
