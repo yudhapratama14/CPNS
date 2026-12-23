@@ -1,5 +1,5 @@
 /* === script#53 === */
-document.addEventListener("click",function(e){if(e.target.closest(".nav-btn,.sg-bar,.l-search,.sg-quick button")){try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}});
+document.addEventListener("click",function(e){if(e.isTrusted&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&e.target.closest(".nav-btn,.sg-bar,.l-search,.sg-quick button")){try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}});
 ;
 
 /* === script#54 #materi-shuf-js === */
