@@ -884,3 +884,24 @@ html[data-theme=dark] body header.home .hero .t-btn {
     opacity: 0.65 !important;
   }
 }
+
+/* ==========================================================================
+   KISAH PANJANG CINEMA ANIMATIONS (GPU-only transform/opacity, mati di Eco CPU)
+   ========================================================================== */
+@keyframes ksCloud { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+@keyframes ksBird { 0% { transform: translate(0, 0); } 50% { transform: translate(22px, -6px); } 100% { transform: translate(0, 0); } }
+@keyframes ksSun { 0%, 100% { transform: scale(1); opacity: 0.95; } 50% { transform: scale(1.07); opacity: 1; } }
+@keyframes ksMarch { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-3.5px) rotate(-1.5deg); } 75% { transform: translateY(-2px) rotate(1.5deg); } }
+@keyframes ksFlag { 0%, 100% { transform: skewY(0deg); } 50% { transform: skewY(-5deg); } }
+@keyframes ksRise { 0% { transform: translateY(18px); opacity: 0; } 25% { opacity: 0.85; } 100% { transform: translateY(-60px); opacity: 0; } }
+@keyframes ksConfetti { 0% { transform: translateY(-16px) rotate(0deg); opacity: 0; } 20% { opacity: 0.9; } 100% { transform: translateY(110px) rotate(220deg); opacity: 0; } }
+@keyframes ksSceneIn { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
+
+.ks-sv { animation: ksSceneIn 0.35s ease-out; }
+.ks-sv .ks-anim-cloud { animation: ksCloud 9s ease-in-out infinite; }
+.ks-sv .ks-anim-bird { animation: ksBird 6.5s ease-in-out infinite; }
+.ks-sv .ks-anim-sun { transform-box: fill-box; transform-origin: center; animation: ksSun 4.5s ease-in-out infinite; }
+.ks-sv .ks-anim-march { transform-box: fill-box; transform-origin: 50% 90%; animation: ksMarch 1.4s ease-in-out infinite; }
+.ks-sv .ks-anim-flag { transform-box: fill-box; transform-origin: left center; animation: ksFlag 1.8s ease-in-out infinite; }
+.ks-sv .ks-fx-rise { animation: ksRise 3.8s ease-out infinite; }
+.ks-sv .ks-fx-fall { animation: ksConfetti 4.4s linear infinite; }
