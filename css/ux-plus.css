@@ -625,7 +625,7 @@ html body .kp-ov.is-open .kp-box .kp-isi > .kp-trust { order: 10 !important; }
 html body .coret,
 html body #lesson .coret,
 html body #ar .coret {
-  font-family: var(--font, "Figtree", system-ui, sans-serif) !important;
+  font-family: "Coret", cursive !important;
   position: relative !important;
   padding: 15px 17px !important;
   margin: 12px 0 !important;
@@ -635,8 +635,8 @@ html body #ar .coret {
   border: 1px solid rgba(16, 44, 82, 0.1) !important;
   box-shadow: 0 6px 20px -12px rgba(16, 44, 82, 0.16) !important;
   color: #1E293B !important;
-  font-size: 14px !important;
-  line-height: 1.55 !important;
+  font-size: 16.5px !important;
+  line-height: 1.6 !important;
 }
 html body .coret::before,
 html body .coret::after,
@@ -660,6 +660,7 @@ html[data-theme=dark] body #ar .coret {
 }
 html body #lesson .coret .tt,
 html body #ar .coret .tt {
+  font-family: var(--font, "Figtree", system-ui, sans-serif) !important;
   display: inline-block !important;
   padding: 4px 11px !important;
   margin: 0 0 10px !important;
