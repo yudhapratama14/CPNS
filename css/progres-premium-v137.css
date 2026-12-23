@@ -710,10 +710,19 @@ html.sepia-read {
   --line: rgba(92, 68, 38, 0.16) !important;
 }
 
+/* Outer frame (body, #app, #nav) TETAP PUTIH bersih; hanya lembar isi #main yang jadi kertas sepia hangat */
 html.skd-sepia body,
 html.sepia-read body,
 html.skd-sepia body #app,
 html.sepia-read body #app,
+html.skd-sepia body #nav,
+html.sepia-read body #nav,
+html.skd-sepia body.nav-collapsed #nav,
+html.sepia-read body.nav-collapsed #nav {
+  background: #FFFFFF !important;
+  background-image: none !important;
+}
+
 html.skd-sepia body #main,
 html.sepia-read body #main,
 html.skd-sepia body #lesson,
@@ -722,17 +731,6 @@ html.skd-sepia body #ar,
 html.sepia-read body #ar {
   background: #F2E9D5 !important;
   background-image: none !important;
-  color: #2B2014 !important;
-}
-
-/* Sidebar (expanded, collapsed, & mobile bottom nav) */
-html.skd-sepia body #nav,
-html.sepia-read body #nav,
-html.skd-sepia body.nav-collapsed #nav,
-html.sepia-read body.nav-collapsed #nav {
-  background: #EBE0C7 !important;
-  background-image: none !important;
-  border-color: rgba(92, 68, 38, 0.18) !important;
   color: #2B2014 !important;
 }
 

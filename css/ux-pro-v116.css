@@ -32,7 +32,10 @@ html.sepia-read {
   --ink-soft: #6E5840;
 }
 html.skd-sepia body,
-html.sepia-read body,
+html.sepia-read body {
+  background: #FFFFFF !important;
+  color: #2C2115 !important;
+}
 html.skd-sepia #main,
 html.sepia-read #main,
 html.skd-sepia #lesson,
@@ -42,9 +45,7 @@ html.sepia-read #lesson {
 }
 html.skd-sepia #nav,
 html.sepia-read #nav {
-  background: #EDE3CC !important;
-  border-color: rgba(92, 68, 38, 0.16) !important;
-  color: #2C2115 !important;
+  background: #FFFFFF !important;
 }
 html.skd-sepia .card,
 html.sepia-read .card,
