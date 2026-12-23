@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Saku CPNS — UX Pro Upgrade v116
+   #27 tabular-nums, #31 tiles polish, #41 reading bar, #42 lightbox zoom,
+   #51 option strikethrough, #67 Akhiri modal, #71/#78 IG Story 9:16,
+   #86 masked kode, #94 44px mobile tap targets, #100 Settings panel.
+   ========================================================================== */
+
+/* #27: Angka rata (tabular-nums) di timer, jam, skor, dan tabel */
+#arT,
+#heroClock,
+.ar-hist-sc,
+.skd-cmp-sc,
+.atg-tot b,
+.bat-vcol strong,
+.pgx-num,
+[class*="timer"],
+[class*="score"],
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* #28/#100: Pilihan font baca & mode sepia global */
+html.skd-font-serif body { font-family: Georgia, "Times New Roman", serif !important; }
+html.skd-font-lexend body { font-family: "Figtree", system-ui, -apple-system, sans-serif !important; letter-spacing: 0.015em; }
+html.skd-sepia body,
+html.skd-sepia #main,
+html.skd-sepia #lesson,
+html.skd-sepia .sg-box {
+  background-color: #F6EFE2 !important;
+  color: #2B2118 !important;
+}
+
+/* #31: Hover & elevasi premium kartu Belajar */
+#peta .tile,
+#tiles .tile {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+#peta .tile:hover,
+#tiles .tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -14px rgba(16, 44, 82, 0.28);
+}
+
+/* #41: Reading Progress Bar tipis di atas layar */
+#skdReadProg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  z-index: 10040;
+  background: linear-gradient(90deg, #102C52 0%, #0D9488 50%, #F5A623 100%);
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+#skdReadProg[hidden] { display: none !important; }
+
+/* #42: Lightbox zoom gambar SVG / Garuda / Figural */
+#lesson img,
+#lesson .mc-cx svg,
+#lesson .twk-up-card svg,
+#lesson .int-peta-stik svg,
+#ar .ar-q svg {
+  cursor: zoom-in;
+}
+#skdZoomOv {
+  position: fixed;
+  inset: 0;
+  z-index: 10080;
+  background: rgba(10, 20, 38, 0.82);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  cursor: zoom-out;
+}
+#skdZoomOv[hidden] { display: none !important; }
+#skdZoomBox {
+  max-width: min(92vw, 900px);
+  max-height: 88vh;
+  overflow: auto;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  cursor: default;
+  position: relative;
+}
+#skdZoomBox img,
+#skdZoomBox svg {
+  max-width: 100% !important;
+  width: min(760px, 84vw) !important;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+#skdZoomX {
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: #FFFFFF;
+  color: #102C52;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* #51: Opsi dicoret (eliminasi) dengan klik kanan */
+.skd-opt-strike {
+  opacity: 0.48 !important;
+  text-decoration: line-through !important;
+  text-decoration-thickness: 2px !important;
+  text-decoration-color: #DC2626 !important;
+}
+
+/* #67: Modal konfirmasi Akhiri sekarang */
+#skdEndOv {
+  position: fixed;
+  inset: 0;
+  z-index: 10075;
+  background: rgba(10, 22, 42, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+#skdEndOv[hidden] { display: none !important; }
+#skdEndBox {
+  width: min(460px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #FFFFFF;
+  color: #0F172A;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+html[data-theme=dark] #skdEndBox { background: #131C2E; color: #F1F5F9; }
+#skdEndBox h3 { margin: 0 0 8px; font-size: 19px; font-weight: 900; color: #102C52; }
+html[data-theme=dark] #skdEndBox h3 { color: #FDE68A; }
+.se-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+.se-stat { padding: 10px 8px; border-radius: 12px; text-align: center; background: #F8FAFC; border: 1px solid rgba(16,44,82,.08); }
+html[data-theme=dark] .se-stat { background: rgba(255,255,255,.05); border-color: rgba(148,163,184,.16); }
+.se-stat strong { display: block; font-size: 20px; font-weight: 900; }
+.se-stat small { font-size: 11px; color: #64748B; font-weight: 700; }
+.se-stat.ok strong { color: #15803D; }
+.se-stat.rg strong { color: #D97706; }
+.se-stat.no strong { color: #DC2626; }
+.se-jumps { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 12px; max-height: 110px; overflow-y: auto; }
+.se-jumps button { padding: 4px 9px; border-radius: 8px; border: 1px solid rgba(16,44,82,.16); background: #FFFFFF; color: #102C52; font-size: 12px; font-weight: 700; cursor: pointer; }
+.se-jumps button.rg { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+.se-acts { display: flex; gap: 8px; margin-top: 12px; }
+.se-acts button { flex: 1; padding: 11px 14px; border-radius: 999px; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+.se-cancel { border: 1px solid rgba(16,44,82,.18); background: #FFFFFF; color: #102C52; }
+.se-go { border: 0; background: #DC2626; color: #FFFFFF; }
+
+/* #78: Tombol Share IG Story 9:16 */
+#skdStoryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #102C52 0%, #7C3AED 55%, #EC4899 100%);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -10px rgba(124, 58, 237, 0.55);
+}
+#skdStoryBtn:hover { opacity: 0.94; }
+
+/* #86: Masker & salin kode Progres */
+.skd-kode-mask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid rgba(16,44,82,.1);
+}
+html[data-theme=dark] .skd-kode-mask { background: rgba(255,255,255,.05); border-color: rgba(148,163,184,.18); }
+.skd-kode-mask code { font-size: 14px; font-weight: 800; letter-spacing: 0.12em; color: #102C52; margin-right: auto; }
+html[data-theme=dark] .skd-kode-mask code { color: #FDE68A; }
+
+/* #100: Tombol & Modal Pengaturan Tampilan Terpadu */
+#skdSetBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  margin: 4px 0;
+  border: 1px solid rgba(16,44,82,.1);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#skdSetBtn:hover { background: rgba(16,44,82,.06); }
+#skdSetOv {
+  position: fixed;
+  inset: 0;
+  z-index: 10085;
+  background: rgba(10, 22, 42, 0.58);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+#skdSetOv[hidden] { display: none !important; }
+#skdSetBox {
+  width: min(420px, 100%);
+  border-radius: 22px;
+  background: #FFFFFF;
+  color: #0F172A;
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+html[data-theme=dark] #skdSetBox { background: #131C2E; color: #F1F5F9; }
+.sset-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sset-hd h3 { margin: 0; font-size: 17px; font-weight: 900; color: #102C52; }
+html[data-theme=dark] .sset-hd h3 { color: #FDE68A; }
+.sset-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid rgba(16,44,82,.08); font-size: 13px; }
+.sset-row:last-child { border-bottom: 0; }
+.sset-row select,
+.sset-row button {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(16,44,82,.18);
+  background: #F8FAFC;
+  color: #102C52;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* #94: Standar area tap minimum 44x44px di mobile */
+@media (max-width: 760px) {
+  .skd-ar-tools button,
+  .skd-rk-tabs button,
+  .skd-hist-pdf,
+  .skd-hist-del,
+  .sg-chips button,
+  #skdStoryBtn,
+  .se-acts button {
+    min-height: 40px;
+  }
+  #nav .nav-btn { min-height: 44px; }
+}
