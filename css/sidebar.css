@@ -1,49 +1,76 @@
 /* ==========================================================================
-   SIDEBAR v5 (desktop saja, >= 900px)
-   Minimalis editorial flush-left putih bersih, tanpa kotak/clutter:
-   - Panel putih full-height menempel tepi kiri (tanpa card/shadow berat)
-   - Logo center bersih di atas, tanpa teks ganda/pill/garis pemisah
-   - Menu polos (ikon garis gelap + teks), tanpa header MENU/LAINNYA & tanpa Alt+1
-   - Item aktif: TANPA background fill — hanya bar vertikal di tepi kiri + ikon & teks aksen amber Saku CPNS
+   SIDEBAR v6 (desktop saja, >= 900px)
+   Persis estetika referensi:
+   - Outer shell putih murni (#FFFFFF), sidebar ramping 196px tanpa garis border kasar
+   - Konten utama (#main) berbentuk kanvas membulat lembut (border-radius: 28px, #F5F7FB)
+   - Logo center bersih di atas, menu rapat & tajam (icon 18px, teks 13.5px)
+   - Item aktif: tanpa fill, hanya bar vertikal di tepi kiri + ikon & teks aksen amber
    - Traktir kopi duduk rapi di bawah (gaya "Log out" di referensi)
-   - Mobile (< 900px) TIDAK disentuh sama sekali.
+   - Mobile (< 900px) & mode ujian (body.ex-focus) TIDAK terganggu.
    ========================================================================== */
 @media (min-width: 900px) {
-  /* ---------- 1. Flush Full-Height Sidebar Panel ---------- */
+  /* ---------- 1. Outer White Shell + Rounded Main Canvas ---------- */
+  html body {
+    --sidebar-w: 196px;
+    background: #FFFFFF !important;
+  }
+  html[data-theme=dark] body {
+    background: #0A101D !important;
+  }
+
+  html body:not(.ex-focus) #main {
+    margin: 14px 14px 14px 196px !important;
+    padding: 32px clamp(24px, 3vw, 44px) 64px !important;
+    border-radius: 28px !important;
+    background: #F5F7FB !important;
+    min-height: calc(100vh - 28px) !important;
+    box-sizing: border-box !important;
+  }
+  html[data-theme=dark] body:not(.ex-focus) #main {
+    background: #111827 !important;
+  }
+  html body.nav-collapsed:not(.ex-focus) #main {
+    margin: 14px 14px 14px 68px !important;
+    padding: 32px clamp(24px, 3vw, 44px) 64px !important;
+  }
+  html body.ex-focus #main {
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* ---------- 2. Slim Flush-Left White Sidebar (No Harsh Divider) ---------- */
   html body #nav {
     top: 0 !important;
     left: 0 !important;
     bottom: 0 !important;
     height: 100vh !important;
-    width: var(--sidebar-w, 240px) !important;
+    width: 196px !important;
     padding: 0 !important;
     border: 0 !important;
-    border-right: 1px solid rgba(16, 44, 82, 0.065) !important;
     border-radius: 0 !important;
     background: #FFFFFF !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-    color: #1F2937 !important;
+    color: #334155 !important;
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
   }
   html[data-theme=dark] body #nav {
-    background: #0D1424 !important;
-    border-right-color: rgba(148, 163, 184, 0.12) !important;
-    color: #E2E8F0 !important;
+    background: #0A101D !important;
+    color: #CBD5E1 !important;
   }
   html body #nav::before,
   html body #nav::after { display: none !important; }
 
-  /* ---------- 2. Centered Minimal Brand Logo ---------- */
+  /* ---------- 3. Centered Compact Brand Logo ---------- */
   html body #nav .brand {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     margin: 0 !important;
-    padding: 32px 20px 30px !important;
+    padding: 30px 16px 28px !important;
     background: none !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -51,8 +78,8 @@
   }
   html body #nav .brand .brand-mark {
     flex: none !important;
-    width: 72px !important;
-    height: 50px !important;
+    width: 58px !important;
+    height: 42px !important;
     margin: 0 !important;
     padding: 0 !important;
     border: 0 !important;
@@ -65,21 +92,21 @@
   }
   html[data-theme=dark] body #nav .brand .brand-mark {
     background-color: #FFFFFF !important;
-    border-radius: 12px !important;
+    border-radius: 10px !important;
     padding: 4px !important;
-    background-size: 80% auto !important;
+    background-size: 78% auto !important;
   }
   html body #nav .brand-txt { display: none !important; }
 
-  /* ---------- 3. Clean Menu List (zero section headers / kbd clutter) ---------- */
+  /* ---------- 4. Tight, Clean Menu List ---------- */
   html body #nav .nav-list {
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
     align-items: stretch !important;
     flex: 1 1 auto !important;
-    gap: 6px !important;
-    padding: 8px 0 0 !important;
+    gap: 2px !important;
+    padding: 4px 0 0 !important;
     margin: 0 !important;
     list-style: none !important;
   }
@@ -99,21 +126,21 @@
     padding-top: 0 !important;
     border-top: 0 !important;
   }
-  /* Push bottom utility (Traktir kopi) to bottom like "Log out" in reference */
+  /* Push Traktir kopi cleanly to bottom like "Log out" */
   html body #nav .nav-list > li:has(.nav-kopi) {
     margin-top: auto !important;
-    padding-top: 12px !important;
-    padding-bottom: 8px !important;
+    padding-top: 10px !important;
+    padding-bottom: 6px !important;
   }
 
-  /* Hide keyboard shortcut hints (Alt+1, Alt+2, Alt+3) */
+  /* Hide Alt+1/2/3 hints */
   html body #nav .nav-btn .kbd-hint,
   html body #nav .nav-btn kbd,
   html body #nav .nav-btn .nav-kbd {
     display: none !important;
   }
 
-  /* ---------- 4. Minimalist Menu Button (No Pill / No Box) ---------- */
+  /* ---------- 5. Compact Crisp Menu Items ---------- */
   html body:not(.nav-collapsed) #nav li .nav-btn,
   html body:not(.nav-collapsed) #nav li .nav-btn[data-view="tryout"],
   html body:not(.nav-collapsed) #nav li .nav-btn.nav-kopi,
@@ -125,20 +152,20 @@
     display: flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: 14px !important;
+    gap: 12px !important;
     width: 100% !important;
-    min-height: 44px !important;
-    padding: 10px 20px 10px 28px !important;
+    min-height: 40px !important;
+    padding: 8px 16px 8px 24px !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #1F2937 !important;
-    font-size: 14px !important;
+    color: #334155 !important;
+    font-size: 13.5px !important;
     font-weight: 500 !important;
     letter-spacing: -0.005em !important;
     transform: none !important;
-    transition: color 0.18s ease, background-color 0.18s ease !important;
+    transition: color 0.16s ease, background-color 0.16s ease !important;
   }
   html[data-theme=dark] body #nav li .nav-btn,
   html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"],
@@ -150,21 +177,21 @@
   html body #nav li .nav-btn[data-view="tryout"] svg,
   html body #nav li .nav-btn.nav-kopi svg {
     flex: none !important;
-    width: 21px !important;
-    height: 21px !important;
-    min-width: 21px !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
     padding: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
     stroke: currentColor !important;
     stroke-width: 1.75 !important;
-    color: #111827 !important;
+    color: #1E293B !important;
     opacity: 1 !important;
     filter: none !important;
     animation: none !important;
     transform: none !important;
-    transition: color 0.18s ease !important;
+    transition: color 0.16s ease !important;
   }
   html[data-theme=dark] body #nav li .nav-btn svg,
   html[data-theme=dark] body #nav li .nav-btn[data-view="tryout"] svg,
@@ -180,13 +207,12 @@
   html body #nav li .nav-btn:hover:not(.is-active),
   html body #nav li .nav-btn.nav-kopi:hover:not(.is-active) {
     background: rgba(16, 44, 82, 0.03) !important;
-    color: #102C52 !important;
+    color: #0F172A !important;
     transform: none !important;
   }
   html body #nav li .nav-btn:hover:not(.is-active) svg,
   html body #nav li .nav-btn.nav-kopi:hover:not(.is-active) svg {
-    color: #102C52 !important;
-    transform: none !important;
+    color: #0F172A !important;
   }
   html[data-theme=dark] body #nav li .nav-btn:hover:not(.is-active),
   html[data-theme=dark] body #nav li .nav-btn.nav-kopi:hover:not(.is-active) {
@@ -198,12 +224,12 @@
     color: #FFFFFF !important;
   }
 
-  /* ---------- 5. Active State: Flush Left Accent Bar + Accent Icon & Text (No Fill!) ---------- */
+  /* ---------- 6. Active Item: Flush-Left Accent Pill + Warm Amber Icon & Text ---------- */
   html body #nav li .nav-btn.is-active,
   html body #nav li .nav-btn[data-view="tryout"].is-active {
     background: transparent !important;
     color: #D97706 !important;
-    font-weight: 650 !important;
+    font-weight: 600 !important;
     box-shadow: none !important;
   }
   html body #nav li .nav-btn.is-active svg,
@@ -228,10 +254,10 @@
     right: auto !important;
     top: 50% !important;
     width: 4px !important;
-    height: 28px !important;
+    height: 24px !important;
     margin: 0 !important;
     transform: translateY(-50%) !important;
-    border-radius: 0 6px 6px 0 !important;
+    border-radius: 0 5px 5px 0 !important;
     background: #E59418 !important;
     box-shadow: none !important;
   }
@@ -241,31 +267,31 @@
   }
   html body #nav li .nav-btn.is-active::before { display: none !important; }
 
-  /* ---------- 6. Hide Cluttered Motivation Card; Keep Whisper-Quiet Social Footer ---------- */
+  /* ---------- 7. Clean Footer (No Bulky Card) ---------- */
   html body #nav .nav-moti { display: none !important; }
   html body #nav .nav-me {
     display: flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: 6px !important;
+    gap: 4px !important;
     margin: 0 !important;
-    padding: 6px 24px 20px !important;
+    padding: 2px 16px 20px 18px !important;
     border: 0 !important;
     background: none !important;
   }
   html body #nav .nav-me a {
-    width: 30px !important;
-    height: 30px !important;
+    width: 28px !important;
+    height: 28px !important;
     border: 0 !important;
     border-radius: 8px !important;
     background: transparent !important;
     color: #94A3B8 !important;
     box-shadow: none !important;
-    transition: color 0.18s ease, background-color 0.18s ease !important;
+    transition: color 0.16s ease, background-color 0.16s ease !important;
   }
-  html body #nav .nav-me a svg { width: 16px !important; height: 16px !important; }
+  html body #nav .nav-me a svg { width: 15px !important; height: 15px !important; }
   html body #nav .nav-me a:hover {
-    background: rgba(16, 44, 82, 0.06) !important;
+    background: rgba(16, 44, 82, 0.05) !important;
     color: #102C52 !important;
     transform: none !important;
     box-shadow: none !important;
@@ -275,45 +301,46 @@
     color: #FFFFFF !important;
   }
 
-  /* ---------- 7. Subtle Collapse Toggle on Right Edge ---------- */
+  /* ---------- 8. Subtle Toggle Button Seated Cleanly on Canvas Seam ---------- */
   html body #navToggle {
     top: 32px !important;
-    left: calc(var(--sidebar-w, 240px) - 13px) !important;
+    left: 183px !important;
     width: 26px !important;
     height: 26px !important;
     border-radius: 50% !important;
     background: #FFFFFF !important;
     color: #64748B !important;
-    border: 1px solid rgba(16, 44, 82, 0.1) !important;
-    box-shadow: 0 2px 6px rgba(16, 24, 40, 0.08) !important;
-    transition: left 0.2s ease, color 0.18s ease, border-color 0.18s ease !important;
+    border: 1px solid rgba(16, 44, 82, 0.09) !important;
+    box-shadow: 0 2px 6px rgba(16, 24, 40, 0.07) !important;
+    opacity: 0.78;
+    transition: left 0.2s ease, opacity 0.18s ease, color 0.18s ease !important;
   }
   html body #navToggle:hover {
+    opacity: 1;
     color: #102C52 !important;
-    border-color: rgba(16, 44, 82, 0.22) !important;
   }
   html[data-theme=dark] body #navToggle {
     background: #162036 !important;
     color: #94A3B8 !important;
-    border-color: rgba(148, 163, 184, 0.2) !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
   }
   html body #navToggle svg { width: 13px !important; height: 13px !important; }
   html body #navToggle:focus:not(:focus-visible) { outline: none !important; }
 
-  /* ---------- 8. Collapsed Rail (Flush Full-Height Minimal White Rail) ---------- */
+  /* ---------- 9. Collapsed Rail (68px Slim White Rail) ---------- */
   html body.nav-collapsed #nav {
-    width: 72px !important;
+    width: 68px !important;
     padding: 0 !important;
     border-radius: 0 !important;
     align-items: center !important;
   }
   html body.nav-collapsed #nav .brand {
     width: 100% !important;
-    padding: 28px 0 26px !important;
+    padding: 28px 0 24px !important;
   }
   html body.nav-collapsed #nav .brand .brand-mark {
-    width: 44px !important;
-    height: 36px !important;
+    width: 40px !important;
+    height: 32px !important;
   }
   html body.nav-collapsed #nav .nav-me,
   html body.nav-collapsed #nav .nav-btn span { display: none !important; }
@@ -321,9 +348,9 @@
   html body.nav-collapsed #nav .nav-list {
     width: 100% !important;
     align-items: center !important;
-    gap: 6px !important;
+    gap: 4px !important;
   }
-  html body.nav-collapsed #nav .nav-list li {
+  html body.nav-collapsed #nav .nav-list > li {
     width: 100% !important;
     display: flex !important;
     justify-content: center !important;
@@ -332,8 +359,8 @@
   html body.nav-collapsed #nav li .nav-btn[data-view="tryout"],
   html body.nav-collapsed #nav li .nav-btn.nav-kopi {
     width: 100% !important;
-    height: 46px !important;
-    min-height: 46px !important;
+    height: 42px !important;
+    min-height: 42px !important;
     padding: 0 !important;
     gap: 0 !important;
     justify-content: center !important;
@@ -344,7 +371,7 @@
     padding-bottom: 20px !important;
   }
   html body.nav-collapsed #navToggle {
-    left: 59px !important;
+    left: 55px !important;
     top: 32px !important;
   }
 }
