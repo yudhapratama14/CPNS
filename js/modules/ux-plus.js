@@ -245,6 +245,54 @@
     var h = document.querySelector("#lesson h1, #lesson h2");
     return "skd-note-" + ((h && h.textContent) || "umum").trim().toLowerCase().slice(0, 40);
   }
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function printLessonClean(title) {
+    var materi = document.querySelector("#lesson .lc.materi");
+    if (!materi) { window.print(); return; }
+    // Buka semua <details> sementara agar seluruh sub-materi ikut tercetak rapi
+    var closed = [];
+    materi.querySelectorAll("details").forEach(function (d) {
+      if (!d.open) { d.open = true; closed.push(d); }
+    });
+    var hdr = document.getElementById("skdPrintHdr");
+    if (!hdr) {
+      hdr = document.createElement("div");
+      hdr.id = "skdPrintHdr";
+      materi.insertBefore(hdr, materi.firstChild);
+    }
+    var dt = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    hdr.innerHTML =
+      '<div class="sph-kicker">SAKU CPNS · RINGKASAN MATERI SKD 2026</div>' +
+      '<div class="sph-title">' + escHtml(title || "Ringkasan Materi") + '</div>' +
+      '<div class="sph-meta">Acuan resmi: Kepmen PANRB 674/2026 · Dicetak ' + escHtml(dt) + '</div>';
+
+    var ftr = document.getElementById("skdPrintFtr");
+    if (!ftr) {
+      ftr = document.createElement("div");
+      ftr.id = "skdPrintFtr";
+      ftr.textContent = "Saku CPNS (yudhapratama14.github.io/CPNS) — Belajar & Tryout SKD CPNS 2026 Gratis";
+      materi.appendChild(ftr);
+    }
+
+    document.body.classList.add("skd-printing-bab");
+    var cleaned = false;
+    function cleanup() {
+      if (cleaned) return;
+      cleaned = true;
+      document.body.classList.remove("skd-printing-bab");
+      closed.forEach(function (d) { d.open = false; });
+      window.removeEventListener("afterprint", cleanup);
+    }
+    window.addEventListener("afterprint", cleanup);
+    setTimeout(function () { window.print(); }, 80);
+    setTimeout(cleanup, 4000);
+  }
+
   function enhanceLesson() {
     var lesson = document.getElementById("lesson");
     if (!lesson || lesson.hidden) {
@@ -321,7 +369,7 @@
           ta.addEventListener("input", function () { lsSet(k, ta.value); });
           tb.parentNode.insertBefore(nb, tb.nextSibling);
         } else if (a === "print") {
-          window.print();
+          printLessonClean(title);
         }
       });
       if (document.documentElement.classList.contains("sepia-read")) tb.querySelector('[data-act="sepia"]').classList.add("is-on");

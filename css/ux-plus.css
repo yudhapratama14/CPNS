@@ -1655,3 +1655,147 @@ html[data-theme=dark] body header.home .hero .t-btn {
 }
 
 /* Kisah Panjang menggunakan animasi asli core.css & app-core.js tanpa override */
+
+/* ==========================================================================
+   CETAK BAB PDF PREMIUM (v154) — Tata Letak A4 Bersih & Rapi
+   ========================================================================== */
+#skdPrintHdr,
+#skdPrintFtr {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm;
+  }
+
+  body.skd-printing-bab {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Sembunyikan seluruh UI navigasi, tombol, toolbar, & dekorasi non-materi */
+  body.skd-printing-bab #nav,
+  body.skd-printing-bab #navToggle,
+  body.skd-printing-bab #navMiniLogo,
+  body.skd-printing-bab #rfBtn,
+  body.skd-printing-bab #uxProg,
+  body.skd-printing-bab #skdPomo,
+  body.skd-printing-bab .pomo-pill,
+  body.skd-printing-bab #pwaBar,
+  body.skd-printing-bab #skdToast,
+  body.skd-printing-bab .mkm,
+  body.skd-printing-bab .home-mascot,
+  body.skd-printing-bab aside.ab,
+  body.skd-printing-bab #peta,
+  body.skd-printing-bab #lesson .lh,
+  body.skd-printing-bab #lesson .ltabs,
+  body.skd-printing-bab #lesson .skd-tb,
+  body.skd-printing-bab #lesson .skd-toc,
+  body.skd-printing-bab #lesson #skdNoteBox,
+  body.skd-printing-bab #lesson #f5note,
+  body.skd-printing-bab #lesson .fl-ctl,
+  body.skd-printing-bab #lesson .ks-bar,
+  body.skd-printing-bab #lesson .hs-dots,
+  body.skd-printing-bab #lesson .ks-era,
+  body.skd-printing-bab #lesson button,
+  body.skd-printing-bab #lesson .sim {
+    display: none !important;
+  }
+
+  body.skd-printing-bab #app,
+  body.skd-printing-bab #main,
+  body.skd-printing-bab #view-belajar,
+  body.skd-printing-bab #view-belajar .view-inner,
+  body.skd-printing-bab #lesson,
+  body.skd-printing-bab #lesson .lc.materi {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  /* Header & Footer Cetak Profesional */
+  body.skd-printing-bab #skdPrintHdr {
+    display: block !important;
+    padding: 0 0 12px !important;
+    margin: 0 0 16px !important;
+    border-bottom: 2px solid #102C52 !important;
+  }
+  body.skd-printing-bab .sph-kicker {
+    font-size: 9pt !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    color: #0F766E !important;
+    margin-bottom: 4px !important;
+  }
+  body.skd-printing-bab .sph-title {
+    font-size: 18pt !important;
+    font-weight: 900 !important;
+    color: #102C52 !important;
+    line-height: 1.2 !important;
+    margin-bottom: 4px !important;
+  }
+  body.skd-printing-bab .sph-meta {
+    font-size: 9pt !important;
+    color: #475569 !important;
+  }
+  body.skd-printing-bab #skdPrintFtr {
+    display: block !important;
+    margin-top: 20px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid #CBD5E1 !important;
+    font-size: 8.5pt !important;
+    color: #64748B !important;
+    text-align: center !important;
+  }
+
+  /* Tipografi & Anti-Potong Halaman */
+  body.skd-printing-bab #lesson .lc.materi {
+    font-size: 10.5pt !important;
+    line-height: 1.55 !important;
+  }
+  body.skd-printing-bab #lesson h2,
+  body.skd-printing-bab #lesson h3,
+  body.skd-printing-bab #lesson h4,
+  body.skd-printing-bab #lesson details.mc > summary {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    color: #102C52 !important;
+  }
+  body.skd-printing-bab #lesson .card,
+  body.skd-printing-bab #lesson .kv,
+  body.skd-printing-bab #lesson .coret,
+  body.skd-printing-bab #lesson .tuj-head,
+  body.skd-printing-bab #lesson table,
+  body.skd-printing-bab #lesson figure {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+  }
+  body.skd-printing-bab #lesson details.mc {
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+    margin: 0 0 12px !important;
+    background: #FFFFFF !important;
+  }
+  body.skd-printing-bab #lesson details.mc > summary {
+    font-size: 11.5pt !important;
+    font-weight: 800 !important;
+    margin-bottom: 6px !important;
+  }
+  body.skd-printing-bab #lesson svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
