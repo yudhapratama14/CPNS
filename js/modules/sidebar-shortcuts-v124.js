@@ -26,6 +26,8 @@
     addKbd(nav.querySelector('.nav-btn[data-view="tryout"]'), "T");
     addKbd(nav.querySelector('.nav-btn[data-view="progres"]'), "P");
     addKbd(nav.querySelector('.nav-btn[data-sg="glo"]'), "G");
+    addKbd(nav.querySelector('.nav-btn[data-shx-open]'), "L");
+    addKbd(nav.querySelector('.nav-btn[data-kopi]'), "K");
     addKbd(document.getElementById("skdSetBtn"), "S");
     addKbd(document.getElementById("skdEcoBtn"), "E");
   }
@@ -50,6 +52,8 @@
     else if (k === "t" || k === "3") clickSel = '.nav-btn[data-view="tryout"]';
     else if (k === "p" || k === "4") clickSel = '.nav-btn[data-view="progres"]';
     else if (k === "g") clickSel = '.nav-btn[data-sg="glo"]';
+    else if (k === "l") clickSel = '.nav-btn[data-shx-open]';
+    else if (k === "k") clickSel = '.nav-btn[data-kopi]';
     else if (k === "s") clickSel = "#skdSetBtn";
     else if (k === "e") clickSel = "#skdEcoBtn";
     else if (k === "d") {
