@@ -151,16 +151,17 @@
     else nav.appendChild(btn);
   }
 
-  /* ---- #72: In-App Browser detector (IG / TikTok / FB / LINE / WA) ---- */
+  /* ---- #72: In-App Browser detector (X / Twitter / IG / TikTok / FB / LINE / WA / Threads) ---- */
   var ua = navigator.userAgent || "";
-  var isInApp = /Instagram|FBAN|FBAV|TikTok|BytedanceWebview|musical_ly|Line\/|MicroMessenger/i.test(ua);
+  var isInApp = /Instagram|FBAN|FBAV|TikTok|BytedanceWebview|musical_ly|Line\/|MicroMessenger|Twitter|X-App|Threads/i.test(ua);
   window.__isInAppBrowser = isInApp;
 
-  function makeInAppBanner() {
+  function makeInAppBanner(msgText) {
     var d = document.createElement("div");
     d.className = "skd-inapp-warn";
     d.innerHTML =
-      '<b>Dibuka dari aplikasi sosmed?</b> Unduhan PDF sering diblokir di browser bawaan IG/TikTok. ' +
+      '<b>Dibuka dari aplikasi sosmed (X / IG / TikTok)?</b> ' +
+      (msgText || 'Unduhan PDF dan penyimpanan progres sering terhapus otomatis di browser bawaan aplikasi. Buka di Chrome / Safari biar aman!') + ' ' +
       '<button type="button" class="skd-copy-url">Salin link untuk Chrome/Safari</button>';
     d.querySelector(".skd-copy-url").addEventListener("click", function () {
       var b = this;
@@ -171,6 +172,81 @@
       } else fallbackCopy(url, done);
     });
     return d;
+  }
+
+  /* Peringatan global di Beranda / Belajar kalau user buka dari X/IG/TikTok agar progres tidak hilang */
+  function mountInAppGlobalWarn() {
+    if (!isInApp) return;
+    try { if (sessionStorage.getItem("skd-inapp-dismiss") === "1") return; } catch (e) {}
+    ["#view-home .view-inner", "#view-belajar .view-inner"].forEach(function (sel) {
+      var host = document.querySelector(sel);
+      if (!host || host.querySelector(".skd-inapp-global")) return;
+      var b = makeInAppBanner("Browser bawaan aplikasi sering mereset progres belajar & latihan saat ditutup. Buka di Chrome/Safari agar progres tersimpan otomatis!");
+      b.classList.add("skd-inapp-global");
+      var x = document.createElement("button");
+      x.type = "button";
+      x.className = "skd-inapp-x";
+      x.textContent = "×";
+      x.setAttribute("aria-label", "Tutup peringatan");
+      x.addEventListener("click", function () {
+        try { sessionStorage.setItem("skd-inapp-dismiss", "1"); } catch (e) {}
+        document.querySelectorAll(".skd-inapp-global").forEach(function (el) { el.remove(); });
+      });
+      b.appendChild(x);
+      host.insertBefore(b, host.firstChild);
+    });
+  }
+
+  /* Simpan & tampilkan kartu 'Lanjutkan Belajar Terakhir' agar user tidak merasa ngulang dari awal */
+  var LAST_KEY = "skd-last-lesson";
+  function hookLastLesson() {
+    if (typeof window.__openLesson !== "function" || window.__openLesson._skdWrapped) return;
+    var orig = window.__openLesson;
+    var wrapped = function (id, i, t, o) {
+      var res = orig.apply(this, arguments);
+      try {
+        var h = document.querySelector("#lesson h2, #lesson h3");
+        var rec = {
+          id: id,
+          i: typeof i === "number" ? i : 0,
+          t: t || "materi",
+          sub: (o && o.sub) || null,
+          title: (h && h.textContent) ? h.textContent.trim().slice(0, 60) : String(id || "").toUpperCase(),
+          at: Date.now()
+        };
+        localStorage.setItem(LAST_KEY, JSON.stringify(rec));
+      } catch (e) {}
+      return res;
+    };
+    wrapped._skdWrapped = true;
+    window.__openLesson = wrapped;
+  }
+
+  function mountResumeCard() {
+    var peta = document.getElementById("peta");
+    if (!peta || peta.hidden) return;
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(LAST_KEY) || "null"); } catch (e) {}
+    if (!raw || !raw.id) return;
+    var ex = document.getElementById("skdResumeCard");
+    var label = raw.t === "latihan" ? "Latihan Soal" : "Materi";
+    if (!ex) {
+      ex = document.createElement("div");
+      ex.id = "skdResumeCard";
+      ex.className = "skd-resume-card";
+      peta.insertBefore(ex, peta.firstChild);
+    }
+    var titleEsc = String(raw.title || raw.id).replace(/[&<>"]/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c];
+    });
+    ex.innerHTML =
+      '<div class="skd-res-txt"><small>PROGRES TERSIMPAN DI PERANGKAT INI</small><b>Lanjutkan ' + label + ': ' + titleEsc + '</b></div>' +
+      '<button type="button" class="skd-res-go">▶ Lanjutkan</button>';
+    ex.querySelector(".skd-res-go").onclick = function () {
+      if (typeof window.__openLesson === "function") {
+        window.__openLesson(raw.id, raw.i || 0, raw.t || "materi", raw.sub ? { sub: raw.sub } : undefined);
+      }
+    };
   }
   function fallbackCopy(txt, cb) {
     try {
@@ -259,7 +335,15 @@
   function init() {
     mountEcoBtn();
     enhancePdfUI();
-    var obs = new MutationObserver(window.__debounce(enhancePdfUI, 250));
+    mountInAppGlobalWarn();
+    hookLastLesson();
+    mountResumeCard();
+    var obs = new MutationObserver(window.__debounce(function () {
+      enhancePdfUI();
+      mountInAppGlobalWarn();
+      hookLastLesson();
+      mountResumeCard();
+    }, 250));
     obs.observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

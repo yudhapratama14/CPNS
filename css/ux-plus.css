@@ -1257,6 +1257,61 @@ html[data-theme=dark] .skd-read-time {
   background: rgba(245, 166, 35, 0.14);
   color: #FDE68A;
 }
+
+/* Banner peringatan in-app browser (X / IG / TikTok) + kartu Lanjutkan Terakhir */
+.skd-inapp-global {
+  position: relative;
+  margin: 0 0 12px !important;
+  padding: 11px 36px 11px 14px !important;
+  border-radius: 14px !important;
+  border: 1.5px solid #F59E0B !important;
+  background: #FFFBEB !important;
+  color: #78350F !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+}
+.skd-inapp-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(120, 53, 15, 0.12);
+  color: #78350F;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.skd-resume-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #102C52 0%, #1C447A 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -14px rgba(16, 44, 82, 0.45);
+}
+.skd-res-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.skd-res-txt small { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: #FDE68A; }
+.skd-res-txt b { font-size: 14.5px; font-weight: 800; color: #FFFFFF; }
+.skd-res-go {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #F5A623;
+  color: #0A1F3D;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.skd-res-go:hover { background: #FBBF24; }
 html[data-theme=dark] body #lesson .coret,
 html[data-theme=dark] body #ar .coret {
   background: #131C2E !important;
