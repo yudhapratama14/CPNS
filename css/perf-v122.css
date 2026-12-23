@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Saku CPNS — Performance & Rendering Architecture v122
+   - content-visibility: auto untuk list panjang (TO 1-20, Pembahasan 110 soal, Glosarium)
+   - contain: layout style untuk isolasi repaint/reflow kartu besar
+   - GPU-friendly scrolling tanpa will-change berlebih
+   ========================================================================== */
+#view-tryout #ar > .card.pk,
+#view-tryout #ar .ar-rev,
+#view-tryout #ar .ar-revcard,
+.sg-res .sg-r.sg-g,
+#lesson .mc-cx,
+#lesson .twk-up-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+  contain: layout style;
+}
+
+/* Matikan animasi & shadow berat saat user sedang mode hemat CPU */
+html.eco-cpu #view-tryout #ar > .card.pk,
+html.eco-cpu #view-tryout #ar .ar-rev,
+html.eco-cpu .sg-res .sg-r.sg-g,
+html.eco-cpu .card {
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+/* Kurangi cost scrolling mobile */
+#main,
+.sg-res,
+.bat-rev-list,
+#skdEndBox {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* Print reset: jangan sembunyikan kartu saat cetak PDF pembahasan */
+@media print {
+  #view-tryout #ar > .card.pk,
+  #view-tryout #ar .ar-rev,
+  #view-tryout #ar .ar-revcard,
+  #arPdfPrint,
+  #arPdfPrint * {
+    content-visibility: visible !important;
+    contain: none !important;
+  }
+}
