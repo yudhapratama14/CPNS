@@ -5,7 +5,7 @@
    referensi: shell putih murni menyatu dengan kanvas #main yang membulat/oval.
    Mobile (< 900px) & mode ujian (body.ex-focus) TIDAK disentuh.
    ========================================================================== */
-@media (min-width: 900px) {
+@media screen and (min-width: 900px) {
   /* ---------- 1. Seamless Pure White Shell (html/body/#app/#nav menyatu) + Kanvas #main Oval ---------- */
   html:not([data-theme=dark]),
   html:not([data-theme=dark]) body,
@@ -271,4 +271,22 @@ html body #nav .nav-btn[data-view="tryout"]:not(.is-active) svg {
 }
 #view-tryout .atg-more summary {
   padding: 2px 0 !important;
+}
+
+/* ==========================================================================
+   PRINT / PDF FIX: pastikan export PDF pembahasan Tryout tidak terpotong 1 halaman
+   ========================================================================== */
+@media print {
+  html,
+  html body,
+  html body #app,
+  html body #main {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+  }
 }
