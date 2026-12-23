@@ -1,0 +1,611 @@
+/* ==========================================================================
+   Saku CPNS — Progres Saya Premium Overhaul (v137)
+   Unified card chrome, 2-column Bento dashboard, clean segmented tabs,
+   zero duplicate clutter, calm light & dark palettes.
+   ========================================================================== */
+
+/* ---- 1. Container & Header ---- */
+#view-progres .view-inner {
+  max-width: 1080px !important;
+  padding-bottom: 56px !important;
+}
+
+#view-progres .pg-head {
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#view-progres .pg-head h1 {
+  margin: 0 !important;
+  font-size: clamp(22px, 3vw, 28px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #0F172A !important;
+}
+
+#view-progres .pg-head p {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  color: #64748B !important;
+  line-height: 1.5 !important;
+}
+
+html[data-theme="dark"] #view-progres .pg-head h1 { color: #F1F5F9 !important; }
+html[data-theme="dark"] #view-progres .pg-head p { color: #94A3B8 !important; }
+
+/* Sembunyikan elemen duplikat/lama yang bikin penuh */
+#view-progres #pg4week,
+#view-progres #skdJumpRadar,
+#view-progres section.pg4-c:has(.pg4-cd),
+#view-progres .pg4-c:has(.pg4-tm) {
+  display: none !important;
+}
+
+/* ---- 2. #bpPanel Master Grid (Top Bento + Sync + Tabs + Pane) ---- */
+#bpPanel {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 14px !important;
+  align-items: start !important;
+}
+
+@media (min-width: 860px) {
+  #bpPanel {
+    grid-template-columns: 1.15fr 0.85fr !important;
+    gap: 16px !important;
+  }
+  #bpPanel > .pp-card {
+    grid-column: 1 / 2 !important;
+    height: 100%;
+    margin: 0 !important;
+  }
+  #bpPanel > .bp-hero {
+    grid-column: 2 / 3 !important;
+    height: 100%;
+    margin: 0 !important;
+  }
+  #bpPanel > .pg-sync,
+  #bpPanel > .pg-seg,
+  #bpPanel > .pg-pane,
+  #bpPanel > .pg-lock {
+    grid-column: 1 / -1 !important;
+  }
+  /* Paywall preview cards in clean 2-col Bento */
+  #bpPanel > .pg-prev {
+    margin: 0 !important;
+    height: 100%;
+  }
+}
+
+/* ---- 3. Unified Premium Card Chrome (ALL Progres cards match 100%) ---- */
+#view-progres .pp-card,
+#view-progres .bp-hero,
+#view-progres .bp-card,
+#view-progres.pg4-on .bp-card,
+#view-progres .pg4-c,
+#view-progres .pgx-card,
+#view-progres #pgRadar .rdr-card {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 26px -18px rgba(15, 23, 42, 0.12) !important;
+  padding: 18px 20px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+#view-progres .pp-card:hover,
+#view-progres .bp-card:hover,
+#view-progres .pg4-c:hover,
+#view-progres .pgx-card:hover {
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme="dark"] #view-progres .pp-card,
+html[data-theme="dark"] #view-progres .bp-hero,
+html[data-theme="dark"] #view-progres .bp-card,
+html[data-theme="dark"] #view-progres .pg4-c,
+html[data-theme="dark"] #view-progres .pgx-card,
+html[data-theme="dark"] #view-progres #pgRadar .rdr-card {
+  background: #141B26 !important;
+  border-color: rgba(226, 232, 240, 0.09) !important;
+  box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.45) !important;
+  color: #E2E8F0 !important;
+}
+
+/* Unified Card Titles & Subtitles */
+#view-progres .bp-top,
+#view-progres .pg4-h,
+#view-progres .pgx-card > h3,
+#view-progres #pgRadar .rdr-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin: 0 0 10px !important;
+}
+
+#view-progres .bp-t,
+#view-progres .pg4-h h3,
+#view-progres .pgx-card > h3,
+#view-progres #pgRadar .rdr-card h3 {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em !important;
+  color: #0F172A !important;
+  line-height: 1.3 !important;
+}
+
+html[data-theme="dark"] #view-progres .bp-t,
+html[data-theme="dark"] #view-progres .pg4-h h3,
+html[data-theme="dark"] #view-progres .pgx-card > h3,
+html[data-theme="dark"] #view-progres #pgRadar .rdr-card h3 {
+  color: #F1F5F9 !important;
+}
+
+#view-progres .bp-sub,
+#view-progres .pg4-sub,
+#view-progres .pgx-sub {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  color: #64748B !important;
+  margin: 0 0 12px !important;
+}
+
+html[data-theme="dark"] #view-progres .bp-sub,
+html[data-theme="dark"] #view-progres .pg4-sub,
+html[data-theme="dark"] #view-progres .pgx-sub {
+  color: #94A3B8 !important;
+}
+
+/* Unified Pills / Chips */
+#view-progres .bp-chip,
+#view-progres .pg4-chip {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(15, 23, 42, 0.055) !important;
+  color: #334155 !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  white-space: nowrap !important;
+}
+
+html[data-theme="dark"] #view-progres .bp-chip,
+html[data-theme="dark"] #view-progres .pg4-chip {
+  background: rgba(226, 232, 240, 0.08) !important;
+  color: #CBD5E1 !important;
+  border-color: rgba(226, 232, 240, 0.1) !important;
+}
+
+/* Tabular nums across all scores & metrics */
+#view-progres b,
+#view-progres .pg-big,
+#view-progres .pg3-est,
+#view-progres .pg3-prob,
+#view-progres .pp-st b {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* ---- 4. Top Profile & Hero Cards Polish ---- */
+#view-progres .pp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#view-progres .pp-stats {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 520px) {
+  #view-progres .pp-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+#view-progres .pp-st {
+  padding: 10px 12px !important;
+  border-radius: 13px !important;
+  background: #F8FAFC !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="dark"] #view-progres .pp-st {
+  background: #1B2433 !important;
+  border-color: rgba(226, 232, 240, 0.07) !important;
+}
+
+#view-progres .pp-st span {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: #64748B !important;
+}
+
+html[data-theme="dark"] #view-progres .pp-st span { color: #94A3B8 !important; }
+
+#view-progres .pp-st b {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="dark"] #view-progres .pp-st b { color: #F8FAFC !important; }
+
+#view-progres .pp-say {
+  background: #F8FAFC !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  border-radius: 14px !important;
+  padding: 11px 13px !important;
+  margin: 0 !important;
+}
+
+html[data-theme="dark"] #view-progres .pp-say {
+  background: #1B2433 !important;
+  border-color: rgba(226, 232, 240, 0.08) !important;
+}
+
+/* Hero score card */
+#view-progres .bp-hero {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+html[data-theme="dark"] #view-progres .bp-hero {
+  background: linear-gradient(155deg, #161F2D 0%, #121924 100%) !important;
+}
+
+#view-progres .pg-minis {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+#view-progres .pg-mini {
+  padding: 10px !important;
+  border-radius: 13px !important;
+  background: #F8FAFC !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="dark"] #view-progres .pg-mini {
+  background: #1B2433 !important;
+  border-color: rgba(226, 232, 240, 0.07) !important;
+}
+
+/* ---- 5. Sync & Cloud Status Strip ---- */
+#view-progres .pg-sync {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 14px !important;
+  padding: 12px 16px !important;
+  border-radius: 16px !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  margin: 0 !important;
+}
+
+html[data-theme="dark"] #view-progres .pg-sync {
+  background: #141B26 !important;
+  border-color: rgba(226, 232, 240, 0.09) !important;
+}
+
+#view-progres .pg-sc {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 10px !important;
+}
+
+#view-progres .pg-sb {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+/* ---- 6. Sticky Premium Segmented Control Tabs ---- */
+#view-progres .pg-seg {
+  position: sticky !important;
+  top: 8px !important;
+  z-index: 25 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  padding: 5px !important;
+  border-radius: 16px !important;
+  background: rgba(241, 245, 249, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.14) !important;
+  margin: 2px 0 4px !important;
+}
+
+html[data-theme="dark"] #view-progres .pg-seg {
+  background: rgba(20, 27, 38, 0.92) !important;
+  border-color: rgba(226, 232, 240, 0.1) !important;
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.55) !important;
+}
+
+#view-progres .pg-tab {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 42px !important;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+#view-progres .pg-tab svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 2 !important;
+  flex: none !important;
+}
+
+#view-progres .pg-tab:hover:not(.is-on) {
+  color: #0F172A !important;
+  background: rgba(15, 23, 42, 0.04) !important;
+}
+
+#view-progres .pg-tab.is-on,
+#view-progres.pg4-on .pg-tab.is-on {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  color: #0F172A !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.12) !important;
+}
+
+html[data-theme="dark"] #view-progres .pg-tab {
+  color: #94A3B8 !important;
+}
+html[data-theme="dark"] #view-progres .pg-tab:hover:not(.is-on) {
+  color: #E2E8F0 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+html[data-theme="dark"] #view-progres .pg-tab.is-on,
+html[data-theme="dark"] #view-progres.pg4-on .pg-tab.is-on {
+  background: #232E40 !important;
+  background-image: none !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+@media (max-width: 520px) {
+  #view-progres .pg-tab {
+    flex-direction: column !important;
+    gap: 3px !important;
+    padding: 7px 4px !important;
+    font-size: 11.5px !important;
+    min-height: 48px !important;
+  }
+}
+
+/* ---- 7. Clean Bento Layouts Inside .pg-pane ---- */
+#view-progres .pg-pane {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 14px !important;
+  align-items: start !important;
+}
+
+#view-progres #pg3,
+#view-progres #pg4,
+#view-progres #pg4extra {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 14px !important;
+  align-items: start !important;
+  margin: 0 !important;
+}
+
+@media (min-width: 820px) {
+  /* Tab Peta: Radar (kiri) + Titik Lemah (kanan) langsung di baris 1! */
+  #view-progres .pg-pane:has(#pgRadar) {
+    grid-template-columns: 1.25fr 0.75fr !important;
+    gap: 16px !important;
+  }
+  #view-progres .pg-pane:has(#pgRadar) > #pgRadar {
+    grid-column: 1 / 2 !important;
+    height: 100%;
+  }
+  #view-progres .pg-pane:has(#pgRadar) > .bp-weak {
+    grid-column: 2 / 3 !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  #view-progres .pg-pane:has(#pgRadar) > #pg4 {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #view-progres .pg-pane:has(#pgRadar) > #pg4 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Tab Analisis: 2-kolom Bento bersih */
+  #view-progres #pg3,
+  #view-progres #pg4,
+  #view-progres #pg4extra {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  #view-progres #pg3 > :last-child:nth-child(odd),
+  #view-progres #pg4 > :last-child:nth-child(odd),
+  #view-progres #pg4extra > :last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* Radar Card Polish */
+#view-progres #pgRadar {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border: none !important;
+  padding: 0 !important;
+}
+#view-progres #pgRadar .rdr-card {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+#view-progres #pgRadar svg {
+  display: block !important;
+  margin: 8px auto 0 !important;
+  max-width: 390px !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Sembunyikan badgeCard duplikat di dalam Tab Analisis (Lencana sudah ada di Tab Target) */
+#view-progres .pg-pane .bp-card:has(.pgx-bdg) {
+  display: none !important;
+}
+
+/* ---- 8. #skdPgPlus Scoped Bento Grid ---- */
+#view-progres #skdPgPlus {
+  margin: 16px 0 0 !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+}
+
+@media (min-width: 820px) {
+  #view-progres #skdPgPlus {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  /* Kartu yang sendirian di tab (misal Heatmap di Rencana) selalu full-width */
+  #view-progres #skdPgPlus > .pgx-card.pgx-full,
+  #view-progres #skdPgPlus > #skdFaqCard {
+    grid-column: 1 / -1 !important;
+  }
+  /* SM-2 + Favorit di Tab Peta sejajar 2 kolom! */
+  #view-progres #skdPgPlus > #skdSm2Card,
+  #view-progres #skdPgPlus > #skdFavCard {
+    grid-column: auto !important;
+  }
+}
+
+/* ---- 9. Unified Buttons inside Progres Saya ---- */
+#view-progres .bp-btn,
+#view-progres .pg4-b,
+#view-progres .pgx-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 36px !important;
+  padding: 7px 14px !important;
+  border-radius: 10px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease !important;
+}
+
+#view-progres .bp-btn:hover:not(:disabled),
+#view-progres .pg4-b:hover:not(:disabled),
+#view-progres .pgx-btn:hover:not(:disabled) {
+  background: #F1F5F9 !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+}
+
+#view-progres .bp-btn.pri,
+#view-progres .pg4-b.pri,
+#view-progres .pgx-btn.pri {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+  border-color: #0F172A !important;
+}
+
+#view-progres .bp-btn.pri:hover:not(:disabled),
+#view-progres .pg4-b.pri:hover:not(:disabled),
+#view-progres .pgx-btn.pri:hover:not(:disabled) {
+  background: #1E293B !important;
+}
+
+html[data-theme="dark"] #view-progres .bp-btn,
+html[data-theme="dark"] #view-progres .pg4-b,
+html[data-theme="dark"] #view-progres .pgx-btn {
+  background: #1B2433 !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(226, 232, 240, 0.14) !important;
+}
+
+html[data-theme="dark"] #view-progres .bp-btn.pri,
+html[data-theme="dark"] #view-progres .pg4-b.pri,
+html[data-theme="dark"] #view-progres .pgx-btn.pri {
+  background: #C9A255 !important;
+  color: #0F172A !important;
+  border-color: #C9A255 !important;
+}
+
+/* ---- 10. Tab Section Label Helper ---- */
+.skd-tab-intro {
+  grid-column: 1 / -1 !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+
+html[data-theme="dark"] .skd-tab-intro {
+  color: #94A3B8;
+}
+
+/* ---- 11. Mobile Tight Polish ---- */
+@media (max-width: 640px) {
+  #view-progres .pp-card,
+  #view-progres .bp-hero,
+  #view-progres .bp-card,
+  #view-progres .pg4-c,
+  #view-progres .pgx-card,
+  #view-progres #pgRadar .rdr-card {
+    padding: 15px 15px !important;
+    border-radius: 16px !important;
+  }
+  #view-progres .pg-sync {
+    padding: 12px 14px !important;
+  }
+}

@@ -1747,9 +1747,7 @@ function cal(){var A=get("skd-actlog",{}),T=get(TK,{}),R=get("skd-radar-to",{}),
  return card("Kalender belajar",'<p class="bp-sub"><b>'+jam(s)+'</b> belajar dan <b>'+Math.round(q)+'</b> soal terjawab.</p><div class="pg4-cal">'+c+'</div><p class="bp-note">26 minggu terakhir. Waktu belajar mulai dihitung sejak pembaruan ini.</p>')}
 function set(id,parent,before,h){if(!parent)return;var o=document.getElementById(id);if(!o){o=document.createElement("div");o.id=id;parent.insertBefore(o,before)}if(o.__h!==h){var sc=o.querySelector(".pg4-w"),y=sc?sc.scrollTop:0;o.innerHTML=h;o.__h=h;sc=o.querySelector(".pg4-w");if(sc)sc.scrollTop=y}}
 var P=document.getElementById("bpPanel");
-function draw(){try{if(P)set("pg4week",P.parentNode,P,week());
- var pane=P&&P.querySelector(".pg-pane"),on=P&&P.querySelector('.pg-tab.is-on[data-pgtab="analisis"]');
- if(pane&&on){var p3=document.getElementById("pg3");set("pg4",pane,p3?p3.nextSibling:pane.firstChild,heat()+speed()+tags()+cal())}}catch(e){}}
+function draw(){try{var pane=P&&P.querySelector(".pg-pane"),on=P&&P.querySelector('.pg-tab.is-on[data-pgtab="analisis"]');var ex=document.getElementById("pg4extra");if(pane&&on){var p3=document.getElementById("pg3");set("pg4extra",pane,p3?p3.nextSibling:pane.firstChild,heat()+speed()+tags())}else if(ex){ex.remove()}}catch(e){}}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tag]");if(b){var L=get(QK,[]),r=L[L.length-1];r&&r.q.forEach(function(x){if(x.no===+b.dataset.no)x.tag=x.tag===b.dataset.tag?null:b.dataset.tag});put(QK,L)}setTimeout(draw,80)});
 addEventListener("skd-radar",function(){setTimeout(draw,300)});setTimeout(draw,900);
 })();

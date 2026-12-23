@@ -297,7 +297,7 @@ var busy=false;
 function draw(){var pane=P.querySelector(".pg-pane"),t=tabNow(),o=document.getElementById("pg4");
   if(VW)VW.classList.toggle("pg4-on",!!pane);
   if(!pane||!t){if(o)o.remove();return}
-  var h=t+"|"+build(t),front=t==="peta";
+  var h=t+"|"+build(t),front=false;
   if(!o){o=document.createElement("div");o.id="pg4"}
   o.className=front?"":"end";
   if(front){if(pane.firstChild!==o)pane.insertBefore(o,pane.firstChild)}else if(pane.lastChild!==o)pane.appendChild(o);
