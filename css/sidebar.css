@@ -29,9 +29,24 @@
     border-radius: 34px !important;
     background: #F4F6FA !important;
     box-shadow: none !important;
-    min-height: calc(100vh - 28px) !important;
+    height: calc(100vh - 28px) !important;
+    max-height: calc(100vh - 28px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scroll-behavior: smooth;
     box-sizing: border-box !important;
   }
+  html:has(body:not(.ex-focus)),
+  html body:not(.ex-focus) {
+    height: 100vh !important;
+    overflow: hidden !important;
+  }
+  /* Scrollbar tipis rapi di dalam kanvas #main */
+  html body:not(.ex-focus) #main::-webkit-scrollbar { width: 8px; }
+  html body:not(.ex-focus) #main::-webkit-scrollbar-track { background: transparent; margin: 26px 0; }
+  html body:not(.ex-focus) #main::-webkit-scrollbar-thumb { background: rgba(16, 44, 82, 0.16); border-radius: 999px; }
+  html body:not(.ex-focus) #main::-webkit-scrollbar-thumb:hover { background: rgba(16, 44, 82, 0.28); }
+  html[data-theme=dark] body:not(.ex-focus) #main::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); }
   html[data-theme=dark] body:not(.ex-focus) #main {
     background: #111827 !important;
   }
