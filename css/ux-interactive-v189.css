@@ -246,28 +246,28 @@ html[data-theme="dark"] .skd-m3-cell {
 }
 
 /* ==========================================================================
-   HOME HERO CARD — Flagship Clean Editorial Polish (v190)
-   Balanced 2-column rhythm, refined light/dark clock, compact live card
+   HOME HERO CARD — Flagship Premium Editorial Polish (v191)
    ========================================================================== */
 html body header.home .hero {
   position: relative !important;
   border-radius: 24px !important;
-  border: 1px solid rgba(16, 44, 82, 0.1) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
   background:
-    radial-gradient(48% 72% at 96% 8%, rgba(245, 166, 35, 0.1), transparent 65%),
-    linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%) !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 10px 28px -14px rgba(15, 23, 42, 0.14) !important;
-  padding: 22px 20px 20px !important;
+    radial-gradient(42% 80% at 95% 0%, rgba(245, 166, 35, 0.11), transparent 64%),
+    radial-gradient(38% 70% at 0% 100%, rgba(16, 44, 82, 0.04), transparent 62%),
+    #FFFFFF !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 12px 32px -16px rgba(15, 23, 42, 0.14) !important;
+  padding: 24px 20px 22px !important;
 }
 html body header.home .hero::after {
   display: none !important;
 }
 html[data-theme="dark"] body header.home .hero {
   background:
-    radial-gradient(50% 75% at 96% 8%, rgba(201, 162, 85, 0.12), transparent 65%),
+    radial-gradient(45% 80% at 95% 0%, rgba(201, 162, 85, 0.13), transparent 64%),
     linear-gradient(165deg, #151D29 0%, #101722 100%) !important;
   border-color: rgba(226, 232, 240, 0.12) !important;
-  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.52) !important;
 }
 html.skd-sepia body header.home .hero,
 html.sepia-read body header.home .hero {
@@ -275,25 +275,28 @@ html.sepia-read body header.home .hero {
   border-color: rgba(92, 68, 38, 0.16) !important;
 }
 
-/* Kicker pill + Editorial Heading */
+/* Kicker ALWAYS on its own line above greeting + crisp Editorial Heading */
 html body header.home .hero .hello {
   margin: 0 !important;
-  line-height: 1.12 !important;
+  line-height: 1.1 !important;
   letter-spacing: -0.03em !important;
 }
 html body header.home .hero .hello::before {
-  display: inline-block !important;
-  padding: 4px 10px !important;
+  display: table !important;
+  padding: 4px 11px !important;
   border-radius: 999px !important;
-  background: rgba(217, 119, 6, 0.11) !important;
+  background: rgba(217, 119, 6, 0.1) !important;
+  border: 1px solid rgba(217, 119, 6, 0.18) !important;
   color: #B45309 !important;
   font-size: 11px !important;
   font-weight: 800 !important;
-  letter-spacing: 0.08em !important;
-  margin-bottom: 12px !important;
+  letter-spacing: 0.09em !important;
+  line-height: 1.2 !important;
+  margin: 0 0 12px 0 !important;
 }
 html[data-theme="dark"] body header.home .hero .hello::before {
-  background: rgba(251, 191, 36, 0.15) !important;
+  background: rgba(251, 191, 36, 0.14) !important;
+  border-color: rgba(251, 191, 36, 0.28) !important;
   color: #FCD34D !important;
 }
 html body header.home .hero .subhello {
@@ -306,7 +309,7 @@ html[data-theme="dark"] body header.home .hero .subhello {
   color: #94A3B8 !important;
 }
 
-/* Compact, Content-Fitted Live Stats Pill Card (no awkward empty right tail!) */
+/* Compact Live Stats Card (tight fit, zero wasted right whitespace) */
 html body header.home #liveCard.live-card {
   display: inline-flex !important;
   flex-wrap: wrap !important;
@@ -314,13 +317,17 @@ html body header.home #liveCard.live-card {
   width: fit-content !important;
   max-width: 100% !important;
   margin: 16px 0 0 !important;
-  padding: 10px 15px !important;
-  gap: 6px 12px !important;
-  border-radius: 14px !important;
+  padding: 9px 14px !important;
+  gap: 5px 10px !important;
+  border-radius: 13px !important;
   background: #F8FAFC !important;
-  border: 1px solid rgba(16, 44, 82, 0.09) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
   box-shadow: none !important;
-  font-size: 13px !important;
+  font-size: 12.8px !important;
+}
+html body header.home #liveCard.live-card .lv-acts {
+  width: auto !important;
+  flex-basis: 100% !important;
 }
 html body header.home #liveCard.live-card[hidden] {
   display: none !important;
@@ -345,11 +352,11 @@ html body header.home .hero .hero-chips span {
   padding: 0 12px !important;
   border-radius: 999px !important;
   background: #FFFFFF !important;
-  border: 1px solid rgba(16, 44, 82, 0.11) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
   font-size: 12px !important;
   font-weight: 700 !important;
   color: #1E293B !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
 }
 html[data-theme="dark"] body header.home .hero .hero-chips span {
   background: rgba(255, 255, 255, 0.06) !important;
@@ -357,97 +364,97 @@ html[data-theme="dark"] body header.home .hero .hero-chips span {
   color: #E2E8F0 !important;
 }
 
-/* Refined Digital Clock Card (Clean Slate Surface, No Heavy Navy Blob!) */
+/* Premium Midnight-Navy Digital Clock Card (100% centered, single-line date!) */
 html body header.home #heroClock.hero-clock {
-  background: #F8FAFC !important;
-  border: 1px solid rgba(16, 44, 82, 0.11) !important;
+  background: linear-gradient(155deg, #0F2749 0%, #193C6E 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.24) !important;
   border-radius: 16px !important;
-  padding: 12px 16px !important;
-  color: #102C52 !important;
-  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08) !important;
+  padding: 13px 16px 12px !important;
+  color: #FFFFFF !important;
+  text-align: center !important;
+  box-shadow: 0 12px 26px -14px rgba(15, 39, 73, 0.58) !important;
   box-sizing: border-box !important;
 }
-html body header.home #heroClock .hc-t,
-html body header.home #heroClock #hcHM {
-  color: #102C52 !important;
+html body header.home #heroClock .hc-t {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  color: #FFFFFF !important;
   font-variant-numeric: tabular-nums !important;
   font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.05 !important;
+}
+html body header.home #heroClock #hcHM {
+  color: #FFFFFF !important;
 }
 html body header.home #heroClock #hcS {
-  color: #D97706 !important;
+  color: #FBBF24 !important;
   font-weight: 800 !important;
+  font-size: 0.48em !important;
 }
 html body header.home #heroClock .hc-d,
 html body header.home #heroClock #hcD {
-  color: #64748B !important;
-  font-size: 11.5px !important;
+  color: rgba(226, 232, 240, 0.82) !important;
+  font-size: 11px !important;
   font-weight: 600 !important;
-  margin-top: 4px !important;
+  margin-top: 6px !important;
+  white-space: nowrap !important;
+  text-align: center !important;
 }
 html[data-theme="dark"] body header.home #heroClock.hero-clock {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border-color: rgba(226, 232, 240, 0.14) !important;
-  box-shadow: none !important;
-}
-html[data-theme="dark"] body header.home #heroClock .hc-t,
-html[data-theme="dark"] body header.home #heroClock #hcHM {
-  color: #F1F5F9 !important;
-}
-html[data-theme="dark"] body header.home #heroClock #hcS {
-  color: #FBBF24 !important;
-}
-html[data-theme="dark"] body header.home #heroClock .hc-d,
-html[data-theme="dark"] body header.home #heroClock #hcD {
-  color: #94A3B8 !important;
+  background: linear-gradient(155deg, #18263C 0%, #0F1A2C 100%) !important;
+  border-color: rgba(251, 191, 36, 0.22) !important;
 }
 
-/* Desktop >= 900px: Cohesive Right Column (Logo + Clock + Action Buttons Aligned!) */
+/* Desktop >= 900px: Balanced Right Column (Logo + Clock + Centered Action Pills) */
 @media (min-width: 900px) {
   html body header.home .hero {
-    min-height: 262px !important;
+    min-height: 274px !important;
     padding: 30px 36px 28px !important;
   }
   html body header.home .hero .hello,
   html body header.home .hero .subhello,
   html body header.home .hero #liveCard.live-card,
   html body header.home .hero .hero-chips {
-    max-width: calc(100% - 248px) !important;
+    max-width: calc(100% - 266px) !important;
   }
   html body header.home .hero .hello {
     font-size: calc(38px * var(--fs, 1)) !important;
   }
   html body header.home .hero .home-logo {
-    top: 26px !important;
+    top: 24px !important;
     right: 36px !important;
-    width: 196px !important;
-    height: 62px !important;
+    width: 224px !important;
+    height: 60px !important;
     background-position: center center !important;
   }
   html body header.home #heroClock.hero-clock {
-    top: 100px !important;
+    top: 98px !important;
     right: 36px !important;
-    width: 196px !important;
-    min-width: 196px !important;
+    width: 224px !important;
+    min-width: 224px !important;
   }
   html body header.home #heroClock .hc-t {
     font-size: calc(30px * var(--fs, 1)) !important;
   }
   html body header.home .hero .rf-btn {
-    top: 194px !important;
-    bottom: auto !important;
+    top: auto !important;
+    bottom: 26px !important;
     width: 40px !important;
     height: 40px !important;
     border-radius: 12px !important;
-    border: 1px solid rgba(16, 44, 82, 0.11) !important;
+    border: 1px solid rgba(15, 23, 42, 0.1) !important;
     background: #FFFFFF !important;
     box-shadow: 0 2px 6px -2px rgba(15, 23, 42, 0.08) !important;
   }
+  /* Centered neatly under the 224px clock (right: 36px..260px -> center = 148px) */
   html body header.home .hero .rf-btn:not(.nav-theme) {
-    right: 88px !important;
+    right: 104px !important;
   }
   html body header.home .hero .rf-btn.nav-theme {
-    right: 136px !important;
+    right: 152px !important;
   }
   html[data-theme="dark"] body header.home .hero .rf-btn {
     background: rgba(255, 255, 255, 0.06) !important;
