@@ -510,12 +510,40 @@
           '<div style="font-size:12.5px;line-height:1.58">' +
             '<b>1. Tes Arah 2 Detik:</b> Kalau A naik, B ikut naik? → <b>Senilai (Kali Silang)</b>. Kalau B malah turun? → <b>Berbalik Nilai (Kali Lurus)</b>.<br>' +
             '<b>2. Rumus Sakti Proyek Terhenti:</b> <span style="background:#FEF08A;padding:1px 5px;border-radius:5px;font-weight:800;color:#78350F">Tambah Pekerja = (Pekerja Awal × Hari Libur) ÷ Sisa Hari</span><br>' +
-            '<span style="color:#475569"><i>Contoh kilat:</i> 12 pekerja target 20 hari, jalan 8 hari lalu libur 4 hari → sisa 20−8−4 = <b>8 hari</b> → Tambah = (12 × 4) ÷ 8 = <b>6 pekerja</b>!</span><br>' +
             '<b>3. Coret Kelipatan Dulu:</b> Sederhanakan pecahan sebelum mengalikan (jangan hitung angka besar dulu!).<br>' +
             '<b>4. Jebakan Kata "Tambahan":</b> Jika ditanya <i>tambahan pekerja</i>, WAJIB kurangi pekerja awal (<b>P₂ − P₁</b>).' +
           '</div>' +
+        '</div>' +
+        '<div class="skd-lab-info" style="margin-top:8px;text-align:left">' +
+          '<div style="font-weight:800;color:#102C52;margin-bottom:6px">📝 Contoh Soal &amp; Cara Cepat (3 Tipe Langganan SKD):</div>' +
+          '<div class="skd-lab-ctrl" style="justify-content:flex-start;margin:4px 0 8px">' +
+            '<button type="button" class="skd-lab-b is-on" data-cex="0">1. Senilai</button>' +
+            '<button type="button" class="skd-lab-b" data-cex="1">2. Berbalik Nilai</button>' +
+            '<button type="button" class="skd-lab-b" data-cex="2">3. Proyek Terhenti</button>' +
+          '</div>' +
+          '<div id="skdCerEx" style="font-size:12.6px;line-height:1.6"></div>' +
         '</div>';
       mat.appendChild(card);
+
+      var CER_EX = [
+        '<b>Soal:</b> Mobil butuh <b>4 liter</b> bensin untuk <b>60 km</b>. Berapa jarak untuk <b>10 liter</b> bensin?<br>' +
+        '<b>Cek arah:</b> Bensin↑ → Jarak↑ ⇒ <b>Senilai (Kali Silang)</b><br>' +
+        '<b>Coretan kilat:</b> 4/10 = 60/x → x = (10 × 60) ÷ 4 <i>(coret 60÷4 = 15)</i> = 10 × 15 = <b style="color:#065F46">150 km</b>.',
+
+        '<b>Soal:</b> Proyek selesai oleh <b>12 pekerja</b> dalam <b>15 hari</b>. Jika dipercepat jadi <b>10 hari</b>, berapa <b>pekerja tambahan</b>?<br>' +
+        '<b>Cek arah:</b> Hari↓ → Pekerja↑ ⇒ <b>Berbalik Nilai (Kali Lurus)</b><br>' +
+        '<b>Coretan kilat:</b> 12 × 15 = P × 10 → P = 180 ÷ 10 = <b>18 orang</b>.<br>' +
+        '<b>⚠️ Awas jebakan "tambahan":</b> 18 − 12 = <b style="color:#065F46">6 pekerja tambahan</b>!',
+
+        '<b>Soal:</b> Target proyek <b>30 hari</b> oleh <b>15 pekerja</b>. Sudah jalan <b>10 hari</b>, lalu libur <b>5 hari</b> karena hujan. Agar tepat waktu, berapa <b>pekerja tambahan</b>?<br>' +
+        '<b>Sisa hari:</b> 30 − 10 − 5 = <b>15 hari</b> · <b>Hari libur:</b> 5 hari<br>' +
+        '<b>Rumus Sakti:</b> Tambah = (15 × 5) ÷ 15 <i>(langsung coret 15 atas-bawah!)</i> = <b style="color:#065F46">5 pekerja tambahan</b>!'
+      ];
+      function setEx(i) {
+        card.querySelectorAll("[data-cex]").forEach(function (x) { x.classList.toggle("is-on", +x.dataset.cex === i); });
+        card.querySelector("#skdCerEx").innerHTML = CER_EX[i] || CER_EX[0];
+      }
+      setEx(0);
 
       var rng = card.querySelector("#skdCerRng");
       function drawSvg(val, res) {
@@ -573,6 +601,8 @@
       }
 
       card.addEventListener("click", function (e) {
+        var ex = e.target.closest("[data-cex]");
+        if (ex) { setEx(+ex.dataset.cex); return; }
         var b = e.target.closest("[data-cm]");
         if (!b) return;
         mode = b.dataset.cm;
