@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Saku CPNS — Doa Sebelum Mulai Baca Materi (v210 · 6 Agama Resmi Indonesia)
+   Islam · Kristen Protestan · Katolik · Hindu · Buddha · Khonghucu
+   - Muncul otomatis 1x sehari saat mulai buka materi (bisa diatur di modal)
+   - Pilihan agama tersimpan otomatis di localStorage (skd-agama)
+   - Tersedia tombol cepat "🙏 Doa" di halaman materi untuk dibuka kapan saja
+   - Zero subtree MutationObserver: memakai event resmi skd-lesson-change
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var LS_REL = "skd-agama";
+  var LS_DAY = "skd-doa-day";
+  var LS_EVERY = "skd-doa-every";
+
+  var PRAYERS = [
+    {
+      id: "islam",
+      name: "Islam",
+      icon: "☪️",
+      accent: "#0f766e",
+      title: "Doa Sebelum Belajar (Islam)",
+      script: "رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا",
+      latin: "Rabbī zidnī 'ilmā, warzuqnī fahmā.",
+      text: "Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan dan karuniakanlah kepadaku pemahaman yang baik serta manfaat dari apa yang kupelajari hari ini.",
+      cta: "Aamiin, Mulai Belajar →"
+    },
+    {
+      id: "kristen",
+      name: "Kristen",
+      icon: "✝️",
+      accent: "#1d4ed8",
+      title: "Doa Sebelum Belajar (Kristen Protestan)",
+      script: "",
+      latin: "",
+      text: "Tuhan Yesus, sumber segala hikmat dan pengetahuan, terangilah pikiran dan hatiku hari ini agar aku mampu memahami setiap materi yang kupelajari dengan tekun, tenang, dan rendah hati. Sertailah setiap usahaku. Amin.",
+      cta: "Amin, Mulai Belajar →"
+    },
+    {
+      id: "katolik",
+      name: "Katolik",
+      icon: "⛪",
+      accent: "#6d28d9",
+      title: "Doa Sebelum Belajar (Katolik)",
+      script: "",
+      latin: "",
+      text: "Ya Allah Bapa yang Mahabaik, utuslah Roh Kudus-Mu untuk menerangi akal budiku agar aku dapat belajar dengan penuh kesungguhan, ketenangan, dan kebijaksanaan. Demi Kristus, Tuhan dan Pengantara kami. Amin.",
+      cta: "Amin, Mulai Belajar →"
+    },
+    {
+      id: "hindu",
+      name: "Hindu",
+      icon: "🕉️",
+      accent: "#c2410c",
+      title: "Doa Sebelum Belajar (Hindu)",
+      script: "",
+      latin: "Om Awighnam Astu Namo Sidham. Om Saraswati Namostubhyam, Warade Kamarupini, Widyarambham Karisyami, Siddhir Bhawatu Me Sada.",
+      text: "Ya Ida Sang Hyang Widhi Wasa, semoga tiada rintangan. Ya Dewi Saraswati, pemberi anugerah ilmu pengetahuan, aku memulai belajar hari ini; semoga keberhasilan dan kebijaksanaan senantiasa menyertaiku. Om Shanti, Shanti, Shanti Om.",
+      cta: "Om Shanti, Mulai Belajar →"
+    },
+    {
+      id: "buddha",
+      name: "Buddha",
+      icon: "☸️",
+      accent: "#b45309",
+      title: "Doa Sebelum Belajar (Buddha)",
+      script: "",
+      latin: "Namo Tassa Bhagavato Arahato Sammāsambuddhassa.",
+      text: "Dengan batin yang tenang, penuh kesadaran (sati), dan ketekunan, semoga aku dapat menyerap dan memahami ilmu hari ini dengan bijaksana demi kebaikan diri sendiri dan semua makhluk. Sadhu, sadhu, sadhu.",
+      cta: "Sadhu, Mulai Belajar →"
+    },
+    {
+      id: "khonghucu",
+      name: "Khonghucu",
+      icon: "🏮",
+      accent: "#b91c1c",
+      title: "Doa Sebelum Belajar (Khonghucu)",
+      script: "",
+      latin: "Wei De Dong Tian (Hanya Kebajikan Tian Berkenan).",
+      text: "Ya Huang Tian, bimbinglah batin dan pikiranku agar senantiasa tekun menuntut ilmu, menjunjung kebenaran, menjaga ketenangan hati, serta mengamalkan pengetahuan dengan penuh kebajikan. Shanzai.",
+      cta: "Shanzai, Mulai Belajar →"
+    }
+  ];
+
+  function lget(k, fb) { try { var v = localStorage.getItem(k); return v == null ? fb : v; } catch (e) { return fb; } }
+  function lset(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function getRel() {
+    var id = lget(LS_REL, "islam");
+    return PRAYERS.find(function (p) { return p.id === id; }) || PRAYERS[0];
+  }
+
+  function injectStyle() {
+    if (document.getElementById("skdDoaStyle")) return;
+    var s = document.createElement("style");
+    s.id = "skdDoaStyle";
+    s.textContent =
+      "#skdDoaOv{position:fixed;inset:0;z-index:10060;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.58);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s ease}" +
+      "#skdDoaOv.is-open{opacity:1;visibility:visible}" +
+      ".skd-doa-card{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;background:var(--card,#fff);color:var(--ink,#0f172a);border-radius:20px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(15,23,42,.28);border:1px solid rgba(15,23,42,.08);position:relative}" +
+      "html[data-theme='dark'] .skd-doa-card{background:#161c28;color:#eef2f7;border-color:rgba(255,255,255,.1)}" +
+      "html[data-theme='sepia'] .skd-doa-card{background:#fbf5e6;color:#2c2419;border-color:rgba(92,70,40,.14)}" +
+      ".skd-doa-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}" +
+      ".skd-doa-kicker{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f766e}" +
+      "html[data-theme='dark'] .skd-doa-kicker{color:#5eead4}" +
+      ".skd-doa-x{border:none;background:transparent;color:inherit;opacity:.65;font-size:20px;line-height:1;padding:4px 8px;cursor:pointer;border-radius:8px}" +
+      ".skd-doa-x:hover{opacity:1;background:rgba(148,163,184,.16)}" +
+      ".skd-doa-h{margin:0 0 12px;font-size:19px;font-weight:800;line-height:1.25}" +
+      ".skd-doa-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}" +
+      ".skd-doa-tab{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 6px;border-radius:11px;border:1.5px solid rgba(148,163,184,.32);background:transparent;color:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,color .15s}" +
+      ".skd-doa-tab:hover{border-color:#0f766e}" +
+      ".skd-doa-tab.is-on{background:#0f766e;border-color:#0f766e;color:#fff}" +
+      ".skd-doa-box{background:rgba(15,118,110,.06);border:1px solid rgba(15,118,110,.16);border-radius:14px;padding:15px 16px;margin-bottom:14px}" +
+      "html[data-theme='dark'] .skd-doa-box{background:rgba(94,234,212,.07);border-color:rgba(94,234,212,.18)}" +
+      ".skd-doa-ar{font-size:22px;line-height:1.75;text-align:right;direction:rtl;font-weight:700;margin-bottom:8px}" +
+      ".skd-doa-lat{font-size:13.5px;font-style:italic;font-weight:600;opacity:.92;margin:0 0 8px;line-height:1.5}" +
+      ".skd-doa-txt{font-size:14.2px;line-height:1.65;margin:0}" +
+      ".skd-doa-opt{display:flex;align-items:center;gap:8px;font-size:12.5px;opacity:.8;margin-bottom:14px;cursor:pointer;user-select:none}" +
+      ".skd-doa-acts{display:flex;align-items:center;gap:8px}" +
+      ".skd-doa-go{flex:1;padding:11px 14px;border:none;border-radius:12px;background:#0f766e;color:#fff;font-size:14px;font-weight:800;cursor:pointer}" +
+      ".skd-doa-go:hover{filter:brightness(1.06)}" +
+      ".skd-doa-skip{padding:11px 14px;border:1.5px solid rgba(148,163,184,.38);border-radius:12px;background:transparent;color:inherit;font-size:13.5px;font-weight:700;cursor:pointer}" +
+      ".skd-doa-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid rgba(15,118,110,.28);background:rgba(15,118,110,.08);color:#0f766e;font-size:12px;font-weight:700;cursor:pointer}" +
+      "html[data-theme='dark'] .skd-doa-pill{color:#5eead4;border-color:rgba(94,234,212,.3);background:rgba(94,234,212,.1)}" +
+      "@media print{#skdDoaOv,.skd-doa-pill{display:none!important}}";
+    document.head.appendChild(s);
+  }
+
+  function ensureModal() {
+    var ov = document.getElementById("skdDoaOv");
+    if (ov) return ov;
+    injectStyle();
+    ov = document.createElement("div");
+    ov.id = "skdDoaOv";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-labelledby", "skdDoaTitle");
+    ov.innerHTML =
+      '<div class="skd-doa-card">' +
+      '<div class="skd-doa-top"><span class="skd-doa-kicker">Doa Sebelum Belajar · 6 Agama Indonesia</span><button type="button" class="skd-doa-x" aria-label="Tutup">×</button></div>' +
+      '<h3 class="skd-doa-h" id="skdDoaTitle">Tenang sebentar, berdoa dulu sebelum mulai belajar</h3>' +
+      '<div class="skd-doa-tabs" role="tablist" aria-label="Pilih agama"></div>' +
+      '<div class="skd-doa-box" id="skdDoaBody"></div>' +
+      '<label class="skd-doa-opt"><input type="checkbox" id="skdDoaEvery"> <span>Tampilkan setiap kali buka bab materi (kalau tidak dicentang: cukup 1× sehari)</span></label>' +
+      '<div class="skd-doa-acts">' +
+      '<button type="button" class="skd-doa-skip" id="skdDoaSkip">Lewati</button>' +
+      '<button type="button" class="skd-doa-go" id="skdDoaGo">Aamiin, Mulai Belajar →</button>' +
+      '</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+
+    var tabs = ov.querySelector(".skd-doa-tabs");
+    PRAYERS.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "skd-doa-tab";
+      b.dataset.rel = p.id;
+      b.setAttribute("role", "tab");
+      b.innerHTML = '<span>' + p.icon + '</span><span>' + p.name + '</span>';
+      b.addEventListener("click", function () {
+        lset(LS_REL, p.id);
+        renderPrayer(ov, p);
+      });
+      tabs.appendChild(b);
+    });
+
+    var close = function () {
+      lset(LS_DAY, todayKey());
+      ov.classList.remove("is-open");
+    };
+    ov.querySelector(".skd-doa-x").addEventListener("click", close);
+    ov.querySelector("#skdDoaSkip").addEventListener("click", close);
+    ov.querySelector("#skdDoaGo").addEventListener("click", close);
+    ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && ov.classList.contains("is-open")) {
+        e.stopPropagation();
+        close();
+      }
+    }, true);
+
+    var cb = ov.querySelector("#skdDoaEvery");
+    cb.checked = lget(LS_EVERY, "0") === "1";
+    cb.addEventListener("change", function () { lset(LS_EVERY, cb.checked ? "1" : "0"); });
+
+    return ov;
+  }
+
+  function renderPrayer(ov, p) {
+    ov.querySelectorAll(".skd-doa-tab").forEach(function (b) {
+      var on = b.dataset.rel === p.id;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) { b.style.background = p.accent; b.style.borderColor = p.accent; }
+      else { b.style.background = ""; b.style.borderColor = ""; }
+    });
+    var body = ov.querySelector("#skdDoaBody");
+    body.innerHTML =
+      (p.script ? '<div class="skd-doa-ar">' + p.script + '</div>' : '') +
+      (p.latin ? '<p class="skd-doa-lat">' + p.latin + '</p>' : '') +
+      '<p class="skd-doa-txt">' + p.text + '</p>';
+    var go = ov.querySelector("#skdDoaGo");
+    go.textContent = p.cta;
+    go.style.background = p.accent;
+  }
+
+  function openDoaModal() {
+    var ov = ensureModal();
+    renderPrayer(ov, getRel());
+    ov.classList.add("is-open");
+  }
+
+  function mountLessonPill() {
+    var bar = document.querySelector("#lesson .skd-u-bar") || document.querySelector("#lesson .les-head") || document.querySelector("#lesson .back-row");
+    if (!bar || bar.querySelector(".skd-doa-pill")) return;
+    injectStyle();
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "skd-doa-pill";
+    btn.textContent = "🙏 Doa Belajar";
+    btn.title = "Buka doa sebelum belajar (6 agama)";
+    btn.addEventListener("click", openDoaModal);
+    bar.appendChild(btn);
+  }
+
+  function onLessonOpened() {
+    setTimeout(mountLessonPill, 120);
+    // Jangan muncul otomatis pada mode print atau jika sudah doa hari ini (kecuali user aktifkan tiap bab)
+    var every = lget(LS_EVERY, "0") === "1";
+    var doneToday = lget(LS_DAY, "") === todayKey();
+    if (every || !doneToday) {
+      setTimeout(function () {
+        var les = document.getElementById("lesson");
+        if (les && !les.hidden) openDoaModal();
+      }, 220);
+    }
+  }
+
+  window.__skdOpenDoa = openDoaModal;
+  window.addEventListener("skd-lesson-change", onLessonOpened);
+
+  // Fallback jika openLesson dipanggil sebelum skd-lesson-change terpasang
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(mountLessonPill, 300); });
+  } else {
+    setTimeout(mountLessonPill, 300);
+  }
+})();
