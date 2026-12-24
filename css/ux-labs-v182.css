@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Saku CPNS — Interactive Labs & Power Features (v182)
+   #6 TKP 4v5 Trainer, #11-#20 Visual Labs (Hierarki, EYD Coret, Lembaga,
+   Deret X-Ray, P vs Q, Meja Bundar, Senilai/Berbalik, Perisai Garuda,
+   Pecahan Wheel, Pasal Duel), #39 EYD V Baku/Tak Baku, #40 Trophy Shelf,
+   #41 Wake Lock, #42 Battery Saver, #49 Weekly Backup Reminder
+   ========================================================================== */
+
+/* #12 EYD Coret Kata Mubazir */
+.skd-eyd-w {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 2px;
+  border-radius: 7px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.skd-eyd-w:hover {
+  background: rgba(16, 44, 82, 0.08);
+  border-color: rgba(16, 44, 82, 0.18);
+}
+.skd-eyd-w.is-cut {
+  text-decoration: line-through;
+  text-decoration-thickness: 2.5px;
+  text-decoration-color: #DC2626;
+  background: rgba(254, 226, 226, 0.9);
+  color: #991B1B;
+  font-weight: 700;
+}
+.skd-eyd-w.is-keep {
+  background: rgba(236, 253, 245, 0.9);
+  color: #065F46;
+  border-color: #A7F3D0;
+}
+
+/* #11 Hierarki Hukum Reorder Rows */
+.skd-hk-list {
+  display: grid;
+  gap: 5px;
+  max-width: 440px;
+  margin: 8px auto;
+}
+.skd-hk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(16, 44, 82, 0.16);
+  font-size: 13px;
+  font-weight: 700;
+  color: #102C52;
+}
+.skd-hk-row.is-ok {
+  background: rgba(236, 253, 245, 0.92);
+  border-color: #10B981;
+  color: #065F46;
+}
+.skd-hk-row.is-bad {
+  background: rgba(254, 242, 242, 0.92);
+  border-color: #EF4444;
+  color: #991B1B;
+}
+html[data-theme="dark"] .skd-hk-row {
+  background: #1B2433;
+  color: #E2E8F0;
+  border-color: rgba(226, 232, 240, 0.16);
+}
+
+/* #16 Meja Bundar 6 Kursi Sandbox */
+.skd-seat {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.skd-seat:hover circle {
+  stroke-width: 3;
+}
+
+/* #40 Pejuang Hall of Fame Trophy Shelf */
+.skd-trophy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.skd-trophy {
+  padding: 10px 8px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid rgba(16, 44, 82, 0.12);
+  background: rgba(248, 250, 252, 0.9);
+  transition: transform 0.16s ease;
+}
+.skd-trophy.is-on {
+  background: linear-gradient(180deg, rgba(254, 249, 195, 0.55), rgba(255, 255, 255, 0.95));
+  border-color: rgba(217, 119, 6, 0.4);
+}
+.skd-trophy.is-lock {
+  opacity: 0.55;
+  filter: grayscale(0.8);
+}
+html[data-theme="dark"] .skd-trophy {
+  background: #1B2433;
+  border-color: rgba(226, 232, 240, 0.12);
+}
+html[data-theme="dark"] .skd-trophy.is-on {
+  background: linear-gradient(180deg, rgba(201, 162, 85, 0.2), #1B2433);
+  border-color: rgba(201, 162, 85, 0.45);
+}
+.skd-trophy-ic { font-size: 24px; line-height: 1.1; }
+.skd-trophy-t { font-size: 12px; font-weight: 800; margin-top: 4px; }
+.skd-trophy-s { font-size: 10.5px; color: #64748B; margin-top: 2px; }
+
+/* #42 Battery Saver Mode (Disable animations & shadows) */
+html.skd-bat-save *,
+html.skd-bat-save *::before,
+html.skd-bat-save *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* #42 / #49 Subtle Floating Action Toast */
+#skdSysToast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 9985;
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #102C52;
+  color: #F8FAFC;
+  font-size: 12.6px;
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+#skdSysToast.is-on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+#skdSysToast button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #FDE68A;
+  color: #102C52;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}

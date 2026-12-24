@@ -680,12 +680,17 @@
     }
     function init() {
       tick();
-      var obs = new MutationObserver(window.__debounce ? window.__debounce(tick, 180) : tick);
-      obs.observe(document.body, { childList: true, subtree: true });
       var lsn = document.getElementById("lesson");
       if (lsn) {
-        new MutationObserver(function () { highlightTrapWords(); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+        new MutationObserver(function () {
+          highlightTrapWords();
+          if (!lsn._u179T) lsn._u179T = setTimeout(function () { lsn._u179T = 0; tick(); }, 60);
+        }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
       }
+      var vp = document.getElementById("view-progres");
+      if (vp) new MutationObserver(function () { if (!vp._u179T) vp._u179T = setTimeout(function () { vp._u179T = 0; mountProgresExtras(); }, 80); }).observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      var ar = document.getElementById("ar");
+      if (ar) new MutationObserver(function () { if (!ar._u179T) ar._u179T = setTimeout(function () { ar._u179T = 0; highlightTrapWords(); animateScores(); }, 80); }).observe(ar, { childList: true, subtree: true });
       window.__skdHighlightTraps = highlightTrapWords;
       window.__skdCmdOpen = openCmdPalette;
       window.__skdCmdAdd = function (it) { if (it && it.l && typeof it.fn === "function") CMD_ITEMS.push(it); };

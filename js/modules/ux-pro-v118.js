@@ -185,7 +185,7 @@
         show = (tab === "peta");
       } else if (id === "skdHm90Card" || /Heatmap/i.test(txt)) {
         show = (tab === "rencana");
-      } else if (id === "skdUPrefsCard" || /Lencana|Alat Cepat/i.test(txt)) {
+      } else if (id === "skdUPrefsCard" || id === "skdTrophyCard" || /Lencana|Alat Cepat/i.test(txt)) {
         show = (tab === "target");
       } else if (id === "skdEmailRec" || id === "skdFaqCard") {
         show = (tab === "analisis");

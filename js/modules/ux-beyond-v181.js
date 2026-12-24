@@ -299,8 +299,8 @@
     ];
     function mountHistoryTimeline(mat) {
       if (!mat || mat.querySelector("#skdHistTl")) return;
-      var txt = (document.querySelector("#lesson h2") || {}).textContent || "";
-      if (!/Nasionalisme/i.test(txt)) return;
+      var isNas = (window.__les && window.__les.id === "nas") || /Nasionalisme/i.test((document.querySelector("#lesson h1, #lesson h2") || {}).textContent || "");
+      if (!isNas) return;
       var card = document.createElement("div");
       card.id = "skdHistTl";
       card.className = "skd-buku-card";
@@ -782,8 +782,11 @@
       registerCmds();
       checkPdHash();
       mountExtras();
-      var obs = new MutationObserver(window.__debounce ? window.__debounce(mountExtras, 220) : mountExtras);
-      obs.observe(document.body, { childList: true, subtree: true });
+      var lsn = document.getElementById("lesson");
+      if (lsn) new MutationObserver(function () { if (!lsn._byT) lsn._byT = setTimeout(function () { lsn._byT = 0; mountExtras(); }, 60); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      var vp = document.getElementById("view-progres");
+      if (vp) new MutationObserver(function () { if (!vp._byT) vp._byT = setTimeout(function () { vp._byT = 0; mountExtras(); }, 80); }).observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      document.addEventListener("click", function () { setTimeout(mountExtras, 90); }, { passive: true });
       window.__skdBeyond = {
         voiceQuiz: openVoiceQuiz,
         eyeBreak: openEyeBreak,
