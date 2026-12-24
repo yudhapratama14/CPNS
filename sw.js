@@ -1,4 +1,4 @@
-const V = 'saku-cpns-v199';
+const V = 'saku-cpns-v200';
 const CORE = [
   "./","index.html","manifest.json","icon-192.png","icon-512.png",
   "css/core.css","css/body.css?v=23","css/ui-upgrade.css?v=32","css/sidebar.css?v=13",
@@ -13,7 +13,7 @@ const CORE = [
   "js/modules/ux-pro-v117.js?v=2","js/modules/ux-pro-v118.js?v=10","js/modules/battle-realtime-v118.js?v=2",
   "js/modules/user-feedback-v167.js?v=1","js/modules/ux-polish-v178.js?v=2","js/modules/ux-unbelievable-v179.js?v=6",
   "js/modules/ux-beyond-v181.js?v=4","js/modules/ux-labs-v182.js?v=7","js/modules/ux-tiu-twk-labs-v189.js?v=2",
-  "js/modules/ux-tkp-mindmap-v189.js?v=2","js/modules/materi-hots-analitis-bela-v197.js?v=1","js/modules/materi-hots-tabel-tiu-v198.js?v=2","js/modules/perf-hub-v122.js?v=1","js/modules/sidebar-shortcuts-v124.js?v=3",
+  "js/modules/ux-tkp-mindmap-v189.js?v=2","js/modules/materi-hots-analitis-bela-v197.js?v=1","js/modules/materi-hots-tabel-tiu-v198.js?v=2","js/modules/super-hots-674-v200.js?v=1","js/modules/perf-hub-v122.js?v=1","js/modules/sidebar-shortcuts-v124.js?v=3",
   "js/modules/onboarding-v128.js?v=2",
   "assets/fonts/font-252063af.woff2","assets/fonts/font-95441060.woff2",
   "assets/fonts/font-c6dc829b.woff2","assets/fonts/font-e175c1f2.woff2"
