@@ -486,30 +486,101 @@
       draw();
     }
 
-    /* #17 Simulasi Senilai vs Berbalik Nilai (cerita) */
+    /* #17 Simulasi Senilai vs Berbalik Nilai + Coret-Coretan & Trik Cepat (cerita) */
     function mountCeritaLab(mat) {
       if (!mat || mat.querySelector("#skdCerLab")) return;
       if (curLesId() && curLesId() !== "numerik") return;
       var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Soal Cerita/i.test(txt)) return;
+      var mode = "balik";
       var card = document.createElement("div");
       card.id = "skdCerLab";
       card.className = "skd-buku-card";
       card.innerHTML =
-        '<div class="bk-hd"><b>Simulasi Berbalik Nilai: Pekerja vs Hari</b></div>' +
-        '<input type="range" class="skd-tl-range" id="skdCerRng" min="3" max="24" step="3" value="6" aria-label="Jumlah pekerja">' +
-        '<div class="skd-lab-info" id="skdCerTx" style="text-align:center"></div>';
+        '<div class="bk-hd"><b>Coret-Coretan &amp; Simulasi: Senilai vs Berbalik Nilai</b></div>' +
+        '<div class="bk-svg" id="skdCerSvg"></div>' +
+        '<div class="skd-lab-ctrl">' +
+          '<button type="button" class="skd-lab-b is-on" data-cm="balik">⚡ Berbalik Nilai (Pekerja × Hari)</button>' +
+          '<button type="button" class="skd-lab-b" data-cm="senilai">📈 Senilai (Bensin × Jarak)</button>' +
+        '</div>' +
+        '<input type="range" class="skd-tl-range" id="skdCerRng" min="3" max="24" step="3" value="6" aria-label="Geser simulasi perbandingan">' +
+        '<div class="skd-lab-info" id="skdCerTx" style="text-align:center"></div>' +
+        '<div class="skd-lab-info" style="margin-top:8px;text-align:left;background:rgba(254,249,195,.48);border-color:rgba(217,119,6,.32)">' +
+          '<div style="font-weight:800;color:#92400E;margin-bottom:5px">⚡ Tips &amp; Trik Cara Cepat CAT BKN (≤ 10 Detik):</div>' +
+          '<div style="font-size:12.5px;line-height:1.58">' +
+            '<b>1. Tes Arah 2 Detik:</b> Kalau A naik, B ikut naik? → <b>Senilai (Kali Silang)</b>. Kalau B malah turun? → <b>Berbalik Nilai (Kali Lurus)</b>.<br>' +
+            '<b>2. Rumus Sakti Proyek Terhenti:</b> <span style="background:#FEF08A;padding:1px 5px;border-radius:5px;font-weight:800;color:#78350F">Tambah Pekerja = (Pekerja Awal × Hari Libur) ÷ Sisa Hari</span><br>' +
+            '<span style="color:#475569"><i>Contoh kilat:</i> 12 pekerja target 20 hari, jalan 8 hari lalu libur 4 hari → sisa 20−8−4 = <b>8 hari</b> → Tambah = (12 × 4) ÷ 8 = <b>6 pekerja</b>!</span><br>' +
+            '<b>3. Coret Kelipatan Dulu:</b> Sederhanakan pecahan sebelum mengalikan (jangan hitung angka besar dulu!).<br>' +
+            '<b>4. Jebakan Kata "Tambahan":</b> Jika ditanya <i>tambahan pekerja</i>, WAJIB kurangi pekerja awal (<b>P₂ − P₁</b>).' +
+          '</div>' +
+        '</div>';
       mat.appendChild(card);
 
       var rng = card.querySelector("#skdCerRng");
-      function upd() {
-        var p = +rng.value, h = Math.round((72 / p) * 10) / 10;
-        var men = Array(Math.min(12, Math.round(p / 2))).fill("🧍").join("");
-        card.querySelector("#skdCerTx").innerHTML =
-          '<div style="font-size:18px;letter-spacing:2px">' + men + "</div>" +
-          "<b>" + p + " pekerja</b> menyelesaikan proyek dalam <b>" + h + " hari</b> (Kali Lurus: " + p + " × " + h + " = <b>72</b>).<br>" +
-          "<small>Makin BANYAK pekerja → makin SEDIKIT hari (Berbalik Nilai!)</small>";
+      function drawSvg(val, res) {
+        var isBalik = mode === "balik";
+        var s =
+          '<svg viewBox="0 0 460 154" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive" role="img" aria-label="Coret-coretan perbandingan senilai kali silang dan berbalik nilai kali lurus">' +
+          /* Panel Kiri: SENILAI */
+          '<rect x="6" y="8" width="216" height="138" rx="12" fill="' + (isBalik ? "#F8FAFC" : "#EFF6FF") + '" stroke="' + (isBalik ? "#94A3B8" : "#1D4ED8") + '" stroke-width="' + (isBalik ? "1.6" : "2.4") + '"/>' +
+          '<text x="114" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#1D4ED8">SENILAI (A↑  B↑)</text>' +
+          '<text x="114" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">Rumus: KALI SILANG (✕)</text>' +
+          '<text x="58" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102C52">2 L</text>' +
+          '<text x="170" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102C52">30 km</text>' +
+          '<text x="58" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">' + (isBalik ? "6 L" : val + " L") + '</text>' +
+          '<text x="170" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">' + (isBalik ? "90 km" : res + " km") + '</text>' +
+          '<line x1="78" y1="65" x2="144" y2="101" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>' +
+          '<line x1="78" y1="101" x2="144" y2="65" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>' +
+          '<text x="114" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">2 × ' + (isBalik ? 90 : res) + ' = ' + (isBalik ? 6 : val) + ' × 30</text>' +
+
+          /* Panel Kanan: BERBALIK NILAI */
+          '<rect x="238" y="8" width="216" height="138" rx="12" fill="' + (isBalik ? "#ECFDF5" : "#F8FAFC") + '" stroke="' + (isBalik ? "#059669" : "#94A3B8") + '" stroke-width="' + (isBalik ? "2.4" : "1.6") + '"/>' +
+          '<text x="346" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">BERBALIK (A↑  B↓)</text>' +
+          '<text x="346" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">Rumus: KALI LURUS (══)</text>' +
+          /* Mini stikman + panah */
+          '<circle cx="264" cy="60" r="5" fill="none" stroke="#102C52" stroke-width="1.8"/>' +
+          '<line x1="264" y1="65" x2="264" y2="77" stroke="#102C52" stroke-width="1.8"/>' +
+          '<line x1="258" y1="70" x2="270" y2="70" stroke="#102C52" stroke-width="1.8"/>' +
+          '<text x="302" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102C52">6 org</text>' +
+          '<line x1="326" y1="64" x2="366" y2="64" stroke="#DC2626" stroke-width="2.2"/>' +
+          '<text x="404" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102C52">12 hr</text>' +
+          '<text x="302" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">' + (isBalik ? val + " org" : "18 org") + '</text>' +
+          '<line x1="326" y1="102" x2="366" y2="102" stroke="#DC2626" stroke-width="2.2"/>' +
+          '<text x="404" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">' + (isBalik ? res + " hr" : "4 hr") + '</text>' +
+          '<text x="346" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">' + (isBalik ? val + " × " + res : "18 × 4") + ' = 6 × 12 = 72</text>' +
+          '</svg>';
+        card.querySelector("#skdCerSvg").innerHTML = s;
       }
+
+      function upd() {
+        if (mode === "balik") {
+          var p = +rng.value, h = Math.round((72 / p) * 10) / 10;
+          var men = Array(Math.min(12, Math.round(p / 2))).fill("🧍").join("");
+          drawSvg(p, h);
+          card.querySelector("#skdCerTx").innerHTML =
+            '<div style="font-size:17px;letter-spacing:2px">' + men + "</div>" +
+            "<b>" + p + " pekerja</b> menyelesaikan proyek dalam <b>" + h + " hari</b> (Kali Lurus: " + p + " × " + h + " = <b>72</b>).<br>" +
+            "<small>Makin BANYAK pekerja → makin SEDIKIT hari (<b>Berbalik Nilai!</b>)</small>";
+        } else {
+          var l = +rng.value, km = l * 15;
+          drawSvg(l, km);
+          card.querySelector("#skdCerTx").innerHTML =
+            '<div style="font-size:17px;letter-spacing:2px">⛽ ' + l + ' Liter → 🚗 ' + km + ' km</div>' +
+            "<b>" + l + " liter bensin</b> menempuh jarak <b>" + km + " km</b> (Kali Silang: " + l + "/2 = " + km + "/30).<br>" +
+            "<small>Makin BANYAK bensin → makin JAUH jarak (<b>Senilai!</b>)</small>";
+        }
+      }
+
+      card.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-cm]");
+        if (!b) return;
+        mode = b.dataset.cm;
+        card.querySelectorAll("[data-cm]").forEach(function (x) { x.classList.toggle("is-on", x.dataset.cm === mode); });
+        if (mode === "balik") { rng.min = "3"; rng.max = "24"; rng.step = "3"; rng.value = "6"; }
+        else { rng.min = "2"; rng.max = "16"; rng.step = "2"; rng.value = "6"; }
+        upd();
+      });
       rng.addEventListener("input", upd);
       upd();
     }
