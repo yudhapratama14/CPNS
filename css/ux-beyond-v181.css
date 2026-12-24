@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Saku CPNS — Beyond-Imagination Features Suite (v181)
+   #1 Fatigue/Random-Click Detector, #5 Voice Quiz, #9 Eye-Break 20-20-20,
+   #13 Figural Rotator Lab, #14 History Timeline, #15 Silogisme Venn Lab,
+   #16 Nusantara Map, #19 Ambient Focus Studio, #32 QR Instant Transfer,
+   #38 Smart Deep-Scroll Resume, #39 Offline Ready Check, #50 NIP Letter
+   ========================================================================== */
+
+/* Shared Interactive Lab Controls inside .skd-buku-card */
+.skd-lab-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+.skd-lab-b {
+  appearance: none;
+  border: 1px solid rgba(16, 44, 82, 0.18);
+  background: #FFFFFF;
+  color: #102C52;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.skd-lab-b:hover { border-color: #102C52; }
+.skd-lab-b:active { transform: scale(0.95); }
+.skd-lab-b.is-on {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+html[data-theme="dark"] .skd-lab-b {
+  background: #1B2433;
+  color: #E2E8F0;
+  border-color: rgba(226, 232, 240, 0.16);
+}
+html[data-theme="dark"] .skd-lab-b.is-on {
+  background: #C9A255;
+  color: #0F172A;
+  border-color: #C9A255;
+}
+
+.skd-lab-info {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(16, 44, 82, 0.12);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1E293B;
+}
+html[data-theme="dark"] .skd-lab-info {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(226, 232, 240, 0.14);
+  color: #E2E8F0;
+}
+
+/* #14 Timeline range slider */
+.skd-tl-range {
+  width: 100%;
+  max-width: 460px;
+  display: block;
+  margin: 8px auto;
+  accent-color: #102C52;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-tl-range {
+  accent-color: #C9A255;
+}
+
+/* #16 Nusantara interactive map regions */
+.skd-map-reg {
+  cursor: pointer;
+  transition: transform 0.18s ease, fill-opacity 0.18s ease, stroke-width 0.18s ease;
+}
+.skd-map-reg:hover, .skd-map-reg.is-on {
+  fill-opacity: 0.95 !important;
+  stroke-width: 2.6 !important;
+}
+
+/* Modals (#1 Fatigue, #5 Voice Quiz, #9 Eye-Break, #19 Ambient, #32 QR, #39 Offline, #50 Letter) */
+.skd-by-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.skd-by-ov[hidden] { display: none !important; }
+.skd-by-box {
+  width: 100%;
+  max-width: 480px;
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: #0F172A;
+  padding: 20px;
+  border: 1px solid rgba(16, 44, 82, 0.14);
+  box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.45);
+  animation: skdModalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .skd-by-box {
+  background: #151D29;
+  color: #E2E8F0;
+  border-color: rgba(226, 232, 240, 0.14);
+}
+.skd-by-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.skd-by-hd h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+}
+
+/* #9 Breathing Circle */
+.skd-breath-ring {
+  width: 112px;
+  height: 112px;
+  margin: 14px auto;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.24), rgba(16, 44, 82, 0.08));
+  border: 3px solid #0F766E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  animation: skdBreath 4s ease-in-out infinite;
+}
+@keyframes skdBreath {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* #19 Ambient Mixer Sliders */
+.skd-mix-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.skd-mix-row span { min-width: 138px; }
+.skd-mix-row input[type="range"] { flex: 1; accent-color: #0F766E; }
+
+/* #39 Offline Progress Bar */
+.skd-off-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.2);
+  overflow: hidden;
+  margin: 10px 0;
+}
+.skd-off-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0F766E, #059669);
+  transition: width 0.35s ease;
+}
+
+/* #50 Letter Textarea */
+.skd-let-ta {
+  width: 100%;
+  min-height: 110px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(16, 44, 82, 0.18);
+  background: #FFFDF7;
+  color: #111827;
+  font-family: "Coret", cursive;
+  font-size: 17px;
+  line-height: 1.5;
+  resize: vertical;
+  box-sizing: border-box;
+}
+html[data-theme="dark"] .skd-let-ta {
+  background: #1B2433;
+  color: #F8FAFC;
+  border-color: rgba(226, 232, 240, 0.18);
+}
+
+@media print {
+  .skd-by-ov, .skd-lab-ctrl { display: none !important; }
+}

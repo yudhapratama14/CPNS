@@ -391,7 +391,7 @@
     function mountLessonTools() {
       var lesson = document.getElementById("lesson");
       if (!lesson || lesson.hidden) return;
-      var mat = lesson.querySelector(".lc.materi");
+      var mat = lesson.querySelector(".subm, .lc.materi");
       if (!mat) return;
       decorateTerms(mat);
       if (mat.querySelector(".skd-u-bar")) return;
@@ -688,6 +688,7 @@
       }
       window.__skdHighlightTraps = highlightTrapWords;
       window.__skdCmdOpen = openCmdPalette;
+      window.__skdCmdAdd = function (it) { if (it && it.l && typeof it.fn === "function") CMD_ITEMS.push(it); };
       window.__skdMnemOpen = openMnemonics;
       window.__skdChangelogOpen = openChangelog;
       window.__skdExportNotes = exportAllNotes;
