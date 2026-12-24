@@ -111,6 +111,78 @@
         if (!QZ.cerita.some(function (ex) { return ex && ex.q === it.q; })) QZ.cerita.push(it);
       });
     }
+
+    /* ===================== MODEL BARU SKD 2026: DERET ANGKA BENTUK TABEL ===================== */
+    if (typeof MATERI !== "undefined" && typeof MATERI.deret === "string" && MATERI.deret.indexOf("Deret Angka Bentuk Tabel") < 0) {
+      MATERI.deret +=
+        '<h4>Model Baru SKD 2026: Deret Angka Bentuk Tabel (Suku ke-n → Nilai)</h4>' +
+        '<p>Di SKD 2026, soal deret tidak lagi cuma berjejer mendatar — sering disajikan dalam <b>tabel dua kolom (Suku ke-n | Nilai)</b> dengan urutan melompat (mis. U₃, U₆, U₁₀ → ditanya U₁₈ atau U₄₄). Pakai 3 trik kilat ini:</p>' +
+        '<ul>' +
+          '<li><b>1. Cek Cepat Baris Berurutan:</b> Jika suku berurutan (1,2,3,4 atau 4,5,6,7), cek apakah dikali tetap (<b>geometri ×2</b>) atau selisih naik tetap (<b>bertingkat +12, +14, +16...</b>).</li>' +
+          '<li><b>2. Urutan Melompat (mis. U₃, U₆, U₁₀) → Pakai <code>b = ΔNilai ÷ ΔUrutan</code>!</b> Jika hasil pembagiannya sama di dua pasang baris, maka deret itu PASTI aritmetika ber-beda <b>b</b>!</li>' +
+          '<li><b>3. Rumus Instan 5 Detik <code>Uₙ = b·n + c</code>:</b> Kalikan <code>n × b</code> pada baris pertama, lalu lihat perlu ditambah/dikurang berapa (<b>c</b>) agar cocok dengan Nilainya. Langsung tembak suku ke-18 atau ke-44 dalam 5 detik!</li>' +
+        '</ul>' +
+        '<div class="skd-buku-card">' +
+          '<div class="bk-hd"><b>Coret-Coretan Trik Deret Tabel Loncat (Uₙ = b·n + c)</b></div>' +
+          '<div class="bk-svg"><svg viewBox="0 0 460 148" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive" role="img" aria-label="Coret-coretan trik cepat deret angka bentuk tabel loncat">' +
+            '<rect x="6" y="8" width="218" height="132" rx="12" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/>' +
+            '<text x="115" y="27" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1D4ED8">Contoh A: U₃=84 · U₆=108 · U₁₀=140</text>' +
+            '<text x="115" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102C52">b = (108−84) ÷ (6−3) = 24÷3 = 8</text>' +
+            '<text x="115" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#DC2626">U₃: 3×8 = 24 → biar 84 tambah +60!</text>' +
+            '<text x="115" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#102C52">Pola instan: Uₙ = 8n + 60</text>' +
+            '<rect x="28" y="104" width="174" height="26" rx="10" fill="rgba(254,240,138,.85)" stroke="#DC2626" stroke-width="2"/>' +
+            '<text x="115" y="122" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">U₁₈ = 8(18)+60 = 204!</text>' +
+
+            '<rect x="234" y="8" width="220" height="132" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+            '<text x="344" y="27" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">Contoh B: U₂=10 · U₅=19 · U₃₅=109</text>' +
+            '<text x="344" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102C52">b = (19−10) ÷ (5−2) = 9÷3 = 3</text>' +
+            '<text x="344" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#DC2626">U₂: 2×3 = 6 → biar 10 tambah +4!</text>' +
+            '<text x="344" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#102C52">Pola instan: Uₙ = 3n + 4</text>' +
+            '<rect x="256" y="104" width="176" height="26" rx="10" fill="rgba(187,247,208,.85)" stroke="#DC2626" stroke-width="2"/>' +
+            '<text x="344" y="122" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">U₄₄ = 3(44)+4 = 136!</text>' +
+          '</svg></div>' +
+        '</div>';
+    }
+
+    if (typeof QZ !== "undefined") {
+      if (!Array.isArray(QZ.deret)) QZ.deret = [];
+      var mkD = function (q, o, a, e) { return { q: q, o: o, a: a, e: e, _v199: 1 }; };
+      var NEW_DER = [
+        mkD(
+          "Perhatikan tabel barisan bilangan berikut: Suku ke-1 = 15, Suku ke-2 = 30, Suku ke-3 = 60, Suku ke-4 = 120. Jika pola tersebut berlanjut, nilai suku ke-7 adalah...",
+          ["240", "360", "480", "720", "960"],
+          4,
+          "Kunci E. Deret geometri dengan rasio ×2: U5 = 240, U6 = 480, U7 = 960."
+        ),
+        mkD(
+          "Diberikan tabel barisan bilangan berpola tetap: Suku ke-4 = 12, Suku ke-5 = 24, Suku ke-6 = 38, Suku ke-7 = 54. Jika pola berlanjut, nilai suku ke-11 adalah...",
+          ["118", "126", "138", "142", "152"],
+          2,
+          "Kunci C. Selisih bertingkat naik +2 tiap langkah: +12, +14, +16 → lanjut +18 (U8=72), +20 (U9=92), +22 (U10=114), +24 (U11=138)."
+        ),
+        mkD(
+          "Perhatikan tabel urutan bilangan berikut: Urutan ke-1 = 3, Urutan ke-7 = 15, Urutan ke-30 = 61. Jika pola berlanjut, nilai suku ke-15 adalah...",
+          ["23", "29", "30", "31", "46"],
+          3,
+          "Kunci D. Hitung b = ΔNilai ÷ ΔUrutan = (15−3)÷(7−1) = 12÷6 = 2 (cek: 46÷23 = 2). Rumus instan Un = 2n + 1 → U15 = 2(15) + 1 = 31."
+        ),
+        mkD(
+          "Perhatikan tabel barisan berikut: Suku ke-3 = 84, Suku ke-6 = 108, Suku ke-10 = 140. Jika pola tersebut berlanjut, nilai suku ke-18 adalah...",
+          ["172", "188", "196", "204", "212"],
+          3,
+          "Kunci D. Hitung b = (108−84)÷(6−3) = 24÷3 = 8 (cek: 32÷4 = 8). Dari U3: 3×8 = 24 → tambah 60 jadi 84, maka Un = 8n + 60 → U18 = 8(18) + 60 = 144 + 60 = 204."
+        ),
+        mkD(
+          "Perhatikan tabel barisan berikut: Suku ke-2 = 10, Suku ke-5 = 19, Suku ke-9 = 31, Suku ke-14 = 46, Suku ke-20 = 64, Suku ke-27 = 85, Suku ke-35 = 109. Jika pola berlanjut, nilai suku ke-44 adalah...",
+          ["132", "134", "136", "138", "140"],
+          2,
+          "Kunci C. Hitung b = (19−10)÷(5−2) = 9÷3 = 3 (tetap di semua baris). Dari U2: 2×3 = 6 → tambah 4 jadi 10, maka Un = 3n + 4 → U44 = 3(44) + 4 = 132 + 4 = 136."
+        )
+      ];
+      NEW_DER.forEach(function (it) {
+        if (!QZ.deret.some(function (ex) { return ex && ex.q === it.q; })) QZ.deret.push(it);
+      });
+    }
   } catch (e) {
     try { console.error("materi-hots-tabel-tiu-v198", e); } catch (_) {}
   }
