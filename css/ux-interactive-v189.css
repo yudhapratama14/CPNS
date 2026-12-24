@@ -500,3 +500,197 @@ html[data-theme="dark"] body header.home #heroClock.hero-clock {
     -webkit-backdrop-filter: none !important;
   }
 }
+
+/* ==========================================================================
+   TRAKTIR KOPI (#kopiHome) & PESAN KONTRIBUTOR (#kopiThanks) — Luxury Polish (v193)
+   Replaces heavy cartoon black borders & 3D bevels with crisp refined surfaces
+   ========================================================================== */
+html body #kopiHome:not(.kopi-ok) {
+  border: 1px solid rgba(217, 119, 6, 0.24) !important;
+  border-radius: 24px !important;
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgba(251, 191, 36, 0.16), transparent 64%),
+    linear-gradient(155deg, #FFFDF8 0%, #FFF7E4 100%) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 30px -18px rgba(146, 64, 14, 0.24) !important;
+  padding: 54px 28px 26px !important;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+html body #kopiHome:not(.kopi-ok):hover {
+  transform: none !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 16px 34px -18px rgba(146, 64, 14, 0.3) !important;
+}
+html[data-theme="dark"] body #kopiHome:not(.kopi-ok) {
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgba(201, 162, 85, 0.14), transparent 64%),
+    linear-gradient(155deg, #161E2C 0%, #121824 100%) !important;
+  border-color: rgba(201, 162, 85, 0.26) !important;
+  box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.52) !important;
+}
+
+/* Top-right Burgundy Pill: crisp, level, no cartoon wobble */
+html body #kopiHome:not(.kopi-ok) .kopi-joke {
+  top: 16px !important;
+  right: 24px !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: linear-gradient(135deg, #7A1F3D 0%, #5B132B 100%) !important;
+  color: #FFF5E6 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px -4px rgba(91, 19, 43, 0.45) !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Coffee Icon & "Terima kasih ya!" Pill */
+html body #kopiHome:not(.kopi-ok) .kopi-ic {
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.28) !important;
+  box-shadow: 0 4px 12px -6px rgba(146, 64, 14, 0.22) !important;
+}
+html body #kopiHome:not(.kopi-ok) .kopi-ic::before {
+  padding: 4px 11px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(217, 119, 6, 0.24) !important;
+  background: #FFFFFF !important;
+  color: #78350F !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 6px rgba(146, 64, 14, 0.08) !important;
+  bottom: calc(100% + 10px) !important;
+}
+html[data-theme="dark"] body #kopiHome:not(.kopi-ok) .kopi-ic,
+html[data-theme="dark"] body #kopiHome:not(.kopi-ok) .kopi-ic::before {
+  background: #1B2433 !important;
+  border-color: rgba(201, 162, 85, 0.32) !important;
+  color: #FDE68A !important;
+}
+
+/* Inner PDF Bonus Card (.kopi-offer): remove harsh 2px black cartoon border! */
+html body #kopiHome:not(.kopi-ok) .kopi-offer {
+  margin-top: 16px !important;
+  padding: 13px 16px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(217, 119, 6, 0.26) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 4px 14px -8px rgba(146, 64, 14, 0.16) !important;
+  gap: 12px !important;
+}
+html body #kopiHome:not(.kopi-ok) .kopi-offer .pv-btn {
+  border: 1px solid rgba(217, 119, 6, 0.34) !important;
+  border-radius: 11px !important;
+  background: #FFFBF0 !important;
+  color: #92400E !important;
+  padding: 8px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease !important;
+}
+html body #kopiHome:not(.kopi-ok) .kopi-offer .pv-btn:hover {
+  background: #FEF3C7 !important;
+  border-color: #D97706 !important;
+}
+html[data-theme="dark"] body #kopiHome:not(.kopi-ok) .kopi-offer {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(201, 162, 85, 0.26) !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] body #kopiHome:not(.kopi-ok) .kopi-offer .pv-btn {
+  background: rgba(201, 162, 85, 0.14) !important;
+  border-color: rgba(201, 162, 85, 0.36) !important;
+  color: #FDE68A !important;
+}
+
+/* Primary "Traktir kopi →" CTA: refined midnight-navy pill */
+html body #kopiHome:not(.kopi-ok) .kopi-btn {
+  min-height: 46px !important;
+  padding: 0 24px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+  background: linear-gradient(145deg, #0F2749 0%, #1B3F72 100%) !important;
+  color: #FFFFFF !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 10px 22px -10px rgba(15, 39, 73, 0.5) !important;
+  align-self: center !important;
+}
+html body #kopiHome:not(.kopi-ok) .kopi-btn:hover {
+  background: linear-gradient(145deg, #163663 0%, #234E8C 100%) !important;
+  transform: translateY(-1px) !important;
+}
+html body #kopiHome:not(.kopi-ok) .kopi-btn::after {
+  color: #FBBF24 !important;
+}
+
+/* Bottom Section: #kopiThanks ("PESAN DARI PARA KONTRIBUTOR") */
+html body #kopiThanks {
+  border: 1px solid rgba(217, 119, 6, 0.2) !important;
+  border-radius: 24px !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%) !important;
+  box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.14) !important;
+  padding: 24px 26px 22px !important;
+}
+html[data-theme="dark"] body #kopiThanks {
+  background: linear-gradient(180deg, #151D29 0%, #111824 100%) !important;
+  border-color: rgba(226, 232, 240, 0.12) !important;
+  box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Leader & Kontributor Testimonial Cards: clean elevation, zero cartoon bottom bar */
+html body #kopiThanks .kq-card,
+html body #kopiThanks .kopi-quote > figure,
+html body #kopiThanks .kopi-quote .kq-it {
+  border-radius: 18px !important;
+  padding: 20px 22px !important;
+}
+html body #kopiThanks .kq-lead,
+html body #kopiThanks .is-lead {
+  background: linear-gradient(145deg, #0F2749 0%, #193A6A 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.42) !important;
+  box-shadow: 0 12px 26px -14px rgba(15, 39, 73, 0.48) !important;
+}
+html body #kopiThanks .kq-card:not(.kq-lead):not(.is-lead) {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.1) !important;
+}
+html[data-theme="dark"] body #kopiThanks .kq-card:not(.kq-lead):not(.is-lead) {
+  background: #1B2433 !important;
+  border-color: rgba(226, 232, 240, 0.12) !important;
+  box-shadow: none !important;
+}
+
+/* Bottom "100+ Kontributor..." Strip: refined warm gold, sleek navy pill CTA */
+html body #kopiThanks .kopi-wall,
+html body .kopi-wall {
+  margin-top: 16px !important;
+  padding: 13px 18px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(217, 119, 6, 0.3) !important;
+  background: linear-gradient(90deg, #FFF9E6 0%, #FDE68A 100%) !important;
+  box-shadow: 0 4px 14px -8px rgba(146, 64, 14, 0.2) !important;
+}
+html[data-theme="dark"] body #kopiThanks .kopi-wall,
+html[data-theme="dark"] body .kopi-wall {
+  background: linear-gradient(90deg, rgba(201, 162, 85, 0.14) 0%, rgba(201, 162, 85, 0.22) 100%) !important;
+  border-color: rgba(201, 162, 85, 0.34) !important;
+  box-shadow: none !important;
+}
+html body #kopiThanks .kopi-wall .kw-go,
+html body .kopi-wall .kw-go {
+  background: #0F2749 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(251, 191, 36, 0.32) !important;
+  border-radius: 999px !important;
+  padding: 9px 18px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 10px -4px rgba(15, 39, 73, 0.45) !important;
+}
+@media (max-width: 640px) {
+  html body #kopiHome:not(.kopi-ok) { padding: 54px 16px 18px !important; }
+  html body #kopiHome:not(.kopi-ok) .kopi-joke { right: 14px !important; top: 12px !important; }
+  html body #kopiThanks { padding: 18px 14px 16px !important; }
+}
