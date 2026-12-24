@@ -260,7 +260,13 @@
   }
   function init() {
     tick();
-    new MutationObserver(window.__debounce ? window.__debounce(tick, 260) : tick)
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("#bpPanel .pg-tab, .nav-btn[data-view='progres']")) {
+        setTimeout(tick, 0);
+        setTimeout(tick, 90);
+      }
+    }, true);
+    new MutationObserver(window.__debounce ? window.__debounce(tick, 220) : tick)
       .observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

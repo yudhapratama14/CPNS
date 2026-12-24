@@ -17,11 +17,13 @@
   }
 
   function getRealStats() {
-    var hist = jget("skd-ar-hist", []);
+    var hist = jget("arena-hist", []);
     if (!Array.isArray(hist)) hist = [];
+    var hist2 = jget("skd-ar-hist", []);
+    if (Array.isArray(hist2) && hist2.length) hist = hist.concat(hist2);
     var logs = jget("skd-skorlog", []);
     if (!Array.isArray(logs)) logs = [];
-    var all = hist.concat(logs);
+    var all = logs.length ? logs : hist;
     var act = jget("skd-actlog", {});
     if (!act || typeof act !== "object") act = {};
     var skRaw = jget("skd-streak", null);
@@ -41,7 +43,7 @@
       if (k > best.tkp) best.tkp = k;
       if (t > best.tot) best.tot = t;
     });
-    return { count: all.length, act: act, streak: streak, best: best };
+    return { count: Math.max(logs.length, hist.length), act: act, streak: streak, best: best };
   }
 
   function renderProgresPlus() {
@@ -97,11 +99,11 @@
       '<button type="button" class="pgx-btn pri" id="pgxWrap">📋 Salin Weekly Wrapped</button>' +
       '<button type="button" class="pgx-btn" id="pgxFreeze">' + (freezeOn ? "🧊 Streak Freeze: ON" : "🧊 Streak Freeze") + '</button>' +
       '<button type="button" class="pgx-btn" id="pgxNotif">🔔 Pengingat Harian</button>' +
-      '</div><p class="pgx-sub" id="pgxMsg" style="margin:6px 0 0" role="status"></p></div>';
+      '</div><p class="pgx-sub" id="pgxPlusMsg" style="margin:6px 0 0" role="status"></p></div>';
 
     host.appendChild(wrap);
 
-    var say = function (t) { var m = wrap.querySelector("#pgxMsg"); if (m) m.textContent = t; };
+    var say = function (t) { var m = wrap.querySelector("#pgxPlusMsg"); if (m) m.textContent = t; };
     wrap.querySelector("#pgxFreeze").addEventListener("click", function () {
       var next = lsGet("skd-freeze") !== "1";
       lsSet("skd-freeze", next ? "1" : "0");
