@@ -394,25 +394,33 @@
       var mat = lesson.querySelector(".subm, .lc.materi");
       if (!mat) return;
       decorateTerms(mat);
-      if (mat.querySelector(".skd-u-bar")) return;
+      var host = mat.classList.contains("subm") && mat.parentNode ? mat.parentNode : mat;
+      if (host.querySelector(":scope > .skd-u-bar") || mat.querySelector(".skd-u-bar")) return;
       var bar = document.createElement("div");
       bar.className = "skd-u-bar";
       bar.innerHTML =
+        '<span class="skd-u-lbl">Alat Baca</span>' +
         '<button type="button" class="skd-u-pill" id="skdClozeBtn" title="Sembunyikan kata kunci tebal untuk latihan hafalan">🙈 Hafalan</button>' +
         '<button type="button" class="skd-u-pill" id="skdBioBtn" title="Tebalkan awal kata untuk baca cepat">⚡ Bionic</button>' +
         '<button type="button" class="skd-u-pill" id="skdMnemBtn" title="Daftar semua singkatan & jembatan keledai SKD">🧠 Keledai</button>' +
         '<button type="button" class="skd-u-pill" id="skdCmdBtn" title="Pencarian cepat (Ctrl+K)">🔎 Ctrl+K</button>';
-      mat.insertBefore(bar, mat.firstChild);
+      if (mat.classList.contains("subm") && mat.parentNode) {
+        mat.parentNode.insertBefore(bar, mat);
+      } else {
+        mat.insertBefore(bar, mat.firstChild);
+      }
 
       bar.querySelector("#skdClozeBtn").addEventListener("click", function () {
+        var curMat = lesson.querySelector(".subm, .lc.materi") || mat;
         var on = lesson.classList.toggle("skd-cloze-on");
         this.classList.toggle("is-on", on);
-        if (!on) mat.querySelectorAll("b.is-peek").forEach(function (b) { b.classList.remove("is-peek"); });
+        if (!on && curMat) curMat.querySelectorAll("b.is-peek").forEach(function (b) { b.classList.remove("is-peek"); });
       });
       bar.querySelector("#skdBioBtn").addEventListener("click", function () {
+        var curMat = lesson.querySelector(".subm, .lc.materi") || mat;
         var on = !this.classList.contains("is-on");
         this.classList.toggle("is-on", on);
-        toggleBionic(mat, on);
+        toggleBionic(curMat, on);
       });
       bar.querySelector("#skdMnemBtn").addEventListener("click", openMnemonics);
       bar.querySelector("#skdCmdBtn").addEventListener("click", openCmdPalette);

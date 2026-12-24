@@ -243,9 +243,79 @@ html[data-theme="dark"] .skd-term {
 .skd-u-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 8px 0 12px;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
   align-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(16, 44, 82, 0.1);
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+}
+.skd-u-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748B;
+  margin-right: 4px;
+}
+html[data-theme="dark"] .skd-u-bar {
+  background: #151D29;
+  border-color: rgba(226, 232, 240, 0.12);
+  box-shadow: none;
+}
+html[data-theme="dark"] .skd-u-lbl {
+  color: #94A3B8;
+}
+html.skd-sepia .skd-u-bar,
+html.sepia-read .skd-u-bar {
+  background: #FFFDF8;
+  border-color: rgba(92, 68, 38, 0.18);
+}
+
+/* Neat spacing & alignment for ALL materi headers (.subm & .lc.materi) */
+#lesson .subm {
+  padding: 20px 22px !important;
+  border-radius: 20px;
+}
+#lesson .subm > p:first-of-type,
+#lesson .lc.materi > p.subm-d,
+#lesson .subm .subm-d {
+  margin: 10px 0 16px !important;
+  padding: 11px 15px !important;
+  border-radius: 12px !important;
+  background: rgba(241, 245, 249, 0.78) !important;
+  border: 1px solid rgba(16, 44, 82, 0.08) !important;
+  color: #334155;
+  line-height: 1.6;
+}
+html[data-theme="dark"] #lesson .subm > p:first-of-type,
+html[data-theme="dark"] #lesson .lc.materi > p.subm-d,
+html[data-theme="dark"] #lesson .subm .subm-d {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(226, 232, 240, 0.12) !important;
+  color: #CBD5E1;
+}
+html.skd-sepia #lesson .subm > p:first-of-type,
+html.sepia-read #lesson .subm > p:first-of-type {
+  background: rgba(245, 236, 218, 0.65) !important;
+  border-color: rgba(92, 68, 38, 0.16) !important;
+  color: #3D3122;
+}
+#lesson .mx-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 14px !important;
+  padding: 0 2px !important;
+}
+@media (max-width: 600px) {
+  .skd-u-bar { padding: 8px 10px; gap: 6px; }
+  .skd-u-lbl { display: none; }
+  #lesson .subm { padding: 16px 14px !important; }
 }
 .skd-u-pill {
   appearance: none;
