@@ -357,6 +357,10 @@
     function toggleBionic(root, on) {
       if (!root) return;
       if (!on) {
+        root.querySelectorAll("p[data-skd-bio-orig], li[data-skd-bio-orig]").forEach(function (el) {
+          el.innerHTML = el.dataset.skdBioOrig;
+          delete el.dataset.skdBioOrig;
+        });
         root.querySelectorAll(".skd-bio-w").forEach(function (sp) {
           sp.replaceWith(document.createTextNode(sp.textContent));
         });
@@ -365,25 +369,28 @@
       }
       if (root.dataset.skdBio === "1") return;
       root.dataset.skdBio = "1";
-      root.querySelectorAll("p, li").forEach(function (el) {
-        if (el.closest(".skd-buku-card, .mc-cx, .skd-uret-card, .coret")) return;
+      var els = Array.from(root.querySelectorAll("p, li")).filter(function (el) {
+        if (el.closest(".skd-buku-card, .mc-cx, .skd-uret-card, .coret, [hidden], details.mc:not([open])")) return false;
+        if (el.querySelector("svg, button, input, select, .skd-term")) return false;
+        return el.textContent && el.textContent.trim().length > 12;
+      }).slice(0, 60);
+      els.forEach(function (el) {
+        el.dataset.skdBioOrig = el.innerHTML;
         var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
         var tns = [], tn;
         while ((tn = walker.nextNode())) {
           if (tn.nodeValue && tn.nodeValue.trim().length > 3 && !tn.parentElement.closest("b, strong, code, .skd-term, .skd-bio-w")) tns.push(tn);
         }
         tns.forEach(function (t) {
-          var parts = t.nodeValue.split(/(\s+)/);
-          var frag = document.createDocumentFragment();
-          parts.forEach(function (w) {
-            if (!w || /^\s+$/.test(w) || w.length < 4) { frag.appendChild(document.createTextNode(w)); return; }
+          var html = esc(t.nodeValue).replace(/\b([A-Za-zÀ-ÿ]{4,})\b/g, function (w) {
             var cut = w.length <= 5 ? 2 : 3;
-            var s = document.createElement("span");
-            s.className = "skd-bio-w";
-            s.innerHTML = '<span class="skd-bio-lead">' + esc(w.slice(0, cut)) + "</span>" + esc(w.slice(cut));
-            frag.appendChild(s);
+            return '<span class="skd-bio-w"><span class="skd-bio-lead">' + w.slice(0, cut) + "</span>" + w.slice(cut) + "</span>";
           });
-          t.parentNode.replaceChild(frag, t);
+          if (html !== esc(t.nodeValue)) {
+            var sp = document.createElement("span");
+            sp.innerHTML = html;
+            t.parentNode.replaceChild(sp, t);
+          }
         });
       });
     }
@@ -688,16 +695,33 @@
     }
     function init() {
       tick();
+      /* Zero-overhead openLesson hook: notifies all UX/lab modules once per lesson change */
+      if (typeof window.openLesson === "function" && !window.openLesson.__skdWrapped) {
+        var origOpen = window.openLesson;
+        window.openLesson = function () {
+          var res = origOpen.apply(this, arguments);
+          setTimeout(function () { window.dispatchEvent(new Event("skd-lesson-change")); }, 40);
+          return res;
+        };
+        window.openLesson.__skdWrapped = true;
+      }
+      window.addEventListener("skd-lesson-change", function () { tick(); });
       var lsn = document.getElementById("lesson");
       if (lsn) {
         new MutationObserver(function () {
-          if (!lsn._u179T) lsn._u179T = setTimeout(function () { lsn._u179T = 0; tick(); }, 100);
-        }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+          if (!lsn._u179T) lsn._u179T = setTimeout(function () { lsn._u179T = 0; tick(); }, 60);
+        }).observe(lsn, { childList: true, attributes: true, attributeFilter: ["hidden"] });
       }
+      document.addEventListener("click", function (e) {
+        if (e.target && e.target.closest && e.target.closest("#lesson .opt, #lesson .sbx-b, #lesson .ltab, #lesson button")) {
+          var tgt = e.target.closest("#lesson .opt, #lesson .sbx-b, #lesson .ltab");
+          if (tgt) setTimeout(function () { highlightTrapWords(); mountLessonTools(); mountComicSteppers(); }, 100);
+        }
+      }, { passive: true });
       var vp = document.getElementById("view-progres");
-      if (vp) new MutationObserver(function () { if (!vp._u179T) vp._u179T = setTimeout(function () { vp._u179T = 0; mountProgresExtras(); }, 120); }).observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      if (vp) new MutationObserver(function () { if (!vp._u179T) vp._u179T = setTimeout(function () { vp._u179T = 0; mountProgresExtras(); }, 150); }).observe(vp, { attributes: true, attributeFilter: ["class"] });
       var ar = document.getElementById("ar");
-      if (ar) new MutationObserver(function () { if (!ar._u179T) ar._u179T = setTimeout(function () { ar._u179T = 0; highlightTrapWords(); animateScores(); }, 120); }).observe(ar, { childList: true, subtree: true });
+      if (ar) new MutationObserver(function () { if (!ar._u179T) ar._u179T = setTimeout(function () { ar._u179T = 0; highlightTrapWords(); animateScores(); }, 180); }).observe(ar, { childList: true });
       window.__skdHighlightTraps = highlightTrapWords;
       window.__skdCmdOpen = openCmdPalette;
       window.__skdCmdAdd = function (it) { if (it && it.l && typeof it.fn === "function") CMD_ITEMS.push(it); };

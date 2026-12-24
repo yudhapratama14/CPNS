@@ -100,7 +100,7 @@ function init(){
  window.addEventListener("resize",u);
  u();setTimeout(u,120);setTimeout(u,500);
 }
-new MutationObserver(init).observe(L,{childList:true,subtree:true});
+var _sbxT=0;new MutationObserver(function(){if(!_sbxT)_sbxT=requestAnimationFrame(function(){_sbxT=0;init()})}).observe(L,{childList:true});
 init();
 })();
 ;

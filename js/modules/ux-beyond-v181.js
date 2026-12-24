@@ -787,10 +787,12 @@
       checkPdHash();
       mountExtras();
       checkLetterUnlock();
+      window.addEventListener("skd-lesson-change", mountExtras);
       var lsn = document.getElementById("lesson");
-      if (lsn) new MutationObserver(function () { if (!lsn._byT) lsn._byT = setTimeout(function () { lsn._byT = 0; mountExtras(); }, 100); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      if (lsn) new MutationObserver(function () { if (!lsn._byT) lsn._byT = setTimeout(function () { lsn._byT = 0; mountExtras(); }, 60); }).observe(lsn, { childList: true, attributes: true, attributeFilter: ["hidden"] });
       var vp = document.getElementById("view-progres");
-      if (vp) new MutationObserver(function () { if (!vp._byT) vp._byT = setTimeout(function () { vp._byT = 0; mountExtras(); }, 120); }).observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      if (vp) new MutationObserver(function () { if (!vp._byT) vp._byT = setTimeout(function () { vp._byT = 0; mountExtras(); }, 80); }).observe(vp, { attributes: true, attributeFilter: ["class"] });
+      document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#lesson .sbx-b, #pdBtn, [data-pd]")) setTimeout(mountExtras, 80); }, { passive: true });
       window.addEventListener("skd-pd-change", function () { setTimeout(function () { mountExtras(); checkLetterUnlock(); }, 150); });
       window.__skdBeyond = {
         voiceQuiz: openVoiceQuiz,

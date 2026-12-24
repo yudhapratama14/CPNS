@@ -427,6 +427,7 @@
           if (nd && typeof window.openLesson === "function") {
             ov.hidden = true;
             window.openLesson(nd.dataset.go, 0, "materi");
+            setTimeout(tick, 60);
           }
         });
       }
@@ -458,10 +459,12 @@
         window.__skdCmdAdd({ l: "Peta Keterkaitan Materi SKD (Mind-Map Interaktif)", tag: "Peta", fn: openMindMap });
       }
       tick();
+      window.addEventListener("skd-lesson-change", tick);
       var lsn = document.getElementById("lesson");
-      if (lsn) new MutationObserver(function () { if (!lsn._k189) lsn._k189 = setTimeout(function () { lsn._k189 = 0; tick(); }, 100); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      if (lsn) new MutationObserver(function () { if (!lsn._k189) lsn._k189 = setTimeout(function () { lsn._k189 = 0; tick(); }, 60); }).observe(lsn, { childList: true, attributes: true, attributeFilter: ["hidden"] });
       var vp = document.getElementById("view-progres");
-      if (vp) new MutationObserver(function () { if (!vp._k189) vp._k189 = setTimeout(function () { vp._k189 = 0; tick(); }, 120); }).observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      if (vp) new MutationObserver(function () { if (!vp._k189) vp._k189 = setTimeout(function () { vp._k189 = 0; tick(); }, 80); }).observe(vp, { attributes: true, attributeFilter: ["class"] });
+      document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#lesson .sbx-b")) setTimeout(tick, 80); }, { passive: true });
       window.__skdMindMap = openMindMap;
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

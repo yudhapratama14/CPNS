@@ -894,10 +894,12 @@
       tick();
       checkBattery();
       checkWeeklyBackup();
+      window.addEventListener("skd-lesson-change", tick);
       var lsn = document.getElementById("lesson");
-      if (lsn) new MutationObserver(function () { if (!lsn._lbT) lsn._lbT = setTimeout(function () { lsn._lbT = 0; tick(); }, 100); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      if (lsn) new MutationObserver(function () { if (!lsn._lbT) lsn._lbT = setTimeout(function () { lsn._lbT = 0; tick(); }, 60); }).observe(lsn, { childList: true, attributes: true, attributeFilter: ["hidden"] });
       var vp = document.getElementById("view-progres");
-      if (vp) new MutationObserver(function () { if (!vp._lbT) vp._lbT = setTimeout(function () { vp._lbT = 0; tick(); }, 120); }).observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      if (vp) new MutationObserver(function () { if (!vp._lbT) vp._lbT = setTimeout(function () { vp._lbT = 0; tick(); }, 80); }).observe(vp, { attributes: true, attributeFilter: ["class"] });
+      document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#lesson .sbx-b")) setTimeout(tick, 80); }, { passive: true });
       window.addEventListener("skd-pd-change", function () { setTimeout(function () { mountTrophyShelf(true); }, 120); });
       window.__skdLabs = {
         tkp45: openTkp45Trainer,
