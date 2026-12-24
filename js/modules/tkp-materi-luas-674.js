@@ -597,6 +597,54 @@
           )
       }
     ]);
+
+    /* ===================== KARTU CONTEKAN KILAT 6 ASPEK TKP (v203) ===================== */
+    function cheatCard(no, name, ciri, pilih, hindari, trik) {
+      return (
+        '<div style="border:1.5px solid rgba(16,44,82,.16);border-radius:16px;overflow:hidden;background:#FFFFFF;margin:10px 0">' +
+          '<div style="background:#102C52;color:#FFFFFF;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px">' +
+            '<span>TKP · Aspek ' + no + '/6 — ' + name + '</span>' +
+            '<span style="color:#FBBF24;font-size:11px;letter-spacing:.06em">CONTEKAN KILAT</span>' +
+          '</div>' +
+          '<div style="padding:14px 16px;display:grid;gap:12px">' +
+            '<div style="background:#FEFCE8;border:1px solid #FDE68A;border-radius:11px;padding:10px 12px;font-size:13.5px;color:#1E293B">' +
+              '<span style="display:inline-block;background:#FEF08A;color:#78350F;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-bottom:4px">CIRI SOAL</span><br>' +
+              ciri +
+            '</div>' +
+            '<div>' +
+              '<span style="display:inline-block;background:#047857;color:#FFFFFF;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;margin-bottom:6px">✓ PILIH</span>' +
+              '<ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:13.5px;color:#0F172A">' +
+                pilih.map(function (p) { return '<li><b>' + p + '</b></li>'; }).join('') +
+              '</ul>' +
+            '</div>' +
+            '<div>' +
+              '<span style="display:inline-block;background:#B91C1C;color:#FFFFFF;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;margin-bottom:6px">✕ HINDARI</span>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:6px">' +
+                hindari.map(function (h) {
+                  return '<span style="background:#FEE2E2;color:#991B1B;padding:4px 9px;border-radius:8px;font-size:12.5px;font-weight:700;text-decoration:line-through;text-decoration-thickness:1.8px">' + h + '</span>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div style="background:#FFFBEB;border:1.5px dashed #D97706;border-radius:11px;padding:10px 12px;font-size:13.5px;color:#78350F">' +
+              '<span style="display:inline-block;background:#B45309;color:#FFFFFF;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-bottom:4px">TRIK JAWAB</span><br>' +
+              '<b>' + trik + '</b>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    var CHEATS = [
+      ["pel", 1, "Pelayanan Publik", "Ada <b>pelayanan ke masyarakat</b>.", ["Responsif", "Adil", "Ramah & sopan", "Minta maaf jika salah", "Dahulukan ibu hamil & lansia"], ["Menunda layanan", "Pilih kasih", "Lempar ke orang lain", "Cuek"], "Pilih yang melayani & utamakan kepentingan umum."],
+      ["jej", 2, "Jejaring Kerja", "Ada unsur <b>kinerja, koneksi &amp; koreksi</b>.", ["Komunikasi dengan baik", "Rapat internal/eksternal", "Ajak bicara baik-baik", "Cari solusi bersama", "Jaga kolaborasi & peran aktif"], ["Kerja sendiri", "Menutup diri", "Memaksakan pendapat"], "Pilih yang kooperatif, komunikatif & saling menghormati."],
+      ["sos", 3, "Sosial Budaya", "Ada interaksi sosial, <b>keberagaman adat, kepercayaan &amp; moral</b>.", ["Toleransi", "Hargai perbedaan", "Empati & adaptasi", "Belajar budaya baru", "Peka gender & difabilitas"], ["Memaksakan kebiasaan", "Membeda-bedakan", "Menjauhi yang berbeda"], "Pilih yang menghargai keberagaman."],
+      ["tik", 4, "Teknologi Informasi", "Ada unsur <b>teknologi &amp; informasi baru</b>.", ["Inisiatif & mau belajar", "Cek kebenaran info", "Kritis, tak mudah kena hoaks", "Ikut pelatihan", "Bijak bermedsos"], ["Menolak teknologi", "Asal share info", "Malas belajar"], "Pilih yang adaptif, mau belajar & kritis terhadap info."],
+      ["prof", 5, "Profesionalisme", "Ada <b>konflik / masalah dalam pekerjaan</b>.", ["Utamakan penyelesaian masalah", "Tidak melanggar aturan", "Diskusi & cari solusi bersama tim", "Berintegritas", "Fokus kerja & tingkatkan kinerja"], ["Urusan pribadi saat kerja", "Terima gratifikasi", "Lempar tanggung jawab"], "Saat konflik kerja, pilih yang menyelesaikan masalah."],
+      ["anti", 6, "Anti Radikalisme", "Ada sikap <b>intoleran, fanatik, ekstrem</b>, kekerasan/teror.", ["Dialog & ingatkan yang intoleran", "Dugaan kuat → lapor pihak berwenang", "Curiga → dekati personal, cari info", "Pelatihan → cegah sejak awal", "Kolaborasi lintas instansi"], ["Main hakim sendiri", "Ikut menyebarkan", "Diam / membiarkan"], "Pilih dialog, anti kekerasan & jaga keutuhan NKRI."]
+    ];
+    CHEATS.forEach(function (c) {
+      addSections(c[0], [{ t: "Kartu contekan kilat: Ciri Soal, Pilih, Hindari & Trik Jawab", b: cheatCard(c[1], c[2], c[3], c[4], c[5], c[6]) }]);
+    });
   } catch (e) {
     try { console.error("tkp-materi-luas-674", e); } catch (_) {}
   }
