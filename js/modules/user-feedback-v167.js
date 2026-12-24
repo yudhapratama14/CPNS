@@ -49,20 +49,42 @@
       .replace(/<[^>]+>/g, " ")
       .replace(/[ \t]+/g, " ");
 
-    // Pola 1: "A. alasan" atau "Opsi A salah karena ..." per baris/kalimat
-    var lines = plain.split(/\n|(?<=[.!])\s+/);
+    // Pola 1: "A. alasan", "Opsi A ...", atau pisah titik koma "; C boros; D/E tidak..."
+    var lines = plain.split(/\n|;\s*|(?<=[.!])\s+/);
     lines.forEach(function (ln) {
       var t = ln.trim();
       if (!t) return;
-      var m1 = t.match(/^(?:Opsi\s+|Pilihan\s+)?([A-E])(?:\.|:|\s+(?:salah|keliru|kurang tepat|gugur|bukan|tidak|membalik|menaikkan|melampaui|mengabaikan|menunda|memisahkan|menyeragamkan|memutuskan|mengarah|hanya|sekadar|terlalu))\s*(.*)$/i);
+      // Tangkap grup huruf "A/C/E mengabaikan..." atau "D/E tidak..."
+      var mGrp = t.match(/^(?:Opsi\s+|Pilihan\s+)?([A-E](?:\s*\/\s*[A-E])+)\s+(.{6,140})$/i);
+      if (mGrp) {
+        var lets = mGrp[1].toUpperCase().split(/\s*\/\s*/);
+        var rGrp = mGrp[2].trim().replace(/\.$/, "") + ".";
+        rGrp = rGrp.charAt(0).toUpperCase() + rGrp.slice(1);
+        lets.forEach(function (ch) {
+          var gi = L.indexOf(ch);
+          if (gi >= 0 && gi !== correctIdx && !map[gi]) map[gi] = rGrp;
+        });
+        return;
+      }
+      var m1 = t.match(/^(?:Opsi\s+|Pilihan\s+)?([A-E])(?:\.|:|\s+(?:salah|keliru|kurang|gugur|bukan|tidak|membalik|menaikkan|melampaui|mengabaikan|menunda|memisahkan|menyeragamkan|memutuskan|mengarah|hanya|sekadar|terlalu|ekstrem|boros|represif|merugikan|menghilangkan|membiarkan|memicu|melanggar|berlebihan|mengutamakan|menolak|memaksakan|panah|arah|warna|posisi|rotasi|titik|cincin|bintang|segi|kelebihan|kurang|belah|petir|segitiga|diagonal|orientasi|urutan|isi|pindah|jebakan|hasil|biaya))\s*(.*)$/i);
       if (m1) {
         var idx = L.indexOf(m1[1].toUpperCase());
         if (idx >= 0 && idx !== correctIdx && !map[idx]) {
           var rest = t.replace(/^(?:Opsi\s+|Pilihan\s+)?[A-E](?:\.|:)?\s*/i, "").trim();
-          if (rest.length >= 8) map[idx] = rest.charAt(0).toUpperCase() + rest.slice(1);
+          if (rest.length >= 6) map[idx] = rest.charAt(0).toUpperCase() + rest.slice(1) + (/\.$/.test(rest) ? "" : ".");
         }
       }
     });
+
+    // Pola 1b: "A (42 vs 43), C (48 vs 49)"
+    var parenRe = /(?:^|[,;:\s])([A-E])\s*\(([^()]{3,60})\)/g;
+    var mp;
+    while ((mp = parenRe.exec(plain)) !== null) {
+      var pi = L.indexOf(mp[1]);
+      if (pi >= 0 && pi !== correctIdx && !map[pi]) {
+        map[pi] = "Hasil/nilai tidak cocok (" + mp[2].trim() + ").";
+      }
+    }
 
     // Pola 2: Kalimat gabungan "A memutuskan tanpa..., B tidak menyentuh..., D menganggap..., E menunda..."
     var multiRe = /(?:^|[,;.\s])([A-E])(?:\s+dan\s+([A-E]))?\s+((?:memutuskan|tidak|menganggap|menunda|membatasi|memisahkan|mengabaikan|menghapus|sekadar|mengutamakan|melewati|mengarah|keliru|salah|berlebihan|membebani|mengorbankan|belum|berpotensi|hanya|soal|untuk|mengenang|menolong|justru|tetap|tanpa|kurang|melanggar|memaksakan)[^,;.]{6,110})/g;
@@ -270,15 +292,16 @@
         return html;
       }
 
-      // KASUS C: Belum ada blok penjelasan opsi salah sama sekali (335 soal TWK TO + soal QZ baru!)
-      var hasAnyWrongSection = /Kenapa (?:opsi|pilihan) lain|class="pt-s pt-w"|class="ln tk-wr"|class="x"/.test(html);
+      // KASUS C: Belum ada blok penjelasan opsi salah yang terstruktur (termasuk seluruh Latihan Soal QZ!)
+      var hasAnyWrongSection = /Kenapa (?:opsi|pilihan) lain|class="pt-s pt-w"|class="ln tk-wr"/.test(html);
       if (!hasAnyWrongSection) {
         var addBlock = '<div class="pt-w-auto" style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(16,44,82,.16)">' +
           '<div class="ln"><b>Kenapa opsi lain salah:</b></div>' +
           x.o.map(function (o, j) {
             if (j === x.a) return "";
             var rsn = embedded[j] || diagnoseWrongOption(x, j, sd);
-            return '<div class="ln"><b>' + L[j] + '.</b> <span class="x">' + escHtml(stripTags(o)) + '</span>' +
+            var lbl = /<svg/i.test(String(o || "")) ? ("Gambar " + L[j]) : escHtml(stripTags(o));
+            return '<div class="ln"><b>' + L[j] + '.</b> <span class="x">' + lbl + '</span>' +
               (pick === j ? ' <span class="nt rd">pilihan lu</span>' : '') +
               '</div><div class="ln" style="font-size:.9em;opacity:.9;margin-bottom:4px">↳ ' + escHtml(rsn) + '</div>';
           }).join("") +
