@@ -1,0 +1,264 @@
+/* ==========================================================================
+   Saku CPNS — Flagship UI/UX Polish Layer (v178)
+   Pure additive polish: micro-interactions, typography rhythm, tabular-nums,
+   frosted glass overlays, reading progress hairline, tactile tap feedback,
+   smooth tables & focus rings. 100% compatible with Light, Calm Dark, Sepia,
+   and Mobile 390px (zero overflow, zero layout breakage).
+   ========================================================================== */
+
+/* 1. Smooth scroll, tap responsiveness, & tabular numbers */
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, .lcard, .sbx-b, .opt, .ar-o, .mc-h, .nav-btn {
+  touch-action: manipulation;
+}
+.timer, #arTime, .score, .pct, .pg-num, .pg-val, .ar-num, .pmo-t, #pmo,
+.lcard-meta, .sbx-meta, .badge, .stat-v, .rk-sc {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Crisp keyboard focus rings (accessibility without mouse clutter) */
+:focus-visible {
+  outline: 2.5px solid #2563EB;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+html[data-theme="dark"] :focus-visible {
+  outline-color: #C9A255;
+}
+
+/* 3. Sleek subtle desktop scrollbars */
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.48);
+    background-clip: content-box;
+  }
+  html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.24);
+    background-clip: content-box;
+  }
+}
+
+/* 4. Top Reading Progress Hairline Bar (Materi) */
+#skdReadLine {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 9990;
+  pointer-events: none;
+  background: linear-gradient(90deg, #102C52 0%, #0F766E 55%, #D97706 100%);
+  opacity: 0;
+  transition: opacity 0.22s ease, width 0.08s linear;
+  border-radius: 0 3px 3px 0;
+}
+#skdReadLine.is-on {
+  opacity: 1;
+}
+html[data-theme="dark"] #skdReadLine {
+  background: linear-gradient(90deg, #64748B 0%, #94A3B8 55%, #C9A255 100%);
+}
+
+/* 5. Smart Floating Scroll-to-Top Button inside long lessons */
+#skdTopFab {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #102C52;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  z-index: 90;
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+}
+#skdTopFab.is-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+#skdTopFab:hover {
+  background: #102C52;
+  color: #FFFFFF;
+  transform: translateY(-2px) scale(1.04);
+}
+#skdTopFab:active {
+  transform: scale(0.95);
+}
+html[data-theme="dark"] #skdTopFab {
+  background: rgba(27, 36, 51, 0.92);
+  border-color: rgba(226, 232, 240, 0.14);
+  color: #E2E8F0;
+  box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="dark"] #skdTopFab:hover {
+  background: #C9A255;
+  color: #0F172A;
+}
+html.skd-sepia #skdTopFab,
+html.sepia-read #skdTopFab {
+  background: rgba(255, 253, 249, 0.94);
+  border-color: rgba(92, 68, 38, 0.2);
+  color: #292016;
+}
+@media (max-width: 760px) {
+  #skdTopFab {
+    right: 14px;
+    bottom: 92px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* 6. Subtle View Entrance Animation */
+.view.is-active {
+  animation: skdFadeLift 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes skdFadeLift {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 7. Tactile Card Elevation & Micro-Interactions */
+.lcard, .sbx-b, #view-tryout .card, #view-progres .bp-card {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.18s ease !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lcard:hover, .sbx-b:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px rgba(16, 44, 82, 0.18);
+  }
+  html[data-theme="dark"] .lcard:hover,
+  html[data-theme="dark"] .sbx-b:hover {
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+    border-color: rgba(201, 162, 85, 0.32);
+  }
+}
+.lcard:active, .sbx-b:active, .btn:active, .opt:active, .ar-o:active {
+  transform: scale(0.988);
+}
+
+/* 8. Materi Typography Rhythm, Scroll Margin & Accordion Polish */
+#lesson .lc.materi h4,
+#lesson .mc {
+  scroll-margin-top: 86px;
+}
+#lesson .lc.materi p {
+  line-height: 1.72;
+}
+#lesson .lc.materi li {
+  line-height: 1.66;
+  margin-bottom: 4px;
+}
+#lesson .mc {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#lesson .mc.open {
+  box-shadow: 0 10px 26px -16px rgba(16, 44, 82, 0.16);
+}
+html[data-theme="dark"] #lesson .mc.open {
+  box-shadow: 0 10px 26px -16px rgba(0, 0, 0, 0.45);
+}
+
+/* 9. Refined Tables (.tbw / .tb) & Key-Value Blocks (.kv) */
+#lesson .tbw {
+  border-radius: 14px;
+  border: 1px solid rgba(16, 44, 82, 0.1);
+  box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.14);
+  -webkit-overflow-scrolling: touch;
+}
+#lesson .tb thead th {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+#lesson .tb tbody tr:nth-child(even) {
+  background: rgba(16, 44, 82, 0.022);
+}
+#lesson .tb tbody tr:hover {
+  background: rgba(15, 118, 110, 0.045);
+}
+html[data-theme="dark"] #lesson .tbw {
+  border-color: rgba(226, 232, 240, 0.12);
+  box-shadow: none;
+}
+html[data-theme="dark"] #lesson .tb tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+html[data-theme="dark"] #lesson .tb tbody tr:hover {
+  background: rgba(201, 162, 85, 0.06);
+}
+html.skd-sepia #lesson .tbw,
+html.sepia-read #lesson .tbw {
+  border-color: rgba(92, 68, 38, 0.16);
+}
+html.skd-sepia #lesson .tb tbody tr:nth-child(even),
+html.sepia-read #lesson .tb tbody tr:nth-child(even) {
+  background: rgba(92, 68, 38, 0.035);
+}
+
+/* 10. Answer Options (.opt, .ar-o) Smooth States */
+.opt, .ar-o {
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .opt:not(:disabled):hover, .ar-o:not(:disabled):hover {
+    border-color: rgba(16, 44, 82, 0.34);
+    box-shadow: 0 4px 12px -6px rgba(16, 44, 82, 0.16);
+  }
+  html[data-theme="dark"] .opt:not(:disabled):hover,
+  html[data-theme="dark"] .ar-o:not(:disabled):hover {
+    border-color: rgba(201, 162, 85, 0.45);
+  }
+}
+
+/* 11. Frosted Backdrop & Smooth Entrance for Modals */
+#pdOv, #skdStayOv, #skdZoomOv, .rk-ov {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+#pdOv:not([hidden]) .pd-box,
+#skdStayOv:not([hidden]) #skdStayBox {
+  animation: skdModalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes skdModalPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 12. Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .view.is-active,
+  #pdOv:not([hidden]) .pd-box,
+  #skdStayOv:not([hidden]) #skdStayBox {
+    animation: none !important;
+  }
+  .lcard, .sbx-b, .btn, .opt, .ar-o, #skdTopFab, #skdReadLine {
+    transition: none !important;
+  }
+}
