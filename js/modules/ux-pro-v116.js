@@ -51,7 +51,7 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ov.hidden) close(); });
 
     document.addEventListener("click", function (e) {
-      var img = e.target.closest("#lesson img, #lesson .mc-cx svg, #lesson .twk-up-card svg, #lesson .int-peta-stik svg, #ar .ar-q svg");
+      var img = e.target.closest("#lesson img, #lesson .mc-cx svg, #lesson .skd-buku-card svg, #lesson .skd-uret-card svg, #lesson .twk-up-card svg, #lesson .int-peta-stik svg, #ar .ar-q svg");
       if (!img) return;
       if (img.closest("button, a")) return;
       var w = img.getBoundingClientRect().width || 0;

@@ -62,7 +62,7 @@
     // 2. UUD 1945 (uud) — Checks & Balances + Pemakzulan
     var uudSvg =
       '<svg viewBox="0 0 360 118" width="360" height="118" style="max-width:100%" aria-label="Bagan sejajar lembaga negara dan alur pemakzulan">' +
-      '<rect x="120" y="6" width="120" height="24" rx="6" fill="#102C52"/><text x="180" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">UUD 1945 (Tertinggi)</text>' +
+      '<rect x="110" y="6" width="140" height="24" rx="6" fill="#EFF6FF" stroke="#102C52" stroke-width="1.8"/><text x="180" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#102C52">UUD 1945 (Tertinggi)</text>' +
       '<line x1="180" y1="30" x2="180" y2="42" stroke="#102C52" stroke-width="1.8"/>' +
       '<line x1="36" y1="42" x2="324" y2="42" stroke="#102C52" stroke-width="1.8"/>' +
       '<rect x="10" y="48" width="60" height="24" rx="6" fill="#DBEAFE" stroke="#102C52"/><text x="40" y="64" text-anchor="middle" font-size="11" font-weight="700">MPR</text>' +
@@ -123,7 +123,7 @@
     // 5. Bela Negara (bela) — Piramida Sishankamrata
     var belaSvg =
       '<svg viewBox="0 0 360 96" width="360" height="96" style="max-width:100%" aria-label="Piramida Sishankamrata">' +
-      '<polygon points="180,6 246,36 114,36" fill="#102C52"/><text x="180" y="29" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">UTAMA: TNI / Polri</text>' +
+      '<polygon points="180,6 246,36 114,36" fill="#DBEAFE" stroke="#102C52" stroke-width="1.8"/><text x="180" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102C52">UTAMA: TNI / Polri</text>' +
       '<polygon points="110,40 250,40 284,64 76,64" fill="#F59E0B"/><text x="180" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="#102C52">CADANGAN: Komcad (Sukarela)</text>' +
       '<polygon points="72,68 288,68 326,92 34,92" fill="#E2E8F0" stroke="#102C52"/><text x="180" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#102C52">PENDUKUNG: Warga, ASN, Sarana dan SDA</text>' +
       '</svg>';
@@ -136,14 +136,15 @@
 
     // 6. Berhitung Cepat (hitung)
     var hitSvg =
-      '<svg viewBox="0 0 360 112" width="360" height="112" style="max-width:100%" aria-label="Coretan rumus kilat aljabar dan pecahan istimewa">' +
-      '<rect x="6" y="6" width="348" height="46" rx="10" fill="#102C52"/>' +
-      '<text x="180" y="25" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FDE68A">(a + b)² − (a − b)² = 4ab   |   a² − b² = (a + b)(a − b)</text>' +
-      '<text x="180" y="43" text-anchor="middle" font-size="11" fill="#E2E8F0">Jangan pernah kuadratkan angka ratusan/ribuan secara manual!</text>' +
-      '<rect x="6" y="60" width="348" height="46" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>' +
-      '<text x="180" y="79" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">Pecahan Istimewa Wajib Hafal:</text>' +
-      '<text x="180" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#111827">1/6=16,67% · 1/8=12,5% · 3/8=37,5% · 5/8=62,5% · 7/8=87,5%</text>' +
-      '</svg>';
+      '<svg viewBox="0 0 460 112" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive" aria-label="Coretan rumus kilat aljabar dan pecahan istimewa">' +
+      '<g filter="url(#ddWob)">' +
+      '<rect x="8" y="6" width="444" height="46" rx="10" fill="#EFF6FF" fill-opacity=".85" stroke="#102C52" stroke-width="1.8"/>' +
+      '<text x="230" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#102C52">(a + b)² − (a − b)² = 4ab   |   a² − b² = (a + b)(a − b)</text>' +
+      '<text x="230" y="44" text-anchor="middle" font-size="12" fill="#475569">Jangan pernah kuadratkan angka ratusan/ribuan secara manual!</text>' +
+      '<rect x="8" y="60" width="444" height="46" rx="10" fill="#ECFDF5" fill-opacity=".85" stroke="#059669" stroke-width="1.8"/>' +
+      '<text x="230" y="79" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">Pecahan Istimewa Wajib Hafal:</text>' +
+      '<text x="230" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">1/6=16,67% · 1/8=12,5% · 3/8=37,5% · 5/8=62,5% · 7/8=87,5%</text>' +
+      '</g></svg>';
     add("hitung", "Coretan Numerik", "Coret-coretan Kilat: Aljabar 4ab dan Pecahan Istimewa",
       stikBox("Selesai dalam 5 Detik!",
         "Kalau ketemu kuadrat besar seperti <code>2028² − 2012²</code>, langsung pecah jadi <code>(2028+2012)(2028−2012)</code>. Kalau ada persen ganjil seperti <code>87,5%</code> atau <code>16⅔%</code>, ubah ke <b>7/8</b> dan <b>1/6</b>!",
@@ -231,8 +232,8 @@
       '<text x="315" y="91" text-anchor="middle" font-size="10" fill="#334155">Indonesia Raya</text>' +
 
       /* Strip UU 24/2009 */
-      '<rect x="4" y="106" width="352" height="22" rx="8" fill="#102C52"/>' +
-      '<text x="180" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FDE68A">Keempatnya diatur lanjut di UU 24/2009 (Bendera, Bahasa, Lambang, Lagu)</text>' +
+      '<rect x="4" y="106" width="352" height="22" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>' +
+      '<text x="180" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">Keempatnya diatur lanjut di UU 24/2009 (Bendera, Bahasa, Lambang, Lagu)</text>' +
 
       /* Baris 2: 3 Pilar Keberagaman & Budaya */
       '<rect x="4" y="136" width="112" height="78" rx="10" fill="#EFF6FF" stroke="#102C52" stroke-width="1.4"/>' +

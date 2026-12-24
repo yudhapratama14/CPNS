@@ -157,14 +157,14 @@
     "<svg viewBox=\"0 0 48 48\" width=\"48\" height=\"48\" style=\"display:inline-block;vertical-align:middle;margin:2px;max-width:100%\"><rect x=\"2\" y=\"2\" width=\"44\" height=\"44\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#111827\" stroke-width=\"1.5\"/><g transform=\"translate(24,24) rotate(270)\"><path d=\"M-8,-14 L10,-14 L10,-7 L-1,-7 L-1,-1 L7,-1 L7,5 L-1,5 L-1,14 L-8,14 Z\" fill=\"#111827\"/></g></svg>" + '</div>';
   var body =
     '<p>Di <b>Kepmen PANRB 674/2026</b>, Kemampuan Figural mencakup 3 butir resmi: <b>Analogi</b>, <b>Ketidaksamaan</b>, dan <b>Serial</b>. Pada soal <b>Ketidaksamaan</b>, 4 gambar memiliki aturan/sifat yang sama, dan <b>1 gambar berbeda</b>.</p>' +
-    '<div style="background:#FFFDF5;border:1.5px solid #F2D9A0;border-radius:16px;padding:12px 14px;margin:10px 0;color:#111827">' +
-    '<b style="color:#0F8A5F">4 Cek Cepat Ketidaksamaan CAT BKN:</b>' +
-    '<ul style="margin:6px 0 6px 18px;font-size:14px;line-height:1.5">' +
+    '<div class="skd-buku-card">' +
+    '<div class="bk-hd"><b>4 Cek Cepat Ketidaksamaan CAT BKN</b></div>' +
+    '<ul style="margin:6px 0 10px 18px;font-family:Coret,cursive;font-size:16px;line-height:1.5">' +
     '<li><b>Rotasi vs Pencerminan:</b> 4 gambar cukup diputar di bidang datar, 1 gambar dicerminkan (terbalik kiri-kanan).</li>' +
     '<li><b>Jumlah sisi vs elemen:</b> mis. segi-n selalu berisi n titik, kecuali 1 gambar.</li>' +
     '<li><b>Posisi relatif (kiri/kanan arah panah):</b> putar kepalamu searah panah — cek apakah titik ada di kiri atau kanan.</li>' +
     '<li><b>Rasio arsiran / pasangan bentuk:</b> 4 gambar punya luas hitam sama (mis. 2/4), 1 gambar berbeda (3/4).</li></ul>' +
-    demo + '<div style="text-align:center;font-size:12px;color:#B91C1C;font-weight:700">Contoh: 4 huruf F hasil rotasi, yang dilingkari merah hasil PENCERMINAN (berbeda!)</div></div>';
+    demo + '<div class="bk-tx" style="text-align:center;margin-top:8px">Contoh: 4 huruf F hasil rotasi, yang dilingkari merah hasil <b>PENCERMINAN (berbeda!)</b></div></div>';
   MATERI.figanalogi += "<h4>" + H + "</h4>" + body;
   if(typeof OUTLINE!=="undefined"&&Array.isArray(OUTLINE.figanalogi)){
     OUTLINE.figanalogi.push({g:"Ketidaksamaan (674/2026)",i:[{t:H}]});

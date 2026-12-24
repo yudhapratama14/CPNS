@@ -35,24 +35,25 @@
     add("figanalogi", "Coretan 4 detik eliminasi figural 674/2026", card(
       "CORETAN TIU · FIGURAL", "#102C52",
       "Urutan Cek Anti-Ketipu: Bentuk → Arah → Arsiran → Titik",
-      '<svg viewBox="0 0 460 104" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
-      '<rect x="6" y="10" width="106" height="84" rx="10" fill="#EFF6FF" stroke="#102C52" stroke-width="1.5"/>' +
-      '<text x="59" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#102C52">1. BENTUK</text>' +
-      '<text x="59" y="54" text-anchor="middle" font-size="9" fill="#334155">Jumlah sisi:</text>' +
-      '<text x="59" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0F766E">3 → 4 → 5 → 6</text>' +
-      '<rect x="120" y="10" width="106" height="84" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>' +
-      '<text x="173" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#92400E">2. ARAH</text>' +
-      '<text x="173" y="54" text-anchor="middle" font-size="9" fill="#334155">Rotasi 45°/90°</text>' +
-      '<text x="173" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400E">vs Cermin (flip)!</text>' +
-      '<rect x="234" y="10" width="106" height="84" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>' +
-      '<text x="287" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#166534">3. ARSIRAN</text>' +
-      '<text x="287" y="54" text-anchor="middle" font-size="9" fill="#334155">Kosong ↔ penuh</text>' +
-      '<text x="287" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">atau geser 1 slot</text>' +
-      '<rect x="348" y="10" width="106" height="84" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>' +
-      '<text x="401" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#991B1B">4. ELEMEN</text>' +
-      '<text x="401" y="54" text-anchor="middle" font-size="9" fill="#334155">Hitung titik/garis</text>' +
-      '<text x="401" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991B1B">ganjil vs genap</text>' +
-      '</svg>',
+      '<svg viewBox="0 0 460 104" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive">' +
+      '<g filter="url(#ddWob)">' +
+      '<rect x="6" y="10" width="106" height="84" rx="10" fill="#EFF6FF" fill-opacity=".8" stroke="#102C52" stroke-width="1.8"/>' +
+      '<text x="59" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#102C52">1. BENTUK</text>' +
+      '<text x="59" y="54" text-anchor="middle" font-size="11" fill="#334155">Jumlah sisi:</text>' +
+      '<text x="59" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E">3 → 4 → 5 → 6</text>' +
+      '<rect x="120" y="10" width="106" height="84" rx="10" fill="#FFFBEB" fill-opacity=".85" stroke="#D97706" stroke-width="1.8"/>' +
+      '<text x="173" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">2. ARAH</text>' +
+      '<text x="173" y="54" text-anchor="middle" font-size="11" fill="#334155">Rotasi 45°/90°</text>' +
+      '<text x="173" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">vs Cermin!</text>' +
+      '<rect x="234" y="10" width="106" height="84" rx="10" fill="#F0FDF4" fill-opacity=".8" stroke="#16A34A" stroke-width="1.8"/>' +
+      '<text x="287" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">3. ARSIRAN</text>' +
+      '<text x="287" y="54" text-anchor="middle" font-size="11" fill="#334155">Kosong ↔ penuh</text>' +
+      '<text x="287" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">geser 1 slot</text>' +
+      '<rect x="348" y="10" width="106" height="84" rx="10" fill="#FEF2F2" fill-opacity=".8" stroke="#DC2626" stroke-width="1.8"/>' +
+      '<text x="401" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B">4. ELEMEN</text>' +
+      '<text x="401" y="54" text-anchor="middle" font-size="11" fill="#334155">Titik / garis</text>' +
+      '<text x="401" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">ganjil vs genap</text>' +
+      '</g></svg>',
       "<b>Trik cepat:</b> Jangan melihat seluruh gambar sekaligus. Kunci <b>1 titik patokan</b> dulu, coret 2–3 opsi salah, lalu cek atribut ke-2!"
     ));
 
@@ -125,18 +126,19 @@
     add("jej", "Stikman kolaborasi lintas instansi tanpa drama", card(
       "STIKMAN TKP · JEJARING", "#4338CA",
       "Alur Skor 5 Menghadapi Unit Lain yang Pasif",
-      '<svg viewBox="0 0 460 100" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
-      '<circle cx="48" cy="40" r="9" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/><path d="M48 49v22m0-15l-10 8m10-8l12-2m-12 17l-8 13m8-13l8 13" stroke="#4338CA" stroke-width="2" stroke-linecap="round"/>' +
-      '<rect x="74" y="20" width="114" height="58" rx="10" fill="#EFF6FF" stroke="#102C52" stroke-width="1.4"/>' +
-      '<text x="131" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#102C52">1. KOMUNIKASI</text>' +
-      '<text x="131" y="58" text-anchor="middle" font-size="8.4" fill="#334155">Tanya hambatan</text><text x="131" y="70" text-anchor="middle" font-size="8.4" fill="#334155">secara asertif</text>' +
-      '<rect x="200" y="20" width="118" height="58" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>' +
-      '<text x="259" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400E">2. KOORDINASI</text>' +
-      '<text x="259" y="58" text-anchor="middle" font-size="8.4" fill="#334155">Selaraskan prioritas</text><text x="259" y="70" text-anchor="middle" font-size="8.4" fill="#334155">lewat pimpinan unit</text>' +
-      '<rect x="330" y="20" width="122" height="58" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>' +
-      '<text x="391" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">3. SEPAKAT</text>' +
-      '<text x="391" y="58" text-anchor="middle" font-size="8.4" fill="#166534">Tenggat jelas &amp;</text><text x="391" y="70" text-anchor="middle" font-size="8.4" fill="#166534">pantau bersama ✓</text>' +
-      '</svg>',
+      '<svg viewBox="0 0 460 100" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive">' +
+      '<g filter="url(#ddWob)">' +
+      '<circle cx="44" cy="40" r="9" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/><path d="M44 49v22m0-15l-10 8m10-8l12-2m-12 17l-8 13m8-13l8 13" stroke="#4338CA" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="70" y="18" width="118" height="62" rx="10" fill="#EFF6FF" fill-opacity=".8" stroke="#102C52" stroke-width="1.8"/>' +
+      '<text x="129" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102C52">1. KOMUNIKASI</text>' +
+      '<text x="129" y="57" text-anchor="middle" font-size="10.5" fill="#334155">Tanya hambatan</text><text x="129" y="71" text-anchor="middle" font-size="10.5" fill="#334155">secara asertif</text>' +
+      '<rect x="198" y="18" width="122" height="62" rx="10" fill="#FFFBEB" fill-opacity=".85" stroke="#D97706" stroke-width="1.8"/>' +
+      '<text x="259" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">2. KOORDINASI</text>' +
+      '<text x="259" y="57" text-anchor="middle" font-size="10.5" fill="#334155">Selaraskan target</text><text x="259" y="71" text-anchor="middle" font-size="10.5" fill="#334155">lewat pimpinan</text>' +
+      '<rect x="330" y="18" width="122" height="62" rx="10" fill="#DCFCE7" fill-opacity=".8" stroke="#16A34A" stroke-width="1.8"/>' +
+      '<text x="391" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">3. SEPAKAT</text>' +
+      '<text x="391" y="57" text-anchor="middle" font-size="10.5" fill="#166534">Tenggat jelas &amp;</text><text x="391" y="71" text-anchor="middle" font-size="10.5" fill="#166534">pantau bareng ✓</text>' +
+      '</g></svg>',
       "<b>Jebakan skor 3–4:</b> <i>'Mengerjakan semua bagian mereka sendiri'</i> terlihat rajin tapi gagal membangun kolaborasi lintas unit!"
     ));
 
@@ -144,17 +146,18 @@
     add("sos", "Stikman layanan inklusif untuk lansia dan disabilitas", card(
       "STIKMAN TKP · SOSIAL BUDAYA", "#4338CA",
       "Standar Skor 5 Kepmen 674/2026: Akses Setara Tanpa Diskriminasi",
-      '<svg viewBox="0 0 460 100" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
-      '<rect x="6" y="12" width="144" height="76" rx="11" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>' +
-      '<text x="78" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">PRIORITAS RENTAN</text>' +
-      '<text x="78" y="53" text-anchor="middle" font-size="8.6" fill="#334155">Lansia, ibu hamil,</text><text x="78" y="66" text-anchor="middle" font-size="8.6" fill="#334155">disabilitas → jalur ramah</text>' +
-      '<rect x="158" y="12" width="144" height="76" rx="11" fill="#EFF6FF" stroke="#102C52" stroke-width="1.5"/>' +
-      '<text x="230" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#102C52">KOMUNIKASI SETARA</text>' +
-      '<text x="230" y="53" text-anchor="middle" font-size="8.6" fill="#334155">Sapa ramah, bahasa</text><text x="230" y="66" text-anchor="middle" font-size="8.6" fill="#334155">sederhana &amp; hormat</text>' +
-      '<rect x="310" y="12" width="144" height="76" rx="11" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="4 3"/>' +
-      '<text x="382" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#991B1B">✕ HINDARI</text>' +
-      '<text x="382" y="53" text-anchor="middle" font-size="8.6" fill="#991B1B">Mengasihani berlebihan</text><text x="382" y="66" text-anchor="middle" font-size="8.6" fill="#991B1B">atau abaikan prosedur</text>' +
-      '</svg>',
+      '<svg viewBox="0 0 460 100" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive">' +
+      '<g filter="url(#ddWob)">' +
+      '<rect x="6" y="12" width="144" height="76" rx="11" fill="#F0FDF4" fill-opacity=".8" stroke="#16A34A" stroke-width="1.8"/>' +
+      '<text x="78" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">PRIORITAS RENTAN</text>' +
+      '<text x="78" y="53" text-anchor="middle" font-size="10.5" fill="#334155">Lansia, ibu hamil,</text><text x="78" y="68" text-anchor="middle" font-size="10.5" fill="#334155">disabilitas → ramah</text>' +
+      '<rect x="158" y="12" width="144" height="76" rx="11" fill="#EFF6FF" fill-opacity=".8" stroke="#102C52" stroke-width="1.8"/>' +
+      '<text x="230" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102C52">KOMUNIKASI SETARA</text>' +
+      '<text x="230" y="53" text-anchor="middle" font-size="10.5" fill="#334155">Sapa ramah, bahasa</text><text x="230" y="68" text-anchor="middle" font-size="10.5" fill="#334155">sederhana &amp; hormat</text>' +
+      '<rect x="310" y="12" width="144" height="76" rx="11" fill="#FEF2F2" fill-opacity=".8" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+      '<text x="382" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">✕ HINDARI</text>' +
+      '<text x="382" y="53" text-anchor="middle" font-size="10.5" fill="#991B1B">Mengasihani berlebih</text><text x="382" y="68" text-anchor="middle" font-size="10.5" fill="#991B1B">atau langgar SOP</text>' +
+      '</g></svg>',
       "<b>Prinsip utama:</b> Bantu kelompok rentan secara <b>bermartabat, transparan ke antrean lain, dan tetap patuh prosedur</b>!"
     ));
     /* 7. TWK pancasila: Lambang ASLI Garuda Pancasila + 5 Perisai Resmi (bukan coretan!) */

@@ -17,7 +17,7 @@
         '<span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#102C52;color:#FDE68A;font-size:11px;font-weight:800;letter-spacing:.04em">CORETAN VISUAL</span>' +
         '<b style="font-size:14.5px;color:#102C52">' + title + '</b>' +
         '</div>' +
-        '<div style="background:#FFFFFF;border:1px solid rgba(16,44,82,.08);border-radius:14px;padding:10px;overflow-x:auto">' + svg + '</div>' +
+        '<div style="background:#FFFFFF;border:1px solid rgba(16,44,82,.08);border-radius:14px;padding:10px;overflow-x:auto">' + svg.replace(/font-family="system-ui,sans-serif"/g, 'font-family="Coret,cursive"') + '</div>' +
         '<ul style="margin:10px 0 6px;padding-left:18px;font-size:13.5px;line-height:1.6;color:#334155">' +
         bullets.map(function (b) { return '<li style="margin:3px 0">' + b + '</li>'; }).join("") +
         '</ul>' +
@@ -81,10 +81,10 @@
       '<path d="M348 50v28m0-18l14 10m-14-10l-26-6m26 24l-12 20m12-20l12 20" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/>' +
       '<text x="348" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">Budaya B</text>' +
       /* Center badge */
-      '<rect x="114" y="22" width="192" height="74" rx="14" fill="#102C52"/>' +
-      '<text x="210" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FDE68A">BHINNEKA TUNGGAL IKA</text>' +
-      '<text x="210" y="63" text-anchor="middle" font-size="9.5" fill="#E2E8F0">Tan Hana Dharma Mangrwa</text>' +
-      '<text x="210" y="80" text-anchor="middle" font-size="9" fill="#93C5FD">Pasal 18B(2) · 28I(3) · 29(2) · 32 · 36A</text>' +
+      '<rect x="114" y="22" width="192" height="74" rx="14" fill="#EFF6FF" stroke="#102C52" stroke-width="2"/>' +
+      '<text x="210" y="45" text-anchor="middle" font-size="12" font-weight="800" fill="#102C52">BHINNEKA TUNGGAL IKA</text>' +
+      '<text x="210" y="63" text-anchor="middle" font-size="10.5" fill="#0F766E">Tan Hana Dharma Mangrwa</text>' +
+      '<text x="210" y="80" text-anchor="middle" font-size="9.5" fill="#B45309">Pasal 18B(2) · 28I(3) · 29(2) · 32 · 36A</text>' +
       '</svg>';
 
     add("bti", "Peta pasal dan stikman toleransi Bhinneka Tunggal Ika", box(
@@ -100,15 +100,15 @@
 
     /* ---- 3. TIU: DERET (Papan Coret 4 Pola Tersering) ---- */
     var deretSvg =
-      '<svg viewBox="0 0 420 120" width="100%" style="max-width:420px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
-      '<rect x="6" y="8" width="408" height="104" rx="12" fill="#0F2744"/>' +
-      '<text x="20" y="28" font-size="10.5" font-weight="800" fill="#FDE68A">POLA 1 · BERTINGKAT:   3  →  5  →  9  →  15  →  23  →  [33]</text>' +
-      '<text x="150" y="42" font-size="9" fill="#93C5FD">+2     +4     +6     +8     +10</text>' +
-      '<text x="20" y="62" font-size="10.5" font-weight="800" fill="#FFFFFF">POLA 2 · LONCAT 2:     2 , 10 , 4 , 13 , 8 , 16 , [16]</text>' +
-      '<text x="150" y="75" font-size="9" fill="#86EFAC">×2          ×2          ×2   (ganjil)</text>' +
-      '<text x="20" y="96" font-size="10.5" font-weight="800" fill="#FFFFFF">POLA 3 · FIBONACCI:    2 , 3 , 5 , 8 , 13 , 21 , [34]</text>' +
-      '<text x="290" y="96" font-size="9" fill="#FCA5A5">(suku = 2 sebelumnya)</text>' +
-      '</svg>';
+      '<svg viewBox="0 0 460 124" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive">' +
+      '<g filter="url(#ddWob)">' +
+      '<rect x="6" y="6" width="448" height="112" rx="12" fill="#FFFDF7" fill-opacity=".85" stroke="#102C52" stroke-width="2" stroke-dasharray="6 4"/>' +
+      '<text x="20" y="28" font-size="13" font-weight="700" fill="#102C52">POLA 1 · BERTINGKAT:  3 → 5 → 9 → 15 → 23 → <tspan fill="#DC2626">[33]</tspan></text>' +
+      '<text x="155" y="44" font-size="11.5" fill="#0F766E">+2    +4    +6    +8    +10</text>' +
+      '<text x="20" y="68" font-size="13" font-weight="700" fill="#102C52">POLA 2 · LONCAT 2:  2, 10, 4, 13, 8, 16, <tspan fill="#DC2626">[16]</tspan></text>' +
+      '<text x="155" y="83" font-size="11.5" fill="#B45309">×2         ×2         ×2  (suku ganjil)</text>' +
+      '<text x="20" y="106" font-size="13" font-weight="700" fill="#102C52">POLA 3 · FIBONACCI:  2, 3, 5, 8, 13, 21, <tspan fill="#DC2626">[34]</tspan> <tspan font-size="11" fill="#475569">(+2 sblmnya)</tspan></text>' +
+      '</g></svg>';
 
     add("deret", "Papan coretan 3 pola deret angka paling sering keluar", box(
       "Trik 5 Detik Membaca Deret Angka",
@@ -264,11 +264,12 @@
 
     /* ---- 7. STIKMAN KHUSUS: PETA ANALOGI INTEGRITAS (Timbangan vs Bisik Gratifikasi) ---- */
     var intPetaSvg =
-      '<div class="int-peta-stik" style="margin:12px 0 4px;padding:12px;border-radius:14px;background:#FFFFFF;border:1.5px solid rgba(217,119,6,.32);box-shadow:0 6px 16px -12px rgba(16,44,82,.2)">' +
-      '<svg viewBox="0 0 460 156" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
+      '<div class="int-peta-stik skd-buku-card">' +
+      '<div class="bk-hd"><b>Timbangan Integritas vs Godaan Gratifikasi</b></div>' +
+      '<svg viewBox="0 0 460 156" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive">' +
       /* Panel Kiri: Timbangan Seimbang */
-      '<rect x="6" y="8" width="216" height="140" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>' +
-      '<text x="114" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">✓ KONSISTEN (TANPA DILIHAT)</text>' +
+      '<rect x="6" y="8" width="216" height="140" rx="12" fill="#F0FDF4" fill-opacity=".8" stroke="#16A34A" stroke-width="1.8"/>' +
+      '<text x="114" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">✓ KONSISTEN (TANPA DILIHAT)</text>' +
       /* Timbangan */
       '<line x1="68" y1="68" x2="160" y2="68" stroke="#0F2744" stroke-width="2.6" stroke-linecap="round"/>' +
       '<line x1="114" y1="48" x2="114" y2="108" stroke="#0F2744" stroke-width="2.6"/>' +
@@ -276,39 +277,39 @@
       '<circle cx="114" cy="48" r="5" fill="#F59E0B"/>' +
       /* Piring kiri */
       '<path d="M68 68l-10 20h20z" fill="none" stroke="#15803D" stroke-width="1.6"/>' +
-      '<rect x="52" y="88" width="32" height="14" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>' +
-      '<text x="68" y="98" text-anchor="middle" font-size="7.5" font-weight="800" fill="#166534">UCAPAN</text>' +
+      '<rect x="46" y="88" width="44" height="16" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>' +
+      '<text x="68" y="99" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">UCAPAN</text>' +
       /* Piring kanan */
       '<path d="M160 68l-10 20h20z" fill="none" stroke="#15803D" stroke-width="1.6"/>' +
-      '<rect x="142" y="88" width="36" height="14" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>' +
-      '<text x="160" y="98" text-anchor="middle" font-size="7.5" font-weight="800" fill="#166534">TINDAKAN</text>' +
+      '<rect x="134" y="88" width="52" height="16" rx="4" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>' +
+      '<text x="160" y="99" text-anchor="middle" font-size="8.5" font-weight="700" fill="#166534">TINDAKAN</text>' +
       /* Stikman kecil tenang */
-      '<circle cx="32" cy="78" r="7" fill="#DCFCE7" stroke="#166534" stroke-width="1.8"/>' +
-      '<path d="M32 85v20m0-13l-8 7m8-7l9-4m-9 17l-7 13m7-13l7 13" stroke="#166534" stroke-width="1.9" stroke-linecap="round"/>' +
-      '<text x="114" y="130" text-anchor="middle" font-size="9.2" font-weight="700" fill="#166534">Pikiran = Ucapan = Tindakan</text>' +
-      '<text x="114" y="142" text-anchor="middle" font-size="8.2" fill="#475569">Angka tetap = jujur meski sendiri</text>' +
+      '<circle cx="30" cy="78" r="7" fill="#DCFCE7" stroke="#166534" stroke-width="1.8"/>' +
+      '<path d="M30 85v20m0-13l-8 7m8-7l9-4m-9 17l-7 13m7-13l7 13" stroke="#166534" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<text x="114" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Pikiran = Ucapan = Tindakan</text>' +
+      '<text x="114" y="143" text-anchor="middle" font-size="9.5" fill="#475569">Angka tetap = jujur meski sendiri</text>' +
       /* Panel Kanan: Godaan Bisik Gratifikasi */
-      '<rect x="238" y="8" width="216" height="140" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>' +
-      '<text x="346" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991B1B">✕ GODAAN GRATIFIKASI</text>' +
+      '<rect x="238" y="8" width="216" height="140" rx="12" fill="#FEF2F2" fill-opacity=".8" stroke="#DC2626" stroke-width="1.8"/>' +
+      '<text x="346" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">✕ GODAAN GRATIFIKASI</text>' +
       /* Stikman Pembisik + Kado */
       '<circle cx="282" cy="68" r="8" fill="#E2E8F0" stroke="#475569" stroke-width="1.8"/>' +
       '<path d="M282 76v24m0-16l-10 8m10-8l18 2m-18 14l-8 16m8-16l8 16" stroke="#475569" stroke-width="2" stroke-linecap="round"/>' +
       '<rect x="297" y="76" width="18" height="14" rx="2" fill="#FDE68A" stroke="#D97706" stroke-width="1.4"/>' +
       '<path d="M306 76v14M297 83h18" stroke="#DC2626" stroke-width="1.4"/>' +
       /* Balon bisik */
-      '<rect x="250" y="34" width="98" height="22" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>' +
-      '<text x="299" y="48" text-anchor="middle" font-size="7.8" font-weight="700" fill="#92400E">"Cuma sedikit, biasa!"</text>' +
+      '<rect x="248" y="34" width="104" height="22" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>' +
+      '<text x="300" y="48" text-anchor="middle" font-size="8.8" font-weight="700" fill="#92400E">"Cuma sedikit, biasa!"</text>' +
       /* Stikman ASN Menolak */
-      '<circle cx="384" cy="66" r="8" fill="#DBEAFE" stroke="#102C52" stroke-width="1.9"/>' +
-      '<path d="M384 74v26m0-18l-18-2m18 2l14-6m-14 20l-9 16m9-16l9 16" stroke="#102C52" stroke-width="2" stroke-linecap="round"/>' +
-      '<rect x="352" y="68" width="22" height="14" rx="4" fill="#DC2626"/>' +
-      '<text x="363" y="78" text-anchor="middle" font-size="7" font-weight="800" fill="#FFFFFF">STOP!</text>' +
+      '<circle cx="382" cy="66" r="8" fill="#DBEAFE" stroke="#102C52" stroke-width="1.9"/>' +
+      '<path d="M382 74v26m0-18l-18-2m18 2l14-6m-14 20l-9 16m9-16l9 16" stroke="#102C52" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="346" y="68" width="28" height="15" rx="4" fill="#DC2626"/>' +
+      '<text x="360" y="79" text-anchor="middle" font-size="8" font-weight="700" fill="#FFFFFF">STOP!</text>' +
       /* Papan Lapor */
-      '<rect x="394" y="40" width="52" height="26" rx="5" fill="#102C52"/>' +
-      '<text x="420" y="51" text-anchor="middle" font-size="6.8" font-weight="800" fill="#FDE68A">LAPOR KPK</text>' +
-      '<text x="420" y="61" text-anchor="middle" font-size="6.8" font-weight="700" fill="#FFFFFF">≤ 30 hari</text>' +
-      '<text x="346" y="130" text-anchor="middle" font-size="9.2" font-weight="700" fill="#991B1B">Terkait jabatan = WAJIB tolak/lapor</text>' +
-      '<text x="346" y="142" text-anchor="middle" font-size="8.2" fill="#475569">Sekecil apa pun tetap bukan hak pribadi</text>' +
+      '<rect x="394" y="40" width="54" height="26" rx="5" fill="#EFF6FF" stroke="#102C52" stroke-width="1.4"/>' +
+      '<text x="421" y="51" text-anchor="middle" font-size="7.8" font-weight="700" fill="#102C52">LAPOR KPK</text>' +
+      '<text x="421" y="62" text-anchor="middle" font-size="7.8" font-weight="700" fill="#DC2626">≤ 30 hari</text>' +
+      '<text x="346" y="130" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">Terkait jabatan = WAJIB tolak/lapor</text>' +
+      '<text x="346" y="143" text-anchor="middle" font-size="9.5" fill="#475569">Sekecil apa pun tetap bukan hak pribadi</text>' +
       '</svg>' +
       '</div>';
 

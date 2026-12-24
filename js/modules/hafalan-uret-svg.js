@@ -304,7 +304,7 @@
           '<circle cx="43" cy="45" r="1.6" fill="#111827"/><circle cx="53" cy="45" r="1.6" fill="#111827"/>' +
           '<path d="M43 54 Q48 50 53 54" stroke="#111827" stroke-width="2" fill="none" stroke-linecap="round"/>' +
           '<path d="M48 62 L48 112 M48 76 L26 92 M48 76 L76 68 M48 112 L34 146 M48 112 L62 146" stroke="#111827" stroke-width="2.6" stroke-linecap="round"/>' +
-          '<rect x="72" y="42" width="44" height="30" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>' +
+          '<rect x="64" y="42" width="60" height="30" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>' +
           '<text x="94" y="62" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">¬ NOT</text>' +
           '<text x="48" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#DC2626">Ingkar =</text>' +
           '<text x="48" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#DC2626">Bantah!</text>' +

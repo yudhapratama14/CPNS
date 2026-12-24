@@ -11,13 +11,10 @@
 
     function wrap(tag, title, svg, takeaway) {
       return (
-        '<div class="twk-up-card" style="margin:14px 0;padding:14px 16px;border-radius:18px;background:#FFFEFA;border:1.5px solid rgba(13,148,136,.28);box-shadow:0 8px 20px -14px rgba(16,44,82,.18);color:#0F172A">' +
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
-        '<span style="padding:3px 10px;border-radius:999px;background:#0F766E;color:#FFFFFF;font-size:10.5px;font-weight:800;letter-spacing:.04em">' + tag + '</span>' +
-        '<b style="font-size:14.5px;color:#102C52">' + title + '</b>' +
-        '</div>' +
-        '<div style="background:#FFFFFF;border:1px solid rgba(16,44,82,.08);border-radius:14px;padding:10px;overflow-x:auto">' + svg + '</div>' +
-        '<div style="margin-top:9px;padding:8px 11px;border-radius:10px;background:#F0FDFA;border-left:3.5px solid #0D9488;font-size:12.5px;line-height:1.55;color:#134E4A">' + takeaway + '</div>' +
+        '<div class="twk-up-card skd-buku-card">' +
+        '<div class="bk-hd"><b>' + title + '</b></div>' +
+        '<div class="bk-svg">' + svg.replace(/font-family="system-ui,sans-serif"/g, 'font-family="Coret,cursive"') + '</div>' +
+        '<div class="bk-tx" style="margin-top:10px">' + takeaway + '</div>' +
         '</div>'
       );
     }
@@ -145,13 +142,13 @@
       "TANGGA HUKUM · NKRI",
       "Urutan Resmi Peraturan Perundang-undangan (UU 12/2011)",
       '<svg viewBox="0 0 460 112" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
-      '<rect x="8" y="12" width="60" height="84" rx="8" fill="#102C52"/><text x="38" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FDE68A">1</text><text x="38" y="61" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">UUD</text><text x="38" y="72" text-anchor="middle" font-size="7.8" fill="#CBD5E1">1945</text>' +
-      '<rect x="72" y="20" width="60" height="76" rx="8" fill="#1E3A5F"/><text x="102" y="49" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FDE68A">2</text><text x="102" y="65" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">TAP</text><text x="102" y="76" text-anchor="middle" font-size="7.8" fill="#CBD5E1">MPR</text>' +
-      '<rect x="136" y="28" width="64" height="68" rx="8" fill="#0F766E"/><text x="168" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FEF3C7">3</text><text x="168" y="69" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">UU /</text><text x="168" y="80" text-anchor="middle" font-size="7.8" fill="#CCFBF1">Perppu</text>' +
-      '<rect x="204" y="36" width="58" height="60" rx="8" fill="#0284C7"/><text x="233" y="60" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">4</text><text x="233" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">PP</text>' +
-      '<rect x="266" y="44" width="60" height="52" rx="8" fill="#D97706"/><text x="296" y="66" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">5</text><text x="296" y="81" text-anchor="middle" font-size="8.2" font-weight="700" fill="#fff">Perpres</text>' +
-      '<rect x="330" y="52" width="60" height="44" rx="8" fill="#64748B"/><text x="360" y="70" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">6</text><text x="360" y="84" text-anchor="middle" font-size="7.8" font-weight="700" fill="#fff">Perda Prov</text>' +
-      '<rect x="394" y="60" width="58" height="36" rx="8" fill="#94A3B8"/><text x="423" y="75" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">7</text><text x="423" y="88" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff">Perda Kab</text>' +
+      '<rect x="8" y="12" width="60" height="84" rx="8" fill="#EFF6FF" stroke="#102C52" stroke-width="1.8"/><text x="38" y="45" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">1</text><text x="38" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#102C52">UUD</text><text x="38" y="73" text-anchor="middle" font-size="9" fill="#334155">1945</text>' +
+      '<rect x="72" y="20" width="60" height="76" rx="8" fill="#F0F9FF" stroke="#1E3A5F" stroke-width="1.8"/><text x="102" y="49" text-anchor="middle" font-size="11" font-weight="800" fill="#DC2626">2</text><text x="102" y="65" text-anchor="middle" font-size="9.5" font-weight="700" fill="#102C52">TAP</text><text x="102" y="77" text-anchor="middle" font-size="9" fill="#334155">MPR</text>' +
+      '<rect x="136" y="28" width="64" height="68" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.8"/><text x="168" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0F766E">3</text><text x="168" y="69" text-anchor="middle" font-size="9.5" font-weight="700" fill="#134E4A">UU /</text><text x="168" y="81" text-anchor="middle" font-size="9" fill="#0F766E">Perppu</text>' +
+      '<rect x="204" y="36" width="58" height="60" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/><text x="233" y="60" text-anchor="middle" font-size="11" font-weight="800" fill="#0369A1">4</text><text x="233" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#0C4A6E">PP</text>' +
+      '<rect x="266" y="44" width="60" height="52" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/><text x="296" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">5</text><text x="296" y="81" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">Perpres</text>' +
+      '<rect x="330" y="52" width="60" height="44" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8"/><text x="360" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">6</text><text x="360" y="84" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E293B">Perda Prov</text>' +
+      '<rect x="394" y="60" width="58" height="36" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8"/><text x="423" y="75" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">7</text><text x="423" y="88" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Perda Kab</text>' +
       '</svg>',
       "<b>Catatan emas:</b> TAP MPR tetap berada <b>di atas</b> UU/Perppu, dan <b>UU &amp; Perppu berkedudukan SETARA</b> (keduanya diuji oleh MK)."
     ));
