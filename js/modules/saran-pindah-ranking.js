@@ -972,7 +972,8 @@ function pick(j){
   try{if(window.SKD_RADAR&&x.id)window.SKD_RADAR.feed([[x.id,good?5:0]])}catch(e){}
   try{if(window.WB){if(x.wb){if(good)window.WB.ok(x.k);else window.WB.bad(x.k)}else if(good)window.WB.ok(x.k);else window.WB.add({q:x.q,o:x.o,a:x.a,e:x.e,g:x.g},x.id)}}catch(e){}
   var last=Z.i+1>=Z.items.length;
-  $("#tlFx",ov).innerHTML='<div class="tl-exp" role="status"><b>'+(good?"Benar.":"Belum tepat. Jawaban: "+L.charAt(x.a)+".")+'</b> '+(x.e||"")+'</div><div class="tl-foot"><button type="button" class="tl-btn pri" id="tlN">'+(last?"Lihat hasil":"Soal berikutnya")+'</button></div>';
+  var expHtml=typeof window.pbh==="function"?window.pbh(x,x.id,j):(x.e||"");
+  $("#tlFx",ov).innerHTML='<div class="tl-exp" role="status"><b>'+(good?"Benar.":"Belum tepat. Jawaban: "+L.charAt(x.a)+".")+'</b><div style="margin-top:6px">'+expHtml+'</div></div><div class="tl-foot"><button type="button" class="tl-btn pri" id="tlN">'+(last?"Lihat hasil":"Soal berikutnya")+'</button></div>';
   var nb=$("#tlN",ov);nb.onclick=function(){Z.i++;renderQ()};nb.focus()}
 function renderEnd(){
   var n=Z.items.length,pc=Math.round(Z.ok/n*100),rows=Object.keys(Z.per).map(function(id){return[id,Z.per[id]]}).sort(function(a,b){return a[1][0]/a[1][1]-b[1][0]/b[1][1]});

@@ -1811,7 +1811,8 @@ function quiz(){var d=due(),S=get("skd-sr",{});if(!d.length){var nx=Object.keys(
  cur=d[0];var r=S[cur];show('<small>'+d.length+' soal jatuh tempo, tahap '+(r.s+1)+' dari 4</small><div>'+r.q+'</div>'+r.o.map(function(o,j){return'<button type="button" class="f5-b f5-o" data-ans="'+j+'">'+o+'</button>'}).join("")+'<div id="f5fb" role="status"></div>')}
 function answer(j){var S=get("skd-sr",{}),r=S[cur];if(!r||dlg.querySelector(".f5-o.y"))return;var ok=j===r.a;if(ok){r.s++;if(r.s<4)r.due=day(GAP[r.s])}else{r.s=0;r.due=day(1)}put("skd-sr",S);
  var o=dlg.querySelectorAll(".f5-o");o[r.a].classList.add("y");if(!ok)o[j].classList.add("n");
- dlg.querySelector("#f5fb").innerHTML='<p><b>'+(ok?(r.s<4?"Benar. Muncul lagi "+GAP[r.s]+" hari lagi.":"Benar. Soal ini lulus."):"Belum tepat. Muncul lagi besok.")+'</b></p><div>'+(r.e||"")+'</div><button type="button" class="f5-b" data-x="next">Soal berikutnya</button>';bar()}
+ var srExp=typeof window.pbh==="function"?window.pbh(r,r.id||"",j):(r.e||"");
+ dlg.querySelector("#f5fb").innerHTML='<p><b>'+(ok?(r.s<4?"Benar. Muncul lagi "+GAP[r.s]+" hari lagi.":"Benar. Soal ini lulus."):"Belum tepat. Muncul lagi besok.")+'</b></p><div>'+srExp+'</div><button type="button" class="f5-b" data-x="next">Soal berikutnya</button>';bar()}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-x],[data-deck],[data-ans]");if(!b)return;var d=b.dataset;
  if(d.deck){deck=d.deck;cards=DECK[deck].split("|").map(function(s){var p=s.indexOf("=");return[s.slice(0,p),s.slice(p+1)]}).sort(function(){return Math.random()-.5});i=0;flip=false;card()}
  else if(d.ans!=null)answer(+d.ans);
