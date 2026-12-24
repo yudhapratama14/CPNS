@@ -183,9 +183,9 @@
       var show = false;
       if (id === "skdSm2Card" || id === "skdFavCard") {
         show = (tab === "peta");
-      } else if (/Heatmap/i.test(txt)) {
+      } else if (id === "skdHm90Card" || /Heatmap/i.test(txt)) {
         show = (tab === "rencana");
-      } else if (/Lencana|Alat Cepat/i.test(txt)) {
+      } else if (id === "skdUPrefsCard" || /Lencana|Alat Cepat/i.test(txt)) {
         show = (tab === "target");
       } else if (id === "skdEmailRec" || id === "skdFaqCard") {
         show = (tab === "analisis");

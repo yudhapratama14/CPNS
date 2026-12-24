@@ -89,20 +89,113 @@ html[data-theme="dark"] #lesson.skd-cloze-on .lc.materi b.is-peek {
   color: inherit;
 }
 
-/* ---- #14 Trap-Word Highlight in Questions ---- */
+/* ---- #14 Instant "Kenapa Salah" Diff Highlight (ONLY when wrong!) ---- */
 .skd-trap-w {
   display: inline;
-  padding: 1px 5px;
-  border-radius: 5px;
-  background: rgba(220, 38, 38, 0.12);
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(220, 38, 38, 0.18);
   color: #B91C1C;
   font-weight: 800;
-  border-bottom: 2px solid rgba(220, 38, 38, 0.45);
+  border-bottom: 2.5px solid #DC2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.1);
+}
+.skd-trap-pulse {
+  animation: skdTrapPop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes skdTrapPop {
+  0% { background: rgba(220, 38, 38, 0.45); transform: scale(1.04); }
+  100% { background: rgba(220, 38, 38, 0.18); transform: scale(1); }
+}
+.skd-trap-note {
+  margin-top: 8px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: rgba(254, 242, 242, 0.92);
+  border: 1px solid #FECACA;
+  border-left: 3.5px solid #DC2626;
+  color: #991B1B;
+  font-size: 12.2px;
+  font-weight: 700;
+  line-height: 1.45;
 }
 html[data-theme="dark"] .skd-trap-w {
-  background: rgba(248, 113, 113, 0.18);
+  background: rgba(248, 113, 113, 0.24);
   color: #FCA5A5;
-  border-bottom-color: rgba(248, 113, 113, 0.5);
+  border-bottom-color: #F87171;
+  box-shadow: none;
+}
+html[data-theme="dark"] .skd-trap-note {
+  background: rgba(127, 29, 29, 0.28);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #FECACA;
+}
+
+/* ---- #6 Interactive Stickman Comic Stepper (1 → 2 → 3 → 4) ---- */
+.skd-cstep-svg.is-stepping > g[data-cpanel] {
+  opacity: 0.24;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+  cursor: pointer;
+}
+.skd-cstep-svg.is-stepping > g[data-cpanel].is-act {
+  opacity: 1;
+  filter: drop-shadow(0 6px 14px rgba(16, 44, 82, 0.22));
+}
+.skd-cstep-svg > g[data-cpanel] {
+  cursor: pointer;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+.skd-cstep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(16, 44, 82, 0.04);
+  border-top: 1px dashed rgba(16, 44, 82, 0.14);
+}
+html[data-theme="dark"] .skd-cstep {
+  background: rgba(255, 255, 255, 0.03);
+  border-top-color: rgba(226, 232, 240, 0.12);
+}
+.skd-cstep-b {
+  appearance: none;
+  border: 1px solid rgba(16, 44, 82, 0.16);
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.skd-cstep-b:hover {
+  border-color: #102C52;
+}
+.skd-cstep-b:active {
+  transform: scale(0.95);
+}
+.skd-cstep-b.is-on {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+html[data-theme="dark"] .skd-cstep-b {
+  background: #1B2433;
+  color: #E2E8F0;
+  border-color: rgba(226, 232, 240, 0.16);
+}
+html[data-theme="dark"] .skd-cstep-b.is-on {
+  background: #C9A255;
+  color: #0F172A;
+  border-color: #C9A255;
+}
+@media print {
+  .skd-cstep, .skd-u-bar, #skdReadLine, #skdTopFab, #skdCtxTip {
+    display: none !important;
+  }
 }
 
 /* ---- #73 Interactive Term Tooltips ---- */

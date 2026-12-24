@@ -419,24 +419,132 @@
     }
 
     /* ======================================================================
-       #14 INSTANT TRAP-WORD HIGHLIGHT IN QUESTIONS
+       #14 INSTANT "KENAPA SALAH" DIFF HIGHLIGHT (Hanya saat jawaban SALAH!)
        ====================================================================== */
-    var TRAP_RX = /\b(kecuali|tidak termasuk|bukan merupakan|bukan termasuk|setelah|sesudah|paling tepat|selain|tanpa)\b/gi;
-    function highlightTrapWords() {
-      document.querySelectorAll("#lesson .qtxt, #ar .ar-q").forEach(function (el) {
-        if (el.dataset.skdTrapDone) return;
-        el.dataset.skdTrapDone = "1";
-        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-        var list = [], tn;
-        while ((tn = walker.nextNode())) {
-          if (tn.nodeValue && !tn.parentElement.closest("svg, .skd-trap-w") && TRAP_RX.test(tn.nodeValue)) list.push(tn);
-          TRAP_RX.lastIndex = 0;
+    var TRAP_RX = /\b(kecuali|tidak termasuk|bukan merupakan|bukan termasuk|bukan|setelah|sesudah|sebelum|paling tepat|paling utama|selain|tanpa|hanya|semua|selalu|tidak dapat|tidak boleh|dilarang)\b/gi;
+    function applyTrapToEl(qEl) {
+      if (!qEl || qEl.dataset.skdTrapDone) return false;
+      var walker = document.createTreeWalker(qEl, NodeFilter.SHOW_TEXT, null);
+      var list = [], tn;
+      while ((tn = walker.nextNode())) {
+        if (tn.nodeValue && !tn.parentElement.closest("svg, .skd-trap-w, .skd-trap-note") && TRAP_RX.test(tn.nodeValue)) {
+          list.push(tn);
         }
-        list.forEach(function (t) {
-          var sp = document.createElement("span");
-          sp.innerHTML = esc(t.nodeValue).replace(TRAP_RX, '<span class="skd-trap-w">$1</span>');
-          t.parentNode.replaceChild(sp, t);
+        TRAP_RX.lastIndex = 0;
+      }
+      if (!list.length) return false;
+      qEl.dataset.skdTrapDone = "1";
+      list.forEach(function (t) {
+        var sp = document.createElement("span");
+        sp.innerHTML = esc(t.nodeValue).replace(TRAP_RX, '<span class="skd-trap-w skd-trap-pulse">$1</span>');
+        t.parentNode.replaceChild(sp, t);
+      });
+      if (!qEl.parentElement.querySelector(".skd-trap-note")) {
+        var note = document.createElement("div");
+        note.className = "skd-trap-note";
+        note.textContent = "🎯 Kata kunci jebakan di soal disorot merah — cek lagi konteks kata tersebut!";
+        qEl.insertAdjacentElement("afterend", note);
+      }
+      return true;
+    }
+
+    function highlightTrapWords() {
+      /* 1. Latihan Soal (#lesson): sorot HANYA jika user memilih jawaban SALAH */
+      var lesson = document.getElementById("lesson");
+      if (lesson && !lesson.hidden) {
+        var wrongOpt = lesson.querySelector(".opt.no, .opt.wrong, .opt.bad, .opt.salah, .opt.is-wrong");
+        if (wrongOpt) {
+          var qBox = wrongOpt.closest(".qcard, .qbox, .lc.latihan, .lc, #lesson");
+          var qEl = qBox && (qBox.querySelector(".qt, .qtxt, .q-t, .qq, .q-txt") || (wrongOpt.parentElement && wrongOpt.parentElement.querySelector("p")));
+          if (qEl) applyTrapToEl(qEl);
+        }
+      }
+      /* 2. Pembahasan Tryout (#ar): sorot HANYA pada item soal yang SALAH / skor TKP rendah */
+      var ar = document.getElementById("ar");
+      if (ar) {
+        ar.querySelectorAll(".ar-rev-item, .ar-card, .rev-item").forEach(function (item) {
+          var isWrong = item.classList.contains("bad") ||
+            item.classList.contains("wrong") ||
+            !!item.querySelector(".ar-o.no, .ar-o.wrong, .ar-b.no, .ar-st-bad, .bad");
+          if (!isWrong) return;
+          var qEl = item.querySelector(".ar-q, .ar-rev-q, .qtxt");
+          if (qEl) applyTrapToEl(qEl);
         });
+      }
+    }
+
+    /* ======================================================================
+       #6 INTERACTIVE STICKMAN COMIC STEPPER (Panel 1 → 2 → 3 → 4)
+       ====================================================================== */
+    function mountComicSteppers() {
+      var lesson = document.getElementById("lesson");
+      if (!lesson || lesson.hidden) return;
+      lesson.querySelectorAll(".lc.materi svg").forEach(function (svg) {
+        if (svg.dataset.skdCstep) return;
+        /* Deteksi panel komik stikman: direct child <g transform="translate(...)"> yang punya kotak panel besar */
+        var panels = Array.from(svg.children).filter(function (ch) {
+          if (!ch.tagName || ch.tagName.toLowerCase() !== "g") return false;
+          if (!/translate/i.test(ch.getAttribute("transform") || "")) return false;
+          var r = ch.querySelector("rect");
+          if (!r) return false;
+          var w = parseFloat(r.getAttribute("width") || 0);
+          var h = parseFloat(r.getAttribute("height") || 0);
+          return w >= 140 && h >= 120;
+        });
+        if (panels.length < 2 || panels.length > 6) return;
+        svg.dataset.skdCstep = "1";
+        svg.classList.add("skd-cstep-svg");
+        panels.forEach(function (p, i) { p.setAttribute("data-cpanel", String(i)); });
+
+        var cur = -1; /* -1 = semua panel terlihat penuh */
+        var bar = document.createElement("div");
+        bar.className = "skd-cstep";
+        bar.setAttribute("role", "group");
+        bar.setAttribute("aria-label", "Navigasi panel komik stikman");
+
+        function buildBtns() {
+          var h = '<button type="button" class="skd-cstep-b" data-act="prev" aria-label="Panel sebelumnya">◀</button>';
+          for (var i = 0; i < panels.length; i++) {
+            h += '<button type="button" class="skd-cstep-b" data-act="go" data-idx="' + i + '">Panel ' + (i + 1) + "</button>";
+          }
+          h += '<button type="button" class="skd-cstep-b" data-act="next" aria-label="Panel berikutnya">▶</button>';
+          h += '<button type="button" class="skd-cstep-b is-on" data-act="all">Semua</button>';
+          bar.innerHTML = h;
+        }
+        buildBtns();
+
+        function setPanel(idx) {
+          cur = idx;
+          var stepping = idx >= 0;
+          svg.classList.toggle("is-stepping", stepping);
+          panels.forEach(function (p, i) { p.classList.toggle("is-act", stepping && i === idx); });
+          bar.querySelectorAll(".skd-cstep-b").forEach(function (b) {
+            var act = b.dataset.act;
+            if (act === "all") b.classList.toggle("is-on", !stepping);
+            else if (act === "go") b.classList.toggle("is-on", stepping && +b.dataset.idx === idx);
+          });
+        }
+
+        bar.addEventListener("click", function (e) {
+          var b = e.target.closest(".skd-cstep-b");
+          if (!b) return;
+          e.stopPropagation();
+          var act = b.dataset.act;
+          if (act === "all") setPanel(-1);
+          else if (act === "go") setPanel(+b.dataset.idx);
+          else if (act === "next") setPanel(cur < 0 ? 0 : (cur + 1) % panels.length);
+          else if (act === "prev") setPanel(cur <= 0 ? panels.length - 1 : cur - 1);
+        });
+
+        panels.forEach(function (p, i) {
+          p.addEventListener("click", function (e) {
+            if (e.target.closest("a, button")) return;
+            e.stopPropagation();
+            setPanel(cur === i ? -1 : i);
+          });
+        });
+
+        svg.insertAdjacentElement("afterend", bar);
       });
     }
 
@@ -467,62 +575,63 @@
     function mountProgresExtras() {
       var vp = document.getElementById("view-progres");
       if (!vp || !vp.classList.contains("is-active")) return;
+      var host = document.getElementById("skdPgPlus");
+      if (!host) return;
 
-      /* 90-Day Heatmap in Ringkasan tab */
-      if (!vp.querySelector(".skd-hm-card")) {
-        var host = vp.querySelector(".pg-sec[data-pgsec='ringkas'], #pgSecRingkas, .view-inner");
-        if (host) {
-          var log = {};
-          try { log = JSON.parse(lget("skd-actlog") || "{}") || {}; } catch (e) {}
-          var cells = [], activeDays = 0, today = new Date();
-          for (var i = 89; i >= 0; i--) {
-            var d = new Date(today.getTime() - i * 86400000);
-            var key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-            var n = +log[key] || 0;
-            if (n > 0) activeDays++;
-            var lv = n >= 20 ? 4 : n >= 10 ? 3 : n >= 4 ? 2 : n >= 1 ? 1 : 0;
-            cells.push('<span class="skd-hm-c" data-lv="' + lv + '" title="' + key + ": " + n + ' aktivitas"></span>');
-          }
-          var hm = document.createElement("div");
-          hm.className = "skd-hm-card";
-          hm.setAttribute("data-pgtab-owner", "ringkas");
-          hm.innerHTML =
-            '<div class="skd-hm-head"><h4>📅 Heatmap Belajar 90 Hari Terakhir</h4><span class="skd-cmd-tag">' + activeDays + ' hari aktif</span></div>' +
-            '<div class="skd-hm-grid">' + cells.join("") + "</div>" +
-            '<div class="skd-hm-leg"><span>90 hari lalu → Hari ini</span><span>Lebih sedikit · Lebih rajin</span></div>';
-          host.appendChild(hm);
+      /* 90-Day Heatmap -> Tab Rencana (auto-scoped by #skdPgPlus + ux-pro-v118.js) */
+      var activeTabEl = document.querySelector("#bpPanel .pg-tab.is-on");
+      var curTab = activeTabEl ? (activeTabEl.dataset.pgtab || "peta") : "peta";
+
+      if (!document.getElementById("skdHm90Card")) {
+        var log = {};
+        try { log = JSON.parse(lget("skd-actlog") || "{}") || {}; } catch (e) {}
+        var cells = [], activeDays = 0, today = new Date();
+        for (var i = 89; i >= 0; i--) {
+          var d = new Date(today.getTime() - i * 86400000);
+          var key = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+          var n = +log[key] || 0;
+          if (n > 0) activeDays++;
+          var lv = n >= 20 ? 4 : n >= 10 ? 3 : n >= 4 ? 2 : n >= 1 ? 1 : 0;
+          cells.push('<span class="skd-hm-c" data-lv="' + lv + '" title="' + key + ": " + n + ' aktivitas"></span>');
         }
+        var hm = document.createElement("div");
+        hm.id = "skdHm90Card";
+        hm.className = "pgx-card skd-hm-card";
+        hm.style.display = curTab === "rencana" ? "" : "none";
+        hm.innerHTML =
+          '<div class="skd-hm-head"><h3 style="margin:0;font-size:15px">📅 Heatmap Belajar 90 Hari Terakhir</h3><span class="skd-cmd-tag">' + activeDays + ' hari aktif</span></div>' +
+          '<div class="skd-hm-grid">' + cells.join("") + "</div>" +
+          '<div class="skd-hm-leg"><span>90 hari lalu → Hari ini</span><span>Lebih sedikit · Lebih rajin</span></div>';
+        host.appendChild(hm);
       }
 
-      /* Theme presets + Export Notes + Changelog in Pengaturan tab */
-      if (!vp.querySelector(".skd-u-prefs")) {
-        var setHost = vp.querySelector(".pg-sec[data-pgsec='atur'], #pgSecAtur, .view-inner");
-        if (setHost) {
-          var curP = lget("skd-theme-preset") || (document.documentElement.getAttribute("data-theme") === "dark" ? "slate" : "light");
-          var box = document.createElement("div");
-          box.className = "skd-hm-card skd-u-prefs";
-          box.setAttribute("data-pgtab-owner", "atur");
-          box.innerHTML =
-            '<div class="skd-hm-head"><h4>🎨 Tema Tenang &amp; Utilitas Cepat</h4><button type="button" class="skd-u-pill" id="skdLogBtn">✨ Apa yang Baru</button></div>' +
-            '<div class="skd-tp-row">' +
-            [["light", "☀️ Paper"], ["sepia", "📜 Sepia"], ["slate", "🌙 Slate"], ["forest", "🌲 Forest"], ["amoled", "🖤 AMOLED"]].map(function (x) {
-              return '<button type="button" class="skd-tp-btn' + (curP === x[0] ? " is-on" : "") + '" data-tp="' + x[0] + '">' + x[1] + "</button>";
-            }).join("") +
-            "</div>" +
-            '<div class="skd-tp-row" style="margin-top:10px">' +
-            '<button type="button" class="skd-u-pill" id="skdExpNotesBtn">📝 Export Semua Catatan (.md)</button>' +
-            '<button type="button" class="skd-u-pill" id="skdOpenMnem2">🧠 Jembatan Keledai</button>' +
-            '<button type="button" class="skd-u-pill" id="skdOpenCmd2">🔎 Pencarian Cepat (Ctrl+K)</button>' +
-            "</div>";
-          setHost.appendChild(box);
-          box.querySelectorAll(".skd-tp-btn").forEach(function (b) {
-            b.addEventListener("click", function () { applyThemePreset(b.dataset.tp); });
-          });
-          box.querySelector("#skdExpNotesBtn").addEventListener("click", exportAllNotes);
-          box.querySelector("#skdOpenMnem2").addEventListener("click", openMnemonics);
-          box.querySelector("#skdOpenCmd2").addEventListener("click", openCmdPalette);
-          box.querySelector("#skdLogBtn").addEventListener("click", openChangelog);
-        }
+      /* Theme presets + Export Notes + Changelog -> Tab Target (Alat Cepat) */
+      if (!document.getElementById("skdUPrefsCard")) {
+        var curP = lget("skd-theme-preset") || (document.documentElement.getAttribute("data-theme") === "dark" ? "slate" : "light");
+        var box = document.createElement("div");
+        box.id = "skdUPrefsCard";
+        box.className = "pgx-card skd-hm-card skd-u-prefs";
+        box.style.display = curTab === "target" ? "" : "none";
+        box.innerHTML =
+          '<div class="skd-hm-head"><h3 style="margin:0;font-size:15px">🎨 Tema Tenang &amp; Alat Cepat</h3><button type="button" class="skd-u-pill" id="skdLogBtn">✨ Apa yang Baru</button></div>' +
+          '<div class="skd-tp-row">' +
+          [["light", "☀️ Paper"], ["sepia", "📜 Sepia"], ["slate", "🌙 Slate"], ["forest", "🌲 Forest"], ["amoled", "🖤 AMOLED"]].map(function (x) {
+            return '<button type="button" class="skd-tp-btn' + (curP === x[0] ? " is-on" : "") + '" data-tp="' + x[0] + '">' + x[1] + "</button>";
+          }).join("") +
+          "</div>" +
+          '<div class="skd-tp-row" style="margin-top:10px">' +
+          '<button type="button" class="skd-u-pill" id="skdExpNotesBtn">📝 Export Semua Catatan (.md)</button>' +
+          '<button type="button" class="skd-u-pill" id="skdOpenMnem2">🧠 Jembatan Keledai</button>' +
+          '<button type="button" class="skd-u-pill" id="skdOpenCmd2">🔎 Pencarian Cepat (Ctrl+K)</button>' +
+          "</div>";
+        host.appendChild(box);
+        box.querySelectorAll(".skd-tp-btn").forEach(function (b) {
+          b.addEventListener("click", function () { applyThemePreset(b.dataset.tp); });
+        });
+        box.querySelector("#skdExpNotesBtn").addEventListener("click", exportAllNotes);
+        box.querySelector("#skdOpenMnem2").addEventListener("click", openMnemonics);
+        box.querySelector("#skdOpenCmd2").addEventListener("click", openCmdPalette);
+        box.querySelector("#skdLogBtn").addEventListener("click", openChangelog);
       }
     }
 
@@ -564,14 +673,20 @@
     /* ---- Main Debounced Observer ---- */
     function tick() {
       mountLessonTools();
+      mountComicSteppers();
       highlightTrapWords();
       animateScores();
       mountProgresExtras();
     }
     function init() {
       tick();
-      var obs = new MutationObserver(window.__debounce ? window.__debounce(tick, 220) : tick);
+      var obs = new MutationObserver(window.__debounce ? window.__debounce(tick, 180) : tick);
       obs.observe(document.body, { childList: true, subtree: true });
+      var lsn = document.getElementById("lesson");
+      if (lsn) {
+        new MutationObserver(function () { highlightTrapWords(); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      }
+      window.__skdHighlightTraps = highlightTrapWords;
       window.__skdCmdOpen = openCmdPalette;
       window.__skdMnemOpen = openMnemonics;
       window.__skdChangelogOpen = openChangelog;
