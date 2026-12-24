@@ -630,19 +630,9 @@
     });
   });
 
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest('.nav-btn[data-view="belajar"]');
-    if (!b) return;
-    if (allowHomeOnce) { allowHomeOnce = false; return; }
-    if (isInStudy() && !isTryoutActive()) {
-      e.preventDefault();
-      e.stopPropagation();
-      showStayModal(function () {
-        allowHomeOnce = true;
-        b.click();
-      });
-    }
-  }, true);
+  /* Klik tombol menu Belajar / Dashboard Utama tidak perlu dicegat modal keluar —
+     user masih di dalam aplikasi untuk pindah bab/materi. Modal keluar hanya muncul
+     saat user menekan Back di HP/PWA dari Beranda untuk benar-benar keluar aplikasi. */
 
   function init() {
     updateOnlineBar();
