@@ -145,13 +145,17 @@
   }
 
   function init() {
-    try { renderProgresPlus(); } catch (e) {}
-    try { mountBundleNote(); } catch (e) {}
+    var run = function () {
+      try { renderProgresPlus(); } catch (e) {}
+      try { mountBundleNote(); } catch (e) {}
+    };
+    run();
     try { initPullToRefresh(); } catch (e) {}
-    var obs = new MutationObserver(window.__debounce ? window.__debounce(function () {
-      try { renderProgresPlus(); mountBundleNote(); } catch (e) {}
-    }, 300) : function () {});
-    obs.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("skd-pd-change", function () { setTimeout(run, 60); });
+    document.addEventListener("click", function (ev) {
+      var t = ev.target && ev.target.closest && ev.target.closest('[data-view="progres"], [data-kopi], #kpBtn, .pg-tab');
+      if (t) setTimeout(run, 120);
+    }, { passive: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

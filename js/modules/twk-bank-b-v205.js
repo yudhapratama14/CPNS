@@ -1,6 +1,6 @@
 /* ==========================================================================
    Saku CPNS — Bank Latihan TWK Penalaran HOTS (v205 · Bagian B: 40 Soal)
-   Masing-masing 10 soal untuk: uud, nkri, bhinneka, bhs
+   Masing-masing 10 soal untuk: uud, nkri, bti, bhs
    Standar 5 Langkah TWK Penalaran (a-e): semua opsi tampak baik & seimbang,
    hanya 1 opsi paling langsung menjawab akar persoalan di teks soal.
    ========================================================================== */
@@ -255,7 +255,7 @@
           "Kunci B ((1), (3), dan (5)). Masuk rumus 6 Urusan Absolut Pusat Po-Per-Ke-Yu-Mo-A. Pendidikan (2) = konkuren wajib; Pariwisata (4) = konkuren pilihan."
         )
       ],
-      bhinneka: [
+      bti: [
         q(
           "Di sebuah kantor cabang yang pegawainya beragam agama, panitia rapat rutin selalu menjadwalkan rapat besar tepat pada waktu ibadah Jumat sehingga sebagian pegawai tidak nyaman. Langkah pimpinan yang paling mencerminkan Bhinneka Tunggal Ika adalah...",
           [

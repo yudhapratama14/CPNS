@@ -556,7 +556,7 @@ var K_PLAN="skd-plan",K_TGT="skd-target",K_LOG="skd-skorlog",K_RADAR="skd-radar-
 var FULL={twk:150,tiu:175,tkp:225},GN={twk:"TWK",tiu:"TIU",tkp:"TKP"},DEF={twk:130,tiu:140,tkp:180},GK=["twk","tiu","tkp"];
 var AX={twk:[["nas","Nasionalisme"],["int","Integritas"],["bela","Bela Negara"],["pancasila","Pancasila"],["uud","UUD 1945"],["nkri","NKRI"],["bti","Bhinneka"],["bhs","B. Indonesia"]],tiu:[["silo","Silogisme"],["induktif","Induktif"],["analitis","Analitis"],["hitung","Berhitung"],["deret","Deret"],["banding","Perbandingan"],["cerita","Soal Cerita"],["ctabel","Cerita Tabel"],["figserial","Serial"],["figanalogi","Analogi"],["figmatriks","Matriks"]],tkp:[["pel","Pelayanan"],["jej","Jejaring"],["sos","Sosbud"],["tik","TIK"],["prof","Profesional"],["anti","Anti Radikal"]]};
 var ANAME={},AGRP={};GK.forEach(function(g){AX[g].forEach(function(a){ANAME[a[0]]=a[1];AGRP[a[0]]=g})});window.PG4_NAMES=function(){return ANAME};
-var MINDATA=15,TRY_MIN=100,REV_MIN=30,WEAK_MIN=20,PACKS=14;
+var MINDATA=15,TRY_MIN=100,REV_MIN=30,WEAK_MIN=20,PACKS=20;
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
 var r5=function(v){return Math.round(v/5)*5};

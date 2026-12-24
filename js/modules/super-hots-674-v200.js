@@ -55,7 +55,7 @@
           "Kunci B (Hak berdaulat sumber daya). 150 mil masuk ZEE (maks 200 mil): Indonesia punya hak berdaulat pemanfaatan SDA, BUKAN kedaulatan penuh (kedaulatan penuh hanya di laut teritorial 12 mil)."
         )
       ],
-      bhinneka: [
+      bti: [
         mkQ(
           "Anak dari pasangan WNI (negara asas Ius Sanguinis) lahir di negara X yang menganut asas Ius Soli. Sebelum memilih salah satu saat dewasa, status kewarganegaraan anak tersebut adalah...",
           ["Apatride", "Bipatride", "Stelsel aktif", "Naturalisasi biasa", "Warga negara asing"],
