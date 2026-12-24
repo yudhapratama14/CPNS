@@ -629,8 +629,7 @@
     function init() {
       tick();
       var lsn = document.getElementById("lesson");
-      if (lsn) new MutationObserver(function () { if (!lsn._t189) lsn._t189 = setTimeout(function () { lsn._t189 = 0; tick(); }, 60); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
-      document.addEventListener("click", function () { setTimeout(tick, 90); }, { passive: true });
+      if (lsn) new MutationObserver(function () { if (!lsn._t189) lsn._t189 = setTimeout(function () { lsn._t189 = 0; tick(); }, 100); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();

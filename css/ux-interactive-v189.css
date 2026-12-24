@@ -462,3 +462,41 @@ html[data-theme="dark"] body header.home #heroClock.hero-clock {
     box-shadow: none !important;
   }
 }
+
+/* ==========================================================================
+   60FPS SMOOTHNESS ENGINE (v192)
+   Eliminates scroll jank, SVG turbulence CPU stalls & backdrop blur lag
+   ========================================================================== */
+#lesson .skd-buku-card,
+#lesson .skd-uret-card {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+#lesson details.mc:not([open]) {
+  contain: layout style;
+}
+#lesson svg g[filter*="ddWob"],
+#lesson svg [filter*="ddWob"] {
+  filter: none !important;
+}
+#skdReadLine {
+  transition: opacity 0.18s ease !important;
+}
+.skd-by-ov,
+#skdQuickCmdOv,
+#skdMnemOv,
+#skdLogOv {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(15, 23, 42, 0.56) !important;
+}
+@media (max-width: 899px) {
+  #nav,
+  .hero,
+  .lcard,
+  .card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

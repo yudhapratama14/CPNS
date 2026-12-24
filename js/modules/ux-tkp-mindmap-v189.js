@@ -459,8 +459,9 @@
       }
       tick();
       var lsn = document.getElementById("lesson");
-      if (lsn) new MutationObserver(function () { if (!lsn._k189) lsn._k189 = setTimeout(function () { lsn._k189 = 0; tick(); }, 60); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
-      document.addEventListener("click", function () { setTimeout(tick, 90); }, { passive: true });
+      if (lsn) new MutationObserver(function () { if (!lsn._k189) lsn._k189 = setTimeout(function () { lsn._k189 = 0; tick(); }, 100); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+      var vp = document.getElementById("view-progres");
+      if (vp) new MutationObserver(function () { if (!vp._k189) vp._k189 = setTimeout(function () { vp._k189 = 0; tick(); }, 120); }).observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
       window.__skdMindMap = openMindMap;
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

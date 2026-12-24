@@ -6,13 +6,17 @@
 (function () {
   "use strict";
   try {
-    var bar = null, fab = null, raf = 0;
+    var bar = null, fab = null, raf = 0, cachedMax = 0, lastInLesson = false, maxDirty = true;
 
     function ensureEls() {
       if (!bar) {
         bar = document.createElement("div");
         bar.id = "skdReadLine";
         bar.setAttribute("aria-hidden", "true");
+        bar.style.width = "100%";
+        bar.style.transformOrigin = "0 50%";
+        bar.style.transform = "scaleX(0)";
+        bar.style.willChange = "transform";
         document.body.appendChild(bar);
       }
       if (!fab) {
@@ -44,15 +48,19 @@
       if (!bar || !fab) return;
       var active = inLesson();
       var y = window.scrollY || document.documentElement.scrollTop || 0;
-      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (maxDirty || active !== lastInLesson) {
+        lastInLesson = active;
+        maxDirty = false;
+        cachedMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      }
 
-      if (active && max > 200) {
-        var pct = Math.min(100, Math.max(0, (y / max) * 100));
-        bar.style.width = pct.toFixed(1) + "%";
+      if (active && cachedMax > 200) {
+        var ratio = Math.min(1, Math.max(0, y / cachedMax));
+        bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
         bar.classList.toggle("is-on", y > 40);
       } else {
         bar.classList.remove("is-on");
-        bar.style.width = "0%";
+        bar.style.transform = "scaleX(0)";
       }
 
       fab.classList.toggle("is-show", y > 520);
@@ -66,8 +74,11 @@
       ensureEls();
       update();
       window.addEventListener("scroll", schedule, { passive: true });
-      window.addEventListener("resize", schedule, { passive: true });
-      document.addEventListener("click", function () { setTimeout(schedule, 120); }, { passive: true });
+      window.addEventListener("resize", function () { maxDirty = true; schedule(); }, { passive: true });
+      var ls = document.getElementById("lesson");
+      if (ls) {
+        new MutationObserver(function () { maxDirty = true; schedule(); }).observe(ls, { attributes: true, attributeFilter: ["hidden"] });
+      }
     }
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
