@@ -1,7 +1,91 @@
-const V='saku-cpns-v195',CORE=["./","index.html","manifest.json","icon-192.png","icon-512.png","css/core.css","css/body.css?v=23","css/ui-upgrade.css?v=32","css/sidebar.css?v=13","css/ux-plus.css?v=34","css/progres-plus.css?v=5","css/arena-plus.css?v=10","css/extras-v2.css?v=4","css/ux-pro-v116.css?v=5","css/dark-calm-v117.css?v=4","css/perf-v122.css?v=2","css/sidebar-polish-v124.css?v=7","css/progres-premium-v137.css?v=8","css/mobile-ux-v162.css?v=1","css/ux-polish-v178.css?v=1","css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=7","js/core/config.js?v=36","js/core/head-init.js","js/core/head-init-2.js","js/core/head-init-3.js","js/modules/ui-ux-upgrade.js?v=24","js/modules/perf-and-pdf.js?v=7","js/modules/ux-plus.js?v=16","js/modules/progres-and-extras.js?v=7","js/modules/hafalan-uret-svg.js?v=4","js/modules/tkp-materi-luas-674.js?v=2","js/modules/arena-plus.js?v=17","js/modules/scratchpad-battle-sm2.js?v=6","js/modules/ux-pro-v116.js?v=5","js/modules/ux-pro-v117.js?v=2","js/modules/ux-pro-v118.js?v=10","js/modules/battle-realtime-v118.js?v=2","js/modules/user-feedback-v167.js?v=1","js/modules/ux-polish-v178.js?v=2","js/modules/ux-unbelievable-v179.js?v=6","js/modules/ux-beyond-v181.js?v=4","js/modules/ux-labs-v182.js?v=7","js/modules/ux-tiu-twk-labs-v189.js?v=2","js/modules/ux-tkp-mindmap-v189.js?v=2","js/modules/perf-hub-v122.js?v=1","js/modules/sidebar-shortcuts-v124.js?v=3","js/modules/onboarding-v128.js?v=2","assets/fonts/font-252063af.woff2","assets/fonts/font-95441060.woff2","assets/fonts/font-c6dc829b.woff2","assets/fonts/font-e175c1f2.woff2"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||r.headers.has('range'))return;const u=new URL(r.url);
- if(u.origin!==location.origin)return; /* Apps Script (ranking) dan font eksternal tidak dicache */
- /* no-cache: selalu cek versi terbaru ke server (GitHub Pages menahan file ~10 menit di cache HTTP), cache SW hanya untuk offline */
- e.respondWith(fetch(r,{cache:'no-cache'}).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(h=>h||caches.match('index.html'))))});
+const V = 'saku-cpns-v196';
+const CORE = [
+  "./","index.html","manifest.json","icon-192.png","icon-512.png",
+  "css/core.css","css/body.css?v=23","css/ui-upgrade.css?v=32","css/sidebar.css?v=13",
+  "css/ux-plus.css?v=34","css/progres-plus.css?v=5","css/arena-plus.css?v=10","css/extras-v2.css?v=4",
+  "css/ux-pro-v116.css?v=5","css/dark-calm-v117.css?v=4","css/perf-v122.css?v=2","css/sidebar-polish-v124.css?v=7",
+  "css/progres-premium-v137.css?v=8","css/mobile-ux-v162.css?v=1","css/ux-polish-v178.css?v=1",
+  "css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=7",
+  "js/core/config.js?v=36","js/core/head-init.js","js/core/head-init-2.js","js/core/head-init-3.js",
+  "js/modules/ui-ux-upgrade.js?v=24","js/modules/perf-and-pdf.js?v=7","js/modules/ux-plus.js?v=16",
+  "js/modules/progres-and-extras.js?v=7","js/modules/hafalan-uret-svg.js?v=4","js/modules/tkp-materi-luas-674.js?v=2",
+  "js/modules/arena-plus.js?v=17","js/modules/scratchpad-battle-sm2.js?v=6","js/modules/ux-pro-v116.js?v=5",
+  "js/modules/ux-pro-v117.js?v=2","js/modules/ux-pro-v118.js?v=10","js/modules/battle-realtime-v118.js?v=2",
+  "js/modules/user-feedback-v167.js?v=1","js/modules/ux-polish-v178.js?v=2","js/modules/ux-unbelievable-v179.js?v=6",
+  "js/modules/ux-beyond-v181.js?v=4","js/modules/ux-labs-v182.js?v=7","js/modules/ux-tiu-twk-labs-v189.js?v=2",
+  "js/modules/ux-tkp-mindmap-v189.js?v=2","js/modules/perf-hub-v122.js?v=1","js/modules/sidebar-shortcuts-v124.js?v=3",
+  "js/modules/onboarding-v128.js?v=2",
+  "assets/fonts/font-252063af.woff2","assets/fonts/font-95441060.woff2",
+  "assets/fonts/font-c6dc829b.woff2","assets/fonts/font-e175c1f2.woff2"
+];
+
+function fetchTimeout(req, opts, ms) {
+  if (typeof AbortController === 'undefined') return fetch(req, opts);
+  const ac = new AbortController();
+  const t = setTimeout(() => { try { ac.abort(); } catch (_) {} }, ms);
+  return fetch(req, Object.assign({}, opts, { signal: ac.signal })).finally(() => clearTimeout(t));
+}
+
+/* Resilient precache: 1 slow/flaky file NEVER blocks SW install on mobile */
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(V)
+      .then(c => Promise.allSettled(CORE.map(u => c.add(u).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.method !== 'GET' || r.headers.has('range')) return;
+  const u = new URL(r.url);
+  if (u.origin !== location.origin) return;
+
+  const isNav = r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('/index.html');
+
+  /* 1. HTML Navigation: Network-First with 3.5s timeout -> instant cached fallback (zero hang!) */
+  if (isNav) {
+    e.respondWith(
+      fetchTimeout(r, { cache: 'no-cache' }, 3500)
+        .then(res => {
+          if (res && res.ok) {
+            const cp = res.clone();
+            caches.open(V).then(c => c.put('index.html', cp)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(r).then(h => h || caches.match('index.html') || caches.match('./')))
+    );
+    return;
+  }
+
+  /* 2. Static Assets (JS/CSS/Fonts/Images): Cache-First for instant PWA boot, NEVER return index.html! */
+  e.respondWith(
+    caches.match(r).then(cached => {
+      if (cached) {
+        /* Refresh unversioned assets gently in background */
+        if (!u.search) {
+          fetchTimeout(r, { cache: 'no-cache' }, 6000)
+            .then(res => { if (res && res.ok) caches.open(V).then(c => c.put(r, res.clone())).catch(() => {}); })
+            .catch(() => {});
+        }
+        return cached;
+      }
+      return fetchTimeout(r, {}, 8000).then(res => {
+        if (res && res.ok) {
+          const cp = res.clone();
+          caches.open(V).then(c => c.put(r, cp)).catch(() => {});
+        }
+        return res;
+      });
+    })
+  );
+});
