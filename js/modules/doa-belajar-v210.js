@@ -10,7 +10,7 @@
   "use strict";
 
   var LS_REL = "skd-agama";
-  var LS_DAY = "skd-doa-day";
+  var SS_SESS = "skd-doa-sess";
   var LS_EVERY = "skd-doa-every";
 
   var PRAYERS = [
@@ -84,10 +84,8 @@
 
   function lget(k, fb) { try { var v = localStorage.getItem(k); return v == null ? fb : v; } catch (e) { return fb; } }
   function lset(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
-  function todayKey() {
-    var d = new Date();
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
+  function sget(k, fb) { try { var v = sessionStorage.getItem(k); return v == null ? fb : v; } catch (e) { return fb; } }
+  function sset(k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
   function getRel() {
     var id = lget(LS_REL, "islam");
     return PRAYERS.find(function (p) { return p.id === id; }) || PRAYERS[0];
@@ -151,7 +149,7 @@
       '<h3 class="skd-doa-h" id="skdDoaTitle">Tenang sebentar, berdoa dulu sebelum mulai belajar</h3>' +
       '<div class="skd-doa-tabs" role="tablist" aria-label="Pilih agama"></div>' +
       '<div class="skd-doa-box" id="skdDoaBody"></div>' +
-      '<label class="skd-doa-opt"><input type="checkbox" id="skdDoaEvery"> <span>Tampilkan setiap kali buka bab materi (kalau tidak dicentang: cukup 1× sehari)</span></label>' +
+      '<label class="skd-doa-opt"><input type="checkbox" id="skdDoaEvery"> <span>Tampilkan setiap kali buka bab materi (kalau tidak dicentang: cukup 1× per sesi belajar)</span></label>' +
       '<div class="skd-doa-acts">' +
       '<button type="button" class="skd-doa-skip" id="skdDoaSkip">Lewati</button>' +
       '<button type="button" class="skd-doa-go" id="skdDoaGo">Aamiin, Mulai Belajar →</button>' +
@@ -175,7 +173,7 @@
     });
 
     var close = function () {
-      lset(LS_DAY, todayKey());
+      sset(SS_SESS, "1");
       ov.classList.remove("is-open");
     };
     ov.querySelector(".skd-doa-x").addEventListener("click", close);
@@ -221,24 +219,28 @@
   }
 
   function mountLessonPill() {
-    var bar = document.querySelector("#lesson .skd-u-bar") || document.querySelector("#lesson .les-head") || document.querySelector("#lesson .back-row");
-    if (!bar || bar.querySelector(".skd-doa-pill")) return;
+    var les = document.getElementById("lesson");
+    if (!les || les.hidden) return;
+    if (les.querySelector(".skd-doa-pill")) return;
+    var bar = les.querySelector(".skd-u-bar") || les.querySelector(".back") || les.firstElementChild;
+    if (!bar) return;
     injectStyle();
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "skd-doa-pill";
     btn.textContent = "🙏 Doa Belajar";
-    btn.title = "Buka doa sebelum belajar (6 agama)";
+    btn.title = "Buka doa sebelum belajar";
     btn.addEventListener("click", openDoaModal);
-    bar.appendChild(btn);
+    if (bar.classList && bar.classList.contains("skd-u-bar")) bar.appendChild(btn);
+    else bar.insertAdjacentElement("afterend", btn);
   }
 
   function onLessonOpened() {
-    setTimeout(mountLessonPill, 120);
-    // Jangan muncul otomatis pada mode print atau jika sudah doa hari ini (kecuali user aktifkan tiap bab)
+    setTimeout(mountLessonPill, 150);
+    setTimeout(mountLessonPill, 480);
     var every = lget(LS_EVERY, "0") === "1";
-    var doneToday = lget(LS_DAY, "") === todayKey();
-    if (every || !doneToday) {
+    var doneSess = sget(SS_SESS, "0") === "1";
+    if (every || !doneSess) {
       setTimeout(function () {
         var les = document.getElementById("lesson");
         if (les && !les.hidden) openDoaModal();
