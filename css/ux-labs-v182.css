@@ -160,3 +160,22 @@ html.skd-bat-save *::after {
   font-weight: 800;
   cursor: pointer;
 }
+
+/* Dark theme contrast for EYD word chips & Trophy subtext */
+html[data-theme="dark"] .skd-eyd-w:hover {
+  background: rgba(226, 232, 240, 0.12);
+  border-color: rgba(226, 232, 240, 0.25);
+}
+html[data-theme="dark"] .skd-trophy-s {
+  color: #94A3B8;
+}
+
+/* Never leak toasts or interactive modals into Cetak Bab PDF */
+@media print {
+  #skdSysToast,
+  .skd-by-ov,
+  .skd-lab-ctrl,
+  #skdCerRng {
+    display: none !important;
+  }
+}

@@ -299,7 +299,8 @@
     ];
     function mountHistoryTimeline(mat) {
       if (!mat || mat.querySelector("#skdHistTl")) return;
-      var isNas = (window.__les && window.__les.id === "nas") || /Nasionalisme/i.test((document.querySelector("#lesson h1, #lesson h2") || {}).textContent || "");
+      var lid = (window.__les && window.__les.id) || "";
+      var isNas = lid ? lid === "nas" : /Nasionalisme/i.test((document.querySelector("#lesson h1, #lesson h2") || {}).textContent || "");
       if (!isNas) return;
       var card = document.createElement("div");
       card.id = "skdHistTl";
@@ -355,7 +356,9 @@
     ];
     function mountVennLab(mat) {
       if (!mat || mat.querySelector("#skdVennLab")) return;
-      var txt = ((mat.querySelector("h3") || document.querySelector("#lesson h3") || document.querySelector("#lesson h2")) || {}).textContent || "";
+      var lid = (window.__les && window.__les.id) || "";
+      if (lid && lid !== "verbal") return;
+      var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Silogisme/i.test(txt)) return;
       var card = document.createElement("div");
       card.id = "skdVennLab";
@@ -394,7 +397,9 @@
     };
     function mountNusantaraMap(mat) {
       if (!mat || mat.querySelector("#skdMapLab")) return;
-      var txt = ((mat.querySelector("h3") || document.querySelector("#lesson h3") || document.querySelector("#lesson h2")) || {}).textContent || "";
+      var lid = (window.__les && window.__les.id) || "";
+      if (lid && lid !== "pilar") return;
+      var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/NKRI|Negara Kesatuan/i.test(txt)) return;
       var card = document.createElement("div");
       card.id = "skdMapLab";

@@ -45,12 +45,26 @@
             if (typeof ov._onClose === "function") ov._onClose();
           }
         });
+      } else if (typeof ov._onClose === "function") {
+        ov._onClose();
       }
+      ov._onClose = null;
       ov.querySelector(".skd-by-hd h3").textContent = title;
       ov.querySelector(".skd-by-body").innerHTML = html;
       ov.hidden = false;
       return ov;
     }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var openOvs = Array.from(document.querySelectorAll(".skd-by-ov")).filter(function (ov) { return !ov.hidden; });
+      if (!openOvs.length) return;
+      var top = openOvs[openOvs.length - 1];
+      top.hidden = true;
+      if (typeof top._onClose === "function") top._onClose();
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
 
     function showToast(msg, btnLabel, onBtn) {
       var el = document.getElementById("skdSysToast");
@@ -166,11 +180,16 @@
         if (sEl) sEl.textContent = String(Math.max(0, sec));
         if (sec <= 0) {
           clearInterval(iv);
+          iv = null;
           var fb = ov.querySelector("#skdPdFb");
-          if (fb) fb.innerHTML = "🏁 Waktu habis! Skor akhir lu: <b>" + pts + " benar</b> dalam 30 detik!";
+          if (fb) {
+            fb.innerHTML = '🏁 Waktu habis! Skor akhir lu: <b>' + pts + ' benar</b> dalam 30 detik! <button type="button" class="skd-lab-b is-on" id="skdPdRetry" style="margin-left:8px">↻ Main Lagi</button>';
+            var rb = fb.querySelector("#skdPdRetry");
+            if (rb) rb.onclick = openPasalDuel;
+          }
         }
       }, 1000);
-      ov._onClose = function () { clearInterval(iv); };
+      ov._onClose = function () { if (iv) { clearInterval(iv); iv = null; } };
     }
 
     /* ======================================================================
@@ -183,12 +202,14 @@
       ["sekretaris", "sekertaris"], ["efektif", "efektip"], ["objektif", "obyektif"], ["napas", "nafas"]
     ];
     function openEydSwipe() {
-      var idx = 0, streak = 0;
+      var idx = 0, streak = 0, nxtT = null;
       var ov = openModal("skdEydOv", "✍️ Duel Kata Baku EYD V", "");
+      ov._onClose = function () { if (nxtT) { clearTimeout(nxtT); nxtT = null; } };
       function draw() {
         var p = EYD_PAIRS[idx % EYD_PAIRS.length];
         var flip = Math.random() < 0.5;
         var a = flip ? p[1] : p[0], b = flip ? p[0] : p[1];
+        var locked = false;
         ov.querySelector(".skd-by-body").innerHTML =
           '<div style="text-align:center;font-size:12.5px;color:#64748B;margin-bottom:8px">Pilih bentuk <b>BAKU sesuai KBBI &amp; EYD V</b> · Streak: <b style="color:#0F766E">' + streak + "</b></div>" +
           '<div class="skd-lab-ctrl">' +
@@ -198,13 +219,16 @@
           '<div id="skdEydFb" class="skd-lab-info" style="text-align:center">Ketuk kata yang baku!</div>';
         ov.querySelectorAll("[data-eyd]").forEach(function (btn) {
           btn.onclick = function () {
+            if (locked) return;
+            locked = true;
             var ok = btn.dataset.eyd === p[0];
             streak = ok ? streak + 1 : 0;
+            btn.classList.add("is-on");
             ov.querySelector("#skdEydFb").innerHTML = ok
               ? '<b style="color:#065F46">✓ Benar!</b> Bentuk baku: <b>' + esc(p[0]) + "</b> (bukan <s>" + esc(p[1]) + "</s>)"
               : '<b style="color:#DC2626">✕ Kurang tepat!</b> Yang baku: <b>' + esc(p[0]) + "</b>";
             idx++;
-            setTimeout(draw, 850);
+            nxtT = setTimeout(function () { nxtT = null; if (!ov.hidden) draw(); }, 850);
           };
         });
       }
@@ -215,10 +239,13 @@
        #11–#19 INTERACTIVE IN-LESSON VISUAL LABS
        ====================================================================== */
 
+    function curLesId() { return (window.__les && window.__les.id) || ""; }
+
     /* #11 Hierarki Hukum (uud) + #13 Timbangan Lembaga Negara (uud) */
     function mountUudLabs(mat) {
       if (!mat) return;
-      var txt = ((mat.querySelector("h3") || document.querySelector("#lesson h3") || document.querySelector("#lesson h2")) || {}).textContent || "";
+      if (curLesId() && curLesId() !== "pilar") return;
+      var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/UUD/i.test(txt)) return;
 
       /* #11 Pohon Hierarki Hukum Interaktif */
@@ -291,7 +318,8 @@
     /* #12 Lab Bedah Kalimat Efektif EYD V (bhs) */
     function mountBhsLab(mat) {
       if (!mat || mat.querySelector("#skdBhsLab")) return;
-      var isBhs = (window.__les && window.__les.id === "bhs") || /Bahasa/i.test((document.querySelector("#lesson h1, #lesson h2") || {}).textContent || "");
+      var lid = curLesId();
+      var isBhs = lid ? lid === "bhs" : /Bahasa/i.test((document.querySelector("#lesson h1, #lesson h2") || {}).textContent || "");
       if (!isBhs) return;
       var SENT = [
         { w: ["Para", "hadirin", "sekalian", "dimohon", "duduk", "kembali."], bad: [0, 2], ok: "Hadirin dimohon duduk kembali." },
@@ -333,12 +361,13 @@
     /* #14 Visual Deret Angka X-Ray Lompatan (deret) */
     function mountDeretLab(mat) {
       if (!mat || mat.querySelector("#skdDeretLab")) return;
-      var txt = ((mat.querySelector("h3") || document.querySelector("#lesson h3")) || {}).textContent || "";
+      if (curLesId() && curLesId() !== "numerik") return;
+      var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Deret/i.test(txt)) return;
       var PATS = [
         { n: "Bertingkat (+2,+4,+6,+8)", nums: [3, 5, 9, 15, 23, 33], jumps: ["+2", "+4", "+6", "+8", "+10"], note: "Selisihnya naik tetap +2 tiap langkah → 23 + 10 = <b>33</b>!" },
-        { n: "Loncat 2 (Ganjil/Genap)", nums: [2, 10, 4, 13, 8, 16, 16], jumps: ["×2 (ganjil)", "+3 (genap)", "×2 (ganjil)", "+3 (genap)", "×2 (ganjil)"], note: "Pisah posisi ganjil (2→4→8→16) & genap (10→13→16)!" },
-        { n: "Fibonacci (+2 sebelumnya)", nums: [2, 3, 5, 8, 13, 21, 34], jumps: ["2+3", "3+5", "5+8", "8+13", "13+21"], note: "Tiap suku adalah jumlah 2 suku di depannya → 13 + 21 = <b>34</b>!" }
+        { n: "Loncat 2 (Ganjil/Genap)", nums: [2, 10, 4, 13, 8, 16, 16], jumps: ["×2", "+3", "×2", "+3", "×2", "+3"], note: "Pisah posisi ganjil (2→4→8→16) & genap (10→13→16)!" },
+        { n: "Fibonacci (+2 sebelumnya)", nums: [2, 3, 5, 8, 13, 21, 34], jumps: ["+1", "+2", "+3", "+5", "+8", "+13"], note: "Tiap suku adalah jumlah 2 suku di depannya → 13 + 21 = <b>34</b>!" }
       ];
       var card = document.createElement("div");
       card.id = "skdDeretLab";
@@ -383,7 +412,8 @@
     /* #15 Lab Uji 4 Angka P vs Q Interaktif (banding) */
     function mountBandingLab(mat) {
       if (!mat || mat.querySelector("#skdPvqLab")) return;
-      var txt = ((mat.querySelector("h3") || document.querySelector("#lesson h3")) || {}).textContent || "";
+      if (curLesId() && curLesId() !== "numerik") return;
+      var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Perbandingan/i.test(txt)) return;
       var VALS = [
         { lbl: "x = −2", p: "4", q: "−2", rel: "P > Q" },
@@ -416,7 +446,8 @@
     /* #16 Meja Bundar 6 Kursi Sandbox (analitis) */
     function mountMejaBundarLab(mat) {
       if (!mat || mat.querySelector("#skdMejaLab")) return;
-      var txt = ((mat.querySelector("h3") || document.querySelector("#lesson h3")) || {}).textContent || "";
+      if (curLesId() && curLesId() !== "verbal") return;
+      var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Analitis/i.test(txt)) return;
       var seats = ["A", "B", "C", "D", "E", "F"], sel = -1;
       var pos = [[150, 26], [218, 56], [218, 120], [150, 150], [82, 120], [82, 56]];
@@ -458,7 +489,8 @@
     /* #17 Simulasi Senilai vs Berbalik Nilai (cerita) */
     function mountCeritaLab(mat) {
       if (!mat || mat.querySelector("#skdCerLab")) return;
-      var txt = ((mat.querySelector("h3") || document.querySelector("#lesson h3")) || {}).textContent || "";
+      if (curLesId() && curLesId() !== "numerik") return;
+      var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Soal Cerita/i.test(txt)) return;
       var card = document.createElement("div");
       card.id = "skdCerLab";
@@ -485,7 +517,8 @@
     /* #18 Perisai Garuda 5 Sila Explorer (pancasila) */
     function mountGarudaExplorer(mat) {
       if (!mat || mat.querySelector("#skdSilaLab")) return;
-      var txt = ((mat.querySelector("h3") || document.querySelector("#lesson h3")) || {}).textContent || "";
+      if (curLesId() && curLesId() !== "pilar") return;
+      var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Pancasila/i.test(txt)) return;
       var SILA = [
         { k: "★ Sila 1", t: "Ketuhanan (Bintang)", d: "Fokus: kebebasan beribadah, toleransi antarumat, tidak memaksakan agama, tidak menghakimi ibadah orang lain." },
@@ -517,7 +550,8 @@
     /* #19 Visual Pecahan Istimewa Wheel (hitung) */
     function mountPecahanWheel(mat) {
       if (!mat || mat.querySelector("#skdPecLab")) return;
-      var txt = ((mat.querySelector("h3") || document.querySelector("#lesson h3")) || {}).textContent || "";
+      if (curLesId() && curLesId() !== "numerik") return;
+      var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Berhitung|Hitung/i.test(txt)) return;
       var FRAC = [
         ["1/8", "12,5%", "0,125"], ["3/8", "37,5%", "0,375"], ["5/8", "62,5%", "0,625"], ["7/8", "87,5%", "0,875"],
@@ -546,12 +580,7 @@
     /* ======================================================================
        #40 PEJUANG HALL OF FAME — PERSONAL TROPHY SHELF (Progres Saya -> Target)
        ====================================================================== */
-    function mountTrophyShelf() {
-      var host = document.getElementById("skdPgPlus");
-      if (!host || document.getElementById("skdTrophyCard")) return;
-      var activeTabEl = document.querySelector("#bpPanel .pg-tab.is-on");
-      var curTab = activeTabEl ? (activeTabEl.dataset.pgtab || "peta") : "peta";
-
+    function renderTrophyInner(card) {
       var prog = {}, hist = [], streak = {};
       try { prog = JSON.parse(lget("skd-progress") || "{}") || {}; } catch (e) {}
       try { hist = JSON.parse(lget("arena-hist") || "[]") || []; } catch (e) {}
@@ -569,10 +598,6 @@
         { ic: "👑", t: "NIP Ready", s: "Rekor 430+", on: bestTot >= 430 }
       ];
 
-      var card = document.createElement("div");
-      card.id = "skdTrophyCard";
-      card.className = "pgx-card skd-hm-card";
-      card.style.display = curTab === "target" ? "" : "none";
       card.innerHTML =
         '<div class="skd-hm-head"><h3 style="margin:0;font-size:15px">🏆 Pejuang Hall of Fame (Rak Piala)</h3><span class="skd-cmd-tag">' + trophies.filter(function (x) { return x.on; }).length + "/" + trophies.length + " Terbuka</span></div>" +
         '<div class="skd-trophy-grid">' +
@@ -580,6 +605,24 @@
           return '<div class="skd-trophy ' + (t.on ? "is-on" : "is-lock") + '"><div class="skd-trophy-ic">' + t.ic + '</div><div class="skd-trophy-t">' + esc(t.t) + '</div><div class="skd-trophy-s">' + esc(t.s) + "</div></div>";
         }).join("") +
         "</div>";
+    }
+
+    function mountTrophyShelf(forceRefresh) {
+      var host = document.getElementById("skdPgPlus");
+      if (!host) return;
+      var card = document.getElementById("skdTrophyCard");
+      if (card) {
+        if (forceRefresh) renderTrophyInner(card);
+        return;
+      }
+      var activeTabEl = document.querySelector("#bpPanel .pg-tab.is-on");
+      var curTab = activeTabEl ? (activeTabEl.dataset.pgtab || "peta") : "peta";
+
+      card = document.createElement("div");
+      card.id = "skdTrophyCard";
+      card.className = "pgx-card skd-hm-card";
+      card.style.display = curTab === "target" ? "" : "none";
+      renderTrophyInner(card);
       host.appendChild(card);
     }
 
@@ -587,6 +630,10 @@
        #41 WAKE LOCK API (Tahan Layar Nyala)
        ====================================================================== */
     var wakeLock = null, wakeWanted = false;
+    function syncWakeBtn(on) {
+      var b = document.getElementById("skdByWake");
+      if (b) b.classList.toggle("is-on", !!on);
+    }
     async function toggleWakeLock(btn) {
       if (!("wakeLock" in navigator)) {
         showToast("☀️ Browser ini belum mendukung Wake Lock API — atur timeout layar di pengaturan HP ya!");
@@ -597,6 +644,7 @@
         try { await wakeLock.release(); } catch (e) {}
         wakeLock = null;
         if (btn) btn.classList.remove("is-on");
+        syncWakeBtn(false);
         showToast("🌙 Mode Tahan Layar Nyala dimatikan.");
         return;
       }
@@ -604,6 +652,7 @@
         wakeLock = await navigator.wakeLock.request("screen");
         wakeWanted = true;
         if (btn) btn.classList.add("is-on");
+        syncWakeBtn(true);
         showToast("☀️ Layar ditahan tetap nyala selama lu baca materi!");
       } catch (e) {
         showToast("Tidak bisa mengaktifkan Wake Lock saat ini.");
@@ -611,16 +660,25 @@
     }
     document.addEventListener("visibilitychange", function () {
       if (wakeWanted && document.visibilityState === "visible" && navigator.wakeLock) {
-        navigator.wakeLock.request("screen").then(function (w) { wakeLock = w; }).catch(function () {});
+        navigator.wakeLock.request("screen").then(function (w) { wakeLock = w; syncWakeBtn(true); }).catch(function () {});
       }
     });
 
     /* ======================================================================
        #42 BATTERY-SAVER AUTO-MODE (<20%)
        ====================================================================== */
+    var prevThemeBeforeBat = null;
     function enableBatterySaver(on) {
-      document.documentElement.classList.toggle("skd-bat-save", !!on);
-      if (on && typeof window.__skdApplyTheme === "function") window.__skdApplyTheme("amoled");
+      var next = !!on;
+      document.documentElement.classList.toggle("skd-bat-save", next);
+      if (next) {
+        var root = document.documentElement;
+        prevThemeBeforeBat = lget("skd-theme-preset") || (root.classList.contains("skd-sepia") ? "sepia" : (root.getAttribute("data-theme-preset") || root.getAttribute("data-theme") || "light"));
+        if (typeof window.__skdApplyTheme === "function") window.__skdApplyTheme("amoled");
+      } else if (prevThemeBeforeBat && typeof window.__skdApplyTheme === "function") {
+        window.__skdApplyTheme(prevThemeBeforeBat);
+        prevThemeBeforeBat = null;
+      }
     }
     function checkBattery() {
       try {
@@ -637,8 +695,32 @@
     }
 
     /* ======================================================================
-       #49 AUTO-BACKUP MINGGUAN (.json) REMINDER
+       #49 AUTO-BACKUP MINGGUAN (.json) REMINDER + 1-KLIK EXPORT JSON
        ====================================================================== */
+    function downloadBackupJson() {
+      try {
+        var dump = { app: "Saku CPNS", exportedAt: new Date().toISOString(), data: {} };
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && /^(skd-|mat-|arena-|pd-|saku-)/.test(k)) dump.data[k] = localStorage.getItem(k);
+        }
+        var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "saku-cpns-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+        lset("skd-last-bak-at", String(Date.now()));
+        showToast("💾 Cadangan progres .json berhasil diunduh!");
+        return true;
+      } catch (e) {
+        showToast("Gagal membuat file backup .json.");
+        return false;
+      }
+    }
     function checkWeeklyBackup() {
       try {
         var prog = lget("skd-progress");
@@ -648,10 +730,7 @@
         if (sessionStorage.getItem("skd-bak-rem")) return;
         sessionStorage.setItem("skd-bak-rem", "1");
         setTimeout(function () {
-          showToast("💾 Sudah 7 hari nih — mau simpan cadangan progres ke file .json?", "Backup", function () {
-            lset("skd-last-bak-at", String(Date.now()));
-            if (typeof window.__pdOpen === "function") window.__pdOpen();
-          });
+          showToast("💾 Sudah 7 hari nih — mau simpan cadangan progres ke file .json?", "Unduh .json", downloadBackupJson);
         }, 6500);
       } catch (e) {}
     }
@@ -698,7 +777,12 @@
         { l: "Pasal Duel 30 Detik (UUD 1945)", tag: "TWK", fn: openPasalDuel },
         { l: "Duel Kata Baku vs Tidak Baku EYD V", tag: "EYD V", fn: openEydSwipe },
         { l: "Tahan Layar Nyala (Wake Lock)", tag: "Layar", fn: function () { toggleWakeLock(null); } },
-        { l: "Aktifkan Mode Hemat Baterai (AMOLED + Tanpa Animasi)", tag: "Hemat", fn: function () { enableBatterySaver(true); } }
+        { l: "Toggle Mode Hemat Baterai (AMOLED + Tanpa Animasi)", tag: "Hemat", fn: function () {
+          var next = !document.documentElement.classList.contains("skd-bat-save");
+          enableBatterySaver(next);
+          showToast(next ? "🔋 Mode Hemat Baterai aktif (AMOLED + tanpa animasi)." : "⚡ Mode Hemat Baterai dimatikan.");
+        } },
+        { l: "Unduh Backup Progres (.json)", tag: "Backup", fn: downloadBackupJson }
       ].forEach(window.__skdCmdAdd);
     }
 
@@ -711,13 +795,16 @@
       if (lsn) new MutationObserver(function () { if (!lsn._lbT) lsn._lbT = setTimeout(function () { lsn._lbT = 0; tick(); }, 60); }).observe(lsn, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
       var vp = document.getElementById("view-progres");
       if (vp) new MutationObserver(function () { if (!vp._lbT) vp._lbT = setTimeout(function () { vp._lbT = 0; tick(); }, 80); }).observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+      window.addEventListener("skd-pd-change", function () { setTimeout(function () { mountTrophyShelf(true); }, 120); });
       document.addEventListener("click", function () { setTimeout(tick, 90); }, { passive: true });
       window.__skdLabs = {
         tkp45: openTkp45Trainer,
         pasalDuel: openPasalDuel,
         eydSwipe: openEydSwipe,
         wakeLock: toggleWakeLock,
-        batterySaver: enableBatterySaver
+        batterySaver: enableBatterySaver,
+        backupJson: downloadBackupJson,
+        refreshTrophy: function () { mountTrophyShelf(true); }
       };
     }
 
