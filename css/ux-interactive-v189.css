@@ -696,3 +696,62 @@ html body .kopi-wall .kw-go {
   html body #kopiHome:not(.kopi-ok) .kopi-joke { right: 14px !important; top: 12px !important; }
   html body #kopiThanks { padding: 18px 14px 16px !important; }
 }
+
+/* ==========================================================================
+   MODAL TRAKTIR KOPI (#kp-isi) — QRIS Barcode Paling Atas, DM IG Paling Bawah (v201)
+   ========================================================================== */
+html body .kp-ov #kp-isi {
+  display: flex !important;
+  flex-direction: column !important;
+}
+html body .kp-ov #kp-isi > * {
+  order: 20 !important;
+}
+html body .kp-ov #kp-isi > .kp-hero {
+  order: 1 !important;
+  padding: 12px 14px !important;
+  margin-bottom: 10px !important;
+}
+html body .kp-ov #kp-isi > .kp-tabs {
+  order: 2 !important;
+  margin: 0 0 8px !important;
+}
+html body .kp-ov #kp-isi > .kp-pane {
+  order: 3 !important;
+  margin: 0 0 12px !important;
+}
+html body .kp-ov #kp-isi .kp-qris {
+  max-width: 220px !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 6px auto 0 !important;
+  border-radius: 14px !important;
+}
+html body .kp-ov #kp-isi > .kp-done,
+html body .kp-ov #kp-isi > .kp-udah,
+html body .kp-ov #kp-isi > .kp-form {
+  order: 4 !important;
+}
+html body .kp-ov #kp-isi > .kp-nom3 {
+  order: 5 !important;
+  margin-top: 10px !important;
+}
+html body .kp-ov #kp-isi > .kp-pdfpromo,
+html body .kp-ov #kp-isi > .kp-claim {
+  order: 6 !important;
+}
+html body .kp-ov #kp-isi > .kp-proof {
+  order: 7 !important;
+  margin-top: 10px !important;
+}
+html body .kp-ov #kp-isi > .kp-sec,
+html body .kp-ov #kp-isi > .kp-free {
+  order: 8 !important;
+}
+html body .kp-ov #kp-isi > .kp-help,
+html body .kp-ov #kp-isi > .kp-help-modal,
+html body .kp-ov .kp-box > .kp-help,
+html body .kp-ov .kp-box > .kp-help-modal {
+  order: 99 !important;
+  margin-top: 14px !important;
+}
