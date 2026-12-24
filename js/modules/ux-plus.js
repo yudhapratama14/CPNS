@@ -668,16 +668,48 @@
     var mb = document.getElementById("skdMiniBar");
     var lesson = document.getElementById("lesson");
     if (!mb || !lesson || lesson.hidden) return;
-    var sc = getScroller();
-    var top = sc === window ? window.scrollY : sc.scrollTop;
-    var max = sc === window ? (document.documentElement.scrollHeight - window.innerHeight) : (sc.scrollHeight - sc.clientHeight);
-    var pct = max > 0 ? Math.max(0, Math.min(100, Math.round((top / max) * 100))) : 0;
+    var topicKey = (lesson.dataset.skdTopic || "materi").trim();
+    var subAct = lesson.querySelector(".sbx-b.is-active b");
+    if (subAct) topicKey += "|" + subAct.textContent.trim();
+
+    /* Hitung progres bagian materi yang sudah dibaca/dipahami + high-water mark agar TIDAK PERNAH turun dari 100% ke 89% saat scroll naik! */
+    var allCards = Array.from(lesson.querySelectorAll("details.mc"));
+    var pct = 0;
+    if (allCards.length > 0 && !lesson.querySelector(".lc.qz")) {
+      var readN = allCards.filter(function (d) {
+        return d.classList.contains("is-read") || d.classList.contains("mp-ok");
+      }).length;
+      var cardPct = Math.round((readN / allCards.length) * 100);
+      var sc = getScroller();
+      var top = sc === window ? window.scrollY : sc.scrollTop;
+      var max = sc === window ? (document.documentElement.scrollHeight - window.innerHeight) : (sc.scrollHeight - sc.clientHeight);
+      var scrollPct = max > 0 ? Math.max(0, Math.min(100, Math.round((top / max) * 100))) : 0;
+      pct = Math.max(cardPct, Math.min(95, scrollPct));
+      if (readN >= allCards.length) pct = 100;
+    } else {
+      var sc2 = getScroller();
+      var top2 = sc2 === window ? window.scrollY : sc2.scrollTop;
+      var max2 = sc2 === window ? (document.documentElement.scrollHeight - window.innerHeight) : (sc2.scrollHeight - sc2.clientHeight);
+      pct = max2 > 0 ? Math.max(0, Math.min(100, Math.round((top2 / max2) * 100))) : 0;
+    }
+
+    try {
+      var hwm = JSON.parse(lsGet("skd-read-hwm") || "{}") || {};
+      var prev = +hwm[topicKey] || 0;
+      if (pct > prev) {
+        hwm[topicKey] = pct;
+        lsSet("skd-read-hwm", JSON.stringify(hwm));
+      } else {
+        pct = prev;
+      }
+    } catch (e) {}
+
     var fill = mb.querySelector(".smb-prog i");
     var lbl = mb.querySelector(".smb-pct");
     if (fill) fill.style.width = pct + "%";
     if (lbl) {
       var minsLeft = Math.max(0, Math.ceil(((100 - pct) / 100) * 6));
-      lbl.textContent = pct + "%" + (minsLeft ? " · ±" + minsLeft + " mnt" : "");
+      lbl.textContent = pct >= 100 ? "100% · Tuntas ✓" : (pct + "%" + (minsLeft ? " · ±" + minsLeft + " mnt" : ""));
     }
   }
 

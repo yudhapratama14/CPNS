@@ -369,7 +369,7 @@
 
     // Pasang tepat setelah kartu Tujuan materi pertama (atau di awal materi) agar langsung terbaca & lengket!
     var firstMc = materi.querySelector("details.mc");
-    if (firstMc && firstMc.nextSibling) materi.insertBefore(card, firstMc.nextSibling);
+    if (firstMc && firstMc.parentNode) firstMc.parentNode.insertBefore(card, firstMc.nextSibling);
     else materi.appendChild(card);
   }
 

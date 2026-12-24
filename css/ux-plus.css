@@ -2480,3 +2480,68 @@ html[data-theme="dark"] body #lesson .skd-uret-card .uret-sub b {
   color: #FDE68A !important;
   background: rgba(201, 162, 85, 0.2) !important;
 }
+
+/* ==========================================================================
+   POST-LATIHAN NEXT STEPS NAVIGATION (.skd-lt-next — v167)
+   Memudahkan user lanjut ke subbab/bab berikutnya, Beranda, atau Progres Saya
+   ========================================================================== */
+#lesson .lt-res .skd-lt-next {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(16, 44, 82, 0.16);
+  text-align: center;
+}
+html[data-theme="dark"] #lesson .lt-res .skd-lt-next {
+  border-top-color: rgba(226, 232, 240, 0.16);
+}
+#lesson .lt-res .sln-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748B;
+  margin-bottom: 10px;
+}
+html[data-theme="dark"] #lesson .lt-res .sln-lbl {
+  color: #94A3B8;
+}
+#lesson .lt-res .sln-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+#lesson .lt-res .sln-grid .btn {
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#lesson .lt-res .sln-grid .sln-pri {
+  background: linear-gradient(135deg, #102C52 0%, #1B4278 100%) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  box-shadow: 0 6px 16px -6px rgba(16, 44, 82, 0.45);
+}
+html[data-theme="dark"] #lesson .lt-res .sln-grid .sln-pri {
+  background: #C9A255 !important;
+  color: #0F172A !important;
+  box-shadow: none;
+}
+#lesson .lt-res .sln-grid .ec-sec {
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  border: 1px solid rgba(16, 44, 82, 0.14) !important;
+}
+html[data-theme="dark"] #lesson .lt-res .sln-grid .ec-sec {
+  background: #1B2433 !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(226, 232, 240, 0.16) !important;
+}
+html.skd-sepia #lesson .lt-res .sln-grid .ec-sec,
+html.sepia-read #lesson .lt-res .sln-grid .ec-sec {
+  background: #FFFDF9 !important;
+  color: #292016 !important;
+  border-color: rgba(92, 68, 38, 0.2) !important;
+}
