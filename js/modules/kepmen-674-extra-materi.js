@@ -60,16 +60,22 @@
     add("banding", "Coretan uji nilai ekstrem pada soal P dan Q", card(
       "CORETAN TIU · P vs Q", "#102C52",
       "Senilai vs Berbalik Nilai + Trik Uji 4 Angka",
-      '<svg viewBox="0 0 460 104" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
-      '<rect x="6" y="10" width="218" height="84" rx="11" fill="#0F2744"/>' +
-      '<text x="115" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FDE68A">SENILAI vs BERBALIK NILAI</text>' +
-      '<text x="20" y="52" font-size="9.5" fill="#FFFFFF">• <b>Senilai:</b> A↑ B↑ → kali silang (a₁/b₁ = a₂/b₂)</text>' +
-      '<text x="20" y="72" font-size="9.5" fill="#86EFAC">• <b>Berbalik:</b> A↑ B↓ → kali lurus (a₁×b₁ = a₂×b₂)</text>' +
-      '<rect x="236" y="10" width="218" height="84" rx="11" fill="#EFF6FF" stroke="#102C52" stroke-width="1.5"/>' +
-      '<text x="345" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#102C52">UJI 4 ANGKA (SOAL P vs Q)</text>' +
-      '<text x="345" y="54" text-anchor="middle" font-size="12" font-weight="900" fill="#D97706">x = -2  ·  0  ·  1/2  ·  2</text>' +
-      '<text x="345" y="75" text-anchor="middle" font-size="9" fill="#334155">Beda hasil? → Pilih <b>Tidak dapat ditentukan</b>!</text>' +
-      '</svg>',
+      '<svg viewBox="0 0 500 132" width="100%" style="max-width:500px;display:block;margin:0 auto" font-family="Coret,cursive">' +
+      '<g filter="url(#ddWob)">' +
+      '<rect x="8" y="8" width="234" height="114" rx="12" fill="#EFF6FF" fill-opacity=".75" stroke="#1E293B" stroke-width="2"/>' +
+      '<text x="125" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#102C52">Senilai vs Berbalik Nilai</text>' +
+      '<line x1="26" y1="40" x2="224" y2="40" stroke="#E11D48" stroke-width="2" stroke-linecap="round"/>' +
+      '<text x="20" y="66" font-size="13.5" fill="#111827"><tspan font-weight="700" fill="#0F766E">• Senilai:</tspan> A↑ B↑ → kali silang</text>' +
+      '<text x="34" y="83" font-size="12.5" fill="#475569">(a₁ / b₁ = a₂ / b₂)</text>' +
+      '<text x="20" y="104" font-size="13.5" fill="#111827"><tspan font-weight="700" fill="#DC2626">• Berbalik:</tspan> A↑ B↓ → kali lurus</text>' +
+      '<text x="34" y="118" font-size="12.5" fill="#475569">(a₁ × b₁ = a₂ × b₂)</text>' +
+      '<rect x="258" y="8" width="234" height="114" rx="12" fill="#FEF3C7" fill-opacity=".7" stroke="#1E293B" stroke-width="2"/>' +
+      '<text x="375" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#92400E">Uji 4 Angka (Soal P vs Q)</text>' +
+      '<line x1="278" y1="40" x2="472" y2="40" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>' +
+      '<text x="375" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#DC2626">x = −2 · 0 · 1/2 · 2</text>' +
+      '<text x="375" y="96" text-anchor="middle" font-size="13" fill="#1E293B">Hasil beda? Langsung pilih:</text>' +
+      '<text x="375" y="113" text-anchor="middle" font-size="13.5" font-weight="700" fill="#102C52">Tidak dapat ditentukan!</text>' +
+      '</g></svg>',
       "<b>Jebakan klasik:</b> Jika soal hanya bilang <i>'x bilangan real'</i>, wajib uji <b>pecahan positif (1/2)</b> dan <b>bilangan negatif (-2)</b> sebelum yakin P &gt; Q!"
     ));
 
@@ -99,18 +105,19 @@
     add("nas", "Stikman Trigatra vs Pancagatra Wawasan Nusantara", card(
       "STIKMAN TWK · NASIONALISME", "#0F766E",
       "Aspek Alamiah (Trigatra) vs Sosial (Pancagatra)",
-      '<svg viewBox="0 0 460 112" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="system-ui,sans-serif">' +
-      '<rect x="6" y="10" width="218" height="92" rx="12" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.6"/>' +
-      '<text x="115" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#0F766E">TRIGATRA (ALAMIAH — 3)</text>' +
-      '<text x="24" y="52" font-size="9.5" fill="#1E293B">1. <b>Geografi</b> (letak &amp; batas wilayah)</text>' +
-      '<text x="24" y="70" font-size="9.5" fill="#1E293B">2. <b>Demografi</b> (jumlah &amp; mutu penduduk)</text>' +
-      '<text x="24" y="88" font-size="9.5" fill="#1E293B">3. <b>Sumber Kekayaan Alam (SKA)</b></text>' +
-      '<rect x="236" y="10" width="218" height="92" rx="12" fill="#EFF6FF" stroke="#102C52" stroke-width="1.6"/>' +
-      '<text x="345" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#102C52">PANCAGATRA (SOSIAL — 5)</text>' +
-      '<text x="345" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1D4ED8">I · P · E · K · S · H</text>' +
-      '<text x="345" y="72" text-anchor="middle" font-size="9" fill="#334155">Ideologi · Politik · Ekonomi</text>' +
-      '<text x="345" y="87" text-anchor="middle" font-size="9" fill="#334155">Sosial Budaya · Pertahanan Keamanan</text>' +
-      '</svg>',
+      '<svg viewBox="0 0 500 124" width="100%" style="max-width:500px;display:block;margin:0 auto" font-family="Coret,cursive">' +
+      '<g filter="url(#ddWob)">' +
+      '<rect x="8" y="8" width="234" height="106" rx="12" fill="#F0FDFA" fill-opacity=".8" stroke="#0D9488" stroke-width="2"/>' +
+      '<text x="125" y="31" text-anchor="middle" font-size="15" font-weight="700" fill="#0F766E">TRIGATRA (Alamiah · 3)</text>' +
+      '<text x="22" y="56" font-size="13.5" fill="#1E293B">1. <tspan font-weight="700">Geografi</tspan> (letak &amp; wilayah)</text>' +
+      '<text x="22" y="78" font-size="13.5" fill="#1E293B">2. <tspan font-weight="700">Demografi</tspan> (penduduk)</text>' +
+      '<text x="22" y="100" font-size="13.5" fill="#1E293B">3. <tspan font-weight="700">Kekayaan Alam</tspan> (SKA)</text>' +
+      '<rect x="258" y="8" width="234" height="106" rx="12" fill="#EFF6FF" fill-opacity=".8" stroke="#102C52" stroke-width="2"/>' +
+      '<text x="375" y="31" text-anchor="middle" font-size="15" font-weight="700" fill="#102C52">PANCAGATRA (Sosial · 5)</text>' +
+      '<text x="375" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="#DC2626">I · P · E · K · S · H</text>' +
+      '<text x="375" y="80" text-anchor="middle" font-size="13" fill="#334155">Ideologi · Politik · Ekonomi</text>' +
+      '<text x="375" y="100" text-anchor="middle" font-size="13" fill="#334155">Sosial Budaya · Hankam</text>' +
+      '</g></svg>',
       "<b>Jebakan langganan:</b> Gabungan Trigatra + Pancagatra disebut <b>Astagatra (3 + 5 = 8 aspek)</b>. Jangan ketuker Demografi (Trigatra) dengan Sosial Budaya (Pancagatra)!"
     ));
 

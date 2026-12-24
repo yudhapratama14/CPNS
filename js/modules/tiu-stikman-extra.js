@@ -9,9 +9,9 @@
 
     function stikCard(title, bodyHtml, drawSvg) {
       return (
-        '<div style="background:#FFFDF5;border:1.5px solid #F2D9A0;border-radius:18px;padding:14px 16px;margin:12px 0;color:#111827">' +
-        '<div style="font-family:Caveat,\'Coret\',cursive;font-size:20px;font-weight:700;color:#0F8A5F;margin-bottom:8px;border-bottom:2px solid #EF4444;display:inline-block">' + title + '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">' +
+        '<div class="skd-buku-card">' +
+        '<div class="bk-hd"><b>' + title + '</b></div>' +
+        '<div class="bk-row">' +
         '<svg viewBox="0 0 80 100" width="70" height="88" aria-hidden="true">' +
         '<circle cx="30" cy="20" r="12" fill="#fff" stroke="#111827" stroke-width="3"/>' +
         '<circle cx="26" cy="18" r="1.6" fill="#111827"/><circle cx="34" cy="18" r="1.6" fill="#111827"/>' +
@@ -19,9 +19,9 @@
         '<path d="M30 32 L30 62 M30 40 L54 44 M30 40 L14 52 M30 62 L18 90 M30 62 L44 90" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>' +
         '<rect x="52" y="34" width="22" height="16" rx="3" fill="#FDE9B8" stroke="#111827" stroke-width="2.2"/>' +
         '</svg>' +
-        '<div style="flex:1 1 220px;font-size:14.5px;line-height:1.5">' + bodyHtml + '</div>' +
+        '<div class="bk-tx">' + bodyHtml + '</div>' +
         '</div>' +
-        (drawSvg ? '<div style="margin-top:10px;overflow-x:auto;text-align:center">' + drawSvg + '</div>' : '') +
+        (drawSvg ? '<div class="bk-svg">' + drawSvg + '</div>' : '') +
         '</div>'
       );
     }

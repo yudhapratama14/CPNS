@@ -10,16 +10,16 @@
 
     function tkpCard(tag, intro, s5, s4, sLow, sceneSvg) {
       return (
-        '<div style="background:#FFFDF5;border:1.5px solid #F2D9A0;border-radius:18px;padding:14px 16px;margin:12px 0;color:#111827">' +
-        '<div style="font-family:Caveat,\'Coret\',cursive;font-size:21px;font-weight:700;color:#0F8A5F;margin-bottom:8px;border-bottom:2px solid #EF4444;display:inline-block">' + tag + '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">' +
+        '<div class="skd-buku-card">' +
+        '<div class="bk-hd"><b>' + tag + '</b></div>' +
+        '<div class="bk-row">' +
         '<div style="flex:0 0 auto;text-align:center">' + sceneSvg + '</div>' +
-        '<div style="flex:1 1 220px;font-size:14px;line-height:1.55">' + intro + '</div>' +
+        '<div class="bk-tx">' + intro + '</div>' +
         '</div>' +
         '<div style="display:grid;gap:6px;margin-top:10px;font-size:13px;line-height:1.45">' +
-        '<div style="padding:7px 10px;border-radius:10px;background:#ECFDF5;border:1px solid #A7F3D0"><b style="color:#065F46">★ Skor 5 (Kunci 674/2026):</b> ' + s5 + '</div>' +
-        '<div style="padding:7px 10px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A"><b style="color:#92400E">▲ Jebakan Skor 4:</b> ' + s4 + '</div>' +
-        '<div style="padding:7px 10px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA"><b style="color:#991B1B">✕ Hindari Skor 1–3:</b> ' + sLow + '</div>' +
+        '<div style="padding:7px 10px;border-radius:10px;background:rgba(236,253,245,.88);border:1px solid #A7F3D0"><b style="color:#065F46">★ Skor 5 (Kunci 674/2026):</b> ' + s5 + '</div>' +
+        '<div style="padding:7px 10px;border-radius:10px;background:rgba(255,251,235,.88);border:1px solid #FDE68A"><b style="color:#92400E">▲ Jebakan Skor 4:</b> ' + s4 + '</div>' +
+        '<div style="padding:7px 10px;border-radius:10px;background:rgba(254,242,242,.88);border:1px solid #FECACA"><b style="color:#991B1B">✕ Hindari Skor 1–3:</b> ' + sLow + '</div>' +
         '</div></div>'
       );
     }

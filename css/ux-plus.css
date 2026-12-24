@@ -2355,8 +2355,10 @@ html[data-theme="dark"] .po-btn.pri { background: #C9A255; color: #0F172A; borde
    ========================================================================== */
 html body #lesson .mc-cx,
 html body #lesson .skd-uret-card,
+html body #lesson .skd-buku-card,
 html body #skdBabPrint .mc-cx,
-html body #skdBabPrint .skd-uret-card {
+html body #skdBabPrint .skd-uret-card,
+html body #skdBabPrint .skd-buku-card {
   position: relative !important;
   margin: 16px 0 20px !important;
   padding: 20px 22px 18px !important;
@@ -2372,7 +2374,8 @@ html body #skdBabPrint .skd-uret-card {
   color: #111827 !important;
 }
 html[data-theme="dark"] body #lesson .mc-cx,
-html[data-theme="dark"] body #lesson .skd-uret-card {
+html[data-theme="dark"] body #lesson .skd-uret-card,
+html[data-theme="dark"] body #lesson .skd-buku-card {
   background-color: #151D29 !important;
   background-image: repeating-linear-gradient(
     to bottom,
@@ -2381,6 +2384,68 @@ html[data-theme="dark"] body #lesson .skd-uret-card {
   ) !important;
   border-color: rgba(226, 232, 240, 0.12) !important;
   color: #E2E8F0 !important;
+}
+
+/* Header & layout .skd-buku-card seragam 100% dengan kartu coretan buku tulis */
+html body #lesson .skd-buku-card .bk-hd,
+html body #skdBabPrint .skd-buku-card .bk-hd {
+  text-align: center !important;
+  margin-bottom: 12px !important;
+}
+html body #lesson .skd-buku-card .bk-hd > b,
+html body #skdBabPrint .skd-buku-card .bk-hd > b {
+  display: inline-block !important;
+  font-family: "Coret", cursive !important;
+  font-size: clamp(20px, 2.8vw, 24px) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #111827 !important;
+  padding-bottom: 4px !important;
+  border-bottom: 3px solid #E11D48 !important;
+  border-radius: 2px !important;
+}
+html[data-theme="dark"] body #lesson .skd-buku-card .bk-hd > b {
+  color: #F8FAFC !important;
+  border-bottom-color: #E2C583 !important;
+}
+html body #lesson .skd-buku-card .bk-row,
+html body #skdBabPrint .skd-buku-card .bk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+html body #lesson .skd-buku-card .bk-tx,
+html body #skdBabPrint .skd-buku-card .bk-tx {
+  flex: 1 1 220px;
+  font-family: "Coret", cursive !important;
+  font-size: 16.5px !important;
+  line-height: 1.5 !important;
+  color: #1E293B !important;
+}
+html[data-theme="dark"] body #lesson .skd-buku-card .bk-tx {
+  color: #CBD5E1 !important;
+}
+html body #lesson .skd-buku-card .bk-tx b,
+html body #skdBabPrint .skd-buku-card .bk-tx b {
+  font-weight: 700 !important;
+  background: linear-gradient(transparent 52%, rgba(251, 191, 36, 0.34) 52%) !important;
+  padding: 0 3px !important;
+  color: #111827 !important;
+}
+html[data-theme="dark"] body #lesson .skd-buku-card .bk-tx b {
+  color: #FDE68A !important;
+  background: rgba(201, 162, 85, 0.2) !important;
+}
+html body #lesson .skd-buku-card .bk-svg,
+html body #skdBabPrint .skd-buku-card .bk-svg {
+  margin-top: 12px;
+  overflow-x: auto;
+  text-align: center;
+}
+html body #lesson .skd-buku-card svg text,
+html body #skdBabPrint .skd-buku-card svg text {
+  font-family: "Coret", cursive !important;
 }
 
 /* Header: judul tulisan tangan Coret + garis bawah merah ala coretan spidol (hapus pill kaku!) */

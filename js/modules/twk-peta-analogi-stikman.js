@@ -133,9 +133,9 @@
       '<text x="178" y="97" font-size="8.4" fill="#334155">Sah 30 hari (Ps. 20(5))</text>' +
       '<rect x="310" y="10" width="144" height="96" rx="11" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>' +
       '<text x="382" y="30" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">3 HAK DPR</text>' +
-      '<text x="322" y="52" font-size="9.1" fill="#1E293B"><b>Interpelasi:</b> tanya info</text>' +
-      '<text x="322" y="70" font-size="9.1" fill="#1E293B"><b>Angket:</b> selidiki</text>' +
-      '<text x="322" y="88" font-size="9.1" fill="#1E293B"><b>Pendapat:</b> tindak lanjut</text>' +
+      '<text x="322" y="52" font-size="9.1" fill="#1E293B"><tspan font-weight="800">Interpelasi:</tspan> tanya info</text>' +
+      '<text x="322" y="70" font-size="9.1" fill="#1E293B"><tspan font-weight="800">Angket:</tspan> selidiki</text>' +
+      '<text x="322" y="88" font-size="9.1" fill="#1E293B"><tspan font-weight="800">Pendapat:</tspan> tindak lanjut</text>' +
       '</svg>',
       "<b>Ingat pasca-amandemen:</b> Tidak ada lagi lembaga tertinggi negara. MPR, Presiden, DPR, DPD, BPK, MA, MK, dan KY berkedudukan <b>sejajar</b>."
     ));

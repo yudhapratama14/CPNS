@@ -10,9 +10,9 @@
 
     function stikBox(tag, bodyHtml, svgHtml) {
       return (
-        '<div style="background:#FFFDF5;border:1.5px solid #F2D9A0;border-radius:18px;padding:14px 16px;margin:12px 0;color:#111827">' +
-        '<div style="font-family:Caveat,\'Coret\',cursive;font-size:20px;font-weight:700;color:#0F8A5F;margin-bottom:8px;border-bottom:2px solid #EF4444;display:inline-block">' + tag + '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">' +
+        '<div class="skd-buku-card">' +
+        '<div class="bk-hd"><b>' + tag + '</b></div>' +
+        '<div class="bk-row">' +
         '<svg viewBox="0 0 80 100" width="66" height="82" aria-hidden="true">' +
         '<circle cx="30" cy="20" r="12" fill="#fff" stroke="#111827" stroke-width="3"/>' +
         '<circle cx="26" cy="18" r="1.6" fill="#111827"/><circle cx="34" cy="18" r="1.6" fill="#111827"/>' +
@@ -20,9 +20,9 @@
         '<path d="M30 32 L30 62 M30 40 L54 44 M30 40 L14 52 M30 62 L18 90 M30 62 L44 90" fill="none" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/>' +
         '<rect x="52" y="34" width="22" height="16" rx="3" fill="#FDE9B8" stroke="#111827" stroke-width="2.2"/>' +
         '</svg>' +
-        '<div style="flex:1 1 220px;font-size:14px;line-height:1.55">' + bodyHtml + '</div>' +
+        '<div class="bk-tx">' + bodyHtml + '</div>' +
         '</div>' +
-        (svgHtml ? '<div style="margin-top:10px;overflow-x:auto;text-align:center">' + svgHtml + '</div>' : '') +
+        (svgHtml ? '<div class="bk-svg">' + svgHtml + '</div>' : '') +
         '</div>'
       );
     }
@@ -172,16 +172,17 @@
 
     // 8. Perbandingan Kuantitatif (banding)
     var banSvg =
-      '<svg viewBox="0 0 360 92" width="360" height="92" style="max-width:100%" aria-label="4 jalan pintas perbandingan P vs Q">' +
-      '<rect x="6" y="8" width="168" height="36" rx="8" fill="#EFF6FF" stroke="#102C52"/>' +
-      '<text x="90" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102C52">a% dari b = b% dari a</text>' +
-      '<rect x="186" y="8" width="168" height="36" rx="8" fill="#ECFDF5" stroke="#059669"/>' +
-      '<text x="270" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">Coret suku sama di P dan Q</text>' +
-      '<rect x="6" y="50" width="168" height="36" rx="8" fill="#FFFBEB" stroke="#D97706"/>' +
-      '<text x="90" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">Uji x = 0, 1, −1, dan 1/2</text>' +
-      '<rect x="186" y="50" width="168" height="36" rx="8" fill="#FEF2F2" stroke="#DC2626"/>' +
-      '<text x="270" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">2 hasil beda → Tdk dpt ditentukan</text>' +
-      '</svg>';
+      '<svg viewBox="0 0 460 104" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive" aria-label="4 jalan pintas perbandingan P vs Q">' +
+      '<g filter="url(#ddWob)">' +
+      '<rect x="8" y="8" width="214" height="40" rx="10" fill="#EFF6FF" fill-opacity=".8" stroke="#102C52" stroke-width="2"/>' +
+      '<text x="115" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#102C52">a% dari b = b% dari a</text>' +
+      '<rect x="238" y="8" width="214" height="40" rx="10" fill="#ECFDF5" fill-opacity=".8" stroke="#059669" stroke-width="2"/>' +
+      '<text x="345" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Coret suku sama di P &amp; Q</text>' +
+      '<rect x="8" y="56" width="214" height="40" rx="10" fill="#FFFBEB" fill-opacity=".85" stroke="#D97706" stroke-width="2"/>' +
+      '<text x="115" y="81" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">Uji x = 0, 1, −1, dan 1/2</text>' +
+      '<rect x="238" y="56" width="214" height="40" rx="10" fill="#FEF2F2" fill-opacity=".85" stroke="#DC2626" stroke-width="2"/>' +
+      '<text x="345" y="81" text-anchor="middle" font-size="13.5" font-weight="700" fill="#991B1B">2 hasil beda → Tdk dpt ditentukan</text>' +
+      '</g></svg>';
     add("banding", "Coretan Numerik", "Coret-coretan Kilat: 4 Jalan Pintas P vs Q Tanpa Hitung Penuh",
       stikBox("Jangan Hitung Kalau Bisa Dicoret!",
         "Jika soal menanyakan perbandingan <code>x²</code> vs <code>x</code> tanpa syarat <code>x &gt; 1</code>, langsung uji <code>x = 1/2</code> (hasil <code>x² &lt; x</code>) dan <code>x = 2</code> (hasil <code>x² &gt; x</code>) → jawabannya pasti <b>Tidak dapat ditentukan</b>!",
@@ -201,8 +202,8 @@
     if (idx < 0) return;
 
     var card =
-      '<div id="nas-hukum-stik" style="background:#FFFDF5;border:1.5px solid #F2D9A0;border-radius:18px;padding:14px 16px;margin:10px 0 14px;color:#111827">' +
-      '<div style="font-family:Caveat,\'Coret\',cursive;font-size:21px;font-weight:700;color:#0F8A5F;margin-bottom:8px;border-bottom:2px solid #EF4444;display:inline-block">Peta Stikman: Pasal = Objeknya (UU 24/2009)</div>' +
+      '<div id="nas-hukum-stik" class="skd-buku-card">' +
+      '<div class="bk-hd"><b>Peta Stikman: Pasal = Objeknya (UU 24/2009)</b></div>' +
       '<svg viewBox="0 0 360 218" width="360" height="218" style="display:block;margin:4px auto;max-width:100%;height:auto" role="img" aria-label="Coretan stikman Pasal 35, 36, 36A, 36B, 32, 18B ayat 2, dan 28I ayat 3">' +
       /* Baris 1: 4 Identitas Negara */
       '<rect x="4" y="4" width="82" height="96" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>' +
