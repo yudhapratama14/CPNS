@@ -36,8 +36,9 @@
         head +
         '<div style="display:grid;gap:6px;margin-top:8px;max-height:240px;overflow-y:auto">' +
         arr.map(function (q, i) {
+          var qTxt = typeof q === "string" ? q : ((q && (q.q || q.text)) || "");
           return '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(16,44,82,.05);font-size:12.5px;line-height:1.45">' +
-            '<span>' + escHtml(q) + '</span>' +
+            '<span>' + escHtml(qTxt) + '</span>' +
             '<button type="button" data-fdel="' + i + '" class="skd-hist-del" aria-label="Hapus favorit" style="flex:none;width:24px;height:24px;font-size:13px">×</button>' +
             '</div>';
         }).join("") +
@@ -170,11 +171,11 @@
   }
 
   /* ---- 5. Pisahkan kartu #skdPgPlus agar HANYA tampil di tab Progres yang sesuai + auto full-width ---- */
-  function scopeProgresCardsByTab() {
+  function scopeProgresCardsByTab(forceTab) {
     var host = document.getElementById("skdPgPlus");
     if (!host) return;
     var activeTabEl = document.querySelector("#bpPanel .pg-tab.is-on");
-    var tab = activeTabEl ? (activeTabEl.dataset.pgtab || "peta") : "peta";
+    var tab = forceTab || (activeTabEl ? (activeTabEl.dataset.pgtab || "peta") : (jget("skd-pg-tab", "peta") || "peta"));
     var visible = [];
     Array.from(host.children).forEach(function (card) {
       var id = card.id || "";
@@ -261,12 +262,19 @@
   function init() {
     tick();
     document.addEventListener("click", function (e) {
-      if (e.target && e.target.closest && e.target.closest("#bpPanel .pg-tab, .nav-btn[data-view='progres']")) {
+      var tb = e.target && e.target.closest && e.target.closest("#bpPanel .pg-tab");
+      if (tb) {
+        var nextTab = tb.dataset.pgtab || "peta";
+        scopeProgresCardsByTab(nextTab);
+        setTimeout(function () { tick(); scopeProgresCardsByTab(nextTab); }, 95);
+        return;
+      }
+      if (e.target && e.target.closest && e.target.closest(".nav-btn[data-view='progres']")) {
         setTimeout(tick, 0);
-        setTimeout(tick, 90);
+        setTimeout(tick, 110);
       }
     }, true);
-    new MutationObserver(window.__debounce ? window.__debounce(tick, 220) : tick)
+    new MutationObserver(window.__debounce ? window.__debounce(tick, 180) : tick)
       .observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
