@@ -94,6 +94,13 @@
   }
 
   function injectStyle() {
+    if (!document.getElementById("skdDoaFont")) {
+      var lnk = document.createElement("link");
+      lnk.id = "skdDoaFont";
+      lnk.rel = "stylesheet";
+      lnk.href = "https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap";
+      document.head.appendChild(lnk);
+    }
     if (document.getElementById("skdDoaStyle")) return;
     var s = document.createElement("style");
     s.id = "skdDoaStyle";
@@ -115,7 +122,7 @@
       ".skd-doa-tab.is-on{background:#0f766e;border-color:#0f766e;color:#fff}" +
       ".skd-doa-box{background:rgba(15,118,110,.06);border:1px solid rgba(15,118,110,.16);border-radius:14px;padding:15px 16px;margin-bottom:14px}" +
       "html[data-theme='dark'] .skd-doa-box{background:rgba(94,234,212,.07);border-color:rgba(94,234,212,.18)}" +
-      ".skd-doa-ar{font-size:22px;line-height:1.75;text-align:right;direction:rtl;font-weight:700;margin-bottom:8px}" +
+      ".skd-doa-ar{font-family:'Amiri','Scheherazade New','Traditional Arabic','Arabic Typesetting',serif;font-size:29px;line-height:2.05;text-align:center;direction:rtl;font-weight:400;letter-spacing:0;margin:4px 0 10px}" +
       ".skd-doa-lat{font-size:13.5px;font-style:italic;font-weight:600;opacity:.92;margin:0 0 8px;line-height:1.5}" +
       ".skd-doa-txt{font-size:14.2px;line-height:1.65;margin:0}" +
       ".skd-doa-opt{display:flex;align-items:center;gap:8px;font-size:12.5px;opacity:.8;margin-bottom:14px;cursor:pointer;user-select:none}" +
@@ -140,7 +147,7 @@
     ov.setAttribute("aria-labelledby", "skdDoaTitle");
     ov.innerHTML =
       '<div class="skd-doa-card">' +
-      '<div class="skd-doa-top"><span class="skd-doa-kicker">Doa Sebelum Belajar · 6 Agama Indonesia</span><button type="button" class="skd-doa-x" aria-label="Tutup">×</button></div>' +
+      '<div class="skd-doa-top"><span class="skd-doa-kicker">Doa Sebelum Belajar</span><button type="button" class="skd-doa-x" aria-label="Tutup">×</button></div>' +
       '<h3 class="skd-doa-h" id="skdDoaTitle">Tenang sebentar, berdoa dulu sebelum mulai belajar</h3>' +
       '<div class="skd-doa-tabs" role="tablist" aria-label="Pilih agama"></div>' +
       '<div class="skd-doa-box" id="skdDoaBody"></div>' +
