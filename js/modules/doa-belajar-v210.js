@@ -251,10 +251,34 @@
   window.__skdOpenDoa = openDoaModal;
   window.addEventListener("skd-lesson-change", onLessonOpened);
 
-  // Fallback jika openLesson dipanggil sebelum skd-lesson-change terpasang
+  /* Lightweight observer on #lesson ONLY (no subtree:true!) so clicking #peta .lcard,
+     #lbCard, or calling openLesson() ALWAYS triggers Doa Belajar reliably. */
+  function attachLessonWatcher() {
+    var les = document.getElementById("lesson");
+    if (!les || les._skdDoaWatched) return;
+    les._skdDoaWatched = true;
+    var wasHidden = !!les.hidden;
+    var lastHead = "";
+    var check = function () {
+      var nowHidden = !!les.hidden;
+      var curHead = (les.querySelector("h2,h1")?.textContent || "").trim();
+      if (!nowHidden && (wasHidden || (curHead && curHead !== lastHead))) {
+        lastHead = curHead;
+        onLessonOpened();
+      }
+      wasHidden = nowHidden;
+    };
+    new MutationObserver(check).observe(les, { attributes: true, attributeFilter: ["hidden"], childList: true });
+    document.addEventListener("click", function (ev) {
+      var t = ev.target && ev.target.closest && ev.target.closest("#peta .lcard[data-id], #lbCard, .skd-mm-node");
+      if (t) setTimeout(check, 220);
+    }, true);
+    if (!les.hidden) check();
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { setTimeout(mountLessonPill, 300); });
+    document.addEventListener("DOMContentLoaded", attachLessonWatcher);
   } else {
-    setTimeout(mountLessonPill, 300);
+    attachLessonWatcher();
   }
 })();
