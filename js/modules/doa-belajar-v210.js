@@ -262,7 +262,10 @@
     var check = function () {
       var nowHidden = !!les.hidden;
       var curHead = (les.querySelector("h2,h1")?.textContent || "").trim();
-      if (!nowHidden && (wasHidden || (curHead && curHead !== lastHead))) {
+      if (nowHidden) {
+        var ovClose = document.getElementById("skdDoaOv");
+        if (ovClose) ovClose.classList.remove("is-open");
+      } else if (wasHidden || (curHead && curHead !== lastHead)) {
         lastHead = curHead;
         onLessonOpened();
       }
