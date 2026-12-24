@@ -505,39 +505,104 @@
         '</div>' +
         '<input type="range" class="skd-tl-range" id="skdCerRng" min="3" max="24" step="3" value="6" aria-label="Geser simulasi perbandingan">' +
         '<div class="skd-lab-info" id="skdCerTx" style="text-align:center"></div>' +
-        '<div class="skd-lab-info" style="margin-top:8px;text-align:left;background:rgba(254,249,195,.48);border-color:rgba(217,119,6,.32)">' +
-          '<div style="font-weight:800;color:#92400E;margin-bottom:5px">⚡ Tips &amp; Trik Cara Cepat CAT BKN (≤ 10 Detik):</div>' +
-          '<div style="font-size:12.5px;line-height:1.58">' +
-            '<b>1. Tes Arah 2 Detik:</b> Kalau A naik, B ikut naik? → <b>Senilai (Kali Silang)</b>. Kalau B malah turun? → <b>Berbalik Nilai (Kali Lurus)</b>.<br>' +
-            '<b>2. Rumus Sakti Proyek Terhenti:</b> <span style="background:#FEF08A;padding:1px 5px;border-radius:5px;font-weight:800;color:#78350F">Tambah Pekerja = (Pekerja Awal × Hari Libur) ÷ Sisa Hari</span><br>' +
-            '<b>3. Coret Kelipatan Dulu:</b> Sederhanakan pecahan sebelum mengalikan (jangan hitung angka besar dulu!).<br>' +
-            '<b>4. Jebakan Kata "Tambahan":</b> Jika ditanya <i>tambahan pekerja</i>, WAJIB kurangi pekerja awal (<b>P₂ − P₁</b>).' +
-          '</div>' +
+        '<div style="margin-top:12px;padding:6px 4px 2px;font-family:Coret,cursive;font-size:15px;line-height:1.65;color:#102C52">' +
+          '<div style="font-size:16.5px;font-weight:700;color:#DC2626;margin-bottom:4px;text-decoration:underline;text-decoration-color:#F59E0B;text-decoration-thickness:2.5px">⚡ Trik Kilat Coretaan CAT BKN (≤ 10 Detik):</div>' +
+          '<div>• <b>Tes Arah 2 Detik:</b> A↑ B↑ → <span style="background:rgba(254,240,138,.75);padding:0 4px;border-radius:4px"><b>Senilai (Kali Silang ✕)</b></span> · A↑ B↓ → <span style="background:rgba(187,247,208,.75);padding:0 4px;border-radius:4px"><b>Berbalik (Kali Lurus ══)</b></span></div>' +
+          '<div>• <b>Rumus Sakti Proyek Terhenti:</b> <span style="background:rgba(254,240,138,.85);padding:0 5px;border-radius:4px;color:#991B1B"><b>Tambah = (Pekerja Awal × Hari Libur) ÷ Sisa Hari</b></span></div>' +
+          '<div>• <b>Coret Dulu Baru Kali:</b> Coret angka kelipatan atas-bawah biar ngitung di kepala!</div>' +
+          '<div>• <b>Awas Jebakan "Tambahan":</b> Selalu kurangi pekerja awal (<b style="color:#DC2626">P₂ − P₁</b>)!</div>' +
         '</div>' +
-        '<div class="skd-lab-info" style="margin-top:8px;text-align:left">' +
-          '<div style="font-weight:800;color:#102C52;margin-bottom:6px">📝 Contoh Soal &amp; Cara Cepat (3 Tipe Langganan SKD):</div>' +
-          '<div class="skd-lab-ctrl" style="justify-content:flex-start;margin:4px 0 8px">' +
+        '<div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed rgba(16,44,82,.22)">' +
+          '<div style="font-family:Coret,cursive;font-size:16.5px;font-weight:700;color:#102C52;margin-bottom:6px">✏️ Coret-Coretan Contoh Soal (Pilih Tipe):</div>' +
+          '<div class="skd-lab-ctrl" style="justify-content:flex-start;margin:2px 0 8px">' +
             '<button type="button" class="skd-lab-b is-on" data-cex="0">1. Senilai</button>' +
             '<button type="button" class="skd-lab-b" data-cex="1">2. Berbalik Nilai</button>' +
             '<button type="button" class="skd-lab-b" data-cex="2">3. Proyek Terhenti</button>' +
           '</div>' +
-          '<div id="skdCerEx" style="font-size:12.6px;line-height:1.6"></div>' +
+          '<div class="bk-svg" id="skdCerEx"></div>' +
         '</div>';
       mat.appendChild(card);
 
       var CER_EX = [
-        '<b>Soal:</b> Mobil butuh <b>4 liter</b> bensin untuk <b>60 km</b>. Berapa jarak untuk <b>10 liter</b> bensin?<br>' +
-        '<b>Cek arah:</b> Bensin↑ → Jarak↑ ⇒ <b>Senilai (Kali Silang)</b><br>' +
-        '<b>Coretan kilat:</b> 4/10 = 60/x → x = (10 × 60) ÷ 4 <i>(coret 60÷4 = 15)</i> = 10 × 15 = <b style="color:#065F46">150 km</b>.',
+        '<svg viewBox="0 0 460 156" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive" role="img" aria-label="Coret-coretan contoh soal senilai kali silang">' +
+          '<text x="12" y="22" font-size="13.5" font-weight="700" fill="#102C52">Soal: 4 L bensin → 60 km. Kalau 10 L → berapa km?</text>' +
+          '<line x1="12" y1="28" x2="360" y2="28" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>' +
+          /* Kiri: skema kali silang */
+          '<text x="36" y="62" text-anchor="middle" font-size="13.5" font-weight="700" fill="#102C52">4 L</text>' +
+          '<text x="128" y="62" text-anchor="middle" font-size="13.5" font-weight="700" fill="#102C52">60 km</text>' +
+          '<text x="36" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">10 L</text>' +
+          '<text x="128" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#DC2626">x km</text>' +
+          '<line x1="56" y1="58" x2="102" y2="102" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>' +
+          '<line x1="56" y1="102" x2="102" y2="58" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 3"/>' +
+          '<text x="80" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#1D4ED8">A↑ B↑ → Kali Silang!</text>' +
+          /* Panah ke kanan */
+          '<path d="M168 82 L198 82 M191 76 L198 82 L191 88" fill="none" stroke="#102C52" stroke-width="2" stroke-linecap="round"/>' +
+          /* Kanan: pecahan dicoret merah */
+          '<text x="218" y="84" font-size="15" font-weight="700" fill="#102C52">x =</text>' +
+          '<text x="278" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#102C52">10 × 60</text>' +
+          '<line x1="244" y1="80" x2="314" y2="80" stroke="#102C52" stroke-width="2.2"/>' +
+          '<text x="278" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#102C52">4</text>' +
+          /* Coretan miring merah 60->15 dan 4->1 */
+          '<line x1="286" y1="74" x2="310" y2="56" stroke="#DC2626" stroke-width="2.4"/>' +
+          '<text x="304" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="#DC2626">15</text>' +
+          '<line x1="268" y1="104" x2="290" y2="86" stroke="#DC2626" stroke-width="2.4"/>' +
+          '<text x="296" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="#DC2626">1</text>' +
+          /* Hasil dilingkari merah + stabilo */
+          '<text x="330" y="84" font-size="15" font-weight="700" fill="#102C52">=</text>' +
+          '<rect x="348" y="64" width="96" height="32" rx="14" fill="rgba(254,240,138,.7)" stroke="#DC2626" stroke-width="2.4"/>' +
+          '<text x="396" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#065F46">150 km!</text>' +
+          '<text x="328" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Coret 60÷4 = 15 dulu → 10×15 = 150</text>' +
+        '</svg>',
 
-        '<b>Soal:</b> Proyek selesai oleh <b>12 pekerja</b> dalam <b>15 hari</b>. Jika dipercepat jadi <b>10 hari</b>, berapa <b>pekerja tambahan</b>?<br>' +
-        '<b>Cek arah:</b> Hari↓ → Pekerja↑ ⇒ <b>Berbalik Nilai (Kali Lurus)</b><br>' +
-        '<b>Coretan kilat:</b> 12 × 15 = P × 10 → P = 180 ÷ 10 = <b>18 orang</b>.<br>' +
-        '<b>⚠️ Awas jebakan "tambahan":</b> 18 − 12 = <b style="color:#065F46">6 pekerja tambahan</b>!',
+        '<svg viewBox="0 0 460 156" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive" role="img" aria-label="Coret-coretan contoh soal berbalik nilai kali lurus">' +
+          '<text x="12" y="22" font-size="13.5" font-weight="700" fill="#102C52">Soal: 12 org → 15 hr. Dipercepat 10 hr → tambahan?</text>' +
+          '<line x1="12" y1="28" x2="386" y2="28" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>' +
+          /* Kiri: skema kali lurus */
+          '<text x="38" y="62" text-anchor="middle" font-size="13.5" font-weight="700" fill="#102C52">12 org</text>' +
+          '<line x1="66" y1="58" x2="96" y2="58" stroke="#DC2626" stroke-width="2.4"/>' +
+          '<text x="126" y="62" text-anchor="middle" font-size="13.5" font-weight="700" fill="#102C52">15 hr</text>' +
+          '<text x="38" y="104" text-anchor="middle" font-size="13.5" font-weight="700" fill="#DC2626">P org</text>' +
+          '<line x1="66" y1="100" x2="96" y2="100" stroke="#DC2626" stroke-width="2.4"/>' +
+          '<text x="126" y="104" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">10 hr</text>' +
+          '<text x="82" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">Hari↓ Org↑ → Kali Lurus!</text>' +
+          /* Panah ke kanan */
+          '<path d="M162 78 L186 78 M179 72 L186 78 L179 84" fill="none" stroke="#102C52" stroke-width="2" stroke-linecap="round"/>' +
+          /* Kanan: pecahan dicoret merah */
+          '<text x="206" y="76" font-size="14.5" font-weight="700" fill="#102C52">P =</text>' +
+          '<text x="266" y="66" text-anchor="middle" font-size="14.5" font-weight="700" fill="#102C52">12 × 15</text>' +
+          '<line x1="232" y1="74" x2="302" y2="74" stroke="#102C52" stroke-width="2.2"/>' +
+          '<text x="266" y="94" text-anchor="middle" font-size="14.5" font-weight="700" fill="#102C52">10</text>' +
+          '<line x1="274" y1="68" x2="296" y2="52" stroke="#DC2626" stroke-width="2.2"/>' +
+          '<text x="292" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#DC2626">3</text>' +
+          '<line x1="256" y1="96" x2="278" y2="80" stroke="#DC2626" stroke-width="2.2"/>' +
+          '<text x="284" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#DC2626">2</text>' +
+          '<text x="342" y="76" text-anchor="middle" font-size="14.5" font-weight="700" fill="#102C52">= 18 org</text>' +
+          /* Jebakan tambahan */
+          '<rect x="204" y="112" width="242" height="32" rx="12" fill="rgba(254,240,138,.78)" stroke="#DC2626" stroke-width="2.2"/>' +
+          '<text x="325" y="133" text-anchor="middle" font-size="14" font-weight="700" fill="#991B1B">Tambahan = 18 − 12 = 6 org!</text>' +
+        '</svg>',
 
-        '<b>Soal:</b> Target proyek <b>30 hari</b> oleh <b>15 pekerja</b>. Sudah jalan <b>10 hari</b>, lalu libur <b>5 hari</b> karena hujan. Agar tepat waktu, berapa <b>pekerja tambahan</b>?<br>' +
-        '<b>Sisa hari:</b> 30 − 10 − 5 = <b>15 hari</b> · <b>Hari libur:</b> 5 hari<br>' +
-        '<b>Rumus Sakti:</b> Tambah = (15 × 5) ÷ 15 <i>(langsung coret 15 atas-bawah!)</i> = <b style="color:#065F46">5 pekerja tambahan</b>!'
+        '<svg viewBox="0 0 460 156" width="100%" style="max-width:460px;display:block;margin:0 auto" font-family="Coret,cursive" role="img" aria-label="Coret-coretan rumus sakti proyek terhenti">' +
+          '<text x="12" y="22" font-size="13" font-weight="700" fill="#102C52">Soal: Target 30 hr (15 org). Jalan 10 hr, libur 5 hr → +?</text>' +
+          '<line x1="12" y1="28" x2="410" y2="28" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>' +
+          /* Langkah 1: Sisa hari */
+          '<rect x="16" y="42" width="206" height="30" rx="8" fill="rgba(254,240,138,.72)"/>' +
+          '<text x="119" y="62" text-anchor="middle" font-size="13.5" font-weight="700" fill="#102C52">Sisa = 30 − 10 − 5 = 15 hr</text>' +
+          /* Langkah 2: Rumus Sakti + coretan 15 atas-bawah */
+          '<text x="24" y="114" font-size="14.5" font-weight="700" fill="#102C52">Tambah =</text>' +
+          '<text x="150" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#102C52">15 × 5</text>' +
+          '<line x1="112" y1="110" x2="188" y2="110" stroke="#102C52" stroke-width="2.2"/>' +
+          '<text x="150" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#102C52">15</text>' +
+          /* Coretan merah 15 atas & bawah */
+          '<line x1="120" y1="104" x2="146" y2="86" stroke="#DC2626" stroke-width="2.6"/>' +
+          '<line x1="136" y1="136" x2="164" y2="118" stroke="#DC2626" stroke-width="2.6"/>' +
+          /* Hasil dilingkari */
+          '<text x="208" y="114" font-size="15" font-weight="700" fill="#102C52">=</text>' +
+          '<rect x="228" y="92" width="136" height="36" rx="16" fill="rgba(187,247,208,.75)" stroke="#DC2626" stroke-width="2.4"/>' +
+          '<text x="296" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="#065F46">5 pekerja!</text>' +
+          '<text x="352" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#DC2626">Coret 15 atas-bawah</text>' +
+          '<text x="352" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">→ 3 detik langsung kelar!</text>' +
+        '</svg>'
       ];
       function setEx(i) {
         card.querySelectorAll("[data-cex]").forEach(function (x) { x.classList.toggle("is-on", +x.dataset.cex === i); });
