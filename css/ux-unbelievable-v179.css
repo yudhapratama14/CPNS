@@ -1,0 +1,472 @@
+/* ==========================================================================
+   Saku CPNS — Unbelievable UI/UX Suite (v179)
+   #1 Command Palette (Ctrl+K), #4 Cloze Active Recall, #9 Bionic Reading,
+   #14 Trap-Word Highlight, #24 Score Count-Up, #32 90-Day Heatmap,
+   #61 5 Curated Calm Themes (Forest & AMOLED), #73 Term Tooltips,
+   #79 Jembatan Keledai Terpadu, #86 Contextual Mascot Tip,
+   #90 Changelog Drawer, #94 Zero-Jank Content-Visibility, #99 Export Notes
+   ========================================================================== */
+
+/* ---- #94 Zero-Jank 60fps Rendering for Long Lists ---- */
+#rkOv .rk-list > *,
+#view-tryout .ar-rev-item,
+#view-progres .pg-hist-item,
+#view-progres .skd-fav-item,
+.sg-list > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 64px;
+}
+
+/* ---- #61 Extra Calm Themes: Nordic Forest & AMOLED Pure Black (Zero Neon!) ---- */
+html[data-theme="dark"][data-theme-preset="forest"],
+html[data-theme="dark"][data-theme-preset="forest"] body {
+  background: #0D1714 !important;
+  color: #E2ECE8 !important;
+}
+html[data-theme="dark"][data-theme-preset="forest"] .card,
+html[data-theme="dark"][data-theme-preset="forest"] .lcard,
+html[data-theme="dark"][data-theme-preset="forest"] .mc,
+html[data-theme="dark"][data-theme-preset="forest"] .bp-card,
+html[data-theme="dark"][data-theme-preset="forest"] #nav {
+  background-color: #13211D !important;
+  border-color: rgba(167, 243, 208, 0.12) !important;
+}
+html[data-theme="dark"][data-theme-preset="forest"] #lesson .mc-cx,
+html[data-theme="dark"][data-theme-preset="forest"] #lesson .skd-buku-card,
+html[data-theme="dark"][data-theme-preset="forest"] #lesson .skd-uret-card {
+  background-color: #14241F !important;
+}
+
+html[data-theme="dark"][data-theme-preset="amoled"],
+html[data-theme="dark"][data-theme-preset="amoled"] body {
+  background: #000000 !important;
+  color: #E5E7EB !important;
+}
+html[data-theme="dark"][data-theme-preset="amoled"] .card,
+html[data-theme="dark"][data-theme-preset="amoled"] .lcard,
+html[data-theme="dark"][data-theme-preset="amoled"] .mc,
+html[data-theme="dark"][data-theme-preset="amoled"] .bp-card,
+html[data-theme="dark"][data-theme-preset="amoled"] #nav {
+  background-color: #0B0D11 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme="dark"][data-theme-preset="amoled"] #lesson .mc-cx,
+html[data-theme="dark"][data-theme-preset="amoled"] #lesson .skd-buku-card,
+html[data-theme="dark"][data-theme-preset="amoled"] #lesson .skd-uret-card {
+  background-color: #0E1117 !important;
+}
+
+/* ---- #4 Cloze Active Recall (Sembunyikan Kata Kunci) ---- */
+#lesson.skd-cloze-on .lc.materi p b,
+#lesson.skd-cloze-on .lc.materi li b,
+#lesson.skd-cloze-on .lc.materi td b,
+#lesson.skd-cloze-on .lc.materi .kv span b {
+  background: #CBD5E1;
+  color: transparent !important;
+  border-radius: 5px;
+  padding: 0 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+#lesson.skd-cloze-on .lc.materi b.is-peek {
+  background: rgba(251, 191, 36, 0.28);
+  color: inherit !important;
+}
+html[data-theme="dark"] #lesson.skd-cloze-on .lc.materi p b,
+html[data-theme="dark"] #lesson.skd-cloze-on .lc.materi li b,
+html[data-theme="dark"] #lesson.skd-cloze-on .lc.materi td b {
+  background: #334155;
+}
+html[data-theme="dark"] #lesson.skd-cloze-on .lc.materi b.is-peek {
+  background: rgba(201, 162, 85, 0.26);
+  color: #FDE68A !important;
+}
+
+/* ---- #9 Bionic Reading ---- */
+.skd-bio-lead {
+  font-weight: 700;
+  color: inherit;
+}
+
+/* ---- #14 Trap-Word Highlight in Questions ---- */
+.skd-trap-w {
+  display: inline;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(220, 38, 38, 0.12);
+  color: #B91C1C;
+  font-weight: 800;
+  border-bottom: 2px solid rgba(220, 38, 38, 0.45);
+}
+html[data-theme="dark"] .skd-trap-w {
+  background: rgba(248, 113, 113, 0.18);
+  color: #FCA5A5;
+  border-bottom-color: rgba(248, 113, 113, 0.5);
+}
+
+/* ---- #73 Interactive Term Tooltips ---- */
+.skd-term {
+  border-bottom: 1.5px dotted #0F766E;
+  cursor: help;
+  padding-bottom: 1px;
+  transition: background 0.15s ease;
+}
+.skd-term:hover, .skd-term:focus {
+  background: rgba(15, 118, 110, 0.1);
+  border-radius: 3px;
+}
+html[data-theme="dark"] .skd-term {
+  border-bottom-color: #C9A255;
+}
+#skdTipPop {
+  position: fixed;
+  z-index: 10050;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #102C52;
+  color: #F8FAFC;
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.42);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#skdTipPop.is-on {
+  opacity: 1;
+  transform: translateY(0);
+}
+#skdTipPop b {
+  display: block;
+  color: #FDE68A;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+/* ---- Lesson Toolbar Mini Pills (#4 Cloze, #9 Bionic, #79 Keledai) ---- */
+.skd-u-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+  align-items: center;
+}
+.skd-u-pill {
+  appearance: none;
+  border: 1px solid rgba(16, 44, 82, 0.16);
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.skd-u-pill:hover {
+  border-color: #102C52;
+}
+.skd-u-pill.is-on {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+html[data-theme="dark"] .skd-u-pill {
+  background: #1B2433;
+  color: #E2E8F0;
+  border-color: rgba(226, 232, 240, 0.16);
+}
+html[data-theme="dark"] .skd-u-pill.is-on {
+  background: #C9A255;
+  color: #0F172A;
+  border-color: #C9A255;
+}
+html.skd-sepia .skd-u-pill,
+html.sepia-read .skd-u-pill {
+  background: #FFFDF9;
+  color: #292016;
+  border-color: rgba(92, 68, 38, 0.22);
+}
+
+/* ---- #1 Command Palette Modal (Ctrl+K) ---- */
+#skdQuickCmdOv, #skdMnemOv, #skdLogOv {
+  position: fixed;
+  inset: 0;
+  z-index: 10040;
+  background: rgba(15, 23, 42, 0.54);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(10vh, 72px) 14px 20px;
+}
+#skdQuickCmdOv[hidden], #skdMnemOv[hidden], #skdLogOv[hidden] {
+  display: none !important;
+}
+.skd-cmd-box {
+  width: 100%;
+  max-width: 560px;
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid rgba(16, 44, 82, 0.14);
+  box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.42);
+  overflow: hidden;
+  animation: skdModalPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .skd-cmd-box {
+  background: #151D29;
+  color: #E2E8F0;
+  border-color: rgba(226, 232, 240, 0.14);
+}
+.skd-cmd-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(16, 44, 82, 0.1);
+}
+html[data-theme="dark"] .skd-cmd-top {
+  border-bottom-color: rgba(226, 232, 240, 0.1);
+}
+.skd-cmd-top input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  min-width: 0;
+}
+.skd-cmd-kbd {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(100, 116, 139, 0.14);
+  color: #64748B;
+}
+.skd-cmd-list {
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.skd-cmd-item {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 9px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.skd-cmd-item:hover, .skd-cmd-item.is-sel {
+  background: rgba(16, 44, 82, 0.08);
+}
+html[data-theme="dark"] .skd-cmd-item:hover,
+html[data-theme="dark"] .skd-cmd-item.is-sel {
+  background: rgba(201, 162, 85, 0.16);
+}
+.skd-cmd-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: #0F766E;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .skd-cmd-tag {
+  background: rgba(201, 162, 85, 0.18);
+  color: #E2C583;
+}
+
+/* ---- #32 90-Day GitHub-Style Study Heatmap ---- */
+.skd-hm-card {
+  margin: 14px 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 44, 82, 0.1);
+}
+html[data-theme="dark"] .skd-hm-card {
+  background: #151D29;
+  border-color: rgba(226, 232, 240, 0.12);
+}
+.skd-hm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.skd-hm-head h4 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.skd-hm-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 11px);
+  grid-auto-flow: column;
+  grid-auto-columns: 11px;
+  gap: 3px;
+  overflow-x: auto;
+  padding: 4px 0 6px;
+}
+.skd-hm-c {
+  width: 11px;
+  height: 11px;
+  border-radius: 2.5px;
+  background: rgba(148, 163, 184, 0.22);
+}
+.skd-hm-c[data-lv="1"] { background: #A7F3D0; }
+.skd-hm-c[data-lv="2"] { background: #34D399; }
+.skd-hm-c[data-lv="3"] { background: #059669; }
+.skd-hm-c[data-lv="4"] { background: #065F46; }
+html[data-theme="dark"] .skd-hm-c[data-lv="1"] { background: #1E3A34; }
+html[data-theme="dark"] .skd-hm-c[data-lv="2"] { background: #0F5144; }
+html[data-theme="dark"] .skd-hm-c[data-lv="3"] { background: #107C64; }
+html[data-theme="dark"] .skd-hm-c[data-lv="4"] { background: #C9A255; }
+.skd-hm-leg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #64748B;
+  margin-top: 6px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---- #79 Jembatan Keledai & #90 Changelog Body ---- */
+.skd-mnem-body {
+  overflow-y: auto;
+  padding: 14px 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+.skd-mnem-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #FFFDF7;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 25px, rgba(59, 130, 246, 0.12) 25px 26px);
+  border: 1.5px solid #D5DFEC;
+  font-family: "Coret", cursive;
+  color: #111827;
+}
+html[data-theme="dark"] .skd-mnem-item {
+  background-color: #1B2433;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 25px, rgba(148, 163, 184, 0.08) 25px 26px);
+  border-color: rgba(226, 232, 240, 0.14);
+  color: #E2E8F0;
+}
+.skd-mnem-item h5 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  color: #102C52;
+  display: inline-block;
+  border-bottom: 2.5px solid #E11D48;
+}
+html[data-theme="dark"] .skd-mnem-item h5 {
+  color: #FDE68A;
+  border-bottom-color: #C9A255;
+}
+.skd-mnem-item p {
+  margin: 4px 0 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+
+/* ---- #86 Contextual Mascot Tip Toast ---- */
+#skdCtxTip {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 9980;
+  max-width: min(420px, calc(100vw - 24px));
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: #102C52;
+  color: #F8FAFC;
+  font-size: 12.8px;
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+#skdCtxTip.is-on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+#skdCtxTip button {
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: #FDE68A;
+  color: #102C52;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---- Theme Preset Pills in Progres / Pengaturan ---- */
+.skd-tp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.skd-tp-btn {
+  border: 1px solid rgba(16, 44, 82, 0.16);
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.skd-tp-btn.is-on {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+html[data-theme="dark"] .skd-tp-btn {
+  background: #1B2433;
+  color: #E2E8F0;
+  border-color: rgba(226, 232, 240, 0.16);
+}
+html[data-theme="dark"] .skd-tp-btn.is-on {
+  background: #C9A255;
+  color: #0F172A;
+  border-color: #C9A255;
+}
