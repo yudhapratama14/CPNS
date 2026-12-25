@@ -1,8 +1,8 @@
-const V = 'saku-cpns-v243';
+const V = 'saku-cpns-v244';
 const CORE = [
   "./","index.html","manifest.json","icon-192.png","icon-512.png",
   "css/core.css","css/body.css?v=23","css/ui-upgrade.css?v=33","css/sidebar.css?v=13",
-  "css/ux-plus.css?v=34","css/progres-plus.css?v=5","css/arena-plus.css?v=11","css/extras-v2.css?v=4",
+  "css/ux-plus.css?v=34","css/progres-plus.css?v=5","css/arena-plus.css?v=12","css/extras-v2.css?v=4",
   "css/ux-pro-v116.css?v=5","css/dark-calm-v117.css?v=4","css/perf-v122.css?v=2","css/sidebar-polish-v124.css?v=7",
   "css/progres-premium-v137.css?v=8","css/mobile-ux-v162.css?v=1","css/ux-polish-v178.css?v=1",
   "css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=11",

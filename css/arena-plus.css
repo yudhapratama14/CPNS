@@ -701,3 +701,120 @@ html[data-theme=dark] body #ar.ar-home:has(> .ar-gate) > .ex-rule {
   border-color: rgba(148, 163, 184, 0.18) !important;
   border-left-color: #F59E0B !important;
 }
+
+/* ==========================================================================
+   Arena Tryout — Mobile Native-App Flagship Upgrade (v244, <= 899px)
+   ========================================================================== */
+@media (max-width: 899px) {
+  html body #ar.ar-home:has(> .ar-gate) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    max-width: 100% !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-kick {
+    order: -3;
+    align-self: flex-start;
+    margin: 0 !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > h1 {
+    order: -2;
+    margin: 0 !important;
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.025em;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-lead {
+    order: -1;
+    margin: 0 0 2px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-gate {
+    order: 1;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 20px 18px !important;
+    border-radius: 20px !important;
+    border: 1.5px solid rgba(16, 44, 82, 0.1) !important;
+    box-shadow: 0 10px 28px -16px rgba(16, 44, 82, 0.16) !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-gate .nm-in {
+    min-height: 48px !important;
+    font-size: 16px !important;
+    padding: 11px 14px !important;
+    border-radius: 14px !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-gate #arNmGo {
+    width: 100% !important;
+    min-height: 48px !important;
+    border-radius: 14px !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 8px 20px -10px rgba(16, 44, 82, 0.42) !important;
+  }
+  html body #ar.ar-home > #skdDuelBanner {
+    order: 2;
+    margin: 0 !important;
+    padding: 16px !important;
+    border-radius: 18px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    box-shadow: 0 8px 22px -14px rgba(5, 150, 105, 0.22) !important;
+  }
+  html body #ar.ar-home > #skdDuelBanner > div:last-child {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  html body #ar.ar-home > #skdDuelBanner button {
+    min-height: 44px !important;
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+    font-size: 12.5px !important;
+    justify-content: center;
+    text-align: center;
+  }
+  html body #ar.ar-home > .ex-rule {
+    order: 3;
+    margin: 0 !important;
+    padding: 14px 16px !important;
+    border-radius: 16px !important;
+    border: 1.5px solid rgba(16, 44, 82, 0.09) !important;
+    border-left: 4px solid #F59E0B !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+  }
+  html body #ar.ar-home:not(:has(> .ar-gate)) > #skdDuelBanner,
+  html body #ar.ar-home:not(:has(> .ar-gate)) > .ex-rule {
+    order: unset;
+    margin: 0 0 12px !important;
+  }
+  html body #ar.ar-home .card {
+    border-radius: 18px !important;
+  }
+  html body #ar #skdArTools {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  html body #ar #skdArTools::-webkit-scrollbar { display: none; }
+  html body #ar #skdArTools button {
+    flex: 0 0 auto !important;
+    min-height: 40px !important;
+    white-space: nowrap !important;
+  }
+  html body #ar .ar-o {
+    min-height: 48px !important;
+    padding: 13px 48px 13px 14px !important;
+    border-radius: 14px !important;
+  }
+  html[data-theme=dark] body #ar.ar-home > .ex-rule {
+    border-color: rgba(148, 163, 184, 0.18) !important;
+    border-left-color: #F59E0B !important;
+  }
+}
