@@ -25,7 +25,7 @@
   }
 
   var SKIP_BEFORE = /(?:uu|pp|perpres|permen|permenpan|kepmen|tap|no\.?|nomor|tahun|tgl|tanggal|benar|salah|skor|aspek|tahap|rekor|poin|latihan|baca|paket|soal|urutan|halaman|hal\.?|bab|sila|pasal)\s*$/i;
-  var FRAC_RE = /\(([^()]{2,42})\)\s*\/\s*\(([^()]{2,42})\)|\(([^()]{2,42})\)\s*\/\s*([0-9a-zA-Z²³.,]+)|([0-9a-zA-Z²³.,]+)\s*\/\s*\(([^()]{2,42})\)|\(([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\s*\/\s*([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\)|(?<![0-9A-Za-z\/.,])([1-9][0-9]?|[xyzabcnpqr])\s*\/\s*([1-9][0-9]?|[xyzabcnpqr])(?![0-9A-Za-z\/.,])/g;
+  var FRAC_RE = /\(([^()]{2,42})\)\s*\/\s*\(([^()]{2,42})\)|\(([^()]{2,42})\)\s*\/\s*([0-9a-zA-Z²³]+)|([0-9a-zA-Z²³]+)\s*\/\s*\(([^()]{2,42})\)|\(([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\s*\/\s*([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\)|(?<![0-9A-Za-z\/,])([1-9][0-9]?|[xyzabcnpqr])\s*\/\s*([1-9][0-9]?|[xyzabcnpqr])(?![0-9A-Za-z\/]|,\d)/g;
 
   function isMathExpr(s) {
     return /^[0-9a-zA-Z²³√.,+\-−×·\s]+$/.test(s) && /[0-9xyzabcnpqr²³√]/.test(s);
@@ -120,11 +120,12 @@
     if (el.querySelector("ol, ul, .skd-ql-item")) { el._skdNumDone = true; return; }
     var html = el.innerHTML;
     // Hanya format jika ada minimal 2 poin berurutan (1. & 2.) atau ((1) & (2))
-    var hasDot = /(?:^|[:.\s>])1\.\s+[A-Za-z(]/.test(html) && /\s2\.\s+[A-Za-z(]/.test(html);
-    var hasPar = /(?:^|[:.\s>])\(1\)\s+[A-Za-z(]/.test(html) && /\s\(2\)\s+[A-Za-z(]/.test(html);
+    var hasDot = /(?:^|[:.\s>])1\.\s+[A-Z(]/.test(html) && /\s2\.\s+[A-Z(]/.test(html);
+    var hasPar = /(?:^|[:.\s>])\(1\)\s+[A-Z(]/.test(html) && /\s\(2\)\s+[A-Z(]/.test(html);
+    var hasCPar = /(?:^|[:.\s>])1\)\s+[A-Z(]/.test(html) && /\s2\)\s+[A-Z(]/.test(html);
     var hasPrem = /(?:^|[\s>])(?:Premis|Pernyataan|Syarat|Fakta)\s*1\s*:/i.test(html) && /(?:Premis|Pernyataan|Syarat|Fakta)\s*2\s*:/i.test(html);
     var hasPQ = /\bP\s*=\s*[^<]{2,40}\s+Q\s*=\s*/.test(html) && !/<table/i.test(html);
-    if (!hasDot && !hasPar && !hasPrem && !hasPQ) { el._skdNumDone = true; return; }
+    if (!hasDot && !hasPar && !hasCPar && !hasPrem && !hasPQ) { el._skdNumDone = true; return; }
 
     var out = html;
     if (hasPrem) {
@@ -148,11 +149,19 @@
       // Pastikan tag span seimbang jika replace di atas menutup dua kali
       out = out.replace(/<\/span><\/span>/g, "</span>");
     } else if (hasPar) {
-      out = out.replace(/([:.\s>])(\([1-6]\))\s+(?=[A-Za-z(])/g, function (_, pre, num) {
+      out = out.replace(/([:.\s>])(\([1-6]\))\s+(?=[A-Z(])/g, function (_, pre, num) {
         return (pre === ":" || pre === "." ? pre : "") + '<span class="skd-ql-item"><b>' + num + '</b> ';
       });
       out = out.replace(/(<span class="skd-ql-item">[\s\S]*?)(?=<span class="skd-ql-item">|$)/g, function (seg) {
-        return seg.replace(/(\.)\s+((?:Siapakah|Manakah|Berapakah|Apakah|Pernyataan|Strategi|Urutan|Kombinasi|Kesimpulan|Berdasarkan)[^<]*)$/, '$1</span><span class="skd-ql-ask">$2</span>') + "</span>";
+        return seg.replace(/(\.)\s+((?:Siapakah|Manakah|Berapakah|Apakah|Pernyataan|Strategi|Urutan|Kombinasi|Kesimpulan|Simpulan|Berdasarkan)[^<]*)$/, '$1</span><span class="skd-ql-ask">$2</span>') + "</span>";
+      });
+      out = out.replace(/<\/span><\/span>/g, "</span>");
+    } else if (hasCPar) {
+      out = out.replace(/([:.\s>])([1-6]\))\s+(?=[A-Z(])/g, function (_, pre, num) {
+        return (pre === ":" || pre === "." ? pre : "") + '<span class="skd-ql-item"><b>' + num + '</b> ';
+      });
+      out = out.replace(/(<span class="skd-ql-item">[\s\S]*?)(?=<span class="skd-ql-item">|$)/g, function (seg) {
+        return seg.replace(/(\.)\s+((?:Siapakah|Manakah|Berapakah|Apakah|Pernyataan|Strategi|Urutan|Kombinasi|Kesimpulan|Simpulan|Berdasarkan)[^<]*)$/, '$1</span><span class="skd-ql-ask">$2</span>') + "</span>";
       });
       out = out.replace(/<\/span><\/span>/g, "</span>");
     } else if (hasPQ) {
