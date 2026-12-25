@@ -24,7 +24,8 @@
   var FRAC_RE = /\(([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\s*\/\s*([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\)|(?<![0-9A-Za-z\/.,])([1-9][0-9]?|[xyzabcnpqr])\s*\/\s*([1-9][0-9]?|[xyzabcnpqr])(?![0-9A-Za-z\/.,])/g;
 
   function isSafeFrac(num, den, fullStr, offset) {
-    // Jangan ubah jika angka 4 digit (tahun/UU) atau 0
+    // Jangan ubah 24/7, angka >= 100 (tahun/UU/skor), atau 0
+    if (num === "24" && den === "7") return false;
     if (/^\d+$/.test(den) && (+den >= 100 || +den === 0)) return false;
     if (/^\d+$/.test(num) && (+num >= 100 || +num === 0)) return false;
     // Jangan ubah rasio huruf tunggal yang bukan konteks matematika (mis. "A/B", "D/E", "B/C")
@@ -88,11 +89,23 @@
   }
 
   var SEL = "#lesson .qt, #lesson .ot, #lesson .pk-detail, #lesson .coret .ln, #ar .qt, #ar .ot, #ar .rev, #ar .ar-q, .tl-q, .tl-o, .tl-exp, #f5fb";
+  var TIU_IDS = { verbal: 1, numerik: 1, figural: 1, silo: 1, induktif: 1, analitis: 1, hitung: 1, deret: 1, banding: 1, cerita: 1, ctabel: 1, figserial: 1, figanalogi: 1, figmatriks: 1 };
   var raf = 0;
+  function isTiuLesson() {
+    var les = document.getElementById("lesson");
+    if (!les || les.hidden) return false;
+    var id = (window.__les && window.__les.id) || "";
+    if (TIU_IDS[id]) return true;
+    var h = (les.querySelector("h2,h1") && les.querySelector("h2,h1").textContent || "");
+    return /Verbal|Numerik|Figural|Berhitung|Deret|Perbandingan|Soal Cerita|Silogisme|Induktif|Analitis/i.test(h);
+  }
   function scan() {
     raf = 0;
     injectStyle();
     document.querySelectorAll(SEL).forEach(formatNode);
+    if (isTiuLesson()) {
+      document.querySelectorAll("#lesson p, #lesson li, #lesson td, #lesson .kv span, #lesson .memo, #lesson .ex, #lesson .coret").forEach(formatNode);
+    }
   }
   function schedule() {
     if (!raf) raf = requestAnimationFrame(scan);
