@@ -123,7 +123,13 @@
       "html[data-theme='dark'] .skd-feyn-ta{background:#18202c;border-color:rgba(255,255,255,.14)}" +
       ".skd-feyn-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}" +
       ".skd-feyn-st{font-size:12px;opacity:.75}" +
-      "@media print{.skd-ls-wrap,.skd-mid,.skd-feyn{display:none!important}.skd-ls-hide{display:block!important}}";
+      ".skd-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 12px;border-radius:13px;background:linear-gradient(90deg,rgba(16,44,82,.05),rgba(15,118,110,.06));border:1px solid rgba(16,44,82,.1);font-size:12px}" +
+      "html[data-theme='dark'] .skd-flow{background:linear-gradient(90deg,rgba(56,189,248,.08),rgba(45,212,191,.07));border-color:rgba(255,255,255,.1)}" +
+      ".skd-fl-step{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1px solid rgba(16,44,82,.16);background:var(--card,#fff);color:inherit;font-size:11.8px;font-weight:700;cursor:pointer;transition:all .15s}" +
+      "html[data-theme='dark'] .skd-fl-step{background:#18202c;border-color:rgba(255,255,255,.14)}" +
+      ".skd-fl-step.done{background:#15803d;border-color:#15803d;color:#fff}" +
+      ".skd-fl-arr{opacity:.45;font-weight:800;font-size:11px}" +
+      "@media print{.skd-ls-wrap,.skd-mid,.skd-feyn,.skd-flow{display:none!important}.skd-ls-hide{display:block!important}}";
     document.head.appendChild(s);
   }
 
@@ -168,23 +174,13 @@
     return { core: isCore, trap: isTrap };
   }
 
-  function mountLearningScience() {
-    var les = document.getElementById("lesson");
-    if (!les || les.hidden) return;
-    var firstMc = les.querySelector("details.mc");
-    if (!firstMc) return;
-    var mat = firstMc.parentElement;
-    if (!mat || mat.querySelector(".skd-ls-wrap")) return;
-
-    var cardNodes = Array.from(mat.querySelectorAll(":scope > details.mc"));
-    if (cardNodes.length < 3) return;
-
+  function mountIntoContainer(les, mat, cardNodes) {
+    if (!mat || mat.querySelector(":scope > .skd-ls-wrap") || cardNodes.length < 3) return;
     injectStyle();
 
     var coreN = 0, trapN = 0;
     cardNodes.forEach(function (el, idx) {
       var c = classifyCard(el, idx);
-      // Batasi Inti 3 Menit maks 6 kartu paling penting agar benar-benar ringkas
       var keepCore = c.core && coreN < 6;
       el.dataset.lsCore = keepCore ? "1" : "0";
       el.dataset.lsTrap = c.trap ? "1" : "0";
@@ -194,6 +190,38 @@
 
     var wrap = document.createElement("div");
     wrap.className = "skd-ls-wrap";
+
+    /* 0. Alur Belajar 4 Langkah Berbasis Riset (Stepper Interaktif) */
+    var flow = document.createElement("div");
+    flow.className = "skd-flow";
+    flow.setAttribute("aria-label", "Alur belajar efektif");
+    var hasLabTab = !!les.querySelector(".tabs2 button[data-skd-labtab]");
+    flow.innerHTML =
+      '<button type="button" class="skd-fl-step" data-fl="pre">1. Pre-Test 15d</button>' +
+      '<span class="skd-fl-arr">→</span>' +
+      '<button type="button" class="skd-fl-step" data-fl="baca">2. Baca &amp; Cek Fokus</button>' +
+      (hasLabTab ? '<span class="skd-fl-arr">→</span><button type="button" class="skd-fl-step" data-fl="lab">3. Lab Interaktif</button>' : '') +
+      '<span class="skd-fl-arr">→</span>' +
+      '<button type="button" class="skd-fl-step" data-fl="feyn">' + (hasLabTab ? '4' : '3') + '. Uji Feynman &amp; Latihan</button>';
+    flow.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest(".skd-fl-step");
+      if (!b) return;
+      var k = b.dataset.fl;
+      if (k === "pre") {
+        var p = wrap.querySelector(".skd-pre");
+        if (p) { p.open = true; p.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      } else if (k === "baca") {
+        var c0 = cardNodes[0];
+        if (c0) { c0.open = true; c0.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      } else if (k === "lab") {
+        var lb = les.querySelector(".tabs2 button[data-skd-labtab]");
+        if (lb) lb.click();
+      } else if (k === "feyn") {
+        var fy = mat.querySelector(".skd-feyn");
+        if (fy) fy.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+    wrap.appendChild(flow);
 
     /* A. Filter 3 Tahap Belajar — HANYA tampil jika bab panjang (>= 7 kartu) & punya pembeda nyata (tidak pernah 0!) */
     var showCore = coreN > 0 && coreN < cardNodes.length;
@@ -247,6 +275,8 @@
           btn.addEventListener("click", function () {
             if (pre.dataset.done === "1") return;
             pre.dataset.done = "1";
+            var fPre = flow.querySelector('[data-fl="pre"]');
+            if (fPre) fPre.classList.add("done");
             var pick = parseInt(btn.dataset.j, 10);
             var ok = pick === item.a;
             pre.querySelectorAll(".skd-pre-opt").forEach(function (o, j) {
@@ -281,7 +311,7 @@
     mat.insertBefore(wrap, mat.firstChild);
 
     /* C. Interpolated Micro-Check di Tengah Bacaan (Szpunar et al., PNAS 2013) */
-    if (pool.length >= 2 && cardNodes.length >= 4 && !mat.querySelector(".skd-mid")) {
+    if (pool.length >= 2 && cardNodes.length >= 3 && !mat.querySelector(":scope > .skd-mid")) {
       var midItem = pool[(Math.floor(Math.random() * pool.length) + 1) % pool.length];
       var L2 = ["A", "B", "C", "D", "E"];
       var mid = document.createElement("div");
@@ -299,6 +329,8 @@
         btn.addEventListener("click", function () {
           if (mid.dataset.done === "1") return;
           mid.dataset.done = "1";
+          var fBaca = flow.querySelector('[data-fl="baca"]');
+          if (fBaca) fBaca.classList.add("done");
           var pk = parseInt(btn.dataset.j, 10);
           var ok = pk === midItem.a;
           mid.querySelectorAll(".skd-pre-opt").forEach(function (o, j) {
@@ -313,12 +345,12 @@
             : '<b>⚡ Bagus dicek sekarang!</b> Kunci: ' + L2[midItem.a] + '. ' + (midItem.e || ''));
         });
       });
-      var anchor = cardNodes[Math.min(2, cardNodes.length - 1)];
+      var anchor = cardNodes[Math.min(1, cardNodes.length - 1)];
       if (anchor && anchor.parentNode === mat) anchor.insertAdjacentElement("afterend", mid);
     }
 
     /* D. Uji Feynman — Self-Explanation 1 Kalimat di Akhir Bab (Chi et al.; Fiorella & Mayer) */
-    if (!mat.querySelector(".skd-feyn")) {
+    if (!mat.querySelector(":scope > .skd-feyn")) {
       var lid = (window.__les && window.__les.id) || "umum";
       var fKey = "skd-feyn-" + lid;
       var savedF = "";
@@ -332,14 +364,35 @@
         '<div class="skd-feyn-row"><span class="skd-feyn-st">' + (savedF ? '✓ Catatan Feynman tersimpan di HP ini' : 'Otomatis tersimpan saat lu mengetik') + '</span></div>';
       var ta = feyn.querySelector(".skd-feyn-ta");
       ta.value = savedF;
+      if (savedF.trim()) {
+        var fFeyn = flow.querySelector('[data-fl="feyn"]');
+        if (fFeyn) fFeyn.classList.add("done");
+      }
       ta.addEventListener("input", function () {
         try { localStorage.setItem(fKey, ta.value); } catch (e) {}
         var st = feyn.querySelector(".skd-feyn-st");
+        var fFeyn2 = flow.querySelector('[data-fl="feyn"]');
+        if (fFeyn2) fFeyn2.classList.toggle("done", ta.value.trim().length > 5);
         if (st) st.textContent = ta.value.trim() ? "✓ Tersimpan (" + ta.value.trim().length + " karakter)" : "Otomatis tersimpan saat lu mengetik";
       });
       mat.appendChild(feyn);
     }
     if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 50);
+  }
+
+  function mountLearningScience() {
+    var les = document.getElementById("lesson");
+    if (!les || les.hidden) return;
+    // Cari semua grup kontainer details.mc (mendukung bab langsung MAUPUN sub-bab di pilar/verbal/numerik/figural)
+    var seenParents = [];
+    les.querySelectorAll("details.mc").forEach(function (mc) {
+      var p = mc.parentElement;
+      if (p && seenParents.indexOf(p) === -1) seenParents.push(p);
+    });
+    seenParents.forEach(function (mat) {
+      var nodes = Array.from(mat.querySelectorAll(":scope > details.mc"));
+      mountIntoContainer(les, mat, nodes);
+    });
   }
 
   dedupAndOrganizeMateri();
@@ -351,7 +404,7 @@
 
   window.addEventListener("skd-lesson-change", tick);
   document.addEventListener("click", function (ev) {
-    if (ev.target && ev.target.closest && ev.target.closest("#peta .lcard, #lbCard, #lesson .sub-tabs button, #lesson [data-t='materi']")) {
+    if (ev.target && ev.target.closest && ev.target.closest("#peta .lcard, #lbCard, #lesson .sub-tabs button, #lesson [data-t='materi'], #lesson .subm > summary")) {
       tick();
     }
   }, true);
