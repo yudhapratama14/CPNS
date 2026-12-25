@@ -110,7 +110,20 @@
       "html[data-theme='dark'] .skd-pre-fb{background:rgba(255,255,255,.06)}" +
       ".skd-pre-nx{margin-top:8px;padding:6px 11px;border-radius:9px;border:1px solid rgba(15,118,110,.35);background:transparent;color:#0f766e;font-size:12px;font-weight:700;cursor:pointer}" +
       "html[data-theme='dark'] .skd-pre-nx{color:#5eead4;border-color:rgba(94,234,212,.35)}" +
-      "@media print{.skd-ls-wrap{display:none!important}.skd-ls-hide{display:block!important}}";
+      ".skd-mid{margin:14px 0;border-radius:14px;border:1.5px dashed rgba(37,99,235,.32);background:rgba(37,99,235,.04);padding:12px 14px}" +
+      "html[data-theme='dark'] .skd-mid{background:rgba(96,165,250,.07);border-color:rgba(96,165,250,.28)}" +
+      ".skd-mid-h{font-size:12.5px;font-weight:800;color:#1d4ed8;letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}" +
+      "html[data-theme='dark'] .skd-mid-h{color:#93c5fd}" +
+      ".skd-feyn{margin:16px 0 10px;border-radius:15px;border:1.5px solid rgba(217,119,6,.26);background:rgba(245,158,11,.06);padding:14px 15px}" +
+      "html[data-theme='dark'] .skd-feyn{background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.24)}" +
+      ".skd-feyn-h{margin:0 0 4px;font-size:14px;font-weight:800;color:#b45309}" +
+      "html[data-theme='dark'] .skd-feyn-h{color:#fcd34d}" +
+      ".skd-feyn-sub{margin:0 0 8px;font-size:12.5px;opacity:.82;line-height:1.45}" +
+      ".skd-feyn-ta{width:100%;box-sizing:border-box;min-height:66px;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(16,44,82,.18);background:var(--card,#fff);color:inherit;font:500 13.5px/1.5 inherit;resize:vertical}" +
+      "html[data-theme='dark'] .skd-feyn-ta{background:#18202c;border-color:rgba(255,255,255,.14)}" +
+      ".skd-feyn-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}" +
+      ".skd-feyn-st{font-size:12px;opacity:.75}" +
+      "@media print{.skd-ls-wrap,.skd-mid,.skd-feyn{display:none!important}.skd-ls-hide{display:block!important}}";
     document.head.appendChild(s);
   }
 
@@ -255,6 +268,67 @@
     }
 
     mat.insertBefore(wrap, mat.firstChild);
+
+    /* C. Interpolated Micro-Check di Tengah Bacaan (Szpunar et al., PNAS 2013) */
+    if (pool.length >= 2 && cardNodes.length >= 7 && !mat.querySelector(".skd-mid")) {
+      var midItem = pool[(Math.floor(Math.random() * pool.length) + 1) % pool.length];
+      var L2 = ["A", "B", "C", "D", "E"];
+      var mid = document.createElement("div");
+      mid.className = "skd-mid";
+      mid.innerHTML =
+        '<div class="skd-mid-h">🧠 Cek Fokus Tengah Bab (10 Detik · Anti-Melamun)</div>' +
+        '<div class="skd-pre-q" style="margin-top:4px">' + midItem.q + '</div>' +
+        '<div class="skd-pre-opts">' +
+        midItem.o.map(function (opt, j) {
+          return '<button type="button" class="skd-pre-opt" data-j="' + j + '"><b>' + L2[j] + '.</b> <span>' + opt + '</span></button>';
+        }).join("") +
+        '</div>' +
+        '<div class="skd-pre-fb" hidden></div>';
+      mid.querySelectorAll(".skd-pre-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (mid.dataset.done === "1") return;
+          mid.dataset.done = "1";
+          var pk = parseInt(btn.dataset.j, 10);
+          var ok = pk === midItem.a;
+          mid.querySelectorAll(".skd-pre-opt").forEach(function (o, j) {
+            o.disabled = true;
+            if (j === midItem.a) o.classList.add("ok");
+            else if (j === pk) o.classList.add("no");
+          });
+          var fb = mid.querySelector(".skd-pre-fb");
+          fb.hidden = false;
+          fb.innerHTML = (ok
+            ? '<b>✓ Fokus terjaga!</b> Pemahaman lu on-track — lanjut baca sisanya.'
+            : '<b>⚡ Bagus dicek sekarang!</b> Kunci: ' + L2[midItem.a] + '. ' + (midItem.e || ''));
+        });
+      });
+      var anchor = cardNodes[Math.min(3, cardNodes.length - 1)];
+      if (anchor && anchor.parentNode === mat) anchor.insertAdjacentElement("afterend", mid);
+    }
+
+    /* D. Uji Feynman — Self-Explanation 1 Kalimat di Akhir Bab (Chi et al.; Fiorella & Mayer) */
+    if (!mat.querySelector(".skd-feyn")) {
+      var lid = (window.__les && window.__les.id) || "umum";
+      var fKey = "skd-feyn-" + lid;
+      var savedF = "";
+      try { savedF = localStorage.getItem(fKey) || ""; } catch (e) {}
+      var feyn = document.createElement("div");
+      feyn.className = "skd-feyn";
+      feyn.innerHTML =
+        '<h4 class="skd-feyn-h">✍️ Uji Feynman (Teknik Retensi #1 — 30 Detik)</h4>' +
+        '<p class="skd-feyn-sub">Tulis inti bab ini dalam <b>1–2 kalimat versi bahasa lu sendiri</b> seolah lagi ngajarin teman. Kalau lu bisa jelasin sederhana, berarti udah 100% nempel!</p>' +
+        '<textarea class="skd-feyn-ta" maxlength="400" placeholder="Contoh: Inti bab ini adalah... Jebakan paling sering adalah..."></textarea>' +
+        '<div class="skd-feyn-row"><span class="skd-feyn-st">' + (savedF ? '✓ Catatan Feynman tersimpan di HP ini' : 'Otomatis tersimpan saat lu mengetik') + '</span></div>';
+      var ta = feyn.querySelector(".skd-feyn-ta");
+      ta.value = savedF;
+      ta.addEventListener("input", function () {
+        try { localStorage.setItem(fKey, ta.value); } catch (e) {}
+        var st = feyn.querySelector(".skd-feyn-st");
+        if (st) st.textContent = ta.value.trim() ? "✓ Tersimpan (" + ta.value.trim().length + " karakter)" : "Otomatis tersimpan saat lu mengetik";
+      });
+      mat.appendChild(feyn);
+    }
+    if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 50);
   }
 
   dedupAndOrganizeMateri();
