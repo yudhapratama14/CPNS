@@ -779,11 +779,11 @@ html[data-theme="sepia"] .pt-w-auto {
   margin-top: 3px;
 }
 
-/* ---- v227: Cegah teks opsi Tryout bertabrakan dengan lingkaran radio di kanan ---- */
-#ar .opt, #ar .ar-opt, #view-tryout .opt {
+/* ---- v227/v228: Cegah teks opsi Tryout bertabrakan dengan lingkaran radio di kanan ---- */
+#ar .opt, #ar .ar-opt, #ar .ar-o, #view-tryout .opt, #view-tryout .ar-o {
   padding-right: 48px !important;
 }
-#ar .opt .ot, #ar .ar-opt .ot {
+#ar .opt .ot, #ar .ar-opt .ot, #ar .ar-o .ar-t {
   min-width: 0;
   word-break: break-word;
 }

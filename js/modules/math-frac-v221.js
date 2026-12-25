@@ -25,9 +25,19 @@
   }
 
   var SKIP_BEFORE = /(?:uu|pp|perpres|permen|permenpan|kepmen|tap|no\.?|nomor|tahun|tgl|tanggal|benar|salah|skor|aspek|tahap|rekor|poin|latihan|baca|paket|soal|urutan|halaman|hal\.?|bab|sila|pasal)\s*$/i;
-  var FRAC_RE = /\(([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\s*\/\s*([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\)|(?<![0-9A-Za-z\/.,])([1-9][0-9]?|[xyzabcnpqr])\s*\/\s*([1-9][0-9]?|[xyzabcnpqr])(?![0-9A-Za-z\/.,])/g;
+  var FRAC_RE = /\(([^()]{2,42})\)\s*\/\s*\(([^()]{2,42})\)|\(([^()]{2,42})\)\s*\/\s*([0-9a-zA-Z²³.,]+)|([0-9a-zA-Z²³.,]+)\s*\/\s*\(([^()]{2,42})\)|\(([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\s*\/\s*([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\)|(?<![0-9A-Za-z\/.,])([1-9][0-9]?|[xyzabcnpqr])\s*\/\s*([1-9][0-9]?|[xyzabcnpqr])(?![0-9A-Za-z\/.,])/g;
 
-  function isSafeFrac(num, den, fullStr, offset) {
+  function isMathExpr(s) {
+    return /^[0-9a-zA-Z²³√.,+\-−×·\s]+$/.test(s) && /[0-9xyzabcnpqr²³√]/.test(s);
+  }
+
+  function isSafeFrac(num, den, fullStr, offset, isExpr) {
+    // Jika ekspresi matematika berkurung (mis. (2028² - 2012²) / 1010), pastikan memang ekspresi math
+    if (isExpr) {
+      if (!isMathExpr(num) || !isMathExpr(den)) return false;
+      if (/[a-zA-Z]{4,}/.test(num) || /[a-zA-Z]{4,}/.test(den)) return false; // cegah kalimat biasa "(X / IG)"
+      return true;
+    }
     // Jangan ubah 24/7, angka >= 100 (tahun/UU/skor), atau 0
     if (num === "24" && den === "7") return false;
     if (/^\d+$/.test(den) && (+den >= 100 || +den === 0)) return false;
@@ -72,9 +82,10 @@
       var last = 0;
       var m;
       while ((m = FRAC_RE.exec(txt)) !== null) {
-        var num = m[1] || m[3];
-        var den = m[2] || m[4];
-        if (!isSafeFrac(num, den, txt, m.index)) continue;
+        var isExpr = !!(m[1] || m[3] || m[5]);
+        var num = (m[1] || m[3] || m[5] || m[7] || m[9] || "").trim();
+        var den = (m[2] || m[4] || m[6] || m[8] || m[10] || "").trim();
+        if (!num || !den || !isSafeFrac(num, den, txt, m.index, isExpr)) continue;
         if (!frag) frag = document.createDocumentFragment();
         if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
         var sp = document.createElement("span");
@@ -92,7 +103,7 @@
     root._skdFracDone = true;
   }
 
-  var SEL = "#lesson .qt, #lesson .ot, #lesson .pk-detail, #lesson .coret .ln, #ar .qt, #ar .ot, #ar .rev, #ar .ar-q, .tl-q, .tl-o, .tl-exp, #f5fb";
+  var SEL = "#lesson .qt, #lesson .ot, #lesson .pk-detail, #lesson .coret .ln, #ar .qt, #ar .ot, #ar .ar-t, #ar .rev, #ar .ar-q, .tl-q, .tl-o, .tl-exp, #f5fb";
   var TIU_IDS = { verbal: 1, numerik: 1, figural: 1, silo: 1, induktif: 1, analitis: 1, hitung: 1, deret: 1, banding: 1, cerita: 1, ctabel: 1, figserial: 1, figanalogi: 1, figmatriks: 1 };
   var raf = 0;
   function isTiuLesson() {
