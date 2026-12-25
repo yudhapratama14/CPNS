@@ -66,42 +66,100 @@
         '</div>';
     }
 
+    var mkTbl = function (head, rows) {
+      var th = head.map(function (h) {
+        return '<th style="border:1px solid #cbd5e1;padding:6px 8px;background:#fce7e7;color:#0f172a;text-align:center;font-weight:700">' + h + '</th>';
+      }).join("");
+      var tr = rows.map(function (r) {
+        return '<tr>' + r.map(function (c, i) {
+          return '<td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:center;' + (i === 0 ? 'font-weight:600' : '') + '">' + c + '</td>';
+        }).join("") + '</tr>';
+      }).join("");
+      return '<div style="overflow-x:auto;margin:8px 0"><table style="width:100%;border-collapse:collapse;font-size:.92em;background:#fff;color:#0f172a"><thead><tr>' + th + '</tr></thead><tbody>' + tr + '</tbody></table></div>';
+    };
+
     if (typeof QZ !== "undefined") {
       if (!Array.isArray(QZ.cerita)) QZ.cerita = [];
       var mkQ = function (q, o, a, e) { return { q: q, o: o, a: a, e: e, _v198: 1 }; };
       var NEW_CER = [
         mkQ(
-          "Data biaya percetakan untuk tiga pesanan: Pesanan P (Cetak Rp30.000, Jilid Rp10.000), Pesanan Q (Cetak Rp45.000, Jilid Rp15.000), Pesanan R (Cetak Rp50.000, Jilid Rp20.000). Perbandingan total biaya pesanan P terhadap total biaya pesanan Q adalah...",
+          "Perhatikan data biaya percetakan untuk tiga pesanan berikut." +
+            mkTbl(["Pesanan", "Biaya Cetak", "Biaya Jilid"], [
+              ["Pesanan P", "Rp30.000", "Rp10.000"],
+              ["Pesanan Q", "Rp45.000", "Rp15.000"],
+              ["Pesanan R", "Rp50.000", "Rp20.000"]
+            ]) +
+            "Perbandingan total biaya pesanan P terhadap total biaya pesanan Q adalah...",
           ["2 : 3", "3 : 4", "3 : 5", "4 : 5", "5 : 6"],
           0,
           "Kunci A. Coret ribuan (000): Total P = 30 + 10 = 40; Total Q = 45 + 15 = 60. Maka P : Q = 40 : 60 = 2 : 3."
         ),
         mkQ(
-          "Jumlah paket yang dikirim lima agen pada bulan April → Mei adalah: Agen P (80 → 90), Agen Q (40 → 50), Agen R (60 → 66), Agen S (100 → 110), Agen T (50 → 55). Agen yang mencatat persentase kenaikan tertinggi dari April ke Mei adalah...",
+          "Perhatikan jumlah paket yang dikirim lima agen pada bulan April dan Mei berikut." +
+            mkTbl(["Agen", "April", "Mei"], [
+              ["Agen P", "80", "90"],
+              ["Agen Q", "40", "50"],
+              ["Agen R", "60", "66"],
+              ["Agen S", "100", "110"],
+              ["Agen T", "50", "55"]
+            ]) +
+            "Agen yang mencatat persentase kenaikan tertinggi dari April ke Mei adalah...",
           ["Agen P", "Agen Q", "Agen R", "Agen S", "Agen T"],
           1,
           "Kunci B. Bandingkan Δ/Awal tanpa ×100%: P = 10/80 (12,5%), Q = 10/40 = 1/4 (25% TERTINGGI!), R = 6/60 (10%), S = 10/100 (10%), T = 5/50 (10%)."
         ),
         mkQ(
-          "Panitia menyewa 1 ruang untuk rapat 50 orang selama 4 jam (sewa dihitung per jam, kebersihan 1×; jika kapasitas kurang boleh tambah kursi Rp2.500/kursi maks 10 kursi). Data 5 ruang: Anggrek (50 org, 25rb/jam, bersih 10rb), Bakung (38 org, 15rb/jam, bersih 10rb), Cempaka (60 org, 25rb/jam, bersih 20rb), Dahlia (50 org, 20rb/jam, bersih 20rb), Edelweis (45 org, 20rb/jam, bersih 10rb). Ruang yang memenuhi syarat dengan total biaya terendah adalah...",
+          "Panitia menyewa 1 ruang untuk rapat 50 orang selama 4 jam (sewa dihitung per jam, kebersihan 1×; jika kapasitas kurang boleh tambah kursi Rp2.500/kursi maks 10 kursi)." +
+            mkTbl(["Ruang", "Kapasitas", "Sewa / Jam", "Kebersihan"], [
+              ["Anggrek", "50 org", "Rp25.000", "Rp10.000"],
+              ["Bakung", "38 org", "Rp15.000", "Rp10.000"],
+              ["Cempaka", "60 org", "Rp25.000", "Rp20.000"],
+              ["Dahlia", "50 org", "Rp20.000", "Rp20.000"],
+              ["Edelweis", "45 org", "Rp20.000", "Rp10.000"]
+            ]) +
+            "Ruang yang memenuhi syarat dengan total biaya terendah adalah...",
           ["Anggrek", "Bakung", "Cempaka", "Dahlia", "Edelweis"],
           3,
           "Kunci D. Bakung gugur (38 + 10 = 48 < 50 orang!). Hitung sisanya: Anggrek = 4×25rb+10rb = 110rb; Cempaka = 4×25rb+20rb = 120rb; Dahlia = 4×20rb+20rb = 100rb (TERMURAH!); Edelweis = 4×20rb+10rb+(5×2,5rb) = 102,5rb."
         ),
         mkQ(
-          "Evaluasi 5 tim produksi (Waktu Kerja, Total Produksi, % Cacat): Tim A (5 jam, 500, 10%), Tim B (4 jam, 400, 5%), Tim C (6 jam, 600, 20%), Tim D (4 jam, 500, 20%), Tim E (8 jam, 800, 10%). Produktivitas dihitung dari jumlah produk layak jual (tidak cacat) per jam. Tim dengan produktivitas tertinggi adalah...",
+          "Perhatikan evaluasi 5 tim produksi berikut." +
+            mkTbl(["Tim", "Waktu Kerja", "Total Produksi", "% Cacat"], [
+              ["Tim A", "5 jam", "500", "10%"],
+              ["Tim B", "4 jam", "400", "5%"],
+              ["Tim C", "6 jam", "600", "20%"],
+              ["Tim D", "4 jam", "500", "20%"],
+              ["Tim E", "8 jam", "800", "10%"]
+            ]) +
+            "Produktivitas dihitung dari jumlah produk layak jual (tidak cacat) per jam. Tim dengan produktivitas tertinggi adalah...",
           ["Tim A", "Tim B", "Tim C", "Tim D", "Tim E"],
           3,
           "Kunci D. Pakai (Total ÷ Jam) × %Layak: A = 100×90% = 90; B = 100×95% = 95; C = 100×80% = 80; D = (500/4)×80% = 125×0,8 = 100 (TERTINGGI!); E = 100×90% = 90."
         ),
         mkQ(
-          "Data evaluasi 5 tim manufaktur (Waktu Kerja, Total Produksi, % Cacat): Tim A (8 jam, 800, 5%), Tim B (7,5 jam, 750, 4%), Tim C (6 jam, 630, 10%), Tim D (8 jam, 850, 8%), Tim E (6 jam, 600, 2%). Tim dengan rata-rata produk layak jual per jam tertinggi adalah...",
+          "Perhatikan data evaluasi 5 tim manufaktur berikut." +
+            mkTbl(["Tim", "Waktu Kerja", "Total Produksi", "% Cacat"], [
+              ["Tim A", "8 jam", "800", "5%"],
+              ["Tim B", "7,5 jam", "750", "4%"],
+              ["Tim C", "6 jam", "630", "10%"],
+              ["Tim D", "8 jam", "850", "8%"],
+              ["Tim E", "6 jam", "600", "2%"]
+            ]) +
+            "Tim dengan rata-rata produk layak jual per jam tertinggi adalah...",
           ["Tim A", "Tim B", "Tim C", "Tim D", "Tim E"],
           4,
           "Kunci E. Hitung (Total ÷ Jam) × %Layak: A = 100×95% = 95; B = 100×96% = 96; C = 105×90% = 94,5; D = 106,25×92% = 97,75; E = 100×98% = 98 (TERTINGGI!)."
         ),
         mkQ(
-          "Data 5 program pelatihan (Peserta, % Selesai, Nilai Sebelum → Sesudah): Program P (100, 90%, 70→80), Program Q (120, 80%, 72→84), Program R (90, 100%, 75→85), Program S (100, 80%, 68→81), Program T (125, 80%, 74→85). Efektivitas dihitung dari total peningkatan nilai seluruh peserta yang menyelesaikan pelatihan. Program dengan dampak terbesar adalah...",
+          "Perhatikan data 5 program pelatihan berikut." +
+            mkTbl(["Program", "Peserta", "% Selesai", "Nilai Sebelum → Sesudah"], [
+              ["Program P", "100", "90%", "70 → 80"],
+              ["Program Q", "120", "80%", "72 → 84"],
+              ["Program R", "90", "100%", "75 → 85"],
+              ["Program S", "100", "80%", "68 → 81"],
+              ["Program T", "125", "80%", "74 → 85"]
+            ]) +
+            "Efektivitas dihitung dari total peningkatan nilai seluruh peserta yang menyelesaikan pelatihan. Program dengan dampak terbesar adalah...",
           ["Program P", "Program Q", "Program R", "Program S", "Program T"],
           1,
           "Kunci B. Pakai Peserta × %Selesai × ΔNilai: P = 90×10 = 900; Q = 96×12 = 1.152 (TERBESAR!); R = 90×10 = 900; S = 80×13 = 1.040; T = 100×11 = 1.100."
@@ -149,31 +207,41 @@
       var mkD = function (q, o, a, e) { return { q: q, o: o, a: a, e: e, _v199: 1 }; };
       var NEW_DER = [
         mkD(
-          "Perhatikan tabel barisan bilangan berikut: Suku ke-1 = 15, Suku ke-2 = 30, Suku ke-3 = 60, Suku ke-4 = 120. Jika pola tersebut berlanjut, nilai suku ke-7 adalah...",
+          "Perhatikan tabel barisan bilangan berikut." +
+            mkTbl(["Suku ke-", "1", "2", "3", "4"], [["Nilai", "15", "30", "60", "120"]]) +
+            "Jika pola tersebut berlanjut, nilai suku ke-7 adalah...",
           ["240", "360", "480", "720", "960"],
           4,
           "Kunci E. Deret geometri dengan rasio ×2: U5 = 240, U6 = 480, U7 = 960."
         ),
         mkD(
-          "Diberikan tabel barisan bilangan berpola tetap: Suku ke-4 = 12, Suku ke-5 = 24, Suku ke-6 = 38, Suku ke-7 = 54. Jika pola berlanjut, nilai suku ke-11 adalah...",
+          "Diberikan tabel barisan bilangan berpola tetap berikut." +
+            mkTbl(["Suku ke-", "4", "5", "6", "7"], [["Nilai", "12", "24", "38", "54"]]) +
+            "Jika pola berlanjut, nilai suku ke-11 adalah...",
           ["118", "126", "138", "142", "152"],
           2,
           "Kunci C. Selisih bertingkat naik +2 tiap langkah: +12, +14, +16 → lanjut +18 (U8=72), +20 (U9=92), +22 (U10=114), +24 (U11=138)."
         ),
         mkD(
-          "Perhatikan tabel urutan bilangan berikut: Urutan ke-1 = 3, Urutan ke-7 = 15, Urutan ke-30 = 61. Jika pola berlanjut, nilai suku ke-15 adalah...",
+          "Perhatikan tabel urutan bilangan berikut." +
+            mkTbl(["Urutan ke-", "1", "7", "30"], [["Nilai", "3", "15", "61"]]) +
+            "Jika pola berlanjut, nilai suku ke-15 adalah...",
           ["23", "29", "30", "31", "46"],
           3,
           "Kunci D. Hitung b = ΔNilai ÷ ΔUrutan = (15−3)÷(7−1) = 12÷6 = 2 (cek: 46÷23 = 2). Rumus instan Un = 2n + 1 → U15 = 2(15) + 1 = 31."
         ),
         mkD(
-          "Perhatikan tabel barisan berikut: Suku ke-3 = 84, Suku ke-6 = 108, Suku ke-10 = 140. Jika pola tersebut berlanjut, nilai suku ke-18 adalah...",
+          "Perhatikan tabel barisan berikut." +
+            mkTbl(["Suku ke-", "3", "6", "10"], [["Nilai", "84", "108", "140"]]) +
+            "Jika pola tersebut berlanjut, nilai suku ke-18 adalah...",
           ["172", "188", "196", "204", "212"],
           3,
           "Kunci D. Hitung b = (108−84)÷(6−3) = 24÷3 = 8 (cek: 32÷4 = 8). Dari U3: 3×8 = 24 → tambah 60 jadi 84, maka Un = 8n + 60 → U18 = 8(18) + 60 = 144 + 60 = 204."
         ),
         mkD(
-          "Perhatikan tabel barisan berikut: Suku ke-2 = 10, Suku ke-5 = 19, Suku ke-9 = 31, Suku ke-14 = 46, Suku ke-20 = 64, Suku ke-27 = 85, Suku ke-35 = 109. Jika pola berlanjut, nilai suku ke-44 adalah...",
+          "Perhatikan tabel barisan berikut." +
+            mkTbl(["Suku ke-", "2", "5", "9", "14", "20", "27", "35"], [["Nilai", "10", "19", "31", "46", "64", "85", "109"]]) +
+            "Jika pola berlanjut, nilai suku ke-44 adalah...",
           ["132", "134", "136", "138", "140"],
           2,
           "Kunci C. Hitung b = (19−10)÷(5−2) = 9÷3 = 3 (tetap di semua baris). Dari U2: 2×3 = 6 → tambah 4 jadi 10, maka Un = 3n + 4 → U44 = 3(44) + 4 = 132 + 4 = 136."
