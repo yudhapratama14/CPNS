@@ -586,3 +586,118 @@ html[data-theme=dark] #skdStayBox p { color: #CBD5E1; }
   font-weight: 600;
   cursor: pointer;
 }
+
+/* ==========================================================================
+   Arena Tryout — Desktop Flagship Layout Upgrade (v243)
+   Balanced 2-column grid on Step 1 (Name Gate) + full-width banners on Step 2
+   ========================================================================== */
+@media (min-width: 900px) {
+  html body #ar.ar-home:has(> .ar-gate) {
+    max-width: 1020px !important;
+    margin-inline: auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr) !important;
+    gap: 18px 24px !important;
+    align-items: start !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > :is(.ar-kick, h1, .ar-lead) {
+    grid-column: 1 / -1 !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > h1 {
+    margin: 2px 0 4px !important;
+    font-size: 38px !important;
+    letter-spacing: -0.025em;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-lead {
+    margin: 0 0 8px !important;
+    font-size: 15.5px !important;
+    color: var(--ink-soft, #5B6472);
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-gate {
+    grid-column: 1 !important;
+    grid-row: 4 / span 3 !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 26px 28px !important;
+    border-radius: 22px !important;
+    border: 1.5px solid rgba(16, 44, 82, 0.1) !important;
+    box-shadow: 0 14px 36px -16px rgba(16, 44, 82, 0.14) !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-gate .nm-in {
+    min-height: 50px !important;
+    padding: 12px 16px !important;
+    border-radius: 14px !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-gate .nm-in:focus {
+    border-color: #102C52 !important;
+    box-shadow: 0 0 0 4px rgba(16, 44, 82, 0.1) !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ar-gate #arNmGo {
+    min-height: 48px !important;
+    border-radius: 14px !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 10px 22px -10px rgba(16, 44, 82, 0.45) !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > #skdDuelBanner {
+    grid-column: 2 !important;
+    grid-row: 4 !important;
+    margin: 0 !important;
+    padding: 20px 22px !important;
+    border-radius: 20px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    box-shadow: 0 12px 28px -16px rgba(5, 150, 105, 0.24) !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > #skdDuelBanner > div:last-child {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > #skdDuelBanner button {
+    min-height: 42px !important;
+    padding: 9px 12px !important;
+    border-radius: 12px !important;
+    justify-content: center;
+  }
+  html body #ar.ar-home:has(> .ar-gate) > .ex-rule {
+    grid-column: 2 !important;
+    grid-row: 5 !important;
+    margin: 0 !important;
+    padding: 18px 20px !important;
+    border-radius: 18px !important;
+    border: 1.5px solid rgba(16, 44, 82, 0.09) !important;
+    border-left: 4px solid #F59E0B !important;
+    box-shadow: 0 10px 24px -18px rgba(16, 44, 82, 0.14) !important;
+    line-height: 1.6 !important;
+    font-size: 13.5px !important;
+  }
+  /* Step 2 (Pilih Paket): cegah kolom ke-3 kosong pada banner atas */
+  html body #ar.ar-home:not(:has(> .ar-gate)) > .ex-rule,
+  html body #ar.ar-home:not(:has(> .ar-gate)) > #skdDuelBanner {
+    grid-column: 1 / -1 !important;
+    margin: 0 0 14px !important;
+  }
+}
+html[data-theme=dark] body #ar.ar-home > #skdDuelBanner {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.34) 0%, rgba(15, 23, 42, 0.85) 100%) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+html[data-theme=dark] body #ar.ar-home > #skdDuelBanner b {
+  color: #6EE7B7 !important;
+}
+html[data-theme=dark] body #ar.ar-home > #skdDuelBanner span {
+  color: #A7F3D0 !important;
+}
+html[data-theme=dark] body #ar.ar-home > #skdDuelBanner #skdBnrLink {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #F1F5F9 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+html[data-theme=dark] body #ar.ar-home:has(> .ar-gate) > .ex-rule {
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  border-left-color: #F59E0B !important;
+}
