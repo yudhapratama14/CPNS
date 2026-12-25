@@ -778,3 +778,12 @@ html[data-theme="sepia"] .pt-w-auto {
 .pt-w-auto .ln + .ln {
   margin-top: 3px;
 }
+
+/* ---- v227: Cegah teks opsi Tryout bertabrakan dengan lingkaran radio di kanan ---- */
+#ar .opt, #ar .ar-opt, #view-tryout .opt {
+  padding-right: 48px !important;
+}
+#ar .opt .ot, #ar .ar-opt .ot {
+  min-width: 0;
+  word-break: break-word;
+}

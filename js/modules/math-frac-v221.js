@@ -111,11 +111,20 @@
     // Hanya format jika ada minimal 2 poin berurutan (1. & 2.) atau ((1) & (2))
     var hasDot = /(?:^|[:.\s>])1\.\s+[A-Za-z(]/.test(html) && /\s2\.\s+[A-Za-z(]/.test(html);
     var hasPar = /(?:^|[:.\s>])\(1\)\s+[A-Za-z(]/.test(html) && /\s\(2\)\s+[A-Za-z(]/.test(html);
+    var hasPrem = /(?:^|[\s>])(?:Premis|Pernyataan|Syarat|Fakta)\s*1\s*:/i.test(html) && /(?:Premis|Pernyataan|Syarat|Fakta)\s*2\s*:/i.test(html);
     var hasPQ = /\bP\s*=\s*[^<]{2,40}\s+Q\s*=\s*/.test(html) && !/<table/i.test(html);
-    if (!hasDot && !hasPar && !hasPQ) { el._skdNumDone = true; return; }
+    if (!hasDot && !hasPar && !hasPrem && !hasPQ) { el._skdNumDone = true; return; }
 
     var out = html;
-    if (hasDot) {
+    if (hasPrem) {
+      out = out.replace(/(?:^|\s+)((?:Premis|Pernyataan|Syarat|Fakta)\s*[1-6]\s*:)\s*/gi, function (_, lbl) {
+        return '<span class="skd-ql-item" style="padding-left:0;text-indent:0"><b>' + lbl + '</b> ';
+      });
+      out = out.replace(/(<span class="skd-ql-item"[^>]*>[\s\S]*?)(?=<span class="skd-ql-item"|$)/g, function (seg) {
+        return seg.replace(/(\.)\s+((?:Simpulan|Kesimpulan|Siapakah|Manakah|Berapakah|Apakah|Pernyataan|Berdasarkan)[^<]*)$/, '$1</span><span class="skd-ql-ask">$2</span>') + "</span>";
+      });
+      out = out.replace(/<\/span><\/span>/g, "</span>");
+    } else if (hasDot) {
       // Pisah setiap item 1. 2. 3. 4. 5. 6. jadi baris urut rapi
       out = out.replace(/([:.\s>])([1-6]\.)\s+(?=[A-Za-z(])/g, function (_, pre, num) {
         return (pre === ":" || pre === "." ? pre : "") + '<span class="skd-ql-item"><b>' + num + '</b> ';
