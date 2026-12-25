@@ -268,6 +268,7 @@
   }
   function init() {
     tick();
+    window.addEventListener("skd-pgplus-ready", function () { tick(); setTimeout(tick, 40); });
     document.addEventListener("click", function (e) {
       var tb = e.target && e.target.closest && e.target.closest("#bpPanel .pg-tab");
       if (tb) {

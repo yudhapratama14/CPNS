@@ -684,19 +684,32 @@
        #40 PEJUANG HALL OF FAME — PERSONAL TROPHY SHELF (Progres Saya -> Target)
        ====================================================================== */
     function renderTrophyInner(card) {
-      var prog = {}, hist = [], streak = {};
+      var prog = {}, hist = [], logs = [], streakRaw = null;
       try { prog = JSON.parse(lget("skd-progress") || "{}") || {}; } catch (e) {}
       try { hist = JSON.parse(lget("arena-hist") || "[]") || []; } catch (e) {}
-      try { streak = JSON.parse(lget("skd-streak") || "{}") || {}; } catch (e) {}
+      try { logs = JSON.parse(lget("skd-skorlog") || "[]") || []; } catch (e) {}
+      try { streakRaw = JSON.parse(lget("skd-streak") || "null"); } catch (e) { streakRaw = parseInt(lget("skd-streak") || "0", 10) || 0; }
+      if (!Array.isArray(hist)) hist = [];
+      if (!Array.isArray(logs)) logs = [];
       var doneQ = Object.keys(prog).length;
-      var bestTot = hist.reduce(function (m, h) { return Math.max(m, +(h && h.tot) || 0); }, 0);
-      var bestStr = +(streak.best || streak.n || 0);
+      var toAll = hist.concat(logs);
+      var toCount = Math.max(hist.length, logs.length);
+      var bestTot = toAll.reduce(function (m, h) {
+        if (!h || typeof h !== "object") return m;
+        var sc = h.sc || h;
+        var sum = (+(sc.twk != null ? sc.twk : sc.w) || 0) + (+(sc.tiu != null ? sc.tiu : sc.i) || 0) + (+(sc.tkp != null ? sc.tkp : sc.k) || 0);
+        var tot = +(h.total != null ? h.total : (h.tot != null ? h.tot : sum)) || sum;
+        return Math.max(m, tot);
+      }, 0);
+      var bestStr = (streakRaw && typeof streakRaw === "object")
+        ? (+streakRaw.best || +streakRaw.n || 0)
+        : (+streakRaw || 0);
 
       var trophies = [
-        { ic: "🚀", t: "Pejuang Pertama", s: "Mulai belajar", on: doneQ >= 1 || hist.length >= 1 },
+        { ic: "🚀", t: "Pejuang Pertama", s: "Mulai belajar", on: doneQ >= 1 || toCount >= 1 },
         { ic: "🔥", t: "Streak 7 Hari", s: bestStr + "/7 hari", on: bestStr >= 7 },
         { ic: "💯", t: "100 Soal Paham", s: doneQ + "/100 soal", on: doneQ >= 100 },
-        { ic: "🎯", t: "Tryout Perdana", s: hist.length + " paket TO", on: hist.length >= 1 },
+        { ic: "🎯", t: "Tryout Perdana", s: toCount + " paket TO", on: toCount >= 1 },
         { ic: "🏆", t: "Tembus 400+", s: "Rekor: " + bestTot, on: bestTot >= 400 },
         { ic: "👑", t: "NIP Ready", s: "Rekor 430+", on: bestTot >= 430 }
       ];
@@ -912,6 +925,7 @@
       if (vp) new MutationObserver(function () { if (!vp._lbT) vp._lbT = setTimeout(function () { vp._lbT = 0; tick(); }, 80); }).observe(vp, { attributes: true, attributeFilter: ["class"] });
       document.addEventListener("click", function (e) { if (e.target && e.target.closest && e.target.closest("#lesson .sbx-b")) setTimeout(tick, 80); }, { passive: true });
       window.addEventListener("skd-pd-change", function () { setTimeout(function () { mountTrophyShelf(true); }, 120); });
+      window.addEventListener("skd-pgplus-ready", function () { mountTrophyShelf(true); });
       window.__skdLabs = {
         tkp45: openTkp45Trainer,
         pasalDuel: openPasalDuel,

@@ -494,6 +494,7 @@
     initScratchpad();
     checkBattleUrl();
     tick();
+    window.addEventListener("skd-pgplus-ready", mountSm2Card);
     new MutationObserver(window.__debounce ? window.__debounce(tick, 280) : tick)
       .observe(document.body, { childList: true, subtree: true });
   }

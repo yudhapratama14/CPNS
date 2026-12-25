@@ -66,12 +66,16 @@
     wrap.dataset.fp = fp;
     wrap.setAttribute("aria-label", "Fitur tambahan Progres PRO");
 
-    // #61 Heatmap 16 minggu (112 hari)
+    // #61 Heatmap 16 minggu (112 hari) — pakai tanggal lokal (WIB), bukan UTC
     var cells = [];
     var now = new Date();
+    function localYmd(x) {
+      var m = x.getMonth() + 1, day = x.getDate();
+      return x.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+    }
     for (var d = 111; d >= 0; d--) {
       var dt = new Date(now.getTime() - d * 86400000);
-      var key = dt.toISOString().slice(0, 10);
+      var key = localYmd(dt);
       var n = +st.act[key] || 0;
       var lv = n >= 20 ? "l4" : n >= 10 ? "l3" : n >= 4 ? "l2" : n > 0 ? "l1" : "";
       cells.push('<i class="' + lv + '" title="' + key + ': ' + n + ' aktivitas"></i>');
@@ -105,6 +109,7 @@
       '</div><p class="pgx-sub" id="pgxPlusMsg" style="margin:6px 0 0" role="status"></p></div>';
 
     host.appendChild(wrap);
+    try { window.dispatchEvent(new Event("skd-pgplus-ready")); } catch (e) {}
 
     var say = function (t) { var m = wrap.querySelector("#pgxPlusMsg"); if (m) m.textContent = t; };
     wrap.querySelector("#pgxFreeze").addEventListener("click", function () {
