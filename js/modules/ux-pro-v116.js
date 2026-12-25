@@ -78,6 +78,7 @@
     document.addEventListener("click", function (e) {
       var btn = e.target.closest("#arE");
       if (!btn) return;
+      if (window.__skdForceEndExam) return;
       if (allowEndOnce) { allowEndOnce = false; return; }
       var navBtns = Array.from(document.querySelectorAll("#ar .ar-nav button"));
       if (!navBtns.length) return;

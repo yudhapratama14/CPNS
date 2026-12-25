@@ -1165,11 +1165,11 @@ function dialog(title,body,btn,cb){
 window.addEventListener("keydown",function(e){if(!dlg)return;if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();dlg.querySelector("#exOk").click();return}
   if(e.key==="Tab"){e.preventDefault();return}if(e.key!=="Enter"&&e.key!==" "){e.stopImmediatePropagation()}},true);
 
-function endExam(){
+function endExam(){var ov=document.getElementById("skdEndOv");if(ov)ov.hidden=true;window.__skdForceEndExam=true;
   var e=document.getElementById("arE");if(!e)return false;
   e.click();var y=document.getElementById("arY");
   if(!y&&document.getElementById("arT")){e.click();y=document.getElementById("arY")}   /* klik pertama bisa malah menutup kotak konfirmasi yang sudah terbuka */
-  if(y)y.click();return true}
+  if(y)y.click();window.__skdForceEndExam=false;return true}
 var hiddenAt=0;
 document.addEventListener("visibilitychange",function(){
   if(document.hidden){hiddenAt=examOn()?Date.now():0;return}
@@ -1184,7 +1184,7 @@ document.addEventListener("visibilitychange",function(){
 function paintSw(){
   var n=sw(),top=$("#ar .ar-top"),chip=$(".ex-sw",top||document);
   if(!top||!examOn()||n<1){if(chip&&(!top||n<1))chip.remove();return}
-  var txt="Ganti tab "+n+"/"+LIMIT;
+  var txt="Ganti tab "+Math.min(n,LIMIT)+"/"+LIMIT;
   if(!chip){chip=document.createElement("span");chip.className="ex-sw";chip.setAttribute("role","status");
     var a=$(".ar-top>span:not(.ar-timer)",top);if(a)a.insertAdjacentElement("afterend",chip);else top.appendChild(chip)}
   if(chip.textContent!==txt)chip.textContent=txt;chip.classList.toggle("hot",n>=LIMIT-1)}
