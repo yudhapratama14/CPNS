@@ -832,8 +832,19 @@
         if (last && (Date.now() - last) < 7 * 86400000) return;
         if (sessionStorage.getItem("skd-bak-rem")) return;
         sessionStorage.setItem("skd-bak-rem", "1");
+        var isPro = typeof window.__pdKode === "function" && !!window.__pdKode();
         setTimeout(function () {
-          showToast("💾 Sudah 7 hari nih — mau simpan cadangan progres ke file .json?", "Unduh .json", downloadBackupJson);
+          showToast(
+            isPro
+              ? "💾 Sudah 7 hari — simpan/unduh cadangan progres lu biar aman?"
+              : "💾 Progres belajar lu makin banyak — amankan di Pindah Progres?",
+            "Buka Pindah Progres",
+            function () {
+              lset("skd-last-bak-at", String(Date.now()));
+              if (typeof window.__pdOpen === "function") window.__pdOpen();
+              else downloadBackupJson();
+            }
+          );
         }, 6500);
       } catch (e) {}
     }
