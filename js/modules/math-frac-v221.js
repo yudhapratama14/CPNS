@@ -20,7 +20,7 @@
     document.head.appendChild(s);
   }
 
-  var SKIP_BEFORE = /(?:uu|pp|perpres|permen|permenpan|kepmen|tap|no\.?|nomor|tahun|tgl|tanggal|benar|salah|skor|aspek|tahap|rekor|poin|latihan|baca|paket|soal|urutan|halaman|hal\.?|dari|bab|sila|pasal)\s*$/i;
+  var SKIP_BEFORE = /(?:uu|pp|perpres|permen|permenpan|kepmen|tap|no\.?|nomor|tahun|tgl|tanggal|benar|salah|skor|aspek|tahap|rekor|poin|latihan|baca|paket|soal|urutan|halaman|hal\.?|bab|sila|pasal)\s*$/i;
   var FRAC_RE = /\(([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\s*\/\s*([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\)|(?<![0-9A-Za-z\/.,])([1-9][0-9]?|[xyzabcnpqr])\s*\/\s*([1-9][0-9]?|[xyzabcnpqr])(?![0-9A-Za-z\/.,])/g;
 
   function isSafeFrac(num, den, fullStr, offset) {
