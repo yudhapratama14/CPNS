@@ -28,7 +28,7 @@
   var FRAC_RE = /\(([^()]{2,42})\)\s*\/\s*\(([^()]{2,42})\)|\(([^()]{2,42})\)\s*\/\s*([0-9a-zA-Z²³]+)|([0-9a-zA-Z²³]+)\s*\/\s*\(([^()]{2,42})\)|\(([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\s*\/\s*([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\)|(?<![0-9A-Za-z\/,])([1-9][0-9]?|[xyzabcnpqr])\s*\/\s*([1-9][0-9]?|[xyzabcnpqr])(?![0-9A-Za-z\/]|,\d)/g;
 
   function isMathExpr(s) {
-    return /^[0-9a-zA-Z²³√.,+\-−×·\s]+$/.test(s) && /[0-9xyzabcnpqr²³√]/.test(s);
+    return /^[0-9a-zA-Z²³√.,+\-−×·\s]+$/.test(s) && /[0-9xyzabcnpqrPQRXYZABC²³√]/.test(s);
   }
 
   function isSafeFrac(num, den, fullStr, offset, isExpr) {
@@ -58,7 +58,9 @@
   }
 
   function formatNode(root) {
-    if (!root || root._skdFracDone) return;
+    if (!root) return;
+    var curTxt = root.textContent || "";
+    if (root._skdFracDone && root._skdFracSig === curTxt) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         if (!node.nodeValue || node.nodeValue.indexOf("/") === -1) return NodeFilter.FILTER_REJECT;
@@ -101,6 +103,7 @@
       }
     });
     root._skdFracDone = true;
+    root._skdFracSig = root.textContent || "";
   }
 
   var SEL = "#lesson .qt, #lesson .ot, #lesson .pk-detail, #lesson .coret .ln, #ar .qt, #ar .ot, #ar .ar-t, #ar .rev, #ar .ar-q, .tl-q, .tl-o, .tl-exp, #f5fb";
