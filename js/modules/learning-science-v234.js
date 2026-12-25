@@ -162,8 +162,9 @@
 
   function classifyCard(el, idx) {
     var h = ((el.querySelector("summary, h3, h4, b") && el.querySelector("summary, h3, h4, b").textContent) || "").toLowerCase();
-    var isCore = idx < 4 || /kenalan|konsep|inti|pegangan|kata kunci|wajib ingat|5 strategi|cheat-sheet|model baru|coret|gambar:|peta|ringkasan/i.test(h);
-    var isTrap = /jebakan|trik|cepat|beda tipis|contoh|kasus|latihan|strategi|kompas|skema|duel/i.test(h);
+    var bodySample = (el.textContent || "").slice(0, 260).toLowerCase();
+    var isCore = idx < 3 || /tujuan|kenalan|konsep|inti|pegangan|kata kunci|wajib ingat|5 strategi|cheat-sheet|model baru|ringkasan/i.test(h);
+    var isTrap = /jebakan|trik|cepat|beda tipis|contoh|kasus|latihan|strategi|kompas|skema|duel|coret|rumus|skor/i.test(h) || /jebakan|trik cepat|cara cepat|beda tipis|contoh soal/i.test(bodySample);
     return { core: isCore, trap: isTrap };
   }
 
@@ -183,35 +184,43 @@
     var coreN = 0, trapN = 0;
     cardNodes.forEach(function (el, idx) {
       var c = classifyCard(el, idx);
-      el.dataset.lsCore = c.core ? "1" : "0";
+      // Batasi Inti 3 Menit maks 6 kartu paling penting agar benar-benar ringkas
+      var keepCore = c.core && coreN < 6;
+      el.dataset.lsCore = keepCore ? "1" : "0";
       el.dataset.lsTrap = c.trap ? "1" : "0";
-      if (c.core) coreN++;
+      if (keepCore) coreN++;
       if (c.trap) trapN++;
     });
 
     var wrap = document.createElement("div");
     wrap.className = "skd-ls-wrap";
 
-    /* A. Filter 3 Tahap Belajar (Cognitive Load Control) */
-    var stageBar = document.createElement("div");
-    stageBar.className = "skd-ls-stages";
-    stageBar.innerHTML =
-      '<span class="skd-ls-lbl">Tahap Belajar:</span>' +
-      '<button type="button" class="skd-ls-btn is-on" data-st="all">📚 Semua (' + cardNodes.length + ')</button>' +
-      '<button type="button" class="skd-ls-btn" data-st="core">⚡ Inti 3 Menit (' + coreN + ')</button>' +
-      '<button type="button" class="skd-ls-btn" data-st="trap">🎯 Trik &amp; Jebakan (' + trapN + ')</button>';
+    /* A. Filter 3 Tahap Belajar — HANYA tampil jika bab panjang (>= 7 kartu) & punya pembeda nyata (tidak pernah 0!) */
+    var showCore = coreN > 0 && coreN < cardNodes.length;
+    var showTrap = trapN > 0 && trapN < cardNodes.length;
+    if (cardNodes.length >= 7 && (showCore || showTrap)) {
+      var stageBar = document.createElement("div");
+      stageBar.className = "skd-ls-stages";
+      stageBar.innerHTML =
+        '<span class="skd-ls-lbl">Tahap Belajar:</span>' +
+        '<button type="button" class="skd-ls-btn is-on" data-st="all">📚 Semua (' + cardNodes.length + ')</button>' +
+        (showCore ? '<button type="button" class="skd-ls-btn" data-st="core">⚡ Inti 3 Menit (' + coreN + ')</button>' : '') +
+        (showTrap ? '<button type="button" class="skd-ls-btn" data-st="trap">🎯 Trik &amp; Jebakan (' + trapN + ')</button>' : '');
 
-    stageBar.addEventListener("click", function (ev) {
-      var b = ev.target.closest && ev.target.closest(".skd-ls-btn");
-      if (!b) return;
-      var st = b.dataset.st;
-      stageBar.querySelectorAll(".skd-ls-btn").forEach(function (x) { x.classList.toggle("is-on", x === b); });
-      cardNodes.forEach(function (el) {
-        var show = st === "all" || (st === "core" && el.dataset.lsCore === "1") || (st === "trap" && el.dataset.lsTrap === "1");
-        el.classList.toggle("skd-ls-hide", !show);
+      stageBar.addEventListener("click", function (ev) {
+        var b = ev.target.closest && ev.target.closest(".skd-ls-btn");
+        if (!b) return;
+        var st = b.dataset.st;
+        stageBar.querySelectorAll(".skd-ls-btn").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+        var opened = 0;
+        cardNodes.forEach(function (el) {
+          var show = st === "all" || (st === "core" && el.dataset.lsCore === "1") || (st === "trap" && el.dataset.lsTrap === "1");
+          el.classList.toggle("skd-ls-hide", !show);
+          if (show && st !== "all" && opened < 2) { el.open = true; opened++; }
+        });
       });
-    });
-    wrap.appendChild(stageBar);
+      wrap.appendChild(stageBar);
+    }
 
     /* B. Pre-Test 1 Soal Kilat ("Uji Insting 15 Detik") */
     var pool = getActiveQzPool();
