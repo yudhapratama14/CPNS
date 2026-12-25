@@ -16,7 +16,11 @@
     s.textContent =
       ".skd-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.08;font-size:.88em;font-weight:600;text-align:center}" +
       ".skd-frac>.fn{display:block;padding:0 .24em .12em;border-bottom:1.5px solid currentColor;min-width:1.1em}" +
-      ".skd-frac>.fd{display:block;padding:.12em .24em 0;min-width:1.1em}";
+      ".skd-frac>.fd{display:block;padding:.12em .24em 0;min-width:1.1em}" +
+      ".skd-ql-item{display:block;margin:6px 0 0 2px;padding-left:18px;text-indent:-18px;line-height:1.58}" +
+      ".skd-ql-item>b{color:var(--pri,#102c52);margin-right:3px}" +
+      "html[data-theme='dark'] .skd-ql-item>b{color:#93c5fd}" +
+      ".skd-ql-ask{display:block;margin-top:10px;font-weight:600}";
     document.head.appendChild(s);
   }
 
@@ -99,9 +103,53 @@
     var h = (les.querySelector("h2,h1") && les.querySelector("h2,h1").textContent || "");
     return /Verbal|Numerik|Figural|Berhitung|Deret|Perbandingan|Soal Cerita|Silogisme|Induktif|Analitis/i.test(h);
   }
+  /* Rapikan daftar bernomor 1. ... 2. ... 3. ... atau (1) ... (2) ... jadi urut ke bawah di soal */
+  function formatNumberedQ(el) {
+    if (!el || el._skdNumDone) return;
+    if (el.querySelector("ol, ul, .skd-ql-item")) { el._skdNumDone = true; return; }
+    var html = el.innerHTML;
+    // Hanya format jika ada minimal 2 poin berurutan (1. & 2.) atau ((1) & (2))
+    var hasDot = /(?:^|[:.\s>])1\.\s+[A-Za-z(]/.test(html) && /\s2\.\s+[A-Za-z(]/.test(html);
+    var hasPar = /(?:^|[:.\s>])\(1\)\s+[A-Za-z(]/.test(html) && /\s\(2\)\s+[A-Za-z(]/.test(html);
+    var hasPQ = /\bP\s*=\s*[^<]{2,40}\s+Q\s*=\s*/.test(html) && !/<table/i.test(html);
+    if (!hasDot && !hasPar && !hasPQ) { el._skdNumDone = true; return; }
+
+    var out = html;
+    if (hasDot) {
+      // Pisah setiap item 1. 2. 3. 4. 5. 6. jadi baris urut rapi
+      out = out.replace(/([:.\s>])([1-6]\.)\s+(?=[A-Za-z(])/g, function (_, pre, num) {
+        return (pre === ":" || pre === "." ? pre : "") + '<span class="skd-ql-item"><b>' + num + '</b> ';
+      });
+      // Tutup span sebelum item berikutnya atau sebelum kalimat tanya akhir
+      out = out.replace(/(<span class="skd-ql-item">[\s\S]*?)(?=<span class="skd-ql-item">|$)/g, function (seg) {
+        // Pisahkan kalimat tanya di akhir item terakhir jika menyatu (mis. "...Intan. Siapakah...")
+        return seg.replace(/(\.)\s+((?:Siapakah|Manakah|Berapakah|Apakah|Pernyataan|Strategi|Urutan|Kombinasi|Kesimpulan|Berdasarkan|Dari ketentuan|Jika demikian)[^<]*)$/, '$1</span><span class="skd-ql-ask">$2</span>') + (/<\/span>$/.test(seg) ? "" : "</span>");
+      });
+      // Pastikan tag span seimbang jika replace di atas menutup dua kali
+      out = out.replace(/<\/span><\/span>/g, "</span>");
+    } else if (hasPar) {
+      out = out.replace(/([:.\s>])(\([1-6]\))\s+(?=[A-Za-z(])/g, function (_, pre, num) {
+        return (pre === ":" || pre === "." ? pre : "") + '<span class="skd-ql-item"><b>' + num + '</b> ';
+      });
+      out = out.replace(/(<span class="skd-ql-item">[\s\S]*?)(?=<span class="skd-ql-item">|$)/g, function (seg) {
+        return seg.replace(/(\.)\s+((?:Siapakah|Manakah|Berapakah|Apakah|Pernyataan|Strategi|Urutan|Kombinasi|Kesimpulan|Berdasarkan)[^<]*)$/, '$1</span><span class="skd-ql-ask">$2</span>') + "</span>";
+      });
+      out = out.replace(/<\/span><\/span>/g, "</span>");
+    } else if (hasPQ) {
+      out = out.replace(/\s+(P\s*=\s*)/, '<br><b>$1</b>').replace(/\s+(Q\s*=\s*)/, '<br><b>$1</b>');
+    }
+
+    if (out !== html) {
+      el.innerHTML = out;
+      el._skdFracDone = false; // biarkan pecahan bertingkat tetap merender setelah daftar rapi
+    }
+    el._skdNumDone = true;
+  }
+
   function scan() {
     raf = 0;
     injectStyle();
+    document.querySelectorAll("#lesson .qt, #ar .qt, #ar .ar-q, .tl-q").forEach(formatNumberedQ);
     document.querySelectorAll(SEL).forEach(formatNode);
     if (isTiuLesson()) {
       document.querySelectorAll("#lesson p, #lesson li, #lesson td, #lesson .kv span, #lesson .memo, #lesson .ex, #lesson .coret").forEach(formatNode);
