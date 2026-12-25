@@ -170,11 +170,13 @@
   function mountLearningScience() {
     var les = document.getElementById("lesson");
     if (!les || les.hidden) return;
-    var mat = les.querySelector(".subm") || les.querySelector(".lc.materi");
+    var firstMc = les.querySelector("details.mc");
+    if (!firstMc) return;
+    var mat = firstMc.parentElement;
     if (!mat || mat.querySelector(".skd-ls-wrap")) return;
 
-    var cardNodes = Array.from(mat.querySelectorAll(":scope > details, :scope > .mcard, :scope > .card, :scope > article"));
-    if (cardNodes.length < 4) return;
+    var cardNodes = Array.from(mat.querySelectorAll(":scope > details.mc"));
+    if (cardNodes.length < 3) return;
 
     injectStyle();
 
@@ -270,7 +272,7 @@
     mat.insertBefore(wrap, mat.firstChild);
 
     /* C. Interpolated Micro-Check di Tengah Bacaan (Szpunar et al., PNAS 2013) */
-    if (pool.length >= 2 && cardNodes.length >= 7 && !mat.querySelector(".skd-mid")) {
+    if (pool.length >= 2 && cardNodes.length >= 4 && !mat.querySelector(".skd-mid")) {
       var midItem = pool[(Math.floor(Math.random() * pool.length) + 1) % pool.length];
       var L2 = ["A", "B", "C", "D", "E"];
       var mid = document.createElement("div");
@@ -302,7 +304,7 @@
             : '<b>⚡ Bagus dicek sekarang!</b> Kunci: ' + L2[midItem.a] + '. ' + (midItem.e || ''));
         });
       });
-      var anchor = cardNodes[Math.min(3, cardNodes.length - 1)];
+      var anchor = cardNodes[Math.min(2, cardNodes.length - 1)];
       if (anchor && anchor.parentNode === mat) anchor.insertAdjacentElement("afterend", mid);
     }
 
