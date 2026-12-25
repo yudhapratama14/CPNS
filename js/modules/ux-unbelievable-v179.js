@@ -333,7 +333,7 @@
       while ((n = walker.nextNode())) {
         if (!n.nodeValue || n.nodeValue.length < 4) continue;
         var p = n.parentElement;
-        if (!p || p.closest("svg, script, style, button, h4, h3, .skd-term, .skd-buku-card, .mc-cx, .skd-uret-card")) continue;
+        if (!p || p.closest("svg, script, style, button, h4, h3, .skd-term, .skd-buku-card, .mc-cx, .skd-uret-card, .anx-q, .anx-o, .anx-d, .qz, .opt, .opts, .q-opt, .q-card, .ar-o, .ar-q, .skd-ls-card, .skd-lab, .skd-i89, .card.sim, #skdLabPane")) continue;
         if (termRx.test(n.nodeValue)) nodes.push(n);
         termRx.lastIndex = 0;
       }
