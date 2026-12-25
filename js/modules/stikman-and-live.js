@@ -1166,7 +1166,7 @@ window.addEventListener("keydown",function(e){if(!dlg)return;if(e.key==="Escape"
   if(e.key==="Tab"){e.preventDefault();return}if(e.key!=="Enter"&&e.key!==" "){e.stopImmediatePropagation()}},true);
 
 function endExam(){var ov=document.getElementById("skdEndOv");if(ov)ov.hidden=true;window.__skdForceEndExam=true;
-  var e=document.getElementById("arE");if(!e)return false;
+  var e=document.getElementById("arE");if(!e){window.__skdForceEndExam=false;return false}
   e.click();var y=document.getElementById("arY");
   if(!y&&document.getElementById("arT")){e.click();y=document.getElementById("arY")}   /* klik pertama bisa malah menutup kotak konfirmasi yang sudah terbuka */
   if(y)y.click();window.__skdForceEndExam=false;return true}
