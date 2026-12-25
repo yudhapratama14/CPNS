@@ -109,10 +109,10 @@
   function isTiuLesson() {
     var les = document.getElementById("lesson");
     if (!les || les.hidden) return false;
-    var id = (window.__les && window.__les.id) || "";
+    var id = (window.__les && window.__les.id) || les.dataset.id || "";
     if (TIU_IDS[id]) return true;
-    var h = (les.querySelector("h2,h1") && les.querySelector("h2,h1").textContent || "");
-    return /Verbal|Numerik|Figural|Berhitung|Deret|Perbandingan|Soal Cerita|Silogisme|Induktif|Analitis/i.test(h);
+    var head = (les.textContent || "").slice(0, 160);
+    return /TIU|Verbal|Numerik|Figural|Berhitung|Deret|Perbandingan|Soal Cerita|Silogisme|Induktif|Analitis/i.test(head);
   }
   /* Rapikan daftar bernomor 1. ... 2. ... 3. ... atau (1) ... (2) ... jadi urut ke bawah di soal */
   function formatNumberedQ(el) {
@@ -201,7 +201,7 @@
     schedule();
     ["lesson", "view-tryout"].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) new MutationObserver(schedule).observe(el, { childList: true });
+      if (el) new MutationObserver(schedule).observe(el, { childList: true, attributes: true, attributeFilter: ["hidden"] });
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
