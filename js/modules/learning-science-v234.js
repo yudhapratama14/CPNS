@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Saku CPNS — Learning Science Upgrade (v234)
+   1. Auto-Dedup judul <h4> duplikat & Advance Organizer (Ausubel, 1968):
+      - Judul "Contoh berpembahasan" ganda otomatis dibedakan (1), (2), dst.
+      - Blok "Model Baru SKD 2026" & "5 Strategi Wajib" dinaikkan dekat puncak.
+   2. Filter 3 Tahap Belajar (Sweller Cognitive Load Theory):
+      - 📚 Semua · ⚡ Inti 3 Menit · 🎯 Trik & Jebakan
+      - Pangkas cognitive overload tanpa menghapus satu huruf pun materi.
+   3. Pre-Test 1 Soal Kilat ("Uji Insting 15 Detik", Kornell et al., 2009):
+      - 1 soal nyata dari QZ bab aktif sebelum baca materi untuk memicu
+        kepekaan otak (Pre-Testing Effect).
+   Zero subtree:true MutationObserver on document.body; print-safe.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var ALL_IDS = [
+    "nas", "int", "bela", "pancasila", "uud", "nkri", "bti", "bhs",
+    "silo", "induktif", "analitis", "hitung", "deret", "banding", "cerita", "ctabel",
+    "figserial", "figanalogi", "figmatriks",
+    "pel", "jej", "sos", "tik", "prof", "anti"
+  ];
+
+  /* ========================================================================
+     1. AUTO-DEDUP <h4> & ADVANCE ORGANIZER (dijalankan 1x saat boot)
+     ======================================================================== */
+  function dedupAndOrganizeMateri() {
+    if (typeof MATERI === "undefined") return;
+    ALL_IDS.forEach(function (id) {
+      var raw = MATERI[id];
+      if (typeof raw !== "string" || raw.indexOf("<h4>") === -1) return;
+      var parts = raw.split("<h4>");
+      var lead = parts[0];
+      var blocks = parts.slice(1);
+      if (blocks.length < 2) return;
+
+      // 1a. Dedup judul <h4> yang persis sama dalam 1 bab
+      var seenCount = {};
+      var titles = blocks.map(function (b) {
+        var i = b.indexOf("</h4>");
+        return i >= 0 ? b.slice(0, i).trim() : "";
+      });
+      var totals = {};
+      titles.forEach(function (t) {
+        var k = t.replace(/<[^>]+>/g, "").trim().toLowerCase();
+        if (k) totals[k] = (totals[k] || 0) + 1;
+      });
+      blocks = blocks.map(function (b, idx) {
+        var t = titles[idx];
+        var k = t.replace(/<[^>]+>/g, "").trim().toLowerCase();
+        if (k && totals[k] > 1) {
+          seenCount[k] = (seenCount[k] || 0) + 1;
+          var i = b.indexOf("</h4>");
+          return t + " (" + seenCount[k] + ")" + b.slice(i);
+        }
+        return b;
+      });
+
+      // 1b. Advance Organizer: naikkan blok "5 Strategi Wajib" / "Model Baru SKD 2026" / "Cheat-Sheet"
+      //     ke posisi tepat setelah blok pembuka (index 1), jika sebelumnya tertaruh di bawah.
+      var pri = [];
+      var rest = [];
+      blocks.forEach(function (b, idx) {
+        var h = b.slice(0, b.indexOf("</h4>")).replace(/<[^>]+>/g, "");
+        if (idx > 2 && /5 Strategi Wajib|Model Baru SKD 2026|Cheat-Sheet|Ringkasan 1 Menit/i.test(h)) {
+          pri.push(b);
+        } else {
+          rest.push(b);
+        }
+      });
+      if (pri.length && rest.length >= 1) {
+        blocks = [rest[0]].concat(pri, rest.slice(1));
+      }
+
+      MATERI[id] = lead + "<h4>" + blocks.join("<h4>");
+    });
+  }
+
+  /* ========================================================================
+     2 & 3. UI STYLE (Light, Sepia, Dark, Mobile-first, Print-hidden)
+     ======================================================================== */
+  function injectStyle() {
+    if (document.getElementById("skdLsStyle")) return;
+    var s = document.createElement("style");
+    s.id = "skdLsStyle";
+    s.textContent =
+      ".skd-ls-wrap{margin:10px 0 14px;display:flex;flex-direction:column;gap:10px}" +
+      ".skd-ls-stages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-radius:14px;background:rgba(16,44,82,.04);border:1px solid rgba(16,44,82,.1)}" +
+      "html[data-theme='dark'] .skd-ls-stages{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}" +
+      "html[data-theme='sepia'] .skd-ls-stages{background:rgba(92,70,40,.06);border-color:rgba(92,70,40,.14)}" +
+      ".skd-ls-lbl{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-right:4px}" +
+      ".skd-ls-btn{padding:6px 11px;border-radius:999px;border:1.5px solid rgba(16,44,82,.18);background:transparent;color:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s,color .15s,border-color .15s}" +
+      "html[data-theme='dark'] .skd-ls-btn{border-color:rgba(148,163,184,.3)}" +
+      ".skd-ls-btn.is-on{background:#102c52;border-color:#102c52;color:#fff}" +
+      "html[data-theme='dark'] .skd-ls-btn.is-on{background:#38bdf8;border-color:#38bdf8;color:#0f172a}" +
+      ".skd-ls-hide{display:none!important}" +
+      ".skd-pre{border-radius:14px;border:1.5px solid rgba(15,118,110,.22);background:rgba(15,118,110,.05);padding:12px 14px}" +
+      "html[data-theme='dark'] .skd-pre{background:rgba(45,212,191,.07);border-color:rgba(45,212,191,.24)}" +
+      "html[data-theme='sepia'] .skd-pre{background:rgba(15,118,110,.06);border-color:rgba(15,118,110,.24)}" +
+      ".skd-pre>summary{cursor:pointer;font-weight:800;font-size:13.5px;color:#0f766e;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+      "html[data-theme='dark'] .skd-pre>summary{color:#5eead4}" +
+      ".skd-pre>summary::-webkit-details-marker{display:none}" +
+      ".skd-pre-q{margin:10px 0 8px;font-size:13.8px;line-height:1.55;font-weight:600}" +
+      ".skd-pre-opts{display:flex;flex-direction:column;gap:6px}" +
+      ".skd-pre-opt{text-align:left;padding:8px 11px;border-radius:10px;border:1.5px solid rgba(16,44,82,.16);background:var(--card,#fff);color:inherit;font-size:13px;line-height:1.45;cursor:pointer;display:flex;align-items:flex-start;gap:8px}" +
+      "html[data-theme='dark'] .skd-pre-opt{background:#18202c;border-color:rgba(255,255,255,.12)}" +
+      ".skd-pre-opt.ok{border-color:#15803d!important;background:rgba(22,163,74,.14)!important;font-weight:700}" +
+      ".skd-pre-opt.no{border-color:#dc2626!important;background:rgba(220,38,38,.12)!important}" +
+      ".skd-pre-fb{margin-top:8px;font-size:12.8px;line-height:1.5;padding:9px 11px;border-radius:10px;background:rgba(16,44,82,.05)}" +
+      "html[data-theme='dark'] .skd-pre-fb{background:rgba(255,255,255,.06)}" +
+      ".skd-pre-nx{margin-top:8px;padding:6px 11px;border-radius:9px;border:1px solid rgba(15,118,110,.35);background:transparent;color:#0f766e;font-size:12px;font-weight:700;cursor:pointer}" +
+      "html[data-theme='dark'] .skd-pre-nx{color:#5eead4;border-color:rgba(94,234,212,.35)}" +
+      "@media print{.skd-ls-wrap{display:none!important}.skd-ls-hide{display:block!important}}";
+    document.head.appendChild(s);
+  }
+
+  /* ========================================================================
+     HELPER: Deteksi sub-ID materi aktif untuk Pre-Test QZ
+     ======================================================================== */
+  var SUBS = {
+    pilar: ["pancasila", "uud", "nkri", "bti"],
+    verbal: ["silo", "induktif", "analitis"],
+    numerik: ["hitung", "deret", "banding", "cerita", "ctabel"],
+    figural: ["figserial", "figanalogi", "figmatriks"]
+  };
+
+  function getActiveQzPool() {
+    if (typeof QZ === "undefined") return [];
+    var lid = (window.__les && window.__les.id) || "";
+    var activeSub = document.querySelector("#lesson .sub-tabs button.is-active, #lesson .qf button.is-active");
+    var subTxt = activeSub ? (activeSub.dataset.qf || activeSub.dataset.sub || activeSub.textContent || "").toLowerCase() : "";
+    var candidates = SUBS[lid] ? SUBS[lid].slice() : [lid];
+    if (subTxt) {
+      var hit = candidates.find(function (c) { return subTxt.indexOf(c) !== -1; });
+      if (hit) candidates = [hit];
+    }
+    var pool = [];
+    candidates.forEach(function (cid) {
+      if (Array.isArray(QZ[cid])) {
+        QZ[cid].forEach(function (q) {
+          if (q && q.q && Array.isArray(q.o) && q.o.length === 5 && typeof q.a === "number" && !/<svg/i.test(q.o[0])) {
+            pool.push(q);
+          }
+        });
+      }
+    });
+    return pool;
+  }
+
+  function classifyCard(el, idx) {
+    var h = ((el.querySelector("summary, h3, h4, b") && el.querySelector("summary, h3, h4, b").textContent) || "").toLowerCase();
+    var isCore = idx < 4 || /kenalan|konsep|inti|pegangan|kata kunci|wajib ingat|5 strategi|cheat-sheet|model baru|coret|gambar:|peta|ringkasan/i.test(h);
+    var isTrap = /jebakan|trik|cepat|beda tipis|contoh|kasus|latihan|strategi|kompas|skema|duel/i.test(h);
+    return { core: isCore, trap: isTrap };
+  }
+
+  function mountLearningScience() {
+    var les = document.getElementById("lesson");
+    if (!les || les.hidden) return;
+    var mat = les.querySelector(".subm") || les.querySelector(".lc.materi");
+    if (!mat || mat.querySelector(".skd-ls-wrap")) return;
+
+    var cardNodes = Array.from(mat.querySelectorAll(":scope > details, :scope > .mcard, :scope > .card, :scope > article"));
+    if (cardNodes.length < 4) return;
+
+    injectStyle();
+
+    var coreN = 0, trapN = 0;
+    cardNodes.forEach(function (el, idx) {
+      var c = classifyCard(el, idx);
+      el.dataset.lsCore = c.core ? "1" : "0";
+      el.dataset.lsTrap = c.trap ? "1" : "0";
+      if (c.core) coreN++;
+      if (c.trap) trapN++;
+    });
+
+    var wrap = document.createElement("div");
+    wrap.className = "skd-ls-wrap";
+
+    /* A. Filter 3 Tahap Belajar (Cognitive Load Control) */
+    var stageBar = document.createElement("div");
+    stageBar.className = "skd-ls-stages";
+    stageBar.innerHTML =
+      '<span class="skd-ls-lbl">Tahap Belajar:</span>' +
+      '<button type="button" class="skd-ls-btn is-on" data-st="all">📚 Semua (' + cardNodes.length + ')</button>' +
+      '<button type="button" class="skd-ls-btn" data-st="core">⚡ Inti 3 Menit (' + coreN + ')</button>' +
+      '<button type="button" class="skd-ls-btn" data-st="trap">🎯 Trik &amp; Jebakan (' + trapN + ')</button>';
+
+    stageBar.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest(".skd-ls-btn");
+      if (!b) return;
+      var st = b.dataset.st;
+      stageBar.querySelectorAll(".skd-ls-btn").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      cardNodes.forEach(function (el) {
+        var show = st === "all" || (st === "core" && el.dataset.lsCore === "1") || (st === "trap" && el.dataset.lsTrap === "1");
+        el.classList.toggle("skd-ls-hide", !show);
+      });
+    });
+    wrap.appendChild(stageBar);
+
+    /* B. Pre-Test 1 Soal Kilat ("Uji Insting 15 Detik") */
+    var pool = getActiveQzPool();
+    if (pool.length) {
+      var pre = document.createElement("details");
+      pre.className = "skd-pre";
+      var qIdx = Math.floor(Math.random() * pool.length);
+
+      function renderPre() {
+        var item = pool[qIdx % pool.length];
+        var L = ["A", "B", "C", "D", "E"];
+        pre.innerHTML =
+          '<summary><span>⚡ Uji Insting 15 Detik Sebelum Baca (Pre-Test)</span><span style="font-size:11.5px;opacity:.75">Ketuk untuk coba ▾</span></summary>' +
+          '<div class="skd-pre-q">' + item.q + '</div>' +
+          '<div class="skd-pre-opts">' +
+          item.o.map(function (opt, j) {
+            return '<button type="button" class="skd-pre-opt" data-j="' + j + '"><b>' + L[j] + '.</b> <span>' + opt + '</span></button>';
+          }).join("") +
+          '</div>' +
+          '<div class="skd-pre-fb" hidden></div>' +
+          '<button type="button" class="skd-pre-nx">↻ Ganti soal kilat</button>';
+
+        pre.querySelectorAll(".skd-pre-opt").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (pre.dataset.done === "1") return;
+            pre.dataset.done = "1";
+            var pick = parseInt(btn.dataset.j, 10);
+            var ok = pick === item.a;
+            pre.querySelectorAll(".skd-pre-opt").forEach(function (o, j) {
+              o.disabled = true;
+              if (j === item.a) o.classList.add("ok");
+              else if (j === pick) o.classList.add("no");
+            });
+            var fb = pre.querySelector(".skd-pre-fb");
+            fb.hidden = false;
+            fb.innerHTML = (ok
+              ? '<b>✓ Insting lu tajam!</b> Jawaban tepat (' + L[item.a] + '). Baca materi di bawah biar konsepnya makin ngunci.'
+              : '<b>💡 Belum tepat (kunci ' + L[item.a] + ').</b> Justru bagus — otak lu sekarang jauh lebih peka menangkap polanya saat baca materi di bawah!') +
+              (item.e ? '<div style="margin-top:6px;opacity:.92">' + item.e + '</div>' : '');
+            if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 40);
+          });
+        });
+
+        pre.querySelector(".skd-pre-nx").addEventListener("click", function () {
+          pre.dataset.done = "0";
+          qIdx = (qIdx + 1) % pool.length;
+          renderPre();
+          pre.open = true;
+        });
+
+        if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 40);
+      }
+
+      renderPre();
+      wrap.appendChild(pre);
+    }
+
+    mat.insertBefore(wrap, mat.firstChild);
+  }
+
+  dedupAndOrganizeMateri();
+
+  function tick() {
+    setTimeout(mountLearningScience, 140);
+    setTimeout(mountLearningScience, 420);
+  }
+
+  window.addEventListener("skd-lesson-change", tick);
+  document.addEventListener("click", function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest("#peta .lcard, #lbCard, #lesson .sub-tabs button, #lesson [data-t='materi']")) {
+      tick();
+    }
+  }, true);
+
+  function init() {
+    var les = document.getElementById("lesson");
+    if (les) new MutationObserver(tick).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
+    tick();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
