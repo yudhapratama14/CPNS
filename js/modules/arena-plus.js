@@ -86,7 +86,7 @@
     bar.className = "skd-ar-tools";
     bar.innerHTML =
       '<button type="button" data-f="all" class="is-on">Semua Paket</button>' +
-      '<button type="button" data-f="hots">HOTS (15–20)</button>' +
+      '<button type="button" data-f="hots">HOTS (15–21)</button>' +
       '<button type="button" data-f="done">Sudah Dikerjakan</button>' +
       '<button type="button" data-f="todo">Belum Dikerjakan</button>' +
       '<button type="button" data-cat="1">🖥 Mode CAT BKN</button>';
