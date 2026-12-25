@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Saku CPNS — Pecahan Bertingkat Otomatis (v221 · Stacked Math Fractions)
+   Mengubah teks pecahan datar seperti 1/2, 3/4, (1/x) + (1/y) di soal, opsi,
+   dan pembahasan (Latihan Soal, Tryout, Progres Drill) menjadi pecahan
+   bertingkat rapi dengan garis per horizontal (atas / garis / bawah).
+   Aman: tidak menyentuh tanggal, nomor UU (20/2023), skor (422/550),
+   satuan (km/jam, m/hari), URL, atau SVG.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  function injectStyle() {
+    if (document.getElementById("skdFracStyle")) return;
+    var s = document.createElement("style");
+    s.id = "skdFracStyle";
+    s.textContent =
+      ".skd-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.08;font-size:.88em;font-weight:600;text-align:center}" +
+      ".skd-frac>.fn{display:block;padding:0 .24em .12em;border-bottom:1.5px solid currentColor;min-width:1.1em}" +
+      ".skd-frac>.fd{display:block;padding:.12em .24em 0;min-width:1.1em}";
+    document.head.appendChild(s);
+  }
+
+  var SKIP_BEFORE = /(?:uu|pp|perpres|permen|permenpan|kepmen|tap|no\.?|nomor|tahun|tgl|tanggal|benar|salah|skor|aspek|tahap|rekor|poin|latihan|baca|paket|soal|urutan|halaman|hal\.?|dari|bab|sila|pasal)\s*$/i;
+  var FRAC_RE = /\(([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\s*\/\s*([0-9]{1,3}|[a-zA-Z0-9²³+\-]{1,6})\)|(?<![0-9A-Za-z\/.,])([1-9][0-9]?|[xyzabcnpqr])\s*\/\s*([1-9][0-9]?|[xyzabcnpqr])(?![0-9A-Za-z\/.,])/g;
+
+  function isSafeFrac(num, den, fullStr, offset) {
+    // Jangan ubah jika angka 4 digit (tahun/UU) atau 0
+    if (/^\d+$/.test(den) && (+den >= 100 || +den === 0)) return false;
+    if (/^\d+$/.test(num) && (+num >= 100 || +num === 0)) return false;
+    // Jangan ubah rasio huruf tunggal yang bukan konteks matematika (mis. "A/B", "D/E", "B/C")
+    if (/^[A-E]$/.test(num) && /^[A-E]$/.test(den)) return false;
+    // Jangan ubah jika diawali kata UU, Pasal, Skor, Benar, Latihan, Baca, dll.
+    var before = fullStr.slice(Math.max(0, offset - 18), offset);
+    if (SKIP_BEFORE.test(before)) return false;
+    // Jangan ubah jika diikuti tahun atau / lagi (tanggal)
+    var after = fullStr.slice(offset, offset + 20);
+    if (/^\d+\/\d+\/\d+/.test(after)) return false;
+    // Jika keduanya huruf, pastikan huruf kecil variabel matematika (x, y, z, a, b, c, n, p, q, r)
+    if (/^[a-zA-Z]+$/.test(num) && /^[a-zA-Z]+$/.test(den)) {
+      if (!/^[xyzabcnpqr]$/.test(num) || !/^[xyzabcnpqr]$/.test(den)) return false;
+    }
+    return true;
+  }
+
+  function formatNode(root) {
+    if (!root || root._skdFracDone) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || node.nodeValue.indexOf("/") === -1) return NodeFilter.FILTER_REJECT;
+        var p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest(".skd-frac, svg, code, pre, script, style, a, input, textarea, .qn, .qsc, .lt-dots, .rk-r")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    var nodes = [];
+    var n;
+    while ((n = walker.nextNode())) nodes.push(n);
+
+    nodes.forEach(function (textNode) {
+      var txt = textNode.nodeValue;
+      FRAC_RE.lastIndex = 0;
+      var frag = null;
+      var last = 0;
+      var m;
+      while ((m = FRAC_RE.exec(txt)) !== null) {
+        var num = m[1] || m[3];
+        var den = m[2] || m[4];
+        if (!isSafeFrac(num, den, txt, m.index)) continue;
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var sp = document.createElement("span");
+        sp.className = "skd-frac";
+        sp.setAttribute("aria-label", num + " per " + den);
+        sp.innerHTML = '<span class="fn">' + num + '</span><span class="fd">' + den + '</span>';
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if (frag) {
+        if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+        textNode.parentNode.replaceChild(frag, textNode);
+      }
+    });
+    root._skdFracDone = true;
+  }
+
+  var SEL = "#lesson .qt, #lesson .ot, #lesson .pk-detail, #lesson .coret .ln, #ar .qt, #ar .ot, #ar .rev, #ar .ar-q, .tl-q, .tl-o, .tl-exp, #f5fb";
+  var raf = 0;
+  function scan() {
+    raf = 0;
+    injectStyle();
+    document.querySelectorAll(SEL).forEach(formatNode);
+  }
+  function schedule() {
+    if (!raf) raf = requestAnimationFrame(scan);
+  }
+
+  window.__skdFormatFracs = scan;
+  window.addEventListener("skd-lesson-change", function () { setTimeout(schedule, 80); });
+  document.addEventListener("click", function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest("#lesson, #view-tryout, .tl-ov, #peta .lcard, .nav-btn")) {
+      setTimeout(schedule, 90);
+      setTimeout(schedule, 320);
+    }
+  }, true);
+
+  function init() {
+    schedule();
+    ["lesson", "view-tryout"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) new MutationObserver(schedule).observe(el, { childList: true });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
