@@ -149,8 +149,26 @@
     card.className = "pgx-card";
     var idx = 0;
 
+    function syncFromWrongBook(dbObj) {
+      var wb = jget("wrong-book", []);
+      if (!Array.isArray(wb) || !wb.length) return dbObj;
+      var changed = false;
+      wb.forEach(function (w) {
+        if (!w || !w.q) return;
+        var plain = String(w.q).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+        if (!plain) return;
+        var key = plain.slice(0, 80);
+        if (!dbObj[key]) {
+          dbObj[key] = { q: plain, step: 0, due: Date.now() };
+          changed = true;
+        }
+      });
+      if (changed) { try { localStorage.setItem(SM2_KEY, JSON.stringify(dbObj)); } catch (e) {} }
+      return dbObj;
+    }
+
     function draw() {
-      db = jget(SM2_KEY, {});
+      db = syncFromWrongBook(jget(SM2_KEY, {}) || {});
       keys = Object.keys(db || {});
       dueKeys = keys.filter(function (k) { return (db[k].due || 0) <= Date.now(); });
       var head = '<h3><span>Spaced Repetition · Buku Salah (SM-2)</span><small style="opacity:.75">' + dueKeys.length + ' jatuh tempo / ' + keys.length + ' total</small></h3>';

@@ -1,4 +1,4 @@
-const V = 'saku-cpns-v217';
+const V = 'saku-cpns-v218';
 const CORE = [
   "./","index.html","manifest.json","icon-192.png","icon-512.png",
   "css/core.css","css/body.css?v=23","css/ui-upgrade.css?v=32","css/sidebar.css?v=13",
@@ -8,8 +8,8 @@ const CORE = [
   "css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=9",
   "js/core/config.js?v=36","js/core/head-init.js","js/core/head-init-2.js","js/core/head-init-3.js",
   "js/modules/ui-ux-upgrade.js?v=24","js/modules/perf-and-pdf.js?v=7","js/modules/ux-plus.js?v=16",
-  "js/modules/progres-and-extras.js?v=8","js/modules/hafalan-uret-svg.js?v=4","js/modules/tkp-materi-luas-674.js?v=3",
-  "js/modules/arena-plus.js?v=17","js/modules/scratchpad-battle-sm2.js?v=6","js/modules/ux-pro-v116.js?v=5",
+  "js/modules/progres-and-extras.js?v=9","js/modules/hafalan-uret-svg.js?v=4","js/modules/tkp-materi-luas-674.js?v=3",
+  "js/modules/arena-plus.js?v=17","js/modules/scratchpad-battle-sm2.js?v=7","js/modules/ux-pro-v116.js?v=5",
   "js/modules/ux-pro-v117.js?v=2","js/modules/ux-pro-v118.js?v=10","js/modules/battle-realtime-v118.js?v=2",
   "js/modules/user-feedback-v167.js?v=2","js/modules/ux-polish-v178.js?v=2","js/modules/ux-unbelievable-v179.js?v=7",
   "js/modules/ux-beyond-v181.js?v=5","js/modules/ux-labs-v182.js?v=8","js/modules/ux-tiu-twk-labs-v189.js?v=3",

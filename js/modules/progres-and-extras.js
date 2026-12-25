@@ -56,11 +56,14 @@
       if (existing) existing.remove();
       return;
     }
-    if (existing) return;
-
     var st = getRealStats();
+    var fp = st.count + "|" + st.streak + "|" + st.best.tot + "|" + st.best.twk + "|" + st.best.tiu + "|" + st.best.tkp;
+    if (existing && existing.dataset.fp === fp) return;
+    if (existing) existing.remove();
+
     var wrap = document.createElement("section");
     wrap.id = "skdPgPlus";
+    wrap.dataset.fp = fp;
     wrap.setAttribute("aria-label", "Fitur tambahan Progres PRO");
 
     // #61 Heatmap 16 minggu (112 hari)
