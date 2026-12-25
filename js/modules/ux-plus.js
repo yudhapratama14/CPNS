@@ -766,8 +766,7 @@
       var tag = (e.target && e.target.tagName) || "";
       var typing = /INPUT|TEXTAREA|SELECT/.test(tag);
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        window.__openCmd && window.__openCmd();
+        /* Unified Ctrl+K is handled by ux-unbelievable-v179.js (#skdQuickCmdOv) */
         return;
       }
       if (e.key === "Escape") {

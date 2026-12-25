@@ -85,7 +85,7 @@
       btn = document.createElement("button");
       btn.type = "button";
       btn.id = "skdWrRetryBtn";
-      btn.style.cssText = "position:fixed;left:16px;bottom:84px;z-index:890;padding:8px 13px;border-radius:999px;border:1.5px solid #D97706;background:#FFFBEB;color:#92400E;font-size:12px;font-weight:800;box-shadow:0 8px 20px -8px rgba(180,83,9,.35);cursor:pointer";
+      btn.style.cssText = "position:fixed;left:16px;bottom:138px;z-index:890;padding:8px 13px;border-radius:999px;border:1.5px solid #D97706;background:#FFFBEB;color:#92400E;font-size:12px;font-weight:800;box-shadow:0 8px 20px -8px rgba(180,83,9,.35);cursor:pointer";
       btn.addEventListener("click", function () {
         var ov = document.getElementById("skdBatOv");
         if (!ov) {
@@ -257,6 +257,13 @@
     scopeProgresCardsByTab();
     applyAnalisisFilter();
     captureWrongPractice();
+    var wrBtn = document.getElementById("skdWrRetryBtn");
+    if (wrBtn) {
+      var vb = document.getElementById("view-belajar");
+      var ls = document.getElementById("lesson");
+      var onQuiz = !!(vb && vb.classList.contains("is-active") && ls && !ls.hidden && ls.querySelector('.tabs2 button[data-t="latihan"].is-active'));
+      wrBtn.hidden = !onQuiz;
+    }
     mountPasalIndex();
   }
   function init() {

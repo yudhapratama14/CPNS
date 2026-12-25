@@ -954,3 +954,52 @@ html body #ar .ar-hist-btn {
   font-size: 12.5px !important;
   white-space: nowrap;
 }
+
+/* ==========================================================================
+   Button & Overlay Zero-Bug Polish (v241)
+   ========================================================================== */
+.pv-x {
+  z-index: 15 !important;
+}
+#dboModal .ab-rib {
+  padding-right: 56px !important;
+}
+#uiTopBtn[hidden] {
+  display: none !important;
+}
+#lesson .tabs2 button.is-active .tb-n,
+#lesson .tabs2 button.is-active .cnt,
+#lesson .tabs2 button.is-active small {
+  color: #102C52 !important;
+  background: rgba(16, 44, 82, 0.10) !important;
+}
+html[data-theme=dark] #lesson .tabs2 button.is-active .tb-n,
+html[data-theme=dark] #lesson .tabs2 button.is-active .cnt,
+html[data-theme=dark] #lesson .tabs2 button.is-active small {
+  color: #F8FAFC !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+}
+@media (max-width: 700px) {
+  #skdPadBtn {
+    bottom: 136px !important;
+    right: 12px !important;
+  }
+  #lesson .tabs2 {
+    gap: 4px !important;
+  }
+  #lesson .tabs2 button {
+    padding: 8px 8px !important;
+    font-size: 12px !important;
+    min-width: 0;
+  }
+  .lt-bar,
+  .read-tools,
+  .skd-baca-bar,
+  .ar-flt,
+  .sg-chips {
+    overflow-x: auto !important;
+    max-width: 100% !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+}

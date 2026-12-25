@@ -95,6 +95,9 @@
     ov.querySelector("#spClr").addEventListener("click", function () { strokes = []; redraw(); });
     ov.querySelector("#spCls").addEventListener("click", function () { ov.hidden = true; });
     ov.addEventListener("click", function (e) { if (e.target === ov) ov.hidden = true; });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !ov.hidden) ov.hidden = true;
+    });
 
     btn.addEventListener("click", function () {
       ov.hidden = false;
@@ -103,11 +106,12 @@
     window.addEventListener("resize", function () { if (!ov.hidden) resizeCvs(); });
 
     function updatePadVis() {
+      var vb = document.getElementById("view-belajar");
+      var vt = document.getElementById("view-tryout");
       var lesson = document.getElementById("lesson");
-      var ar = document.getElementById("ar");
-      var inLesson = lesson && !lesson.hidden;
-      var inTryout = ar && ar.querySelector(".opt, .q-card, .ar-q");
-      btn.hidden = !(inLesson || inTryout);
+      var inQuiz = !!(vb && vb.classList.contains("is-active") && lesson && !lesson.hidden && lesson.querySelector('.tabs2 button[data-t="latihan"].is-active'));
+      var inTryout = !!(vt && vt.classList.contains("is-active") && vt.querySelector("#ar .ar-q"));
+      btn.hidden = !(inQuiz || inTryout);
     }
     updatePadVis();
     new MutationObserver(window.__debounce ? window.__debounce(updatePadVis, 250) : updatePadVis)

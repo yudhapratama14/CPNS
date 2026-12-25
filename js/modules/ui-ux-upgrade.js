@@ -33,10 +33,13 @@
   function updateScrollUI() {
     raf = 0;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    topBtn.classList.toggle("is-show", y > 520);
-
     var lesson = document.getElementById("lesson");
-    var inLesson = !!(lesson && !lesson.hidden && lesson.offsetParent !== null);
+    var vb = document.getElementById("view-belajar");
+    var vt = document.getElementById("view-tryout");
+    var inLesson = !!(vb && vb.classList.contains("is-active") && lesson && !lesson.hidden && lesson.offsetParent !== null);
+    var inTryout = !!(vt && vt.classList.contains("is-active") && vt.querySelector("#ar .ar-q"));
+    topBtn.hidden = inLesson || inTryout;
+    topBtn.classList.toggle("is-show", y > 520 && !inLesson && !inTryout);
     if (!inLesson) {
       bar.classList.remove("is-on");
       return;

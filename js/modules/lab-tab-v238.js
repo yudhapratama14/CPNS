@@ -126,6 +126,10 @@
     });
 
     found.forEach(function (el) {
+      if (el.id && pane.querySelector("#" + el.id)) {
+        el.remove();
+        return;
+      }
       pane.appendChild(el);
     });
 
