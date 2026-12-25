@@ -1,12 +1,13 @@
 /* ==========================================================================
    Saku CPNS — Flagship UI/UX Polish Runtime (v178)
-   Lightweight, zero-overhead scroll progress hairline (#skdReadLine) and
-   smart scroll-to-top button (#skdTopFab) for long Materi lessons.
+   Lightweight, zero-overhead scroll progress hairline (#skdReadLine) for long
+   Materi lessons. (Scroll-to-top button is handled by ui-ux-upgrade.js to
+   avoid duplicate ↑ FABs.)
    ========================================================================== */
 (function () {
   "use strict";
   try {
-    var bar = null, fab = null, raf = 0, cachedMax = 0, lastInLesson = false, maxDirty = true;
+    var bar = null, raf = 0, cachedMax = 0, lastInLesson = false, maxDirty = true;
 
     function ensureEls() {
       if (!bar) {
@@ -19,22 +20,6 @@
         bar.style.willChange = "transform";
         document.body.appendChild(bar);
       }
-      if (!fab) {
-        fab = document.createElement("button");
-        fab.id = "skdTopFab";
-        fab.type = "button";
-        fab.setAttribute("aria-label", "Kembali ke atas");
-        fab.title = "Kembali ke atas";
-        fab.textContent = "↑";
-        fab.addEventListener("click", function () {
-          try {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          } catch (e) {
-            window.scrollTo(0, 0);
-          }
-        });
-        document.body.appendChild(fab);
-      }
     }
 
     function inLesson() {
@@ -45,7 +30,7 @@
 
     function update() {
       raf = 0;
-      if (!bar || !fab) return;
+      if (!bar) return;
       var active = inLesson();
       var y = window.scrollY || document.documentElement.scrollTop || 0;
       if (maxDirty || active !== lastInLesson) {
@@ -62,8 +47,6 @@
         bar.classList.remove("is-on");
         bar.style.transform = "scaleX(0)";
       }
-
-      fab.classList.toggle("is-show", y > 520);
     }
 
     function schedule() {
