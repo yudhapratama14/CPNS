@@ -1,0 +1,351 @@
+/* ==========================================================================
+   Saku CPNS — UI/UX P2 (#26–#40) Visual Consistency & Polish Suite (v282)
+   #26 Dark mode audit across 22 CSS
+   #27 Sepia mode extended to quiz, tables, labs, modals
+   #28 Unified button radii & states
+   #29 Standardized lesson heading scale & vertical rhythm
+   #30 Scrollable table (.tbw) mobile hint & right fade
+   #31 Fraction (.skd-frac) line-height & vertical breathing room
+   #32 Uji Feynman word counter & saved pill
+   #33 Uji Insting 15 Detik (Pre-Test) clean wrapping & spacing
+   #34 Compact Kotak Saran & Creator footer below lessons
+   #35 Doa Belajar modal 2x3 religion grid & Arabic line-height
+   #36 Share QR modal (#shxOv) clean mobile stack
+   #37 Traktir / PDF Bonus 3-tier visual stepper
+   #38 Unified toast positioning & anti-overlap
+   #39 Mobile responsive rules for extras-v2.css (#skdPadWrap, #skdBatBox)
+   #40 Desktop collapsed sidebar (72px) tooltip overflow fix
+   ========================================================================== */
+
+/* ---- P2 #26: Dark Mode Consistency Audit ---- */
+html[data-theme="dark"] .skd-ix-sel,
+html[data-theme="dark"] .skd-ix-btn,
+html[data-theme="dark"] #skdLabPane select,
+html[data-theme="dark"] #skdLabPane input[type="text"],
+html[data-theme="dark"] #skdLabPane button:not(.is-on):not(.pri) {
+  background-color: #182438 !important;
+  color: #E6EDF7 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+html[data-theme="dark"] .skd-tkp45-opt,
+html[data-theme="dark"] .skd-tkp45-fb,
+html[data-theme="dark"] .skd-pro-lockbox {
+  background: #0F172A !important;
+  color: #E6EDF7 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html[data-theme="dark"] .skd-trophy {
+  background: #131D2E !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #E6EDF7 !important;
+}
+html[data-theme="dark"] .skd-trophy-s,
+html[data-theme="dark"] .skd-tkp45-meta {
+  color: #A8B6C8 !important;
+}
+html[data-theme="dark"] #skdPadWrap {
+  background: #111827 !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+
+/* ---- P2 #27: Mode Sepia Extended Across Quiz, Tables, Analogy, Labs & Modals ---- */
+html.sepia-read,
+html.skd-sepia {
+  --rc-bg: #FBF4E4;
+  --rc-soft: #F3E8D0;
+  --rc-ink: #362A1B;
+  --rc-head: #2A1F12;
+  --rc-muted: #6E5D46;
+  --rc-border: rgba(92, 70, 38, 0.16);
+}
+html.sepia-read #lesson .lc.qz,
+html.skd-sepia #lesson .lc.qz,
+html.sepia-read #lesson .opt,
+html.skd-sepia #lesson .opt,
+html.sepia-read #lesson .pk-detail,
+html.skd-sepia #lesson .pk-detail,
+html.sepia-read #lesson .anx,
+html.skd-sepia #lesson .anx,
+html.sepia-read #lesson .skd-feyn,
+html.skd-sepia #lesson .skd-feyn,
+html.sepia-read #lesson .skd-pre,
+html.skd-sepia #lesson .skd-pre,
+html.sepia-read #skdLabPane .skd-ix-wrap,
+html.skd-sepia #skdLabPane .skd-ix-wrap,
+html.sepia-read #pdOv .pd-box,
+html.skd-sepia #pdOv .pd-box,
+html.sepia-read #shxOv .shx-box,
+html.skd-sepia #shxOv .shx-box,
+html.sepia-read #skdDoaOv .skd-doa-box,
+html.skd-sepia #skdDoaOv .skd-doa-box,
+html.sepia-read .sr-ov .sr-box,
+html.skd-sepia .sr-ov .sr-box {
+  background-color: #FBF4E4 !important;
+  color: #362A1B !important;
+  border-color: rgba(92, 70, 38, 0.18) !important;
+}
+html.sepia-read #lesson .tbw table.tb th,
+html.skd-sepia #lesson .tbw table.tb th {
+  background: #EFE2C6 !important;
+  color: #2A1F12 !important;
+}
+
+/* ---- P2 #28: Unified Button Styling ---- */
+.btn, .skd-lab-b, .pgx-btn, .kp-ok, .skd-ix-btn {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+.btn:active, .skd-lab-b:active, .pgx-btn:active, .kp-ok:active {
+  transform: scale(0.98);
+}
+
+/* ---- P2 #29: Standardized Lesson Heading Scale & Rhythm ---- */
+#lesson h2 {
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+}
+#lesson .lc.materi h3 {
+  font-size: calc(17px * var(--skd-fz, 1));
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+  margin: 18px 0 8px;
+}
+#lesson .lc.materi h4 {
+  font-size: calc(15px * var(--skd-fz, 1));
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 14px 0 6px;
+}
+
+/* ---- P2 #30: Scrollable Table (.tbw) Hint & Edge Fade ---- */
+#lesson .tbw.skd-tb-scroll {
+  position: relative;
+}
+.skd-tb-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--rc-muted, #64748B);
+  margin: -8px 0 12px 2px;
+}
+.skd-tb-hint.is-done {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* ---- P2 #31: Fraction (.skd-frac) Line-Height Breathing Room ---- */
+p:has(.skd-frac),
+li:has(.skd-frac),
+.qt:has(.skd-frac),
+.opt:has(.skd-frac),
+.pk-detail:has(.skd-frac),
+.ar-q:has(.skd-frac),
+.ar-o:has(.skd-frac) {
+  line-height: 2.05 !important;
+}
+.skd-frac {
+  margin: 2px 3px !important;
+  vertical-align: middle !important;
+}
+
+/* ---- P2 #32: Uji Feynman (30 Detik) Word Counter & Saved Pill ---- */
+.skd-feyn-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--rc-muted, #64748B);
+}
+.skd-feyn-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(20, 123, 84, 0.12);
+  color: #147B54;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.skd-feyn-saved.is-on { opacity: 1; }
+html[data-theme="dark"] .skd-feyn-saved {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86EFAC;
+}
+
+/* ---- P2 #33: Uji Insting 15 Detik (Pre-Test) Clean Wrapping ---- */
+#lesson .skd-pre {
+  overflow: visible !important;
+}
+#lesson .skd-pre .skd-pre-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+}
+#lesson .skd-pre .skd-pre-opt {
+  width: 100%;
+  text-align: left;
+  white-space: normal !important;
+  word-break: break-word;
+  line-height: 1.5;
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+}
+#lesson .skd-pre .skd-pre-fb {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* ---- P2 #34: Compact Kotak Saran & Creator Profile Footer ---- */
+#lesson .sr-cta,
+#lesson .sr-box-inline,
+#lesson .by-card,
+#lesson .me-card,
+#lesson .foot-me {
+  padding: 12px 14px !important;
+  margin-top: 12px !important;
+  margin-bottom: 10px !important;
+}
+
+/* ---- P2 #35: Doa Belajar Modal (#skdDoaOv) 2x3 Grid & Arabic Readability ---- */
+#skdDoaOv .skd-doa-tabs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+#skdDoaOv .skd-doa-tabs button {
+  width: 100% !important;
+  justify-content: center !important;
+  min-height: 38px !important;
+  padding: 6px 8px !important;
+  font-size: 12.5px !important;
+  border-radius: 10px !important;
+}
+#skdDoaOv .skd-doa-arab,
+#skdDoaOv [dir="rtl"] {
+  line-height: 2.2 !important;
+  font-size: clamp(22px, 5vw, 28px) !important;
+  padding: 10px 6px !important;
+}
+
+/* ---- P2 #36: Share QR Modal (#shxOv) Clean Mobile Stack ---- */
+@media (max-width: 768px) {
+  #shxOv .shx-grid,
+  #shxOv .shx-body {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  #shxOv .shx-box {
+    padding: 16px 14px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ---- P2 #37: Traktir / PDF Bonus 3-Tier Visual Stepper ---- */
+.skd-tier-step {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+.skd-tier-item {
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.14));
+  background: var(--rc-soft, #F8FAFC);
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.skd-tier-item b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--rc-head, #102C52);
+  margin-bottom: 2px;
+}
+.skd-tier-item.is-top {
+  border-color: rgba(212, 161, 56, 0.55);
+  background: rgba(212, 161, 56, 0.1);
+}
+html[data-theme="dark"] .skd-tier-item {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .skd-tier-item b { color: #F5CE72; }
+
+/* ---- P2 #38: Unified Toast Positioning ---- */
+#skdSysToast, #ux3Net, #exitToast {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  border-radius: 12px !important;
+}
+
+/* ---- P2 #39: Mobile Responsiveness for extras-v2.css (<= 640px) ---- */
+@media (max-width: 640px) {
+  #skdPadOv {
+    padding: 8px !important;
+  }
+  #skdPadWrap {
+    width: 100% !important;
+    height: 82dvh !important;
+    border-radius: 16px !important;
+  }
+  #skdPadBar {
+    padding: 8px 10px !important;
+    gap: 5px !important;
+  }
+  #skdPadBar button {
+    min-height: 32px;
+    padding: 4px 9px !important;
+    font-size: 11.5px !important;
+  }
+  #skdPadBar button.sp-col {
+    min-height: 24px;
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .skd-tier-step {
+    grid-template-columns: 1fr !important;
+    text-align: left;
+  }
+  .skd-tier-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 8px 12px;
+  }
+}
+
+/* ---- P2 #40: Desktop Collapsed Sidebar (72px) Tooltip Overflow Fix ---- */
+@media (min-width: 900px) {
+  #nav {
+    overflow: visible !important;
+  }
+  #nav .nav-list {
+    overflow: visible !important;
+  }
+  #nav .nav-btn[data-tip] {
+    position: relative;
+  }
+  #nav .nav-btn[data-tip]::after {
+    z-index: 300 !important;
+    pointer-events: none !important;
+  }
+}
