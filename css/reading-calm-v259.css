@@ -364,10 +364,12 @@ html body #lesson .anx > b:first-child {
   margin-top: 0 !important;
 }
 
-/* Remove leftover floating lightbulb icon pseudo-element that overlapped "ANALOGI BIAR NEMPEL" */
+/* Remove leftover floating lightbulb icon & giant quote mark on .analogi/.anx */
 html body #lesson .anx > b::before,
 html body #lesson .analogi::before,
-html body #lesson .anx::before {
+html body #lesson .analogi::after,
+html body #lesson .anx::before,
+html body #lesson .anx::after {
   display: none !important;
   content: none !important;
 }
@@ -581,6 +583,8 @@ html body #lesson .sub-tabs {
   padding: 6px !important;
   display: flex !important;
   flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
   gap: 6px !important;
   background: var(--rc-soft) !important;
   border: 1px solid var(--rc-border) !important;
@@ -594,7 +598,8 @@ html body #lesson .sub-tabs {
 html body #lesson .sbt button,
 html body #lesson .ltabs button,
 html body #lesson .sub-tabs button {
-  padding: 7px 13px !important;
+  flex: 0 0 auto !important;
+  padding: 7px 14px !important;
   min-height: 36px !important;
   border-radius: 8px !important;
   border: 1px solid transparent !important;
