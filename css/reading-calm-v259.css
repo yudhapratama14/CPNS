@@ -235,3 +235,40 @@ html body #lesson .skd-feyn {
   border: 1px solid var(--rc-border) !important;
   border-radius: 14px !important;
 }
+
+/* 8. Dark Mode contrast fixes for sub-material tabs & .coret headings */
+html[data-theme="dark"] body #lesson .sbt,
+html[data-theme="dark"] body #lesson .ltabs,
+html[data-theme="dark"] body #lesson .sub-tabs {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, .18) !important;
+}
+
+html[data-theme="dark"] body #lesson .sbt button,
+html[data-theme="dark"] body #lesson .ltabs button,
+html[data-theme="dark"] body #lesson .sub-tabs button {
+  color: #CBD5E1 !important;
+  background: transparent !important;
+}
+
+html[data-theme="dark"] body #lesson .sbt button.is-active,
+html[data-theme="dark"] body #lesson .sbt button.on,
+html[data-theme="dark"] body #lesson .ltabs button.is-active,
+html[data-theme="dark"] body #lesson .sub-tabs button.is-active {
+  background: #1B2942 !important;
+  color: #F8FAFC !important;
+  border-color: rgba(148, 163, 184, .28) !important;
+}
+
+html[data-theme="dark"] body #lesson .coret [style*="color:#0"],
+html[data-theme="dark"] body #lesson .coret [style*="color:#1"],
+html[data-theme="dark"] body #lesson .coret [style*="color:#2"],
+html[data-theme="dark"] body #lesson .coret [style*="color: #0"],
+html[data-theme="dark"] body #lesson .coret [style*="color: #1"] {
+  color: #E6EDF7 !important;
+}
+
+/* Hide legacy .skd-u-bar whenever .skd-ltool is present */
+html body #lesson:has(.skd-ltool) .skd-u-bar {
+  display: none !important;
+}

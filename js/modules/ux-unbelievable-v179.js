@@ -401,37 +401,30 @@
       var mat = lesson.querySelector(".subm, .lc.materi");
       if (!mat) return;
       decorateTerms(mat);
-      if (lesson.querySelector("#skdClozeBtn")) return;
 
       var moreTray = lesson.querySelector(".skd-ltool .ltool-more");
-      var bar;
-      if (moreTray) {
-        bar = document.createElement("span");
-        bar.className = "skd-u-inline";
-        bar.style.display = "contents";
-        bar.innerHTML =
-          '<button type="button" id="skdClozeBtn" title="Sembunyikan kata kunci tebal untuk latihan hafalan"><span>Hafalan</span></button>' +
-          '<button type="button" id="skdBioBtn" title="Tebalkan awal kata untuk baca cepat"><span>Bionic</span></button>' +
-          '<button type="button" id="skdMnemBtn" title="Daftar semua singkatan & jembatan keledai SKD"><span>Keledai</span></button>' +
-          '<button type="button" id="skdCmdBtn" title="Pencarian cepat (Ctrl+K)"><span>Cari</span></button>';
-        moreTray.appendChild(bar);
-      } else {
-        var host = mat.classList.contains("subm") && mat.parentNode ? mat.parentNode : mat;
-        if (host.querySelector(":scope > .skd-u-bar") || mat.querySelector(".skd-u-bar")) return;
-        bar = document.createElement("div");
-        bar.className = "skd-u-bar";
-        bar.innerHTML =
-          '<span class="skd-u-lbl">Alat Baca</span>' +
-          '<button type="button" class="skd-u-pill" id="skdClozeBtn" title="Sembunyikan kata kunci tebal untuk latihan hafalan">Hafalan</button>' +
-          '<button type="button" class="skd-u-pill" id="skdBioBtn" title="Tebalkan awal kata untuk baca cepat">Bionic</button>' +
-          '<button type="button" class="skd-u-pill" id="skdMnemBtn" title="Daftar semua singkatan & jembatan keledai SKD">Keledai</button>' +
-          '<button type="button" class="skd-u-pill" id="skdCmdBtn" title="Pencarian cepat (Ctrl+K)">Cari</button>';
-        if (mat.classList.contains("subm") && mat.parentNode) {
-          mat.parentNode.insertBefore(bar, mat);
-        } else {
-          mat.insertBefore(bar, mat.firstChild);
+      if (!moreTray) {
+        if (!lesson._skdUbarRetry) {
+          lesson._skdUbarRetry = setTimeout(function () {
+            lesson._skdUbarRetry = 0;
+            mountLessonTools();
+          }, 180);
         }
+        return;
       }
+      // Remove any legacy .skd-u-bar if already present
+      lesson.querySelectorAll(".skd-u-bar").forEach(function (el) { el.remove(); });
+      if (moreTray.querySelector("#skdClozeBtn")) return;
+
+      var bar = document.createElement("span");
+      bar.className = "skd-u-inline";
+      bar.style.display = "contents";
+      bar.innerHTML =
+        '<button type="button" id="skdClozeBtn" title="Sembunyikan kata kunci tebal untuk latihan hafalan"><span>Hafalan</span></button>' +
+        '<button type="button" id="skdBioBtn" title="Tebalkan awal kata untuk baca cepat"><span>Bionic</span></button>' +
+        '<button type="button" id="skdMnemBtn" title="Daftar semua singkatan & jembatan keledai SKD"><span>Keledai</span></button>' +
+        '<button type="button" id="skdCmdBtn" title="Pencarian cepat (Ctrl+K)"><span>Cari</span></button>';
+      moreTray.appendChild(bar);
 
       bar.querySelector("#skdClozeBtn").addEventListener("click", function () {
         var curMat = lesson.querySelector(".subm, .lc.materi") || mat;
