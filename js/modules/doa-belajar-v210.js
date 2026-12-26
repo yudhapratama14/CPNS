@@ -174,7 +174,8 @@
     });
 
     var close = function () {
-      sset(SS_SESS, "1");
+      sset(SS_SESS, String(Date.now()));
+      lset("skd-doa-lastday", new Date().toISOString().slice(0, 10));
       ov.classList.remove("is-open");
     };
     ov.querySelector(".skd-doa-x").addEventListener("click", close);
@@ -240,16 +241,31 @@
     else bar.insertAdjacentElement("afterend", btn);
   }
 
+  function isSessionDone() {
+    var v = sget(SS_SESS, "");
+    if (!v) return false;
+    // Reset otomatis kalau ganti hari atau sudah lewat 4 jam (penting untuk tab PWA di HP yang tidak pernah ditutup)
+    var today = new Date().toISOString().slice(0, 10);
+    if (lget("skd-doa-lastday", "") !== today) return false;
+    var ts = parseInt(v, 10);
+    if (!isNaN(ts) && ts > 1000000000000 && (Date.now() - ts) > 4 * 60 * 60 * 1000) return false;
+    return true;
+  }
+
+  var _doaTimer = 0;
   function onLessonOpened() {
     setTimeout(mountLessonPill, 150);
     setTimeout(mountLessonPill, 480);
     var every = lget(LS_EVERY, "0") === "1";
-    var doneSess = sget(SS_SESS, "0") === "1";
-    if (every || !doneSess) {
-      setTimeout(function () {
+    if (every || !isSessionDone()) {
+      clearTimeout(_doaTimer);
+      _doaTimer = setTimeout(function () {
         var les = document.getElementById("lesson");
-        if (les && !les.hidden) openDoaModal();
-      }, 220);
+        var ov = document.getElementById("skdDoaOv");
+        if (les && !les.hidden && (!ov || !ov.classList.contains("is-open"))) {
+          openDoaModal();
+        }
+      }, 240);
     }
   }
 
@@ -266,20 +282,24 @@
     var lastHead = "";
     var check = function () {
       var nowHidden = !!les.hidden;
-      var curHead = (les.querySelector("h2,h1")?.textContent || "").trim();
+      var hEl = les.querySelector("h2,h1");
+      var curHead = (hEl && hEl.textContent ? hEl.textContent : "").trim();
       if (nowHidden) {
         var ovClose = document.getElementById("skdDoaOv");
         if (ovClose) ovClose.classList.remove("is-open");
-      } else if (wasHidden || (curHead && curHead !== lastHead)) {
-        lastHead = curHead;
+      } else if (wasHidden || (curHead && curHead !== lastHead) || (!isSessionDone() && !document.getElementById("skdDoaOv"))) {
+        if (curHead) lastHead = curHead;
         onLessonOpened();
       }
       wasHidden = nowHidden;
     };
     new MutationObserver(check).observe(les, { attributes: true, attributeFilter: ["hidden"], childList: true });
     document.addEventListener("click", function (ev) {
-      var t = ev.target && ev.target.closest && ev.target.closest("#peta .lcard[data-id], #lbCard, .skd-mm-node");
-      if (t) setTimeout(check, 220);
+      var t = ev.target && ev.target.closest && ev.target.closest("#peta .lcard, .tile, #lbCard, .skd-mm-node, .rec-go");
+      if (t) {
+        setTimeout(check, 220);
+        setTimeout(check, 550);
+      }
     }, true);
     if (!les.hidden) check();
   }
