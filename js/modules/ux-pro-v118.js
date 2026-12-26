@@ -183,9 +183,9 @@
       var show = false;
       if (id === "skdSm2Card" || id === "skdFavCard") {
         show = (tab === "peta");
-      } else if (id === "skdHm90Card" || /Heatmap/i.test(txt)) {
+      } else if (id === "skdHm90Card" || id === "skdRoadmapCard" || /Heatmap|Peta Jalan/i.test(txt)) {
         show = (tab === "rencana");
-      } else if (id === "skdUPrefsCard" || id === "skdTrophyCard" || /Lencana|Alat Cepat/i.test(txt)) {
+      } else if (id === "skdUPrefsCard" || id === "skdTrophyCard" || id === "skdCheatCard" || /Lencana|Alat Cepat|Cheat-Sheet/i.test(txt)) {
         show = (tab === "target");
       } else if (id === "skdEmailRec" || id === "skdFaqCard") {
         show = (tab === "analisis");

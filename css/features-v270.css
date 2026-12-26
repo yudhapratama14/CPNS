@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Saku CPNS — v270 Feature Suite Styles
+   #1 Mode CAT BKN Asli (Strict UI)
+   #14 Mode Jebakan Skor 4 vs 5 (Khusus TKP)
+   #42 Cheat-Sheet 1 Halaman Siap Cetak A4 (Eksklusif Progres Saya Rp5.000)
+   #49 Smooth SW Update Toast
+   #50 Peta Jalan Belajar 30 Hari (Eksklusif Progres Saya Rp5.000)
+   ========================================================================== */
+
+/* ---- #1: Mode CAT BKN Asli (Strict UI Toggle & Exam Skin) ---- */
+.skd-cat-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 44, 82, .16);
+  background: var(--cp-surface, #fff);
+  color: var(--ink, #102C52);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.skd-cat-toggle input { accent-color: #102C52; width: 15px; height: 15px; margin: 0; }
+html[data-theme="dark"] .skd-cat-toggle {
+  background: #131D2E;
+  border-color: rgba(148, 163, 184, .24);
+  color: #E6EDF7;
+}
+
+/* Active Strict CAT BKN Layout when exam is running */
+html.skd-cat-strict body:has(#arT) {
+  background: #F3F4F6 !important;
+}
+html.skd-cat-strict[data-theme="dark"] body:has(#arT) {
+  background: #0B1120 !important;
+}
+html.skd-cat-strict body:has(#arT) #nav,
+html.skd-cat-strict body:has(#arT) #pmo,
+html.skd-cat-strict body:has(#arT) #skdDuelBanner,
+html.skd-cat-strict body:has(#arT) .mkm {
+  display: none !important;
+}
+html.skd-cat-strict body:has(#arT) #ar .ar-top,
+html.skd-cat-strict body:has(#arT) #ar .ar-hd {
+  background: #111827 !important;
+  color: #F9FAFB !important;
+  border-radius: 8px !important;
+  padding: 10px 16px !important;
+  border: 1px solid #374151 !important;
+}
+html.skd-cat-strict body:has(#arT) #ar .ar-q,
+html.skd-cat-strict body:has(#arT) #ar .ar-card,
+html.skd-cat-strict body:has(#arT) #ar .card {
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  border: 1px solid #D1D5DB !important;
+}
+html.skd-cat-strict[data-theme="dark"] body:has(#arT) #ar .ar-q,
+html.skd-cat-strict[data-theme="dark"] body:has(#arT) #ar .card {
+  border-color: #334155 !important;
+}
+html.skd-cat-strict body:has(#arT) #ar .ar-o {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+.skd-cat-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #1F2937;
+  color: #F9FAFB;
+  margin-left: 8px;
+}
+
+/* ---- #14: Mode Jebakan Skor 4 vs 5 Khusus TKP ---- */
+.skd-tkp45-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  margin: 0 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 44, 82, .18);
+  background: var(--cp-surface, #fff);
+  color: var(--ink, #102C52);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.skd-tkp45-btn:hover { background: var(--cp-soft, #F7F9FC); }
+html[data-theme="dark"] .skd-tkp45-btn {
+  background: #131D2E;
+  border-color: rgba(148, 163, 184, .24);
+  color: #F1F5F9;
+}
+
+#skdTkp45Ov {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, .62);
+}
+#skdTkp45Ov[hidden] { display: none !important; }
+.skd-tkp45-box {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--cp-surface, #fff);
+  color: var(--ink, #0F172A);
+  border: 1px solid var(--cp-border, rgba(16,44,82,.12));
+  border-radius: 16px;
+  padding: 20px;
+}
+html[data-theme="dark"] .skd-tkp45-box { background: #131D2E; color: #E6EDF7; }
+.skd-tkp45-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.skd-tkp45-hd h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.skd-tkp45-meta { font-size: 12px; color: var(--ink-soft, #556275); margin-bottom: 10px; }
+.skd-tkp45-q { font-size: 15px; line-height: 1.65; font-weight: 600; margin: 0 0 14px; }
+.skd-tkp45-opts { display: flex; flex-direction: column; gap: 8px; }
+.skd-tkp45-opt {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cp-border, rgba(16,44,82,.16));
+  background: var(--cp-soft, #F8FAFC);
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.skd-tkp45-opt.is-5 { border-color: #16A34A !important; background: rgba(22, 163, 74, .10) !important; }
+.skd-tkp45-opt.is-4 { border-color: #D97706 !important; background: rgba(217, 119, 6, .10) !important; }
+.skd-tkp45-fb {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--cp-soft, #F8FAFC);
+  border: 1px solid var(--cp-border, rgba(16,44,82,.12));
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.skd-tkp45-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* ---- #49: Smooth SW Update Banner ---- */
+#skdSwUpd {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  z-index: 10090;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(16, 44, 82, .28);
+  max-width: calc(100vw - 24px);
+}
+#skdSwUpd button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 0;
+  background: #D4A138;
+  color: #0F172A;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ---- #42 Cheat-Sheet A4 & #50 Roadmap 30 Hari (Progres Saya Rp5.000) ---- */
+.skd-pro-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(212, 161, 56, .18);
+  color: #8A6112;
+  margin-left: 6px;
+}
+html[data-theme="dark"] .skd-pro-tag { color: #F5CE72; background: rgba(212, 161, 56, .20); }
+
+.skd-cs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.skd-cs-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cp-border, rgba(16,44,82,.14));
+  background: var(--cp-soft, #F7F9FC);
+  color: var(--ink, #102C52);
+  cursor: pointer;
+  text-align: left;
+}
+.skd-cs-btn b { font-size: 13.5px; font-weight: 700; }
+.skd-cs-btn small { font-size: 12px; color: var(--ink-soft, #556275); font-weight: 400; }
+html[data-theme="dark"] .skd-cs-btn { background: #182338; color: #F1F5F9; }
+html[data-theme="dark"] .skd-cs-btn small { color: #94A3B8; }
+
+.skd-rm-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(16, 44, 82, .10);
+  overflow: hidden;
+  margin: 10px 0 12px;
+}
+.skd-rm-bar > i {
+  display: block;
+  height: 100%;
+  background: #102C52;
+  border-radius: 999px;
+  transition: width .2s ease;
+}
+html[data-theme="dark"] .skd-rm-bar { background: rgba(148, 163, 184, .18); }
+html[data-theme="dark"] .skd-rm-bar > i { background: #D4A138; }
+
+.skd-rm-weeks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.skd-rm-wbtn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--cp-border, rgba(16,44,82,.16));
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.skd-rm-wbtn.is-on {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+html[data-theme="dark"] .skd-rm-wbtn.is-on {
+  background: #D4A138;
+  color: #0F172A;
+  border-color: #D4A138;
+}
+
+.skd-rm-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--cp-border, rgba(16,44,82,.12));
+  border-radius: 12px;
+  overflow: hidden;
+}
+.skd-rm-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cp-border, rgba(16,44,82,.10));
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.skd-rm-item:last-child { border-bottom: 0; }
+.skd-rm-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: #102C52; flex: none; }
+.skd-rm-item.is-done { opacity: .62; text-decoration: line-through; }
+.skd-rm-day { font-weight: 700; min-width: 52px; color: var(--ink, #102C52); flex: none; }
+html[data-theme="dark"] .skd-rm-day { color: #E5B64C; }
+
+.skd-pro-lockbox {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--cp-border, rgba(16,44,82,.24));
+  background: var(--cp-soft, #F8FAFC);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.skd-pro-lockbox button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-pro-lockbox button { background: #D4A138; color: #0F172A; }
