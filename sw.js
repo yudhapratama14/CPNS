@@ -1,4 +1,4 @@
-const V = 'saku-cpns-v263';
+const V = 'saku-cpns-v264';
 const CORE = [
   "./","index.html","manifest.json","icon-192.png","icon-512.png",
   "css/core.css","css/body.css?v=23","css/ui-upgrade.css?v=33","css/sidebar.css?v=13",
