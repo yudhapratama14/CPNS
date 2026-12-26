@@ -607,6 +607,8 @@
       if (document.documentElement.classList.contains("sepia-read")) tb.querySelector('[data-act="sepia"]').classList.add("is-on");
       if (document.documentElement.classList.contains("focus-study")) tb.querySelector('[data-act="focus"]').classList.add("is-on");
       mb.parentNode.insertBefore(tb, mb.nextSibling);
+      window.__skdHasLtoolDoa = true;
+      lesson.querySelectorAll(".skd-doa-pill").forEach(function (el) { el.remove(); });
     }
     var noteBtn = tb.querySelector('[data-act="note"]');
     if (noteBtn) {

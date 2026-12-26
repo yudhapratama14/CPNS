@@ -222,7 +222,10 @@
   function mountLessonPill() {
     var les = document.getElementById("lesson");
     if (!les || les.hidden) return;
-    if (les.querySelector(".skd-ltool [data-act='doa']")) return;
+    if (window.__skdHasLtoolDoa || les.querySelector(".skd-ltool [data-act='doa']")) {
+      les.querySelectorAll(".skd-doa-pill").forEach(function (el) { el.remove(); });
+      return;
+    }
     if (les.querySelector(".skd-doa-pill")) return;
     var bar = les.querySelector(".skd-u-bar") || les.querySelector(".back") || les.firstElementChild;
     if (!bar) return;

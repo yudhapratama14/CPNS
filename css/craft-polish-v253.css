@@ -236,8 +236,13 @@ html body .skd-feyn {
 
 /* ---- #21: Simplified Lesson Reading Toolbar (.skd-ltool) ---- */
 html body #lesson .skd-ltool {
-  display: flex;
-  flex-direction: column;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
   gap: 8px;
   padding: 10px 12px;
   background: var(--cp-surface);
@@ -247,9 +252,11 @@ html body #lesson .skd-ltool {
 }
 
 html body #lesson .skd-ltool .ltool-grp {
-  display: flex;
-  flex-wrap: wrap;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
   align-items: center;
+  width: 100%;
   gap: 6px;
 }
 
@@ -264,6 +271,28 @@ html body #lesson .skd-ltool .ltool-more[hidden] {
 
 html body #lesson .skd-ltool .ltool-more-btn {
   margin-left: auto;
+}
+
+/* Never duplicate Doa Belajar pill when toolbar Doa exists */
+#lesson:has(.skd-ltool [data-act="doa"]) .skd-doa-pill {
+  display: none !important;
+}
+
+/* ---- Arena Paket Acak badge & Juara label spacing ---- */
+html body .ar-card[data-p="acak"] .ar-num,
+html body .ar-card[data-p="acak"] .ar-k {
+  font-size: 11px;
+  letter-spacing: -0.02em;
+}
+
+html body [data-ch] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ---- #36: Uniform Cerita Tabel HTML formatting + smooth mobile scroll ---- */
@@ -367,6 +396,13 @@ html body #lesson .mc ul li::marker {
   }
 
   /* #46 Keep "Contoh PDF" button cleanly visible on Mobile Home */
+  html body #kopiHome .kopi-offer {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
   html body #kopiHome .kopi-offer .pv-btn {
     display: inline-flex !important;
     align-items: center;
@@ -374,8 +410,51 @@ html body #lesson .mc ul li::marker {
     min-height: 36px;
     padding: 6px 12px;
     font-size: 12.5px;
-    margin-top: 6px;
+    margin-top: 4px;
   }
+
+  /* Lift floating controls cleanly above fixed mobile bottom nav dock */
+  html body #uiTopBtn,
+  html body #mtTop,
+  html body #skdTocBtn,
+  html body .toc-fab {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html body #skdPomo,
+  html body [aria-label="Timer fokus belajar"] {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 12px !important;
+    transform: scale(0.92);
+    transform-origin: left bottom;
+  }
+
+  /* Prevent Home "Coba:" search suggestion chips from clipping on right */
+  html body .s-sug,
+  html body .srch-sug,
+  html body .coba-row {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+  }
+}
+
+/* ---- Progres Saya Locked Card Dark Mode Contrast Fix ---- */
+html[data-theme="dark"] body .bp-card.pg-lock,
+html[data-theme="dark"] body #bpPanel .pg-lock {
+  background: #131D2E !important;
+  background-color: #131D2E !important;
+  border: 1px solid rgba(148, 163, 184, .22) !important;
+  color: #E6EDF7 !important;
+}
+
+html[data-theme="dark"] body .bp-card.pg-lock .bp-t,
+html[data-theme="dark"] body .bp-card.pg-lock h3 {
+  color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] body .bp-card.pg-lock .bp-sub,
+html[data-theme="dark"] body .bp-card.pg-lock p {
+  color: #94A3B8 !important;
 }
 
 /* ---- #19: Dark Mode audit for inline-styled light cards & boxes ---- */

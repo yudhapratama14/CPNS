@@ -508,7 +508,7 @@
     var debTick = window.__debounce ? window.__debounce(tick, 240) : tick;
     ["view-progres", "view-tryout", "lesson"].forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) new MutationObserver(debTick).observe(el, { childList: true, subtree: true });
+      if (el) new MutationObserver(debTick).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

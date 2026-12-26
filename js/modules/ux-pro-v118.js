@@ -285,7 +285,7 @@
     var vp = document.getElementById("view-progres");
     if (vp) {
       new MutationObserver(window.__debounce ? window.__debounce(tick, 180) : tick)
-        .observe(vp, { childList: true, subtree: true });
+        .observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
     }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
