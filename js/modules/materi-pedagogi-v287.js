@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Saku CPNS — Pedagogi, Ilmu Belajar & Anti-Lupa (#56–#70) (v287)
+   - #56 & #62: Kartu "Inti 60 Detik" + tag Wajib Hafal / Paham Pola di 25 bab
+   - #59 & #60: Mnemonik & Trigger-Action "Ketemu Kata Ini -> Arahkan ke Ini"
+   - #63: Cross-Link interaktif lintas bab terkait
+   - #65: Kartu "5 Salah Kaprah Terbesar Pejuang CPNS" per bidang (TWK/TIU/TKP)
+   - #70: Metadata estimasi waktu baca, jumlah soal, & level kesulitan realistis
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ---- 1. Konten #65 (5 Salah Kaprah Terbesar) & #60 (Trigger-Action) di MATERI ---- */
+  if (typeof MATERI !== "undefined") {
+    function add(k, html) {
+      if (MATERI[k] && MATERI[k].indexOf(html.slice(0, 48)) === -1) MATERI[k] += html;
+    }
+
+    add("nas",
+      '<h4>5 Salah Kaprah Terbesar Pejuang CPNS di TWK</h4>' +
+      '<ol>' +
+        '<li><b>Mengira TWK cukup hafal pasal mentah:</b> Soal 2026 menguji penerapan pasal ke kasus nyata (penalaran), bukan tanya bunyi teks semata.</li>' +
+        '<li><b>Tertukar wewenang MA vs MK dan Grasi vs Amnesti:</b> Ingat <code>GR-MA</code> (Grasi/Rehabilitasi → MA) dan <code>AA-DPR</code> (Amnesti/Abolisi → DPR).</li>' +
+        '<li><b>Mengira opsi yang terdengar heroik pasti benar:</b> Niat baik yang melanggar kewenangan hukum/prosedur tetap salah.</li>' +
+        '<li><b>Menganggap Pancasila/UUD/NKRI sebagai "Identitas Nasional":</b> Keempatnya adalah <b>Konsensus Kebangsaan</b>; identitas nasional berupa simbol (bahasa, bendera, lambang, lagu).</li>' +
+        '<li><b>Meremehkan EYD V &amp; Kalimat Efektif:</b> Padahal 5-6 soal Bahasa Indonesia adalah lumbung poin tercepat di TWK.</li>' +
+      '</ol>'
+    );
+
+    add("hitung",
+      '<h4>5 Salah Kaprah Terbesar Pejuang CPNS di TIU</h4>' +
+      '<ol>' +
+        '<li><b>Menghitung angka besar secara manual:</b> Buang 2 menit padahal cukup pakai identitas <code>a² - b²</code>, <code>a³ - b³</code>, atau pecahan istimewa.</li>' +
+        '<li><b>Membalik panah silogisme (<code>P → Q</code> dikira <code>Q → P</code>):</b> Ini jebakan paling sering di verbal.</li>' +
+        '<li><b>Menjawab nilai <code>x</code> tanpa membaca pertanyaan akhir:</b> Sering kali soal menanyakan <code>2x - 5</code> atau selisih umur 3 tahun lagi.</li>' +
+        '<li><b>Hanya menguji angka bulat positif di soal <code>P vs Q</code>:</b> Lupa uji <code>-2, -1/2, 1/2, 2</code> membuat jawaban meleset.</li>' +
+        '<li><b>Terjebak terlalu lama di 1 soal deret/figural sulit:</b> Lewati dulu setelah 45 detik, amankan poin mudah, lalu kembali di akhir.</li>' +
+      '</ol>'
+    );
+
+    add("pel",
+      '<h4>5 Salah Kaprah Terbesar Pejuang CPNS di TKP</h4>' +
+      '<ol>' +
+        '<li><b>Mengira opsi paling panjang otomatis Skor 5:</b> Di 2026 banyak opsi panjang yang diam-diam melanggar SOP atau tidak realistis.</li>' +
+        '<li><b>Memilih sikap "mengerjakan tugas rekan" saat rekan kesulitan TIK:</b> Itu Skor 4 (bikin ketergantungan); Skor 5 adalah <b>mengajari sampai mandiri</b>.</li>' +
+        '<li><b>Berhenti di "minta maaf sopan" saat warga marah:</b> Itu baru Skor 4; Skor 5 harus ada <b>solusi konkret + jaga antrean lain</b>.</li>' +
+        '<li><b>Diam pasif saat ada hoaks/intoleransi di grup kantor:</b> Skor 5 meluruskan dengan tenang dan melapor lewat kanal resmi jika berlanjut.</li>' +
+        '<li><b>Lupa mengecek aspek soal yang sedang diuji:</b> Identifikasi dulu apakah soal menguji Pelayanan, Jejaring, Sosbud, TIK, Profesionalisme, atau Anti Radikalisme.</li>' +
+      '</ol>'
+    );
+  }
+
+  /* ---- 2. Data #56 (Inti 60 Detik), #62 (Hafal vs Pola), #63 (Cross-Link) ---- */
+  var INTI = {
+    nas: { mode: "pola", lvl: "Menengah", pts: ["Bedakan 4 lapis: Cinta Tanah Air (rasa), Nasionalisme (paham persatuan), Patriotisme (rela berkorban), Bela Negara (aksi nyata Ps. 27 ayat 3).", "Waspada lawan nasionalisme: Chauvinisme (merendahkan bangsa lain) vs Etnosentrisme (suku sendiri paling unggul).", "Identitas nasional = simbol negara (bahasa, bendera, lambang, lagu), bukan 4 Konsensus Kebangsaan."], links: [["bela", "Bela Negara"], ["bti", "Bhinneka Tunggal Ika"]] },
+    int: { mode: "pola", lvl: "HOTS", pts: ["Integritas = konsisten selaras nilai meski tanpa pengawasan.", "Bedakan 4 Tipikor rawan ketuker: Suap (sepakat di awal), Gratifikasi (tanpa sepakat, lapor maks 30 hari kerja), Pemerasan (memaksa), Benturan Kepentingan (turut serta di proyek yang diawasi).", "Ingat 7 Core Values ASN: BerAKHLAK (UU ASN 20/2023)."], links: [["prof", "TKP Profesionalisme"], ["bela", "Bela Negara"]] },
+    bela: { mode: "pola", lvl: "Menengah", pts: ["Dasar hukum: Pasal 27 ayat (3) & Pasal 30 ayat (1) UUD 1945 (hak sekaligus kewajiban).", "ASN bekerja jujur, taat pajak, dan menangkal hoaks termasuk bela negara nonfisik.", "Ancaman Hibrida = gabungan serentak militer + nonmiliter."], links: [["nas", "Nasionalisme"], ["nkri", "NKRI"]] },
+    pancasila: { mode: "hafal", lvl: "Menengah", pts: ["Sifat hierarkis-piramidal: sila 4 (musyawarah) tidak boleh melanggar sila 2 (kemanusiaan) & sila 5 (keadilan).", "Nilai Dasar (tetap di Pembukaan) → Instrumental (UU/PP/Perda) → Praksis (perilaku harian).", "Sila 2 = martabat manusia; Sila 5 = pemerataan, hasil karya, gotong royong, tidak boros."], links: [["uud", "UUD 1945"], ["bti", "Bhinneka Tunggal Ika"]] },
+    uud: { mode: "hafal", lvl: "HOTS", pts: ["Pembukaan UUD 1945 tidak dapat diamandemen; semua lembaga negara sejajar (checks and balances).", "Uji UU terhadap UUD → MK (9 hakim: 3 MA, 3 DPR, 3 Presiden); uji bawah UU terhadap UU → MA.", "Angka wajib: 30 hari (RUU sah otomatis / sidang MPR), 60 hari (pilih Wapres), 90 hari (putusan MK)."], links: [["nkri", "NKRI"], ["pancasila", "Pancasila"]] },
+    nkri: { mode: "hafal", lvl: "Menengah", pts: ["Ps. 1 ayat (1): bentuk negara Kesatuan, bentuk pemerintahan Republik, sistem Presidensial.", "6 Urusan Absolut Pusat (PO-HAN-KAM-YUS-MON-AG): Polugri, Hankam, Yustisi, Moneter-Fiskal, Agama.", "Deklarasi Djuanda (13 Des 1957) & UNCLOS 1982 menyatukan laut dan pulau (ZEE 200 mil)."], links: [["uud", "UUD 1945"], ["bela", "Bela Negara"]] },
+    bti: { mode: "pola", lvl: "Fondasi", pts: ["Berasal dari Kitab Sutasoma (Mpu Tantular): tunggal berarti satu, bukan seragam.", "Apatride = ortu Ius Soli, lahir di Ius Sanguinis; Bipatride = ortu Ius Sanguinis, lahir di Ius Soli.", "Hormati keberagaman SARA tanpa mengorbankan netralitas dan aturan hukum."], links: [["nas", "Nasionalisme"], ["sos", "TKP Sosial Budaya"]] },
+    bhs: { mode: "pola", lvl: "Menengah", pts: ["EYD V: di- dipisah untuk tempat (di kantor), dirangkai untuk pasif (dijual); koma wajib sebelum sedangkan/tetapi/melainkan.", "Kata baku BKN: analisis, risiko, izin, praktik, apotek, karier, sekadar, meterai, kuitansi, mengubah.", "Kalimat efektif: bebas pleonasme, punya S+P jelas (tanpa kata depan di depan subjek), dan paralel."], links: [["induktif", "TIU Penalaran Induktif"], ["int", "TWK Integritas"]] },
+    silo: { mode: "pola", lvl: "HOTS", pts: ["Pola sah utama: Modus Ponens (P→Q, P ⊢ Q), Modus Tollens (P→Q, ~Q ⊢ ~P), Rantai (P→Q, Q→R ⊢ P→R).", "HARAM membalik panah (P→Q, Q ⊬ P) atau mengingkari depan (P→Q, ~P ⊬ ~Q).", "Negasi 'Semua A adalah B' = 'Sebagian/Ada A bukan B'."], links: [["analitis", "TIU Penalaran Analitis"], ["induktif", "TIU Induktif"]] },
+    induktif: { mode: "pola", lvl: "Menengah", pts: ["Analogi verbal: buat 1 jembatan kalimat ketat dan pastikan arah hubungannya persis sama.", "Sampel kecil hanya menopang kesimpulan 'cenderung / kemungkinan', coret kata mutlak.", "Korelasi (naik bareng) belum tentu sebab-akibat."], links: [["silo", "TIU Silogisme"], ["bhs", "TWK Bahasa Indonesia"]] },
+    analitis: { mode: "pola", lvl: "HOTS", pts: ["Tulis dulu syarat paling pasti (jangkar) sebelum menggabungkan blok berdampingan.", "Meja bundar: kunci 1 orang di jam 12, cek arah kiri-kanan menghadap pusat meja.", "Eliminasi opsi yang melanggar 1 syarat saja untuk hemat 50% waktu."], links: [["silo", "TIU Silogisme"], ["ctabel", "TIU Cerita Tabel"]] },
+    hitung: { mode: "pola", lvl: "Menengah", pts: ["Hafalkan pecahan istimewa: 1/8=12,5%, 3/8=37,5%, 5/8=62,5%, 1/6=16,67%, 1/7=14,29%.", "Angka tahun besar (2026) pasti pakai identitas a²-b² atau a³-b³.", "Pakai taksir cepat jika opsi berjauhan, atau cek digit akhir jika satuan opsi berbeda semua."], links: [["banding", "TIU P vs Q"], ["cerita", "TIU Soal Cerita"]] },
+    deret: { mode: "pola", lvl: "Menengah", pts: ["Cek berurutan: beda tetap → bertingkat 2 → larik loncat 2/3 → Fibonacci → kuadrat/kubik geser.", "Deret panjang (8-12 suku) naik-turun hampir pasti larik loncat 2 atau loncat 3.", "Deret huruf: ubah ke angka pakai patokan EJOTY (5-10-15-20-25)."], links: [["hitung", "TIU Berhitung"], ["figserial", "TIU Figural Serial"]] },
+    banding: { mode: "pola", lvl: "HOTS", pts: ["Cek tanda +/- dulu sebelum menghitung; eliminasi faktor positif yang sama.", "Uji 4 angka sakti untuk variabel bebas: -2, -1/2, 1/2, 2.", "Waspada 0 < x < 1 (x² makin kecil) dan x² = 9 (x bisa +3 atau -3)."], links: [["hitung", "TIU Berhitung"], ["cerita", "TIU Soal Cerita"]] },
+    cerita: { mode: "pola", lvl: "HOTS", pts: ["Proyek 3 variabel: (P₁ × H₁) / T₁ = (P₂ × H₂) / T₂.", "Diskon ganda a% + b% = a + b - (a×b)/100; naik x% lalu turun x% selalu turun (x²/100)%.", "Samakan seluruh satuan di baris pertama dan cek ulang kalimat tanya terakhir."], links: [["ctabel", "TIU Cerita Tabel"], ["banding", "TIU P vs Q"]] },
+    ctabel: { mode: "pola", lvl: "HOTS", pts: ["Baca kalimat tanya DULU sebelum membaca isi tabel agar fokus ke kolom relevan.", "Cek keterangan satuan di judul (ribuan/jutaan/ton/kuintal).", "Persen kenaikan = (Baru - Lama) / Lama × 100% (penyebut wajib nilai awal)."], links: [["cerita", "TIU Soal Cerita"], ["hitung", "TIU Berhitung"]] },
+    figanalogi: { mode: "pola", lvl: "Menengah", pts: ["Ketidaksamaan: bedakan gambar hasil ROTASI (diputar) vs PENCERMINAN (dibalik kiri-kanan).", "Kubus 3D: dua sisi terpisah 1 petak lurus pasti berhadapan dan tidak bisa terlihat bersamaan.", "Lacak 1 elemen kecil dulu untuk cepat eliminasi 3 opsi salah."], links: [["figserial", "TIU Figural Serial"], ["figmatriks", "TIU Matriks 3x3"]] },
+    figserial: { mode: "pola", lvl: "HOTS", pts: ["Cek 6 perubahan berurutan: rotasi, pencerminan, geser posisi, jumlah sisi/titik, warna, dan 2 elemen independen.", "Hitung sudut rotasi tiap langkah (45° / 90° / 135° CW atau CCW).", "Pola 2 elemen: pisahkan pergerakan bentuk luar dan titik dalam."], links: [["figmatriks", "TIU Matriks 3x3"], ["figanalogi", "TIU Figural Analogi"]] },
+    figmatriks: { mode: "pola", lvl: "HOTS", pts: ["Pastikan aturan baris 1 dan baris 2 identik sebelum diterapkan ke baris 3.", "Cek operasi penggabungan/XOR (elemen sama hilang, elemen beda bertahan).", "Cek distribusi Sudoku: setiap baris/kolom memuat 3 bentuk & 3 arah tepat sekali."], links: [["figserial", "TIU Figural Serial"], ["figanalogi", "TIU Figural Analogi"]] },
+    pel: { mode: "pola", lvl: "Menengah", pts: ["Skor 5 = empatik + solusi konkret + jaga antrean lain + sesuai SOP.", "Prioritaskan kelompok rentan (lansia, disabilitas, ibu hamil) tanpa melanggar prosedur.", "Jangan berhenti di 'minta maaf sopan' (itu biasanya hanya Skor 4)."], links: [["tik", "TKP TIK"], ["prof", "TKP Profesionalisme"]] },
+    jej: { mode: "pola", lvl: "Menengah", pts: ["Buang ego sektoral; jemput bola tanyakan kendala mitra dan sepakati solusi bersama.", "Komunikasi asertif dua arah mengalahkan surat pengingat pasif (Skor 4).", "Jaga hubungan kerja tetap profesional meski ada perbedaan pendapat."], links: [["sos", "TKP Sosial Budaya"], ["pel", "TKP Pelayanan Publik"]] },
+    sos: { mode: "pola", lvl: "Menengah", pts: ["Aktif beradaptasi dengan adat/bahasa lokal di penempatan baru.", "Hormati keberagaman tanpa mengorbankan netralitas ASN dan aturan dinas.", "Bersikap inklusif dan adil lintas latar belakang budaya/agama."], links: [["bti", "TWK Bhinneka"], ["anti", "TKP Anti Radikalisme"]] },
+    tik: { mode: "pola", lvl: "Menengah", pts: ["Tolak klik tautan/.apk mencurigakan, lapor tim TI, dan ingatkan grup agar aman bersama.", "Ajari rekan senior memakai aplikasi baru sampai mandiri (bukan mengerjakan terus-menerus).", "Boleh pakai AI untuk efisiensi, tapi dilarang unggah data rahasia/pribadi warga."], links: [["pel", "TKP Pelayanan Publik"], ["prof", "TKP Profesionalisme"]] },
+    prof: { mode: "pola", lvl: "HOTS", pts: ["Ada konflik kepentingan keluarga/kerabat → lapor atasan dan mundur dari tim penilai.", "Atasan vs aturan → tetap taat aturan, sampaikan risiko secara santun & tertutup.", "Jaga netralitas penuh di medsos dan selesaikan tenggat berdasar prioritas."], links: [["int", "TWK Integritas"], ["pel", "TKP Pelayanan Publik"]] },
+    anti: { mode: "pola", lvl: "HOTS", pts: ["Jangan diam pasif dan jangan main hakim sendiri saat muncul ujaran intoleran/hoaks SARA.", "Skor 5 = ingatkan tenang berbasis fakta/aturan ASN + lapor kanal resmi jika berlanjut.", "Jaga ruang kerja tetap kondusif dan setia pada Pancasila & NKRI."], links: [["nas", "TWK Nasionalisme"], ["sos", "TKP Sosial Budaya"]] }
+  };
+
+  function getActiveSubId() {
+    var les = document.getElementById("lesson");
+    if (!les || les.hidden) return "";
+    var activeSub = les.querySelector(".sbx-b.is-active");
+    if (activeSub && activeSub.dataset && activeSub.dataset.sb) return activeSub.dataset.sb;
+    if (window.__les && window.__les.id) {
+      var id = window.__les.id;
+      if (INTI[id]) return id;
+      var subs = (typeof SUBS !== "undefined" ? SUBS : window.SUBS) || {};
+      if (Array.isArray(subs[id]) && subs[id][0]) return subs[id][0].id;
+    }
+    return "";
+  }
+
+  function mountPedagogi() {
+    var les = document.getElementById("lesson");
+    if (!les || les.hidden) return;
+    var mat = les.querySelector(".subm, .lc.materi");
+    if (!mat) return;
+    var sid = getActiveSubId();
+    var info = INTI[sid];
+    if (!info) return;
+
+    // #70: Accurate reading time + question count + difficulty pill
+    var h2 = les.querySelector(":scope > h2");
+    if (h2 && !les.querySelector(".skd-meta-bar[data-sid='" + sid + "']")) {
+      var oldM = les.querySelector(".skd-meta-bar");
+      if (oldM) oldM.remove();
+      var words = (mat.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+      var mins = Math.max(2, Math.round(words / 210));
+      var qzMap = typeof QZ !== "undefined" ? QZ : window.QZ;
+      var qCount = (qzMap && Array.isArray(qzMap[sid])) ? qzMap[sid].length : 0;
+      var mb = document.createElement("div");
+      mb.className = "skd-meta-bar";
+      mb.setAttribute("data-sid", sid);
+      mb.innerHTML =
+        '<span class="skd-meta-pill">±' + mins + ' menit baca</span>' +
+        (qCount ? '<span class="skd-meta-pill">' + qCount + ' soal latihan</span>' : '') +
+        '<span class="skd-meta-pill">Level: ' + info.lvl + '</span>';
+      h2.insertAdjacentElement("afterend", mb);
+    }
+
+    // #56 & #62: Kartu "Inti 60 Detik" + tag Wajib Hafal / Paham Pola
+    if (!mat.querySelector(".skd-inti60[data-sid='" + sid + "']")) {
+      var oldI = mat.querySelector(".skd-inti60");
+      if (oldI) oldI.remove();
+      var card = document.createElement("div");
+      card.className = "skd-inti60";
+      card.setAttribute("data-sid", sid);
+      var tagCls = info.mode === "hafal" ? "is-hafal" : "is-pola";
+      var tagLbl = info.mode === "hafal" ? "Wajib Hafal Poin Kunci" : "Cukup Paham Pola";
+      card.innerHTML =
+        '<div class="skd-inti60-hd">' +
+          '<b>Inti 60 Detik (Ringkasan Cepat Bab Ini)</b>' +
+          '<span class="skd-inti60-tags"><span class="skd-i60-tag ' + tagCls + '">' + tagLbl + '</span></span>' +
+        '</div>' +
+        '<ul>' + info.pts.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>';
+      var anchor = mat.querySelector(":scope > .sbt, :scope > .mctl, :scope > .skd-ls-wrap");
+      if (anchor) anchor.insertAdjacentElement("beforebegin", card);
+      else mat.insertAdjacentElement("afterbegin", card);
+    }
+
+    // #63: Cross-Link Lintas Bab Terkait
+    if (info.links && info.links.length && !mat.querySelector(".skd-xlink[data-sid='" + sid + "']")) {
+      var oldX = mat.querySelector(".skd-xlink");
+      if (oldX) oldX.remove();
+      var xl = document.createElement("div");
+      xl.className = "skd-xlink";
+      xl.setAttribute("data-sid", sid);
+      xl.innerHTML =
+        '<div class="skd-xlink-hd">Materi terkait yang sering keluar bareng di SKD:</div>' +
+        '<div class="skd-xlink-row">' +
+        info.links.map(function (lk) {
+          return '<button type="button" class="skd-xlink-btn" data-xl="' + lk[0] + '">' + lk[1] + ' →</button>';
+        }).join("") +
+        '</div>';
+      xl.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest && ev.target.closest("[data-xl]");
+        if (!b) return;
+        var target = b.getAttribute("data-xl");
+        // Find parent lesson id if target is a sub-bab
+        var subs = (typeof SUBS !== "undefined" ? SUBS : window.SUBS) || {};
+        var parentId = target;
+        Object.keys(subs).forEach(function (pid) {
+          if (Array.isArray(subs[pid]) && subs[pid].some(function (s) { return s.id === target; })) parentId = pid;
+        });
+        if (typeof window.__openLesson === "function") {
+          window.__openLesson(parentId);
+          if (parentId !== target) {
+            setTimeout(function () {
+              var sb = document.querySelector('#lesson .sbx-b[data-sb="' + target + '"]');
+              if (sb) sb.click();
+            }, 80);
+          }
+        }
+      });
+      mat.appendChild(xl);
+    }
+  }
+
+  var t = 0;
+  function sched() {
+    clearTimeout(t);
+    t = setTimeout(mountPedagogi, 90);
+  }
+
+  function init() {
+    sched();
+    var les = document.getElementById("lesson");
+    if (les) new MutationObserver(sched).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
+    window.addEventListener("skd-lesson-change", sched);
+    document.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest("#lesson .sbx-b, #lesson .tabs2 button[data-t='materi']")) {
+        setTimeout(sched, 80);
+      }
+    }, true);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
