@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Saku CPNS — Community, Transparency, Presentation & Perf (v295, #73-#90)
+   ========================================================================== */
+
+/* ---- #87: Paint performance on Peta Materi groups ---- */
+#peta .grp {
+  content-visibility: auto;
+  contain-intrinsic-size: 320px;
+}
+
+/* ---- #73, #76, #77, #80: Info, Changelog, Transparansi & FAQ Modal ---- */
+#skdInfoOv {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 10050);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+#skdInfoOv[hidden] { display: none !important; }
+.skd-info-box {
+  width: 100%;
+  max-width: 600px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--rc-bg, #FFFFFF);
+  color: var(--rc-ink, #1E293B);
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.14));
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 22px 54px -18px rgba(15, 23, 42, 0.36);
+}
+html[data-theme="dark"] .skd-info-box {
+  background: #131D2E;
+  color: #E6EDF7;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.skd-info-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.skd-info-hd h3 { margin: 0; font-size: 16.5px; color: var(--rc-head, #102C52); }
+html[data-theme="dark"] .skd-info-hd h3 { color: #F1F5F9; }
+.skd-info-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.skd-info-tab {
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.16));
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.skd-info-tab.is-on {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+html[data-theme="dark"] .skd-info-tab.is-on {
+  background: #D4A138;
+  color: #0F172A;
+  border-color: #D4A138;
+}
+
+.skd-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.skd-stat-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--rc-soft, #F8FAFC);
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.1));
+}
+html[data-theme="dark"] .skd-stat-card {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+.skd-stat-card b { display: block; font-size: 20px; color: var(--rc-head, #102C52); }
+html[data-theme="dark"] .skd-stat-card b { color: #F5CE72; }
+.skd-stat-card span { font-size: 12px; color: var(--rc-muted, #475569); }
+
+.skd-faq-item {
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.12));
+  border-radius: 11px;
+  margin-bottom: 8px;
+  background: var(--rc-soft, #F8FAFC);
+}
+html[data-theme="dark"] .skd-faq-item {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+.skd-faq-item summary {
+  padding: 11px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.skd-faq-item p {
+  margin: 0;
+  padding: 0 14px 12px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--rc-muted, #475569);
+}
+
+.skd-testi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skd-testi-card {
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.1));
+  background: var(--rc-soft, #F8FAFC);
+  font-size: 13px;
+  line-height: 1.55;
+}
+html[data-theme="dark"] .skd-testi-card {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+.skd-testi-card small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--rc-muted, #475569);
+}
+
+/* ---- #78 & #90: Quick Request Pills & Diagnostic Copy inside Kotak Saran ---- */
+.skd-sr-extras {
+  margin: 8px 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.skd-sr-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.18));
+  background: var(--rc-soft, #F8FAFC);
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-sr-chip {
+  background: #182438;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+/* ---- #79: Mode Presentasi / Proyektor ---- */
+html.skd-present #nav,
+html.skd-present #pmo,
+html.skd-present #skdPadBtn,
+html.skd-present #mtTop,
+html.skd-present #uxTop,
+html.skd-present .mkm {
+  display: none !important;
+}
+html.skd-present #main {
+  margin-left: 0 !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+html.skd-present #lesson {
+  max-width: 980px !important;
+  margin: 0 auto !important;
+  --skd-fz: 1.22;
+  --fz: 1.22;
+}
+#skdPresentExit {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: var(--z-toast, 10095);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(16, 44, 82, 0.3);
+}
+#skdPresentExit[hidden] { display: none !important; }
+
+/* ---- #75: Verified Kepmen 674 Badge ---- */
+.skd-ver-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(20, 123, 84, 0.11);
+  color: #147B54;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+html[data-theme="dark"] .skd-ver-pill {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86EFAC;
+}
+
+/* ---- Subtle Info & Bantuan Button in Sidebar/Home ---- */
+.skd-info-trigger {
+  margin-top: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.14));
+  background: var(--rc-soft, #F8FAFC);
+  color: var(--rc-head, #102C52);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+html[data-theme="dark"] .skd-info-trigger {
+  background: #182438;
+  color: #E6EDF7;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+@media (max-width: 640px) {
+  #skdInfoOv { align-items: end; padding: 0; }
+  .skd-info-box {
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+    padding: 18px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+  }
+}

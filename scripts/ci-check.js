@@ -39,18 +39,36 @@ for (const f of jsFiles) {
   }
 }
 
-// 4. Anti-longest = correct check on HOTS 674 question banks
-for (const qFile of ["js/modules/twk-tkp-hots-674.js", "js/modules/tiu-hots-674.js"]) {
+// 4. Anti-longest = correct & structural validation across HOTS + Bank50 question banks (#83)
+const bankFiles = [
+  "js/modules/twk-tkp-hots-674.js",
+  "js/modules/tiu-hots-674.js",
+  "js/modules/twk-bank50-a-v270.js",
+  "js/modules/twk-bank50-b-v270.js",
+  "js/modules/tiu-bank50-a-v270.js",
+  "js/modules/tiu-bank50-b-v270.js",
+  "js/modules/tkp-bank50-a-v268.js",
+  "js/modules/tkp-bank50-b-v268.js",
+  "js/modules/tkp-bank50-c-v268.js"
+];
+const TKP_SET = new Set(["pel", "jej", "sos", "tik", "prof", "anti"]);
+for (const qFile of bankFiles) {
   if (!fs.existsSync(qFile)) continue;
   const ctx = { QZ: {}, window: {}, console };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(qFile, "utf8"), ctx);
   let total = 0, longest = 0;
   for (const [id, list] of Object.entries(ctx.QZ)) {
+    if (!Array.isArray(list)) continue;
     for (const it of list) {
       total++;
       if (!Array.isArray(it.o) || it.o.length !== 5) fail(`${qFile}[${id}]: != 5 options`);
+      if (typeof it.a !== "number" || it.a < 0 || it.a > 4) fail(`${qFile}[${id}]: invalid answer index ${it.a}`);
       if (new Set(it.o).size !== 5) fail(`${qFile}[${id}]: duplicate options`);
+      if (TKP_SET.has(id) && Array.isArray(it.s)) {
+        const sorted = [...it.s].sort((a, b) => a - b).join(",");
+        if (sorted !== "1,2,3,4,5") fail(`${qFile}[${id}]: invalid TKP scores ${sorted}`);
+      }
       const lens = it.o.map(x => String(x).length);
       const maxL = Math.max(...lens);
       if (lens[it.a] === maxL && lens.filter(x => x === maxL).length === 1) longest++;

@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Saku CPNS — Community, Transparency, Diagnostics & Offline Cache (v295)
+   Covers #73-#80, #85, #86, #89, #90
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var APP_VER = "v295 (Kepmen PANRB 674/2026)";
+  var diagErrors = [];
+
+  /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
+  window.addEventListener("error", function (e) {
+    if (diagErrors.length >= 10) diagErrors.shift();
+    diagErrors.push((e && e.message) ? String(e.message).slice(0, 120) : "Script error");
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    if (diagErrors.length >= 10) diagErrors.shift();
+    diagErrors.push("Promise: " + String((e && e.reason) || "rejected").slice(0, 100));
+  });
+
+  function getDiagText() {
+    var swOn = "serviceWorker" in navigator && !!navigator.serviceWorker.controller;
+    return [
+      "Saku CPNS " + APP_VER,
+      "Layar: " + window.innerWidth + "x" + window.innerHeight,
+      "Online: " + (navigator.onLine !== false ? "Ya" : "Offline"),
+      "SW: " + (swOn ? "Aktif" : "Belum"),
+      "Error lokal: " + (diagErrors.length ? diagErrors.join(" | ") : "0")
+    ].join(" · ");
+  }
+
+  /* ---- #85: Integrity Checksum Helper (FNV-1a 32-bit) for Progres JSON ---- */
+  window.__skdChecksum = function (str) {
+    var h = 2166136261;
+    var s = String(str || "");
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16).padStart(8, "0");
+  };
+
+  /* ---- #86: Offline Fallback Cache for Leaderboard & Donor Wall ---- */
+  if (typeof window.fetch === "function" && !window.__skdFetchWrapped) {
+    window.__skdFetchWrapped = true;
+    var origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      var url = typeof input === "string" ? input : (input && input.url) || "";
+      var ep = window.SAKU_ENDPOINT || "";
+      var isGet = !init || !init.method || String(init.method).toUpperCase() === "GET";
+      var isPublicGet = ep && isGet && url.indexOf(ep) === 0 && (url.indexOf("a=rank") > -1 || url.indexOf("a=") === -1);
+      if (!isPublicGet) return origFetch(input, init);
+      var ck = "skd-offcache-" + window.__skdChecksum(url);
+      return origFetch(input, init).then(function (res) {
+        if (res && res.ok) {
+          res.clone().text().then(function (txt) {
+            if (txt && txt.length < 120000) {
+              try { localStorage.setItem(ck, txt); } catch (e) {}
+            }
+          }).catch(function () {});
+        }
+        return res;
+      }).catch(function (err) {
+        try {
+          var cached = localStorage.getItem(ck);
+          if (cached) {
+            return new Response(cached, { status: 200, headers: { "Content-Type": "application/json", "X-Saku-Offline": "1" } });
+          }
+        } catch (e) {}
+        throw err;
+      });
+    };
+  }
+
+  /* ---- #89: Anti-Double-Submit Cooldown Guard (2.5s) ---- */
+  var SUBMIT_SEL = "#srSend, #pdSave, #rkSend, .kp-submit";
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest(SUBMIT_SEL);
+    if (!b) return;
+    var now = Date.now();
+    if (b._skdCool && now - b._skdCool < 2500) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      return;
+    }
+    b._skdCool = now;
+  }, true);
+
+  /* ---- #73, #76, #77, #80: Info, Changelog, Transparansi & FAQ Modal ---- */
+  function countTotals() {
+    var qzMap = typeof QZ !== "undefined" ? QZ : window.QZ;
+    var matMap = typeof MATERI !== "undefined" ? MATERI : window.MATERI;
+    var qN = 0, mN = 0;
+    if (qzMap) Object.keys(qzMap).forEach(function (k) { if (Array.isArray(qzMap[k])) qN += qzMap[k].length; });
+    if (matMap) mN = Object.keys(matMap).filter(function (k) { return k.indexOf("__") !== 0; }).length;
+    return { qN: qN, mN: mN };
+  }
+
+  function openInfoModal(startTab) {
+    var ov = document.getElementById("skdInfoOv");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "skdInfoOv";
+      ov.setAttribute("role", "dialog");
+      ov.setAttribute("aria-modal", "true");
+      ov.innerHTML = '<div class="skd-info-box" id="skdInfoBox"></div>';
+      ov.addEventListener("click", function (ev) { if (ev.target === ov) ov.hidden = true; });
+      document.body.appendChild(ov);
+    }
+    var box = ov.querySelector("#skdInfoBox");
+    var tab = startTab || "baru";
+    var st = countTotals();
+
+    function render() {
+      var body = "";
+      if (tab === "baru") {
+        body =
+          '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
+            '<li><b>v295:</b> Modal Info &amp; FAQ, Deep-Link bagikan 1 soal, Mode Presentasi, fallback offline Leaderboard/Donatur, dan validator bank soal CI.</li>' +
+            '<li><b>v292-v294:</b> Pengurutan otomatis seluruh 25 sub-bab materi (Konsep → Isi → Cara → Jebakan → Pendalaman) + sinkronisasi penuh ke Progres Saya.</li>' +
+            '<li><b>v285-v287:</b> 70 upgrade materi Kepmen PANRB 674/2026 (100 Kata Baku BKN, Tabel Pecahan, Beda Skor 5 vs 4, Inti 60 Detik, Cross-Link).</li>' +
+            '<li><b>v280-v284:</b> 50 upgrade UI/UX Desktop &amp; Mobile (Peta Soal, Dark/Sepia Mode, Aksesibilitas WCAG AA, Print A4).</li>' +
+            '<li><b>v270:</b> Mode CAT BKN Asli, Drill TKP 4 vs 5, 50+ soal per sub-bab, Cheat-Sheet A4 &amp; Roadmap 30 Hari.</li>' +
+          '</ul>';
+      } else if (tab === "faq") {
+        var faqs = [
+          ["Gimana cara pindah progres dari HP ke Laptop?", "Buka menu Progres Saya, klik Simpan dari sini untuk unggah ke cloud, lalu di perangkat baru masukkan kode 8 karakter lu di tab Pulihkan di sini."],
+          ["Traktir Rp25.000 atau Rp30.000 dapat PDF apa saja?", "Rp20.000 dapat PDF Jurus Kilat TKP, Rp25.000 dapat TKP + TIU, dan Rp30.000 dapat lengkap TKP + TIU + TWK lewat kode bukti yang sama."],
+          ["Gimana cara instal Saku CPNS jadi aplikasi di HP?", "Di Android (Chrome): ketuk titik tiga kanan atas → Tambahkan ke layar utama. Di iPhone (Safari): ketuk ikon Share (kotak panah atas) → Add to Home Screen."],
+          ["Lupa kode Progres Saya, gimana cara pulihkan?", "Buka menu Progres Saya → Lupa kode, lalu masukkan nomor HP yang didaftarkan saat aktivasi, atau kirim bukti lewat Kotak Saran."]
+        ];
+        body = faqs.map(function (f) {
+          return '<details class="skd-faq-item"><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>';
+        }).join("");
+      } else {
+        body =
+          '<div class="skd-stat-grid">' +
+            '<div class="skd-stat-card"><b>' + st.mN + '</b><span>Sub-bab Materi Kepmen 674/2026</span></div>' +
+            '<div class="skd-stat-card"><b>' + st.qN.toLocaleString("id-ID") + '+</b><span>Soal Latihan + Pembahasan</span></div>' +
+            '<div class="skd-stat-card"><b>22 Paket</b><span>Simulasi Tryout CAT (2.420 Soal)</span></div>' +
+            '<div class="skd-stat-card"><b>' + APP_VER.split(" ")[0] + '</b><span>Versi Aplikasi &amp; Offline PWA</span></div>' +
+          '</div>' +
+          '<div class="skd-testi-list">' +
+            '<div class="skd-testi-card">"Pembahasan kenapa opsi lain salah dan drill TKP skor 4 vs 5 bikin skor TKP gw naik dari 178 ke 204 pas simulasi."<small>Raka · Pejuang Formasi Analis Kebijakan</small></div>' +
+            '<div class="skd-testi-card">"Enak banget bisa belajar offline di kereta pakai HP, terus tinggal sinkron progres ke laptop pas malam."<small>Nadia · Pejuang Formasi Pranata Komputer</small></div>' +
+          '</div>';
+      }
+
+      box.innerHTML =
+        '<div class="skd-info-hd"><h3>Info, Bantuan &amp; Transparansi</h3><button type="button" class="pgx-btn" id="skdInfoX">Tutup</button></div>' +
+        '<div class="skd-info-tabs">' +
+          '<button type="button" class="skd-info-tab' + (tab === "baru" ? " is-on" : "") + '" data-it="baru">Apa yang Baru?</button>' +
+          '<button type="button" class="skd-info-tab' + (tab === "faq" ? " is-on" : "") + '" data-it="faq">FAQ Bantuan</button>' +
+          '<button type="button" class="skd-info-tab' + (tab === "stat" ? " is-on" : "") + '" data-it="stat">Statistik &amp; Cerita</button>' +
+        '</div>' +
+        body;
+      box.querySelector("#skdInfoX").onclick = function () { ov.hidden = true; };
+      box.querySelectorAll("[data-it]").forEach(function (b) {
+        b.onclick = function () { tab = b.getAttribute("data-it"); render(); };
+      });
+    }
+    ov.hidden = false;
+    render();
+  }
+
+  /* ---- #79: Mode Presentasi / Proyektor ---- */
+  function togglePresent(force) {
+    var on = typeof force === "boolean" ? force : !document.documentElement.classList.contains("skd-present");
+    document.documentElement.classList.toggle("skd-present", on);
+    var ex = document.getElementById("skdPresentExit");
+    if (!ex) {
+      ex = document.createElement("button");
+      ex.id = "skdPresentExit";
+      ex.type = "button";
+      ex.textContent = "Keluar Mode Presentasi (Esc)";
+      ex.onclick = function () { togglePresent(false); };
+      document.body.appendChild(ex);
+    }
+    ex.hidden = !on;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.documentElement.classList.contains("skd-present")) {
+      togglePresent(false);
+    }
+  });
+
+  /* ---- #74: Deep-Link 1 Soal (?soal=sid|idx) ---- */
+  function handleDeepLinkSoal() {
+    var m = /[?&]soal=([a-z0-9_]+)(?:%7C|\|)(\d+)/i.exec(location.search || "");
+    if (!m) return;
+    var sid = m[1], qi = parseInt(m[2], 10) || 0;
+    var subs = (typeof SUBS !== "undefined" ? SUBS : window.SUBS) || {};
+    var parentId = sid;
+    Object.keys(subs).forEach(function (pid) {
+      if (Array.isArray(subs[pid]) && subs[pid].some(function (s) { return s.id === sid; })) parentId = pid;
+    });
+    setTimeout(function () {
+      if (typeof window.__openLesson !== "function") return;
+      window.__openLesson(parentId);
+      setTimeout(function () {
+        var latBtn = document.querySelector('#lesson .tabs2 button[data-t="latihan"]');
+        if (latBtn) latBtn.click();
+        setTimeout(function () {
+          var dot = document.querySelector('#lesson .lt-dots button[data-qi="' + qi + '"]');
+          if (dot) dot.click();
+        }, 160);
+      }, 140);
+    }, 350);
+  }
+
+  /* ---- Mount UI Enhancements ---- */
+  function mountAll() {
+    // 1. Sidebar Info & Bantuan trigger
+    var navMoti = document.getElementById("navMotiBox");
+    if (navMoti && !document.getElementById("skdInfoBtn")) {
+      var ib = document.createElement("button");
+      ib.id = "skdInfoBtn";
+      ib.type = "button";
+      ib.className = "skd-info-trigger";
+      ib.textContent = "Info, FAQ & Pembaruan";
+      ib.onclick = function () { openInfoModal("baru"); };
+      navMoti.insertAdjacentElement("afterend", ib);
+    }
+
+    var les = document.getElementById("lesson");
+    if (les && !les.hidden) {
+      // #75: Verified Kepmen 674 badge inside .skd-meta-bar
+      var mb = les.querySelector(".skd-meta-bar");
+      if (mb && !mb.querySelector(".skd-ver-pill")) {
+        var vp = document.createElement("span");
+        vp.className = "skd-ver-pill";
+        vp.textContent = "✓ Kepmen PANRB 674/2026";
+        mb.appendChild(vp);
+      }
+
+      // #79: Mode Presentasi button inside .skd-ltool
+      var ltool = les.querySelector(".skd-ltool");
+      if (ltool && !ltool.querySelector("#skdPresBtn")) {
+        var pb = document.createElement("button");
+        pb.id = "skdPresBtn";
+        pb.type = "button";
+        pb.className = "skd-u-pill";
+        pb.textContent = "Presentasi";
+        pb.title = "Perbesar teks & sembunyikan sidebar untuk belajar bareng / Zoom";
+        pb.onclick = function () { togglePresent(); };
+        ltool.appendChild(pb);
+      }
+
+      // #74: Bagikan 1 Soal button inside .skd-qz-tools
+      var qtools = les.querySelector(".skd-qz-tools");
+      if (qtools && !qtools.querySelector("#skdShareQBtn")) {
+        var sb = document.createElement("button");
+        sb.id = "skdShareQBtn";
+        sb.type = "button";
+        sb.className = "skd-qz-pill";
+        sb.textContent = "Bagikan soal";
+        sb.onclick = function () {
+          var sid = (window.__les && window.__les.id) || "";
+          var curDot = les.querySelector(".lt-dots button.now");
+          var qi = curDot ? curDot.getAttribute("data-qi") : "0";
+          var link = location.origin + location.pathname + "?soal=" + encodeURIComponent(sid) + "|" + qi;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(function () {
+              sb.textContent = "✓ Link soal disalin";
+              setTimeout(function () { sb.textContent = "Bagikan soal"; }, 2000);
+            }).catch(function () {});
+          }
+        };
+        qtools.appendChild(sb);
+      }
+    }
+
+    // #78 & #90: Request pills & Copy Diagnostic Info inside Kotak Saran (.sr-ov)
+    var sr = document.querySelector(".sr-ov");
+    if (sr && !sr.querySelector(".skd-sr-extras")) {
+      var ta = sr.querySelector("textarea");
+      if (ta) {
+        var ex = document.createElement("div");
+        ex.className = "skd-sr-extras";
+        ex.innerHTML =
+          '<button type="button" class="skd-sr-chip" data-req="Request Paket Tryout baru">+ Request Paket TO</button>' +
+          '<button type="button" class="skd-sr-chip" data-req="Request tambahan materi/soal: ">+ Request Materi</button>' +
+          '<button type="button" class="skd-sr-chip" data-diag="1">Salin info diagnostik</button>';
+        ta.insertAdjacentElement("beforebegin", ex);
+        ex.addEventListener("click", function (ev) {
+          var b = ev.target && ev.target.closest && ev.target.closest(".skd-sr-chip");
+          if (!b) return;
+          if (b.getAttribute("data-diag")) {
+            var info = getDiagText();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(info).catch(function () {});
+            }
+            ta.value = (ta.value ? ta.value + "\n\n" : "") + "[" + info + "]";
+            b.textContent = "✓ Info ditempel";
+            setTimeout(function () { b.textContent = "Salin info diagnostik"; }, 2000);
+          } else {
+            var pre = b.getAttribute("data-req") || "";
+            if (ta.value.indexOf(pre) === -1) ta.value = pre + ta.value;
+            ta.focus();
+          }
+        });
+      }
+    }
+  }
+
+  var t = 0;
+  function sched() { clearTimeout(t); t = setTimeout(mountAll, 90); }
+
+  function init() {
+    sched();
+    handleDeepLinkSoal();
+    var les = document.getElementById("lesson");
+    if (les) new MutationObserver(sched).observe(les, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    window.addEventListener("skd-lesson-change", sched);
+    document.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest(".sr-cta, [data-saran], #lesson .tabs2 button")) {
+        setTimeout(sched, 120);
+      }
+    }, true);
+    window.__skdInfo = openInfoModal;
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
