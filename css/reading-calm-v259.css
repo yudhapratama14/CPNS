@@ -399,38 +399,42 @@ html body #lesson .anx .anx-o {
 html body #lesson .anx .anx-o > i {
   display: flex !important;
   align-items: baseline !important;
-  gap: 10px !important;
+  gap: 8px !important;
   font-style: normal !important;
   background: transparent !important;
   border: 0 !important;
   border-bottom: 1px solid var(--rc-border) !important;
   border-radius: 0 !important;
-  padding: 9px 2px !important;
+  padding: 7px 2px !important;
   margin: 0 !important;
   box-shadow: none !important;
   color: var(--rc-ink) !important;
   font-size: calc(14.5px * var(--fz, 1)) !important;
-  line-height: 1.58 !important;
+  line-height: 1.5 !important;
 }
 
 html body #lesson .anx .anx-o > i > em {
+  display: inline-block !important;
   flex: none !important;
-  width: 20px !important;
+  width: 22px !important;
+  min-width: 22px !important;
   height: auto !important;
-  min-width: 20px !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  color: var(--rc-muted) !important;
+  color: var(--rc-head) !important;
   font-style: normal !important;
-  font-size: 13.5px !important;
+  font-size: 14px !important;
   font-weight: 700 !important;
   text-align: left !important;
+  white-space: nowrap !important;
+  line-height: 1.5 !important;
 }
 
 html body #lesson .anx .anx-o > i > em::after {
   content: ".";
+  display: inline !important;
 }
 
 html body #lesson .anx .anx-d {
