@@ -158,10 +158,158 @@ html body select {
 
 html body .skd-ls-btn,
 html body .skd-u-pill,
-html body .tabs2 button,
 html body .ar-badge,
 html body .skd-doa-pill {
   border-radius: var(--cp-r-pill);
+}
+
+/* ---- Sleek 1-row Segmented Control for .tabs2 (2 or 3 tabs) ---- */
+html body #lesson .tabs2 {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  padding: 5px !important;
+  border-radius: 14px !important;
+  background: var(--cp-soft) !important;
+  border: 1px solid var(--cp-border) !important;
+  box-shadow: none !important;
+  margin: 10px 0 12px !important;
+}
+
+html body #lesson .tabs2:has(> button:nth-child(3)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+html body #lesson .tabs2 > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-height: 42px !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--ink-soft, #475569) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease !important;
+}
+
+html body #lesson .tabs2 > button.is-active,
+html body #lesson .tabs2 > button.is-on-lab {
+  background: var(--cp-surface) !important;
+  color: var(--cp-navy) !important;
+  border-color: var(--cp-border) !important;
+  box-shadow: 0 1px 3px rgba(16, 44, 82, .08) !important;
+}
+
+html[data-theme="dark"] body #lesson .tabs2 > button {
+  color: #94A3B8 !important;
+}
+
+html[data-theme="dark"] body #lesson .tabs2 > button.is-active,
+html[data-theme="dark"] body #lesson .tabs2 > button.is-on-lab {
+  background: #1B2942 !important;
+  color: #F8FAFC !important;
+  border-color: rgba(148, 163, 184, .22) !important;
+}
+
+/* Remove broken solid grey pseudo-square on Lab Interaktif tab */
+html body #lesson .tabs2 > button[data-skd-labtab]::before {
+  display: none !important;
+  content: none !important;
+}
+
+html body #lesson .tabs2 > button .skd-lt-ic {
+  flex: none;
+  opacity: .85;
+}
+
+@media (max-width: 520px) {
+  html body #lesson .tabs2 > button {
+    font-size: 12.5px !important;
+    padding: 7px 6px !important;
+    gap: 4px !important;
+  }
+  html body #lesson .tabs2 > button .skd-lt-ic {
+    display: none !important;
+  }
+}
+
+/* ---- Compact, crisp #skdToc ("Lompat cepat ke bagian") ---- */
+html body #lesson #skdToc {
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  border-radius: 12px !important;
+  background: var(--cp-surface) !important;
+  border: 1px solid var(--cp-border) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+html body #lesson #skdToc > summary {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 11px 14px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--ink, #102C52) !important;
+  cursor: pointer !important;
+  list-style: none !important;
+}
+
+html body #lesson #skdToc > summary::-webkit-details-marker {
+  display: none !important;
+}
+
+html body #lesson #skdToc > summary::after {
+  content: "▾";
+  font-size: 12px;
+  opacity: .65;
+  transition: transform .15s ease;
+}
+
+html body #lesson #skdToc[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+html body #lesson #skdToc .toc-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  padding: 0 14px 12px !important;
+  border-top: 1px solid var(--cp-border) !important;
+  padding-top: 10px !important;
+}
+
+html body #lesson #skdToc:not([open]) .toc-links {
+  display: none !important;
+}
+
+/* ---- Calm motivation bar above .tabs2 (no uneven faded gradient) ---- */
+html body #lesson .skd-motiv,
+html body #lesson #skdMotiv {
+  background: #FFFBEB !important;
+  background-image: none !important;
+  border: 1px solid rgba(212, 161, 56, .28) !important;
+  border-left: 3px solid var(--cp-gold) !important;
+  border-radius: 12px !important;
+  padding: 9px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #102C52 !important;
+}
+
+html[data-theme="dark"] body #lesson .skd-motiv,
+html[data-theme="dark"] body #lesson #skdMotiv {
+  background: #172338 !important;
+  border-color: rgba(212, 161, 56, .30) !important;
+  color: #F1F5F9 !important;
 }
 
 /* ---- #14: Flatten nested cards-inside-cards ---- */

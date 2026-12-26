@@ -143,7 +143,7 @@
         labBtn.addEventListener("click", function () { setLabMode(les, true); });
         tabs2.appendChild(labBtn);
       }
-      labBtn.innerHTML = 'Lab Interaktif <span class="tb-n">' + count + '</span>';
+      labBtn.innerHTML = '<svg class="skd-lt-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M8.5 14h7"/></svg><span>Lab Interaktif</span><span class="tb-n">' + count + '</span>';
       // Pastikan klik Materi/Latihan keluar dari mode Lab
       tabs2.querySelectorAll('button[data-t]').forEach(function (b) {
         if (b._skdLabHooked) return;
