@@ -49,6 +49,67 @@
     );
   }
 
+  /* ---- 1b. Urutkan seluruh section <h4> ke tab OUTLINE yang tepat (Konsep -> Isi -> Cara -> Jebakan -> Pendalaman) ---- */
+  function organizeAllOutlines() {
+    if (typeof MATERI === "undefined" || typeof OUTLINE === "undefined") return;
+    function cleanTitle(raw) {
+      return String(raw || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+    }
+    function pickGroupIndex(title, groups) {
+      var n = groups.length;
+      if (n <= 1) return 0;
+      var t = title.toLowerCase();
+      function findTab(re, fb) {
+        for (var i = 0; i < n; i++) {
+          if (re.test(String(groups[i].g || "").toLowerCase())) return i;
+        }
+        return Math.min(n - 1, Math.max(0, fb));
+      }
+      // 1. Jebakan, Red Flag, Mitos, Salah Kaprah, Dilema, Beda Tipis, Fallacy
+      if (/jebakan|red flag|mitos|salah kaprah|dilema|beda tipis|sesat pikir|fallacy|pengganggu|lawan|skor 5 vs/i.test(t)) {
+        return findTab(/jebakan|soal|dilema|kasus|skor/i, n >= 4 ? 3 : n - 1);
+      }
+      // 2. Cara mengerjakan, Strategi, Algoritma, Trik, Framework, Checklist, Panduan, Bedah, Pemanasan
+      if (/strategi|algoritma|trik|framework|checklist|panduan|bedah|cara |pemanasan|taksir|kapan harus|sketsa/i.test(t)) {
+        return findTab(/cara|strategi|langkah|pola|teknik/i, n >= 3 ? 2 : n - 1);
+      }
+      // 3. Konsep, Peta Kompas, Core Values, Sejarah, Asas, Hak & Kewajiban, Wawasan, Alur UU
+      if (/konsep|kompas|berakhlak|sejarah|asas |hak &|wawasan|alur resmi|pembeda super|pembeda 3|pembeda tantangan|pembeda sikap/i.test(t)) {
+        return findTab(/konsep|identitas|dasar|aturan|wilayah|nilai/i, 0);
+      }
+      // 4. Isi / Tabel / Matriks / Hierarki / Kewenangan / Angka / Kaidah / Kata Baku / Rumus / Pecahan / Pola Deret / Tokoh
+      if (/tabel|matriks|hierarki|kewenangan|angka|tenggat|kaidah|kata baku|rumus|formula|pecahan|pola deret|kuantor|peta batas|peta kritis|peta tokoh|peta 6|peta 10/i.test(t)) {
+        return findTab(/isi|korupsi|lembaga|ejaan|baku|rumus|pola|materi|wujud|butir/i, Math.min(1, n - 1));
+      }
+      // 5. Studi Kasus / Coret-coretan / Konteks Digital / Netralitas / Pendalaman
+      return findTab(/pendalaman|kasus|contoh|terapan|praktik/i, n - 1);
+    }
+
+    Object.keys(OUTLINE).forEach(function (id) {
+      var html = MATERI[id];
+      var groups = OUTLINE[id];
+      if (typeof html !== "string" || !Array.isArray(groups) || !groups.length) return;
+      var existing = new Set();
+      groups.forEach(function (g) {
+        (g.i || []).forEach(function (x) {
+          if (x && x.t) existing.add(cleanTitle(x.t));
+        });
+      });
+      var re = /<h4[^>]*>([\s\S]*?)<\/h4>/gi, m;
+      while ((m = re.exec(html)) !== null) {
+        var rawT = m[1].replace(/<[^>]+>/g, "").trim();
+        var normT = cleanTitle(m[1]);
+        if (!normT || existing.has(normT)) continue;
+        existing.add(normT);
+        var gi = pickGroupIndex(normT, groups);
+        if (groups[gi] && Array.isArray(groups[gi].i)) {
+          groups[gi].i.push({ t: rawT });
+        }
+      }
+    });
+  }
+  organizeAllOutlines();
+
   /* ---- 2. Data #56 (Inti 60 Detik), #62 (Hafal vs Pola), #63 (Cross-Link) ---- */
   var INTI = {
     nas: { mode: "pola", lvl: "Menengah", pts: ["Bedakan 4 lapis: Cinta Tanah Air (rasa), Nasionalisme (paham persatuan), Patriotisme (rela berkorban), Bela Negara (aksi nyata Ps. 27 ayat 3).", "Waspada lawan nasionalisme: Chauvinisme (merendahkan bangsa lain) vs Etnosentrisme (suku sendiri paling unggul).", "Identitas nasional = simbol negara (bahasa, bendera, lambang, lagu), bukan 4 Konsensus Kebangsaan."], links: [["bela", "Bela Negara"], ["bti", "Bhinneka Tunggal Ika"]] },
