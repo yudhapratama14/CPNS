@@ -429,6 +429,14 @@ html body #lesson .mc ul li::marker {
     transform-origin: left bottom;
   }
 
+  /* Prevent #skdPadBtn (Coret-coret) from overlapping "Lewatkan soal ini" in Mobile Exam Mode */
+  html body #skdPadBtn {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+  }
+
   /* Prevent Home "Coba:" search suggestion chips from clipping on right */
   html body .s-sug,
   html body .srch-sug,
@@ -455,6 +463,12 @@ html[data-theme="dark"] body .bp-card.pg-lock h3 {
 html[data-theme="dark"] body .bp-card.pg-lock .bp-sub,
 html[data-theme="dark"] body .bp-card.pg-lock p {
   color: #94A3B8 !important;
+}
+
+html[data-theme="dark"] body #skdEndBox .se-jumps button {
+  background: #1B2840 !important;
+  color: #E6EDF7 !important;
+  border-color: rgba(148, 163, 184, .24) !important;
 }
 
 /* ---- #19: Dark Mode audit for inline-styled light cards & boxes ---- */
