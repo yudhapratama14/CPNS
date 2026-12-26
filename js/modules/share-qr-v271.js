@@ -272,19 +272,26 @@
     var s = document.createElement("style");
     s.id = "skdQrStyle";
     s.textContent =
-      ".skd-qr-card{margin:12px 0;padding:14px;border-radius:14px;border:1px solid rgba(16,44,82,.12);background:var(--cp-soft,#F7F9FC);text-align:center}" +
-      "html[data-theme='dark'] .skd-qr-card{background:#182338;border-color:rgba(148,163,184,.2)}" +
-      ".skd-qr-card h4{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--ink,#102C52)}" +
+      /* Align all 6 share channel cards uniformly & stretch Salin/Unduh gambar full width */
+      "#shxOv .shx-ch{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}" +
+      "#shxOv .shx-tools{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:100%!important}" +
+      "#shxOv .shx-tools button{width:100%!important;justify-content:center!important;border-style:solid!important}" +
+      /* Full-width balanced horizontal QR strip at bottom of modal (eliminates empty left-column void) */
+      "#shxOv .skd-qr-card{grid-column:1 / -1;display:flex;align-items:center;gap:18px;margin:4px 0 0;padding:16px 18px;border-radius:14px;border:1px solid rgba(16,44,82,.12);background:var(--cp-soft,#F7F9FC);text-align:left}" +
+      "html[data-theme='dark'] #shxOv .skd-qr-card{background:#182338;border-color:rgba(148,163,184,.2)}" +
+      ".skd-qr-wrap{flex:none;padding:8px;border-radius:12px;background:#fff;border:1px solid rgba(16,44,82,.10)}" +
+      ".skd-qr-wrap canvas{display:block;width:116px;height:116px;image-rendering:pixelated}" +
+      ".skd-qr-info{flex:1;min-width:0}" +
+      ".skd-qr-card h4{margin:0 0 4px;font-size:14.5px;font-weight:700;color:var(--ink,#102C52)}" +
       "html[data-theme='dark'] .skd-qr-card h4{color:#F8FAFC}" +
-      ".skd-qr-card p{margin:0 0 10px;font-size:12.5px;color:var(--ink-soft,#556275)}" +
+      ".skd-qr-card p{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:var(--ink-soft,#556275)}" +
       "html[data-theme='dark'] .skd-qr-card p{color:#94A3B8}" +
-      ".skd-qr-wrap{display:inline-block;padding:10px;border-radius:12px;background:#fff;border:1px solid rgba(16,44,82,.10)}" +
-      ".skd-qr-wrap canvas{display:block;width:168px;height:168px;image-rendering:pixelated}" +
-      ".skd-qr-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}" +
-      ".skd-qr-btn{padding:8px 13px;border-radius:10px;border:1px solid rgba(16,44,82,.18);background:#fff;color:#102C52;font-size:12.5px;font-weight:600;cursor:pointer}" +
+      ".skd-qr-acts{display:flex;gap:8px;flex-wrap:wrap}" +
+      ".skd-qr-btn{padding:8px 14px;border-radius:10px;border:1px solid rgba(16,44,82,.18);background:#fff;color:#102C52;font-size:12.5px;font-weight:600;cursor:pointer}" +
       ".skd-qr-btn.pri{background:#102C52;color:#fff;border-color:#102C52}" +
       "html[data-theme='dark'] .skd-qr-btn{background:#131D2E;color:#E6EDF7;border-color:rgba(148,163,184,.24)}" +
-      "html[data-theme='dark'] .skd-qr-btn.pri{background:#D4A138;color:#0F172A;border-color:#D4A138}";
+      "html[data-theme='dark'] .skd-qr-btn.pri{background:#D4A138;color:#0F172A;border-color:#D4A138}" +
+      "@media (max-width:640px){#shxOv .skd-qr-card{flex-direction:column;text-align:center;gap:12px}.skd-qr-wrap canvas{width:148px;height:148px}.skd-qr-acts{justify-content:center}}";
     document.head.appendChild(s);
   }
 
@@ -299,12 +306,14 @@
     card.id = "skdQrCard";
     card.className = "skd-qr-card";
     card.innerHTML =
-      '<h4>Bagikan lewat QR Code (Scan)</h4>' +
-      '<p>Scan langsung pakai kamera HP atau unduh PNG untuk dibagikan ke teman.</p>' +
       '<div class="skd-qr-wrap" id="skdQrPreview"></div>' +
-      '<div class="skd-qr-acts">' +
-        '<button type="button" class="skd-qr-btn pri" id="skdQrDlCard">Unduh Kartu QR (PNG)</button>' +
-        '<button type="button" class="skd-qr-btn" id="skdQrDlPlain">Unduh QR Polos</button>' +
+      '<div class="skd-qr-info">' +
+        '<h4>Bagikan lewat QR Code (Scan)</h4>' +
+        '<p>Arahkan kamera HP untuk langsung buka Saku CPNS, atau unduh PNG untuk dibagikan ke teman &amp; grup belajar.</p>' +
+        '<div class="skd-qr-acts">' +
+          '<button type="button" class="skd-qr-btn pri" id="skdQrDlCard">Unduh Kartu QR (PNG)</button>' +
+          '<button type="button" class="skd-qr-btn" id="skdQrDlPlain">Unduh QR Polos</button>' +
+        '</div>' +
       '</div>';
 
     var preview = card.querySelector("#skdQrPreview");
@@ -312,8 +321,8 @@
     card.querySelector("#skdQrDlCard").onclick = function () { downloadQr("card"); };
     card.querySelector("#skdQrDlPlain").onclick = function () { downloadQr("plain"); };
 
-    var tools = mainPane.querySelector(".shx-tools");
-    if (tools) tools.insertAdjacentElement("afterend", card);
+    var note = mainPane.querySelector("[data-note]");
+    if (note) note.insertAdjacentElement("beforebegin", card);
     else mainPane.appendChild(card);
   }
 
