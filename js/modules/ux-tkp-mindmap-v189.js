@@ -147,7 +147,7 @@
         c2.innerHTML +=
           '<div class="skd-ix-box" id="skdEiQ" style="text-align:center;font-weight:700;margin-bottom:8px"></div>' +
           '<div class="skd-ix-grid2">' +
-            '<button type="button" class="skd-lab-b" data-ei="do">🔥 Penting &amp; Mendesak (Kerjakan!)</button>' +
+            '<button type="button" class="skd-lab-b" data-ei="do">Penting &amp; Mendesak (Kerjakan!)</button>' +
             '<button type="button" class="skd-lab-b" data-ei="plan">📅 Penting, Tak Mendesak (Jadwalkan)</button>' +
             '<button type="button" class="skd-lab-b" data-ei="del">🤝 Mendesak, Rutin (Delegasikan)</button>' +
             '<button type="button" class="skd-lab-b" data-ei="drop">🚫 Tidak Penting (Tunda/Abaikan)</button>' +

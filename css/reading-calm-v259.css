@@ -551,3 +551,226 @@ html[data-theme="dark"] body #lesson .coret [style*="color: #1"] {
 html body #lesson:has(.skd-ltool) .skd-u-bar {
   display: none !important;
 }
+
+/* ==========================================================================
+   9. COMPLETE UNIFIED MATERIAL POLISH (v269):
+      Sub-tabs (.sbt), Key-Value (.kv), Diagrams (.dwg/.skd-buku-card/.mc-cx),
+      Footnote (.fn), Reading Tables (.tbw/.tb), and Controls (.mctl/.bar).
+   ========================================================================== */
+
+/* 9a. Clean, non-clipping Sub-Material Tabs (.sbt / .ltabs / .sub-tabs) */
+html body #lesson .sbt,
+html body #lesson .ltabs,
+html body #lesson .sub-tabs {
+  position: relative !important;
+  top: auto !important;
+  margin: 0 0 14px !important;
+  padding: 6px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  background: var(--rc-soft) !important;
+  border: 1px solid var(--rc-border) !important;
+  border-radius: 12px !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+}
+
+html body #lesson .sbt button,
+html body #lesson .ltabs button,
+html body #lesson .sub-tabs button {
+  padding: 7px 13px !important;
+  min-height: 36px !important;
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--rc-muted) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+html body #lesson .sbt button.is-active,
+html body #lesson .sbt button.on,
+html body #lesson .ltabs button.is-active,
+html body #lesson .sub-tabs button.is-active {
+  background: var(--rc-bg) !important;
+  color: var(--rc-head) !important;
+  border-color: var(--rc-border) !important;
+  box-shadow: 0 1px 2px rgba(16, 44, 82, .06) !important;
+}
+
+/* 9b. Unified Key-Value Definition Lists (.kv) */
+html body #lesson .kv {
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: var(--rc-bg) !important;
+  border: 1px solid var(--rc-border) !important;
+  border-radius: 12px !important;
+}
+
+html body #lesson .kv > div {
+  padding: 12px 16px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rc-border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+html body #lesson .kv > div:last-child {
+  border-bottom: 0 !important;
+}
+
+html body #lesson .kv > div > b {
+  font-size: calc(14px * var(--fz, 1));
+  font-weight: 700;
+  color: var(--rc-head);
+}
+
+html body #lesson .kv > div > span {
+  font-size: calc(14.5px * var(--fz, 1));
+  line-height: 1.65;
+  color: var(--rc-ink);
+}
+
+/* 9c. Unified Visual, Stikman & Diagram Cards (.dwg, .dw, .skd-buku-card, .mc-cx, .vz) */
+html body #lesson .dwg,
+html body #lesson .skd-buku-card,
+html body #lesson .mc-cx {
+  background: var(--rc-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--rc-border) !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  margin: 16px 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html body #lesson .dwg svg,
+html body #lesson .skd-buku-card svg,
+html body #lesson .mc-cx svg,
+html body #lesson .vz svg {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 0 auto;
+}
+
+html body #lesson .dwc {
+  margin: 10px 0 0 !important;
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  color: var(--rc-muted) !important;
+  text-align: center;
+}
+
+html body #lesson .bk-hd {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: var(--rc-muted) !important;
+  margin: 0 0 10px !important;
+  padding: 0 0 8px !important;
+  border-bottom: 1px solid var(--rc-border) !important;
+  background: transparent !important;
+}
+
+/* 9d. Calm Footnote / Info Cards (.fn inside #lesson, excluding fraction .skd-frac > .fn) */
+html body #lesson .fn:not(.skd-frac > .fn) {
+  background: #FAF8F3 !important;
+  border: 1px solid var(--rc-border) !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  margin: 14px 0 !important;
+  box-shadow: none !important;
+  color: var(--rc-ink) !important;
+}
+
+html[data-theme="dark"] body #lesson .fn:not(.skd-frac > .fn) {
+  background: #172033 !important;
+}
+
+/* 9e. Crisp Editorial Reading Tables (.tbw & table.tb) across all 116 material tables */
+html body #lesson .tbw {
+  margin: 16px 0 !important;
+  border: 1px solid var(--rc-border) !important;
+  border-radius: 12px !important;
+  background: var(--rc-bg) !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: none !important;
+}
+
+html body #lesson .tbw table.tb {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 0 !important;
+  border: 0 !important;
+  font-size: calc(14px * var(--fz, 1)) !important;
+}
+
+html body #lesson .tbw table.tb th {
+  background: var(--rc-soft) !important;
+  color: var(--rc-head) !important;
+  font-weight: 600 !important;
+  padding: 10px 13px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rc-border) !important;
+  text-align: left !important;
+  line-height: 1.4 !important;
+}
+
+html body #lesson .tbw table.tb td {
+  padding: 10px 13px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--rc-border) !important;
+  color: var(--rc-ink) !important;
+  text-align: left !important;
+  line-height: 1.58 !important;
+  vertical-align: top !important;
+}
+
+html body #lesson .tbw table.tb tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+
+html body #lesson .tbw table.tb tbody tr:nth-child(even) td {
+  background: rgba(16, 44, 82, .018);
+}
+
+html[data-theme="dark"] body #lesson .tbw table.tb tbody tr:nth-child(even) td {
+  background: rgba(148, 163, 184, .035);
+}
+
+/* 9f. Compact, quiet reading progress & "Buka semua" row (.mctl) */
+html body #lesson .mctl {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin: 0 0 12px !important;
+  padding: 4px 2px !important;
+  font-size: 13px !important;
+  color: var(--rc-muted) !important;
+}
+
+html body #lesson .mctl button {
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--rc-border) !important;
+  background: var(--rc-bg) !important;
+  color: var(--rc-head) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}

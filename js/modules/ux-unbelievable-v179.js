@@ -113,7 +113,7 @@
         ov.setAttribute("aria-modal", "true");
         ov.innerHTML =
           '<div class="skd-cmd-box">' +
-          '<div class="skd-cmd-top"><b style="font-size:15px;flex:1">✨ Apa yang Baru di Saku CPNS</b><button type="button" class="skd-u-pill" id="skdLogX">Tutup ✕</button></div>' +
+          '<div class="skd-cmd-top"><b style="font-size:15px;flex:1">Apa yang Baru di Saku CPNS</b><button type="button" class="skd-u-pill" id="skdLogX">Tutup ✕</button></div>' +
           '<div class="skd-mnem-body">' +
           CHANGELOG.map(function (c) {
             return '<div style="padding:12px 14px;border-radius:12px;border:1px solid rgba(100,116,139,.2)">' +
@@ -637,7 +637,7 @@
         box.className = "pgx-card skd-hm-card skd-u-prefs";
         box.style.display = curTab === "target" ? "" : "none";
         box.innerHTML =
-          '<div class="skd-hm-head"><h3 style="margin:0;font-size:15px">🎨 Tema Tenang &amp; Alat Cepat</h3><button type="button" class="skd-u-pill" id="skdLogBtn">✨ Apa yang Baru</button></div>' +
+          '<div class="skd-hm-head"><h3 style="margin:0;font-size:15px">🎨 Tema Tenang &amp; Alat Cepat</h3><button type="button" class="skd-u-pill" id="skdLogBtn">Apa yang Baru</button></div>' +
           '<div class="skd-tp-row">' +
           [["light", "☀️ Paper"], ["sepia", "📜 Sepia"], ["slate", "🌙 Slate"], ["forest", "🌲 Forest"], ["amoled", "🖤 AMOLED"]].map(function (x) {
             return '<button type="button" class="skd-tp-btn' + (curP === x[0] ? " is-on" : "") + '" data-tp="' + x[0] + '">' + x[1] + "</button>";
