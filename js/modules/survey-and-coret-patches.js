@@ -301,40 +301,8 @@ build()})();
 ;
 
 /* === script#168 #tebak-soal-js === */
-
-(function(){
-var L=document.getElementById("lesson");if(!L)return;
-function answer(ol,d){
- var m=(d.textContent||"").match(/Jawaban\s*:?\s*([\s\S]{1,200})/);if(!m)return -1;
- var t=m[1].trim(),li=[].slice.call(ol.children),x=t.match(/^([A-E])(?![A-Za-z])/);
- if(x)return"ABCDE".indexOf(x[1]);
- for(var i=0;i<li.length;i++){var o=li[i].textContent.trim();if(o&&t.indexOf(o)===0)return i}
- return -1}
-function scan(){[].forEach.call(L.querySelectorAll("ol:not(.gq)"),function(ol){
- var d=ol.nextElementSibling;if(!d||d.tagName!=="DETAILS")return;
- var a=answer(ol,d);if(a<0||a>=ol.children.length)return;
- ol.classList.add("gq");ol.dataset.a=a;d.open=false;
- [].forEach.call(ol.children,function(li){li.tabIndex=0;li.setAttribute("role","button")})})}
-function pick(li){
- var ol=li.parentNode;if(ol.classList.contains("done"))return;
- var a=+ol.dataset.a,ok=ol.children[a]===li,d=ol.nextElementSibling;
- ol.classList.add("done");ol.children[a].classList.add("ya");if(!ok)li.classList.add("no");
- var f=document.createElement("div"),s=document.createElement("span"),b=document.createElement("button");
- f.className="gq-fb "+(ok?"good":"bad");f.setAttribute("aria-live","polite");s.textContent=ok?"Benar! Mantap.":"Belum tepat. Jawabannya "+"ABCDE"[a]+".";b.type="button";b.textContent="Coba lagi";
- b.onclick=function(){ol.classList.remove("done");[].forEach.call(ol.children,function(c){c.classList.remove("ya","no")});d.open=false;f.remove()};
- f.append(s,b);var ex=ol.closest("article.ex");
- if(ex){var nx=ex.nextElementSibling,n=document.createElement("button");n.type="button";n.className="gq-next";
-  var more=nx&&nx.matches("article.ex");n.textContent=more?"Soal berikutnya":"Gas latihan";
-  n.onclick=function(){var t=more?nx:L.querySelector(".cta-latih");if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-(more?84:innerHeight/2-50),behavior:"smooth"})};f.append(n)}
- ol.after(f);
- f.after(d);d.open=true;
- try{if(typeof window.pbh==="function"&&!d.querySelector(".pt-w-auto")&&!/Kenapa (?:opsi|pilihan) lain/.test(d.innerHTML)){var opts=[].map.call(ol.children,function(c){return c.textContent.trim()});var qEl=ol.previousElementSibling;var pIdx=[].indexOf.call(ol.children,li);var sid=(window.__les&&window.__les.id)||"";var tmp=document.createElement("div");tmp.innerHTML=window.pbh({q:qEl?qEl.textContent.trim():"",o:opts,a:a,e:d.textContent},sid,pIdx);var wb=tmp.querySelector(".pt-w-auto");if(wb)d.appendChild(wb)}}catch(e){}
- var go=function(){if(!f.isConnected)return;var r=f.getBoundingClientRect();if(r.top<72||r.bottom>innerHeight-24)window.scrollTo({top:r.top+window.pageYOffset-innerHeight*.35,behavior:"smooth"})};setTimeout(go,80);
- if(ok){try{burstConfetti()}catch(e){}}try{navigator.vibrate(ok?12:[30,50,30])}catch(e){}}
-L.addEventListener("click",function(e){var li=e.target.closest("ol.gq>li");if(li)pick(li)});
-L.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches("ol.gq>li")){e.preventDefault();pick(e.target)}});
-var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,60)}).observe(L,{childList:true,subtree:true});
-scan()})();
+/* Dinonaktifkan: model tebak-soal ol.gq ("Benar! Mantap." + Coba lagi) diganti penuh oleh UI Latihan Soal BKN 5-opsi (.lc.qz.lt) */
+(function(){})();
 ;
 
 /* === script#169 #silo-konsep-js === */
