@@ -422,11 +422,27 @@ html body #lesson .mc ul li::marker {
   }
 
   html body #skdPomo,
+  html body #pmo,
   html body [aria-label="Timer fokus belajar"] {
     bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
     left: 12px !important;
+    z-index: 120 !important;
+    pointer-events: auto !important;
     transform: scale(0.92);
     transform-origin: left bottom;
+  }
+
+  /* Keep paused timer pill readable (▶ mm:ss) inside lessons/latihan instead of collapsing to font-size:0 */
+  html body:has(#lesson:not([hidden])) #pmo.paused {
+    font-size: 12px !important;
+    width: auto !important;
+    padding: 0 11px !important;
+    gap: 6px !important;
+    opacity: 1 !important;
+  }
+
+  html body:has(#lesson:not([hidden])) #pmo.paused::before {
+    content: none !important;
   }
 
   /* Prevent #skdPadBtn (Coret-coret) from overlapping "Lewatkan soal ini" in Mobile Exam Mode */
@@ -469,6 +485,24 @@ html[data-theme="dark"] body #skdEndBox .se-jumps button {
   background: #1B2840 !important;
   color: #E6EDF7 !important;
   border-color: rgba(148, 163, 184, .24) !important;
+}
+
+/* Always keep Pomodoro timer clickable & readable when paused (Desktop + Mobile) */
+html body #pmo {
+  z-index: 120 !important;
+  pointer-events: auto !important;
+}
+
+html body:has(#lesson:not([hidden])) #pmo.paused {
+  font-size: 12.5px !important;
+  width: auto !important;
+  padding: 0 12px !important;
+  gap: 6px !important;
+  opacity: 1 !important;
+}
+
+html body:has(#lesson:not([hidden])) #pmo.paused::before {
+  content: none !important;
 }
 
 /* ---- #19: Dark Mode audit for inline-styled light cards & boxes ---- */
