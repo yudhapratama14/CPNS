@@ -1,17 +1,17 @@
-const V = 'saku-cpns-v264';
+const V = 'saku-cpns-v265';
 const CORE = [
   "./","index.html","manifest.json","icon-192.png","icon-512.png",
   "css/core.css","css/body.css?v=23","css/ui-upgrade.css?v=33","css/sidebar.css?v=13",
   "css/ux-plus.css?v=34","css/progres-plus.css?v=5","css/arena-plus.css?v=12","css/extras-v2.css?v=4",
   "css/ux-pro-v116.css?v=5","css/dark-calm-v117.css?v=4","css/perf-v122.css?v=2","css/sidebar-polish-v124.css?v=7",
   "css/progres-premium-v137.css?v=8","css/mobile-ux-v162.css?v=1","css/ux-polish-v178.css?v=1",
-  "css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=11","css/craft-polish-v253.css?v=8","css/reading-calm-v259.css?v=3",
+  "css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=11","css/craft-polish-v253.css?v=9","css/reading-calm-v259.css?v=3",
   "js/core/config.js?v=38","js/core/head-init.js","js/core/head-init-2.js","js/core/head-init-3.js",
   "js/modules/ui-ux-upgrade.js?v=25","js/modules/perf-and-pdf.js?v=7","js/modules/ux-plus.js?v=20",
   "js/modules/progres-and-extras.js?v=11","js/modules/hafalan-uret-svg.js?v=4","js/modules/tkp-materi-luas-674.js?v=3",
-  "js/modules/arena-plus.js?v=19","js/modules/scratchpad-battle-sm2.js?v=11","js/modules/ux-pro-v116.js?v=8",
+  "js/modules/arena-plus.js?v=19","js/modules/scratchpad-battle-sm2.js?v=12","js/modules/ux-pro-v116.js?v=8",
   "js/modules/ux-pro-v117.js?v=3","js/modules/ux-pro-v118.js?v=14","js/modules/battle-realtime-v118.js?v=4",
-  "js/modules/user-feedback-v167.js?v=3","js/modules/ux-polish-v178.js?v=3","js/modules/ux-unbelievable-v179.js?v=11",
+  "js/modules/user-feedback-v167.js?v=4","js/modules/ux-polish-v178.js?v=3","js/modules/ux-unbelievable-v179.js?v=11",
   "js/modules/ux-beyond-v181.js?v=5","js/modules/ux-labs-v182.js?v=11","js/modules/ux-tiu-twk-labs-v189.js?v=3",
   "js/modules/ux-tkp-mindmap-v189.js?v=3","js/modules/doa-belajar-v210.js?v=8","js/modules/math-frac-v221.js?v=12","js/modules/learning-science-v234.js?v=9","js/modules/announce-v236.js?v=4","js/modules/lab-tab-v238.js?v=4","js/modules/materi-hots-analitis-bela-v197.js?v=1","js/modules/materi-hots-tabel-tiu-v198.js?v=3","js/modules/super-hots-674-v200.js?v=3","js/modules/twk-penalaran-2026-v204.js?v=1","js/modules/twk-bank-a-v205.js?v=1","js/modules/twk-bank-b-v205.js?v=2","js/modules/twk-aktual-wapres-v207.js?v=1","js/modules/tiu-hots-6model-v208.js?v=1","js/modules/figural-hots-7model-v209.js?v=1","js/modules/ctabel-bank-13-v232.js?v=1","js/modules/perf-hub-v122.js?v=1","js/modules/sidebar-shortcuts-v124.js?v=3",
   "js/modules/onboarding-v128.js?v=3",

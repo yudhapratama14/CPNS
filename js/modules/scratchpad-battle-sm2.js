@@ -110,7 +110,7 @@
       var vt = document.getElementById("view-tryout");
       var lesson = document.getElementById("lesson");
       var inQuiz = !!(vb && vb.classList.contains("is-active") && lesson && !lesson.hidden && lesson.querySelector('.tabs2 button[data-t="latihan"].is-active'));
-      var inTryout = !!(vt && vt.classList.contains("is-active") && vt.querySelector("#ar .ar-q"));
+      var inTryout = !!(vt && vt.classList.contains("is-active") && vt.querySelector("#arT"));
       btn.hidden = !(inQuiz || inTryout);
     }
     updatePadVis();

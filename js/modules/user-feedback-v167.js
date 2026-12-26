@@ -161,10 +161,11 @@
       return "Hubungan aljabar ini tidak cocok saat diuji dengan nilai hasil hitung P dan Q (yang benar: " + ans + ").";
     }
 
-    // 3. TIU Numerik (Hitung, Deret, Cerita, Tabel)
+    // 3. TIU Numerik (Hitung, Deret, Cerita, Tabel) — hanya untuk soal numerik murni, BUKAN tahun/pasal TWK
+    var pureNumRe = /^[\d.,+\-−×÷\/%\s()Rp]+$/;
     var numOpt = parseFloat(opt.replace(/[^\d,\-.]/g, "").replace(/\./g, "").replace(",", "."));
     var numAns = parseFloat(ans.replace(/[^\d,\-.]/g, "").replace(/\./g, "").replace(",", "."));
-    if (/^(hitung|deret|cerita|ctabel)$/.test(sd) || (!isNaN(numOpt) && !isNaN(numAns) && opt.length <= 28 && ans.length <= 28)) {
+    if (/^(hitung|deret|cerita|ctabel)$/.test(sd) || (pureNumRe.test(opt.trim()) && pureNumRe.test(ans.trim()) && !isNaN(numOpt) && !isNaN(numAns))) {
       if (/tidak cukup/.test(tl)) return "Keliru karena informasi yang diberikan sudah menghasilkan jawaban tunggal yang pasti (" + ans + ").";
       if (/^cukup informasi \([12]\)/i.test(opt)) return "Pernyataan tunggal ini saja masih menyisakan lebih dari satu kemungkinan nilai, sehingga belum cukup menjawab pasti (jawaban tepat: " + ans + ").";
       if (!isNaN(numOpt) && !isNaN(numAns) && numOpt !== numAns) {
@@ -293,7 +294,7 @@
       }
 
       // KASUS C: Belum ada blok penjelasan opsi salah yang terstruktur (termasuk seluruh Latihan Soal QZ!)
-      var hasAnyWrongSection = /Kenapa (?:opsi|pilihan) lain|class="pt-s pt-w"|class="ln tk-wr"/.test(html);
+      var hasAnyWrongSection = /Kenapa (?:opsi|pilihan) lain|Pengecoh lainnya|Cek opsi lain|class="pt-s pt-w"|class="ln tk-wr"/.test(html);
       if (!hasAnyWrongSection) {
         var addBlock = '<div class="pt-w-auto" style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(16,44,82,.16)">' +
           '<div class="ln"><b>Cek opsi lain:</b></div>' +

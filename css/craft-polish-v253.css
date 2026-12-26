@@ -613,10 +613,16 @@ html body #lesson .mc ul li::marker {
 
   /* Prevent #skdPadBtn (Coret-coret) from overlapping "Lewatkan soal ini" in Mobile Exam Mode */
   html body #skdPadBtn {
-    bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
     right: 12px !important;
     padding: 7px 12px !important;
     font-size: 12px !important;
+  }
+
+  html body:has(#arT) #skdPadBtn {
+    bottom: auto !important;
+    top: 58px !important;
+    right: 12px !important;
   }
 
   /* Prevent Home "Coba:" search suggestion chips from clipping on right */
