@@ -1853,20 +1853,7 @@ addEventListener("focus",bar);addEventListener("skd-radar",bar);addEventListener
 
 (function(){
   var vib=function(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
-  /* 1. swipe kiri/kanan pindah bagian materi */
-  var sx=0,sy=0,ok=false;
-  document.addEventListener("touchstart",function(e){
-    var t=e.touches[0];sx=t.clientX;sy=t.clientY;
-    ok=!!e.target.closest("#lesson")&&!e.target.closest(".sbt,table,pre,svg,input,textarea,[class*=scroll],.fq-s,.fq-o");
-  },{passive:true});
-  document.addEventListener("touchend",function(e){
-    if(!ok)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-    if(Math.abs(dx)<70||Math.abs(dy)>45)return;
-    var tabs=[].slice.call(document.querySelectorAll("#lesson .sbt button")).filter(function(b){return b.getClientRects().length});
-    var i=tabs.findIndex(function(b){return b.classList.contains("is-active")||b.getAttribute("aria-selected")==="true"});
-    var n=tabs[i+(dx<0?1:-1)];
-    if(i>-1&&n){n.click();vib(8);window.scrollTo({top:Math.max(0,(document.querySelector("#lesson .sbt")||{offsetTop:0}).offsetTop-8),behavior:"smooth"})}
-  },{passive:true});
+  /* 1. swipe-to-tab dinonaktifkan agar scroll vertikal diagonal di HP tidak loncat balik ke atas */
   /* 2. layar tetap menyala saat belajar / tryout */
   var wl=null;
   function lock(){
