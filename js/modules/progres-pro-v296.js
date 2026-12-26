@@ -151,6 +151,7 @@
           nx.onclick = function () { cur++; renderQ(); };
         };
       });
+      if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 40);
     }
     ov.hidden = false;
     renderQ();
@@ -183,7 +184,9 @@
   function mountProgresSuite() {
     var vp = document.getElementById("view-progres");
     if (!vp || !vp.classList.contains("is-active")) return;
-    var host = vp.querySelector("#bpPanel") || vp.querySelector(".view-inner");
+    var pro = isPro();
+    var bp = vp.querySelector("#bpPanel");
+    var host = (bp && !bp.hidden && pro) ? bp : (vp.querySelector(".view-inner") || vp);
     if (!host) return;
     var wrap = vp.querySelector("#skdPilarJ");
     if (!wrap) {
@@ -191,9 +194,10 @@
       wrap.id = "skdPilarJ";
       wrap.className = "skd-pj-wrap";
       host.appendChild(wrap);
+    } else if (wrap.parentElement !== host) {
+      host.appendChild(wrap);
     }
 
-    var pro = isPro();
     if (wrap.dataset.proState === (pro ? "1" : "0") && wrap.children.length > 0) return;
     wrap.dataset.proState = pro ? "1" : "0";
 
@@ -223,7 +227,7 @@
     wrap.innerHTML =
       /* #100 & #99: Profil Pejuang NIP + Early Access */
       '<div class="skd-pj-card">' +
-        '<div class="skd-pj-hd"><h3>Profil Pejuang NIP &amp; Akses Awal</h3><span class="skd-pro-tag">Early Access Aktif' + (daysLeft ? " · " + esc(daysLeft) : "") + '</span></div>' +
+        '<div class="skd-pj-hd"><h3>Profil Pejuang NIP &amp; Akses Awal</h3><span class="skd-pro-tag" id="pjEarlyTag">Early Access Aktif' + (daysLeft ? " · " + esc(daysLeft) : "") + '</span></div>' +
         '<div class="skd-pj-grid2">' +
           '<label class="skd-pj-fld">Target Instansi<input type="text" id="pjInst" placeholder="Mis. Kemenkeu / Pemprov DKI" value="' + esc(prof.inst || "") + '"></label>' +
           '<label class="skd-pj-fld">Formasi Impian<input type="text" id="pjForm" placeholder="Mis. Analis Kebijakan" value="' + esc(prof.form || "") + '"></label>' +
@@ -261,7 +265,7 @@
           '<button type="button" class="skd-pj-btn" id="pjRaporBtn">Cetak Rapor Evaluasi Mingguan (A4)</button>' +
         '</div>' +
         '<div class="skd-pj-row">' +
-          '<select id="pjCsBab" style="padding:8px 10px;border-radius:10px;border:1px solid rgba(16,44,82,.18);font-size:12.5px">' +
+          '<select id="pjCsBab" class="skd-pj-sel" aria-label="Pilih bab Cheat-Sheet">' +
             matKeys.map(function (k) { return '<option value="' + k + '">Cheat-Sheet Bab: ' + k.toUpperCase() + '</option>'; }).join("") +
           '</select>' +
           '<button type="button" class="skd-pj-btn" id="pjCsGo">Cetak Cheat-Sheet Bab (A4)</button>' +
@@ -290,6 +294,11 @@
         tgl: wrap.querySelector("#pjTgl").value
       };
       lsSet("skd-pg-prof", JSON.stringify(next));
+      var et = wrap.querySelector("#pjEarlyTag");
+      if (et && next.tgl) {
+        var df2 = Math.ceil((new Date(next.tgl).getTime() - Date.now()) / 86400000);
+        et.textContent = "Early Access Aktif · " + (df2 >= 0 ? ("H-" + df2 + " menuju ujian") : "Ujian sudah lewat");
+      }
       wrap.querySelector("#pjProfSt").textContent = "✓ Tersimpan & siap sinkron cloud";
       try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
     };

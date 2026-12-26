@@ -65,7 +65,8 @@ html[data-theme="dark"] .skd-pj-sub { color: #B8C5D6; }
   color: var(--rc-muted, #475569);
 }
 .skd-pj-fld input,
-.skd-pj-fld select {
+.skd-pj-fld select,
+.skd-pj-sel {
   padding: 8px 10px;
   min-height: 38px;
   border-radius: 10px;
@@ -76,7 +77,8 @@ html[data-theme="dark"] .skd-pj-sub { color: #B8C5D6; }
   font-family: inherit;
 }
 html[data-theme="dark"] .skd-pj-fld input,
-html[data-theme="dark"] .skd-pj-fld select {
+html[data-theme="dark"] .skd-pj-fld select,
+html[data-theme="dark"] .skd-pj-sel {
   background: #0F172A;
   color: #E6EDF7;
   border-color: rgba(148, 163, 184, 0.24);
