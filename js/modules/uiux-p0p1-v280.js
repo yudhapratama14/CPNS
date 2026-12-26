@@ -36,7 +36,7 @@
         if (!Array.isArray(arr)) return;
         total += arr.length;
         for (var i = 0; i < arr.length; i++) {
-          if (pr[sid + "|" + i] !== undefined) done++;
+          if (pr["qz|" + sid + "|" + i] !== undefined || pr["qp|" + sid + "|" + i] !== undefined || pr[sid + "|" + i] !== undefined) done++;
         }
       });
       if (!total) return;

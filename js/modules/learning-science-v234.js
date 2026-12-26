@@ -361,8 +361,18 @@
         var fFeyn = flow.querySelector('[data-fl="feyn"]');
         if (fFeyn) fFeyn.classList.add("done");
       }
+      var feynSyncT = 0;
       ta.addEventListener("input", function () {
-        try { localStorage.setItem(fKey, ta.value); } catch (e) {}
+        try {
+          localStorage.setItem(fKey, ta.value);
+          var notes = JSON.parse(localStorage.getItem("skd-notes") || "{}") || {};
+          notes[lid] = ta.value;
+          localStorage.setItem("skd-notes", JSON.stringify(notes));
+        } catch (e) {}
+        clearTimeout(feynSyncT);
+        feynSyncT = setTimeout(function () {
+          try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
+        }, 800);
         var st = feyn.querySelector(".skd-feyn-st");
         var fFeyn2 = flow.querySelector('[data-fl="feyn"]');
         if (fFeyn2) fFeyn2.classList.toggle("done", ta.value.trim().length > 5);
