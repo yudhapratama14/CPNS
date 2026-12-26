@@ -525,7 +525,6 @@
         '<div class="ltool-grp ltool-more" hidden>' +
           '<button type="button" data-act="tts" title="Bacakan materi dengan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Dengar</span></button>' +
           '<button type="button" data-act="ttsspd" id="skdTtsSpd" hidden title="Ubah kecepatan suara">1×</button>' +
-          '<button type="button" data-act="note" title="Catatan pribadi bab ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Catatan</span><i class="note-dot" aria-hidden="true"></i></button>' +
           '<button type="button" data-act="print" title="Cetak ringkasan bab ke PDF A4"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Cetak Bab</span></button>' +
         '</div>';
 

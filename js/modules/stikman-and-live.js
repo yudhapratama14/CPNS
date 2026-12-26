@@ -1822,11 +1822,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
  else if(d.x==="know"){cards.splice(i,1);flip=false;if(cards.length){i%=cards.length;card()}else show('<h3>Semua kartu '+deck+' sudah hafal.</h3><button type="button" class="f5-b" data-x="menu">Pilih dek lain</button>')}});
 function bar(){}
 var L=document.getElementById("lesson");
-function note(){var l=window.__les;if(!L||!l||L.hidden)return;var o=document.getElementById("f5note");if(o&&o.dataset.id===l.id)return;if(o)o.remove();
- o=document.createElement("div");o.id="f5note";o.dataset.id=l.id;o.innerHTML='<label for="f5ta"><b>Catatan pribadiku</b></label><textarea id="f5ta" maxlength="4000" placeholder="Tulis ringkasan atau jembatan keledai lu untuk bab ini"></textarea><small role="status">Tersimpan di perangkat ini.</small>';
- var t=o.querySelector("textarea");t.value=get("skd-notes",{})[l.id]||"";t.addEventListener("input",function(){var N=get("skd-notes",{});if(t.value)N[l.id]=t.value;else delete N[l.id];o.querySelector("small").textContent=put("skd-notes",N)?"Tersimpan di perangkat ini.":"Gagal menyimpan, memori browser penuh."});
- t.addEventListener("keydown",function(e){e.stopPropagation()});L.appendChild(o)}
-if(L)new MutationObserver(note).observe(L,{childList:true});
+function note(){var o=document.getElementById("f5note");if(o)o.remove()}
 addEventListener("focus",bar);addEventListener("skd-radar",bar);addEventListener("skd-pd-change",bar);setTimeout(function(){bar();note()},900);
 })();
 ;

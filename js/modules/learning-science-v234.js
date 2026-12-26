@@ -325,7 +325,13 @@
       var lid = (window.__les && window.__les.id) || "umum";
       var fKey = "skd-feyn-" + lid;
       var savedF = "";
-      try { savedF = localStorage.getItem(fKey) || ""; } catch (e) {}
+      try {
+        savedF = localStorage.getItem(fKey) || "";
+        if (!savedF) {
+          var legacyNotes = JSON.parse(localStorage.getItem("skd-notes") || "{}");
+          if (legacyNotes && legacyNotes[lid]) savedF = String(legacyNotes[lid]).slice(0, 400);
+        }
+      } catch (e) {}
       var feyn = document.createElement("div");
       feyn.className = "skd-feyn";
       feyn.innerHTML =
