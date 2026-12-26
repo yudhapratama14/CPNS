@@ -27,7 +27,7 @@
       if (!mat || (curLesId() && curLesId() !== "pel")) return;
 
       /* #21 Roleplay Chat Loket / WA Layanan */
-      if (!mat.querySelector("#skdChatPelLab")) {
+      if (!document.getElementById("skdChatPelLab")) {
         var TURNS = [
           {
             w: "Pak/Bu, antrean sudah 40 menit belum jalan! Sistemnya error terus, gimana sih pelayanannya?!",
@@ -79,7 +79,7 @@
       }
 
       /* #22 TKP Keyword X-Ray Highlighter */
-      if (!mat.querySelector("#skdTkpXrayLab")) {
+      if (!document.getElementById("skdTkpXrayLab")) {
         var XR = [
           { asp: "Pelayanan Publik", html: 'Seorang <span class="skd-xr-k">warga lansia</span> datang ke <span class="skd-xr-k">loket pengaduan</span> karena <span class="skd-xr-k">berkas layanan</span> miliknya terlambat diproses.' },
           { asp: "Jejaring Kerja", html: 'Tim lu diminta <span class="skd-xr-k">berkolaborasi lintas dinas</span> untuk menyamakan data, namun <span class="skd-xr-k">mitra unit lain</span> lambat merespons.' },
@@ -113,7 +113,7 @@
       if (!mat || (curLesId() && curLesId() !== "prof")) return;
 
       /* #23 Simulator Dilema Etika ASN (Konflik Kepentingan) */
-      if (!mat.querySelector("#skdEtikaLab")) {
+      if (!document.getElementById("skdEtikaLab")) {
         var c1 = mkCard("skdEtikaLab", "Simulator Dilema Etika ASN (UU 20/2023 & BerAKHLAK)", "Atasan meminta lu meloloskan berkas proyek milik kerabatnya yang kurang lengkap. Keputusan lu?");
         c1.innerHTML +=
           '<div style="display:grid;gap:7px">' +
@@ -135,7 +135,7 @@
       }
 
       /* #25 Matriks Prioritas Eisenhower ASN */
-      if (!mat.querySelector("#skdEisenLab")) {
+      if (!document.getElementById("skdEisenLab")) {
         var TASKS = [
           { t: "Laporan kinerja mendesak deadline pukul 15.00 hari ini", ans: "do", why: "Penting + Mendesak → Kerjakan SEKARANG!" },
           { t: "Menyusun rencana pelatihan peningkatan kompetensi bulan depan", ans: "plan", why: "Penting + Tidak Mendesak → Jadwalkan!" },
@@ -169,7 +169,7 @@
        #24 LAB DETEKSI HOAKS & PHISHING ASN (tik)
        ====================================================================== */
     function mountTikLab(mat) {
-      if (!mat || mat.querySelector("#skdPhishLab")) return;
+      if (!mat || document.getElementById("skdPhishLab")) return;
       if (curLesId() && curLesId() !== "tik") return;
       var found = {};
       var c = mkCard("skdPhishLab", "Lab Inspeksi Phishing & Hoaks ASN (Cari 3 Red Flag!)", "Ketuk <b>3 bagian mencurigakan</b> di pesan WA palsu di bawah ini:");
@@ -202,7 +202,7 @@
       if (!mat || (curLesId() && curLesId() !== "jej")) return;
 
       /* #26 Radar BerAKHLAK Personal (Live SVG Spider Chart) */
-      if (!mat.querySelector("#skdRadarLab")) {
+      if (!document.getElementById("skdRadarLab")) {
         var VALS = ["Pelayanan", "Akuntabel", "Kompeten", "Harmonis", "Loyal", "Adaptif", "Kolaboratif"];
         var scores = [4, 4, 3, 4, 5, 3, 4];
         var c1 = mkCard("skdRadarLab", "Radar BerAKHLAK Personal (7 Core Values ASN)", "Klik nilai di bawah untuk menaikkan level latihanmu dan lihat grafik radar berubah live:");
@@ -240,7 +240,7 @@
       }
 
       /* #29 TKP "Ubah Kalimat Jadi Skor 5" */
-      if (!mat.querySelector("#skdUpgrade5Lab")) {
+      if (!document.getElementById("skdUpgrade5Lab")) {
         var added = {};
         var CHIPS = [
           { id: "pro", lbl: "+ Proaktif jemput bola", tx: "segera menghubungi unit terkait dengan ramah" },
@@ -271,7 +271,7 @@
        #28 SIMULATOR MEDIASI KONFLIK TIM LINTAS BUDAYA (sos)
        ====================================================================== */
     function mountSosLab(mat) {
-      if (!mat || mat.querySelector("#skdMediasiLab")) return;
+      if (!mat || document.getElementById("skdMediasiLab")) return;
       if (curLesId() && curLesId() !== "sos") return;
       var CORRECT = [
         "1. Dengarkan kedua pihak secara netral tanpa menghakimi budaya siapa pun",
@@ -308,7 +308,7 @@
       if (!mat || (curLesId() && curLesId() !== "anti")) return;
 
       /* #27 TKP Speed-Filter: Buang 3 Opsi Terburuk Dulu! */
-      if (!mat.querySelector("#skdFilter15Lab")) {
+      if (!document.getElementById("skdFilter15Lab")) {
         var OPS = [
           { t: "Ikut menyebarkan pesan provokatif itu agar rekan lain tahu.", w: 1 },
           { t: "Membiarkan saja karena bukan urusan saya.", w: 2 },
@@ -345,7 +345,7 @@
       }
 
       /* #30 Duel Aspek TKP (Tebak Ini Masuk Aspek Mana?) */
-      if (!mat.querySelector("#skdAspekLab")) {
+      if (!document.getElementById("skdAspekLab")) {
         var AQ = [
           { q: "Menjaga kerukunan saat ditempatkan di daerah dengan adat berbeda.", a: "Sosial Budaya" },
           { q: "Menggunakan aplikasi SPBE & menjaga keamanan kata sandi dinas.", a: "TIK" },

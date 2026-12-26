@@ -242,7 +242,7 @@
        #13 INTERACTIVE FIGURAL ROTATOR LAB (inside figural lessons)
        ====================================================================== */
     function mountFiguralLab(mat) {
-      if (!mat || mat.querySelector("#skdFigLab")) return;
+      if (!mat || document.getElementById("skdFigLab")) return;
       var txt = (document.querySelector("#lesson h2, #lesson h3") || {}).textContent || "";
       if (!/Figural|Serial|Analogi|Matriks/i.test(txt)) return;
       var card = document.createElement("div");
@@ -298,7 +298,7 @@
       { y: "2023–2026", t: "UU ASN 20/2023 & Kepmen PANRB 674/2026", d: "Core Values BerAKHLAK (Bangga Melayani Bangsa), transformasi Pemerintah Digital (SPBE/UU PDP), dan standar SKD 2026 berbasis penalaran kasus." }
     ];
     function mountHistoryTimeline(mat) {
-      if (!mat || mat.querySelector("#skdHistTl")) return;
+      if (!mat || document.getElementById("skdHistTl")) return;
       var lid = (window.__les && window.__les.id) || "";
       var isNas = lid ? lid === "nas" : /Nasionalisme/i.test((document.querySelector("#lesson h1, #lesson h2") || {}).textContent || "");
       if (!isNas) return;
@@ -355,7 +355,7 @@
       }
     ];
     function mountVennLab(mat) {
-      if (!mat || mat.querySelector("#skdVennLab")) return;
+      if (!mat || document.getElementById("skdVennLab")) return;
       var lid = (window.__les && window.__les.id) || "";
       if (lid && lid !== "verbal") return;
       var txt = (mat.querySelector("h3") || {}).textContent || "";
@@ -396,7 +396,7 @@
       laut: { n: "Laut Teritorial 12 Mil & ZEE 200 Mil", d: "Deklarasi Djuanda 1957 → UNCLOS 1982: 12 mil laut = kedaulatan penuh; 200 mil ZEE = hak berdaulat pemanfaatan sumber daya (bukan kedaulatan penuh!)." }
     };
     function mountNusantaraMap(mat) {
-      if (!mat || mat.querySelector("#skdMapLab")) return;
+      if (!mat || document.getElementById("skdMapLab")) return;
       var lid = (window.__les && window.__les.id) || "";
       if (lid && lid !== "pilar") return;
       var txt = (mat.querySelector("h3") || {}).textContent || "";

@@ -14,6 +14,7 @@
     ".skd-lab",
     ".skd-i89",
     ".skd-i89-card",
+    ".skd-ix-wrap",
     ".skd-by-card",
     "#skdHistTl",
     "#skdVennLab",
@@ -46,6 +47,7 @@
       ".skd-lp-hd small{display:block;font-size:12px;opacity:.75;margin-top:2px}" +
       ".skd-lp-back{padding:7px 12px;border-radius:10px;border:1.5px solid rgba(16,44,82,.2);background:transparent;color:inherit;font-size:12.5px;font-weight:700;cursor:pointer}" +
       ".skd-lp-hidden-by-lab{display:none!important}" +
+      "#lesson .lc.materi .skd-ix-wrap,#lesson .subm .skd-ix-wrap,#lesson .lc.materi .card.sim,#lesson .subm .card.sim,#lesson .lc.materi .skd-lab,#lesson .subm .skd-lab{display:none!important}" +
       "@media print{#skdLabPane,#lesson .tabs2 button[data-skd-labtab]{display:none!important}.skd-lp-hidden-by-lab{display:block!important}}";
     document.head.appendChild(s);
   }
@@ -113,6 +115,17 @@
       tabs2.insertAdjacentElement("afterend", pane);
     }
 
+    // Awasi .lc.materi / .subm agar lab yang baru di-mount langsung dipindah ke #skdLabPane
+    var mat = les.querySelector(".subm, .lc.materi");
+    if (mat && !mat._skdLabObs) {
+      mat._skdLabObs = true;
+      try {
+        new MutationObserver(function () {
+          if (!mat._skdLabT) mat._skdLabT = setTimeout(function () { mat._skdLabT = 0; collectLabs(); }, 20);
+        }).observe(mat, { childList: true });
+      } catch (e) {}
+    }
+
     // Temukan semua lab top-level di dalam #lesson yang belum ada di dalam #skdLabPane
     var found = Array.from(les.querySelectorAll(LAB_SEL)).filter(function (el) {
       if (pane.contains(el)) return false;
@@ -157,6 +170,7 @@
   }
 
   function schedule() {
+    setTimeout(collectLabs, 40);
     setTimeout(collectLabs, 180);
     setTimeout(collectLabs, 520);
     setTimeout(collectLabs, 950);
@@ -164,7 +178,7 @@
 
   window.addEventListener("skd-lesson-change", schedule);
   document.addEventListener("click", function (ev) {
-    if (ev.target && ev.target.closest && ev.target.closest("#peta .lcard, #lbCard, #lesson .sub-tabs button, #lesson .tabs2 button[data-t='materi']")) {
+    if (ev.target && ev.target.closest && ev.target.closest("#peta .lcard, #lbCard, #lesson .sub-tabs button, #lesson .sbx-b, #lesson .tabs2 button[data-t='materi']")) {
       schedule();
     }
   }, true);

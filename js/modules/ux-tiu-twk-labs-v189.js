@@ -25,7 +25,7 @@
        #3 BUILDER SILOGISME 2 PREMIS INTERAKTIF (verbal -> Silogisme)
        ====================================================================== */
     function mountSiloBuilder(mat) {
-      if (!mat || mat.querySelector("#skdSiloBuildLab")) return;
+      if (!mat || document.getElementById("skdSiloBuildLab")) return;
       if (curLesId() && curLesId() !== "verbal") return;
       if (!/Silogisme/i.test(subTitle(mat))) return;
       var RULES = {
@@ -70,7 +70,7 @@
        #4 SANDBOX JARING-JARING KUBUS 3D INTERAKTIF (figural -> Ketidaksamaan)
        ====================================================================== */
     function mountKubusLab(mat) {
-      if (!mat || mat.querySelector("#skdKubusLab")) return;
+      if (!mat || document.getElementById("skdKubusLab")) return;
       if (curLesId() && curLesId() !== "figural") return;
       if (!/Serial|Ketidaksamaan|Kubus|Spasial/i.test(subTitle(mat))) return;
       var NETS = [
@@ -127,7 +127,7 @@
        #5 SIMULATOR ANALOGI KATA — JEMBATAN KALIMAT (verbal -> Penalaran Induktif)
        ====================================================================== */
     function mountAnalogiLab(mat) {
-      if (!mat || mat.querySelector("#skdAnalogiLab")) return;
+      if (!mat || document.getElementById("skdAnalogiLab")) return;
       if (curLesId() && curLesId() !== "verbal") return;
       if (!/Induktif|Analogi/i.test(subTitle(mat))) return;
       var Q = [
@@ -162,7 +162,7 @@
        #7 KALKULATOR CORETAN AKAR & KUADRAT CEPAT (numerik -> Berhitung)
        ====================================================================== */
     function mountAkarLab(mat) {
-      if (!mat || mat.querySelector("#skdAkarLab")) return;
+      if (!mat || document.getElementById("skdAkarLab")) return;
       if (curLesId() && curLesId() !== "numerik") return;
       if (!/Berhitung|Hitung/i.test(subTitle(mat))) return;
       var c = mkCard("skdAkarLab", "Kalkulator Coretan Kuadrat & Akar Cepat", "Pilih angka untuk melihat coret-coretan trik hitung di kepala (≤ 5 detik):");
@@ -201,7 +201,7 @@
        #9 SANDBOX POSISI ANTREAN & URUTAN TINGGI (verbal -> Analitis)
        ====================================================================== */
     function mountLinearLab(mat) {
-      if (!mat || mat.querySelector("#skdLinearLab")) return;
+      if (!mat || document.getElementById("skdLinearLab")) return;
       if (curLesId() && curLesId() !== "verbal") return;
       if (!/Analitis/i.test(subTitle(mat))) return;
       var arr = ["D", "B", "A", "E", "C"], sel = -1;
@@ -236,7 +236,7 @@
        #10 SPOT-THE-PATTERN FIGURAL 9-GRID 3×3 MATRIX (figural -> Serial)
        ====================================================================== */
     function mountMat3Lab(mat) {
-      if (!mat || mat.querySelector("#skdMat3Lab")) return;
+      if (!mat || document.getElementById("skdMat3Lab")) return;
       if (curLesId() && curLesId() !== "figural") return;
       if (!/Matriks/i.test(subTitle(mat))) return;
       var xray = false;
@@ -279,7 +279,7 @@
        #11 SIMULATOR ALUR PEMBUATAN UU & PERPPU (pilar -> UUD)
        ====================================================================== */
     function mountRuuLab(mat) {
-      if (!mat || mat.querySelector("#skdRuuLab")) return;
+      if (!mat || document.getElementById("skdRuuLab")) return;
       if (curLesId() && curLesId() !== "pilar") return;
       if (!/UUD/i.test(subTitle(mat))) return;
       var FLOWS = {
@@ -326,7 +326,7 @@
        #13 PETA AMANDEMEN UUD 1945 I–IV SLIDER (pilar -> UUD)
        ====================================================================== */
     function mountAmandLab(mat) {
-      if (!mat || mat.querySelector("#skdAmandLab")) return;
+      if (!mat || document.getElementById("skdAmandLab")) return;
       if (curLesId() && curLesId() !== "pilar") return;
       if (!/UUD/i.test(subTitle(mat))) return;
       var AM = [
@@ -356,7 +356,7 @@
        #12 MESIN KLASIFIKASI 7 TIPIKOR (int -> Integritas)
        ====================================================================== */
     function mountTipikorLab(mat) {
-      if (!mat || mat.querySelector("#skdTipikorLab")) return;
+      if (!mat || document.getElementById("skdTipikorLab")) return;
       if (curLesId() && curLesId() !== "int") return;
       var CASES = [
         { q: "Kontraktor kasih Rp50 juta di awal supaya menang lelang proyek.", ans: "Suap", why: "Ada kesepakatan timbal balik (meeting of minds) di awal = Suap." },
@@ -390,7 +390,7 @@
        #14 LAB PEMBEDA 6 URUSAN ABSOLUT vs KONKUREN (pilar -> NKRI)
        ====================================================================== */
     function mountUrusanLab(mat) {
-      if (!mat || mat.querySelector("#skdUrusanLab")) return;
+      if (!mat || document.getElementById("skdUrusanLab")) return;
       if (curLesId() && curLesId() !== "pilar") return;
       if (!/NKRI|Negara Kesatuan/i.test(subTitle(mat))) return;
       var ITEMS = [
@@ -420,7 +420,7 @@
        #15 DUEL MANA SILA KE-2 vs SILA KE-5 (pilar -> Pancasila)
        ====================================================================== */
     function mountSila25Lab(mat) {
-      if (!mat || mat.querySelector("#skdSila25Lab")) return;
+      if (!mat || document.getElementById("skdSila25Lab")) return;
       if (curLesId() && curLesId() !== "pilar") return;
       if (!/Pancasila/i.test(subTitle(mat))) return;
       var Q = [
@@ -451,7 +451,7 @@
        #16 LAB IMBUHAN KPST LULUH & AKTIF-PASIF EYD V (bhs)
        ====================================================================== */
     function mountKpstLab(mat) {
-      if (!mat || mat.querySelector("#skdKpstLab")) return;
+      if (!mat || document.getElementById("skdKpstLab")) return;
       if (curLesId() && curLesId() !== "bhs") return;
       var WORDS = [
         { k: "meN- + pengaruh + -i", ok: "memengaruhi", why: "Huruf <b>P</b> + vokal → LULUH jadi memengaruhi (bukan mempengaruhi)!" },
@@ -477,7 +477,7 @@
        #17 SIMULATOR WAWASAN NUSANTARA & ASTAGATRA (bela)
        ====================================================================== */
     function mountAstaLab(mat) {
-      if (!mat || mat.querySelector("#skdAstaLab")) return;
+      if (!mat || document.getElementById("skdAstaLab")) return;
       if (curLesId() && curLesId() !== "bela") return;
       var GATRA = [
         { k: "Geografi (Tri)", d: "<b>Trigatra (Alamiah):</b> Posisi silang Indonesia di antara 2 benua & 2 samudra; potensi maritim sekaligus kerawanan batas wilayah." },
@@ -509,7 +509,7 @@
       if (!mat || (curLesId() && curLesId() !== "nas")) return;
 
       /* #18 Match Pairs Tokoh & Organisasi */
-      if (!mat.querySelector("#skdTokohLab")) {
+      if (!document.getElementById("skdTokohLab")) {
         var PAIRS = [
           { t: "dr. Soetomo", o: "Reza Utomo (1908)" },
           { t: "Tiga Serangkai", o: "Indische Partij (1912)" },
@@ -551,7 +551,7 @@
       }
 
       /* #20 Detektor Nasionalisme vs Chauvinisme vs Etnosentrisme */
-      if (!mat.querySelector("#skdIsmeLab")) {
+      if (!document.getElementById("skdIsmeLab")) {
         var STMTS = [
           { q: "\"Bangsa kita paling unggul di dunia, bangsa lain derajatnya lebih rendah!\"", a: "Chauvinisme", w: "Cinta tanah air ekstrem sambil merendahkan bangsa lain = Chauvinisme." },
           { q: "\"Adat suku saya paling benar, budaya daerah lain aneh dan tidak beradab.\"", a: "Etnosentrisme", w: "Menilai suku/budaya lain dengan kacamata superioritas sukunya sendiri = Etnosentrisme." },
@@ -580,7 +580,7 @@
        #19 LAB ASAS KEWARGANEGARAAN: IUS SOLI vs IUS SANGUINIS (pilar -> Bhinneka)
        ====================================================================== */
     function mountAsasLab(mat) {
-      if (!mat || mat.querySelector("#skdAsasLab")) return;
+      if (!mat || document.getElementById("skdAsasLab")) return;
       if (curLesId() && curLesId() !== "pilar") return;
       if (!/Bhinneka/i.test(subTitle(mat))) return;
       var c = mkCard("skdAsasLab", "Lab Asas Kewarganegaraan (Ius Soli vs Ius Sanguinis)", "Pilih negara asal orang tua & negara tempat lahir untuk melihat status anak (Apatride / Bipatride):");

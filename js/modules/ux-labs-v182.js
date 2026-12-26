@@ -249,7 +249,7 @@
       if (!/UUD/i.test(txt)) return;
 
       /* #11 Pohon Hierarki Hukum Interaktif */
-      if (!mat.querySelector("#skdHkLab")) {
+      if (!document.getElementById("skdHkLab")) {
         var CORRECT = ["1. UUD NRI Tahun 1945", "2. Ketetapan MPR (TAP MPR)", "3. UU / Perppu (Setara)", "4. Peraturan Pemerintah (PP)", "5. Peraturan Presiden (Perpres)", "6. Perda Provinsi", "7. Perda Kabupaten/Kota"];
         var cur = [CORRECT[2], CORRECT[0], CORRECT[4], CORRECT[1], CORRECT[3], CORRECT[6], CORRECT[5]];
         var c1 = document.createElement("div");
@@ -287,7 +287,7 @@
       }
 
       /* #13 Interactive Timbangan Lembaga Negara */
-      if (!mat.querySelector("#skdLembLab")) {
+      if (!document.getElementById("skdLembLab")) {
         var REL = [
           { k: "Presiden ↔ DPR", d: "<b>Checks &amp; Balances:</b> Presiden TIDAK bisa membubarkan DPR (Pasal 7C). RUU dibahas bersama; Perppu wajib disetujui DPR atau dicabut (Pasal 22)." },
           { k: "MK ↔ UU", d: "<b>Pasal 24C:</b> MK menguji <b>UU terhadap UUD 1945</b>, memutus sengketa pemilu/lembaga, pembubaran parpol, dan wajib memutus pendapat DPR soal pemakzulan." },
@@ -317,7 +317,7 @@
 
     /* #12 Lab Bedah Kalimat Efektif EYD V (bhs) */
     function mountBhsLab(mat) {
-      if (!mat || mat.querySelector("#skdBhsLab")) return;
+      if (!mat || document.getElementById("skdBhsLab")) return;
       var lid = curLesId();
       var isBhs = lid ? lid === "bhs" : /Bahasa/i.test((document.querySelector("#lesson h1, #lesson h2") || {}).textContent || "");
       if (!isBhs) return;
@@ -360,7 +360,7 @@
 
     /* #14 Visual Deret Angka X-Ray Lompatan (deret) */
     function mountDeretLab(mat) {
-      if (!mat || mat.querySelector("#skdDeretLab")) return;
+      if (!mat || document.getElementById("skdDeretLab")) return;
       if (curLesId() && curLesId() !== "numerik") return;
       var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Deret/i.test(txt)) return;
@@ -411,7 +411,7 @@
 
     /* #15 Lab Uji 4 Angka P vs Q Interaktif (banding) */
     function mountBandingLab(mat) {
-      if (!mat || mat.querySelector("#skdPvqLab")) return;
+      if (!mat || document.getElementById("skdPvqLab")) return;
       if (curLesId() && curLesId() !== "numerik") return;
       var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Perbandingan/i.test(txt)) return;
@@ -445,7 +445,7 @@
 
     /* #16 Meja Bundar 6 Kursi Sandbox (analitis) */
     function mountMejaBundarLab(mat) {
-      if (!mat || mat.querySelector("#skdMejaLab")) return;
+      if (!mat || document.getElementById("skdMejaLab")) return;
       if (curLesId() && curLesId() !== "verbal") return;
       var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Analitis/i.test(txt)) return;
@@ -488,7 +488,7 @@
 
     /* #17 Unified Interactive Coret-Coretan Lab: Senilai, Berbalik Nilai & Proyek Terhenti (cerita) */
     function mountCeritaLab(mat) {
-      if (!mat || mat.querySelector("#skdCerLab")) return;
+      if (!mat || document.getElementById("skdCerLab")) return;
       if (curLesId() && curLesId() !== "numerik") return;
       var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Soal Cerita/i.test(txt)) return;
@@ -619,7 +619,7 @@
 
     /* #18 Perisai Garuda 5 Sila Explorer (pancasila) */
     function mountGarudaExplorer(mat) {
-      if (!mat || mat.querySelector("#skdSilaLab")) return;
+      if (!mat || document.getElementById("skdSilaLab")) return;
       if (curLesId() && curLesId() !== "pilar") return;
       var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Pancasila/i.test(txt)) return;
@@ -652,7 +652,7 @@
 
     /* #19 Visual Pecahan Istimewa Wheel (hitung) */
     function mountPecahanWheel(mat) {
-      if (!mat || mat.querySelector("#skdPecLab")) return;
+      if (!mat || document.getElementById("skdPecLab")) return;
       if (curLesId() && curLesId() !== "numerik") return;
       var txt = (mat.querySelector("h3") || {}).textContent || "";
       if (!/Berhitung|Hitung/i.test(txt)) return;
