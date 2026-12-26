@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Saku CPNS — P0 Materi TWK Upgrade (#1–#10, Kepmen PANRB 674/2026) (v285)
+   #1  Tabel pembeda 4 istilah serumpun (nas, bela)
+   #2  Peta batas tipis 7 kelompok Tipikor (int)
+   #3  Matriks Hierarki Peraturan & Asas Hukum (uud)
+   #4  Peta Kewenangan 8 Lembaga Negara Pasca-Amandemen (uud)
+   #5  Cheatsheet Angka & Tenggat Wajib UUD 1945 (uud)
+   #6  Pembeda 3 Asas Otonomi Daerah + 6 Urusan Absolut Pusat (nkri)
+   #7  Peta Kritis 45 Butir Pancasila & Pasangan Rawan Ketuker (pancasila)
+   #8  Kaidah EYD Edisi V Paling Sering Dijebak (bhs)
+   #9  Daftar 100 Kata Baku vs Tidak Baku Favorit BKN (bhs)
+   #10 Bedah Kalimat Efektif & Penalaran Paragraf (bhs)
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (typeof MATERI === "undefined") return;
+  function add(k, html) {
+    if (MATERI[k] && MATERI[k].indexOf(html.slice(0, 48)) === -1) {
+      MATERI[k] += html;
+    }
+  }
+
+  /* ---- #1: Tabel pembeda 4 istilah serumpun (nas & bela) ---- */
+  var tbl4 =
+    '<h4>Pembeda Super-Tajam: Cinta Tanah Air vs Nasionalisme vs Patriotisme vs Bela Negara</h4>' +
+    '<p>Empat istilah ini paling sering dijebak di soal HOTS TWK. Kuncinya bukan menghafal definisi panjang, tapi cek <b>lapisan sikapnya</b> dari rasa sampai tindakan nyata:</p>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Istilah</th><th>Lapisan Utama</th><th>Kata Kunci Pemicu di Soal</th><th>Contoh Kasus Khas</th></tr></thead><tbody>' +
+    '<tr><td><b>Cinta Tanah Air</b></td><td>Rasa (emosi personal)</td><td>bangga, sayang, betah, melestarikan budaya/alam lokal, pakai produk dalam negeri</td><td>Bangga memakai batik lokal dan merawat sungai di daerah asal</td></tr>' +
+    '<tr><td><b>Nasionalisme</b></td><td>Paham (kesadaran kolektif)</td><td>persatuan lintas suku/agama, kepentingan bangsa di atas golongan, tolak provokasi SARA</td><td>Warga lintas suku kerja bakti dan menolak kabar provokatif di grup</td></tr>' +
+    '<tr><td><b>Patriotisme</b></td><td>Semangat (rela berkorban)</td><td>berani, pantang menyerah, rela mengorbankan jiwa/raga/harta/kenyamanan demi negara</td><td>Dokter rela melepas gaji besar di luar negeri demi tugas di pulau terluar</td></tr>' +
+    '<tr><td><b>Bela Negara</b></td><td>Tindakan nyata (hak &amp; kewajiban Pasal 27 ayat 3)</td><td>aksi konkret fisik/nonfisik, taat hukum, bayar pajak, tangkal hoaks, kerja jujur sesuai profesi</td><td>ASN memverifikasi bansos secara jujur dan mengklarifikasi hoaks resmi</td></tr>' +
+    '</tbody></table></div>' +
+    '<p class="fn"><b>Trik 3 detik:</b> Kalau soal menyebut <b>hanya rasa bangga</b> -> Cinta Tanah Air. Ada unsur <b>bersatu di atas golongan</b> -> Nasionalisme. Ada <b>pengorbanan besar</b> -> Patriotisme. Ada <b>kewajiban konstitusi / aksi konkret sesuai profesi</b> -> Bela Negara.</p>';
+  add("nas", tbl4);
+  add("bela", tbl4);
+
+  /* ---- #2: Peta batas tipis 7 kelompok Tipikor (int) ---- */
+  add("int",
+    '<h4>Peta Batas Tipis 7 Kelompok Tipikor (UU 31/1999 jo. UU 20/2001)</h4>' +
+    '<p>Di soal TWK Integritas, jebakan paling sering adalah tertukar antara <b>Suap</b>, <b>Gratifikasi</b>, <b>Pemerasan</b>, dan <b>Benturan Kepentingan</b>. Cek tabel pembeda pemicunya:</p>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Kelompok Tipikor</th><th>Unsur Pembeda Utama</th><th>Contoh Jebakan di Soal</th></tr></thead><tbody>' +
+    '<tr><td><b>1. Kerugian Keuangan Negara</b></td><td>Melawan hukum / salah guna wewenang yang merugikan APBN/APBD</td><td>Mark-up harga proyek atau proyek fiktif meski tidak ada suap</td></tr>' +
+    '<tr><td><b>2. Suap-Menyuap</b></td><td>Ada <b>kesepakatan timbal balik (meeting of minds)</b> sejak awal agar pejabat berbuat/tidak berbuat sesuatu</td><td>Kontraktor memberi Rp50 juta di awal supaya dimenangkan lelang</td></tr>' +
+    '<tr><td><b>3. Gratifikasi</b></td><td>Pemberian terkait jabatan <b>tanpa kesepakatan awal</b>; wajib lapor KPK/UPG maks <b>30 hari kerja</b></td><td>Parsel atau gadget dari panitia/rekanan setelah acara dinas selesai</td></tr>' +
+    '<tr><td><b>4. Pemerasan dalam Jabatan</b></td><td>Pejabat <b>memaksa</b> pihak lain memberi uang/jasa dengan menyalahgunakan kekuasaan</td><td>Petugas menahan izin yang sudah lengkap kecuali pemohon bayar uang pelicin</td></tr>' +
+    '<tr><td><b>5. Penggelapan dalam Jabatan</b></td><td>Menggelapkan uang/surat berharga/dokumen yang disimpan karena jabatannya</td><td>Bendahara memakai dana kas dinas untuk keperluan pribadi atau memalsukan buku kas</td></tr>' +
+    '<tr><td><b>6. Perbuatan Curang</b></td><td>Kecurangan pemborong/pengawas proyek yang membahayakan keamanan/kualitas</td><td>Mengurangi mutu beton jembatan atau menyerahkan barang di bawah spesifikasi</td></tr>' +
+    '<tr><td><b>7. Benturan Kepentingan (Pasal 12i)</b></td><td>Pejabat <b>turut serta</b> dalam pengadaan/pemborongan yang ditugaskan kepadanya untuk diurus/diawasi</td><td>PPK mengarahkan spesifikasi teknis ke perusahaan milik adiknya meski harga sesuai pagu</td></tr>' +
+    '</tbody></table></div>'
+  );
+
+  /* ---- #3, #4, #5: Hierarki Peraturan, 8 Lembaga Negara, Angka Wajib UUD 1945 (uud) ---- */
+  add("uud",
+    '<h4>Matriks Hierarki Peraturan Perundang-undangan (UU 12/2011 jo. UU 13/2022) &amp; Asas Hukum</h4>' +
+    '<p>Urutan dari tertinggi ke terendah (Pasal 7 ayat 1): <b>(1) UUD 1945</b>, <b>(2) Tap MPR</b>, <b>(3) UU / Perppu</b>, <b>(4) Peraturan Pemerintah (PP)</b>, <b>(5) Peraturan Presiden (Perpres)</b>, <b>(6) Perda Provinsi</b>, <b>(7) Perda Kabupaten/Kota</b>.</p>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Asas / Jalur Uji</th><th>Makna Praktis</th><th>Contoh Penerapan di Soal</th></tr></thead><tbody>' +
+    '<tr><td><b>Uji Materi di MK</b></td><td>Menguji <b>UU terhadap UUD 1945</b> (Pasal 24C ayat 1)</td><td>Warga menggugat pasal UU karena dinilai melanggar UUD 1945 -> ke <b>MK</b></td></tr>' +
+    '<tr><td><b>Uji Materi di MA</b></td><td>Menguji <b>peraturan di bawah UU terhadap UU</b> (Pasal 24A ayat 1)</td><td>Uji materi PP, Perpres, Permen, atau Perda -> ke <b>MA</b>, bukan MK</td></tr>' +
+    '<tr><td><b>Lex Superior Derogat Legi Inferiori</b></td><td>Aturan lebih tinggi mengesampingkan aturan lebih rendah</td><td>Perda bertentangan dengan UU -> UU yang menang</td></tr>' +
+    '<tr><td><b>Lex Specialis Derogat Legi Generali</b></td><td>Aturan khusus mengesampingkan aturan umum (sederajat)</td><td>UU Tipikor (khusus) mengesampingkan KUHP (umum)</td></tr>' +
+    '<tr><td><b>Lex Posterior Derogat Legi Priori</b></td><td>Aturan baru mengesampingkan aturan lama (sederajat)</td><td>UU ASN 20/2023 menggantikan UU ASN 5/2014</td></tr>' +
+    '</tbody></table></div>' +
+
+    '<h4>Peta Kewenangan 8 Lembaga Negara Pasca-Amandemen UUD 1945</h4>' +
+    '<p>Pasca-Amandemen, <b>tidak ada lagi lembaga tertinggi negara</b>. Seluruh lembaga sejajar dalam sistem <i>checks and balances</i>:</p>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Lembaga</th><th>Kewenangan Kunci (Wajib Hafal)</th><th>Jebakan Klasik</th></tr></thead><tbody>' +
+    '<tr><td><b>MPR</b></td><td>Ubah &amp; tetapkan UUD (Ps. 3), lantik Presiden/Wapres, berhentikan Presiden/Wapres <b>setelah putusan MK</b></td><td>Bukan lagi lembaga tertinggi &amp; tidak membuat GBHN</td></tr>' +
+    '<tr><td><b>DPR</b></td><td>Bentuk UU bersama Presiden, fungsi legislasi/anggaran/pengawasan; hak <b>interpelasi</b> (minta keterangan), <b>angket</b> (selidiki), <b>menyatakan pendapat</b></td><td>Tidak bisa membubarkan Presiden; Presiden juga tidak bisa membekukan DPR (Ps. 7C)</td></tr>' +
+    '<tr><td><b>DPD</b></td><td>Ajukan &amp; ikut bahas RUU terkait <b>otonomi daerah, pusat-daerah, pemekaran, SDA, perimbangan keuangan</b>; beri pertimbangan APBN/pajak/pendidikan/agama</td><td>Tidak ikut mengesahkan RUU jadi UU</td></tr>' +
+    '<tr><td><b>Presiden</b></td><td>Kepala negara &amp; pemerintahan; beri <b>grasi &amp; rehabilitasi</b> (pertimbangan <b>MA</b>), beri <b>amnesti &amp; abolisi</b> (pertimbangan <b>DPR</b>)</td><td>Sering ketuker: GR-MA (Grasi/Rehabilitasi -> MA), AA-DPR (Amnesti/Abolisi -> DPR)</td></tr>' +
+    '<tr><td><b>BPK</b></td><td>Periksa pengelolaan &amp; tanggung jawab keuangan negara; hasil diserahkan ke <b>DPR, DPD, DPRD</b></td><td>BPK memeriksa, bukan memutus sengketa lembaga negara</td></tr>' +
+    '<tr><td><b>MA</b></td><td>Kasasi, uji peraturan di bawah UU terhadap UU, beri pertimbangan grasi &amp; rehabilitasi</td><td>Tidak menguji UU terhadap UUD (itu tugas MK)</td></tr>' +
+    '<tr><td><b>MK</b></td><td>Uji UU terhadap UUD, sengketa kewenangan lembaga negara, bubarkan parpol, perselisihan hasil pemilu, wajib putus pendapat DPR soal pemakzulan</td><td>Hakim MK = <b>9 orang</b> (3 MA + 3 DPR + 3 Presiden), bukan diusulkan KY</td></tr>' +
+    '<tr><td><b>KY</b></td><td>Mengusulkan pengangkatan <b>hakim agung (MA)</b> &amp; menjaga kehormatan/kode etik hakim</td><td>KY tidak mengadili perkara dan tidak mengusulkan hakim MK</td></tr>' +
+    '</tbody></table></div>' +
+
+    '<h4>Cheatsheet Angka &amp; Tenggat Wajib UUD 1945</h4>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Angka / Tenggat</th><th>Pasal</th><th>Aturan Konkret</th></tr></thead><tbody>' +
+    '<tr><td><b>30 hari</b></td><td>Ps. 20 ayat (5) &amp; Ps. 7B ayat (6)</td><td>RUU yang disetujui bersama otomatis sah jika 30 hari tidak disahkan Presiden; MPR wajib sidang maks 30 hari setelah terima usul DPR + putusan MK</td></tr>' +
+    '<tr><td><b>60 hari</b></td><td>Ps. 8 ayat (2)</td><td>MPR bersidang memilih Wapres baru dari 2 calon usulan Presiden jika Wapres kosong</td></tr>' +
+    '<tr><td><b>90 hari</b></td><td>Ps. 7B ayat (4)</td><td>Batas waktu MK memeriksa, mengadili, dan memutus pendapat DPR soal pemakzulan</td></tr>' +
+    '<tr><td><b>9 orang (3-3-3)</b></td><td>Ps. 24C ayat (3)</td><td>Jumlah hakim konstitusi MK: 3 diajukan MA, 3 DPR, 3 Presiden</td></tr>' +
+    '<tr><td><b>1/3, 2/3, 50%+1</b></td><td>Ps. 37 ayat (1)-(4)</td><td>Amandemen UUD: usul min 1/3 anggota MPR, sidang hadir min 2/3, putusan disetujui min 50%+1 seluruh anggota MPR</td></tr>' +
+    '<tr><td><b>20% APBN/APBD</b></td><td>Ps. 31 ayat (4)</td><td>Prioritas minimal anggaran pendidikan nasional</td></tr>' +
+    '</tbody></table></div>'
+  );
+
+  /* ---- #6: 3 Asas Otonomi Daerah + 6 Urusan Absolut Pusat (nkri) ---- */
+  add("nkri",
+    '<h4>Pembeda 3 Asas Otonomi Daerah &amp; 6 Urusan Absolut Pusat (UU 23/2014)</h4>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Asas</th><th>Inti Mekanisme</th><th>Contoh Konkret di Soal</th></tr></thead><tbody>' +
+    '<tr><td><b>Desentralisasi</b></td><td><b>Penyerahan</b> urusan dari Pusat ke Daerah Otonom (jadi wewenang penuh daerah)</td><td>Pemda mengatur izin usaha daerah, dinas pendidikan dasar, dan perda retribusi</td></tr>' +
+    '<tr><td><b>Dekonsentrasi</b></td><td><b>Pelimpahan</b> wewenang Pusat kepada <b>Gubernur sebagai wakil pemerintah pusat</b> / instansi vertikal</td><td>Gubernur membina/mengawasi bupati atas nama Pusat; kantor wilayah Kemenkumham/Kemenag</td></tr>' +
+    '<tr><td><b>Tugas Pembantuan (Medebewind)</b></td><td><b>Penugasan</b> dari pemerintah lebih tinggi ke daerah/desa dengan anggaran dari pemberi tugas</td><td>Pemda/Desa membantu pelaksanaan sensus atau proyek ketahanan pangan yang dananya dari Pusat</td></tr>' +
+    '</tbody></table></div>' +
+    '<p class="fn"><b>6 Urusan Absolut Pemerintah Pusat (Jembatan Keledai: PO-HAN-KAM-YUS-MON-AG):</b> (1) <b>Po</b>litik Luar Negeri, (2) Perta<b>han</b>an, (3) Kea<b>kam</b>anan, (4) <b>Yus</b>tisi (hukum/peradilan), (5) <b>Mon</b>eter &amp; Fiskal Nasional (mata uang, pajak pusat, bea masuk), (6) <b>Ag</b>ama. Daerah dilarang membuat Perda yang menabrak 6 urusan ini.</p>'
+  );
+
+  /* ---- #7: Peta Kritis 45 Butir Pancasila & Pasangan Rawan Ketuker (pancasila) ---- */
+  add("pancasila",
+    '<h4>Peta Kritis Pasangan Sila Rawan Ketuker &amp; 3 Tingkat Nilai Pancasila</h4>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Pasangan Rawan Ketuker</th><th>Cara Bedakan dalam 3 Detik</th></tr></thead><tbody>' +
+    '<tr><td><b>Sila 2 vs Sila 5</b></td><td><b>Sila 2 (Kemanusiaan):</b> fokus ke <b>martabat &amp; hak asasi personal</b> (empati, bantu korban bencana, anti-perundungan, kesetaraan derajat manusia).<br><b>Sila 5 (Keadilan Sosial):</b> fokus ke <b>keseimbangan hak-kewajiban, hasil karya, pemerataan ekonomi, gotong royong, tidak boros/hidup mewah</b>.</td></tr>' +
+    '<tr><td><b>Sila 3 vs Sila 4</b></td><td><b>Sila 3 (Persatuan):</b> fokus ke <b>keutuhan bangsa, cinta produk dalam negeri, menempatkan kepentingan bangsa di atas golongan</b>.<br><b>Sila 4 (Kerakyatan):</b> fokus ke <b>musyawarah mufakat, tidak memaksakan kehendak, menjalankan hasil rapat dengan iktikad baik</b>.</td></tr>' +
+    '<tr><td><b>Nilai Dasar vs Instrumental vs Praksis</b></td><td><b>Dasar:</b> tetap/fundamental (5 sila di Pembukaan UUD).<br><b>Instrumental:</b> aturan tertulis (UUD, UU, PP, Perda, kebijakan).<br><b>Praksis:</b> perilaku nyata sehari-hari (antre tertib, layani warga tanpa diskriminasi).</td></tr>' +
+    '</tbody></table></div>'
+  );
+
+  /* ---- #8, #9, #10: EYD V, 100 Kata Baku BKN, Kalimat Efektif & Paragraf (bhs) ---- */
+  add("bhs",
+    '<h4>Kaidah EYD Edisi V (Permendikbudristek 2022) Paling Sering Dijebak</h4>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Topik EYD V</th><th>Aturan Baku</th><th>Salah vs Benar</th></tr></thead><tbody>' +
+    '<tr><td><b>di- (Kata Depan vs Imbuhan)</b></td><td>Dipisah jika menunjuk tempat/arah (bisa diganti <i>ke/dari</i>); dirangkai jika kata kerja pasif (bisa diganti <i>me-</i>)</td><td>Salah: <i>dikantor, di jual</i><br>Benar: <b>di kantor, dijual</b></td></tr>' +
+    '<tr><td><b>Huruf Kapital Hari/Bulan/Geografi</b></td><td>Hari, bulan, dan geografi diikuti nama diri -> kapital. Tanpa nama diri -> kecil.</td><td>Salah: <i>senin, 5 agustus di Aula Utama</i><br>Benar: <b>Senin, 5 Agustus di aula utama; Sungai Musi</b></td></tr>' +
+    '<tr><td><b>Huruf Kapital Jabatan &amp; Gelar</b></td><td>Kapital jika diikuti nama orang/instansi/wilayah tertentu. Kecil jika umum.</td><td>Benar: <b>Presiden Hatta, Gubernur Jawa Barat</b>; tetapi: <b>para gubernur, seorang presiden</b></td></tr>' +
+    '<tr><td><b>Tanda Koma (,) Wajib</b></td><td>Wajib sebelum konjungsi pertentangan <b>tetapi, melainkan, sedangkan</b>. Tidak sebelum <i>bahwa, karena, agar</i> di tengah kalimat biasa.</td><td>Benar: <b>Rapat dimulai pukul 09.00, sedangkan kepala dinas masih bertugas.</b></td></tr>' +
+    '<tr><td><b>Singkatan &amp; Gelar</b></td><td>a.n., d.a., u.b., s.d., dkk., yth. (titik); gelar belakang dipisah koma: <b>Dr. Budi Santoso, M.Si.</b></td><td>Salah: <i>s/d, a/n, Bpk. Budi S.H</i><br>Benar: <b>s.d., a.n., Budi, S.H.</b></td></tr>' +
+    '</tbody></table></div>' +
+
+    '<h4>Daftar 100 Kata Baku vs Tidak Baku Favorit BKN (Dikelompokkan per Pola)</h4>' +
+    '<p>Jangan dihafal acak. Perhatikan 4 pola perubahan bunyi agar sekali lihat langsung tahu bentuk bakunya:</p>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Pola Kesalahan</th><th>Bentuk Baku (Yang Benar di Soal BKN)</th></tr></thead><tbody>' +
+    '<tr><td><b>1. Serapan -is/-ik/-i (bukan -a/-ir)</b></td><td><b>analisis</b> (bukan analisa), <b>hipotesis</b>, <b>sintesis</b>, <b>diagnosis</b>, <b>praktik</b> (bukan praktek), <b>teknik</b>, <b>sistematis</b>, <b>hierarki</b>, <b>kategori</b>, <b>teori</b>, <b>efektivitas</b> (bukan efektifitas), <b>produktivitas</b>, <b>kreativitas</b>, <b>sportivitas</b>, <b>aktivitas</b>, <b>objektivitas</b>, <b>kualitas</b>, <b>kuantitas</b>, <b>legalisasi</b> (bukan legalisir), <b>koordinasi</b>, <b>standardisasi</b> (bukan standarisasi), <b>modernisasi</b>, <b>komoditas</b>, <b>realitas</b>, <b>formalitas</b>.</td></tr>' +
+    '<tr><td><b>2. Vokal i/e/u/o &amp; Hilang Huruf</b></td><td><b>risiko</b> (bukan resiko), <b>izin</b> (bukan ijin), <b>sistem</b> (bukan sistim), <b>atlet</b> (bukan atlit), <b>apotek</b> (bukan apotik), <b>karier</b> (bukan karir), <b>nasihat</b> (bukan nasehat), <b>sekadar</b> (bukan sekedar), <b>hakikat</b> (bukan hakekat), <b>kaidah</b> (bukan kaedah), <b>materai -> meterai</b> (baku: <b>meterai</b>), <b>kuitansi</b> (bukan kwitansi), <b>jadwal</b> (bukan jadual), <b>kualitas</b>, <b>cenderamata</b> (bukan cinderamata), <b>cendekiawan</b>, <b>saksama</b> (bukan seksama), <b>teladan</b> (bukan tauladan), <b>ubah/mengubah</b> (bukan merubah), <b>andal</b> (bukan handal), <b>hembus -> embus</b>, <b>terampil</b> (bukan trampil), <b>tenteram</b> (bukan tentram), <b>negeri</b>, <b>utang</b> (bukan hutang).</td></tr>' +
+    '<tr><td><b>3. Konsonan f/p/v/z/s/j</b></td><td><b>aktif</b>, <b>efektif</b>, <b>subjektif</b>, <b>objektif</b>, <b>inovatif</b>, <b>kreatif</b>, <b>nafsu</b>, <b>nafas -> napas</b> (baku: <b>napas</b>), <b>paham</b> (bukan faham), <b>pikir</b> (bukan fikir), <b>provinsi</b> (bukan propinsi), <b>november</b>, <b>zaman</b> (bukan jaman), <b>asas</b> (bukan azas), <b>azab</b>, <b>azan</b>, <b>ijazah</b> (bukan ijasah), <b>jenazah</b>, <b>ustaz</b>, <b>salat</b>, <b>masjid</b>, <b>ramadan</b>, <b>rida</b>, <b>doa</b>.</td></tr>' +
+    '<tr><td><b>4. Gabungan Kata &amp; Imbuhan</b></td><td><b>tanggung jawab</b> (pisah), <b>pertanggungjawaban</b> (rangkai), <b>kerja sama</b> (pisah), <b>bekerja sama</b> (pisah), <b>terima kasih</b> (pisah), <b>orang tua</b> (pisah), <b>tanda tangan</b> (pisah), <b>menandatangani</b> (rangkai), <b>sebar luas</b>, <b>menyebarluaskan</b> (rangkai), <b>olahraga</b> (rangkai), <b>matahari</b> (rangkai), <b>beasiswa</b> (rangkai), <b>daripada</b> (rangkai), <b>apabila</b> (rangkai), <b>barangkali</b> (rangkai), <b>kacamata</b> (rangkai), <b>antarkota</b> (rangkai), <b>pascasarjana</b> (rangkai), <b>nonformal</b> (rangkai), <b>subbagian</b> (rangkai), <b>prasyarat</b> (rangkai), <b>tunaaksara</b> (rangkai), <b>ekstrakurikuler</b> (rangkai), <b>multifungsi</b> (rangkai).</td></tr>' +
+    '</tbody></table></div>' +
+
+    '<h4>Bedah Kalimat Efektif &amp; Penalaran Paragraf</h4>' +
+    '<ul>' +
+      '<li><b>Bebas Pleonasme (kata mubazir):</b> Hindari <i>para hadirin sekalian</i> (cukup <b>hadirin</b>), <i>naik ke atas</i> (cukup <b>naik</b>), <i>saling tolong-menolong</i> (cukup <b>saling menolong</b> atau <b>tolong-menolong</b>), <i>agar supaya</i> (pilih salah satu), <i>demi untuk</i> (pilih salah satu), <i>sangat efektif sekali</i> (cukup <b>sangat efektif</b>).</li>' +
+      '<li><b>Wajib punya Subjek (S) + Predikat (P) jelas:</b> Jangan menaruh kata depan (<i>bagi, dalam, untuk, kepada, di</i>) di depan subjek. Salah: <i>Bagi seluruh peserta harap hadir.</i> Benar: <b>Seluruh peserta harap hadir.</b></li>' +
+      '<li><b>Paralelisme (kesejajaran imbuhan):</b> Jika rincian memakai <i>me-</i>, semua rincian harus <i>me-</i>. Salah: <i>Tugasnya mencatat, mengarsipkan, dan pengecekan data.</i> Benar: <b>Tugasnya mencatat, mengarsipkan, dan mengecek data.</b></li>' +
+      '<li><b>Cari Ide Pokok Paragraf dalam 10 Detik:</b> Cek kalimat pertama (deduktif) dan kalimat terakhir (induktif, sering ditandai <i>oleh karena itu, jadi, dengan demikian</i>). Ide pokok harus <b>merangkum seluruh isi paragraf</b>, bukan cuma satu contoh detail di tengah.</li>' +
+    '</ul>'
+  );
+})();
