@@ -79,6 +79,11 @@ html body #lesson .mc h4,
 html body #lesson .lc.materi h4,
 html body #lesson .subm h4 {
   font-size: calc(15.5px * var(--fz, 1));
+  padding-left: 0 !important;
+  border-left: 0 !important;
+}
+html body #lesson h4::before {
+  display: none !important;
 }
 
 html body #lesson .mc > h3:first-child,
@@ -137,32 +142,174 @@ html body #lesson details.mc .mb {
   }
 }
 
-/* 5. Two Calm Editorial Callout Styles (replaces chaotic multi-color boxes) */
+/* 5. Timeless Editorial Callout Boxes (ZERO AI-slop thick colored left stripes) */
 html body #lesson .memo,
 html body #lesson .kv {
-  background: var(--rc-soft) !important;
+  background: #FAF8F3 !important;
   background-image: none !important;
-  border: 1px solid var(--rc-border) !important;
-  border-left: 3px solid var(--rc-gold) !important;
-  border-radius: 10px !important;
-  padding: 13px 16px !important;
+  border: 1px solid rgba(16, 44, 82, .11) !important;
+  border-left: 1px solid rgba(16, 44, 82, .11) !important;
+  border-radius: 12px !important;
+  padding: 15px 18px !important;
   margin: 16px 0 !important;
   box-shadow: none !important;
   color: var(--rc-ink) !important;
-  line-height: 1.7;
+  line-height: 1.72;
+}
+
+html[data-theme="dark"] body #lesson .memo,
+html[data-theme="dark"] body #lesson .kv {
+  background: #172033 !important;
+  border-color: rgba(148, 163, 184, .18) !important;
 }
 
 html body #lesson .ex,
 html body #lesson .coret {
-  background: var(--rc-soft) !important;
+  background: #F6F8FB !important;
   background-image: none !important;
-  border: 1px solid var(--rc-border) !important;
-  border-left: 3px solid var(--rc-navy) !important;
-  border-radius: 10px !important;
-  padding: 14px 16px !important;
+  border: 1px solid rgba(16, 44, 82, .10) !important;
+  border-left: 1px solid rgba(16, 44, 82, .10) !important;
+  border-radius: 12px !important;
+  padding: 15px 18px !important;
   margin: 16px 0 !important;
   box-shadow: none !important;
   color: var(--rc-ink) !important;
+}
+
+html[data-theme="dark"] body #lesson .ex,
+html[data-theme="dark"] body #lesson .coret {
+  background: #141D2E !important;
+  border-color: rgba(148, 163, 184, .18) !important;
+}
+
+/* 5b. Editorial "Tebak dulu, baru buka jawaban" (.mc.prac .tg-kasus) — ZERO green stripe, ZERO navy pill */
+html body #lesson .mc.prac .mb::before {
+  content: "Tebak dulu, baru buka jawaban" !important;
+  display: block;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: var(--rc-muted) !important;
+  margin: 0 0 10px !important;
+}
+
+html body #lesson .mc.prac .tg-kasus {
+  margin: 0 !important;
+  border: 1px solid var(--rc-border) !important;
+  border-left: 1px solid var(--rc-border) !important;
+  border-bottom: 0 !important;
+  border-radius: 0 !important;
+  background: var(--rc-bg) !important;
+  box-shadow: none !important;
+}
+
+html body #lesson .mc.prac .tg-kasus:first-of-type {
+  border-top-left-radius: 12px !important;
+  border-top-right-radius: 12px !important;
+}
+
+html body #lesson .mc.prac .tg-kasus:last-of-type {
+  border-bottom: 1px solid var(--rc-border) !important;
+  border-bottom-left-radius: 12px !important;
+  border-bottom-right-radius: 12px !important;
+}
+
+html body #lesson .mc.prac .tg-kasus > summary {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 10px !important;
+  padding: 14px 36px 14px 16px !important;
+  font-size: calc(15px * var(--fz, 1)) !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  color: var(--rc-head) !important;
+  position: relative !important;
+}
+
+html body #lesson .mc.prac .tg-kasus > summary::before,
+html body #lesson .mc.prac .tg-kasus[open] > summary::before {
+  content: counter(kasus, decimal-leading-zero) !important;
+  display: inline-block !important;
+  flex: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--rc-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+}
+
+html body #lesson .mc.prac .tg-kasus > summary::after,
+html body #lesson .mc.prac .mc[open] .tg-kasus > summary::after {
+  content: "▾" !important;
+  position: absolute !important;
+  right: 16px !important;
+  top: 15px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  color: var(--rc-muted) !important;
+  transition: transform .15s ease !important;
+}
+
+html body #lesson .mc.prac .tg-kasus[open] > summary::after {
+  content: "▴" !important;
+}
+
+html body #lesson .mc.prac .tg-kasus > p {
+  margin: 0 !important;
+  padding: 12px 16px 15px 42px !important;
+  border-top: 1px solid var(--rc-border) !important;
+  background: var(--rc-soft) !important;
+  color: var(--rc-ink) !important;
+  font-size: calc(14.5px * var(--fz, 1)) !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+}
+
+html body #lesson .mc.prac .tg-kasus > p::before {
+  content: "Pembahasan" !important;
+  display: block !important;
+  margin: 0 0 4px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  color: var(--rc-muted) !important;
+}
+
+/* 5c. Calm "Jebakan" (.mc.key) & Pancasila/UUD (.pv-ci) cards — ZERO red circle badges / thick stripes */
+html body #lesson .mc.key .mb li {
+  background: var(--rc-soft) !important;
+  border: 1px solid var(--rc-border) !important;
+  border-radius: 10px !important;
+  padding: 11px 14px 11px 28px !important;
+  margin: 0 0 8px !important;
+}
+
+html body #lesson .mc.key .mb li::before {
+  content: "•" !important;
+  left: 13px !important;
+  top: 11px !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  color: var(--rc-gold) !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+
+html body #sim-butir .pv-ci,
+html body #sim-pasal .pv-ci {
+  border: 1px solid var(--rc-border) !important;
+  border-left: 1px solid var(--rc-border) !important;
+  border-radius: 12px !important;
+  background: var(--rc-soft) !important;
 }
 
 html body #lesson .coret .tt {
