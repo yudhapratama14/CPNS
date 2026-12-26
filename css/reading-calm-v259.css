@@ -364,6 +364,19 @@ html body #lesson .anx > b:first-child {
   margin-top: 0 !important;
 }
 
+/* Remove leftover floating lightbulb icon pseudo-element that overlapped "ANALOGI BIAR NEMPEL" */
+html body #lesson .anx > b::before,
+html body #lesson .analogi::before,
+html body #lesson .anx::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Prevent Latihan Soal feedback banner (.qfb) from overlapping "SOAL X DARI Y" header */
+html body #lesson .qz .qfb {
+  margin-top: 12px !important;
+}
+
 html body #lesson .anx .anx-q {
   display: block !important;
   font-size: calc(15px * var(--fz, 1)) !important;

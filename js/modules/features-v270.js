@@ -63,7 +63,7 @@
     if (typeof QZ === "undefined") return [];
     var src = sid && Array.isArray(QZ[sid]) ? QZ[sid] : [].concat(QZ.pel || [], QZ.jej || [], QZ.sos || [], QZ.tik || [], QZ.prof || [], QZ.anti || []);
     return src.filter(function (q) {
-      return q && Array.isArray(q.o) && q.o.length === 5 && Array.isArray(q.s) && q.s.indexOf(5) > -1 && q.s.indexOf(4) > -1;
+      return q && Array.isArray(q.o) && q.o.length === 5 && Array.isArray(q.s) && q.s.length === 5 && q.s[q.a] === 5 && q.s.indexOf(4) > -1;
     });
   }
 

@@ -65,6 +65,10 @@ html.skd-cat-strict body:has(#arT) #ar .ar-o {
   border-radius: 6px !important;
   box-shadow: none !important;
 }
+html.skd-cat-strict body:has(#arT) #ar .ar-main,
+html.skd-cat-strict body:has(#arT) #ar {
+  padding-bottom: 96px !important;
+}
 .skd-cat-badge {
   display: inline-block;
   font-size: 11px;
