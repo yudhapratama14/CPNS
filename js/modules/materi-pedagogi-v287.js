@@ -92,9 +92,35 @@
     return "";
   }
 
+  /* ---- 3. Rapikan stikman/ilustrasi yatim yang bocor di luar details.mc ---- */
+  var ORPHAN_STICKMAN_SEL = ".coret, .dwg, .yc-rv, .skd-buku-card:not(.skd-ix-wrap), figure";
+  function nestOrphanStickmen(les) {
+    if (!les || les.hidden) return;
+    les.querySelectorAll(".lc.materi, .subm, .sgrp").forEach(function (box) {
+      var children = Array.prototype.slice.call(box.children);
+      var lastMc = null;
+      for (var i = 0; i < children.length; i++) {
+        var el = children[i];
+        if (el.matches && el.matches("details.mc")) {
+          lastMc = el;
+          continue;
+        }
+        if (lastMc && el.matches && el.matches(ORPHAN_STICKMAN_SEL)) {
+          var host = lastMc.querySelector(":scope > .mb") || lastMc;
+          var doneBtn = host.querySelector(":scope > .mc-done, :scope > .mc-ft");
+          if (doneBtn) host.insertBefore(el, doneBtn);
+          else host.appendChild(el);
+        } else if (el.matches && !el.matches(".skd-mid, .skd-tb-hint")) {
+          lastMc = null;
+        }
+      }
+    });
+  }
+
   function mountPedagogi() {
     var les = document.getElementById("lesson");
     if (!les || les.hidden) return;
+    nestOrphanStickmen(les);
     var mat = les.querySelector(".subm, .lc.materi");
     if (!mat) return;
     var sid = getActiveSubId();
