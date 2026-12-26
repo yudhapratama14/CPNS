@@ -88,7 +88,7 @@
     function showLobby() {
       closePeer();
       box.innerHTML =
-        '<div class="bat-head"><h3>🌐 Duel Online Realtime (1v1)</h3><button type="button" class="pgx-btn" id="rtX">Tutup</button></div>' +
+        '<div class="bat-head"><h3>Duel Online Realtime (1v1)</h3><button type="button" class="pgx-btn" id="rtX">Tutup</button></div>' +
         '<p class="bat-sub">Main barengan secara <b>live</b> pakai kode room 6 huruf (gratis P2P via WebRTC). Skor lawan langsung update di layar!</p>' +
         '<div style="display:grid;gap:10px">' +
         '<button type="button" class="pgx-btn pri" id="rtHost" style="padding:12px">👑 Buat Room Baru</button>' +
@@ -189,10 +189,10 @@
       var code = randCode();
       var seed = Math.floor(100000 + Math.random() * 900000);
       box.innerHTML =
-        '<div class="bat-head"><h3>👑 Room Dibuat</h3><button type="button" class="pgx-btn" id="rtX">Batal</button></div>' +
+        '<div class="bat-head"><h3>Room Dibuat</h3><button type="button" class="pgx-btn" id="rtX">Batal</button></div>' +
         '<div class="bat-target"><span>Bagikan kode room ini ke teman:</span><strong style="font-size:22px;letter-spacing:.14em">' + code + '</strong></div>' +
         '<p class="bat-sub" id="rtStat">Menghubungkan ke server P2P gratis…</p>' +
-        '<div class="pgx-acts bat-acts"><button type="button" class="pgx-btn pri" id="rtCopy">📋 Salin Kode</button></div>';
+        '<div class="pgx-acts bat-acts"><button type="button" class="pgx-btn pri" id="rtCopy">Salin Kode</button></div>';
       box.querySelector("#rtX").onclick = showLobby;
       box.querySelector("#rtCopy").onclick = function () {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(function () {});
@@ -224,7 +224,7 @@
 
     function joinRoom(code) {
       box.innerHTML =
-        '<div class="bat-head"><h3>🚀 Gabung Room ' + escHtml(code) + '</h3><button type="button" class="pgx-btn" id="rtX">Batal</button></div>' +
+        '<div class="bat-head"><h3>Gabung Room ' + escHtml(code) + '</h3><button type="button" class="pgx-btn" id="rtX">Batal</button></div>' +
         '<p class="bat-sub" id="rtStat">Menghubungkan ke teman…</p>';
       box.querySelector("#rtX").onclick = showLobby;
       loadPeerJS().then(function (Peer) {
@@ -258,7 +258,7 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.id = "skdLiveBatBtn";
-      btn.textContent = "🌐 Duel Live (Room)";
+      btn.textContent = "Duel Live (Room)";
       btn.title = "Duel online realtime 1v1 pakai kode room 6 huruf";
       btn.style.cssText = "background:#ECFDF5;border-color:#059669;color:#065F46;font-weight:800";
       btn.addEventListener("click", openRoomModal);
@@ -275,15 +275,15 @@
         var bnr = document.createElement("div");
         bnr.id = "skdDuelBanner";
         bnr.className = "card";
-        bnr.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;margin:0 0 14px;border:1.5px solid rgba(5,150,105,.28);background:linear-gradient(135deg,#F0FDF4 0%,#ECFDF5 100%)";
+        bnr.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 18px;margin:0 0 14px;border:1px solid var(--line,rgba(16,44,82,.12));background:var(--surface,#fff)";
         bnr.innerHTML =
           '<div style="min-width:200px;flex:1">' +
-            '<b style="display:block;font-size:14px;color:#064E3B">⚔️ Battle 1v1 Online Realtime</b>' +
-            '<span style="font-size:12.5px;color:#047857">Adu cepat 15 soal HOTS live pakai kode Room 6 huruf atau kirim link tantangan!</span>' +
+            '<b style="display:block;font-size:14px;color:var(--ink,#102C52)">Battle 1v1 Online Realtime</b>' +
+            '<span style="font-size:12.5px;color:var(--ink-soft,#556275)">Adu cepat 15 soal HOTS live pakai kode Room 6 huruf atau kirim link tantangan.</span>' +
           '</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-            '<button type="button" id="skdBnrLive" style="padding:8px 13px;border-radius:10px;border:0;background:#059669;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer">🌐 Duel Live (Room)</button>' +
-            '<button type="button" id="skdBnrLink" style="padding:8px 13px;border-radius:10px;border:1px solid rgba(15,23,42,.15);background:#fff;color:#0F172A;font-size:12.5px;font-weight:700;cursor:pointer">⚔️ Tantang via Link</button>' +
+            '<button type="button" id="skdBnrLive" style="padding:8px 14px;border-radius:10px;border:0;background:#102C52;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer">Duel Live (Room)</button>' +
+            '<button type="button" id="skdBnrLink" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(16,44,82,.18);background:transparent;color:var(--ink,#102C52);font-size:12.5px;font-weight:600;cursor:pointer">Tantang via Link</button>' +
           '</div>';
         bnr.querySelector("#skdBnrLive").onclick = openRoomModal;
         bnr.querySelector("#skdBnrLink").onclick = function () {

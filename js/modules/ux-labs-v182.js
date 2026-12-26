@@ -715,7 +715,7 @@
       ];
 
       card.innerHTML =
-        '<div class="skd-hm-head"><h3 style="margin:0;font-size:15px">🏆 Pejuang Hall of Fame (Rak Piala)</h3><span class="skd-cmd-tag">' + trophies.filter(function (x) { return x.on; }).length + "/" + trophies.length + " Terbuka</span></div>" +
+        '<div class="skd-hm-head"><h3 style="margin:0;font-size:15px">Pencapaian Belajar</h3><span class="skd-cmd-tag">' + trophies.filter(function (x) { return x.on; }).length + "/" + trophies.length + " Terbuka</span></div>" +
         '<div class="skd-trophy-grid">' +
         trophies.map(function (t) {
           return '<div class="skd-trophy ' + (t.on ? "is-on" : "is-lock") + '"><div class="skd-trophy-ic">' + t.ic + '</div><div class="skd-trophy-t">' + esc(t.t) + '</div><div class="skd-trophy-s">' + esc(t.s) + "</div></div>";

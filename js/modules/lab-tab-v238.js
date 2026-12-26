@@ -102,7 +102,7 @@
       pane.hidden = true;
       pane.innerHTML =
         '<div class="skd-lp-hd">' +
-          '<div><h3>🧪 Lab &amp; Simulator Interaktif</h3><small>Praktik langsung biar konsep makin nempel tanpa bikin halaman bacaan penuh.</small></div>' +
+          '<div><h3>Lab Interaktif</h3><small>Latihan visual langsung biar konsep makin paham.</small></div>' +
           '<button type="button" class="skd-lp-back">← Kembali ke Materi</button>' +
         '</div>';
       pane.querySelector(".skd-lp-back").addEventListener("click", function () {
@@ -143,7 +143,7 @@
         labBtn.addEventListener("click", function () { setLabMode(les, true); });
         tabs2.appendChild(labBtn);
       }
-      labBtn.innerHTML = '🧪 Lab Interaktif <span class="tb-n">' + count + '</span>';
+      labBtn.innerHTML = 'Lab Interaktif <span class="tb-n">' + count + '</span>';
       // Pastikan klik Materi/Latihan keluar dari mode Lab
       tabs2.querySelectorAll('button[data-t]').forEach(function (b) {
         if (b._skdLabHooked) return;

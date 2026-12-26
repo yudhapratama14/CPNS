@@ -234,7 +234,7 @@
     row.className = "skd-kode-mask";
     row.innerHTML = '<code>' + escHtml(masked) + '</code>' +
       '<button type="button" class="pgx-btn" id="kmEye">👁 Lihat</button>' +
-      '<button type="button" class="pgx-btn pri" id="kmCpy">📋 Salin</button>';
+      '<button type="button" class="pgx-btn pri" id="kmCpy">Salin</button>';
     row.querySelector("#kmEye").onclick = function () {
       shown = !shown;
       row.querySelector("code").textContent = shown ? kode : masked;
@@ -245,7 +245,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(kode).then(function () {
           b.textContent = "✓ Tersalin";
-          setTimeout(function () { b.textContent = "📋 Salin"; }, 1800);
+          setTimeout(function () { b.textContent = "Salin"; }, 1800);
         });
       }
     };
@@ -296,11 +296,11 @@
     var curEco = document.documentElement.classList.contains("eco-cpu");
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
     ov.querySelector("#skdSetBox").innerHTML =
-      '<div class="sset-hd"><h3>⚙️ Pengaturan Tampilan</h3><button type="button" class="pgx-btn" id="ssetX">Tutup</button></div>' +
-      '<div class="sset-row"><span>Tema warna</span><button type="button" id="ssetTheme">' + (isDark ? "🌙 Gelap" : "☀️ Terang") + '</button></div>' +
+      '<div class="sset-hd"><h3>Pengaturan Tampilan</h3><button type="button" class="pgx-btn" id="ssetX">Tutup</button></div>' +
+      '<div class="sset-row"><span>Tema warna</span><button type="button" id="ssetTheme">' + (isDark ? "Gelap" : "Terang") + '</button></div>' +
       '<div class="sset-row"><span>Mode Kertas Sepia</span><button type="button" id="ssetSepia">' + (curSepia ? "ON" : "OFF") + '</button></div>' +
       '<div class="sset-row"><span>Font baca</span><select id="ssetFont"><option value="default"' + (curFont === "default" ? " selected" : "") + '>Figtree (Default)</option><option value="serif"' + (curFont === "serif" ? " selected" : "") + '>Georgia (Serif)</option><option value="lexend"' + (curFont === "lexend" ? " selected" : "") + '>Lega (Easy Read)</option></select></div>' +
-      '<div class="sset-row"><span>Mode Hemat CPU</span><button type="button" id="ssetEco">' + (curEco ? "⚡ ON" : "OFF") + '</button></div>' +
+      '<div class="sset-row"><span>Mode Hemat CPU</span><button type="button" id="ssetEco">' + (curEco ? "Aktif" : "OFF") + '</button></div>' +
       '<div class="sset-row"><span>Panduan awal</span><button type="button" id="ssetOnb">Lihat ulang</button></div>';
     ov.hidden = false;
     ov.querySelector("#ssetX").onclick = function () { ov.hidden = true; };

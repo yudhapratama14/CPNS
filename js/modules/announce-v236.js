@@ -53,18 +53,17 @@
     ov.innerHTML =
       '<div class="skd-ann-card">' +
         '<div class="skd-ann-top">' +
-          '<span class="skd-ann-pill">✨ Update Terbaru · Sains Belajar</span>' +
+          '<span class="skd-ann-pill">Catatan Update</span>' +
           '<button type="button" class="skd-ann-x" aria-label="Tutup">×</button>' +
         '</div>' +
-        '<h3 class="skd-ann-h" id="skdAnnTitle">Saku CPNS di-upgrade pakai metode belajar terbaik dunia!</h3>' +
-        '<p class="skd-ann-sub">Biar belajar SKD lu makin cepat nempel dan nggak gampang lupa, seluruh materi, latihan, &amp; tryout sekarang dirancang mengikuti prinsip jurnal riset belajar terbaik:</p>' +
+        '<h3 class="skd-ann-h" id="skdAnnTitle">Ada pembaruan alur belajar &amp; bank soal</h3>' +
+        '<p class="skd-ann-sub">Biar belajar lu makin gampang nempel dan nggak capek baca, ini beberapa hal baru yang gw tambahin:</p>' +
         '<ul class="skd-ann-list">' +
-          '<li><span class="skd-ann-ic">⚡</span><div><b>Pre-Test 15 Detik &amp; Filter 3 Tahap</b>: uji insting sebelum baca (<i>Pre-Testing Effect</i>) + pilih mode <i>Inti 3 Menit</i> atau <i>Trik &amp; Jebakan</i> biar otak nggak overload.</div></li>' +
-          '<li><span class="skd-ann-ic">🧠</span><div><b>Cek Fokus Tengah Bab &amp; Uji Feynman</b>: 1 soal kilat di tengah bacaan (anti-melamun) + rangkuman 1 kalimat versi lu sendiri di akhir bab.</div></li>' +
-          '<li><span class="skd-ann-ic">🎯</span><div><b>Kenapa Opsi Lain Salah + SM-2 Buku Salah</b>: bedah jebakan di semua latihan &amp; tryout, langsung nyambung ke Radar Peta Kelemahan Progres Saya.</div></li>' +
-          '<li><span class="skd-ann-ic">📐</span><div><b>Pecahan Bertingkat, Bank Soal HOTS 2026/2027, &amp; Doa Belajar</b>: ratusan soal penalaran terbaru (TWK, TIU, Figural, Cerita Tabel) + doa 6 agama sebelum mulai belajar.</div></li>' +
+          '<li><div><b>Alur baca bertahap:</b> ada pre-test 15 detik sebelum baca, filter tahap belajar, cek fokus di tengah bab, dan tab Lab Interaktif terpisah biar halaman materi tetap bersih.</div></li>' +
+          '<li><div><b>Pembahasan lebih detail:</b> setiap latihan soal sekarang ngejelasin kenapa opsi lain salah, dan soal yang salah otomatis masuk Buku Salah &amp; Radar Progres Saya.</div></li>' +
+          '<li><div><b>Paket Tryout 21 &amp; 22 + pecahan rapi:</b> bank soal penalaran 2026 terbaru (TWK, TIU, Figural, Cerita Tabel) dengan pecahan bertingkat horizontal.</div></li>' +
         '</ul>' +
-        '<button type="button" class="skd-ann-go" id="skdAnnGo">Mantap, Gas Belajar →</button>' +
+        '<button type="button" class="skd-ann-go" id="skdAnnGo">Oke, lanjut belajar</button>' +
       '</div>';
     document.body.appendChild(ov);
     requestAnimationFrame(function () { ov.classList.add("is-open"); });

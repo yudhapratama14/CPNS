@@ -98,14 +98,11 @@
       '<div class="pgx-card"><h3><span>Heatmap Belajar (16 minggu)</span><small style="opacity:.7">Streak: ' + st.streak + ' hari</small></h3>' +
       '<div class="pgx-hm">' + cells.join("") + '</div></div>' +
 
-      '<div class="pgx-card"><h3><span>Lencana Pencapaian</span><small style="opacity:.7">Rekor: ' + st.best.tot + '/550</small></h3>' +
-      '<div class="pgx-badges">' + badges.map(function (b) { return '<span class="pgx-badge' + (b[1] ? " on" : "") + '">' + (b[1] ? "🏅 " : "🔒 ") + b[0] + '</span>'; }).join("") + '</div></div>' +
-
       '<div class="pgx-card pgx-wide"><h3><span>Alat Cepat Progres</span></h3>' +
       '<div class="pgx-acts">' +
-      '<button type="button" class="pgx-btn pri" id="pgxWrap">📋 Salin Weekly Wrapped</button>' +
-      '<button type="button" class="pgx-btn" id="pgxFreeze">' + (freezeOn ? "🧊 Streak Freeze: ON" : "🧊 Streak Freeze") + '</button>' +
-      '<button type="button" class="pgx-btn" id="pgxNotif">🔔 Pengingat Harian</button>' +
+      '<button type="button" class="pgx-btn pri" id="pgxWrap">Salin Ringkasan</button>' +
+      '<button type="button" class="pgx-btn" id="pgxFreeze">' + (freezeOn ? "Streak Freeze: Aktif" : "Streak Freeze") + '</button>' +
+      '<button type="button" class="pgx-btn" id="pgxNotif">Pengingat Harian</button>' +
       '</div><p class="pgx-sub" id="pgxPlusMsg" style="margin:6px 0 0" role="status"></p></div>';
 
     host.appendChild(wrap);
@@ -115,7 +112,7 @@
     wrap.querySelector("#pgxFreeze").addEventListener("click", function () {
       var next = lsGet("skd-freeze") !== "1";
       lsSet("skd-freeze", next ? "1" : "0");
-      this.textContent = next ? "🧊 Streak Freeze: ON" : "🧊 Streak Freeze";
+      this.textContent = next ? "Streak Freeze: Aktif" : "Streak Freeze";
       say(next ? "Streak Freeze aktif: 1 hari bolong tidak mereset streak." : "Streak Freeze dimatikan.");
     });
     wrap.querySelector("#pgxWrap").addEventListener("click", function () {

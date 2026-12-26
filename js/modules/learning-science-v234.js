@@ -231,9 +231,9 @@
       stageBar.className = "skd-ls-stages";
       stageBar.innerHTML =
         '<span class="skd-ls-lbl">Tahap Belajar:</span>' +
-        '<button type="button" class="skd-ls-btn is-on" data-st="all">📚 Semua (' + cardNodes.length + ')</button>' +
-        (showCore ? '<button type="button" class="skd-ls-btn" data-st="core">⚡ Inti 3 Menit (' + coreN + ')</button>' : '') +
-        (showTrap ? '<button type="button" class="skd-ls-btn" data-st="trap">🎯 Trik &amp; Jebakan (' + trapN + ')</button>' : '');
+        '<button type="button" class="skd-ls-btn is-on" data-st="all">Semua (' + cardNodes.length + ')</button>' +
+        (showCore ? '<button type="button" class="skd-ls-btn" data-st="core">Inti 3 Menit (' + coreN + ')</button>' : '') +
+        (showTrap ? '<button type="button" class="skd-ls-btn" data-st="trap">Trik &amp; Jebakan (' + trapN + ')</button>' : '');
 
       stageBar.addEventListener("click", function (ev) {
         var b = ev.target.closest && ev.target.closest(".skd-ls-btn");
@@ -261,7 +261,7 @@
         var item = pool[qIdx % pool.length];
         var L = ["A", "B", "C", "D", "E"];
         pre.innerHTML =
-          '<summary><span>⚡ Uji Insting 15 Detik Sebelum Baca (Pre-Test)</span><span style="font-size:11.5px;opacity:.75">Ketuk untuk coba ▾</span></summary>' +
+          '<summary><span>Uji Insting 15 Detik Sebelum Baca (Pre-Test)</span><span style="font-size:11.5px;opacity:.75">Ketuk untuk coba ▾</span></summary>' +
           '<div class="skd-pre-q">' + item.q + '</div>' +
           '<div class="skd-pre-opts">' +
           item.o.map(function (opt, j) {
@@ -288,7 +288,7 @@
             fb.hidden = false;
             fb.innerHTML = (ok
               ? '<b>✓ Insting lu tajam!</b> Jawaban tepat (' + L[item.a] + '). Baca materi di bawah biar konsepnya makin ngunci.'
-              : '<b>💡 Belum tepat (kunci ' + L[item.a] + ').</b> Justru bagus, otak lu sekarang jauh lebih peka menangkap polanya saat baca materi di bawah!') +
+              : '<b>Belum tepat (kunci ' + L[item.a] + ').</b> Justru bagus, otak lu sekarang lebih peka menangkap polanya saat baca materi di bawah.') +
               (item.e ? '<div style="margin-top:6px;opacity:.92">' + item.e + '</div>' : '');
             if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 40);
           });
@@ -317,7 +317,7 @@
       var mid = document.createElement("div");
       mid.className = "skd-mid";
       mid.innerHTML =
-        '<div class="skd-mid-h">🧠 Cek Fokus Tengah Bab (10 Detik · Anti-Melamun)</div>' +
+        '<div class="skd-mid-h">Cek Fokus Tengah Bab (10 Detik)</div>' +
         '<div class="skd-pre-q" style="margin-top:4px">' + midItem.q + '</div>' +
         '<div class="skd-pre-opts">' +
         midItem.o.map(function (opt, j) {
@@ -342,7 +342,7 @@
           fb.hidden = false;
           fb.innerHTML = (ok
             ? '<b>✓ Fokus terjaga!</b> Pemahaman lu sudah pas, lanjut baca sisanya.'
-            : '<b>⚡ Bagus dicek sekarang!</b> Kunci: ' + L2[midItem.a] + '. ' + (midItem.e || ''));
+            : '<b>Bagus dicek sekarang.</b> Kunci: ' + L2[midItem.a] + '. ' + (midItem.e || ''));
         });
       });
       var anchor = cardNodes[Math.min(1, cardNodes.length - 1)];
@@ -358,7 +358,7 @@
       var feyn = document.createElement("div");
       feyn.className = "skd-feyn";
       feyn.innerHTML =
-        '<h4 class="skd-feyn-h">✍️ Uji Feynman (Teknik Retensi #1, 30 Detik)</h4>' +
+        '<h4 class="skd-feyn-h">Uji Feynman (30 Detik)</h4>' +
         '<p class="skd-feyn-sub">Tulis inti bab ini dalam <b>1–2 kalimat versi bahasa lu sendiri</b> seolah lagi ngajarin teman. Kalau lu bisa jelasin sederhana, berarti udah 100% nempel!</p>' +
         '<textarea class="skd-feyn-ta" maxlength="400" placeholder="Contoh: Inti bab ini adalah... Jebakan paling sering adalah..."></textarea>' +
         '<div class="skd-feyn-row"><span class="skd-feyn-st">' + (savedF ? '✓ Catatan Feynman tersimpan di HP ini' : 'Otomatis tersimpan saat lu mengetik') + '</span></div>';

@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Saku CPNS — Cohesive Craft & Anti-Slop Visual Polish (v253)
+   Covers #11-#19 (surfaces, 3-scale radii, 2-tier neutral shadows, flattened
+   nested cards, Navy+Gold palette, weight restraint, consistent padding,
+   Dark Mode inline-style audit) + #21 (simplified lesson toolbar).
+   ========================================================================== */
+
+:root {
+  --cp-r-sm: 10px;
+  --cp-r-md: 16px;
+  --cp-r-pill: 999px;
+  --cp-sh-card: 0 1px 3px rgba(16, 44, 82, .05), 0 1px 2px rgba(16, 44, 82, .03);
+  --cp-sh-float: 0 10px 28px rgba(16, 44, 82, .10), 0 2px 6px rgba(16, 44, 82, .05);
+  --cp-navy: #102C52;
+  --cp-gold: #D4A138;
+  --cp-border: rgba(16, 44, 82, .10);
+  --cp-surface: #FFFFFF;
+  --cp-soft: #F7F9FC;
+}
+
+[data-theme="dark"] {
+  --cp-sh-card: 0 1px 3px rgba(0, 0, 0, .28);
+  --cp-sh-float: 0 12px 32px rgba(0, 0, 0, .42);
+  --cp-border: rgba(148, 163, 184, .16);
+  --cp-surface: #131D2E;
+  --cp-soft: #182338;
+}
+
+/* ---- #11 & #13: Tame noisy gradients & neon glows into calm surfaces ---- */
+#skdDuelBanner,
+.skd-pre,
+.skd-mid,
+.skd-feyn,
+.skd-ls-stages,
+.pgx-card,
+.bp-card,
+.pg4-c,
+#skdTrophyCard,
+.ar-card,
+.ar-bf,
+.lcard {
+  background-image: none !important;
+  box-shadow: var(--cp-sh-card) !important;
+  border-color: var(--cp-border) !important;
+}
+
+#skdDuelBanner,
+.pgx-card,
+.bp-card,
+.pg4-c,
+#skdTrophyCard,
+.ar-card,
+.lcard {
+  background-color: var(--cp-surface) !important;
+}
+
+.skd-pre,
+.skd-mid,
+.skd-feyn,
+.skd-ls-stages {
+  background-color: var(--cp-soft) !important;
+}
+
+/* ---- #12: Unified 3-scale border-radius (10px / 16px / 999px) ---- */
+.pgx-card,
+.bp-card,
+.pg4-c,
+#skdTrophyCard,
+#skdDuelBanner,
+.skd-pre,
+.skd-mid,
+.skd-feyn,
+.skd-ls-stages,
+.ar-card,
+.ar-bf,
+.lcard,
+.mc,
+.card {
+  border-radius: var(--cp-r-md) !important;
+}
+
+.pgx-btn,
+.bat-acts button,
+#skdBnrLive,
+#skdBnrLink,
+.skd-ltool button,
+.skd-pre-opt,
+.ar-o,
+.opt,
+input[type="text"],
+input[type="search"],
+input[type="tel"],
+textarea,
+select {
+  border-radius: var(--cp-r-sm) !important;
+}
+
+.skd-ls-btn,
+.skd-u-pill,
+.tabs2 button,
+.ar-badge,
+.skd-doa-pill {
+  border-radius: var(--cp-r-pill) !important;
+}
+
+/* ---- #14: Flatten nested cards-inside-cards ---- */
+.mc .mc,
+.mc .card,
+.pgx-card .card,
+.bp-card .card,
+.pg4-c .card,
+.skd-buku-card .card,
+.skd-pre .skd-pre-fb,
+.skd-mid .skd-pre-fb {
+  box-shadow: none !important;
+  border: 1px solid var(--cp-border) !important;
+}
+
+/* ---- #15: Disciplined Navy + Warm Gold accents ---- */
+.skd-ls-btn.is-on,
+.skd-ltool button.is-on,
+#skdBnrLive {
+  background: var(--cp-navy) !important;
+  color: #FFFFFF !important;
+  border-color: var(--cp-navy) !important;
+}
+
+[data-theme="dark"] .skd-ls-btn.is-on,
+[data-theme="dark"] .skd-ltool button.is-on,
+[data-theme="dark"] #skdBnrLive {
+  background: var(--cp-gold) !important;
+  color: #0D1626 !important;
+  border-color: var(--cp-gold) !important;
+}
+
+/* ---- #16 & #17: Restrained font weights & clean hierarchy ---- */
+button,
+.pgx-btn,
+.skd-ls-btn,
+.skd-u-pill,
+.skd-ltool button,
+#skdBnrLive,
+#skdBnrLink {
+  font-weight: 600 !important;
+}
+
+.pgx-card h3,
+.bp-card h3,
+.pg4-c h3,
+#skdTrophyCard h3,
+.skd-feyn-h,
+.skd-mid-h {
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+}
+
+/* ---- #18: Consistent breathing room (18px mobile, 22px 24px desktop) ---- */
+.pgx-card,
+.bp-card,
+.pg4-c,
+#skdTrophyCard,
+.skd-pre,
+.skd-mid,
+.skd-feyn {
+  padding: 18px !important;
+}
+
+@media (min-width: 769px) {
+  .pgx-card,
+  .bp-card,
+  .pg4-c,
+  #skdTrophyCard,
+  .skd-pre,
+  .skd-mid,
+  .skd-feyn {
+    padding: 22px 24px !important;
+  }
+}
+
+/* ---- #21: Simplified Lesson Reading Toolbar (.skd-ltool) ---- */
+#lesson .skd-ltool {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px !important;
+  background: var(--cp-surface) !important;
+  border: 1px solid var(--cp-border) !important;
+  border-radius: var(--cp-r-md) !important;
+  box-shadow: var(--cp-sh-card) !important;
+}
+
+#lesson .skd-ltool .ltool-grp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#lesson .skd-ltool .ltool-more {
+  padding-top: 8px;
+  border-top: 1px solid var(--cp-border);
+}
+
+#lesson .skd-ltool .ltool-more[hidden] {
+  display: none !important;
+}
+
+#lesson .skd-ltool .ltool-more-btn {
+  margin-left: auto;
+}
+
+/* ---- #19: Dark Mode audit for inline-styled light cards & boxes ---- */
+[data-theme="dark"] #skdDuelBanner {
+  background: #131D2E !important;
+  border-color: rgba(148, 163, 184, .20) !important;
+}
+
+[data-theme="dark"] #skdDuelBanner b {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] #skdDuelBanner span {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] #skdBnrLink {
+  background: transparent !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(148, 163, 184, .28) !important;
+}
+
+[data-theme="dark"] [style*="#FFFBEB"],
+[data-theme="dark"] [style*="#fffbeb"],
+[data-theme="dark"] [style*="#FEF3C7"],
+[data-theme="dark"] [style*="#FFF7ED"],
+[data-theme="dark"] [style*="#F0FDF4"],
+[data-theme="dark"] [style*="#ECFDF5"],
+[data-theme="dark"] [style*="#EFF6FF"],
+[data-theme="dark"] [style*="#F8FAFC"],
+[data-theme="dark"] [style*="background:#fff"],
+[data-theme="dark"] [style*="background: #fff"],
+[data-theme="dark"] [style*="background:#FFFFFF"],
+[data-theme="dark"] [style*="background-color:#fff"],
+[data-theme="dark"] [style*="background-color: #fff"] {
+  background: #162235 !important;
+  background-color: #162235 !important;
+  border-color: rgba(148, 163, 184, .20) !important;
+  color: #E6EDF7 !important;
+}
+
+[data-theme="dark"] [style*="color:#064E3B"],
+[data-theme="dark"] [style*="color:#047857"],
+[data-theme="dark"] [style*="color:#065F46"],
+[data-theme="dark"] [style*="color:#0F172A"],
+[data-theme="dark"] [style*="color:#102C52"],
+[data-theme="dark"] [style*="color:#1E293B"] {
+  color: #E6EDF7 !important;
+}

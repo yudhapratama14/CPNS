@@ -519,9 +519,10 @@
             '<button type="button" data-act="fz+" title="Perbesar teks" aria-label="Perbesar teks">A+</button>' +
           '</div>' +
           '<button type="button" data-act="sepia" title="Mode kertas hangat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4z"/><path d="M15 4v5h5"/></svg><span>Sepia</span></button>' +
+          '<button type="button" data-act="doa" title="Doa sebelum belajar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8l5-5 5 5"/></svg><span>Doa</span></button>' +
+          '<button type="button" data-act="more" class="ltool-more-btn" aria-expanded="false" title="Alat baca lainnya"><span>Lainnya ▾</span></button>' +
         '</div>' +
-        '<span class="ltool-sep" aria-hidden="true"></span>' +
-        '<div class="ltool-grp">' +
+        '<div class="ltool-grp ltool-more" hidden>' +
           '<button type="button" data-act="tts" title="Bacakan materi dengan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Dengar</span></button>' +
           '<button type="button" data-act="ttsspd" id="skdTtsSpd" hidden title="Ubah kecepatan suara">1×</button>' +
           '<button type="button" data-act="note" title="Catatan pribadi bab ini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Catatan</span><i class="note-dot" aria-hidden="true"></i></button>' +
@@ -577,6 +578,16 @@
           document.documentElement.classList.toggle("skd-sepia", sp);
           b.classList.toggle("is-on", sp);
           lsSet("skd-sepia", sp ? "1" : "0");
+        } else if (a === "doa") {
+          if (typeof window.__skdOpenDoa === "function") window.__skdOpenDoa();
+        } else if (a === "more") {
+          var mr = tb.querySelector(".ltool-more");
+          if (mr) {
+            mr.hidden = !mr.hidden;
+            b.classList.toggle("is-on", !mr.hidden);
+            b.setAttribute("aria-expanded", String(!mr.hidden));
+            b.innerHTML = mr.hidden ? "<span>Lainnya ▾</span>" : "<span>Tutup ▴</span>";
+          }
         } else if (a === "tts") {
           toggleSpeak(b);
         } else if (a === "ttsspd") {
@@ -713,51 +724,11 @@
     }
   }
 
-  /* ---- #20: Command Palette (Ctrl+K / Cmd+K) ---- */
+  /* ---- #20: Command Palette (delegasi ke #skdQuickCmdOv di ux-unbelievable-v179.js) ---- */
   function buildCmd() {
-    if (document.getElementById("skdCmdOv")) return;
-    var ov = document.createElement("div");
-    ov.id = "skdCmdOv";
-    ov.hidden = true;
-    ov.innerHTML = '<div id="skdCmdBox" role="dialog" aria-modal="true" aria-label="Pencarian cepat"><input id="skdCmdIn" type="text" placeholder="Ketik menu, topik, atau aksi... (Esc tutup)"><div id="skdCmdList"></div></div>';
-    document.body.appendChild(ov);
-    var inp = ov.querySelector("#skdCmdIn"), list = ov.querySelector("#skdCmdList");
-
-    function getItems() {
-      var out = [
-        { t: "Ruang Belajar", sub: "Menu", run: function () { var b = document.querySelector('.nav-btn[data-view="belajar"]'); b && b.click(); } },
-        { t: "Arena Tryout", sub: "Menu", run: function () { var b = document.querySelector('.nav-btn[data-view="tryout"]'); b && b.click(); } },
-        { t: "Progres Saya", sub: "Menu", run: function () { var b = document.querySelector('.nav-btn[data-view="progres"]'); b && b.click(); } },
-        { t: "Traktir Kopi / PDF", sub: "Aksi", run: function () { var b = document.querySelector("[data-kopi]"); b && b.click(); } },
-        { t: "Toggle Mode Fokus", sub: "Aksi", run: function () { document.documentElement.classList.toggle("focus-study"); } },
-        { t: "Toggle Mode Sepia", sub: "Aksi", run: function () { var sp = document.documentElement.classList.toggle("sepia-read"); lsSet("skd-sepia", sp ? "1" : "0"); } },
-        { t: "Toggle Mode Hemat CPU", sub: "Aksi", run: function () { var b = document.getElementById("skdEcoBtn"); b && b.click(); } }
-      ];
-      if (typeof MATERI !== "undefined") {
-        Object.keys(MATERI).slice(0, 40).forEach(function (k) {
-          out.push({
-            t: k.toUpperCase(), sub: "Materi",
-            run: function () { if (typeof window.__openLesson === "function") window.__openLesson(k); }
-          });
-        });
-      }
-      return out;
-    }
-
-    function render(q) {
-      var items = getItems().filter(function (it) { return window.__fuzzyMatch(q, it.t + " " + it.sub); }).slice(0, 12);
-      list.innerHTML = items.length ? "" : '<div style="padding:12px;opacity:.6;font-size:13px">Tidak ada hasil.</div>';
-      items.forEach(function (it) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.innerHTML = '<span>' + it.t + '</span><small>' + it.sub + '</small>';
-        b.addEventListener("click", function () { ov.hidden = true; it.run(); });
-        list.appendChild(b);
-      });
-    }
-    inp.addEventListener("input", function () { render(inp.value); });
-    ov.addEventListener("click", function (e) { if (e.target === ov) ov.hidden = true; });
-    window.__openCmd = function () { ov.hidden = false; inp.value = ""; render(""); setTimeout(function () { inp.focus(); }, 20); };
+    window.__openCmd = function () {
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+    };
   }
 
   /* ---- #14: Global Keyboard Shortcuts (/, Esc, 1-5, ArrowLeft/Right) ---- */

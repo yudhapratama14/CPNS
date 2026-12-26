@@ -407,10 +407,10 @@
       bar.className = "skd-u-bar";
       bar.innerHTML =
         '<span class="skd-u-lbl">Alat Baca</span>' +
-        '<button type="button" class="skd-u-pill" id="skdClozeBtn" title="Sembunyikan kata kunci tebal untuk latihan hafalan">🙈 Hafalan</button>' +
-        '<button type="button" class="skd-u-pill" id="skdBioBtn" title="Tebalkan awal kata untuk baca cepat">⚡ Bionic</button>' +
-        '<button type="button" class="skd-u-pill" id="skdMnemBtn" title="Daftar semua singkatan & jembatan keledai SKD">🧠 Keledai</button>' +
-        '<button type="button" class="skd-u-pill" id="skdCmdBtn" title="Pencarian cepat (Ctrl+K)">🔎 Ctrl+K</button>';
+        '<button type="button" class="skd-u-pill" id="skdClozeBtn" title="Sembunyikan kata kunci tebal untuk latihan hafalan">Hafalan</button>' +
+        '<button type="button" class="skd-u-pill" id="skdBioBtn" title="Tebalkan awal kata untuk baca cepat">Bionic</button>' +
+        '<button type="button" class="skd-u-pill" id="skdMnemBtn" title="Daftar semua singkatan & jembatan keledai SKD">Keledai</button>' +
+        '<button type="button" class="skd-u-pill" id="skdCmdBtn" title="Pencarian cepat (Ctrl+K)">Cari</button>';
       if (mat.classList.contains("subm") && mat.parentNode) {
         mat.parentNode.insertBefore(bar, mat);
       } else {

@@ -122,7 +122,7 @@
         '<tr><th>Total</th><th>435 / 550</th><th>311</th><th>Memenuhi</th></tr></table>' +
         '<div style="border:1px solid #E2E8F0;border-radius:6px;padding:8px;margin-top:6px">' +
         '<b>No. 1 (TWK), Kunci: C</b><br>' +
-        'Jawaban kamu: C (Benar)<br>' +
+        'Jawaban lu: C (Benar)<br>' +
         '<span style="color:#475569">Pembahasan lengkap seluruh 110 soal termasuk tabel, gambar SVG figural, dan bedah jebakan tiap opsi!</span>' +
         '</div></div>' +
         '<p style="font-size:12px;color:#475569;margin:0">Sekali bayar <b>Rp5.000</b> sudah termasuk buka <b>Progres Saya</b> + download PDF pembahasan semua tryout tanpa batas.</p>' +

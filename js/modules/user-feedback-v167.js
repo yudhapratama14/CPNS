@@ -288,7 +288,7 @@
               (pick === j ? ' <span class="nt rd">pilihan lu</span>' : '') +
               '</div><div class="ln" style="font-size:.9em;opacity:.9;margin-bottom:4px">↳ ' + escHtml(rsn) + '</div>';
           }).join("");
-        html = html.replace(/<div class="ln"><b>Kenapa opsi lain salah:<\/b><\/div>[\s\S]*$/, richBlock + "</div>");
+        html = html.replace(/<div class="ln"><b>Pengecoh lainnya:<\/b><\/div>[\s\S]*$/, richBlock + "</div>");
         return html;
       }
 
@@ -296,7 +296,7 @@
       var hasAnyWrongSection = /Kenapa (?:opsi|pilihan) lain|class="pt-s pt-w"|class="ln tk-wr"/.test(html);
       if (!hasAnyWrongSection) {
         var addBlock = '<div class="pt-w-auto" style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(16,44,82,.16)">' +
-          '<div class="ln"><b>Kenapa opsi lain salah:</b></div>' +
+          '<div class="ln"><b>Cek opsi lain:</b></div>' +
           x.o.map(function (o, j) {
             if (j === x.a) return "";
             var rsn = embedded[j] || diagnoseWrongOption(x, j, sd);

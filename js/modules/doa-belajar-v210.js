@@ -222,6 +222,7 @@
   function mountLessonPill() {
     var les = document.getElementById("lesson");
     if (!les || les.hidden) return;
+    if (les.querySelector(".skd-ltool [data-act='doa']")) return;
     if (les.querySelector(".skd-doa-pill")) return;
     var bar = les.querySelector(".skd-u-bar") || les.querySelector(".back") || les.firstElementChild;
     if (!bar) return;
@@ -229,7 +230,7 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "skd-doa-pill";
-    btn.textContent = "🙏 Doa Belajar";
+    btn.textContent = "Doa Belajar";
     btn.title = "Buka doa sebelum belajar";
     btn.addEventListener("click", openDoaModal);
     if (bar.classList && bar.classList.contains("skd-u-bar")) bar.appendChild(btn);

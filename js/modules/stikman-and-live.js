@@ -1190,7 +1190,7 @@ function paintSw(){
   if(chip.textContent!==txt)chip.textContent=txt;chip.classList.toggle("hot",n>=LIMIT-1)}
 function ruleNote(){
   var lead=$("#ar.ar-home .ar-lead");if(!lead||$(".ex-rule"))return;
-  lead.insertAdjacentHTML("afterend",'<p class="ex-rule"><b>Aturan ujian:</b> layar dibikin fokus tanpa menu. Kalau lo pindah tab atau keluar dari aplikasi sampai '+LIMIT+' kali, tryout otomatis diakhiri.</p>')}
+  lead.insertAdjacentHTML("afterend",'<p class="ex-rule"><b>Aturan ujian:</b> layar dibikin fokus tanpa menu. Kalau lu pindah tab atau keluar dari aplikasi sampai '+LIMIT+' kali, tryout otomatis diakhiri.</p>')}
 
 /* ---------- penggerak ---------- */
 function run(){
@@ -1764,7 +1764,7 @@ function heat(){var C=chapters(),done=C.filter(function(c){return c.n>=5}).sort(
  return card("Peta bab terlemah",h+'<div class="pg4-h">'+done.concat(C.filter(function(c){return c.n<5})).map(function(c){var ok=c.n>=5;return'<div style="background:'+(ok?"hsl("+Math.round(c.p*120)+" 70% 50% / .22)":"transparent")+'">'+esc(c.t)+'<b>'+(ok?Math.round(c.p*100)+"%":"–")+'</b>'+c.n+' soal</div>'}).join("")+'</div>')}
 function speed(){var L=get(QK,[]).slice(-3),c=[0,0,0,0];["twk","tiu"].forEach(function(g){var q=[];L.forEach(function(r){r.q.forEach(function(x){if(x.g===g&&x.s>0&&!x.kos)q.push(x)})});if(!q.length)return;var m=q.map(function(x){return x.s}).sort(function(a,b){return a-b})[q.length>>1];q.forEach(function(x){c[(x.s>m?2:0)+(x.ok?0:1)]++})});
  if(!c.join("").replace(/0/g,""))return card("Akurasi vs kecepatan",'<p class="bp-empty">Selesaikan satu tryout lagi untuk mengisi bagian ini.</p>');
- return card("Akurasi vs kecepatan",'<p class="bp-sub">TWK dan TIU, 3 tryout terakhir. Cepat atau lambat diukur dari waktu tengah lo sendiri.</p><div class="pg4-q">'+["Cepat, benar","Cepat, salah","Lambat, benar","Lambat, salah"].map(function(n,i){return'<div><b>'+c[i]+'</b>'+n+'</div>'}).join("")+'</div>')}
+ return card("Akurasi vs kecepatan",'<p class="bp-sub">TWK dan TIU, 3 tryout terakhir. Cepat atau lambat diukur dari waktu tengah lu sendiri.</p><div class="pg4-q">'+["Cepat, benar","Cepat, salah","Lambat, benar","Lambat, salah"].map(function(n,i){return'<div><b>'+c[i]+'</b>'+n+'</div>'}).join("")+'</div>')}
 function tags(){var L=get(QK,[]);if(!L.length)return card("Alasan salah",'<p class="bp-empty">Setelah tryout berikutnya, soal yang salah muncul di sini untuk lo tandai.</p>');
  var n={};L.forEach(function(r){r.q.forEach(function(x){if(x.tag)n[x.tag]=(n[x.tag]||0)+1})});var r=L[L.length-1],w=r.q.filter(function(x){return x.ok===false});
  return card("Alasan salah",'<p class="bp-sub">'+(Object.keys(n).length?"Pola 5 tryout terakhir: "+Object.keys(n).sort(function(a,b){return n[b]-n[a]}).map(function(k){return k+" "+n[k]}).join(", ")+".":"Tandai soal dari tryout terakhir supaya polanya kelihatan.")+'</p><div class="pg4-w">'+w.map(function(x){return'<article><b>No. '+x.no+" "+x.g.toUpperCase()+(x.kos?" (kosong)":"")+'</b><br>'+esc(x.q)+'<br><small>Kunci: '+esc(x.k)+'</small><br>'+TAGS.map(function(t){return'<button type="button" data-tag="'+t+'" data-no="'+x.no+'" aria-pressed="'+(x.tag===t)+'">'+t+'</button>'}).join("")+'</article>'}).join("")+'</div>')}
