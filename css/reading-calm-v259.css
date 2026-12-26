@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Saku CPNS — Calm Editorial Reading System for ALL Lessons (v259)
+   Turns every TWK / TIU / TKP lesson into a clean, breathable textbook:
+   - Removes noisy top motivation/stepper clutter
+   - Comfortable reading measure (~72ch) & consistent 1.75 line-height
+   - Unified accordion section rhythm & 2-tone editorial callouts
+   - Quiet, collapsed optional Pre-Test & Mid-Check rows
+   ========================================================================== */
+
+/* 1. Hide noisy motivation strip so eye goes straight to Title -> Tabs -> Content */
+html body #lesson .skd-motiv,
+html body #lesson #skdMotiv,
+html body #lesson .skd-flow {
+  display: none !important;
+}
+
+/* 2. Comfortable reading measure & clean vertical rhythm */
+html body #lesson {
+  --rc-bg: #FFFFFF;
+  --rc-soft: #F8FAFC;
+  --rc-border: rgba(16, 44, 82, .10);
+  --rc-ink: #1E293B;
+  --rc-head: #0F172A;
+  --rc-muted: #556275;
+  --rc-navy: #102C52;
+  --rc-gold: #D4A138;
+}
+
+html[data-theme="dark"] body #lesson {
+  --rc-bg: #131D2E;
+  --rc-soft: #182338;
+  --rc-border: rgba(148, 163, 184, .16);
+  --rc-ink: #DCE6F4;
+  --rc-head: #F8FAFC;
+  --rc-muted: #94A3B8;
+  --rc-navy: #60A5FA;
+  --rc-gold: #E5B64C;
+}
+
+html body #lesson .lc.materi,
+html body #lesson .subm {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 3. Clean, readable textbook typography inside all lesson content */
+html body #lesson .mc p,
+html body #lesson .lc.materi > p,
+html body #lesson .subm > p {
+  font-size: calc(15.5px * var(--fz, 1));
+  line-height: 1.76;
+  color: var(--rc-ink);
+  margin: 0 0 13px;
+}
+
+html body #lesson .mc h3,
+html body #lesson .mc h4,
+html body #lesson .lc.materi h3,
+html body #lesson .lc.materi h4,
+html body #lesson .subm h3,
+html body #lesson .subm h4 {
+  color: var(--rc-head);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  margin: 22px 0 9px;
+}
+
+html body #lesson .mc h3,
+html body #lesson .lc.materi h3,
+html body #lesson .subm h3 {
+  font-size: calc(17px * var(--fz, 1));
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rc-border);
+}
+
+html body #lesson .mc h4,
+html body #lesson .lc.materi h4,
+html body #lesson .subm h4 {
+  font-size: calc(15.5px * var(--fz, 1));
+}
+
+html body #lesson .mc > h3:first-child,
+html body #lesson .mc > h4:first-child,
+html body #lesson .mb > h3:first-child,
+html body #lesson .mb > h4:first-child {
+  margin-top: 4px;
+}
+
+html body #lesson .mc ul,
+html body #lesson .mc ol {
+  margin: 8px 0 14px;
+  padding-left: 20px;
+}
+
+html body #lesson .mc li {
+  font-size: calc(15px * var(--fz, 1));
+  line-height: 1.72;
+  color: var(--rc-ink);
+  margin-bottom: 7px;
+}
+
+/* 4. Unified Section Accordion Cards (details.mc / .mc) */
+html body #lesson details.mc,
+html body #lesson .mc {
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-border);
+  border-radius: 14px;
+  margin: 0 0 14px;
+  box-shadow: 0 1px 2px rgba(16, 44, 82, .04);
+  overflow: hidden;
+}
+
+html body #lesson details.mc > summary {
+  padding: 15px 18px;
+  font-size: calc(15.5px * var(--fz, 1));
+  font-weight: 700;
+  color: var(--rc-head);
+  line-height: 1.4;
+}
+
+html body #lesson details.mc[open] > summary {
+  border-bottom: 1px solid var(--rc-border);
+}
+
+html body #lesson details.mc .mb {
+  padding: 16px 18px 18px;
+}
+
+@media (min-width: 769px) {
+  html body #lesson details.mc > summary {
+    padding: 16px 22px;
+  }
+  html body #lesson details.mc .mb {
+    padding: 18px 22px 22px;
+  }
+}
+
+/* 5. Two Calm Editorial Callout Styles (replaces chaotic multi-color boxes) */
+html body #lesson .memo,
+html body #lesson .kv {
+  background: var(--rc-soft) !important;
+  background-image: none !important;
+  border: 1px solid var(--rc-border) !important;
+  border-left: 3px solid var(--rc-gold) !important;
+  border-radius: 10px !important;
+  padding: 13px 16px !important;
+  margin: 16px 0 !important;
+  box-shadow: none !important;
+  color: var(--rc-ink) !important;
+  line-height: 1.7;
+}
+
+html body #lesson .ex,
+html body #lesson .coret {
+  background: var(--rc-soft) !important;
+  background-image: none !important;
+  border: 1px solid var(--rc-border) !important;
+  border-left: 3px solid var(--rc-navy) !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  margin: 16px 0 !important;
+  box-shadow: none !important;
+  color: var(--rc-ink) !important;
+}
+
+html body #lesson .coret .tt {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rc-navy);
+  margin-bottom: 8px;
+}
+
+html body #lesson .coret .ln {
+  font-size: calc(14.5px * var(--fz, 1));
+  line-height: 1.68;
+  margin: 4px 0;
+}
+
+/* 6. Quiet, compact Pre-Test, Mid-Check & Tahap Belajar rows */
+html body #lesson .skd-ls-wrap {
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html body #lesson .skd-ls-stages {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+html body #lesson .skd-pre,
+html body #lesson .skd-mid {
+  background: var(--rc-bg) !important;
+  border: 1px solid var(--rc-border) !important;
+  border-radius: 12px !important;
+  padding: 11px 14px !important;
+  margin: 0 0 12px !important;
+  box-shadow: none !important;
+}
+
+html body #lesson .skd-pre > summary,
+html body #lesson .skd-mid > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rc-head);
+  cursor: pointer;
+  list-style: none;
+}
+
+html body #lesson .skd-pre > summary::-webkit-details-marker,
+html body #lesson .skd-mid > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 7. Clean separation for bottom Uji Feynman */
+html body #lesson .skd-feyn {
+  margin-top: 22px !important;
+  background: var(--rc-soft) !important;
+  border: 1px solid var(--rc-border) !important;
+  border-radius: 14px !important;
+}

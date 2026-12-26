@@ -191,37 +191,8 @@
     var wrap = document.createElement("div");
     wrap.className = "skd-ls-wrap";
 
-    /* 0. Alur Belajar 4 Langkah Berbasis Riset (Stepper Interaktif) */
+    /* 0. Placeholder ringan (stepper 4-kotak dihapus agar bacaan tidak ramai) */
     var flow = document.createElement("div");
-    flow.className = "skd-flow";
-    flow.setAttribute("aria-label", "Alur belajar efektif");
-    var hasLabTab = !!les.querySelector(".tabs2 button[data-skd-labtab]");
-    flow.innerHTML =
-      '<button type="button" class="skd-fl-step" data-fl="pre">1. Pre-Test 15d</button>' +
-      '<span class="skd-fl-arr">→</span>' +
-      '<button type="button" class="skd-fl-step" data-fl="baca">2. Baca &amp; Cek Fokus</button>' +
-      (hasLabTab ? '<span class="skd-fl-arr">→</span><button type="button" class="skd-fl-step" data-fl="lab">3. Lab Interaktif</button>' : '') +
-      '<span class="skd-fl-arr">→</span>' +
-      '<button type="button" class="skd-fl-step" data-fl="feyn">' + (hasLabTab ? '4' : '3') + '. Uji Feynman &amp; Latihan</button>';
-    flow.addEventListener("click", function (ev) {
-      var b = ev.target.closest && ev.target.closest(".skd-fl-step");
-      if (!b) return;
-      var k = b.dataset.fl;
-      if (k === "pre") {
-        var p = wrap.querySelector(".skd-pre");
-        if (p) { p.open = true; p.scrollIntoView({ behavior: "smooth", block: "center" }); }
-      } else if (k === "baca") {
-        var c0 = cardNodes[0];
-        if (c0) { c0.open = true; c0.scrollIntoView({ behavior: "smooth", block: "start" }); }
-      } else if (k === "lab") {
-        var lb = les.querySelector(".tabs2 button[data-skd-labtab]");
-        if (lb) lb.click();
-      } else if (k === "feyn") {
-        var fy = mat.querySelector(".skd-feyn");
-        if (fy) fy.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    });
-    wrap.appendChild(flow);
 
     /* A. Filter 3 Tahap Belajar — HANYA tampil jika bab panjang (>= 7 kartu) & punya pembeda nyata (tidak pernah 0!) */
     var showCore = coreN > 0 && coreN < cardNodes.length;
@@ -310,15 +281,15 @@
 
     mat.insertBefore(wrap, mat.firstChild);
 
-    /* C. Interpolated Micro-Check di Tengah Bacaan (Szpunar et al., PNAS 2013) */
+    /* C. Interpolated Micro-Check (dilipat rapi agar tidak memotong fokus bacaan) */
     if (pool.length >= 2 && cardNodes.length >= 3 && !mat.querySelector(":scope > .skd-mid")) {
       var midItem = pool[(Math.floor(Math.random() * pool.length) + 1) % pool.length];
       var L2 = ["A", "B", "C", "D", "E"];
-      var mid = document.createElement("div");
+      var mid = document.createElement("details");
       mid.className = "skd-mid";
       mid.innerHTML =
-        '<div class="skd-mid-h">Cek Fokus Tengah Bab (10 Detik)</div>' +
-        '<div class="skd-pre-q" style="margin-top:4px">' + midItem.q + '</div>' +
+        '<summary class="skd-mid-h"><span>Cek paham tengah bab (opsional)</span><span style="font-size:11.5px;opacity:.7;font-weight:500">Buka ▾</span></summary>' +
+        '<div class="skd-pre-q" style="margin-top:10px">' + midItem.q + '</div>' +
         '<div class="skd-pre-opts">' +
         midItem.o.map(function (opt, j) {
           return '<button type="button" class="skd-pre-opt" data-j="' + j + '"><b>' + L2[j] + '.</b> <span>' + opt + '</span></button>';
