@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Saku CPNS — UI/UX P3 (#41–#50) Accessibility, Print & Performance (v283)
+   #41 Global :focus-visible keyboard ring (Light, Dark, Sepia)
+   #42 Full prefers-reduced-motion: reduce compliance
+   #43 Smooth .mc.is-read checkmark micro-interaction (zero CLS)
+   #45 Uniform shimmer skeleton loading (.skd-skel / .sk-list)
+   #46 Figural SVG responsiveness & Dark Mode contrast safety
+   #47 Crisp @media print (Materi & Cheat-Sheet A4)
+   #48 Empty search reset button styling (.skd-empty-reset)
+   #49 Paint performance (content-visibility on long review/topic lists)
+   #50 WCAG AA (>=4.5:1) muted text contrast across Light, Dark, Sepia
+   ========================================================================== */
+
+/* ---- P3 #41: Consistent :focus-visible Keyboard Ring ---- */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2.5px solid #1D4ED8 !important;
+  outline-offset: 2px !important;
+  border-radius: 8px;
+}
+html[data-theme="dark"] button:focus-visible,
+html[data-theme="dark"] a:focus-visible,
+html[data-theme="dark"] input:focus-visible,
+html[data-theme="dark"] select:focus-visible,
+html[data-theme="dark"] textarea:focus-visible,
+html[data-theme="dark"] summary:focus-visible,
+html[data-theme="dark"] [tabindex]:focus-visible {
+  outline-color: #F5CE72 !important;
+}
+
+/* ---- P3 #42: Full prefers-reduced-motion Support ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cf-box { display: none !important; }
+}
+
+/* ---- P3 #43: Smooth .mc.is-read Micro-Interaction (Zero CLS) ---- */
+#lesson details.mc > summary {
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+#lesson details.mc.is-read > summary::before {
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+/* ---- P3 #44: Confirmation dialog (#skDlg) always above all modals ---- */
+#skDlg,
+.sk-dlg,
+[role="alertdialog"] {
+  z-index: 10099 !important;
+}
+
+/* ---- P3 #45: Uniform Shimmer Skeleton Loading ---- */
+.sk-list i,
+.sk-pill,
+.skd-skel {
+  background: linear-gradient(90deg, rgba(16, 44, 82, 0.07) 25%, rgba(16, 44, 82, 0.13) 50%, rgba(16, 44, 82, 0.07) 75%) !important;
+  background-size: 220% 100% !important;
+  animation: skdShimmer 1.35s ease-in-out infinite !important;
+  border-radius: 10px !important;
+}
+html[data-theme="dark"] .sk-list i,
+html[data-theme="dark"] .sk-pill,
+html[data-theme="dark"] .skd-skel {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.1) 25%, rgba(148, 163, 184, 0.2) 50%, rgba(148, 163, 184, 0.1) 75%) !important;
+  background-size: 220% 100% !important;
+}
+@keyframes skdShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---- P3 #46: Figural SVG Responsiveness & Dark Mode Contrast ---- */
+#lesson .lc.qz svg,
+#ar .ar-q svg,
+#ar .ar-o svg,
+#ar .ar-rev svg {
+  max-width: 100% !important;
+  height: auto !important;
+  display: inline-block;
+  vertical-align: middle;
+}
+html[data-theme="dark"] #lesson .lc.qz .qt svg,
+html[data-theme="dark"] #lesson .lc.qz .opt svg,
+html[data-theme="dark"] #ar .ar-q svg,
+html[data-theme="dark"] #ar .ar-o svg {
+  background: #F8FAFC;
+  border-radius: 8px;
+  padding: 4px;
+  box-sizing: content-box;
+}
+
+/* ---- P3 #47: Crisp @media print (Materi & Cheat-Sheet A4) ---- */
+@media print {
+  #nav,
+  #pmo,
+  #skdPadBtn,
+  #mtTop,
+  #uxTop,
+  .mkm,
+  #skdLabPane,
+  #lesson .tabs2,
+  #lesson .skd-ltool,
+  #lesson .skd-ls-wrap,
+  #lesson .skd-feyn,
+  #lesson .skd-pre,
+  #lesson .skd-qz-tools,
+  #lesson .skd-qz-grid,
+  #lesson .sr-cta,
+  #lesson .by-card,
+  #lesson .me-card,
+  #lesson .foot-me,
+  .skd-sync-bar,
+  .skd-empty-card,
+  .skd-tb-hint,
+  #skdSwUpd,
+  #skdSysToast,
+  #ux3Net,
+  #exitToast {
+    display: none !important;
+  }
+  body, #main, .view-inner {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  details.mc, .tbw, .anx, .skd-pg-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* ---- P3 #48: Empty Search Reset Button ---- */
+.skd-empty-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(16, 44, 82, 0.22);
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-empty-reset {
+  background: #D4A138;
+  color: #0F172A;
+  border-color: #D4A138;
+}
+
+/* ---- P3 #49: Paint Performance on Long Review Lists ---- */
+#ar .ar-rev {
+  content-visibility: auto;
+  contain-intrinsic-size: 180px;
+}
+
+/* ---- P3 #50: WCAG AA (>= 4.5:1) Muted Text Contrast Hardening ---- */
+:root {
+  --rc-muted: #475569;
+  --ink-soft: #475569;
+}
+html[data-theme="dark"] {
+  --rc-muted: #B8C5D6;
+  --ink-soft: #B8C5D6;
+}
+html.sepia-read,
+html.skd-sepia {
+  --rc-muted: #5C4B34;
+  --ink-soft: #5C4B34;
+}
+::placeholder {
+  color: #64748B !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] ::placeholder {
+  color: #94A3B8 !important;
+}
