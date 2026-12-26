@@ -126,6 +126,135 @@ html[data-theme="dark"] .skd-xlink-btn {
   border-color: rgba(148, 163, 184, 0.24);
 }
 
+/* ---- Inviting Challenge Cards (.skd-pre & .skd-mid) ---- */
+html body #lesson .skd-pre,
+html body #lesson .skd-mid {
+  padding: 0 !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(16, 44, 82, 0.14) !important;
+  background: #F6F9FE !important;
+  box-shadow: 0 2px 10px -6px rgba(16, 44, 82, 0.14) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease !important;
+  overflow: hidden !important;
+}
+html body #lesson .skd-pre:hover,
+html body #lesson .skd-mid:hover {
+  border-color: rgba(16, 44, 82, 0.28) !important;
+  box-shadow: 0 8px 20px -12px rgba(16, 44, 82, 0.22) !important;
+}
+html[data-theme="dark"] body #lesson .skd-pre,
+html[data-theme="dark"] body #lesson .skd-mid {
+  background: #131F33 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] body #lesson .skd-pre:hover,
+html[data-theme="dark"] body #lesson .skd-mid:hover {
+  border-color: rgba(212, 161, 56, 0.45) !important;
+}
+html body #lesson .skd-chal-hd {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 14px 16px !important;
+  cursor: pointer !important;
+  list-style: none !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin: 0 !important;
+}
+html body #lesson .skd-chal-hd::-webkit-details-marker { display: none !important; }
+html body #lesson .skd-chal-l {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+html body #lesson .skd-chal-ic {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 118, 110, 0.12);
+  color: #0F766E;
+}
+html body #lesson .skd-chal-ic.is-mid {
+  background: rgba(16, 44, 82, 0.1);
+  color: #102C52;
+}
+html[data-theme="dark"] body #lesson .skd-chal-ic {
+  background: rgba(94, 234, 212, 0.14);
+  color: #5EEAD4;
+}
+html[data-theme="dark"] body #lesson .skd-chal-ic.is-mid {
+  background: rgba(212, 161, 56, 0.18);
+  color: #F5CE72;
+}
+html body #lesson .skd-chal-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+html body #lesson .skd-chal-tx b {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--rc-head, #102C52);
+  line-height: 1.3;
+}
+html[data-theme="dark"] body #lesson .skd-chal-tx b { color: #F1F5F9; }
+html body #lesson .skd-chal-tx small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--rc-muted, #475569);
+  line-height: 1.45;
+}
+html[data-theme="dark"] body #lesson .skd-chal-tx small { color: #B8C5D6; }
+html body #lesson .skd-chal-cta {
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+html body #lesson .skd-pre:hover .skd-chal-cta,
+html body #lesson .skd-mid:hover .skd-chal-cta {
+  background: #1B4278;
+}
+html[data-theme="dark"] body #lesson .skd-chal-cta {
+  background: #D4A138;
+  color: #0F172A;
+}
+html body #lesson .skd-pre[open] .skd-chal-cta,
+html body #lesson .skd-mid[open] .skd-chal-cta {
+  background: transparent;
+  color: var(--rc-muted, #475569);
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.18));
+}
+html body #lesson .skd-chal-body {
+  padding: 2px 16px 16px;
+  border-top: 1px solid var(--rc-border, rgba(16, 44, 82, 0.1));
+}
+@media (max-width: 560px) {
+  html body #lesson .skd-chal-hd {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  html body #lesson .skd-chal-cta {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 @media print {
   .skd-xlink, .skd-meta-bar { display: none !important; }
 }

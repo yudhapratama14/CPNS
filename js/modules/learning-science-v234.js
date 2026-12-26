@@ -110,10 +110,10 @@
       "html[data-theme='dark'] .skd-pre-fb{background:rgba(255,255,255,.06)}" +
       ".skd-pre-nx{margin-top:8px;padding:6px 11px;border-radius:9px;border:1px solid rgba(15,118,110,.35);background:transparent;color:#0f766e;font-size:12px;font-weight:700;cursor:pointer}" +
       "html[data-theme='dark'] .skd-pre-nx{color:#5eead4;border-color:rgba(94,234,212,.35)}" +
-      ".skd-mid{margin:14px 0;border-radius:14px;border:1.5px dashed rgba(37,99,235,.32);background:rgba(37,99,235,.04);padding:12px 14px}" +
-      "html[data-theme='dark'] .skd-mid{background:rgba(96,165,250,.07);border-color:rgba(96,165,250,.28)}" +
-      ".skd-mid-h{font-size:12.5px;font-weight:800;color:#1d4ed8;letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}" +
-      "html[data-theme='dark'] .skd-mid-h{color:#93c5fd}" +
+      ".skd-mid{margin:16px 0;border-radius:14px;border:1px solid rgba(16,44,82,.14);background:#F5F8FD;padding:0;transition:border-color .16s ease,box-shadow .16s ease}" +
+      "html[data-theme='dark'] .skd-mid{background:#131E31;border-color:rgba(148,163,184,.22)}" +
+      ".skd-mid-h{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;text-transform:none;letter-spacing:0;margin:0}" +
+      ".skd-mid-h::-webkit-details-marker{display:none}" +
       ".skd-feyn{margin:16px 0 10px;border-radius:15px;border:1.5px solid rgba(217,119,6,.26);background:rgba(245,158,11,.06);padding:14px 15px}" +
       "html[data-theme='dark'] .skd-feyn{background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.24)}" +
       ".skd-feyn-h{margin:0 0 4px;font-size:14px;font-weight:800;color:#b45309}" +
@@ -232,7 +232,14 @@
         var item = pool[qIdx % pool.length];
         var L = ["A", "B", "C", "D", "E"];
         pre.innerHTML =
-          '<summary><span>Uji Insting 15 Detik Sebelum Baca (Pre-Test)</span><span style="font-size:11.5px;opacity:.75">Ketuk untuk coba ▾</span></summary>' +
+          '<summary class="skd-chal-hd">' +
+            '<span class="skd-chal-l">' +
+              '<span class="skd-chal-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>' +
+              '<span class="skd-chal-tx"><b>Tes Insting 15 Detik (Pre-Test)</b><small>Coba 1 soal kilat sebelum baca biar langsung tau bagian mana yang wajib lu fokusin.</small></span>' +
+            '</span>' +
+            '<span class="skd-chal-cta">Coba 1 soal →</span>' +
+          '</summary>' +
+          '<div class="skd-chal-body">' +
           '<div class="skd-pre-q">' + item.q + '</div>' +
           '<div class="skd-pre-opts">' +
           item.o.map(function (opt, j) {
@@ -240,7 +247,8 @@
           }).join("") +
           '</div>' +
           '<div class="skd-pre-fb" hidden></div>' +
-          '<button type="button" class="skd-pre-nx">↻ Ganti soal kilat</button>';
+          '<button type="button" class="skd-pre-nx">↻ Ganti soal kilat</button>' +
+          '</div>';
 
         pre.querySelectorAll(".skd-pre-opt").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -288,14 +296,22 @@
       var mid = document.createElement("details");
       mid.className = "skd-mid";
       mid.innerHTML =
-        '<summary class="skd-mid-h"><span>Cek paham tengah bab (opsional)</span><span style="font-size:11.5px;opacity:.7;font-weight:500">Buka ▾</span></summary>' +
-        '<div class="skd-pre-q" style="margin-top:10px">' + midItem.q + '</div>' +
+        '<summary class="skd-mid-h skd-chal-hd">' +
+          '<span class="skd-chal-l">' +
+            '<span class="skd-chal-ic is-mid" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>' +
+            '<span class="skd-chal-tx"><b>Tantangan 1 Soal Tengah Bab</b><small>Cek cepat apakah bacaan tadi udah beneran nempel atau masih gampang kejebak.</small></span>' +
+          '</span>' +
+          '<span class="skd-chal-cta">Tes sekarang →</span>' +
+        '</summary>' +
+        '<div class="skd-chal-body">' +
+        '<div class="skd-pre-q">' + midItem.q + '</div>' +
         '<div class="skd-pre-opts">' +
         midItem.o.map(function (opt, j) {
           return '<button type="button" class="skd-pre-opt" data-j="' + j + '"><b>' + L2[j] + '.</b> <span>' + opt + '</span></button>';
         }).join("") +
         '</div>' +
-        '<div class="skd-pre-fb" hidden></div>';
+        '<div class="skd-pre-fb" hidden></div>' +
+        '</div>';
       mid.querySelectorAll(".skd-pre-opt").forEach(function (btn) {
         btn.addEventListener("click", function () {
           if (mid.dataset.done === "1") return;
