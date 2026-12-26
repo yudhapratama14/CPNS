@@ -1572,7 +1572,7 @@ function finish(v){
   document.removeEventListener("keydown",onKey,true);
   if(el.parentNode)el.parentNode.removeChild(el);el=null;
   document.body.style.overflow=ov;
-  try{if(prev&&prev.focus)prev.focus()}catch(e){}
+  try{if(prev&&prev.focus)prev.focus({preventScroll:true})}catch(e){}
   if(d)d(v)
 }
 function onKey(e){

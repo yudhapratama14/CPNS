@@ -1,5 +1,5 @@
 /* === script#160 #ux-max-js === */
-(function(){var t,r=document.documentElement,bar=document.getElementById("uxProg"),tk=false;function prog(){tk=false;if(!bar)return;var h=r.scrollHeight-innerHeight;bar.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")"}addEventListener("scroll",function(){r.classList.add("ux-scroll");clearTimeout(t);t=setTimeout(function(){r.classList.remove("ux-scroll")},700);if(!tk){tk=true;requestAnimationFrame(prog)}},{passive:true});document.addEventListener("click",function(e){var o=e.target.closest&&e.target.closest(".qz .opt");if(!o||innerWidth>899)return;setTimeout(function(){try{o.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},120)})})();
+(function(){var t,r=document.documentElement,bar=document.getElementById("uxProg"),tk=false;function prog(){tk=false;if(!bar)return;var h=r.scrollHeight-innerHeight;bar.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")"}addEventListener("scroll",function(){r.classList.add("ux-scroll");clearTimeout(t);t=setTimeout(function(){r.classList.remove("ux-scroll")},700);if(!tk){tk=true;requestAnimationFrame(prog)}},{passive:true})})();
 ;
 
 /* === script#161 #shx-js === */
@@ -529,7 +529,7 @@ function close(){
   if(!ov||!state.open)return;
   state.open=false;ov.classList.remove("on");document.documentElement.classList.remove("shx-lock");
   setTimeout(function(){if(!state.open)ov.hidden=true},180);
-  try{state.from&&state.from.focus&&state.from.focus()}catch(e){}
+  try{state.from&&state.from.focus&&state.from.focus({preventScroll:true})}catch(e){}
 }
 
 document.addEventListener("click",function(e){

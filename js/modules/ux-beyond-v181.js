@@ -613,16 +613,9 @@
     }, { passive: true });
 
     function tryRestoreDeepScroll() {
+      /* Sengaja tidak auto-scroll otomatis saat buka materi agar tidak menarik posisi scroll user ke atas/tengah secara tiba-tiba */
       var k = getCurLessonKey();
-      if (!k || k === lastRestoredKey) return;
-      lastRestoredKey = k;
-      try {
-        var map = JSON.parse(lget("skd-deep-resume") || "{}") || {};
-        var y = +map[k] || 0;
-        if (y > 180 && (window.scrollY || 0) < 80) {
-          setTimeout(function () { window.scrollTo({ top: y, behavior: "smooth" }); }, 220);
-        }
-      } catch (e) {}
+      if (k) lastRestoredKey = k;
     }
 
     /* ======================================================================

@@ -512,7 +512,7 @@ function showEl(sel,on){$(sel,ov).hidden=!on}
 function render(){var k=getKode(),tk=lget("pd-token")||"";showEl("#pdHave",!!k);showEl("#pdWait",!k&&!!tk);showEl("#pdBuy",!k&&!tk);showEl("#pdForceRow",!!(k&&lget("pd-auto-skip")));if(k){$("#pdKode",ov).textContent=kodeFmt(k);var t=+lget("pd-saved-at")||0;$("#pdInfo",ov).textContent=(lget("pd-auto-skip")?"Terdeteksi simpanan baru dari perangkat lain di kode ini. Jika itu perangkat lu sendiri, tekan Simpan progres sekarang untuk menggabung. Jika BUKAN perangkat lu, tekan 'Ganti kode baru' di bawah supaya kode lama langsung dimatikan! ":"Simpan otomatis aktif. ")+(t?"Terakhir disimpan dari perangkat ini: "+tglWaktu(t):"Belum pernah disimpan dari perangkat ini.")}}
 function tab(t){ov.querySelectorAll(".pd-tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});ov.querySelectorAll(".pd-pane").forEach(function(p){p.hidden=p.dataset.t!==t});if(t==="kirim")render()}
 function open(){last=document.activeElement;mintaAwet();paksa="";$("#pdSave",ov).textContent="Simpan progres sekarang";cekHarian();pend=null;var qr=$("#pdQr",ov);if(window.__QRIS_SRC&&!qr.getAttribute("src")){qr.src=window.__QRIS_SRC}qr.hidden=!qr.getAttribute("src");$("#pdGo",ov).textContent="Pulihkan";say("#pdMsg","");ov.hidden=false;document.body.style.overflow="hidden";tab("kirim");$(".pd-x",ov).focus()}
-function close(){ov.hidden=true;document.body.style.overflow="";if(last&&last.focus){try{last.focus()}catch(e){}}}
+function close(){ov.hidden=true;document.body.style.overflow="";if(last&&last.focus){try{last.focus({preventScroll:true})}catch(e){}}}
 async function copyTxt(t,btn){var ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}catch(e2){}}var o=btn.textContent;btn.textContent=ok?"Tersalin ✓":"Salin manual";setTimeout(function(){btn.textContent=o},1800)}
 function klReset(){showEl("#pdKlw",false);showEl("#pdKlf",false);$("#pdKl",ov).value=""}
 async function pilihBukti(e){var f=e.target.files&&e.target.files[0];bukti=null;$("#pdFn",ov).textContent="";say("#pdBM","");klReset();if(!f)return;if(!/^image\//.test(f.type)){say("#pdBM","Pilih foto atau screenshot bukti pembayaran.","er");return}$("#pdFn",ov).textContent=f.name;say("#pdBM","Membaca bukti...");try{bukti=await kecil(f)}catch(x){say("#pdBM",x.message,"er");return}showEl("#pdKlw",true);try{var j=await pdPost({a:"baca",untuk:"pindah",bukti:{mime:"image/jpeg",data:bukti}},45000);if(j&&j.ok){if(j.dup){showEl("#pdKlw",false);say("#pdBM","Bukti ini sudah pernah dipakai. Pakai bukti pembayaran yang lain.","er")}else if(!j.cocok)say("#pdBM","Penerima atau struk belum terbaca otomatis. Lu tetap bisa kirim, nanti dicek manual.","");else if(j.nominal&&j.nominal<j.min)say("#pdBM","Terbaca Rp"+rp(j.nominal)+", kurang dari Rp"+rp(j.min)+". Kode aktif kalau nominalnya minimal Rp"+rp(j.min)+".","er");else if(j.nominal)say("#pdBM","Terbaca Rp"+rp(j.nominal)+". Tekan Kirim bukti.","ok");else say("#pdBM","Nominal belum terbaca otomatis. Lu tetap bisa kirim, nanti dicek manual.","")}else say("#pdBM","Bukti siap dikirim.","")}catch(x){say("#pdBM","Bukti siap dikirim.","")}}
@@ -951,7 +951,7 @@ function startWeak(){
     ov.addEventListener("click",function(e){if(e.target===ov)closeQ()});
     document.body.appendChild(ov)}
   lastFocus=document.activeElement;ov.hidden=false;document.body.style.overflow="hidden";renderQ()}
-function closeQ(){if(!ov)return;ov.hidden=true;document.body.style.overflow="";Z=null;if(lastFocus&&lastFocus.focus){try{lastFocus.focus()}catch(e){}}queue()}
+function closeQ(){if(!ov)return;ov.hidden=true;document.body.style.overflow="";Z=null;if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true})}catch(e){}}queue()}
 function renderQ(){
   if(!Z)return;
   if(Z.i>=Z.items.length)return renderEnd();
@@ -1362,7 +1362,7 @@ function close(){
   if(!modal)return;
   modal.classList.remove("on");document.body.style.overflow="";
   if(modal.parentNode)modal.parentNode.removeChild(modal);modal=null;
-  try{if(last&&last.focus)last.focus()}catch(e){}
+  try{if(last&&last.focus)last.focus({preventScroll:true})}catch(e){}
 }
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".dbo-btn");if(t){e.preventDefault();open()}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal&&modal.classList.contains("on"))close()});
