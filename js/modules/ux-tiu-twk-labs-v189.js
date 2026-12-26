@@ -511,7 +511,7 @@
       /* #18 Match Pairs Tokoh & Organisasi */
       if (!mat.querySelector("#skdTokohLab")) {
         var PAIRS = [
-          { t: "dr. Soetomo", o: "Budi Utomo (1908)" },
+          { t: "dr. Soetomo", o: "Reza Utomo (1908)" },
           { t: "Tiga Serangkai", o: "Indische Partij (1912)" },
           { t: "W.R. Supratman", o: "Indonesia Raya (1928)" },
           { t: "Mohammad Natsir", o: "Mosi Integral (1950)" }

@@ -344,14 +344,14 @@ if(typeof MATERI==="undefined"||!MATERI.silo)return;
 var lama="<p>Silogisme: menarik kesimpulan yang pasti benar dari dua premis.</p>";
 var baru=
 "<p><b>Silogisme</b> adalah cara menarik kesimpulan dari dua pernyataan (premis). Premis dianggap benar, walaupun di dunia nyata terdengar aneh. Tugas lu cuma mencari apa yang <b>pasti mengikuti</b> dari keduanya.</p>"+
-"<p><b>Tiga bagiannya</b></p><ul><li><b>Premis 1 (P1):</b> Semua ASN menerima NIP.</li><li><b>Premis 2 (P2):</b> Budi adalah ASN.</li><li><b>Kesimpulan:</b> Budi menerima NIP.</li></ul>"+
+"<p><b>Tiga bagiannya</b></p><ul><li><b>Premis 1 (P1):</b> Semua ASN menerima NIP.</li><li><b>Premis 2 (P2):</b> Hendra adalah ASN.</li><li><b>Kesimpulan:</b> Hendra menerima NIP.</li></ul>"+
 "<p>Kata <b>ASN</b> muncul di kedua premis. Itu <b>penghubungnya</b> (term penengah). Di kesimpulan, penghubung dibuang, lalu sisanya disambung: Budi → menerima NIP.</p>"+
 "<p><b>Deduktif vs induktif</b></p><p><b>Deduktif</b> berangkat dari aturan umum ke kasus khusus. Kalau premisnya benar dan polanya sah, kesimpulannya <b>pasti benar</b>. <b>Silogisme termasuk deduktif.</b></p>"+
 "<p><b>Induktif</b> berangkat dari beberapa contoh khusus ke kesimpulan umum. Kesimpulannya hanya <b>kemungkinan</b>, karena satu contoh berbeda saja bisa mematahkannya.</p>"+
 '<div class="tbw"><table class="tb "><thead><tr><th>Pembeda</th><th>Deduktif</th><th>Induktif</th></tr></thead><tbody>'+
 "<tr><td>Arah</td><td>Umum ke khusus</td><td>Khusus ke umum</td></tr>"+
 "<tr><td>Kesimpulan</td><td>Pasti</td><td>Mungkin</td></tr>"+
-"<tr><td>Contoh</td><td>Semua pegawai wajib absen. Sari pegawai. Jadi Sari wajib absen.</td><td>Sari, Dodi, dan Rina rajin absen. Jadi pegawai di sini mungkin rajin absen.</td></tr>"+
+"<tr><td>Contoh</td><td>Semua pegawai wajib absen. Sari pegawai. Jadi Sari wajib absen.</td><td>Sari, Dodi, dan Laila rajin absen. Jadi pegawai di sini mungkin rajin absen.</td></tr>"+
 "<tr><td>Kata di soal</td><td>pasti, tepat, dapat disimpulkan</td><td>kemungkinan besar, cenderung, paling mungkin</td></tr>"+
 "</tbody></table></div>"+
 "<p><b>Cara gampang mengingat:</b> deduktif seperti memakai aturan yang sudah ada. Induktif seperti menebak aturan dari kejadian yang terlihat.</p>"+
@@ -369,10 +369,10 @@ function t(x,y,s,c,z){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fon
 function box(x,y,w,c){return '<path stroke="'+c+'" d="M'+x+' '+(y+2)+'q'+w/2+'-4 '+w+' 0q3 14-1 28q-'+w/2+' 4-'+w+'-1q-3-13 2-27"/>'}
 function wrap(h,label,isi){return '<div class="stk skd-buku-card"><svg viewBox="0 0 320 '+h+'" role="img" aria-label="'+label+'" style="display:block;width:100%;max-width:440px;margin:auto;font-family:Coret,cursive" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+isi+'</svg></div>'}
 var G="#168A5B",O="#C58A1C";
-var a=wrap(180,"Stikman Budi: semua ASN dapat NIP, Budi ASN, jadi Budi dapat NIP",
-'<path d="M8 20q4-17 52-16q52 1 51 17q-2 17-46 16l-8 10l-4-10q-44 0-45-17"/>'+t(59,25,"Aku Budi, ASN!",null,12)+man(56,50)+
+var a=wrap(180,"Stikman Budi: semua ASN dapat NIP, Ardi ASN, jadi Ardi dapat NIP",
+'<path d="M8 20q4-17 52-16q52 1 51 17q-2 17-46 16l-8 10l-4-10q-44 0-45-17"/>'+t(59,25,"Aku Teguh, ASN!",null,12)+man(56,50)+
 box(146,26,164,O)+t(228,46,"Semua ASN → NIP")+'<path d="M228 62q-4 20 0 38M220 92l8 10l8-10"/>'+
-box(146,108,164,G)+t(228,128,"Budi → NIP ✓",G)+t(160,170,"ASN cuma jembatan, lalu dicoret!",O,12));
+box(146,108,164,G)+t(228,128,"Fajar → NIP ✓",G)+t(160,170,"ASN cuma jembatan, lalu dicoret!",O,12));
 var b=wrap(215,"Deduktif dari aturan ke orang, induktif dari beberapa orang ke dugaan umum",
 t(78,16,"DEDUKTIF",G)+box(10,24,136,G)+t(78,44,"SEMUA absen",null,12)+'<path d="M78 60v26M71 79l7 8l7-8"/>'+man(78,94)+t(78,205,"Sari PASTI absen ✓",G,12)+
 '<path stroke-dasharray="4 7" d="M160 8q4 100 0 200"/>'+
@@ -2576,12 +2576,12 @@ function ins(k,h,d){var s=MATERI[k],a="<h4>"+h+"</h4>",i=s.indexOf(a);if(i<0){co
 var d1,d2,d4,d5;
 /* 1: tonggak sejarah = tiga anak tangga */
 (function(){var g=C.ul(15)+box('M10 170h100v40H10z',Y)+box('M110 130h100v80H110z',Y)+box('M210 90h100v120H210z',G)+man(60,170,[-13,10],[22,-14])+p('M285 90V56')+box('M285 56h28v18h-28z',R),
-t=C.ttl('Tonggak sejarah'),Cs=[[60,'1908','Budi Utomo','Kebangkitan Nasional, pergerakan terorganisasi'],[160,'1928','Sumpah Pemuda','satu tanah air, satu bangsa, satu bahasa'],[260,'1945','Proklamasi','BPUPKI, 17 Agustus, PPKI sahkan UUD 1945']];
+t=C.ttl('Tonggak sejarah'),Cs=[[60,'1908','Reza Utomo','Kebangkitan Nasional, pergerakan terorganisasi'],[160,'1928','Sumpah Pemuda','satu tanah air, satu bangsa, satu bahasa'],[260,'1945','Proklamasi','BPUPKI, 17 Agustus, PPKI sahkan UUD 1945']];
 Cs.forEach(function(c){t+=tx(c[0],198,18,c[1],'',1)+tx(c[0],240,16,c[2],'gr',1);wr(c[3],15,4).forEach(function(s,k){t+=tx(c[0],260+k*15,13,s)})});
 t+=tx(170,338,17,'tiga anak tangga menuju kemerdekaan','rd',1);
-d1=C.wrapd('twk10-nas1',352,'Tiga anak tangga: 1908 Budi Utomo Kebangkitan Nasional, 1928 Sumpah Pemuda, 1945 Proklamasi dan UUD 1945, menuju bendera kemerdekaan',g,t)})();
+d1=C.wrapd('twk10-nas1',352,'Tiga anak tangga: 1908 Yoga Utomo Kebangkitan Nasional, 1928 Sumpah Pemuda, 1945 Proklamasi dan UUD 1945, menuju bendera kemerdekaan',g,t)})();
 /* 2: hari nasional */
-(function(){var H=[['2 Mei','Hari Pendidikan Nasional','lahir Ki Hajar Dewantara'],['20 Mei','Hari Kebangkitan Nasional','berdirinya Budi Utomo (1908)'],['1 Juni','Hari Lahir Pancasila','pidato Soekarno di BPUPKI (1945)'],['17 Agustus','Hari Kemerdekaan','Proklamasi (1945)'],['1 Oktober','Hari Kesaktian Pancasila','peringatan peristiwa 1965'],['28 Oktober','Hari Sumpah Pemuda','Kongres Pemuda II (1928)'],['10 November','Hari Pahlawan','Pertempuran Surabaya (1945)'],['22 Desember','Hari Ibu','Kongres Perempuan Indonesia (1928)']],g=C.ul(21),t=C.ttl('Hari nasional');
+(function(){var H=[['2 Mei','Hari Pendidikan Nasional','lahir Ki Hajar Dewantara'],['20 Mei','Hari Kebangkitan Nasional','berdirinya Ilham Utomo (1908)'],['1 Juni','Hari Lahir Pancasila','pidato Soekarno di BPUPKI (1945)'],['17 Agustus','Hari Kemerdekaan','Proklamasi (1945)'],['1 Oktober','Hari Kesaktian Pancasila','peringatan peristiwa 1965'],['28 Oktober','Hari Sumpah Pemuda','Kongres Pemuda II (1928)'],['10 November','Hari Pahlawan','Pertempuran Surabaya (1945)'],['22 Desember','Hari Ibu','Kongres Perempuan Indonesia (1928)']],g=C.ul(21),t=C.ttl('Hari nasional');
 H.forEach(function(h,i){var y=62+i*44,e=(i==2||i==4);t+=tx(10,y,16,h[0],e?'rd':'gr',1,'start')+tx(104,y,15,h[1],'',1,'start')+tx(104,y+17,13,h[2],'sm',0,'start')});
 t+=tx(170,424,17,'1 Juni lahir, 1 Oktober kesaktian: jangan tertukar','rd',1);
 d2=C.wrapd('twk10-nas2',438,'Delapan hari nasional: 2 Mei pendidikan, 20 Mei kebangkitan nasional, 1 Juni lahir Pancasila, 17 Agustus kemerdekaan, 1 Oktober kesaktian Pancasila, 28 Oktober Sumpah Pemuda, 10 November pahlawan, 22 Desember ibu',g,t)})();

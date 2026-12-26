@@ -114,8 +114,18 @@
       btn.hidden = !(inQuiz || inTryout);
     }
     updatePadVis();
-    new MutationObserver(window.__debounce ? window.__debounce(updatePadVis, 250) : updatePadVis)
-      .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+    var debPad = window.__debounce ? window.__debounce(updatePadVis, 200) : updatePadVis;
+    ["view-belajar", "view-tryout"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) new MutationObserver(debPad).observe(el, { childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    });
+    var lesEl = document.getElementById("lesson");
+    if (lesEl) new MutationObserver(debPad).observe(lesEl, { attributes: true, attributeFilter: ["hidden"] });
+    document.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest(".nav-btn, .tabs2 button, #peta .lcard, #ar")) {
+        setTimeout(updatePadVis, 80);
+      }
+    }, true);
   }
 
   /* ========================================================================
@@ -495,8 +505,11 @@
     checkBattleUrl();
     tick();
     window.addEventListener("skd-pgplus-ready", mountSm2Card);
-    new MutationObserver(window.__debounce ? window.__debounce(tick, 280) : tick)
-      .observe(document.body, { childList: true, subtree: true });
+    var debTick = window.__debounce ? window.__debounce(tick, 240) : tick;
+    ["view-progres", "view-tryout", "lesson"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) new MutationObserver(debTick).observe(el, { childList: true, subtree: true });
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

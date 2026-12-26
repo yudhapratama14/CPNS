@@ -274,16 +274,15 @@
       if (lead) {
         var bnr = document.createElement("div");
         bnr.id = "skdDuelBanner";
-        bnr.className = "card";
-        bnr.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px 18px;margin:0 0 14px;border:1px solid var(--line,rgba(16,44,82,.12));background:var(--surface,#fff)";
+        bnr.className = "card skd-duel-bnr";
         bnr.innerHTML =
-          '<div style="min-width:200px;flex:1">' +
-            '<b style="display:block;font-size:14px;color:var(--ink,#102C52)">Battle 1v1 Online Realtime</b>' +
-            '<span style="font-size:12.5px;color:var(--ink-soft,#556275)">Adu cepat 15 soal HOTS live pakai kode Room 6 huruf atau kirim link tantangan.</span>' +
+          '<div class="skd-duel-copy">' +
+            '<b class="skd-duel-t">Battle 1v1 Online Realtime</b>' +
+            '<span class="skd-duel-s">Adu cepat 15 soal HOTS live pakai kode Room 6 huruf atau kirim link tantangan.</span>' +
           '</div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-            '<button type="button" id="skdBnrLive" style="padding:8px 14px;border-radius:10px;border:0;background:#102C52;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer">Duel Live (Room)</button>' +
-            '<button type="button" id="skdBnrLink" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(16,44,82,.18);background:transparent;color:var(--ink,#102C52);font-size:12.5px;font-weight:600;cursor:pointer">Tantang via Link</button>' +
+          '<div class="skd-duel-acts">' +
+            '<button type="button" id="skdBnrLive" class="skd-duel-pri">Duel Live (Room)</button>' +
+            '<button type="button" id="skdBnrLink" class="skd-duel-sec">Tantang via Link</button>' +
           '</div>';
         bnr.querySelector("#skdBnrLive").onclick = openRoomModal;
         bnr.querySelector("#skdBnrLink").onclick = function () {
@@ -302,9 +301,11 @@
 
   function init() {
     mountLiveBtn();
-    if (typeof window.__skdWatch === "function") window.__skdWatch(mountLiveBtn);
-    new MutationObserver(window.__debounce ? window.__debounce(mountLiveBtn, 250) : mountLiveBtn)
-      .observe(document.body, { childList: true, subtree: true });
+    var vt = document.getElementById("view-tryout");
+    if (vt) {
+      new MutationObserver(window.__debounce ? window.__debounce(mountLiveBtn, 220) : mountLiveBtn)
+        .observe(vt, { childList: true, subtree: true });
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

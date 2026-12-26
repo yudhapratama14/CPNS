@@ -60,7 +60,7 @@
           "Kunci B. Perbandingan berbalik nilai: 12×18 = 12×P → P = 18 pekerja. Tambahan = 18 − 12 = 6 orang (hati-hati jebakan D!)."
         ),
         mkQ(
-          "Dina berangkat pukul 07.00 dengan kecepatan 40 km/jam. Raka menyusul pukul 07.30 dengan kecepatan 60 km/jam. Raka menyusul Dina pada pukul...",
+          "Dina berangkat pukul 07.00 dengan kecepatan 40 km/jam. Taufik menyusul pukul 07.30 dengan kecepatan 60 km/jam. Taufik menyusul Dina pada pukul...",
           ["08.00", "08.15", "08.30", "09.00", "09.30"],
           2,
           "Kunci C. Selisih jarak 0,5 jam = 20 km. Selisih kecepatan = 20 km/jam → waktu susul = 20/20 = 1 jam setelah 07.30 = 08.30."
@@ -126,16 +126,16 @@
           "Kunci E. Meja bundar 6 kursi memiliki 3 pasang berhadapan: (A–D), (B–E), sehingga pasangan tersisa pasti (C–F)."
         ),
         mkQ(
-          "Dina lebih tinggi dari Sinta, namun lebih pendek dari Rina. Tari lebih tinggi dari Rina. Urutan dari yang PALING PENDEK adalah...",
+          "Laila lebih tinggi dari Wulan, namun lebih pendek dari Nadia. Tari lebih tinggi dari Nadia. Urutan dari yang PALING PENDEK adalah...",
           [
-            "Sinta, Dina, Rina, Tari",
-            "Dina, Sinta, Rina, Tari",
-            "Tari, Rina, Dina, Sinta",
-            "Sinta, Rina, Dina, Tari",
-            "Dina, Rina, Sinta, Tari"
+            "Sinta, Melati, Sari, Tari",
+            "Kartika, Ayu, Citra, Tari",
+            "Tari, Rina, Ratna, Lestari",
+            "Wulan, Nadia, Dina, Tari",
+            "Melati, Sari, Nisa, Tari"
           ],
           0,
-          "Kunci A. Rangkai pertidaksamaan: Sinta < Dina < Rina < Tari. Urutan dari paling pendek: Sinta, Dina, Rina, Tari."
+          "Kunci A. Rangkai pertidaksamaan: Sinta < Kartika < Citra < Tari. Urutan dari paling pendek: Sinta, Kartika, Citra, Tari."
         )
       ]
     };

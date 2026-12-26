@@ -289,7 +289,7 @@
        #14 VISUAL TIMELINE SEJARAH INTERAKTIF (1908–2026, inside TWK nas)
        ====================================================================== */
     var ERAS = [
-      { y: "1908", t: "Kebangkitan Nasional (20 Mei 1908)", d: "Berdirinya Budi Utomo (dr. Soetomo & dr. Wahidin) → titik awal perjuangan modern berbasis organisasi, bukan lagi kedaerahan." },
+      { y: "1908", t: "Kebangkitan Nasional (20 Mei 1908)", d: "Berdirinya Bayu Utomo (dr. Soetomo & dr. Wahidin) → titik awal perjuangan modern berbasis organisasi, bukan lagi kedaerahan." },
       { y: "1928", t: "Sumpah Pemuda (28 Oktober 1928)", d: "Kongres Pemuda II: Satu Nusa, Satu Bangsa, Satu Bahasa Indonesia. Lagu Indonesia Raya ciptaan W.R. Supratman pertama dikumandangkan." },
       { y: "1945", t: "BPUPKI, Proklamasi, & PPKI (1945)", d: "1 Juni: Lahir Pancasila · 22 Juni: Piagam Jakarta · 17 Agt: Proklamasi · 18 Agt: Pengesahan UUD 1945 & pemilihan Presiden/Wapres." },
       { y: "1950", t: "Mosi Integral Natsir → Kembali ke NKRI", d: "3 April 1950: Mosi Integral Mohammad Natsir menyatukan negara bagian RIS kembali menjadi NKRI secara resmi pada 17 Agustus 1950." },

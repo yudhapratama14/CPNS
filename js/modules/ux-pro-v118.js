@@ -282,8 +282,11 @@
         setTimeout(tick, 110);
       }
     }, true);
-    new MutationObserver(window.__debounce ? window.__debounce(tick, 180) : tick)
-      .observe(document.body, { childList: true, subtree: true });
+    var vp = document.getElementById("view-progres");
+    if (vp) {
+      new MutationObserver(window.__debounce ? window.__debounce(tick, 180) : tick)
+        .observe(vp, { childList: true, subtree: true });
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

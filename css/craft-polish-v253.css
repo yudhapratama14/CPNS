@@ -1,8 +1,7 @@
 /* ==========================================================================
-   Saku CPNS — Cohesive Craft & Anti-Slop Visual Polish (v253)
-   Covers #11-#19 (surfaces, 3-scale radii, 2-tier neutral shadows, flattened
-   nested cards, Navy+Gold palette, weight restraint, consistent padding,
-   Dark Mode inline-style audit) + #21 (simplified lesson toolbar).
+   Saku CPNS — Cohesive Craft & Anti-Slop Visual System (v254)
+   Covers #11-#19, #21, #36, #38, #41, #42, #44, #45, #46.
+   Uses clean specificity instead of !important wars (#41).
    ========================================================================== */
 
 :root {
@@ -26,233 +25,384 @@
   --cp-soft: #182338;
 }
 
-/* ---- #11 & #13: Tame noisy gradients & neon glows into calm surfaces ---- */
-#skdDuelBanner,
-.skd-pre,
-.skd-mid,
-.skd-feyn,
-.skd-ls-stages,
-.pgx-card,
-.bp-card,
-.pg4-c,
-#skdTrophyCard,
-.ar-card,
-.ar-bf,
-.lcard {
-  background-image: none !important;
-  box-shadow: var(--cp-sh-card) !important;
-  border-color: var(--cp-border) !important;
+/* ---- #11 & #13: Calm solid surfaces & subtle neutral shadows ---- */
+html body #skdDuelBanner,
+html body .skd-pre,
+html body .skd-mid,
+html body .skd-feyn,
+html body .skd-ls-stages,
+html body .pgx-card,
+html body .bp-card,
+html body .pg4-c,
+html body #skdTrophyCard,
+html body .ar-card,
+html body .ar-bf,
+html body .lcard {
+  background-image: none;
+  box-shadow: var(--cp-sh-card);
+  border-color: var(--cp-border);
 }
 
-#skdDuelBanner,
-.pgx-card,
-.bp-card,
-.pg4-c,
-#skdTrophyCard,
-.ar-card,
-.lcard {
-  background-color: var(--cp-surface) !important;
+html body #skdDuelBanner,
+html body .pgx-card,
+html body .bp-card,
+html body .pg4-c,
+html body #skdTrophyCard,
+html body .ar-card,
+html body .lcard {
+  background-color: var(--cp-surface);
 }
 
-.skd-pre,
-.skd-mid,
-.skd-feyn,
-.skd-ls-stages {
-  background-color: var(--cp-soft) !important;
+html body .skd-pre,
+html body .skd-mid,
+html body .skd-feyn,
+html body .skd-ls-stages {
+  background-color: var(--cp-soft);
 }
+
+/* ---- #42: Battle 1v1 Banner classes (moved from JS inline styles) ---- */
+html body .skd-duel-bnr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 18px;
+  margin: 0 0 14px;
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-r-md);
+  background: var(--cp-surface);
+}
+
+.skd-duel-copy {
+  min-width: 200px;
+  flex: 1;
+}
+
+.skd-duel-t {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink, #102C52);
+  margin-bottom: 2px;
+}
+
+.skd-duel-s {
+  font-size: 12.5px;
+  color: var(--ink-soft, #556275);
+}
+
+.skd-duel-acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.skd-duel-pri {
+  padding: 8px 14px;
+  border-radius: var(--cp-r-sm);
+  border: 0;
+  background: var(--cp-navy);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skd-duel-sec {
+  padding: 8px 14px;
+  border-radius: var(--cp-r-sm);
+  border: 1px solid var(--cp-border);
+  background: transparent;
+  color: var(--ink, #102C52);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .skd-duel-t { color: #F1F5F9; }
+[data-theme="dark"] .skd-duel-s { color: #94A3B8; }
+[data-theme="dark"] .skd-duel-pri { background: var(--cp-gold); color: #0D1626; }
+[data-theme="dark"] .skd-duel-sec { color: #E2E8F0; border-color: rgba(148, 163, 184, .28); }
 
 /* ---- #12: Unified 3-scale border-radius (10px / 16px / 999px) ---- */
-.pgx-card,
-.bp-card,
-.pg4-c,
-#skdTrophyCard,
-#skdDuelBanner,
-.skd-pre,
-.skd-mid,
-.skd-feyn,
-.skd-ls-stages,
-.ar-card,
-.ar-bf,
-.lcard,
-.mc,
-.card {
-  border-radius: var(--cp-r-md) !important;
+html body .pgx-card,
+html body .bp-card,
+html body .pg4-c,
+html body #skdTrophyCard,
+html body .skd-pre,
+html body .skd-mid,
+html body .skd-feyn,
+html body .skd-ls-stages,
+html body .ar-card,
+html body .ar-bf,
+html body .lcard,
+html body .mc,
+html body .card {
+  border-radius: var(--cp-r-md);
 }
 
-.pgx-btn,
-.bat-acts button,
-#skdBnrLive,
-#skdBnrLink,
-.skd-ltool button,
-.skd-pre-opt,
-.ar-o,
-.opt,
-input[type="text"],
-input[type="search"],
-input[type="tel"],
-textarea,
-select {
-  border-radius: var(--cp-r-sm) !important;
+html body .pgx-btn,
+html body .bat-acts button,
+html body .skd-ltool button,
+html body .skd-pre-opt,
+html body .ar-o,
+html body .opt,
+html body input[type="text"],
+html body input[type="search"],
+html body input[type="tel"],
+html body textarea,
+html body select {
+  border-radius: var(--cp-r-sm);
 }
 
-.skd-ls-btn,
-.skd-u-pill,
-.tabs2 button,
-.ar-badge,
-.skd-doa-pill {
-  border-radius: var(--cp-r-pill) !important;
+html body .skd-ls-btn,
+html body .skd-u-pill,
+html body .tabs2 button,
+html body .ar-badge,
+html body .skd-doa-pill {
+  border-radius: var(--cp-r-pill);
 }
 
 /* ---- #14: Flatten nested cards-inside-cards ---- */
-.mc .mc,
-.mc .card,
-.pgx-card .card,
-.bp-card .card,
-.pg4-c .card,
-.skd-buku-card .card,
-.skd-pre .skd-pre-fb,
-.skd-mid .skd-pre-fb {
-  box-shadow: none !important;
-  border: 1px solid var(--cp-border) !important;
+html body .mc .mc,
+html body .mc .card,
+html body .pgx-card .card,
+html body .bp-card .card,
+html body .pg4-c .card,
+html body .skd-buku-card .card,
+html body .skd-pre .skd-pre-fb,
+html body .skd-mid .skd-pre-fb {
+  box-shadow: none;
+  border: 1px solid var(--cp-border);
 }
 
 /* ---- #15: Disciplined Navy + Warm Gold accents ---- */
-.skd-ls-btn.is-on,
-.skd-ltool button.is-on,
-#skdBnrLive {
-  background: var(--cp-navy) !important;
-  color: #FFFFFF !important;
-  border-color: var(--cp-navy) !important;
+html body .skd-ls-btn.is-on,
+html body .skd-ltool button.is-on {
+  background: var(--cp-navy);
+  color: #FFFFFF;
+  border-color: var(--cp-navy);
 }
 
-[data-theme="dark"] .skd-ls-btn.is-on,
-[data-theme="dark"] .skd-ltool button.is-on,
-[data-theme="dark"] #skdBnrLive {
-  background: var(--cp-gold) !important;
-  color: #0D1626 !important;
-  border-color: var(--cp-gold) !important;
+html[data-theme="dark"] body .skd-ls-btn.is-on,
+html[data-theme="dark"] body .skd-ltool button.is-on {
+  background: var(--cp-gold);
+  color: #0D1626;
+  border-color: var(--cp-gold);
 }
 
 /* ---- #16 & #17: Restrained font weights & clean hierarchy ---- */
-button,
-.pgx-btn,
-.skd-ls-btn,
-.skd-u-pill,
-.skd-ltool button,
-#skdBnrLive,
-#skdBnrLink {
-  font-weight: 600 !important;
+html body button,
+html body .pgx-btn,
+html body .skd-ls-btn,
+html body .skd-u-pill,
+html body .skd-ltool button {
+  font-weight: 600;
 }
 
-.pgx-card h3,
-.bp-card h3,
-.pg4-c h3,
-#skdTrophyCard h3,
-.skd-feyn-h,
-.skd-mid-h {
-  font-weight: 700 !important;
+html body .pgx-card h3,
+html body .bp-card h3,
+html body .pg4-c h3,
+html body #skdTrophyCard h3,
+html body .skd-feyn-h,
+html body .skd-mid-h {
+  font-weight: 700;
   letter-spacing: -0.015em;
 }
 
 /* ---- #18: Consistent breathing room (18px mobile, 22px 24px desktop) ---- */
-.pgx-card,
-.bp-card,
-.pg4-c,
-#skdTrophyCard,
-.skd-pre,
-.skd-mid,
-.skd-feyn {
-  padding: 18px !important;
+html body .pgx-card,
+html body .bp-card,
+html body .pg4-c,
+html body #skdTrophyCard,
+html body .skd-pre,
+html body .skd-mid,
+html body .skd-feyn {
+  padding: 18px;
 }
 
 @media (min-width: 769px) {
-  .pgx-card,
-  .bp-card,
-  .pg4-c,
-  #skdTrophyCard,
-  .skd-pre,
-  .skd-mid,
-  .skd-feyn {
-    padding: 22px 24px !important;
+  html body .pgx-card,
+  html body .bp-card,
+  html body .pg4-c,
+  html body #skdTrophyCard,
+  html body .skd-pre,
+  html body .skd-mid,
+  html body .skd-feyn {
+    padding: 22px 24px;
   }
 }
 
 /* ---- #21: Simplified Lesson Reading Toolbar (.skd-ltool) ---- */
-#lesson .skd-ltool {
+html body #lesson .skd-ltool {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 10px 12px !important;
-  background: var(--cp-surface) !important;
-  border: 1px solid var(--cp-border) !important;
-  border-radius: var(--cp-r-md) !important;
-  box-shadow: var(--cp-sh-card) !important;
+  padding: 10px 12px;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-r-md);
+  box-shadow: var(--cp-sh-card);
 }
 
-#lesson .skd-ltool .ltool-grp {
+html body #lesson .skd-ltool .ltool-grp {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
 }
 
-#lesson .skd-ltool .ltool-more {
+html body #lesson .skd-ltool .ltool-more {
   padding-top: 8px;
   border-top: 1px solid var(--cp-border);
 }
 
-#lesson .skd-ltool .ltool-more[hidden] {
+html body #lesson .skd-ltool .ltool-more[hidden] {
   display: none !important;
 }
 
-#lesson .skd-ltool .ltool-more-btn {
+html body #lesson .skd-ltool .ltool-more-btn {
   margin-left: auto;
 }
 
+/* ---- #36: Uniform Cerita Tabel HTML formatting + smooth mobile scroll ---- */
+html body .tbw,
+html body #ar .ar-q table,
+html body #lesson .qt table {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html body .tbw table.tb,
+html body #ar table,
+html body #lesson .qt table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 13.5px;
+  border-radius: var(--cp-r-sm);
+  overflow: hidden;
+}
+
+html body .tbw table.tb th,
+html body #ar table th,
+html body #lesson .qt table th {
+  padding: 8px 12px;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(16, 44, 82, .07);
+  border: 1px solid var(--cp-border);
+}
+
+html body .tbw table.tb td,
+html body #ar table td,
+html body #lesson .qt table td {
+  padding: 7px 12px;
+  border: 1px solid var(--cp-border);
+  text-align: center;
+}
+
+html[data-theme="dark"] body .tbw table.tb th,
+html[data-theme="dark"] body #ar table th,
+html[data-theme="dark"] body #lesson .qt table th {
+  background: rgba(148, 163, 184, .12);
+  color: #F1F5F9;
+}
+
+/* ---- #38: Editorial reading flow for lesson lists ---- */
+html body #lesson .mc ul {
+  padding-left: 18px;
+  margin: 8px 0 12px;
+}
+
+html body #lesson .mc ul li {
+  line-height: 1.68;
+  margin-bottom: 6px;
+}
+
+html body #lesson .mc ul li::marker {
+  color: var(--cp-gold);
+}
+
+/* ---- #44, #45, #46: Mobile Bottom-Sheets, Submateri Tabs & Contoh PDF ---- */
+@media (max-width: 768px) {
+  /* #44 Bottom-sheet modals with top drag handle & safe-area */
+  html body #pdOv,
+  html body #skdDoaOv,
+  html body #skdEndOv {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  html body #pdOv > div,
+  html body #skdDoaOv .skd-doa-card,
+  html body #skdEndBox {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    position: relative;
+  }
+
+  html body #pdOv > div::before,
+  html body #skdDoaOv .skd-doa-card::before,
+  html body #skdEndBox::before {
+    content: "";
+    display: block;
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, .45);
+    margin: 0 auto 12px;
+  }
+
+  /* #45 Submateri tabs >= 40px touch target & zero scroll jump */
+  html body #lesson .sgrp-nav button,
+  html body #lesson .ltabs button,
+  html body #lesson .tabs2 button {
+    min-height: 40px;
+    padding: 8px 14px;
+    scroll-margin-top: 72px;
+  }
+
+  /* #46 Keep "Contoh PDF" button cleanly visible on Mobile Home */
+  html body #kopiHome .kopi-offer .pv-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+}
+
 /* ---- #19: Dark Mode audit for inline-styled light cards & boxes ---- */
-[data-theme="dark"] #skdDuelBanner {
-  background: #131D2E !important;
-  border-color: rgba(148, 163, 184, .20) !important;
-}
-
-[data-theme="dark"] #skdDuelBanner b {
-  color: #F1F5F9 !important;
-}
-
-[data-theme="dark"] #skdDuelBanner span {
-  color: #94A3B8 !important;
-}
-
-[data-theme="dark"] #skdBnrLink {
-  background: transparent !important;
-  color: #E2E8F0 !important;
-  border-color: rgba(148, 163, 184, .28) !important;
-}
-
-[data-theme="dark"] [style*="#FFFBEB"],
-[data-theme="dark"] [style*="#fffbeb"],
-[data-theme="dark"] [style*="#FEF3C7"],
-[data-theme="dark"] [style*="#FFF7ED"],
-[data-theme="dark"] [style*="#F0FDF4"],
-[data-theme="dark"] [style*="#ECFDF5"],
-[data-theme="dark"] [style*="#EFF6FF"],
-[data-theme="dark"] [style*="#F8FAFC"],
-[data-theme="dark"] [style*="background:#fff"],
-[data-theme="dark"] [style*="background: #fff"],
-[data-theme="dark"] [style*="background:#FFFFFF"],
-[data-theme="dark"] [style*="background-color:#fff"],
-[data-theme="dark"] [style*="background-color: #fff"] {
+html[data-theme="dark"] body [style*="#FFFBEB"],
+html[data-theme="dark"] body [style*="#fffbeb"],
+html[data-theme="dark"] body [style*="#FEF3C7"],
+html[data-theme="dark"] body [style*="#FFF7ED"],
+html[data-theme="dark"] body [style*="#F0FDF4"],
+html[data-theme="dark"] body [style*="#ECFDF5"],
+html[data-theme="dark"] body [style*="#EFF6FF"],
+html[data-theme="dark"] body [style*="#F8FAFC"],
+html[data-theme="dark"] body [style*="background:#fff"],
+html[data-theme="dark"] body [style*="background: #fff"],
+html[data-theme="dark"] body [style*="background:#FFFFFF"],
+html[data-theme="dark"] body [style*="background-color:#fff"],
+html[data-theme="dark"] body [style*="background-color: #fff"] {
   background: #162235 !important;
   background-color: #162235 !important;
   border-color: rgba(148, 163, 184, .20) !important;
   color: #E6EDF7 !important;
 }
 
-[data-theme="dark"] [style*="color:#064E3B"],
-[data-theme="dark"] [style*="color:#047857"],
-[data-theme="dark"] [style*="color:#065F46"],
-[data-theme="dark"] [style*="color:#0F172A"],
-[data-theme="dark"] [style*="color:#102C52"],
-[data-theme="dark"] [style*="color:#1E293B"] {
+html[data-theme="dark"] body [style*="color:#064E3B"],
+html[data-theme="dark"] body [style*="color:#047857"],
+html[data-theme="dark"] body [style*="color:#065F46"],
+html[data-theme="dark"] body [style*="color:#0F172A"],
+html[data-theme="dark"] body [style*="color:#102C52"],
+html[data-theme="dark"] body [style*="color:#1E293B"] {
   color: #E6EDF7 !important;
 }

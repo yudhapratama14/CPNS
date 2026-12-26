@@ -131,6 +131,7 @@
       ov.querySelector("#seCancel").onclick = function () { ov.hidden = true; };
       ov.querySelector("#seConfirm").onclick = function () {
         ov.hidden = true;
+        window.__skdEndConfirmed = true;
         allowEndOnce = true;
         btn.click();
       };

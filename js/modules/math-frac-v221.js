@@ -58,13 +58,20 @@
     return true;
   }
 
+  function cleanMathText(s) {
+    return s
+      .replace(/([0-9)⁰¹²³⁴⁵⁶⁷⁸⁹])\s+-\s+([0-9(√])/g, "$1 − $2")
+      .replace(/([0-9)⁰¹²³⁴⁵⁶⁷⁸⁹])\s+x\s+([0-9(√])/g, "$1 × $2");
+  }
+
   function formatNode(root) {
     if (!root) return;
     var curTxt = root.textContent || "";
     if (root._skdFracDone && root._skdFracSig === curTxt) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
-        if (!node.nodeValue || node.nodeValue.indexOf("/") === -1) return NodeFilter.FILTER_REJECT;
+        var v = node.nodeValue;
+        if (!v || (v.indexOf("/") === -1 && v.indexOf(" - ") === -1 && v.indexOf(" x ") === -1)) return NodeFilter.FILTER_REJECT;
         var p = node.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
         if (p.closest(".skd-frac, svg, code, pre, script, style, a, input, textarea, .qn, .qsc, .lt-dots, .rk-r")) {
@@ -79,7 +86,12 @@
     while ((n = walker.nextNode())) nodes.push(n);
 
     nodes.forEach(function (textNode) {
-      var txt = textNode.nodeValue;
+      var orig = textNode.nodeValue;
+      var txt = cleanMathText(orig);
+      if (txt !== orig && txt.indexOf("/") === -1) {
+        textNode.nodeValue = txt;
+        return;
+      }
       FRAC_RE.lastIndex = 0;
       var frag = null;
       var last = 0;
@@ -101,13 +113,15 @@
       if (frag) {
         if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
         textNode.parentNode.replaceChild(frag, textNode);
+      } else if (txt !== orig) {
+        textNode.nodeValue = txt;
       }
     });
     root._skdFracDone = true;
     root._skdFracSig = root.textContent || "";
   }
 
-  var SEL = "#lesson .qt, #lesson .ot, #lesson .pk-detail, #lesson .coret .ln, #ar .qt, #ar .ot, #ar .ar-t, #ar .rev, #ar .ar-q, .tl-q, .tl-o, .tl-exp, #f5fb";
+  var SEL = "#lesson .qt, #lesson .ot, #lesson .pk-detail, #lesson .coret .ln, #lesson .exp, #lesson .fb, #lesson .qfb, #ar .qt, #ar .ot, #ar .ar-t, #ar .rev, #ar .ar-q, #ar .ar-exp, .skd-pre-fb, .tl-q, .tl-o, .tl-exp, #f5fb";
   var TIU_IDS = { verbal: 1, numerik: 1, figural: 1, silo: 1, induktif: 1, analitis: 1, hitung: 1, deret: 1, banding: 1, cerita: 1, ctabel: 1, figserial: 1, figanalogi: 1, figmatriks: 1 };
   var raf = 0;
   function isTiuLesson() {

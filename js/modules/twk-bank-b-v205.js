@@ -453,10 +453,10 @@
         q(
           "Manakah penulisan nominal uang dan gelar yang SELURUHNYA tepat sesuai EYD V?",
           [
-            "Dana sebesar Rp. 25.000.000,00 diserahkan kepada Dr. Budi Santoso, M.Si.",
-            "Dana sebesar Rp.25.000.000,00 diserahkan kepada Dr. Budi Santoso, MSi.",
-            "Dana sebesar Rp 25.000.000,- diserahkan kepada Dr Budi Santoso M.Si",
-            "Dana sebesar Rp25.000.000,00 diserahkan kepada Dr. Budi Santoso M.Si.",
+            "Dana sebesar Rp. 25.000.000,00 diserahkan kepada Dr. Dimas Santoso, M.Si.",
+            "Dana sebesar Rp.25.000.000,00 diserahkan kepada Dr. Galih Santoso, MSi.",
+            "Dana sebesar Rp 25.000.000,- diserahkan kepada Dr Ardi Santoso M.Si",
+            "Dana sebesar Rp25.000.000,00 diserahkan kepada Dr. Teguh Santoso M.Si.",
             "Dana sebesar Rp25.000.000,00 diserahkan kepada Dr. Budi Santoso, M.Si."
           ],
           4,
