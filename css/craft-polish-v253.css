@@ -653,6 +653,26 @@ html[data-theme="dark"] body #skdEndBox .se-jumps button {
   border-color: rgba(148, 163, 184, .24) !important;
 }
 
+/* Fix .fn class collision with core.css mint-green pill on fraction numerators */
+html body .skd-frac > .fn,
+html body .skd-frac > .fd {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+html body .skd-frac > .fn {
+  border-bottom: 1.5px solid currentColor !important;
+  padding: 0 .24em .12em !important;
+}
+html body .skd-frac > .fd {
+  border-bottom: 0 !important;
+  padding: .12em .24em 0 !important;
+}
+
 /* Always keep Pomodoro timer clickable & readable when paused (Desktop + Mobile) */
 html body #pmo {
   z-index: 120 !important;

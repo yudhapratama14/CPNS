@@ -16,8 +16,8 @@
     s.textContent =
       ".skd-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.08;font-size:.88em;font-weight:600;text-align:center}" +
       ".skd-frac .skd-frac{font-size:.92em;margin:.08em .1em}" +
-      ".skd-frac>.fn{display:block;padding:0 .24em .12em;border-bottom:1.5px solid currentColor;min-width:1.1em}" +
-      ".skd-frac>.fd{display:block;padding:.12em .24em 0;min-width:1.1em}" +
+      ".skd-frac>.fn{display:block;padding:0 .24em .12em!important;border:0!important;border-bottom:1.5px solid currentColor!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-width:1.1em}" +
+      ".skd-frac>.fd{display:block;padding:.12em .24em 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-width:1.1em}" +
       ".skd-ql-item{display:block;margin:6px 0 0 2px;padding-left:18px;text-indent:-18px;line-height:1.58}" +
       ".skd-ql-item>b{color:var(--pri,#102c52);margin-right:3px}" +
       "html[data-theme='dark'] .skd-ql-item>b{color:#93c5fd}" +
