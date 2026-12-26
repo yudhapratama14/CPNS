@@ -127,7 +127,7 @@
     ["UU 12/2011 (Hierarki)", "Pasal 7(1): UUD 1945 → TAP MPR → UU/Perppu (setara) → PP → Perpres → Perda Provinsi → Perda Kab/Kota."],
     ["UU 20/2023 (ASN)", "Mengatur manajemen ASN (PNS & PPPK) serta nilai dasar BerAKHLAK (Bangga Melayani Bangsa)."],
     ["UU 23/2014 (Pemda)", "6 urusan absolut pusat: politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal, agama."],
-    ["UU 27/2022 (PDP)", "Pelindungan Data Pribadi warga negara — melarang penyebaran/unggahan data rahasia tanpa dasar hukum."],
+    ["UU 27/2022 (PDP)", "Pelindungan Data Pribadi warga negara, melarang penyebaran/unggahan data rahasia tanpa dasar hukum."],
     ["UU 20/2001 (Tipikor)", "Gratifikasi terkait jabatan wajib dilaporkan ke KPK maksimal 30 hari kerja sejak diterima (Pasal 12C)."],
     ["UU 3/2002 & UU 23/2019", "4 jalur bela negara resmi: PKn, Latsarmil, prajurit TNI, dan pengabdian sesuai profesi."],
     ["Deklarasi Djuanda / UNCLOS", "Batas laut teritorial RI = 12 mil laut (mengganti Ordonansi 1939: 3 mil) dan ZEE 200 mil laut."]

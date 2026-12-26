@@ -46,7 +46,7 @@
           "Kewenangan prerogatif Presiden untuk menilai sah atau tidaknya persyaratan pendidikan pejabat negara"
         ],
         a: 2,
-        e: "Kunci C. Pasal 1 ayat (3) UUD NRI 1945 menegaskan Indonesia adalah negara hukum. Sikap Presiden yang menghormati putusan hukum dan mengikuti mekanisme konstitusi—bukan membangkang atau mengintervensi—mencerminkan supremasi hukum. A/B/D/E bertentangan dengan pembatasan kekuasaan konstitusional."
+        e: "Kunci C. Pasal 1 ayat (3) UUD NRI 1945 menegaskan Indonesia adalah negara hukum. Sikap Presiden yang menghormati putusan hukum dan mengikuti mekanisme konstitusi, bukan membangkang atau mengintervensi, mencerminkan supremasi hukum. A/B/D/E bertentangan dengan pembatasan kekuasaan konstitusional."
       },
       {
         id: "int",

@@ -108,7 +108,7 @@
             "Andi pasti diterima di instansi daerah"
           ],
           1,
-          "Kunci B. Hukum De Morgan: negasi dari (P ∧ Q) adalah (¬P ∨ ¬Q) — kata 'dan' wajib berubah menjadi 'atau'!"
+          "Kunci B. Hukum De Morgan: negasi dari (P ∧ Q) adalah (¬P ∨ ¬Q), kata 'dan' wajib berubah menjadi 'atau'!"
         )
       ],
 

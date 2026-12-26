@@ -29,11 +29,11 @@
         '<text x="535" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">Proklamasi &amp; UUD</text>' +
         '<text x="535" y="106" text-anchor="middle" font-size="10" fill="#64748B">(17 &amp; 18 Agustus)</text>' +
         '<rect x="24" y="122" width="286" height="66" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>' +
-        '<text x="38" y="144" font-size="12" font-weight="900" fill="#0369A1">TRIGATRA (3 Alamiah — "Geo-Demo-SKA")</text>' +
+        '<text x="38" y="144" font-size="12" font-weight="900" fill="#0369A1">TRIGATRA (3 Alamiah, "Geo-Demo-SKA")</text>' +
         '<text x="38" y="164" font-size="11.5" font-weight="700" fill="#1E293B">• Geografi · Demografi · Sumber Kekayaan Alam</text>' +
         '<text x="38" y="180" font-size="10.5" fill="#475569">Ingat: bawaan alam, bukan buatan politik!</text>' +
         '<rect x="326" y="122" width="290" height="66" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>' +
-        '<text x="340" y="144" font-size="12" font-weight="900" fill="#92400E">PANCAGATRA (5 Sosial — "I-Po-Ek-Sos-Han")</text>' +
+        '<text x="340" y="144" font-size="12" font-weight="900" fill="#92400E">PANCAGATRA (5 Sosial, "I-Po-Ek-Sos-Han")</text>' +
         '<text x="340" y="164" font-size="11.5" font-weight="700" fill="#1E293B">• Ideologi · Politik · Ekonomi · Sosbud · Hankam</text>' +
         '<text x="340" y="180" font-size="10.5" fill="#475569">Nasionalisme = Cinta RI, BUKAN Chauvinisme!</text>' +
         '</svg>'
@@ -128,11 +128,11 @@
         '<text x="438" y="83" font-size="11" font-weight="700" fill="#1E293B">1(3) Negara Hukum</text>' +
         '<text x="438" y="98" font-size="10.5" fill="#166534">14: Grasi/Rehab(MA) · Amn/Abo(DPR)</text>' +
         '<rect x="24" y="120" width="288" height="72" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>' +
-        '<text x="38" y="142" font-size="13" font-weight="900" fill="#5B21B6">MK (Pasal 24C) — "ATAS"</text>' +
+        '<text x="38" y="142" font-size="13" font-weight="900" fill="#5B21B6">MK (Pasal 24C), "ATAS"</text>' +
         '<text x="38" y="161" font-size="11.5" font-weight="700" fill="#1E293B">Uji UU terhadap UUD 1945</text>' +
         '<text x="38" y="178" font-size="10.5" fill="#475569">Juga: Sengketa lembaga, bubar parpol, PHPU</text>' +
         '<rect x="328" y="120" width="288" height="72" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.8"/>' +
-        '<text x="342" y="142" font-size="13" font-weight="900" fill="#9A3412">MA (Pasal 24A) — "BAWAH"</text>' +
+        '<text x="342" y="142" font-size="13" font-weight="900" fill="#9A3412">MA (Pasal 24A), "BAWAH"</text>' +
         '<text x="342" y="161" font-size="11.5" font-weight="700" fill="#1E293B">Uji peraturan di bawah UU → UU</text>' +
         '<text x="342" y="178" font-size="10.5" fill="#475569">(PP, Perpres, Perda diuji oleh MA, bukan MK!)</text>' +
         '</svg>'
@@ -154,7 +154,7 @@
         '<rect x="540" y="46" width="76" height="34" rx="8" fill="#64748B"/><text x="578" y="67" text-anchor="middle" fill="#FFFFFF">7. Perda K/K</text>' +
         '</g>' +
         '<rect x="24" y="96" width="592" height="96" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>' +
-        '<text x="38" y="119" font-size="12.5" font-weight="900" fill="#92400E">6 URUSAN ABSOLUT PUSAT (UU 23/2014) — "PO - PE - KE - YU - MO - A":</text>' +
+        '<text x="38" y="119" font-size="12.5" font-weight="900" fill="#92400E">6 URUSAN ABSOLUT PUSAT (UU 23/2014), "PO - PE - KE - YU - MO - A":</text>' +
         '<text x="38" y="142" font-size="12" font-weight="800" fill="#102C52">1. Politik Luar Negeri · 2. Pertahanan · 3. Keamanan · 4. Yustisi · 5. Moneter/Fiskal · 6. Agama</text>' +
         '<text x="38" y="164" font-size="11" font-weight="700" fill="#0F766E">Desentralisasi = Otonom · Dekonsentrasi = Gubernur wakil pusat · Tugas Pembantuan = Pusat biayai daerah</text>' +
         '<text x="38" y="182" font-size="10.5" fill="#475569">Deklarasi Djuanda / UNCLOS: Laut Teritorial = 12 mil laut · ZEE = 200 mil laut!</text>' +
@@ -166,7 +166,7 @@
       svg:
         '<svg viewBox="0 0 640 195" width="100%" role="img" aria-label="Uret-uretan hafalan Bhinneka Tunggal Ika">' +
         '<rect x="6" y="6" width="628" height="183" rx="16" fill="#FFFDF5" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6 4"/>' +
-        '<text x="24" y="34" font-family="Coret,cursive" font-size="18" font-weight="700" fill="#102C52">IDENTITAS NEGARA — "BE - BA - LA - LA" (UUD 1945):</text>' +
+        '<text x="24" y="34" font-family="Coret,cursive" font-size="18" font-weight="700" fill="#102C52">IDENTITAS NEGARA, "BE - BA - LA - LA" (UUD 1945):</text>' +
         '<g font-weight="800">' +
         '<rect x="24" y="48" width="140" height="54" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/><text x="94" y="69" text-anchor="middle" font-size="13" fill="#991B1B">Pasal 35</text><text x="94" y="89" text-anchor="middle" font-size="11.5" fill="#1E293B">BEndera Merah Putih</text>' +
         '<rect x="174" y="48" width="140" height="54" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/><text x="244" y="69" text-anchor="middle" font-size="13" fill="#92400E">Pasal 36</text><text x="244" y="89" text-anchor="middle" font-size="11.5" fill="#1E293B">BAhasa Indonesia</text>' +

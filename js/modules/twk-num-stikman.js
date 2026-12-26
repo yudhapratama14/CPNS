@@ -38,7 +38,7 @@
 
     /* ==================== TWK ==================== */
 
-    // 1. Bahasa Indonesia (bhs) — sebelumnya belum ada SVG!
+    // 1. Bahasa Indonesia (bhs), sebelumnya belum ada SVG!
     var bhsSvg =
       '<svg viewBox="0 0 360 116" width="360" height="116" style="max-width:100%" aria-label="Peta 4 jebakan EYD V dan Kalimat Efektif">' +
       '<rect x="6" y="8" width="168" height="46" rx="10" fill="#EFF6FF" stroke="#102C52" stroke-width="1.6"/>' +
@@ -49,7 +49,7 @@
       '<text x="270" y="44" text-anchor="middle" font-size="11" fill="#334155">para hadirin ✗ → hadirin ✓</text>' +
       '<rect x="6" y="62" width="168" height="46" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>' +
       '<text x="90" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">Koma Wajib Sebelum:</text>' +
-      '<text x="90" y="98" text-anchor="middle" font-size="11" fill="#334155">, sedangkan · , melainkan · , yaitu</text>' +
+      '<text x="90" y="98" text-anchor="middle" font-size="11" fill="#334155">, sedangkan ·, melainkan ·, yaitu</text>' +
       '<rect x="186" y="62" width="168" height="46" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>' +
       '<text x="270" y="81" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">Gagasan Utama</text>' +
       '<text x="270" y="98" text-anchor="middle" font-size="11" fill="#334155">Cek Kalimat 1 (Deduktif) / Akhir</text>' +
@@ -59,7 +59,7 @@
         "Soal TWK Bahasa Indonesia sering menjebak di <b>kehematan kata</b> (<i>saling tolong-menolong</i> ✗), <b>penulisan di-</b>, tanda <b>koma intrakalimat</b>, dan <b>inti kalimat (S–P)</b>. Coret dulu kata mubazirnya!",
         bhsSvg));
 
-    // 2. UUD 1945 (uud) — Checks & Balances + Pemakzulan
+    // 2. UUD 1945 (uud), Checks & Balances + Pemakzulan
     var uudSvg =
       '<svg viewBox="0 0 360 118" width="360" height="118" style="max-width:100%" aria-label="Bagan sejajar lembaga negara dan alur pemakzulan">' +
       '<rect x="110" y="6" width="140" height="24" rx="6" fill="#EFF6FF" stroke="#102C52" stroke-width="1.8"/><text x="180" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#102C52">UUD 1945 (Tertinggi)</text>' +
@@ -75,10 +75,10 @@
       '</svg>';
     add("uud", "Stikman TWK", "Coret-coretan Stikman: Lembaga Sejajar dan Alur Pemakzulan",
       stikBox("Hafalan Wajib UUD 1945",
-        "Setelah amandemen, <b>tidak ada lembaga tertinggi negara</b> — semua lembaga sejajar di bawah UUD 1945. Presiden tidak bisa membubarkan DPR (Pasal 7C), dan pemakzulan wajib melewati <b>DPR → MK → MPR</b>.",
+        "Setelah amandemen, <b>tidak ada lembaga tertinggi negara</b>: semua lembaga sejajar di bawah UUD 1945. Presiden tidak bisa membubarkan DPR (Pasal 7C), dan pemakzulan wajib melewati <b>DPR → MK → MPR</b>.",
         uudSvg));
 
-    // 3. Pancasila (pancasila) — Kompas Anti-Tertukar Sila 2 vs 3 vs 4 vs 5
+    // 3. Pancasila (pancasila), Kompas Anti-Tertukar Sila 2 vs 3 vs 4 vs 5
     var panSvg =
       '<svg viewBox="0 0 360 112" width="360" height="112" style="max-width:100%" aria-label="Kompas beda Sila 2, 3, 4, dan 5">' +
       '<rect x="6" y="6" width="168" height="46" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>' +
@@ -99,7 +99,7 @@
         "Tanya 1 hal di soal kasus: fokusnya ke <b>martabat/nyawa individu</b> (Sila 2), <b>keutuhan bangsa/persatuan</b> (Sila 3), <b>proses rapat/keputusan</b> (Sila 4), atau <b>pemerataan hak/upah/fasilitas</b> (Sila 5)?",
         panSvg));
 
-    // 4. Integritas (int) — Gratifikasi vs Suap vs Pemerasan
+    // 4. Integritas (int), Gratifikasi vs Suap vs Pemerasan
     var intSvg =
       '<svg viewBox="0 0 360 88" width="360" height="88" style="max-width:100%" aria-label="Beda Gratifikasi, Suap, dan Pemerasan">' +
       '<rect x="6" y="10" width="110" height="68" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>' +
@@ -120,7 +120,7 @@
         "<b>Gratifikasi</b> = diberi hadiah tanpa janji (wajib lapor KPK maksimal <b>30 hari kerja</b>). <b>Suap</b> = ada transaksi/kesepakatan kedua pihak. <b>Pemerasan</b> = pejabat menyalahgunakan wewenang memaksa warga bayar.",
         intSvg));
 
-    // 5. Bela Negara (bela) — Piramida Sishankamrata
+    // 5. Bela Negara (bela), Piramida Sishankamrata
     var belaSvg =
       '<svg viewBox="0 0 360 96" width="360" height="96" style="max-width:100%" aria-label="Piramida Sishankamrata">' +
       '<polygon points="180,6 246,36 114,36" fill="#DBEAFE" stroke="#102C52" stroke-width="1.8"/><text x="180" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102C52">UTAMA: TNI / Polri</text>' +

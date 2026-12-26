@@ -121,7 +121,7 @@
         '<tr><td>TKP</td><td>195 / 225</td><td>166</td><td>Lolos</td></tr>' +
         '<tr><th>Total</th><th>435 / 550</th><th>311</th><th>Memenuhi</th></tr></table>' +
         '<div style="border:1px solid #E2E8F0;border-radius:6px;padding:8px;margin-top:6px">' +
-        '<b>No. 1 (TWK) — Kunci: C</b><br>' +
+        '<b>No. 1 (TWK), Kunci: C</b><br>' +
         'Jawaban kamu: C (Benar)<br>' +
         '<span style="color:#475569">Pembahasan lengkap seluruh 110 soal termasuk tabel, gambar SVG figural, dan bedah jebakan tiap opsi!</span>' +
         '</div></div>' +
@@ -154,7 +154,7 @@
     c.className = "pgx-card";
     c.innerHTML =
       '<h3><span>Tanya Jawab Cepat (FAQ)</span></h3>' +
-      '<details><summary>Progres belajar kesimpen di mana? Perlu akun?</summary><p>Tidak perlu bikin akun — semua progres otomatis tersimpan di browser perangkat lu. Gunakan fitur <b>Backup Kode (.txt)</b> supaya aman kalau ganti HP.</p></details>' +
+      '<details><summary>Progres belajar kesimpen di mana? Perlu akun?</summary><p>Tidak perlu bikin akun, semua progres otomatis tersimpan di browser perangkat lu. Gunakan fitur <b>Backup Kode (.txt)</b> supaya aman kalau ganti HP.</p></details>' +
       '<details><summary>Kenapa pas dibuka dari IG / X / TikTok progres suka reset?</summary><p>Browser bawaan aplikasi sosmed menghapus penyimpanan otomatis saat tab ditutup. Selalu buka lewat <b>Chrome / Safari</b> agar progres awet.</p></details>' +
       '<details><summary>Sudah bayar Rp5.000 tapi fitur PDF masih terkunci?</summary><p>Klik tombol <b>Sudah bayar Progres? Masukkan kode</b> di kartu PDF lalu tempel kode 8 karakter lu. Setelah aktif, tombol PDF otomatis terbuka.</p></details>';
     host.appendChild(c);

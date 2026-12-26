@@ -66,7 +66,7 @@
     wrap.dataset.fp = fp;
     wrap.setAttribute("aria-label", "Fitur tambahan Progres PRO");
 
-    // #61 Heatmap 16 minggu (112 hari) — pakai tanggal lokal (WIB), bukan UTC
+    // #61 Heatmap 16 minggu (112 hari), pakai tanggal lokal (WIB), bukan UTC
     var cells = [];
     var now = new Date();
     function localYmd(x) {

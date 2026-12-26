@@ -86,7 +86,7 @@
        #6 SMART "SKOR TKP 4 -> 5" TRAINER
        ====================================================================== */
     var TKP_PAIRS = [
-      { q: "Server loket melambat dan seorang warga marah sambil merekam video.", s5: "Tenangkan warga, ajak ke meja pengaduan agar antrean nyaman, jelaskan estimasi waktu, dan pantau berkasnya sampai tuntas.", s4: "Minta maaf sopan di loket dan jelaskan gangguan berasal dari server pusat sehingga warga diminta menunggu.", why: "Skor 5 aktif memberi solusi konkret + menjaga kenyamanan antrean lain, bukan sekadar minta maaf pasif." },
+      { q: "Server loket melambat dan seorang warga marah sambil merekam video.", s5: "Tenangkan warga, ajak ke meja pengaduan agar antrean nyaman, jelaskan estimasi waktu, dan pantau berkasnya sampai tuntas.", s4: "Minta maaf sopan di loket dan jelaskan gangguan berasal dari server pusat sehingga warga diminta menunggu.", why: "Skor 5 aktif memberi solusi konkret + menjaga kenyamanan antrean lain, bukan cuma minta maaf pasif." },
       { q: "Unit lain lambat mengirim data penting untuk laporan bersama.", s5: "Hubungi asertif, tanya kendala mereka, tawarkan format bantu, dan sepakati jadwal serah-terima bertahap.", s4: "Kirim surat pengingat resmi secara berkala sambil menunggu kesiapan unit tersebut.", why: "Skor 5 membangun kolaborasi aktif (jemput bola & cari akar hambatan), bukan pasif menunggu." },
       { q: "Rekan senior kebingungan memakai aplikasi persuratan digital baru.", s5: "Pelajari aplikasinya lalu dampingi rekan dengan sabar sampai ia bisa mengoperasikannya sendiri.", s4: "Bantu mengerjakan seluruh input surat miliknya agar pekerjaan unit cepat selesai.", why: "Skor 5 memberdayakan rekan (sustainable); mengerjakan terus-menerus bikin ketergantungan." },
       { q: "Anggota keluarga dekat ikut seleksi pengadaan di unit tempat lu jadi panitia.", s5: "Laporkan potensi konflik kepentingan ke atasan dan mundur dari tim penilai agar objektif.", s4: "Tetap bertugas sebagai panitia sambil berjanji menilai secara profesional tanpa memihak.", why: "Skor 5 mencegah konflik kepentingan secara struktural dengan mundur dari penilaian." },
@@ -276,7 +276,7 @@
           else if (e.target.closest("#skdHkChk")) {
             var ok = cur.filter(function (x, k) { return x === CORRECT[k]; }).length;
             drawHk(true);
-            c1.querySelector("#skdHkFb").innerHTML = ok === 7 ? '<b style="color:#065F46">★ 7/7 Sempurna!</b> Urutan UU 12/2011 Pasal 7(1) sudah nempel!' : "Baru <b>" + ok + "/7</b> yang tepat posisinya — cek yang merah!";
+            c1.querySelector("#skdHkFb").innerHTML = ok === 7 ? '<b style="color:#065F46">★ 7/7 Sempurna!</b> Urutan UU 12/2011 Pasal 7(1) sudah nempel!' : "Baru <b>" + ok + "/7</b> yang tepat posisinya, cek yang merah!";
           } else if (e.target.closest("#skdHkFix")) {
             cur = CORRECT.slice(); drawHk(true);
             c1.querySelector("#skdHkFb").innerHTML = "<b>Urutan resmi:</b> UUD 1945 → TAP MPR → UU/Perppu → PP → Perpres → Perda Prov → Perda Kab/Kota.";
@@ -752,7 +752,7 @@
     }
     async function toggleWakeLock(btn) {
       if (!("wakeLock" in navigator)) {
-        showToast("☀️ Browser ini belum mendukung Wake Lock API — atur timeout layar di pengaturan HP ya!");
+        showToast("☀️ Browser ini belum mendukung Wake Lock API, atur timeout layar di pengaturan HP ya!");
         return;
       }
       if (wakeLock) {
@@ -849,8 +849,8 @@
         setTimeout(function () {
           showToast(
             isPro
-              ? "💾 Sudah 7 hari — simpan/unduh cadangan progres lu biar aman?"
-              : "💾 Progres belajar lu makin banyak — amankan di Pindah Progres?",
+              ? "💾 Sudah 7 hari, simpan/unduh cadangan progres lu biar aman?"
+              : "💾 Progres belajar lu makin banyak, amankan di Pindah Progres?",
             "Buka Pindah Progres",
             function () {
               lset("skd-last-bak-at", String(Date.now()));

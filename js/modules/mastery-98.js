@@ -29,7 +29,7 @@
       },
       bela: {
         pts: [
-          "Pasal 9(2) UU 3/2002: <b>4 jalur resmi</b> — PKn, Latsarmil, prajurit TNI, dan pengabdian sesuai profesi.",
+          "Pasal 9(2) UU 3/2002: <b>4 jalur resmi</b>: PKn, Latsarmil, prajurit TNI, dan pengabdian sesuai profesi.",
           "UU 23/2019 menekankan bela negara <b>nonfisik</b> (literasi digital, lawan hoaks, layanan publik jujur).",
           "Dasar konstitusi: <b>Pasal 27 ayat (3)</b> dan <b>Pasal 30 ayat (1)</b> UUD NRI 1945."
         ],
@@ -41,7 +41,7 @@
           "Pembeda cepat: <b>Sila 2</b> (empati/HAM) · <b>Sila 3</b> (persatuan) · <b>Sila 4</b> (musyawarah) · <b>Sila 5</b> (gaji layak/BPJS/keadilan sistem).",
           "Bulu Garuda Pancasila: <b>17</b> sayap · <b>8</b> ekor · <b>19</b> pangkal ekor · <b>45</b> leher (Pasal 36A UUD 1945)."
         ],
-        trap: "Menjawab Sila 2 untuk semua kebaikan — kalau menyangkut keadilan upah, subsidi, atau hak pekerja, jawab <b>Sila 5</b>!"
+        trap: "Menjawab Sila 2 untuk semua kebaikan, kalau menyangkut keadilan upah, subsidi, atau hak pekerja, jawab <b>Sila 5</b>!"
       },
       uud: {
         pts: [
@@ -73,7 +73,7 @@
           "<b>EYD V:</b> <i>pascasarjana</i> (serangkai), <i>bertanggung jawab</i> (pisah tanpa konfiks), <i>di luar / di dalam</i> (pisah untuk tempat).",
           "Paragraf <b>deduktif</b> = ide pokok di awal; <b>induktif</b> = ide pokok di akhir."
         ],
-        trap: "Pleonasme (<i>para hadirin sekalian</i>), kata mubazir (<i>membahas mengenai</i>), dan konjungsi ganda (<i>walaupun..., namun...</i>)."
+        trap: "Pleonasme (<i>para hadirin sekalian</i>), kata mubazir (<i>membahas mengenai</i>), dan konjungsi ganda (<i>walaupun... namun...</i>)."
       },
 
       /* ==================== TIU (11) ==================== */
@@ -83,7 +83,7 @@
           "<b>De Morgan:</b> ¬(P ∧ Q) = <b>¬P ∨ ¬Q</b> · ¬(P ∨ Q) = <b>¬P ∧ ¬Q</b>.",
           "<b>Kuantor:</b> <i>Semua + Sebagian</i> hanya bisa disimpulkan <b>Sebagian</b> (bukan Semua!)."
         ],
-        trap: "Menyimpulkan <i>'Jika P maka Q, ternyata Q, maka P'</i> — itu <b>sesat pikir</b>!"
+        trap: "Menyimpulkan <i>'Jika P maka Q, ternyata Q, maka P'</i>, itu <b>sesat pikir</b>!"
       },
       analitis: {
         pts: [
@@ -91,7 +91,7 @@
           "<b>Meja bundar 6 kursi:</b> 2 pasang diketahui → pasang ke-3 otomatis berhadapan.",
           "Masukkan syarat yang <b>paling kaku</b> dulu (tepat di ujung / berhadapan / berjarak tepat k)."
         ],
-        trap: "Menjawab langsung di kepala tanpa coretan — rawan tertukar arah kiri/kanan dan syarat <i>'tidak bersebelahan'</i>."
+        trap: "Menjawab langsung di kepala tanpa coretan, rawan tertukar arah kiri/kanan dan syarat <i>'tidak bersebelahan'</i>."
       },
       induktif: {
         pts: [
@@ -115,7 +115,7 @@
           "Selisih pertama tidak konstan → tulis baris <b>selisih bertingkat ke-2</b>.",
           "Lonjakan sangat cepat → cek pola <b>kali, kuadrat (n² ± k), kubik (n³ ± k), atau Fibonacci</b>."
         ],
-        trap: "Berhenti mengecek setelah 2 suku — selalu uji minimal <b>3 lompatan berturut-turut</b>."
+        trap: "Berhenti mengecek setelah 2 suku, selalu uji minimal <b>3 lompatan berturut-turut</b>."
       },
       banding: {
         pts: [
@@ -128,7 +128,7 @@
       cerita: {
         pts: [
           "<b>JKW:</b> Jarak = Kecepatan × Waktu. Saat <b>saling menyusul:</b> t = ΔJarak / (v₂ − v₁).",
-          "<b>Pekerja &amp; waktu:</b> selalu berbalik nilai — bedakan pertanyaan <i>'total pekerja'</i> vs <i>'tambahan pekerja'</i>!",
+          "<b>Pekerja &amp; waktu:</b> selalu berbalik nilai, bedakan pertanyaan <i>'total pekerja'</i> vs <i>'tambahan pekerja'</i>!",
           "<b>Umur:</b> <i>n tahun lagi</i> wajib menambahkan <b>+n ke SEMUA orang</b> yang dijumlahkan."
         ],
         trap: "Lupa mengurangi pekerja awal saat soal menanyakan <i>'tambahan pekerja'</i>."
@@ -136,7 +136,7 @@
       ctabel: {
         pts: [
           "<b>Persen kilat:</b> 10% (geser 1 koma) · 5% (½ dari 10%) · 1% (geser 2 koma).",
-          "<b>Persentase perubahan:</b> <code>(Baru − Lama) / Lama × 100%</code> — pembagi wajib <b>Lama</b>!",
+          "<b>Persentase perubahan:</b> <code>(Baru − Lama) / Lama × 100%</code>, pembagi wajib <b>Lama</b>!",
           "<b>Kecukupan data:</b> uji (1) saja → <b>lupakan (1)</b> lalu uji (2) saja → baru gabungkan."
         ],
         trap: "Membagi selisih dengan angka <i>Baru</i> saat menghitung persentase kenaikan/penurunan."
@@ -147,7 +147,7 @@
           "<b>Rotasi</b> mempertahankan arah putaran (jarum jam); <b>pencerminan</b> membalik kiri ↔ kanan.",
           "Kunci 1 titik/pojok patokan dulu untuk langsung mengeliminasi 2–3 opsi."
         ],
-        trap: "Mengira bangun yang dicerminkan adalah hasil rotasi — cek orientasi panah/sudut asimetris!"
+        trap: "Mengira bangun yang dicerminkan adalah hasil rotasi, cek orientasi panah/sudut asimetris!"
       },
       figserial: {
         pts: [
@@ -161,7 +161,7 @@
         pts: [
           "Uji <b>per baris (kiri→kanan)</b> dan <b>per kolom (atas→bawah)</b>.",
           "Cek 3 operasi klasik matriks 3×3: <b>penjumlahan elemen, irisan (AND), atau beda simetris (XOR)</b>.",
-          "Hitung jumlah sisi/garis/arsiran per kotak — sering kali total tiap baris sama!"
+          "Hitung jumlah sisi/garis/arsiran per kotak, sering kali total tiap baris sama!"
         ],
         trap: "Mengabaikan pola XOR (garis yang muncul di kotak 1 &amp; 2 justru <i>hilang</i> di kotak 3)."
       },
@@ -243,7 +243,7 @@
     /* ---- Upgrade desain blok 'Tujuan materi (Kepmen PANRB 674/2026)' + Stikman & Coretan KHUSUS PER BAB ---- */
     var TUJ_MAP = {
       nas: {
-        tag: "Cinta tanah air inklusif — utamakan kepentingan bangsa tanpa merendahkan siapa pun!",
+        tag: "Cinta tanah air inklusif, utamakan kepentingan bangsa tanpa merendahkan siapa pun!",
         svg: '<svg viewBox="0 0 116 96" width="106" height="88" fill="none">' +
           '<path d="M10 84 Q56 76 106 84" stroke="#E69725" stroke-width="2.6" stroke-linecap="round"/>' +
           '<circle cx="34" cy="36" r="8.5" fill="#E0F2FE" stroke="#102C52" stroke-width="2.2"/>' +
@@ -270,7 +270,7 @@
           '</svg>'
       },
       bela: {
-        tag: "Siap jaga kedaulatan NKRI — lewat profesi, hukum, dan ruang digital!",
+        tag: "Siap jaga kedaulatan NKRI, lewat profesi, hukum, dan ruang digital!",
         svg: '<svg viewBox="0 0 116 96" width="106" height="88" fill="none">' +
           '<path d="M10 84 Q58 80 106 84" stroke="#E69725" stroke-width="2.4" stroke-linecap="round"/>' +
           '<circle cx="34" cy="32" r="8.5" fill="#E0F2FE" stroke="#102C52" stroke-width="2.2"/>' +
@@ -317,7 +317,7 @@
           '</svg>'
       },
       bti: {
-        tag: "Berbeda suku, budaya, dan agama tetap satu — adil tanpa diskriminasi!",
+        tag: "Berbeda suku, budaya, dan agama tetap satu, adil tanpa diskriminasi!",
         svg: '<svg viewBox="0 0 116 96" width="106" height="88" fill="none">' +
           '<path d="M10 84 Q58 80 106 84" stroke="#E69725" stroke-width="2.4" stroke-linecap="round"/>' +
           '<circle cx="28" cy="36" r="7" fill="#FEE2E2" stroke="#102C52" stroke-width="2"/>' +
@@ -341,7 +341,7 @@
           '</svg>'
       },
       verbal: {
-        tag: "Tarik simpulan logis murni dari premis & kunci urutan analitis — tanpa asumsi!",
+        tag: "Tarik simpulan logis murni dari premis & kunci urutan analitis, tanpa asumsi!",
         svg: '<svg viewBox="0 0 116 96" width="106" height="88" fill="none">' +
           '<circle cx="44" cy="44" r="24" fill="#E0F2FE" fill-opacity=".65" stroke="#102C52" stroke-width="2.2"/>' +
           '<circle cx="72" cy="44" r="24" fill="#FEF3C7" fill-opacity=".65" stroke="#D97706" stroke-width="2.2"/>' +
@@ -351,7 +351,7 @@
           '</svg>'
       },
       numerik: {
-        tag: "Hitung cepat pakai pola deret, perbandingan, dan trik aljabar — hemat waktu!",
+        tag: "Hitung cepat pakai pola deret, perbandingan, dan trik aljabar, hemat waktu!",
         svg: '<svg viewBox="0 0 116 96" width="106" height="88" fill="none">' +
           '<rect x="12" y="14" width="92" height="68" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2" stroke-dasharray="4 3"/>' +
           '<text x="24" y="38" font-size="13" font-weight="800" fill="#102C52">a² − b²</text>' +

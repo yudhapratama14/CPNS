@@ -162,7 +162,7 @@
     '<ul style="margin:6px 0 10px 18px;font-family:Coret,cursive;font-size:16px;line-height:1.5">' +
     '<li><b>Rotasi vs Pencerminan:</b> 4 gambar cukup diputar di bidang datar, 1 gambar dicerminkan (terbalik kiri-kanan).</li>' +
     '<li><b>Jumlah sisi vs elemen:</b> mis. segi-n selalu berisi n titik, kecuali 1 gambar.</li>' +
-    '<li><b>Posisi relatif (kiri/kanan arah panah):</b> putar kepalamu searah panah — cek apakah titik ada di kiri atau kanan.</li>' +
+    '<li><b>Posisi relatif (kiri/kanan arah panah):</b> putar kepalamu searah panah, cek apakah titik ada di kiri atau kanan.</li>' +
     '<li><b>Rasio arsiran / pasangan bentuk:</b> 4 gambar punya luas hitam sama (mis. 2/4), 1 gambar berbeda (3/4).</li></ul>' +
     demo + '<div class="bk-tx" style="text-align:center;margin-top:8px">Contoh: 4 huruf F hasil rotasi, yang dilingkari merah hasil <b>PENCERMINAN (berbeda!)</b></div></div>';
   MATERI.figanalogi += "<h4>" + H + "</h4>" + body;

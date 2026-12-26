@@ -457,7 +457,7 @@
       if (!qEl.parentElement.querySelector(".skd-trap-note")) {
         var note = document.createElement("div");
         note.className = "skd-trap-note";
-        note.textContent = "🎯 Kata kunci jebakan di soal disorot merah — cek lagi konteks kata tersebut!";
+        note.textContent = "🎯 Kata kunci jebakan di soal disorot merah, cek lagi konteks kata tersebut!";
         qEl.insertAdjacentElement("afterend", note);
       }
       return true;

@@ -294,9 +294,9 @@
     } catch (e) {}
 
     if (isInApp) {
-      onMsg && onMsg("Dibuka dari IG/TikTok — kalau dialog PDF tidak muncul, salin link dan buka di Chrome/Safari ya.");
+      onMsg && onMsg("Dibuka dari IG/TikTok, kalau dialog PDF tidak muncul, salin link dan buka di Chrome/Safari ya.");
     } else {
-      onMsg && onMsg("Membuka dialog PDF — pilih 'Simpan sebagai PDF' ya.");
+      onMsg && onMsg("Membuka dialog PDF, pilih 'Simpan sebagai PDF' ya.");
     }
 
     var prevTitle = document.title;

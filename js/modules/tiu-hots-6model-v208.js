@@ -53,8 +53,8 @@
           '<h4>Model Baru SKD 2026: Pasangan Pembagian &amp; Perkalian Sama</h4>' +
           '<p>Di soal berhitung cepat 2026, sering muncul 5 pasang operasi besar (mis. <i>"Pasangan pembagian/perkalian yang menghasilkan jumlah sama adalah..."</i>). <b>Jangan pernah dihitung susun semua!</b></p>' +
           '<ul>' +
-          '<li><b>Langkah 1 — Lihat Angka Satuan:</b> Pada perkalian, cukup kalikan digit terakhir. Pada pembagian bulat <code>A ÷ B = C</code>, cari digit terakhir <code>C</code> agar <code>(satuan B) × (satuan C)</code> berakhiran <code>satuan A</code>. Opsi dengan satuan berbeda langsung gugur!</li>' +
-          '<li><b>Langkah 2 — Faktorisasi Cepat:</b> Jika ada 2 opsi yang satuannya sama-sama cocok, pecah angka besar ke faktor persekutuan (mis. 156 = 13×12 dan 182 = 13×14) lalu bandingkan sisa perkaliannya.</li>' +
+          '<li><b>Langkah 1, Lihat Angka Satuan:</b> Pada perkalian, cukup kalikan digit terakhir. Pada pembagian bulat <code>A ÷ B = C</code>, cari digit terakhir <code>C</code> agar <code>(satuan B) × (satuan C)</code> berakhiran <code>satuan A</code>. Opsi dengan satuan berbeda langsung gugur!</li>' +
+          '<li><b>Langkah 2, Faktorisasi Cepat:</b> Jika ada 2 opsi yang satuannya sama-sama cocok, pecah angka besar ke faktor persekutuan (mis. 156 = 13×12 dan 182 = 13×14) lalu bandingkan sisa perkaliannya.</li>' +
           '</ul>' +
           box("Coret-coretan 5 detik: cek satuan dulu, lalu faktorisasi", svgHitung);
       }

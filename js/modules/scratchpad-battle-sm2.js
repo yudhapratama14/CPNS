@@ -317,7 +317,7 @@
         '<div class="bat-head"><h3>' + (challenger ? '⚔️ Tantangan dari ' + escHtml(vsName) : '⚔️ Tantang Teman (1v1)') + '</h3><button type="button" class="pgx-btn" id="batX">Tutup</button></div>' +
         '<p class="bat-sub">' + (challenger
           ? 'Ada <b>15 soal TWK &amp; TIU</b> yang sama persis. Kerjain cepat &amp; teliti buat ngalahin skor <b>' + escHtml(vsName) + '</b>!'
-          : '<b>Mode Link (bukan duel live):</b> lu kerjain dulu 15 soal TWK &amp; TIU. Abis selesai, skor + waktu lu otomatis nempel di link buat dikirim ke teman — pas dia selesai langsung keluar <b>MENANG / KALAH</b>!') +
+          : '<b>Mode Link (bukan duel live):</b> lu kerjain dulu 15 soal TWK &amp; TIU. Abis selesai, skor + waktu lu otomatis nempel di link buat dikirim ke teman, pas dia selesai langsung keluar <b>MENANG / KALAH</b>!') +
         '</p>' +
         (hasTarget ? '<div class="bat-target"><span>Target <b>' + escHtml(vsName) + '</b></span><strong>' + targetSc + ' / 15 benar' + (hasTm ? ' · ' + targetTm + ' dtk' : '') + '</strong></div>' : '') +
         '<div class="bat-meta"><span>📝 15 soal acak (# ' + seed + ')</span><span>⏱ Timer jalan otomatis</span></div>' +
@@ -356,7 +356,7 @@
         var cls = draw ? "draw" : (win ? "win" : "lose");
         var headline = draw ? "🤝 SERI!" : (win ? "🏆 LU MENANG!" : "😅 LU KALAH");
         var note = draw
-          ? "Skor & waktu sama persis — seri sengit!"
+          ? "Skor & waktu sama persis, seri sengit!"
           : (score !== targetSc
               ? "Selisih " + Math.abs(score - targetSc) + " soal benar."
               : "Skor sama (" + score + "/15), selisih waktu " + Math.abs(secs - targetTm) + " dtk.");
@@ -365,7 +365,7 @@
           '<div class="bat-vs">' +
           '<div class="bat-vcol me"><small>Lu (' + escHtml(myName) + ')</small><strong>' + score + '/15</strong><span>' + secs + ' detik</span></div>' +
           '<div class="bat-vsep">VS</div>' +
-          '<div class="bat-vcol"><small>' + escHtml(vsName) + '</small><strong>' + targetSc + '/15</strong><span>' + (hasTm ? targetTm + ' detik' : '—') + '</span></div>' +
+          '<div class="bat-vcol"><small>' + escHtml(vsName) + '</small><strong>' + targetSc + '/15</strong><span>' + (hasTm ? targetTm + ' detik' : ', ') + '</span></div>' +
           '</div>';
       } else {
         verdictHtml =
@@ -393,7 +393,7 @@
       box.innerHTML =
         '<div class="bat-head"><h3>⚔️ Hasil 1v1 Battle</h3><button type="button" class="pgx-btn" id="batX">Tutup</button></div>' +
         verdictHtml +
-        '<p class="bat-sub" style="margin-top:10px">Kirim link ini ke teman lu — skor &amp; waktu lu sudah otomatis tersimpan di dalam link!</p>' +
+        '<p class="bat-sub" style="margin-top:10px">Kirim link ini ke teman lu, skor &amp; waktu lu sudah otomatis tersimpan di dalam link!</p>' +
         '<div class="pgx-acts bat-acts">' +
         '<button type="button" class="pgx-btn pri" id="batShare">📋 Salin Hasil &amp; Link Tantangan</button>' +
         '<button type="button" class="pgx-btn" id="batNew">🔁 Tantang Baru</button>' +

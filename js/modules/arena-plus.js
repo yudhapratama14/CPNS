@@ -49,7 +49,7 @@
   }
   function updateOnlineBar() {
     var bar = document.getElementById("skdOfflineBar");
-    if (!bar) { bar = document.createElement("div"); bar.id = "skdOfflineBar"; bar.textContent = "Mode offline aktif — tryout tetap bisa jalan & sync otomatis nanti"; document.body.appendChild(bar); }
+    if (!bar) { bar = document.createElement("div"); bar.id = "skdOfflineBar"; bar.textContent = "Mode offline aktif, tryout tetap bisa jalan & sync otomatis nanti"; document.body.appendChild(bar); }
     bar.hidden = navigator.onLine !== false;
     if (navigator.onLine) flushOffline();
   }
@@ -66,7 +66,7 @@
     var mins = parseInt(m[1], 10);
     if ((mins === 30 || mins === 10 || mins === 5) && !warned[mins]) {
       warned[mins] = true;
-      toast("⏰ Sisa waktu " + mins + " menit — tetap tenang & cek soal ragu-ragu ya!", 4500);
+      toast("⏰ Sisa waktu " + mins + " menit, tetap tenang & cek soal ragu-ragu ya!", 4500);
     }
   }, 5000);
 
@@ -259,7 +259,7 @@
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         toast("✓ File backup kode berhasil diunduh!");
       } catch (e) {
-        toast("Gagal mengunduh file — catat kode lu: " + kode);
+        toast("Gagal mengunduh file, catat kode lu: " + kode);
       }
     });
     host.appendChild(card);
@@ -391,7 +391,7 @@
         }
       });
       hint.textContent = mode === "today"
-        ? "Menampilkan Top 10 tercepat & tertinggi — yuk kejar Rank 1 hari ini!"
+        ? "Menampilkan Top 10 tercepat & tertinggi, yuk kejar Rank 1 hari ini!"
         : (mode === "week" ? "Menampilkan 25 besar pekan ini." : "Menampilkan seluruh peringkat All-Time.");
     };
     bar.addEventListener("click", function (e) {
@@ -428,7 +428,7 @@
     "Woy {N}, passing grade nggak bakal nungguin lu rebahan nih",
     "Baru segini doang, {N}? TKP skor 5 masih nungguin lu tuh!",
     "Saingan lu lagi ngulik TWK & TIU, lu malah mau kabur nih {N}?",
-    "Eits {N}, bentar lagi dong — 5 soal lagi biar makin pede lulus SKD!",
+    "Eits {N}, bentar lagi dong, 5 soal lagi biar makin pede lulus SKD!",
     "Gaji bulan depan nggak naik sendiri kalau lu tutup tab sekarang, {N} wkwk",
     "Scroll medsos bentar nanti jadi sejam lho, {N}. Mending 3 soal dulu!"
   ];
@@ -447,7 +447,7 @@
   ];
   var STUDY_CHEEERS = [
     "Gas tipis-tipis, {N}! 1 bab beres = selangkah lebih dekat ke NIP.",
-    "Fokus bentar yuk, {N} — bagian ini langganan keluar di SKD!",
+    "Fokus bentar yuk, {N}, bagian ini langganan keluar di SKD!",
     "Santai tapi serius ya {N}, jangan ketipu opsi jebakan!"
   ];
   var lastNudgeAt = 0, hiddenAt = 0, origTitle = document.title, okStreak = 0, titleTimer = null;
@@ -460,7 +460,7 @@
   }
   function startTitleBlink() {
     if (titleTimer) return;
-    var msgs = ["Balik belajar woy 👀 — Saku CPNS", "Saingan lu gaspol 🔥 — Saku CPNS"];
+    var msgs = ["Balik belajar woy 👀, Saku CPNS", "Saingan lu gaspol 🔥, Saku CPNS"];
     var k = 0;
     try { document.title = msgs[0]; } catch (e) {}
     titleTimer = setInterval(function () {
@@ -495,7 +495,7 @@
           } catch (e) {}
           toast("✓ Notif aktif! Coba pindah tab buat tes.", 3600);
         } else {
-          toast("Izin notif ditolak — judul tab & toast tetap jalan kok.", 3600);
+          toast("Izin notif ditolak, judul tab & toast tetap jalan kok.", 3600);
         }
       });
     });
@@ -524,7 +524,7 @@
     okEl.dataset.skdStrk = "1";
     okStreak++;
     if (okStreak > 0 && okStreak % 3 === 0) {
-      toast("🔥 Mantap " + userNick() + "! " + okStreak + " benar beruntun — gas terus!", 3400);
+      toast("🔥 Mantap " + userNick() + "! " + okStreak + " benar beruntun, gas terus!", 3400);
     }
     var badEl = document.querySelector("#lesson .qfb.bad");
     if (badEl && !badEl.dataset.skdStrk) {

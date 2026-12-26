@@ -154,7 +154,7 @@
       .replace(/&/g, " dan ")
       .replace(/[•·|▪▸►✓✕★☆🔒⚡🎯📝🔊⏹🖨]/g, ", ")
       .replace(/→|⇒|➔/g, ", menjadi ")
-      .replace(/–|—/g, ", ")
+      .replace(/–|, /g, ", ")
       .replace(/%/g, " persen")
       .replace(/\s*,\s*,+/g, ", ")
       .replace(/\s+/g, " ")
@@ -195,7 +195,7 @@
 
   function extractCleanLessonText(area) {
     if (!area) return "";
-    // Ambil HANYA teks materi yang terlihat & berurutan (judul, paragraf, poin) — buang tombol, SVG, toolbar, & simulasi!
+    // Ambil HANYA teks materi yang terlihat & berurutan (judul, paragraf, poin), buang tombol, SVG, toolbar, & simulasi!
     var skipSel = "button, svg, script, style, select, input, textarea, .skd-tb, .skd-toc, .sim, .sx-w, .hs-dots, .ks-bar, .ks-era, .tuj-art, .tuj-pill, [hidden], [aria-hidden='true']";
     var clone = area.cloneNode(true);
     clone.querySelectorAll(skipSel).forEach(function (n) { n.remove(); });
@@ -371,7 +371,7 @@
       subClone.querySelectorAll(".subn").forEach(function (n) { n.remove(); });
       var subTitle = (subClone.textContent || "").replace(/\s+/g, " ").trim();
       if (subTitle && title && title.toLowerCase().indexOf(subTitle.toLowerCase()) === -1) {
-        title = title + " — " + subTitle;
+        title = title + ", " + subTitle;
       }
     }
 
@@ -502,7 +502,7 @@
     }
     mb.querySelector(".smb-t").textContent = title;
 
-    // Toolbar Premium (#15, #16, #23, #25, #28, #29) — grup rapi + ikon SVG seragam + indikator aktif
+    // Toolbar Premium (#15, #16, #23, #25, #28, #29), grup rapi + ikon SVG seragam + indikator aktif
     var tb = lesson.querySelector(".skd-ltool");
     if (!tb) {
       tb = document.createElement("div");

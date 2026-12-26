@@ -146,7 +146,7 @@
         '<button type="button" class="skd-lab-b" id="skdVqMic">🎤 Jawab Suara (A–E)</button>' +
         '<button type="button" class="skd-lab-b" id="skdVqNext">Soal Berikutnya →</button>' +
         "</div>" +
-        '<div id="skdVqSt" style="font-size:12px;text-align:center;color:#64748B">Ucapkan huruf "A", "B", "C", "D", atau "E" — atau ketuk opsinya langsung.</div>'
+        '<div id="skdVqSt" style="font-size:12px;text-align:center;color:#64748B">Ucapkan huruf "A", "B", "C", "D", atau "E", atau ketuk opsinya langsung.</div>'
       );
       ov._onClose = function () {
         try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
@@ -180,7 +180,7 @@
         };
         ov.querySelector("#skdVqMic").onclick = function () {
           var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SR) { ov.querySelector("#skdVqSt").textContent = "Browser ini belum mendukung Speech Recognition — pakai tombol A–E di atas ya!"; return; }
+          if (!SR) { ov.querySelector("#skdVqSt").textContent = "Browser ini belum mendukung Speech Recognition, pakai tombol A–E di atas ya!"; return; }
           try {
             if (vqRec) vqRec.stop();
             vqRec = new SR();
@@ -273,7 +273,7 @@
         card.querySelector('[data-flip="h"]').classList.toggle("is-on", fx < 0);
         card.querySelector('[data-flip="v"]').classList.toggle("is-on", fy < 0);
         var flipped = (fx * fy) < 0;
-        card.querySelector("#skdFigTx").innerHTML = "Posisi: <b>Rotasi " + ang + "°</b> · " + (flipped ? "<b>HASIL PENCERMINAN (berbeda!)</b> — tidak bisa didapat hanya dengan memutar!" : "<b>Hasil Rotasi Murni</b> (identik jika diputar).");
+        card.querySelector("#skdFigTx").innerHTML = "Posisi: <b>Rotasi " + ang + "°</b> · " + (flipped ? "<b>HASIL PENCERMINAN (berbeda!)</b>: tidak bisa didapat hanya dengan memutar!" : "<b>Hasil Rotasi Murni</b> (identik jika diputar).");
       }
       card.addEventListener("click", function (e) {
         var b = e.target.closest(".skd-lab-b");
@@ -557,7 +557,7 @@
       }
       var link = location.origin + location.pathname + "#pd=" + kode;
       var ov = makeModal("skdQrOv", "📱 Transfer Cepat HP ↔ Laptop",
-        '<p style="font-size:13px;line-height:1.5;margin:0 0 8px">Buka link di bawah di perangkat tujuan (HP/Laptop) — kolom kode akan otomatis terisi tanpa ketik manual. <b>Jaga pribadi, jangan bagikan ke orang lain!</b></p>' +
+        '<p style="font-size:13px;line-height:1.5;margin:0 0 8px">Buka link di bawah di perangkat tujuan (HP/Laptop), kolom kode akan otomatis terisi tanpa ketik manual. <b>Jaga pribadi, jangan bagikan ke orang lain!</b></p>' +
         buildVisualCodeSvg(link) +
         '<div style="text-align:center;font-weight:800;letter-spacing:.14em;font-size:18px;margin:6px 0">' + esc(kode.slice(0, 4) + " " + kode.slice(4)) + "</div>" +
         '<div class="skd-lab-ctrl"><button type="button" class="skd-lab-b is-on" id="skdQrCopy">📋 Salin Link Transfer Pribadi</button></div>'
@@ -667,10 +667,10 @@
       var saved = {};
       try { saved = JSON.parse(lget("skd-nip-letter") || "{}") || {}; } catch (e) {}
       if (celebrate && saved.text) {
-        makeModal("skdLetOv", "🎉 Surat dari Diri Lu Sendiri — Selamat Tembus 400+!",
+        makeModal("skdLetOv", "🎉 Surat dari Diri Lu Sendiri, Selamat Tembus 400+!",
           '<div class="skd-buku-card" style="margin:0"><div class="bk-hd"><b>Untuk Pejuang NIP (' + esc(saved.instansi || "ASN 2026") + ')</b></div>' +
           '<div class="bk-tx" style="white-space:pre-wrap">' + esc(saved.text) + "</div></div>" +
-          '<p style="font-size:12.5px;text-align:center;margin:10px 0 0;color:#0F766E;font-weight:700">Ditulis pada ' + esc(saved.at || "awal perjuangan") + " — terus jaga konsistensimu sampai hari-H!</p>"
+          '<p style="font-size:12.5px;text-align:center;margin:10px 0 0;color:#0F766E;font-weight:700">Ditulis pada ' + esc(saved.at || "awal perjuangan") + ", terus jaga konsistensimu sampai hari-H!</p>"
         );
         return;
       }

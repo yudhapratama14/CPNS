@@ -46,7 +46,7 @@
       '</svg>';
     add("pel", "Kompas Skor 5 vs 4 Pelayanan Publik (Kepmen 674/2026)",
       tkpCard("Pelayanan Publik = Solutif dan Inklusif",
-        "Acuan 674/2026 menilai <b>keramahan, ketepatan, kecepatan, dan empati</b> kepada semua warga — terutama kelompok rentan (lansia, disabilitas, ibu hamil) tanpa melanggar SOP.",
+        "Acuan 674/2026 menilai <b>keramahan, ketepatan, kecepatan, dan empati</b> kepada semua warga, terutama kelompok rentan (lansia, disabilitas, ibu hamil) tanpa melanggar SOP.",
         "Langsung menenangkan/membantu warga, memberi solusi konkret sesuai aturan, sekaligus memprioritaskan kelompok rentan atau membantu mengarahkan sampai tuntas.",
         "Sopan dan menyuruh warga menunggu/mengurus ke loket lain tanpa ikut membantu mengarahkan atau memberi kepastian waktu.",
         "Menolak mentah-mentah karena jam istirahat, melayani kenalannya dulu, atau menyalahkan warga yang belum paham prosedur.",
@@ -64,7 +64,7 @@
       '</svg>';
     add("jej", "Kompas Skor 5 vs 4 Jejaring Kerja (Kepmen 674/2026)",
       tkpCard("Jejaring Kerja = Kolaborasi Aktif Lintas Tim",
-        "Bukan sekadar akrab, melainkan <b>aktif membuka komunikasi, berbagi informasi, dan menyatukan kekuatan</b> lintas bidang/instansi demi target organisasi.",
+        "Bukan cuma akrab, melainkan <b>aktif membuka komunikasi, berbagi informasi, dan menyatukan kekuatan</b> lintas bidang/instansi demi target organisasi.",
         "Proaktif mengajak koordinasi, membuka ruang diskusi setara, berbagi data relevan, dan menjaga hubungan profesional jangka panjang.",
         "Mau bekerja sama hanya jika diminta atasan atau sebatas menyelesaikan bagian sendiri tanpa menyelaraskan dengan tim lain.",
         "Bekerja sendiri agar cepat selesai, pelit informasi, atau mengotak-ngotakkan tim berdasarkan kedekatan pribadi.",
@@ -82,7 +82,7 @@
       '</svg>';
     add("sos", "Kompas Skor 5 vs 4 Sosial Budaya (Kepmen 674/2026)",
       tkpCard("Sosial Budaya = Adaptif di Tengah Keberagaman",
-        "ASN siap ditempatkan di seluruh Indonesia — mampu <b>menghargai adat/agama/bahasa setempat</b> sambil tetap menjaga netralitas dan efektivitas kerja.",
+        "ASN siap ditempatkan di seluruh Indonesia, mampu <b>menghargai adat/agama/bahasa setempat</b> sambil tetap menjaga netralitas dan efektivitas kerja.",
         "Mempelajari budaya setempat secara aktif, menyesuaikan cara komunikasi, menghormati tradisi tanpa mengorbankan aturan layanan publik.",
         "Menghormati perbedaan secara pasif (tidak mengganggu) namun menjaga jarak dan enggan berbaur dengan warga atau rekan berbeda latar belakang.",
         "Memaksakan kebiasaan daerah asal, meremehkan adat lokal, atau meminta mutasi karena tidak cocok dengan lingkungan baru.",

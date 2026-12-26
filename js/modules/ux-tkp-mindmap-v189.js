@@ -129,7 +129,7 @@
           c1.querySelectorAll("[data-et]").forEach(function (x) { x.classList.remove("is-ok", "is-bad"); });
           b.classList.add(sc === 5 ? "is-ok" : "is-bad");
           c1.querySelector("#skdEtFb").innerHTML = sc === 5
-            ? '<b style="color:#065F46">★ Skor 5 (Akuntabel &amp; Loyal pada Aturan)!</b> Loyalitas ASN adalah pada Pancasila, UUD, &amp; aturan — bukan perintah yang melanggar SOP.'
+            ? '<b style="color:#065F46">★ Skor 5 (Akuntabel &amp; Loyal pada Aturan)!</b> Loyalitas ASN adalah pada Pancasila, UUD, &amp; aturan, bukan perintah yang melanggar SOP.'
             : (sc === 3 ? '<b style="color:#B45309">▲ Skor 3 (Menghindar)!</b> Melempar masalah ke rekan tidak menyelesaikan pelanggaran prosedur.' : '<b style="color:#DC2626">✕ Skor 1 (Pelanggaran Integritas)!</b> Memenuhi permintaan nepotisme melanggar UU ASN &amp; berisiko pidana.');
         });
       }
@@ -178,7 +178,7 @@
           '<b>Dari:</b> <span class="skd-ph-flag" data-pf="1">admin-bkn-resmi99@gmail.com</span><br>' +
           '"Selamat! Anda lolos verifikasi tunjangan ASN. <span class="skd-ph-flag" data-pf="2">WAJIB klik dalam 10 menit atau NIP dibekukan!</span> Unduh formulir di <span class="skd-ph-flag" data-pf="3">SK_Tunjangan_2026.apk</span> sekarang!"' +
         '</div>' +
-        '<div class="skd-ix-box" id="skdPhFb" style="text-align:center">Red flag ditemukan: <b>0/3</b> — klik teks mencurigakan di kotak atas!</div>';
+        '<div class="skd-ix-box" id="skdPhFb" style="text-align:center">Red flag ditemukan: <b>0/3</b>: klik teks mencurigakan di kotak atas!</div>';
       mat.appendChild(c);
       c.addEventListener("click", function (e) {
         var f = e.target.closest("[data-pf]");

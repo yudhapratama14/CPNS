@@ -63,7 +63,7 @@
       nkriSvg,
       [
         "<b>6 Urusan Absolut Pusat (UU 23/2014):</b> Politik Luar Negeri, Pertahanan, Keamanan, Yustisi, Moneter &amp; Fiskal Nasional, serta Agama.",
-        "<b>Prinsip Negara Kesatuan:</b> Pasal 1 ayat (1) UUD NRI 1945 — daerah otonom tetap tunduk pada kebijakan nasional.",
+        "<b>Prinsip Negara Kesatuan:</b> Pasal 1 ayat (1) UUD NRI 1945, daerah otonom tetap tunduk pada kebijakan nasional.",
         "<b>ZEE 200 mil laut:</b> hak berdaulat pemanfaatan sumber daya, bukan kedaulatan penuh seperti laut teritorial 12 mil."
       ],
       "Soal sering menukar Desentralisasi (ke daerah otonom) dengan Dekonsentrasi (ke gubernur sebagai wakil pusat). Cek kata kuncinya!"
@@ -93,7 +93,7 @@
       [
         "<b>Pasal 18B ayat (2):</b> mengakui &amp; menghormati kesatuan masyarakat hukum adat beserta hak tradisionalnya (selaras prinsip NKRI).",
         "<b>Pasal 28I ayat (3):</b> identitas budaya &amp; hak masyarakat tradisional dihormati selaras perkembangan zaman.",
-        "<b>Pasal 29 ayat (2):</b> kemerdekaan beribadah sesuai agama/kepercayaan — tidak boleh dibatalkan voting lokal bila izin sah lengkap."
+        "<b>Pasal 29 ayat (2):</b> kemerdekaan beribadah sesuai agama/kepercayaan, tidak boleh dibatalkan voting lokal bila izin sah lengkap."
       ],
       "Mayoritas ≠ boleh memaksa minoritas. Jika ada opsi 'demi ketenangan warga mayoritas', hampir pasti itu jebakan!"
     ));
@@ -116,9 +116,9 @@
       [
         "<b>Naik/turun naik-turun:</b> curigai pola <b>loncat 1 atau loncat 2</b> (pisah suku ganjil &amp; genap).",
         "<b>Naik cepat lalu tajam:</b> cek perkalian, kuadrat (`n² ± k`), atau kubik (`n³ ± k`).",
-        "<b>Selisih pertama belum rapi:</b> tulis baris selisih ke-2 (deret bertingkat) — langsung ketahuan polanya."
+        "<b>Selisih pertama belum rapi:</b> tulis baris selisih ke-2 (deret bertingkat), langsung ketahuan polanya."
       ],
-      "Jangan terpaku satu aturan dari depan saja — selalu uji sampai minimal 3 lompatan berturut-turut!"
+      "Jangan terpaku satu aturan dari depan saja, selalu uji sampai minimal 3 lompatan berturut-turut!"
     ));
 
     /* ---- 4. TIU: CTABEL (Trik Estimasi Tabel & Kecukupan Data) ---- */
@@ -141,7 +141,7 @@
       ctSvg,
       [
         "<b>Estimasi dulu sebelum hitung persis:</b> bulatkan 2 angka signifikan untuk langsung membuang 2–3 opsi yang jauh.",
-        "<b>Hati-hati % perubahan:</b> rumus wajib <code>(Baru − Lama) / Lama × 100%</code> — pembaginya selalu nilai <b>Lama</b>!",
+        "<b>Hati-hati % perubahan:</b> rumus wajib <code>(Baru − Lama) / Lama × 100%</code>, pembaginya selalu nilai <b>Lama</b>!",
         "<b>Soal x² = 16:</b> hati-hati, nilainya bisa <b>+4 atau −4</b> (tidak tunggal) kecuali soal menyebut x bilangan positif."
       ],
       "Pada soal kecukupan data, kesalahan #1 adalah masih membawa ingatan pernyataan (1) saat menguji pernyataan (2)!"
@@ -166,7 +166,7 @@
       "Cara Mengunci Simpulan Tanpa Lompatan Logika",
       indSvg,
       [
-        "<b>Jembatan kalimat analogi:</b> jangan hanya cocokkan topik — uji arahnya (<i>alat → fungsi</i> beda dengan <i>fungsi → alat</i>).",
+        "<b>Jembatan kalimat analogi:</b> jangan hanya cocokkan topik, uji arahnya (<i>alat → fungsi</i> beda dengan <i>fungsi → alat</i>).",
         "<b>Waspadai kata mutlak:</b> jika premis berkata <i>'sebagian'</i> atau <i>'umumnya'</i>, opsi yang berisi <i>'semua/pasti/selalu'</i> hampir selalu gugur.",
         "<b>Simpulan terkuat:</b> selalu paling dekat dengan data premis, tanpa menambah asumsi baru."
       ],
@@ -200,11 +200,11 @@
       "Kunci Cepat Penalaran Analitis",
       anSvg,
       [
-        "<b>Meja bundar 6 kursi:</b> begitu 2 pasang berhadapan diketahui, <b>pasang ke-3 otomatis berhadapan</b> — tidak perlu tebak-tebak!",
+        "<b>Meja bundar 6 kursi:</b> begitu 2 pasang berhadapan diketahui, <b>pasang ke-3 otomatis berhadapan</b>: tidak perlu tebak-tebak!",
         "<b>Urutan baris/lantai:</b> selalu gambar slot kosong <code>[1][2][3][4][5][6]</code> lalu tulis syarat yang paling mengunci (mis. tepat di ujung / berjarak tepat 2).",
         "<b>Cek cerminan:</b> jika tidak ada syarat searah/berlawanan jarum jam, urutan berputar tetap sama selama jarak &amp; pasangan berhadapan identik."
       ],
-      "Jangan menebak langsung di kepala — coretan 10 detik di kertas/tombol Coret-coret jauh lebih cepat dan anti-ketuker!"
+      "Jangan menebak langsung di kepala, coretan 10 detik di kertas/tombol Coret-coret jauh lebih cepat dan anti-ketuker!"
     ));
 
     /* ---- 8. BONUS #29: Core Values BerAKHLAK + Stikman 7 Nilai Inti ASN (prof) ---- */
@@ -255,7 +255,7 @@
       "Literasi Keamanan Digital ASN (Kepmen PANRB 674/2026)",
       pdpSvg,
       [
-        "<b>Anti-Phishing:</b> jangan pernah klik tautan OTP/NIP atau file `.apk` asing — selalu konfirmasi lewat kanal resmi instansi.",
+        "<b>Anti-Phishing:</b> jangan pernah klik tautan OTP/NIP atau file `.apk` asing, selalu konfirmasi lewat kanal resmi instansi.",
         "<b>Privasi UU PDP 27/2022:</b> dilarang mengunggah dokumen rahasia/NIK warga ke AI publik atau membagikannya ke grup chat bebas.",
         "<b>Akses Cloud:</b> aktifkan verifikasi 2 langkah (2FA) dan lapor tim TI segera bila ada email mencurigakan."
       ],

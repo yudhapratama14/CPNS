@@ -86,7 +86,7 @@
       }
     }
 
-    // Pola 2: Kalimat gabungan "A memutuskan tanpa..., B tidak menyentuh..., D menganggap..., E menunda..."
+    // Pola 2: Kalimat gabungan "A memutuskan tanpa... B tidak menyentuh... D menganggap... E menunda..."
     var multiRe = /(?:^|[,;.\s])([A-E])(?:\s+dan\s+([A-E]))?\s+((?:memutuskan|tidak|menganggap|menunda|membatasi|memisahkan|mengabaikan|menghapus|sekadar|mengutamakan|melewati|mengarah|keliru|salah|berlebihan|membebani|mengorbankan|belum|berpotensi|hanya|soal|untuk|mengenang|menolong|justru|tetap|tanpa|kurang|melanggar|memaksakan)[^,;.]{6,110})/g;
     var m;
     while ((m = multiRe.exec(plain)) !== null) {
@@ -169,9 +169,9 @@
       if (/^cukup informasi \([12]\)/i.test(opt)) return "Pernyataan tunggal ini saja masih menyisakan lebih dari satu kemungkinan nilai, sehingga belum cukup menjawab pasti (jawaban tepat: " + ans + ").";
       if (!isNaN(numOpt) && !isNaN(numAns) && numOpt !== numAns) {
         var diff = Math.abs(numOpt - numAns);
-        if (sd === "deret") return "Pengecoh pola deret (" + opt + ", selisih " + (numOpt > numAns ? "+" : "−") + diff + " dari suku yang benar " + ans + ") — biasanya muncul jika salah membaca beda/rasio tingkat kedua.";
+        if (sd === "deret") return "Pengecoh pola deret (" + opt + ", selisih " + (numOpt > numAns ? "+" : "−") + diff + " dari suku yang benar " + ans + "), biasanya muncul jika salah membaca beda/rasio tingkat kedua.";
         if (Math.abs(numOpt + numAns) < 0.001) return "Jebakan tanda positif/negatif: besarnya angka mirip tetapi tandanya terbalik (seharusnya " + ans + ").";
-        if (diff <= 2) return "Jebakan selisih tipis (" + opt + " vs " + ans + ") — sering terjadi bila meleset ±1 langkah urutan atau lupa menambahkan suku acuan awal.";
+        if (diff <= 2) return "Jebakan selisih tipis (" + opt + " vs " + ans + "), sering terjadi bila meleset ±1 langkah urutan atau lupa menambahkan suku acuan awal.";
         return "Hasil " + opt + " meleset dari perhitungan operasi/proporsi yang tepat (" + ans + "), biasanya akibat salah urutan operasi (×/÷) atau belum menyamakan satuan.";
       }
     }
@@ -217,13 +217,13 @@
       return "Bertentangan dengan prinsip Bhinneka Tunggal Ika & nasionalisme inklusif karena menyeragamkan perbedaan atau bersifat diskriminatif/primordial.";
     }
     if (/\b(sama rata|dibagi rata)\b/.test(tl)) {
-      return "Jebakan konsep keadilan: adil menurut Pancasila (Sila ke-5) berarti proporsional sesuai hak & kebutuhan, bukan sekadar bagi rata.";
+      return "Jebakan konsep keadilan: adil menurut Pancasila (Sila ke-5) berarti proporsional sesuai hak & kebutuhan, bukan cuma bagi rata.";
     }
     if (/\b(viral|media sosial|menyebarkan identitas|menghakimi|main hakim|membongkar paksa|emosi|membalas)\b/.test(tl)) {
       return "Tindakan reaktif di luar prosedur hukum/negara hukum (Pasal 1 ayat 3 UUD 1945) yang justru memicu kegaduhan baru.";
     }
     if (/\b(mengikuti perintah|menuruti atasan|demi loyalitas|karena wewenang pimpinan|kompromi sebagian)\b/.test(tl)) {
-      return "Jebakan kepatuhan buta: loyalitas ASN adalah pada Pancasila, UUD 1945, dan aturan hukum — bukan menuruti arahan yang menyalahi aturan.";
+      return "Jebakan kepatuhan buta: loyalitas ASN adalah pada Pancasila, UUD 1945, dan aturan hukum, bukan menuruti arahan yang menyalahi aturan.";
     }
     if (sd === "uud" || /pasal|mahkamah|dpr|mpr|presiden|bpk|perppu|uu\b/.test(ql)) {
       return "Tidak tepat secara konstitusional: objek kewenangan lembaga negara atau rujukan pasal UUD 1945 pada opsi ini tidak sesuai dengan kasus yang ditanyakan.";

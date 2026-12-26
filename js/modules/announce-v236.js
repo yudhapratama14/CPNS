@@ -59,10 +59,10 @@
         '<h3 class="skd-ann-h" id="skdAnnTitle">Saku CPNS di-upgrade pakai metode belajar terbaik dunia!</h3>' +
         '<p class="skd-ann-sub">Biar belajar SKD lu makin cepat nempel dan nggak gampang lupa, seluruh materi, latihan, &amp; tryout sekarang dirancang mengikuti prinsip jurnal riset belajar terbaik:</p>' +
         '<ul class="skd-ann-list">' +
-          '<li><span class="skd-ann-ic">⚡</span><div><b>Pre-Test 15 Detik &amp; Filter 3 Tahap</b> — uji insting sebelum baca (<i>Pre-Testing Effect</i>) + pilih mode <i>Inti 3 Menit</i> atau <i>Trik &amp; Jebakan</i> biar otak nggak overload.</div></li>' +
-          '<li><span class="skd-ann-ic">🧠</span><div><b>Cek Fokus Tengah Bab &amp; Uji Feynman</b> — 1 soal kilat di tengah bacaan (anti-melamun) + rangkuman 1 kalimat versi lu sendiri di akhir bab.</div></li>' +
-          '<li><span class="skd-ann-ic">🎯</span><div><b>Kenapa Opsi Lain Salah + SM-2 Buku Salah</b> — bedah jebakan di semua latihan &amp; tryout, langsung nyambung ke Radar Peta Kelemahan Progres Saya.</div></li>' +
-          '<li><span class="skd-ann-ic">📐</span><div><b>Pecahan Bertingkat, Bank Soal HOTS 2026/2027, &amp; Doa Belajar</b> — ratusan soal penalaran terbaru (TWK, TIU, Figural, Cerita Tabel) + doa 6 agama sebelum mulai belajar.</div></li>' +
+          '<li><span class="skd-ann-ic">⚡</span><div><b>Pre-Test 15 Detik &amp; Filter 3 Tahap</b>: uji insting sebelum baca (<i>Pre-Testing Effect</i>) + pilih mode <i>Inti 3 Menit</i> atau <i>Trik &amp; Jebakan</i> biar otak nggak overload.</div></li>' +
+          '<li><span class="skd-ann-ic">🧠</span><div><b>Cek Fokus Tengah Bab &amp; Uji Feynman</b>: 1 soal kilat di tengah bacaan (anti-melamun) + rangkuman 1 kalimat versi lu sendiri di akhir bab.</div></li>' +
+          '<li><span class="skd-ann-ic">🎯</span><div><b>Kenapa Opsi Lain Salah + SM-2 Buku Salah</b>: bedah jebakan di semua latihan &amp; tryout, langsung nyambung ke Radar Peta Kelemahan Progres Saya.</div></li>' +
+          '<li><span class="skd-ann-ic">📐</span><div><b>Pecahan Bertingkat, Bank Soal HOTS 2026/2027, &amp; Doa Belajar</b>: ratusan soal penalaran terbaru (TWK, TIU, Figural, Cerita Tabel) + doa 6 agama sebelum mulai belajar.</div></li>' +
         '</ul>' +
         '<button type="button" class="skd-ann-go" id="skdAnnGo">Mantap, Gas Belajar →</button>' +
       '</div>';

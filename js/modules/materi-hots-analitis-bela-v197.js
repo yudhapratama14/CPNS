@@ -44,7 +44,7 @@
               '<rect x="278" y="38" width="82" height="48" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="4 3"/><text x="319" y="54" text-anchor="middle" font-size="11" fill="#64748B">KAMIS</text><text x="319" y="74" text-anchor="middle" font-size="12.5" fill="#475569">EP / B</text>' +
               '<rect x="366" y="38" width="80" height="48" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-dasharray="4 3"/><text x="406" y="54" text-anchor="middle" font-size="11" fill="#64748B">JUMAT</text><text x="406" y="74" text-anchor="middle" font-size="12.5" fill="#475569">C / EP</text>' +
               '<text x="230" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#DC2626">Kenapa Senin PASTI AD? B dilarang Senin · EP tdk boleh nempel Selasa · C harus setelah AD!</text>' +
-              '<text x="230" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">Trik: Jangan buang waktu nyusun semua hari — langsung eliminasi 1 slot terkunci!</text>' +
+              '<text x="230" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">Trik: Jangan buang waktu nyusun semua hari, langsung eliminasi 1 slot terkunci!</text>' +
             '</svg></div>' +
           '</div>';
       }
@@ -54,7 +54,7 @@
           '<h4>3 Pola Soal HOTS Bela Negara SKD 2026 (Anti-Jebakan!)</h4>' +
           '<ul>' +
             '<li><b>1. Cinta Tanah Air = Solusi Nyata &amp; Berkelanjutan:</b> Saat muncul kasus lingkungan/lahan/sosial, pilih tindakan yang <b>menyelesaikan akar masalah &amp; memberdayakan warga</b> (mis. mendampingi olah lahan tanpa bakar). Hindari jebakan: nekat bertindak sendiri tanpa keselamatan, sekadar unggah tagar di medsos, hanya melaporkan sanksi tanpa solusi, atau bersikap pasif.</li>' +
-            '<li><b>2. Kaitan Bela Negara &amp; Pasal 28D ayat (3) UUD 1945:</b> Pasal 28D(3) menjamin <i>"Setiap warga negara berhak memperoleh kesempatan yang sama dalam pemerintahan"</i> (termasuk hak pilih/daftar pemilih). Jika sebagai ASN lu menemukan warga belum terdata padahal bukan wewenang langsung lu, sikap tepat adalah <b>melaporkan temuan ke petugas berwenang beserta data valid warga terdampak</b> — JANGAN mengubah data sendiri (melanggar wewenang!) dan JANGAN abai/cuek!</li>' +
+            '<li><b>2. Kaitan Bela Negara &amp; Pasal 28D ayat (3) UUD 1945:</b> Pasal 28D(3) menjamin <i>"Setiap warga negara berhak memperoleh kesempatan yang sama dalam pemerintahan"</i> (termasuk hak pilih/daftar pemilih). Jika sebagai ASN lu menemukan warga belum terdata padahal bukan wewenang langsung lu, sikap tepat adalah <b>melaporkan temuan ke petugas berwenang beserta data valid warga terdampak</b>: JANGAN mengubah data sendiri (melanggar wewenang!) dan JANGAN abai/cuek!</li>' +
             '<li><b>3. Indikator Konkret "Kemampuan Awal Bela Negara" (Sering Format Pilihan 1–5):</b> Mencakup kesiapan <b>fisik, psikis, dan keterampilan dasar</b>: (a) pelatihan kesiapsiagaan bencana, (b) menjaga kebugaran jasmani teratur, (c) keterampilan dasar P3K. <i>Jebakan:</i> menghafal semua bunyi pasal atau menuntut kenaikan anggaran BUKAN indikator kemampuan awal bela negara.</li>' +
           '</ul>';
       }

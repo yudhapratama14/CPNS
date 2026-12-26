@@ -288,7 +288,7 @@
             fb.hidden = false;
             fb.innerHTML = (ok
               ? '<b>✓ Insting lu tajam!</b> Jawaban tepat (' + L[item.a] + '). Baca materi di bawah biar konsepnya makin ngunci.'
-              : '<b>💡 Belum tepat (kunci ' + L[item.a] + ').</b> Justru bagus — otak lu sekarang jauh lebih peka menangkap polanya saat baca materi di bawah!') +
+              : '<b>💡 Belum tepat (kunci ' + L[item.a] + ').</b> Justru bagus, otak lu sekarang jauh lebih peka menangkap polanya saat baca materi di bawah!') +
               (item.e ? '<div style="margin-top:6px;opacity:.92">' + item.e + '</div>' : '');
             if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 40);
           });
@@ -341,7 +341,7 @@
           var fb = mid.querySelector(".skd-pre-fb");
           fb.hidden = false;
           fb.innerHTML = (ok
-            ? '<b>✓ Fokus terjaga!</b> Pemahaman lu on-track — lanjut baca sisanya.'
+            ? '<b>✓ Fokus terjaga!</b> Pemahaman lu sudah pas, lanjut baca sisanya.'
             : '<b>⚡ Bagus dicek sekarang!</b> Kunci: ' + L2[midItem.a] + '. ' + (midItem.e || ''));
         });
       });
@@ -358,7 +358,7 @@
       var feyn = document.createElement("div");
       feyn.className = "skd-feyn";
       feyn.innerHTML =
-        '<h4 class="skd-feyn-h">✍️ Uji Feynman (Teknik Retensi #1 — 30 Detik)</h4>' +
+        '<h4 class="skd-feyn-h">✍️ Uji Feynman (Teknik Retensi #1, 30 Detik)</h4>' +
         '<p class="skd-feyn-sub">Tulis inti bab ini dalam <b>1–2 kalimat versi bahasa lu sendiri</b> seolah lagi ngajarin teman. Kalau lu bisa jelasin sederhana, berarti udah 100% nempel!</p>' +
         '<textarea class="skd-feyn-ta" maxlength="400" placeholder="Contoh: Inti bab ini adalah... Jebakan paling sering adalah..."></textarea>' +
         '<div class="skd-feyn-row"><span class="skd-feyn-st">' + (savedF ? '✓ Catatan Feynman tersimpan di HP ini' : 'Otomatis tersimpan saat lu mengetik') + '</span></div>';

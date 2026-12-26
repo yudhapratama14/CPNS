@@ -456,7 +456,7 @@
             "Menghapus email tersebut tanpa memberi tahu pegawai lain di kantor"
           ],
           3,
-          "Kunci D (skor 5). Phishing tidak cukup hanya dihapus diam-diam — verifikasi lewat kanal resmi dan lapor tim TI agar pegawai lain terlindungi."
+          "Kunci D (skor 5). Phishing tidak cukup hanya dihapus diam-diam, verifikasi lewat kanal resmi dan lapor tim TI agar pegawai lain terlindungi."
         ),
         mkQ(
           "Kantor baru menerapkan aplikasi arsip cloud menggantikan tumpukan map fisik. Rekan senior tampak kewalahan dan tetap ingin mencetak semua berkas. Sikap terbaik Anda adalah...",

@@ -14,7 +14,7 @@
     if (typeof MATERI !== "undefined" && typeof MATERI.cerita === "string" && MATERI.cerita.indexOf("5 Trik Kilat Analisis Tabel") < 0) {
       MATERI.cerita +=
         '<h4>5 Trik Kilat Analisis Tabel TIU SKD 2026 (≤ 20 Detik/Soal)</h4>' +
-        '<p>Di SKD 2026, soal cerita numerik makin sering berbentuk <b>tabel 4–5 baris</b>. Jangan pernah hitung manual satu per satu dari nol — pakai 5 jalan pintas ini:</p>' +
+        '<p>Di SKD 2026, soal cerita numerik makin sering berbentuk <b>tabel 4–5 baris</b>. Jangan pernah hitung manual satu per satu dari nol, pakai 5 jalan pintas ini:</p>' +
         '<ul>' +
           '<li><b>1. Perbandingan Total Tabel → Coret Ribuan (000) Dulu!</b> Biaya Rp30.000 + Rp10.000 langsung baca <b>30 + 10 = 40</b>; Rp45.000 + Rp15.000 baca <b>60</b> → <b>40 : 60 = 2 : 3</b>.</li>' +
           '<li><b>2. Persentase Kenaikan Tertinggi → Cukup Bandingkan <code>Δ ÷ Awal</code>!</b> Tidak perlu dikali 100%! Jika selisihnya sama (mis. sama-sama +10), yang <b>nilai awalnya PALING KECIL</b> pasti persentasenya paling besar (<code>10/40 = 1/4</code> mengalahkan <code>10/80 = 1/8</code>).</li>' +
@@ -40,7 +40,7 @@
             '<text x="344" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">S: 10/100 = 1/10 · T: 5/50 = 1/10</text>' +
             '<rect x="256" y="80" width="176" height="28" rx="10" fill="rgba(254,240,138,.85)" stroke="#DC2626" stroke-width="2"/>' +
             '<text x="344" y="99" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Q: 10/40 = 1/4 (TERBESAR!)</text>' +
-            '<text x="344" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626">Gak usah ×100% — bandingkan pecahannya!</text>' +
+            '<text x="344" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#DC2626">Gak usah ×100%, bandingkan pecahannya!</text>' +
           '</svg></div>' +
         '</div>' +
 
@@ -174,7 +174,7 @@
     if (typeof MATERI !== "undefined" && typeof MATERI.deret === "string" && MATERI.deret.indexOf("Deret Angka Bentuk Tabel") < 0) {
       MATERI.deret +=
         '<h4>Model Baru SKD 2026: Deret Angka Bentuk Tabel (Suku ke-n → Nilai)</h4>' +
-        '<p>Di SKD 2026, soal deret tidak lagi cuma berjejer mendatar — sering disajikan dalam <b>tabel dua kolom (Suku ke-n | Nilai)</b> dengan urutan melompat (mis. U₃, U₆, U₁₀ → ditanya U₁₈ atau U₄₄). Pakai 3 trik kilat ini:</p>' +
+        '<p>Di SKD 2026, soal deret tidak lagi cuma berjejer mendatar, sering disajikan dalam <b>tabel dua kolom (Suku ke-n | Nilai)</b> dengan urutan melompat (mis. U₃, U₆, U₁₀ → ditanya U₁₈ atau U₄₄). Pakai 3 trik kilat ini:</p>' +
         '<ul>' +
           '<li><b>1. Cek Cepat Baris Berurutan:</b> Jika suku berurutan (1,2,3,4 atau 4,5,6,7), cek apakah dikali tetap (<b>geometri ×2</b>) atau selisih naik tetap (<b>bertingkat +12, +14, +16...</b>).</li>' +
           '<li><b>2. Urutan Melompat (mis. U₃, U₆, U₁₀) → Pakai <code>b = ΔNilai ÷ ΔUrutan</code>!</b> Jika hasil pembagiannya sama di dua pasang baris, maka deret itu PASTI aritmetika ber-beda <b>b</b>!</li>' +

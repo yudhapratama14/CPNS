@@ -18,7 +18,7 @@
         '<div style="font-size:13.5px;line-height:1.65;color:#1E293B;display:grid;gap:7px">' +
           '<div><b>a. Tentukan apa yang diminta pertanyaan:</b> Cek apakah soal menanyakan <i>nilai, alasan, tindakan, dampak,</i> atau <i>bukti penerapan</i>. Satu peristiwa bisa punya jawaban berbeda tergantung pertanyaannya!</div>' +
           '<div><b>b. Temukan informasi penentu di teks:</b> Cari kendala inti, alasan seseorang bertindak, atau fakta kunci (mis. <i>"pembaca cadangan sudah ada"</i>, <i>"warga sungkan"</i>, <i>"motif daerah berbeda diberi label sama"</i>).</div>' +
-          '<div><b>c. Hubungkan tindakan dengan konsep kebangsaan yang tepat:</b> Satu tindakan sering terlihat memuat banyak nilai — bedakan berdasarkan aspek yang disoroti soal.</div>' +
+          '<div><b>c. Hubungkan tindakan dengan konsep kebangsaan yang tepat:</b> Satu tindakan sering terlihat memuat banyak nilai, bedakan berdasarkan aspek yang disoroti soal.</div>' +
           '<div><b>d. Bandingkan opsi yang sama-sama baik:</b> Periksa <i>persoalan inti apa</i> yang benar-benar diselesaikan tiap opsi. Pilih yang <b>paling langsung menjawab akar masalah</b> di teks!</div>' +
           '<div><b>e. Anti-Mengarang Asumsi Sendiri:</b> Pastikan alasan memilih jawaban <b>100% didukung informasi di soal</b>. Waspadai opsi yang baru terasa benar setelah lu menambahkan dugaan sendiri!</div>' +
         '</div>' +

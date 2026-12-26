@@ -295,7 +295,7 @@
       {
         t: "Matriks 6 dilema HOTS Sosial Budaya (Skor 5 vs 4)",
         b:
-          "<p>Aspek <b>Sosial Budaya</b> menilai kemampuan ASN menjadi <b>perekat pemersatu bangsa</b> di lingkungan majemuk — lintas suku, agama, bahasa, usia, hingga kondisi disabilitas.</p>" +
+          "<p>Aspek <b>Sosial Budaya</b> menilai kemampuan ASN menjadi <b>perekat pemersatu bangsa</b> di lingkungan majemuk, lintas suku, agama, bahasa, usia, hingga kondisi disabilitas.</p>" +
           tbl(
             ["Situasi Dilema", "Pilihan Skor 5 ★", "Jebakan Skor 4", "Skor 1–2 (Hindari)"],
             [
@@ -567,7 +567,7 @@
           buku(
             "Radar 3 Tahap Respon Anti Radikalisme & Moderasi Beragama",
             antiSvg,
-            "<b>Kunci skor 5:</b> Respon harus <b>sebanding dengan tingkat bahayanya</b> — tahap awal pakai <b>dialog &amp; literasi Pancasila</b>, berulang pakai <b>jalur atasan/pengawasan</b>, ajakan organisasi terlarang/kekerasan wajib <b>lapor aparat resmi</b>."
+            "<b>Kunci skor 5:</b> Respon harus <b>sebanding dengan tingkat bahayanya</b>: tahap awal pakai <b>dialog &amp; literasi Pancasila</b>, berulang pakai <b>jalur atasan/pengawasan</b>, ajakan organisasi terlarang/kekerasan wajib <b>lapor aparat resmi</b>."
           )
       },
       {
@@ -603,7 +603,7 @@
       return (
         '<div style="border:1.5px solid rgba(16,44,82,.16);border-radius:16px;overflow:hidden;background:#FFFFFF;margin:10px 0">' +
           '<div style="background:#102C52;color:#FFFFFF;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px">' +
-            '<span>TKP · Aspek ' + no + '/6 — ' + name + '</span>' +
+            '<span>TKP · Aspek ' + no + '/6, ' + name + '</span>' +
             '<span style="color:#FBBF24;font-size:11px;letter-spacing:.06em">CONTEKAN KILAT</span>' +
           '</div>' +
           '<div style="padding:14px 16px;display:grid;gap:12px">' +

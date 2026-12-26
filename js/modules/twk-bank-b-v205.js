@@ -94,7 +94,7 @@
             "Karena kedaulatan rakyat dilaksanakan menurut UUD dengan kedudukan lembaga negara yang sejajar dan saling mengimbangi"
           ],
           4,
-          "Kunci E. Amandemen Pasal 1 ayat (2) menegaskan kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD — sehingga MPR, DPR, DPD, Presiden, MA, MK, KY, BPK sejajar dalam checks and balances."
+          "Kunci E. Amandemen Pasal 1 ayat (2) menegaskan kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD, sehingga MPR, DPR, DPD, Presiden, MA, MK, KY, BPK sejajar dalam checks and balances."
         ),
         q(
           "Sebuah usulan perubahan pasal UUD 1945 hendak diajukan di MPR dengan salah satu poin mengubah bentuk Negara Kesatuan menjadi negara serikat. Berdasarkan Pasal 37 ayat (5) UUD 1945, sikap konstitusional terhadap usulan tersebut adalah...",
@@ -204,7 +204,7 @@
             "Wilayah laut bebas yang hanya boleh dilalui kapal militer"
           ],
           2,
-          "Kunci C. Di laut teritorial (12 mil), Indonesia memiliki KEDAULATAN PENUH (bukan sekadar hak berdaulat SDA seperti di ZEE 200 mil)."
+          "Kunci C. Di laut teritorial (12 mil), Indonesia memiliki KEDAULATAN PENUH (bukan cuma hak berdaulat SDA seperti di ZEE 200 mil)."
         ),
         q(
           "Seorang kepala daerah menolak menjalankan kebijakan nasional di bidang pertahanan dan keamanan dengan alasan otonomi daerah memberinya kewenangan penuh mengatur wilayahnya. Kekeliruan sikap tersebut menurut UU 23/2014 adalah...",
@@ -216,7 +216,7 @@
             "Pertahanan dan keamanan adalah urusan absolut pemerintah pusat yang tidak didesentralisasikan"
           ],
           4,
-          "Kunci E. Ingat 6 urusan absolut pusat (Po-Per-Ke-Yu-Mo-A): Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, dan Agama — sepenuhnya kewenangan pemerintah pusat."
+          "Kunci E. Ingat 6 urusan absolut pusat (Po-Per-Ke-Yu-Mo-A): Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, dan Agama, sepenuhnya kewenangan pemerintah pusat."
         ),
         q(
           "Pemerintah membangun jembatan dan pelabuhan penghubung antarpulau kecil di kawasan timur Indonesia meski secara komersial belum langsung menguntungkan dalam jangka pendek. Tujuan strategis kebijakan ini dalam kerangka NKRI adalah...",
@@ -228,7 +228,7 @@
             "Memenuhi syarat administratif pembentukan provinsi baru setiap lima tahun"
           ],
           0,
-          "Kunci A. Prinsip Wawasan Nusantara memandang NKRI sebagai satu kesatuan politik, ekonomi, sosial, dan hankam — pembangunan infrastruktur 3T menjamin pemerataan & integrasi bangsa."
+          "Kunci A. Prinsip Wawasan Nusantara memandang NKRI sebagai satu kesatuan politik, ekonomi, sosial, dan hankam, pembangunan infrastruktur 3T menjamin pemerataan & integrasi bangsa."
         ),
         q(
           "Ketika muncul sengketa batas administratif antara dua kabupaten dalam satu provinsi, mekanisme penyelesaian yang paling selaras dengan sistem NKRI adalah...",
@@ -326,7 +326,7 @@
             "Karena mendorong kolaborasi seni lintas daerah dalam festival nasional"
           ],
           2,
-          "Kunci C. Etnosentrisme adalah menilai budaya lain lebih rendah dari sudut pandang budayanya sendiri — ini berbeda jauh dari kebanggaan melestarikan budaya (A/D) yang sehat."
+          "Kunci C. Etnosentrisme adalah menilai budaya lain lebih rendah dari sudut pandang budayanya sendiri, ini berbeda jauh dari kebanggaan melestarikan budaya (A/D) yang sehat."
         ),
         q(
           "Di sebuah asrama mahasiswa lintas provinsi, sering muncul kesalahpahaman karena perbedaan gaya bicara sebagian penghuni yang terdengar keras padahal bermaksud akrab. Langkah pengurus asrama yang paling tepat adalah...",
@@ -374,7 +374,7 @@
             "Eksklusivisme sosial berbasis ikatan profesi warga setempat"
           ],
           1,
-          "Kunci B. Toleransi aktif bukan sekadar tidak mengganggu (pasif/C), melainkan berkolaborasi nyata dalam urusan sosial kemasyarakatan tanpa mencampurkan akidah/ritual (bukan sinkretisme/A)."
+          "Kunci B. Toleransi aktif bukan cuma tidak mengganggu (pasif/C), melainkan berkolaborasi nyata dalam urusan sosial kemasyarakatan tanpa mencampurkan akidah/ritual (bukan sinkretisme/A)."
         )
       ],
       bhs: [
@@ -460,7 +460,7 @@
             "Dana sebesar Rp25.000.000,00 diserahkan kepada Dr. Budi Santoso, M.Si."
           ],
           4,
-          "Kunci E. EYD V: 'Rp' tanpa titik & tanpa spasi sebelum angka (Rp25.000.000,00), koma sebelum gelar belakang, dan titik pada singkatan gelar (Dr. ..., M.Si.)."
+          "Kunci E. EYD V: 'Rp' tanpa titik & tanpa spasi sebelum angka (Rp25.000.000,00), koma sebelum gelar belakang, dan titik pada singkatan gelar (Dr. ... M.Si.)."
         ),
         q(
           "Cermati paragraf berikut: \"Meskipun anggaran pemeliharaan terbatas, namun dinas tetap menjaga mutu jalan desa. Oleh karena itu, warga diimbau tidak melintas membawa muatan berlebih.\" Kesalahan kaidah yang terdapat pada kalimat pertama adalah...",
