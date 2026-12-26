@@ -314,8 +314,7 @@ html body #lesson .skd-motiv,
 html body #lesson #skdMotiv {
   background: #FFFBEB !important;
   background-image: none !important;
-  border: 1px solid rgba(212, 161, 56, .28) !important;
-  border-left: 3px solid var(--cp-gold) !important;
+  border: 1px solid rgba(212, 161, 56, .24) !important;
   border-radius: 12px !important;
   padding: 9px 14px !important;
   font-size: 13px !important;

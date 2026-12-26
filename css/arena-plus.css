@@ -669,8 +669,7 @@ html[data-theme=dark] #skdStayBox p { color: #CBD5E1; }
     margin: 0 !important;
     padding: 18px 20px !important;
     border-radius: 18px !important;
-    border: 1.5px solid rgba(16, 44, 82, 0.09) !important;
-    border-left: 4px solid #F59E0B !important;
+    border: 1px solid rgba(16, 44, 82, 0.11) !important;
     box-shadow: 0 10px 24px -18px rgba(16, 44, 82, 0.14) !important;
     line-height: 1.6 !important;
     font-size: 13.5px !important;
@@ -782,8 +781,7 @@ html[data-theme=dark] body #ar.ar-home:has(> .ar-gate) > .ex-rule {
     margin: 0 !important;
     padding: 14px 16px !important;
     border-radius: 16px !important;
-    border: 1.5px solid rgba(16, 44, 82, 0.09) !important;
-    border-left: 4px solid #F59E0B !important;
+    border: 1px solid rgba(16, 44, 82, 0.11) !important;
     font-size: 13px !important;
     line-height: 1.55 !important;
   }

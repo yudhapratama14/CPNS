@@ -175,7 +175,7 @@
       '<div>• <b>8</b> helai bulu pada ekor</div>' +
       '<div>• <b>19</b> helai bulu pangkal ekor (bawah perisai)</div>' +
       '<div>• <b>45</b> helai bulu pada leher</div>' +
-      '<div style="margin-top:8px;padding:6px 10px;border-radius:9px;background:#FFFBEB;border-left:3px solid #D97706;font-size:12px;color:#78350F"><b>Dasar hukum:</b> Pasal 36A UUD NRI 1945 &amp; UU 24/2009 (kepala menoleh ke kanan).</div>' +
+      '<div style="margin-top:8px;padding:8px 11px;border-radius:10px;background:var(--rc-soft,#F8FAFC);border:1px solid rgba(16,44,82,.12);font-size:12px;color:inherit"><b>Dasar hukum:</b> Pasal 36A UUD NRI 1945 &amp; UU 24/2009 (kepala menoleh ke kanan).</div>' +
       '</div></div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px">' +
       [

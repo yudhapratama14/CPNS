@@ -695,9 +695,9 @@ html[data-theme=dark] body #ar .ar-revcard {
   border-color: rgba(148, 163, 184, 0.16) !important;
   box-shadow: none !important;
 }
-html body #ar .ar-rev.ok { border-left: 5px solid #16A34A !important; }
-html body #ar .ar-rev.bad { border-left: 5px solid #DC2626 !important; }
-html body #ar .ar-rev:not(.ok):not(.bad) { border-left: 5px solid #64748B !important; }
+html body #ar .ar-rev.ok { border-color: rgba(22, 163, 74, 0.3) !important; }
+html body #ar .ar-rev.bad { border-color: rgba(220, 38, 38, 0.3) !important; }
+html body #ar .ar-rev:not(.ok):not(.bad) { border-color: rgba(16, 44, 82, 0.12) !important; }
 
 /* Header soal & stem */
 html body #ar .ar-rev .ar-q,
@@ -1470,7 +1470,7 @@ html body #ar .coret .vr {
   margin-top: 8px !important;
   padding: 8px 12px !important;
   border-radius: 10px !important;
-  border-left: 3px solid #F59E0B !important;
+  border: 1px solid rgba(217, 119, 6, 0.22) !important;
   background: #FFFBEB !important;
   color: #78350F !important;
   font-size: 13px !important;
@@ -1613,10 +1613,10 @@ html[data-theme=dark] body header.home .hero .t-btn {
     background: #131C2E !important;
     border-color: rgba(148, 163, 184, 0.18) !important;
   }
-  /* Baris pertama (Skor 5) diberi aksen garis kiri hijau */
+  /* Baris pertama (Skor 5) diberi border halus hijau */
   html body #lesson .tbw table.tb.st tbody tr:first-child,
   html body #lesson .tbw table.tb.c tbody tr:first-child {
-    border-left: 4px solid #10B981 !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
   }
   /* Header pilihan: lebih ringkas & tajam (tidak lagi raksasa) */
   html body #lesson .tbw table.tb.st tbody td:first-child,
