@@ -47,6 +47,12 @@ html[data-theme="dark"] #skdPadWrap {
   background: #111827 !important;
   border-color: rgba(148, 163, 184, 0.3) !important;
 }
+html[data-theme="dark"] #lesson .skd-uret-card svg,
+html[data-theme="dark"] #lesson .dwg svg {
+  background: #F8FAFC;
+  border-radius: 10px;
+  padding: 6px;
+}
 
 /* ---- P2 #27: Mode Sepia Extended Across Quiz, Tables, Analogy, Labs & Modals ---- */
 html.sepia-read,

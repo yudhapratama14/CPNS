@@ -25,11 +25,20 @@
     var qzMap = typeof QZ !== "undefined" ? QZ : window.QZ;
     if (!qzMap) return;
     var pr = lsJson("skd-progress", {}) || {};
-    var subsMap = (typeof SUBS !== "undefined" ? SUBS : window.SUBS) || {};
+    var topMap = {};
+    try {
+      if (typeof TOP === "function") TOP().forEach(function (l) { if (l && l.id) topMap[l.id] = l.subs || null; });
+    } catch (e) {}
+    var subsFallback = {
+      pilar: ["pancasila", "uud", "nkri", "bti"],
+      verbal: ["silo", "induktif", "analitis"],
+      numerik: ["hitung", "deret", "banding", "cerita", "ctabel"],
+      figural: ["figanalogi", "figserial", "figmatriks"]
+    };
     peta.querySelectorAll(".lcard[data-id]").forEach(function (card) {
       var id = card.getAttribute("data-id");
       if (!id) return;
-      var sids = Array.isArray(subsMap[id]) ? subsMap[id].map(function (s) { return s.id; }) : [id];
+      var sids = Array.isArray(topMap[id]) ? topMap[id] : (subsFallback[id] || [id]);
       var total = 0, done = 0;
       sids.forEach(function (sid) {
         var arr = qzMap[sid];

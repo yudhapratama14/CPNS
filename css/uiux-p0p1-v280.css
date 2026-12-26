@@ -23,6 +23,13 @@
 }
 
 #nav { z-index: var(--z-nav) !important; }
+#navMotiBox { max-height: none !important; overflow: visible !important; }
+#navMotiBox .nm-t { display: block; line-height: 1.45 !important; }
+body:has(#arT) #skdPadBtn {
+  top: 12px !important;
+  bottom: auto !important;
+  right: 16px !important;
+}
 #pmo, #skdPadBtn, #mtTop, #uxTop { z-index: var(--z-fab) !important; }
 #pdOv, #shxOv, #skdDoaOv, #dboModal, .sr-ov, #skdTkp45Ov, .skd-by-ov, .kp-ov, .sg-ov, .lf-ov {
   z-index: var(--z-modal) !important;

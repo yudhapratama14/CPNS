@@ -233,17 +233,20 @@
         mb.appendChild(vp);
       }
 
-      // #79: Mode Presentasi button inside .skd-ltool
+      // #79: Mode Presentasi button inside .skd-ltool (inline without wrapping to full-width row)
       var ltool = les.querySelector(".skd-ltool");
       if (ltool && !ltool.querySelector("#skdPresBtn")) {
         var pb = document.createElement("button");
         pb.id = "skdPresBtn";
         pb.type = "button";
         pb.className = "skd-u-pill";
+        pb.style.flex = "none";
+        pb.style.width = "auto";
         pb.textContent = "Presentasi";
         pb.title = "Perbesar teks & sembunyikan sidebar untuk belajar bareng / Zoom";
         pb.onclick = function () { togglePresent(); };
-        ltool.appendChild(pb);
+        var grp = ltool.querySelector(".ltool-more") || ltool.querySelector(".ltool-grp") || ltool;
+        grp.appendChild(pb);
       }
 
       // #74: Bagikan 1 Soal button inside .skd-qz-tools

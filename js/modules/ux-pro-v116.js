@@ -87,8 +87,10 @@
 
       var done = 0, flag = [], empty = [];
       navBtns.forEach(function (b, idx) {
-        if (b.classList.contains("flag")) flag.push({ n: idx + 1, el: b });
-        if (b.classList.contains("done")) done++;
+        var al = b.getAttribute("aria-label") || "";
+        var isAnswered = b.classList.contains("done") || /\bterjawab\b/i.test(al);
+        if (b.classList.contains("flag") || /ragu/i.test(al)) flag.push({ n: idx + 1, el: b });
+        if (isAnswered) done++;
         else empty.push({ n: idx + 1, el: b });
       });
 
