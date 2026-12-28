@@ -704,6 +704,24 @@
       anchorNav.insertAdjacentElement("afterend", lb);
     }
 
+    // A2. Mode Ringan pill khusus Mobile di dalam Hero Beranda (desktop pakai sidebar)
+    var hero = document.querySelector("header.home .hero");
+    if (hero && !document.getElementById("skdLiteMobBtn")) {
+      var mb = document.createElement("button");
+      mb.id = "skdLiteMobBtn";
+      mb.type = "button";
+      var curOnM = document.documentElement.classList.contains("skd-lite");
+      mb.className = "skd-lite-btn skd-lite-mob" + (curOnM ? " is-on" : "");
+      mb.setAttribute("aria-pressed", String(curOnM));
+      mb.innerHTML = '<span class="skd-lite-lbl">' + IC_BOLT + '<span>Mode Ringan</span></span><b>' + (curOnM ? "ON" : "OFF") + '</b>';
+      mb.title = "Matikan animasi & efek berat agar lancar di HP spek rendah";
+      mb.onclick = function () {
+        var next = !document.documentElement.classList.contains("skd-lite");
+        applyLite(next, true);
+      };
+      hero.appendChild(mb);
+    }
+
     // B. Drilling Soal Segar & Harian Card on #peta
     var peta = document.getElementById("peta");
     if (peta && !peta.querySelector("#skdDrillCard")) {

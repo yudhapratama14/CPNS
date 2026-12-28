@@ -248,6 +248,64 @@ html.skd-drill-open #pmo {
   }
 }
 
+/* Tombol 1-tap Mode Ringan khusus Mobile di dalam Hero Beranda */
+.skd-lite-mob {
+  display: none !important;
+}
+@media (max-width: 899px) {
+  .skd-lite-mob {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 44, 82, 0.14);
+    background: #F8FAFC;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .skd-lite-mob .skd-lite-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .skd-lite-mob svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  .skd-lite-mob > b {
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: rgba(16, 44, 82, 0.08);
+    color: inherit;
+  }
+  .skd-lite-mob.is-on {
+    background: #ECFDF5;
+    border-color: rgba(21, 128, 61, 0.3);
+    color: #15803D;
+  }
+  .skd-lite-mob.is-on > b {
+    background: rgba(21, 128, 61, 0.16);
+  }
+  html[data-theme="dark"] .skd-lite-mob {
+    background: #18253A;
+    border-color: rgba(148, 163, 184, 0.22);
+    color: #CBD5E1;
+  }
+  html[data-theme="dark"] .skd-lite-mob.is-on {
+    background: rgba(34, 197, 94, 0.14);
+    border-color: rgba(34, 197, 94, 0.34);
+    color: #86EFAC;
+  }
+}
+
 /* ---- 2a. Hero Beranda, Lanjut Baca, Pencarian & Maskot — Selaras dengan Subtes & Drilling ---- */
 html body #lbCard,
 html:not([data-theme="dark"]) body #lbCard {
