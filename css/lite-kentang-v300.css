@@ -1737,3 +1737,9 @@ html[data-theme="dark"] #pdOv .pd-foot-links .pd-danger {
   gap: 8px;
   margin-bottom: 10px;
 }
+
+/* v329: Sembunyikan tombol play melayang (#fab) yang redundan dengan kartu Lanjut Baca */
+html body #fab,
+html body button#fab.fab {
+  display: none !important;
+}
