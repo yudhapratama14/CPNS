@@ -222,6 +222,31 @@
   /* ========================================================================
      5. INTERACTIVE DRILLING MODAL (Zero Lag, Connected to Progres Saya)
      ======================================================================== */
+  var IC_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>';
+  var IC_NUM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>';
+  var IC_CASE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7l-8-4Z"/><path d="m9.5 12.5 1.8 1.8 3.7-3.8"/></svg>';
+  var IC_BOLT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>';
+  var IC_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+  var IC_REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
+  var IC_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+  function getDrillStats() {
+    var dh = lsJson("skd-drill-hist", []);
+    if (!Array.isArray(dh) || !dh.length) return null;
+    var sumPct = 0;
+    for (var i = 0; i < dh.length; i++) sumPct += (+dh[i].pct || 0);
+    return { count: dh.length, avg: Math.round(sumPct / dh.length) };
+  }
+
+  function refreshDrillStatBadge() {
+    var el = document.getElementById("skdDrillStat");
+    if (!el) return;
+    var st = getDrillStats();
+    if (!st) { el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = st.count + " sesi · Rata-rata " + st.avg + "%";
+  }
+
   function openDrillModal(title, questions, onRefresh) {
     var ov = document.getElementById("skdDrillOv");
     if (!ov) {
@@ -240,7 +265,8 @@
     function render() {
       if (idx >= questions.length) {
         var pct = Math.round((score / questions.length) * 100);
-        // Save session to Progres Saya (skd-drill-hist)
+        var wrong = questions.length - score;
+        var verdict = pct >= 80 ? "Tajam banget! Pertahankan ritme ini." : (pct >= 60 ? "Udah solid, ulangi lagi biar makin refleks." : "Pemanasan bagus, coba acak paket baru biar makin hafal polanya.");
         try {
           var dh = lsJson("skd-drill-hist", []);
           if (!Array.isArray(dh)) dh = [];
@@ -248,15 +274,27 @@
           if (dh.length > 30) dh = dh.slice(-30);
           lsSet("skd-drill-hist", JSON.stringify(dh));
           window.dispatchEvent(new Event("skd-pd-change"));
+          refreshDrillStatBadge();
         } catch (e) {}
 
         box.innerHTML =
-          '<div class="skd-dr-top"><h3>Selesai: ' + esc(title) + '</h3><button type="button" class="pgx-btn" id="drX">Tutup</button></div>' +
-          '<p style="font-size:15.5px;line-height:1.6">Skor Drilling lu: <b>' + score + ' / ' + questions.length + ' benar (' + pct + '%)</b>.</p>' +
-          '<p style="font-size:13px;opacity:.85">Riwayat drilling otomatis tersimpan ke Progres Saya.</p>' +
+          '<div class="skd-dr-top">' +
+            '<div class="skd-dr-title-wrap"><span class="skd-dr-cat">Hasil Drilling</span><h3>' + esc(title) + '</h3></div>' +
+            '<button type="button" class="skd-dr-x" id="drX" aria-label="Tutup">' + IC_CLOSE + '</button>' +
+          '</div>' +
+          '<div class="skd-dr-res">' +
+            '<div class="skd-dr-pct' + (pct >= 75 ? ' is-hi' : (pct >= 50 ? ' is-mid' : ' is-lo')) + '">' + pct + '%</div>' +
+            '<p class="skd-dr-verdict">' + esc(verdict) + '</p>' +
+            '<div class="skd-dr-kpis">' +
+              '<div class="skd-dr-kpi is-ok"><b>' + score + '</b><span>Benar</span></div>' +
+              '<div class="skd-dr-kpi is-no"><b>' + wrong + '</b><span>Salah</span></div>' +
+              '<div class="skd-dr-kpi"><b>' + questions.length + '</b><span>Total</span></div>' +
+            '</div>' +
+            '<div class="skd-dr-saved">Tersimpan otomatis ke Progres Saya</div>' +
+          '</div>' +
           '<div class="skd-dr-foot">' +
-            '<button type="button" class="skd-pj-btn pri" id="drFresh">Acak Soal Baru Lagi</button>' +
-            '<button type="button" class="skd-pj-btn" id="drDone">Kembali</button>' +
+            '<button type="button" class="skd-dr-act is-sec" id="drDone">Kembali</button>' +
+            '<button type="button" class="skd-dr-act is-pri" id="drFresh">' + IC_REFRESH + '<span>Acak Soal Baru</span></button>' +
           '</div>';
         box.querySelector("#drX").onclick = function () { ov.hidden = true; };
         box.querySelector("#drDone").onclick = function () { ov.hidden = true; };
@@ -264,19 +302,27 @@
         return;
       }
       var it = questions[idx];
+      var prog = Math.round(((idx + 1) / questions.length) * 100);
       box.innerHTML =
-        '<div class="skd-dr-top"><h3>' + esc(title) + '</h3><button type="button" class="pgx-btn" id="drX">Tutup</button></div>' +
-        '<div class="skd-dr-meta"><span>Soal ' + (idx + 1) + ' dari ' + questions.length + ' · ' + esc(it.g) + '</span><span>Benar: ' + score + '</span></div>' +
+        '<div class="skd-dr-top">' +
+          '<div class="skd-dr-title-wrap"><span class="skd-dr-cat">' + esc(it.g) + '</span><h3>' + esc(title) + '</h3></div>' +
+          '<button type="button" class="skd-dr-x" id="drX" aria-label="Tutup">' + IC_CLOSE + '</button>' +
+        '</div>' +
+        '<div class="skd-dr-prog-row">' +
+          '<div class="skd-dr-prog"><i style="width:' + prog + '%"></i></div>' +
+          '<span class="skd-dr-step"><b>' + (idx + 1) + '</b>/' + questions.length + '</span>' +
+          '<span class="skd-dr-score">✓ ' + score + '</span>' +
+        '</div>' +
         '<div class="skd-dr-q">' + it.q + '</div>' +
         '<div class="skd-dr-opts">' +
           it.o.map(function (opt, j) {
-            return '<button type="button" class="skd-dr-opt" data-j="' + j + '"><b>' + L[j] + '.</b><span>' + opt + '</span></button>';
+            return '<button type="button" class="skd-dr-opt" data-j="' + j + '"><span class="skd-dr-key">' + L[j] + '</span><span class="skd-dr-txt">' + opt + '</span></button>';
           }).join("") +
         '</div>' +
         '<div class="skd-dr-fb" id="drFb" hidden></div>' +
         '<div class="skd-dr-foot">' +
-          '<button type="button" class="skd-pj-btn" id="drRe">Acak Paket Baru</button>' +
-          '<button type="button" class="skd-pj-btn pri" id="drNx" hidden>' + (idx + 1 >= questions.length ? "Lihat Hasil" : "Soal Berikutnya →") + '</button>' +
+          '<button type="button" class="skd-dr-act is-sec" id="drRe">' + IC_REFRESH + '<span>Acak Paket Baru</span></button>' +
+          '<button type="button" class="skd-dr-act is-pri" id="drNx" hidden><span>' + (idx + 1 >= questions.length ? "Lihat Hasil" : "Soal Berikutnya") + '</span>' + IC_ARROW + '</button>' +
         '</div>';
       box.querySelector("#drX").onclick = function () { ov.hidden = true; };
       box.querySelector("#drRe").onclick = function () { if (onRefresh) onRefresh(); };
@@ -288,12 +334,19 @@
           var pick = +b.dataset.j, ok = pick === it.a;
           if (ok) score++;
           box.querySelectorAll(".skd-dr-opt").forEach(function (x, j) {
+            x.disabled = true;
             if (j === it.a) x.classList.add("is-ok");
             else if (j === pick) x.classList.add("is-no");
+            else x.classList.add("is-dim");
           });
+          var scEl = box.querySelector(".skd-dr-score");
+          if (scEl) scEl.textContent = "✓ " + score;
           var fb = box.querySelector("#drFb");
           fb.hidden = false;
-          fb.innerHTML = (ok ? "<b>✓ Tepat!</b> " : "<b>Belum pas. Kunci: " + L[it.a] + ".</b> ") + it.e;
+          fb.className = "skd-dr-fb " + (ok ? "is-ok" : "is-no");
+          fb.innerHTML =
+            '<div class="skd-dr-fb-hd">' + (ok ? "✓ Jawaban Tepat!" : "Belum Pas · Kunci " + L[it.a]) + '</div>' +
+            '<p>' + it.e + '</p>';
           var nx = box.querySelector("#drNx");
           nx.hidden = false;
           nx.onclick = function () { idx++; render(); };
@@ -331,20 +384,53 @@
     var peta = document.getElementById("peta");
     if (peta && !peta.querySelector("#skdDrillCard")) {
       var wk = getWeekInfo();
+      var st = getDrillStats();
       var card = document.createElement("section");
       card.id = "skdDrillCard";
       card.className = "skd-drill-card";
       card.setAttribute("aria-label", "Drilling Soal Segar dan Mingguan");
       card.innerHTML =
-        '<div class="skd-drill-hd">' +
-          '<h2>Drilling Soal Segar (Beda dari Latihan Bab)</h2>' +
-          '<span class="skd-drill-week">Paket Minggu #' + wk.week + ' · Ganti ' + wk.daysLeft + ' hari lagi</span>' +
+        '<div class="skd-drill-top">' +
+          '<div class="skd-drill-brand">' +
+            '<span class="skd-drill-mark">' + IC_BOLT + '</span>' +
+            '<div class="skd-drill-titles">' +
+              '<h2>Drilling Soal Segar</h2>' +
+              '<p class="skd-drill-sub">Tipe soal baru beda dari latihan bab · tersimpan ke Progres Saya</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="skd-drill-badges">' +
+            '<span class="skd-drill-week">Minggu #' + wk.week + ' · Ganti ' + wk.daysLeft + ' hari lagi</span>' +
+            '<span class="skd-drill-stat" id="skdDrillStat"' + (st ? '' : ' hidden') + '>' + (st ? (st.count + ' sesi · Rata-rata ' + st.avg + '%') : '') + '</span>' +
+          '</div>' +
         '</div>' +
-        '<p class="skd-drill-sub">Soal campuran rotasi mingguan dan generator numerik tak terbatas dengan tipe soal berbeda dari latihan soal reguler. Super ringan dan langsung terhubung ke Progres Saya.</p>' +
         '<div class="skd-drill-grid">' +
-          '<button type="button" class="skd-drill-btn pri" id="drBtnWeek"><b>Drilling Mingguan (20 Soal)</b><small>TWK + TIU + TKP · Ganti otomatis tiap Senin</small></button>' +
-          '<button type="button" class="skd-drill-btn" id="drBtnNum"><b>Drilling Numerik Fresh</b><small>Generator tak terbatas · Selalu angka baru</small></button>' +
-          '<button type="button" class="skd-drill-btn" id="drBtnHots"><b>Drilling Kasus TWK &amp; TKP</b><small>15 kasus HOTS baru beda dari latihan bab</small></button>' +
+          '<button type="button" class="skd-drill-btn is-hero" id="drBtnWeek">' +
+            '<span class="skd-db-ic">' + IC_CAL + '</span>' +
+            '<span class="skd-db-body">' +
+              '<span class="skd-db-kicker">Rotasi Otomatis Tiap Senin</span>' +
+              '<b>Drilling Mingguan (20 Soal)</b>' +
+              '<small>Campuran TWK, TIU &amp; TKP segar untuk tes refleks mingguan</small>' +
+            '</span>' +
+            '<span class="skd-db-cta"><span>Mulai</span>' + IC_ARROW + '</span>' +
+          '</button>' +
+          '<button type="button" class="skd-drill-btn is-num" id="drBtnNum">' +
+            '<span class="skd-db-ic">' + IC_NUM + '</span>' +
+            '<span class="skd-db-body">' +
+              '<span class="skd-db-kicker">Generator Tak Terbatas</span>' +
+              '<b>Numerik &amp; Deret Fresh</b>' +
+              '<small>Angka selalu baru tiap sesi, anti hafal kunci</small>' +
+            '</span>' +
+            '<span class="skd-db-go">' + IC_ARROW + '</span>' +
+          '</button>' +
+          '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
+            '<span class="skd-db-ic">' + IC_CASE + '</span>' +
+            '<span class="skd-db-body">' +
+              '<span class="skd-db-kicker">15 Kasus Non-Bab</span>' +
+              '<b>Kasus HOTS TWK &amp; TKP</b>' +
+              '<small>Studi kasus Kepmen PANRB 674/2026 bebas hafalan</small>' +
+            '</span>' +
+            '<span class="skd-db-go">' + IC_ARROW + '</span>' +
+          '</button>' +
         '</div>';
       var grp = peta.querySelector("#groups");
       if (grp) grp.insertAdjacentElement("beforebegin", card);
@@ -355,13 +441,13 @@
         runW(wk.seed);
       };
       card.querySelector("#drBtnNum").onclick = function () {
-        var runN = function () { openDrillModal("Drilling Numerik & Deret Fresh (15 Soal)", genFreshNumericSet(Date.now(), 15), runN); };
+        var runN = function () { openDrillModal("Drilling Numerik & Deret Fresh", genFreshNumericSet(Date.now(), 15), runN); };
         runN();
       };
       card.querySelector("#drBtnHots").onclick = function () {
         var runH = function () {
           var shuf = FRESH_HOTS.slice().sort(function () { return Math.random() - 0.5; });
-          openDrillModal("Drilling Kasus HOTS TWK & TKP (15 Soal)", shuf, runH);
+          openDrillModal("Drilling Kasus HOTS TWK & TKP", shuf, runH);
         };
         runH();
       };
