@@ -19,8 +19,6 @@
   function getRealStats() {
     var hist = jget("arena-hist", []);
     if (!Array.isArray(hist)) hist = [];
-    var hist2 = jget("skd-ar-hist", []);
-    if (Array.isArray(hist2) && hist2.length) hist = hist.concat(hist2);
     var logs = jget("skd-skorlog", []);
     if (!Array.isArray(logs)) logs = [];
     var all = hist.concat(logs);

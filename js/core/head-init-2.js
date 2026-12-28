@@ -86,11 +86,11 @@ if(window.ResizeObserver){window.ResizeObserver=class extends ResizeObserver{con
                 if (key && (/^skd-offcache-/.test(key) || key === "skd-ar-hist")) toDel.push(key);
               }
               toDel.forEach(function (dk) { try { localStorage.removeItem(dk); } catch (e) {} });
-              var snaps = localStorage.getItem("skd-pj-snaps");
+              var snaps = localStorage.getItem("skd-pro-snapshots");
               if (snaps && snaps.length > 40000) {
                 var arr = JSON.parse(snaps);
                 if (Array.isArray(arr) && arr.length > 1) {
-                  origSet.call(localStorage, "skd-pj-snaps", JSON.stringify(arr.slice(0, 1)));
+                  origSet.call(localStorage, "skd-pro-snapshots", JSON.stringify(arr.slice(0, 1)));
                 }
               }
               return origSet.call(this, k, v);

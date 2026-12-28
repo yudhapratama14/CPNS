@@ -23,6 +23,7 @@
     catch (e) { return false; }
   }
   function openActivate() {
+    if (typeof window.__pdOpen === "function") { window.__pdOpen(); return; }
     var b = document.getElementById("pdBtn") || document.querySelector("[data-pd]");
     if (b) b.click();
   }
@@ -75,20 +76,35 @@
     w.document.close();
   }
 
-  /* ---- #97: Modal Ujian Khusus Soal Salah Lintas Bab ---- */
+  /* ---- #97: Modal Ujian Khusus Soal Salah Lintas Bab & Buku Salah ---- */
   function openWrongDrill() {
     var pr = lsJson("skd-progress", {}) || {};
     var qzMap = typeof QZ !== "undefined" ? QZ : window.QZ;
     var pool = [];
+    var seenQ = {};
     if (qzMap) {
       Object.keys(pr).forEach(function (k) {
         if (k.indexOf("qz|") === 0 && pr[k] !== "paham") {
           var p = k.split("|");
           var sid = p[1], idx = +p[2];
           if (Array.isArray(qzMap[sid]) && qzMap[sid][idx]) {
-            pool.push({ sid: sid, idx: idx, q: qzMap[sid][idx] });
+            var qObj = qzMap[sid][idx];
+            if (qObj && Array.isArray(qObj.o) && qObj.o.length) {
+              seenQ[String(qObj.q || "").slice(0, 120)] = 1;
+              pool.push({ src: "pr", sid: sid, idx: idx, q: qObj });
+            }
           }
         }
+      });
+    }
+    var wb = lsJson("wrong-book", []);
+    if (Array.isArray(wb)) {
+      wb.forEach(function (w, wi) {
+        if (!w || !Array.isArray(w.o) || !w.o.length) return;
+        var key = String(w.q || "").slice(0, 120);
+        if (seenQ[key]) return;
+        seenQ[key] = 1;
+        pool.push({ src: "wb", wbIdx: wi, sid: w.sid || w.g || "umum", q: w });
       });
     }
     var ov = document.getElementById("skdTkp45Ov");
@@ -104,7 +120,7 @@
     var box = ov.querySelector("#skdTkp45Box");
     if (!pool.length) {
       box.innerHTML = '<div class="skd-tkp45-hd"><h3>Ujian Khusus Soal Salah</h3><button type="button" class="pgx-btn" id="wdX">Tutup</button></div>' +
-        '<p style="font-size:14px;line-height:1.6">Belum ada soal yang tercatat salah. Mulai kerjakan Latihan Soal atau Tryout dulu, nanti semua soal salah otomatis terkumpul di sini.</p>';
+        '<p style="font-size:14px;line-height:1.6">Belum ada soal yang tercatat salah. Mulai kerjakan Latihan Soal, Drilling, atau Tryout dulu, nanti semua soal salah otomatis terkumpul di sini.</p>';
       box.querySelector("#wdX").onclick = function () { ov.hidden = true; };
       ov.hidden = false;
       return;
@@ -118,9 +134,11 @@
         return;
       }
       var it = pool[cur], q = it.q, L = ["A", "B", "C", "D", "E"];
+      var ansIdx = typeof q.a === "number" ? q.a : (Array.isArray(q.s) ? q.s.indexOf(5) : 0);
+      if (ansIdx < 0) ansIdx = 0;
       box.innerHTML =
         '<div class="skd-tkp45-hd"><h3>Ujian Khusus Soal Salah</h3><button type="button" class="pgx-btn" id="wdX">Tutup</button></div>' +
-        '<div class="skd-tkp45-meta">Soal ' + (cur + 1) + ' dari ' + pool.length + ' · Bab: ' + esc(it.sid.toUpperCase()) + '</div>' +
+        '<div class="skd-tkp45-meta">Soal ' + (cur + 1) + ' dari ' + pool.length + ' · Bab: ' + esc(String(it.sid || "UMUM").toUpperCase()) + '</div>' +
         '<div class="skd-tkp45-q">' + q.q + '</div>' +
         '<div class="skd-tkp45-opts">' + q.o.map(function (o, j) {
           return '<button type="button" class="skd-tkp45-opt" data-j="' + j + '"><b>' + L[j] + '.</b> ' + o + '</button>';
@@ -133,20 +151,22 @@
         b.onclick = function () {
           if (locked) return;
           locked = true;
-          var pick = +b.dataset.j, ok = pick === q.a;
+          var pick = +b.dataset.j, ok = pick === ansIdx;
           if (ok) {
             fixed++;
-            pr["qz|" + it.sid + "|" + it.idx] = "paham";
-            lsSet("skd-progress", JSON.stringify(pr));
+            if (it.src === "pr") {
+              pr["qz|" + it.sid + "|" + it.idx] = "paham";
+              lsSet("skd-progress", JSON.stringify(pr));
+            }
             try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
           }
           box.querySelectorAll(".skd-tkp45-opt").forEach(function (x, j) {
-            if (j === q.a) x.classList.add("is-5");
+            if (j === ansIdx) x.classList.add("is-5");
             else if (j === pick) x.classList.add("is-4");
           });
           var fb = box.querySelector("#wdFb");
           fb.hidden = false;
-          fb.innerHTML = (ok ? "<b>✓ Tuntas!</b> Status soal ini naik jadi paham. " : "<b>Belum pas.</b> Kunci: " + L[q.a] + ". ") + (q.e || "");
+          fb.innerHTML = (ok ? "<b>✓ Tuntas!</b> Status soal ini naik jadi paham. " : "<b>Belum pas.</b> Kunci: " + L[ansIdx] + ". ") + (q.e || "");
           var nx = box.querySelector("#wdNx");
           nx.hidden = false;
           nx.onclick = function () { cur++; renderQ(); };
@@ -199,8 +219,11 @@
       host.appendChild(wrap);
     }
 
-    if (wrap.dataset.proState === (pro ? "1" : "0") && wrap.children.length > 0) return;
-    wrap.dataset.proState = pro ? "1" : "0";
+    var hist = lsJson("arena-hist", []) || [];
+    var snaps = lsJson("skd-pro-snapshots", []) || [];
+    var stateSig = (pro ? "1" : "0") + "|" + (Array.isArray(hist) ? hist.length : 0) + "|" + (Array.isArray(snaps) ? snaps.length : 0);
+    if (wrap.dataset.proState === stateSig && wrap.children.length > 0) return;
+    wrap.dataset.proState = stateSig;
 
     if (!pro) {
       wrap.innerHTML =
@@ -214,14 +237,18 @@
     }
 
     var prof = lsJson("skd-pg-prof", {}) || {};
-    var hist = lsJson("arena-hist", []) || [];
-    var snaps = lsJson("skd-pro-snapshots", []) || [];
     var plan = lsJson("skd-custom-plan", null);
-    var daysLeft = "";
-    if (prof.tgl) {
-      var diff = Math.ceil((new Date(prof.tgl).getTime() - Date.now()) / 86400000);
-      daysLeft = diff >= 0 ? ("H-" + diff + " menuju ujian") : "Ujian sudah lewat";
+    function calcDaysLeft(tglStr) {
+      if (!tglStr || !/^\d{4}-\d{2}-\d{2}$/.test(tglStr)) return "";
+      var pts = tglStr.split("-");
+      var tgt = new Date(+pts[0], +pts[1] - 1, +pts[2], 12, 0, 0);
+      var now = new Date();
+      var todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      var diff = Math.round((tgt.getTime() - todayMid.getTime()) / 86400000);
+      if (isNaN(diff)) return "";
+      return diff >= 0 ? ("H-" + diff + " menuju ujian") : "Ujian sudah lewat";
     }
+    var daysLeft = calcDaysLeft(prof.tgl);
 
     var matKeys = typeof MATERI !== "undefined" ? Object.keys(MATERI).filter(function (k) { return k.indexOf("__") !== 0; }) : [];
 
@@ -296,9 +323,9 @@
       };
       lsSet("skd-pg-prof", JSON.stringify(next));
       var et = wrap.querySelector("#pjEarlyTag");
-      if (et && next.tgl) {
-        var df2 = Math.ceil((new Date(next.tgl).getTime() - Date.now()) / 86400000);
-        et.textContent = "Early Access Aktif · " + (df2 >= 0 ? ("H-" + df2 + " menuju ujian") : "Ujian sudah lewat");
+      if (et) {
+        var dl = calcDaysLeft(next.tgl);
+        et.textContent = "Early Access Aktif" + (dl ? " · " + dl : "");
       }
       wrap.querySelector("#pjProfSt").textContent = "✓ Tersimpan & siap sinkron cloud";
       try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
@@ -320,7 +347,7 @@
       var f = wrap.querySelector("#pjFoc").value || "all";
       var tracks = {
         all: ["TWK Konsep + 15 soal", "TIU Berhitung/Deret + 15 soal", "TKP Pelayanan/Jejaring + 15 soal", "TIU Silogisme/Analitis + 15 soal", "TWK UUD/NKRI + 15 soal", "TKP TIK/Prof/Anti + 15 soal", "Simulasi 1 Paket Tryout + Evaluasi Salah"],
-        tiu: ["TIU Pecahan & Aljabar + 20 soal", "TIU Deret & P vs Q + 20 soal", "TIU Silogisme & Analitis + 20 soal", "TIU Cerita & Tabel + 20 soal", "TIU Figural 3D & Matriks + 20 soal", "Review TWK + TKP 20 soal", "Simulasi 1 Paket Tryout + Evaluasi TIU"],
+        tiu: ["TIU Pecahan & Aljabar + 20 soal", "TIU Deret & P vs Q + 20 soal", "TIU Silogisme & Analitis + 20 soal", "TIU Cerita & Tabel + 20 soal", "TIU Figural Matriks & Rotasi + 20 soal", "Review TWK + TKP 20 soal", "Simulasi 1 Paket Tryout + Evaluasi TIU"],
         twk: ["TWK Nasionalisme & Bela Negara + 20 soal", "TWK Integritas & Tipikor + 20 soal", "TWK Pancasila & 45 Butir + 20 soal", "TWK UUD 1945 & Lembaga + 20 soal", "TWK NKRI & Bhinneka + 20 soal", "TWK EYD V & Kata Baku + 20 soal", "Simulasi 1 Paket Tryout + Evaluasi TWK"],
         tkp: ["TKP Pelayanan Publik + Drill 4 vs 5", "TKP Jejaring Kerja + 20 soal", "TKP Sosial Budaya + 20 soal", "TKP TIK & AI + 20 soal", "TKP Profesionalisme & Dilema + 20 soal", "TKP Anti Radikalisme + 20 soal", "Simulasi 1 Paket Tryout + Evaluasi TKP"]
       };
@@ -333,29 +360,45 @@
       try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
     };
 
-    // Bind #95 Compare 2 Tryouts
+    // Bind #95 Compare 2 Tryouts (cocokkan arena-hist dengan skd-skorlog agar TWK/TIU/TKP & nama paket akurat)
     if (hist.length >= 2) {
       var selA = wrap.querySelector("#pjCmpA"), selB = wrap.querySelector("#pjCmpB"), outC = wrap.querySelector("#pjCmpOut");
-      var opts = hist.map(function (x, i) {
-        var sc = x.sc || x;
-        var tot = +(x.total != null ? x.total : ((+sc.twk || 0) + (+sc.tiu || 0) + (+sc.tkp || 0)));
-        return '<option value="' + i + '">#' + (i + 1) + ' Paket ' + esc(x.p || x.paket || "?") + ' (Total ' + tot + ')</option>';
+      var skorLogs = lsJson("skd-skorlog", []) || [];
+      function resolveSubScores(x) {
+        var pk = x.pk != null ? x.pk : (x.p != null ? x.p : x.paket);
+        var nm = pk === "acak" ? "Paket Acak" : (pk != null ? ("Paket " + pk) : "Tryout");
+        var sc = (x.sc && typeof x.sc === "object") ? x.sc : null;
+        if (!sc && Array.isArray(skorLogs)) {
+          var match = skorLogs.find(function (l) {
+            return l && l.sc && ((x.t && l.t === x.t) || (x.t && String(l.pk) === String(pk) && Math.abs((l.t || 0) - x.t) < 60000));
+          });
+          if (match) sc = match.sc;
+        }
+        var w = sc ? (+sc.twk || 0) : (+x.twk || 0);
+        var i = sc ? (+sc.tiu || 0) : (+x.tiu || 0);
+        var k = sc ? (+sc.tkp || 0) : (+x.tkp || 0);
+        var tot = typeof x.total === "number" ? x.total : (w + i + k);
+        return { nm: nm, w: w, i: i, k: k, tot: tot, hasSub: !!(sc || x.twk || x.tiu || x.tkp) };
+      }
+      var resolved = hist.map(resolveSubScores);
+      var opts = resolved.map(function (r, idx) {
+        return '<option value="' + idx + '">#' + (hist.length - idx) + ' ' + esc(r.nm) + ' (Total ' + r.tot + ')</option>';
       }).join("");
       selA.innerHTML = opts; selB.innerHTML = opts;
-      selA.value = "0"; selB.value = String(hist.length - 1);
+      /* arena-hist menyimpan terbaru di index 0, terlama di index terakhir */
+      selA.value = String(hist.length - 1);
+      selB.value = "0";
       function drawCmp() {
-        var a = hist[+selA.value] || {}, b = hist[+selB.value] || {};
-        var sa = a.sc || a, sb = b.sc || b;
+        var a = resolved[+selA.value] || { w: 0, i: 0, k: 0, tot: 0 };
+        var b = resolved[+selB.value] || { w: 0, i: 0, k: 0, tot: 0 };
         var row = function (lbl, va, vb) {
           var df = vb - va;
           var cls = df >= 0 ? "skd-pj-delta-up" : "skd-pj-delta-dn";
           return lbl + ": <b>" + va + " → " + vb + '</b> (<span class="' + cls + '">' + (df >= 0 ? "+" : "") + df + "</span>)";
         };
-        var wa = +sa.twk || 0, ia = +sa.tiu || 0, ka = +sa.tkp || 0;
-        var wb = +sb.twk || 0, ib = +sb.tiu || 0, kb = +sb.tkp || 0;
         outC.innerHTML =
-          row("TWK", wa, wb) + " · " + row("TIU", ia, ib) + " · " + row("TKP", ka, kb) + "<br>" +
-          row("Total Skor", wa + ia + ka, wb + ib + kb);
+          ((a.hasSub || b.hasSub) ? (row("TWK", a.w, b.w) + " · " + row("TIU", a.i, b.i) + " · " + row("TKP", a.k, b.k) + "<br>") : "") +
+          row("Total Skor", a.tot, b.tot);
       }
       selA.onchange = drawCmp; selB.onchange = drawCmp;
       drawCmp();
