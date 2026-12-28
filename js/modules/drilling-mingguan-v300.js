@@ -695,7 +695,7 @@
       var curOn = document.documentElement.classList.contains("skd-lite");
       lb.className = "skd-lite-btn" + (curOn ? " is-on" : "");
       lb.setAttribute("aria-pressed", String(curOn));
-      lb.innerHTML = '<span class="skd-lite-lbl">' + IC_BOLT + '<span>Mode Ringan</span></span><b>' + (curOn ? "ON" : "OFF") + '</b>';
+      lb.innerHTML = '<span class="skd-lite-lbl"><i class="skd-lite-ic">' + IC_BOLT + '</i><span>Mode Ringan</span></span><b>' + (curOn ? "ON" : "OFF") + '</b>';
       lb.title = "Matikan animasi & efek blur agar super lancar di HP spek rendah";
       lb.onclick = function () {
         var next = !document.documentElement.classList.contains("skd-lite");

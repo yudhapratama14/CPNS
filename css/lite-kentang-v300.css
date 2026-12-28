@@ -38,7 +38,11 @@ html.skd-lite .pgx-card {
   box-shadow: none !important;
 }
 
-/* ---- 2. Pill Mode Ringan di Sidebar (gantikan tombol Hemat CPU duplikat) ---- */
+/* ---- 2. Sidebar Rapi: Hapus Kotak Motivasi + Selaraskan #skdInfoBtn & #skdLiteBtn dengan Tampilan ---- */
+#navMotiBox,
+.nav-moti {
+  display: none !important;
+}
 html body #nav #skdEcoBtn,
 html body #nav button#skdEcoBtn.skd-eco-btn,
 #skdEcoBtn {
@@ -57,70 +61,130 @@ html.skd-drill-open #pmo {
   }
 }
 
-.skd-lite-btn {
-  margin-top: 6px;
-  width: 100%;
-  min-height: 36px;
-  padding: 6px 11px;
-  border-radius: 10px;
-  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.14));
-  background: var(--rc-bg, #FFFFFF);
-  color: var(--rc-head, #102C52);
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.skd-lite-lbl {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-.skd-lite-lbl svg {
-  width: 14px;
-  height: 14px;
-  flex: none;
-}
-.skd-lite-btn b {
-  padding: 2px 7px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 800;
-  background: rgba(16, 44, 82, 0.08);
-  color: inherit;
-}
-.skd-lite-btn.is-on {
-  background: rgba(20, 123, 84, 0.1);
-  border-color: rgba(20, 123, 84, 0.3);
-  color: #147B54;
-}
-.skd-lite-btn.is-on b {
-  background: rgba(20, 123, 84, 0.16);
-}
-html[data-theme="dark"] .skd-lite-btn {
-  background: #131D2E;
-  color: #E6EDF7;
-  border-color: rgba(148, 163, 184, 0.22);
-}
-html[data-theme="dark"] .skd-lite-btn b {
-  background: rgba(255, 255, 255, 0.08);
-}
-html[data-theme="dark"] .skd-lite-btn.is-on {
-  background: rgba(34, 197, 94, 0.14);
-  color: #86EFAC;
-  border-color: rgba(34, 197, 94, 0.32);
-}
-html[data-theme="dark"] .skd-lite-btn.is-on b {
-  background: rgba(34, 197, 94, 0.2);
-}
-
-/* Mode sidebar diperkecil (rail 72px): ubah #skdLiteBtn & #skdInfoBtn jadi tombol bulat 48px tanpa bocor */
 @media (min-width: 900px) {
+  html body:not(.nav-collapsed) #nav .nav-me {
+    margin-top: auto !important;
+    padding-top: 14px !important;
+  }
+
+  /* Samakan #skdInfoBtn & #skdLiteBtn persis dengan baris menu Bagikan / Tampilan */
+  html body:not(.nav-collapsed) #nav #skdInfoBtn,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn {
+    margin: 4px 0 0 !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 5px 10px !important;
+    border-radius: 14px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--ink, #1E293B) !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    text-align: left !important;
+    box-shadow: none !important;
+  }
+  html body:not(.nav-collapsed) #nav #skdInfoBtn {
+    justify-content: flex-start !important;
+    gap: 12px !important;
+  }
+  html body:not(.nav-collapsed) #nav #skdInfoBtn::before {
+    content: "i";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: #EFF6FF;
+    color: #2563EB;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdInfoBtn::before {
+    background: rgba(59, 130, 246, 0.16);
+    color: #93C5FD;
+  }
+  html body:not(.nav-collapsed) #nav #skdInfoBtn:hover,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn:hover {
+    background: rgba(16, 44, 82, 0.05) !important;
+  }
+  html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdInfoBtn,
+  html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdLiteBtn {
+    color: #E6EDF7 !important;
+  }
+  html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdInfoBtn:hover,
+  html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdLiteBtn:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .skd-lite-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .skd-lite-ic {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-style: normal;
+    background: #F1F5F9;
+    color: #334155;
+  }
+  .skd-lite-ic svg {
+    width: 17px;
+    height: 17px;
+  }
+  .skd-lite-btn.is-on .skd-lite-ic {
+    background: #DCFCE7;
+    color: #15803D;
+  }
+  html[data-theme="dark"] .skd-lite-ic {
+    background: rgba(148, 163, 184, 0.14);
+    color: #CBD5E1;
+  }
+  html[data-theme="dark"] .skd-lite-btn.is-on .skd-lite-ic {
+    background: rgba(34, 197, 94, 0.18);
+    color: #86EFAC;
+  }
+  .skd-lite-btn > b {
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid rgba(16, 44, 82, 0.14);
+    background: #FFFFFF;
+    color: #475569;
+  }
+  .skd-lite-btn.is-on > b {
+    border-color: rgba(21, 128, 61, 0.3);
+    background: #DCFCE7;
+    color: #15803D;
+  }
+  html[data-theme="dark"] .skd-lite-btn > b {
+    background: #18253A;
+    border-color: rgba(148, 163, 184, 0.24);
+    color: #CBD5E1;
+  }
+  html[data-theme="dark"] .skd-lite-btn.is-on > b {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.35);
+    color: #86EFAC;
+  }
+
+  /* Mode sidebar diperkecil (rail 72px): ubah #skdLiteBtn & #skdInfoBtn jadi tombol bulat 48px tanpa bocor */
   html body.nav-collapsed #nav #skdLiteBtn {
     width: 48px !important;
     height: 48px !important;
@@ -128,6 +192,8 @@ html[data-theme="dark"] .skd-lite-btn.is-on b {
     padding: 0 !important;
     margin: 6px auto 0 !important;
     border-radius: 999px !important;
+    border: 0 !important;
+    background: transparent !important;
     justify-content: center !important;
     gap: 0 !important;
     overflow: hidden !important;
@@ -136,7 +202,11 @@ html[data-theme="dark"] .skd-lite-btn.is-on b {
   html body.nav-collapsed #nav #skdLiteBtn > b {
     display: none !important;
   }
-  html body.nav-collapsed #nav #skdLiteBtn .skd-lite-lbl svg {
+  html body.nav-collapsed #nav #skdLiteBtn .skd-lite-ic {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  html body.nav-collapsed #nav #skdLiteBtn .skd-lite-ic svg {
     width: 20px !important;
     height: 20px !important;
   }
@@ -147,11 +217,18 @@ html[data-theme="dark"] .skd-lite-btn.is-on b {
     padding: 0 !important;
     margin: 6px auto 0 !important;
     border-radius: 999px !important;
+    border: 0 !important;
+    background: #EFF6FF !important;
+    color: #2563EB !important;
     font-size: 0 !important;
     line-height: 0 !important;
     display: grid !important;
     place-items: center !important;
     overflow: hidden !important;
+  }
+  html[data-theme="dark"] body.nav-collapsed #nav #skdInfoBtn {
+    background: rgba(59, 130, 246, 0.16) !important;
+    color: #93C5FD !important;
   }
   html body.nav-collapsed #nav #skdInfoBtn::before {
     content: "i";
