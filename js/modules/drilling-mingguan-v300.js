@@ -307,9 +307,10 @@
 
   function buildWeeklySet(seed) {
     var rng = mulberry32(seed);
-    var hots = getAllHotsBank().slice().sort(function () { return rng() - 0.5; }).slice(0, 10);
-    var num = genFreshNumericSet(seed + 777, 10);
-    return hots.concat(num).sort(function () { return rng() - 0.5; });
+    var hots = getAllHotsBank().slice().sort(function () { return rng() - 0.5; }).slice(0, 8);
+    var num = genFreshNumericSet(seed + 777, 8);
+    var fig = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(seed + 313, 4) : [];
+    return hots.concat(num, fig).sort(function () { return rng() - 0.5; });
   }
 
   /* ========================================================================
@@ -318,6 +319,7 @@
   var IC_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>';
   var IC_NUM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>';
   var IC_CASE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v6c0 5 3.4 7.7 8 9 4.6-1.3 8-4 8-9V7l-8-4Z"/><path d="m9.5 12.5 1.8 1.8 3.7-3.8"/></svg>';
+  var IC_FIG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 21 19 3 19"/><circle cx="12" cy="14" r="2.2"/></svg>';
   var IC_BOLT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>';
   var IC_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
   var IC_REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
@@ -477,9 +479,9 @@
           '<span class="skd-dr-score">✓ ' + score + '</span>' +
         '</div>' +
         '<div class="skd-dr-q">' + it.q + '</div>' +
-        '<div class="skd-dr-opts">' +
+        '<div class="skd-dr-opts' + (it.fig ? ' is-fig' : '') + '">' +
           it.o.map(function (opt, j) {
-            return '<button type="button" class="skd-dr-opt" data-j="' + j + '"><span class="skd-dr-key">' + L[j] + '</span><span class="skd-dr-txt">' + opt + '</span></button>';
+            return '<button type="button" class="skd-dr-opt' + (it.fig ? ' is-fig' : '') + '" data-j="' + j + '"><span class="skd-dr-key">' + L[j] + '</span><span class="skd-dr-txt">' + opt + '</span></button>';
           }).join("") +
         '</div>' +
         '<div class="skd-dr-fb" id="drFb" hidden></div>' +
@@ -618,7 +620,7 @@
             '<span class="skd-db-body">' +
               '<span class="skd-db-kicker">Rotasi Otomatis Tiap Senin</span>' +
               '<b>Drilling Mingguan (20 Soal)</b>' +
-              '<small>Campuran TWK, TIU &amp; TKP segar untuk tes refleks mingguan</small>' +
+              '<small>Campuran TWK, TIU Numerik, Figural SVG &amp; TKP segar mingguan</small>' +
             '</span>' +
             '<span class="skd-db-cta"><span>Mulai</span>' + IC_ARROW + '</span>' +
           '</button>' +
@@ -628,6 +630,15 @@
               '<span class="skd-db-kicker">10 Pola · Tak Terbatas</span>' +
               '<b>Numerik &amp; Deret Fresh</b>' +
               '<small>Aljabar, deret, papasan, rasio &amp; P vs Q selalu baru</small>' +
+            '</span>' +
+            '<span class="skd-db-go">' + IC_ARROW + '</span>' +
+          '</button>' +
+          '<button type="button" class="skd-drill-btn is-fig" id="drBtnFig">' +
+            '<span class="skd-db-ic">' + IC_FIG + '</span>' +
+            '<span class="skd-db-body">' +
+              '<span class="skd-db-kicker">4 Pola SVG · Tak Terbatas</span>' +
+              '<b>Figural SVG Fresh</b>' +
+              '<small>Serial, analogi, ketidaksamaan &amp; rotasi selalu baru</small>' +
             '</span>' +
             '<span class="skd-db-go">' + IC_ARROW + '</span>' +
           '</button>' +
@@ -652,6 +663,13 @@
       card.querySelector("#drBtnNum").onclick = function () {
         var runN = function () { openDrillModal("Drilling Numerik & Deret Fresh", genFreshNumericSet(Date.now(), 15), runN); };
         runN();
+      };
+      card.querySelector("#drBtnFig").onclick = function () {
+        var runF = function () {
+          var list = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(Date.now(), 12) : [];
+          if (list.length) openDrillModal("Drilling Figural SVG Fresh", list, runF);
+        };
+        runF();
       };
       card.querySelector("#drBtnHots").onclick = function () {
         var runH = function () {

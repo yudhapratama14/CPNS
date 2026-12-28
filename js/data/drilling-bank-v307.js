@@ -398,3 +398,194 @@ window.SKD_DRILL_EXTRA = [
     e: "Skor 5: Saring sebelum sharing, verifikasi ke kanal resmi (Polri/Pemda/Komdigi), serta berperan aktif meredam penyebaran hoaks provokatif di lingkungan sekitar."
   }
 ];
+
+/* ==========================================================================
+   Generator Prosedural TIU Figural SVG Fresh (4 Pola HOTS BKN · Tak Terbatas)
+   1. Serial Rotasi + Siklus 3 Warna + Titik Sudut Berjalan
+   2. Analogi Transformasi 2-Aturan (A : B :: C : ?)
+   3. Ketidaksamaan Rotasi vs Cerminan (Cari 1 yang Berbeda)
+   4. Serial Penambahan Elemen + Putaran Jarum
+   ========================================================================== */
+window.SKD_DRILL_FIGURAL = function (seed, count) {
+  function rngMake(s) {
+    return function () {
+      var t = (s += 0x6D2B79F5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var rng = rngMake(seed || Date.now());
+  var FILL = ["#FFFFFF", "#9CA3AF", "#111827"];
+  var FNAME = ["putih", "abu-abu", "hitam"];
+  var STK = "#111827";
+  var CORNERS = [[16, 16], [64, 16], [64, 64], [16, 64]];
+
+  function shape(kind, fIdx, rot, sc) {
+    var f = FILL[((fIdx % 3) + 3) % 3];
+    var s = sc || 1;
+    var b = "";
+    if (kind === "arrow") b = '<path d="M0,-14 L11,-3 H4.5 V14 H-4.5 V-3 H-11 Z" fill="' + f + '" stroke="' + STK + '" stroke-width="2" stroke-linejoin="round"/>';
+    else if (kind === "tri") b = '<polygon points="0,-14 13,11 -13,11" fill="' + f + '" stroke="' + STK + '" stroke-width="2" stroke-linejoin="round"/>';
+    else if (kind === "chev") b = '<path d="M0,-13 L13,7 L8,11 L0,-3 L-8,11 L-13,7 Z" fill="' + f + '" stroke="' + STK + '" stroke-width="2" stroke-linejoin="round"/>';
+    else if (kind === "pent") b = '<polygon points="0,-14 13,-4 8,12 -8,12 -13,-4" fill="' + f + '" stroke="' + STK + '" stroke-width="2" stroke-linejoin="round"/>';
+    else if (kind === "pin") b = '<circle cx="0" cy="4" r="9" fill="' + f + '" stroke="' + STK + '" stroke-width="2"/><polygon points="0,-15 5,-5 -5,-5" fill="' + STK + '"/>';
+    else b = '<path d="M-4,-13 H4 V-4 H13 V4 H4 V13 H-4 V4 H-13 V-4 H-4 Z" fill="' + f + '" stroke="' + STK + '" stroke-width="2" stroke-linejoin="round"/>';
+    return '<g transform="translate(40,40) rotate(' + (rot || 0) + ') scale(' + s + ')">' + b + '</g>';
+  }
+
+  function box(inner, isOpt) {
+    var cls = isOpt ? "skd-fig-opt" : "skd-fig-cell";
+    return '<svg viewBox="0 0 80 80" class="' + cls + '" role="img" aria-label="Gambar figural"><rect x="2" y="2" width="76" height="76" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>' + inner + '</svg>';
+  }
+
+  function dotAt(cIdx, filled) {
+    var p = CORNERS[((cIdx % 4) + 4) % 4];
+    return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="' + (filled ? "#111827" : "#FFFFFF") + '" stroke="#111827" stroke-width="2"/>';
+  }
+
+  function qBox() {
+    return box('<text x="40" y="52" text-anchor="middle" font-size="36" font-weight="900" fill="#102C52">?</text>', false);
+  }
+
+  function shuffleOpts(correctSvg, distractors) {
+    var arr = [{ svg: correctSvg, ok: true }];
+    for (var i = 0; i < distractors.length && arr.length < 5; i++) {
+      if (arr.every(function (x) { return x.svg !== distractors[i]; })) {
+        arr.push({ svg: distractors[i], ok: false });
+      }
+    }
+    for (var j = arr.length - 1; j > 0; j--) {
+      var k = Math.floor(rng() * (j + 1));
+      var tmp = arr[j]; arr[j] = arr[k]; arr[k] = tmp;
+    }
+    return {
+      o: arr.map(function (x) { return x.svg; }),
+      a: arr.findIndex(function (x) { return x.ok; })
+    };
+  }
+
+  var kinds = ["arrow", "tri", "chev", "pent", "pin"];
+  var out = [];
+  for (var i = 0; i < (count || 10); i++) {
+    var mode = i % 4;
+    if (mode === 0) {
+      // 1. Serial Rotasi 90 deg + Siklus 3 Warna + Titik Sudut Berjalan
+      var kd = kinds[Math.floor(rng() * kinds.length)];
+      var r0 = [0, 90, 180, 270][Math.floor(rng() * 4)];
+      var rStep = rng() < 0.5 ? 90 : -90;
+      var f0 = Math.floor(rng() * 3);
+      var c0 = Math.floor(rng() * 4);
+      var cStep = rng() < 0.5 ? 1 : -1;
+      var seqHtml = '<div class="skd-fig-row">';
+      for (var s = 0; s < 3; s++) {
+        seqHtml += box(shape(kd, f0 + s, r0 + s * rStep, 1) + dotAt(c0 + s * cStep, true), false);
+        seqHtml += '<span class="skd-fig-arr">→</span>';
+      }
+      seqHtml += qBox() + '</div>';
+      var rAns = r0 + 3 * rStep, fAns = f0 + 3, cAns = c0 + 3 * cStep;
+      var ansSvg = box(shape(kd, fAns, rAns, 1) + dotAt(cAns, true), true);
+      var dist = [
+        box(shape(kd, fAns + 1, rAns, 1) + dotAt(cAns, true), true),
+        box(shape(kd, fAns, rAns + 90, 1) + dotAt(cAns, true), true),
+        box(shape(kd, fAns, rAns, 1) + dotAt(cAns + 1, true), true),
+        box(shape(kd, fAns + 2, rAns + 180, 1) + dotAt(cAns + 2, true), true)
+      ];
+      var built = shuffleOpts(ansSvg, dist);
+      out.push({
+        g: "TIU · Figural Serial Fresh",
+        fig: true,
+        q: "Tentukan gambar yang paling tepat untuk melanjutkan pola deret berikut:" + seqHtml,
+        o: built.o, a: built.a,
+        e: "Ada 3 aturan serentak: (1) objek utama berputar " + (rStep > 0 ? "90° searah jarum jam" : "90° berlawanan jarum jam") + " tiap langkah, (2) warna isi berganti siklus putih → abu-abu → hitam (kotak ke-4 kembali " + FNAME[((fAns % 3) + 3) % 3] + "), dan (3) titik sudut bergeser 1 sudut " + (cStep > 0 ? "searah" : "berlawanan") + " jarum jam."
+      });
+    } else if (mode === 1) {
+      // 2. Analogi Transformasi 2-Aturan (A : B :: C : ?)
+      var k1 = kinds[Math.floor(rng() * kinds.length)];
+      var k2 = kinds[(kinds.indexOf(k1) + 1 + Math.floor(rng() * 3)) % kinds.length];
+      var rA = [0, 90, 180, 270][Math.floor(rng() * 4)];
+      var rC = [0, 90, 180, 270][Math.floor(rng() * 4)];
+      var dR = rng() < 0.5 ? 90 : 180;
+      var fA = rng() < 0.5 ? 0 : 2;
+      var fC = rng() < 0.5 ? 0 : 2;
+      var cA = Math.floor(rng() * 4);
+      var cC = Math.floor(rng() * 4);
+      var b1 = box(shape(k1, fA, rA, 1) + dotAt(cA, fA === 0), false);
+      var b2 = box(shape(k1, 2 - fA, rA + dR, 1) + dotAt(cA + 2, fA !== 0), false);
+      var b3 = box(shape(k2, fC, rC, 1) + dotAt(cC, fC === 0), false);
+      var rowHtml = '<div class="skd-fig-row">' + b1 + '<span class="skd-fig-arr">:</span>' + b2 + '<span class="skd-fig-arr">::</span>' + b3 + '<span class="skd-fig-arr">:</span>' + qBox() + '</div>';
+      var ansSvg2 = box(shape(k2, 2 - fC, rC + dR, 1) + dotAt(cC + 2, fC !== 0), true);
+      var dist2 = [
+        box(shape(k2, fC, rC + dR, 1) + dotAt(cC + 2, fC !== 0), true),
+        box(shape(k2, 2 - fC, rC, 1) + dotAt(cC + 2, fC !== 0), true),
+        box(shape(k2, 2 - fC, rC + dR, 1) + dotAt(cC, fC !== 0), true),
+        box(shape(k2, 1, rC + dR + 90, 1) + dotAt(cC + 1, fC === 0), true)
+      ];
+      var built2 = shuffleOpts(ansSvg2, dist2);
+      out.push({
+        g: "TIU · Figural Analogi Fresh",
+        fig: true,
+        q: "Pilih gambar yang memiliki hubungan transformasi sama seperti pasangan pertama:" + rowHtml,
+        o: built2.o, a: built2.a,
+        e: "Pola transformasi dari kotak 1 ke kotak 2: objek utama diputar " + dR + "° searah jarum jam, warna objek utama dan titik sudut saling berkebalikan (putih ↔ hitam), dan titik sudut berpindah ke sudut diagonal seberangnya."
+      });
+    } else if (mode === 2) {
+      // 3. Ketidaksamaan: 4 Rotasi Asimetris vs 1 Cerminan (Mirror)
+      var flipBase = function (rot, mirrored) {
+        var tr = 'translate(40,40) rotate(' + rot + ')' + (mirrored ? ' scale(-1,1)' : '');
+        return box(
+          '<g transform="' + tr + '">' +
+            '<path d="M-16,-18 H-4 V6 H16 V18 H-16 Z" fill="#102C52" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>' +
+            '<circle cx="11" cy="-10" r="6" fill="#F5B800" stroke="#111827" stroke-width="2"/>' +
+          '</g>',
+          true
+        );
+      };
+      var baseMirror = rng() < 0.5;
+      var rots = [0, 90, 180, 270];
+      var oddRot = rots[Math.floor(rng() * 4)];
+      var ansSvg3 = flipBase(oddRot, !baseMirror);
+      var dist3 = rots.map(function (rt) { return flipBase(rt, baseMirror); });
+      var built3 = shuffleOpts(ansSvg3, dist3);
+      out.push({
+        g: "TIU · Figural Ketidaksamaan Fresh",
+        fig: true,
+        q: "Empat gambar di bawah ini adalah objek yang sama yang hanya diputar. Tentukan SATU gambar yang berbeda (hasil pencerminan):",
+        o: built3.o, a: built3.a,
+        e: "Empat opsi lainnya identik jika diputar 90°/180°/270° (posisi lingkaran kuning selalu berada di sisi cekungan dalam huruf L yang sama). Hanya opsi kunci yang dicerminkan sehingga posisi kaki L dan lingkaran berlawanan arah."
+      });
+    } else {
+      // 4. Serial Penambahan Elemen (1 -> 2 -> 3 -> 4 titik) + Rotasi Jarum
+      var rStart = [0, 90, 180, 270][Math.floor(rng() * 4)];
+      var rDir = rng() < 0.5 ? 90 : -90;
+      var makeDial = function (nDots, rot, isOpt) {
+        var dots = "";
+        for (var d = 0; d < nDots; d++) dots += dotAt(d, true);
+        var hand = '<g transform="translate(40,40) rotate(' + rot + ')"><line x1="0" y1="8" x2="0" y2="-16" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/><polygon points="0,-22 5,-13 -5,-13" fill="#102C52"/></g>';
+        return box(dots + '<circle cx="40" cy="40" r="24" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>' + hand, isOpt);
+      };
+      var seq4 = '<div class="skd-fig-row">';
+      for (var s4 = 0; s4 < 3; s4++) {
+        seq4 += makeDial(s4 + 1, rStart + s4 * rDir, false) + '<span class="skd-fig-arr">→</span>';
+      }
+      seq4 += qBox() + '</div>';
+      var ansRot4 = rStart + 3 * rDir;
+      var ansSvg4 = makeDial(4, ansRot4, true);
+      var dist4 = [
+        makeDial(3, ansRot4, true),
+        makeDial(4, ansRot4 + 90, true),
+        makeDial(4, ansRot4 + 180, true),
+        makeDial(2, ansRot4 - 90, true)
+      ];
+      var built4 = shuffleOpts(ansSvg4, dist4);
+      out.push({
+        g: "TIU · Figural Serial Fresh",
+        fig: true,
+        q: "Amati perubahan jumlah titik sudut dan arah panah. Gambar selanjutnya yang tepat adalah:" + seq4,
+        o: built4.o, a: built4.a,
+        e: "Jumlah titik hitam di sudut bertambah +1 di setiap kotak (1 → 2 → 3 → 4 titik penuh), sementara jarum tengah berputar " + (rDir > 0 ? "90° searah jarum jam" : "90° berlawanan jarum jam") + " tiap langkah."
+      });
+    }
+  }
+  return out;
+};
