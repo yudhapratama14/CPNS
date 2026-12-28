@@ -82,8 +82,6 @@ document.addEventListener('click',function(e){var c=e.target.closest&&e.target.c
 n++;clearTimeout(tn);tn=setTimeout(function(){n=0},8000);
 if(n>5){n=0;return}
 e.stopPropagation();e.preventDefault();react(c,n)},true);
-document.addEventListener('pointermove',function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=0;ss().forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/160);look.x=+(dx/d*1.6*k).toFixed(2);look.y=+(dy/d*1.2*k).toFixed(2);draw(s)})})},{passive:true});
-(function bl(){setTimeout(function(){if(!closed){closed=true;ss().forEach(draw);setTimeout(function(){closed=false;ss().forEach(draw)},130)}bl()},2400+Math.random()*2800)})();
 })();
 ;
 
