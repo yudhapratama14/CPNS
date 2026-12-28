@@ -293,19 +293,19 @@
   }
 
   /* ========================================================================
-     4. WEEKLY ROTATION CALCULATION
+     4. DAILY ROTATION CALCULATION (Ganti otomatis tiap hari jam 00:00)
      ======================================================================== */
-  function getWeekInfo() {
+  function getDailyInfo() {
     var now = new Date();
-    var start = new Date(now.getFullYear(), 0, 1);
-    var dayOfYear = Math.floor((now - start) / 86400000);
-    var weekNo = Math.ceil((dayOfYear + start.getDay() + 1) / 7);
-    var dayOfWeek = now.getDay(); // 0=Sun..6=Sat
-    var daysUntilMon = dayOfWeek === 0 ? 1 : (8 - dayOfWeek);
-    return { year: now.getFullYear(), week: weekNo, seed: now.getFullYear() * 100 + weekNo, daysLeft: daysUntilMon };
+    var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    var seed = y * 10000 + m * 100 + d;
+    var nextMid = new Date(y, now.getMonth(), d + 1, 0, 0, 0, 0);
+    var hrsLeft = Math.max(1, Math.ceil((nextMid - now) / 3600000));
+    var lbl = now.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+    return { seed: seed, label: lbl, hrsLeft: hrsLeft };
   }
 
-  function buildWeeklySet(seed) {
+  function buildDailySet(seed) {
     var rng = mulberry32(seed);
     var hots = getAllHotsBank().slice().sort(function () { return rng() - 0.5; }).slice(0, 8);
     var num = genFreshNumericSet(seed + 777, 8);
@@ -560,9 +560,9 @@
     var go = el.querySelector("#pgDrGo");
     if (go) {
       go.onclick = function () {
-        var wk = getWeekInfo();
-        var runW = function (s) { openDrillModal("Drilling Mingguan #" + wk.week, buildWeeklySet(s), function () { runW(Date.now()); }); };
-        runW(wk.seed);
+        var dy = getDailyInfo();
+        var runD = function (s) { openDrillModal("Drilling Harian · " + dy.label, buildDailySet(s), function () { runD(Date.now()); }); };
+        runD(dy.seed);
       };
     }
   }
@@ -591,26 +591,26 @@
       anchorNav.insertAdjacentElement("afterend", lb);
     }
 
-    // B. Drilling Soal Segar & Mingguan Card on #peta
+    // B. Drilling Soal Segar & Harian Card on #peta
     var peta = document.getElementById("peta");
     if (peta && !peta.querySelector("#skdDrillCard")) {
-      var wk = getWeekInfo();
+      var dy = getDailyInfo();
       var st = getDrillStats();
       var card = document.createElement("section");
       card.id = "skdDrillCard";
       card.className = "skd-drill-card";
-      card.setAttribute("aria-label", "Drilling Soal Segar dan Mingguan");
+      card.setAttribute("aria-label", "Drilling Soal Segar dan Harian");
       card.innerHTML =
         '<div class="skd-drill-top">' +
           '<div class="skd-drill-brand">' +
             '<span class="skd-drill-mark">' + IC_BOLT + '</span>' +
             '<div class="skd-drill-titles">' +
-              '<h2>Drilling Soal Segar</h2>' +
-              '<p class="skd-drill-sub">Tipe soal baru beda dari latihan bab · tersimpan ke Progres Saya</p>' +
+              '<h2>Drilling Soal Harian</h2>' +
+              '<p class="skd-drill-sub">Soal baru ganti tiap hari, beda dari latihan bab · masuk Progres Saya</p>' +
             '</div>' +
           '</div>' +
           '<div class="skd-drill-badges">' +
-            '<span class="skd-drill-week">Minggu #' + wk.week + ' · Ganti ' + wk.daysLeft + ' hari lagi</span>' +
+            '<span class="skd-drill-week">Edisi ' + esc(dy.label) + ' · Ganti ' + dy.hrsLeft + ' jam lagi</span>' +
             '<span class="skd-drill-stat" id="skdDrillStat"' + (st ? '' : ' hidden') + '>' + (st ? (st.count + ' sesi · Rata-rata ' + st.avg + '%') : '') + '</span>' +
           '</div>' +
         '</div>' +
@@ -618,9 +618,9 @@
           '<button type="button" class="skd-drill-btn is-hero" id="drBtnWeek">' +
             '<span class="skd-db-ic">' + IC_CAL + '</span>' +
             '<span class="skd-db-body">' +
-              '<span class="skd-db-kicker">Rotasi Otomatis Tiap Senin</span>' +
-              '<b>Drilling Mingguan (20 Soal)</b>' +
-              '<small>Campuran TWK, TIU Numerik, Figural SVG &amp; TKP segar mingguan</small>' +
+              '<span class="skd-db-kicker">Rotasi Otomatis Tiap Hari</span>' +
+              '<b>Drilling Harian (20 Soal)</b>' +
+              '<small>Campuran TWK, TIU Numerik, Figural SVG &amp; TKP segar tiap hari</small>' +
             '</span>' +
             '<span class="skd-db-cta"><span>Mulai</span>' + IC_ARROW + '</span>' +
           '</button>' +
@@ -657,8 +657,8 @@
       else peta.appendChild(card);
 
       card.querySelector("#drBtnWeek").onclick = function () {
-        var runW = function (s) { openDrillModal("Drilling Mingguan #" + wk.week, buildWeeklySet(s), function () { runW(Date.now()); }); };
-        runW(wk.seed);
+        var runD = function (s) { openDrillModal("Drilling Harian · " + dy.label, buildDailySet(s), function () { runD(Date.now()); }); };
+        runD(dy.seed);
       };
       card.querySelector("#drBtnNum").onclick = function () {
         var runN = function () { openDrillModal("Drilling Numerik & Deret Fresh", genFreshNumericSet(Date.now(), 15), runN); };
