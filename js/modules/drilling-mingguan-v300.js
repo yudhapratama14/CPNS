@@ -115,6 +115,10 @@
     return { o: vals.map(fmt || function (x) { return String(x); }), a: a };
   }
 
+  function frac(n, d) {
+    return '<span class="skd-frac" aria-label="' + esc(String(n)) + ' per ' + esc(String(d)) + '"><span class="fn">' + n + '</span><span class="fd">' + d + '</span></span>';
+  }
+
   function genFreshNumericSet(seed, count) {
     var rng = mulberry32(seed);
     var out = [];
@@ -123,11 +127,11 @@
       if (type === 0) {
         // Pecahan Istimewa: (3/8 atau 5/8 atau 7/8 atau 1/6) dari kelipatan
         var fracs = [
-          { p: "37,5%", n: 3, d: 8, lbl: "3/8" },
-          { p: "62,5%", n: 5, d: 8, lbl: "5/8" },
-          { p: "87,5%", n: 7, d: 8, lbl: "7/8" },
-          { p: "16,67%", n: 1, d: 6, lbl: "1/6" },
-          { p: "83,33%", n: 5, d: 6, lbl: "5/6" }
+          { p: "37,5%", n: 3, d: 8 },
+          { p: "62,5%", n: 5, d: 8 },
+          { p: "87,5%", n: 7, d: 8 },
+          { p: "16,67%", n: 1, d: 6 },
+          { p: "83,33%", n: 5, d: 6 }
         ];
         var f = fracs[Math.floor(rng() * fracs.length)];
         var mult = 20 + Math.floor(rng() * 55);
@@ -139,10 +143,10 @@
           g: "TIU · Berhitung Fresh",
           q: "Nilai dari " + f.p + " × " + base + " + " + addN + " adalah ...",
           o: built.o, a: built.a,
-          e: "Ubah " + f.p + " menjadi pecahan istimewa " + f.lbl + ". Maka (" + f.lbl + ") × " + base + " = " + (f.n * mult) + ". Lalu " + (f.n * mult) + " + " + addN + " = " + ans + "."
+          e: "Ubah " + f.p + " menjadi pecahan istimewa " + frac(f.n, f.d) + ". Maka " + frac(f.n, f.d) + " × " + base + " = " + (f.n * mult) + ". Lalu " + (f.n * mult) + " + " + addN + " = " + ans + "."
         });
       } else if (type === 1) {
-        // Identitas Aljabar: (a^2 - b^2) / (a + b) + c  atau  (a^3 - b^3) / (a^2 + ab + b^2) + c
+        // Identitas Aljabar: (a^3 - b^3) / (a^2 + ab + b^2) + c
         var a = 2020 + Math.floor(rng() * 15);
         var diff = 2 + Math.floor(rng() * 6);
         var b = a - diff;
@@ -151,9 +155,9 @@
         var built = makeUniqueOpts(ans, [-3, -1, 2, 4, 6], rng);
         out.push({
           g: "TIU · Aljabar Kilat Fresh",
-          q: "Nilai dari (" + a + "³ − " + b + "³) / (" + a + "² + " + a + "×" + b + " + " + b + "²) + " + c + " adalah ...",
+          q: "Nilai dari " + frac(a + "³ − " + b + "³", a + "² + " + a + "×" + b + " + " + b + "²") + " + " + c + " adalah ...",
           o: built.o, a: built.a,
-          e: "Gunakan identitas selisih kubus: (a³ − b³) / (a² + ab + b²) = a − b = " + a + " − " + b + " = " + diff + ". Kemudian " + diff + " + " + c + " = " + ans + "."
+          e: "Gunakan identitas selisih kubus: " + frac("a³ − b³", "a² + ab + b²") + " = a − b = " + a + " − " + b + " = " + diff + ". Kemudian " + diff + " + " + c + " = " + ans + "."
         });
       } else if (type === 2) {
         // Deret Bertingkat 2 Fresh
@@ -180,7 +184,7 @@
           g: "TIU · Aritmetika Sosial Fresh",
           q: "Sebuah toko memberikan diskon ganda " + d1 + "% + " + d2 + "%. Total diskon tunggal yang setara adalah ...",
           o: built.o, a: built.a,
-          e: "Rumus diskon ganda: a + b − (a×b)/100 = " + d1 + " + " + d2 + " − (" + d1 + "×" + d2 + ")/100 = " + tot + "%. Jebakan klasik adalah menjumlahkan langsung jadi " + (d1 + d2) + "%."
+          e: "Rumus diskon ganda: a + b − " + frac("a × b", "100") + " = " + d1 + " + " + d2 + " − " + frac(d1 + " × " + d2, "100") + " = " + tot + "%. Jebakan klasik adalah menjumlahkan langsung jadi " + (d1 + d2) + "%."
         });
       } else {
         // Proyek Berbalik Nilai Fresh
@@ -196,7 +200,7 @@
           g: "TIU · Soal Cerita Fresh",
           q: "Suatu pekerjaan dapat diselesaikan " + p1 + " pekerja dalam " + h1 + " hari. Jika pekerjaan harus selesai dalam " + h2 + " hari, tambahan pekerja yang dibutuhkan adalah ...",
           o: built.o, a: built.a,
-          e: "Perbandingan berbalik nilai: P₂ = (" + p1 + " × " + h1 + ") / " + h2 + " = " + p2 + " pekerja. Tambahan pekerja = " + p2 + " − " + p1 + " = " + addP + " orang."
+          e: "Perbandingan berbalik nilai: P₂ = " + frac(p1 + " × " + h1, h2) + " = " + p2 + " pekerja. Tambahan pekerja = " + p2 + " − " + p1 + " = " + addP + " orang."
         });
       }
     }
