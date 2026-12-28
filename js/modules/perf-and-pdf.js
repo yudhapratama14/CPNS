@@ -140,8 +140,9 @@
   try {
     var saved = localStorage.getItem(ECO_KEY);
     var prefReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var lowCpu = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4;
-    if (saved === "1" || (saved === null && (prefReduce || lowCpu))) applyEco(true);
+    var lowMem = typeof navigator.deviceMemory === "number" && navigator.deviceMemory > 0 && navigator.deviceMemory <= 2;
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    if (saved === "1" || (saved === null && (prefReduce || lowMem || saveData))) applyEco(true);
   } catch (e) {}
 
   function mountEcoBtn() {

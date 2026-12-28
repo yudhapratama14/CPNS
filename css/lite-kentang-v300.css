@@ -38,22 +38,6 @@ html.skd-lite .pgx-card {
   box-shadow: none !important;
 }
 
-/* Matikan backdrop-filter & animasi infinite secara default di layar HP (<=899px) */
-@media (max-width: 899px) {
-  html:not(.skd-lite-off) *,
-  html:not(.skd-lite-off) *::before,
-  html:not(.skd-lite-off) *::after {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-  html:not(.skd-lite-off) body #nav {
-    background: #FFFFFF !important;
-  }
-  html:not(.skd-lite-off)[data-theme="dark"] body #nav {
-    background: #131D2E !important;
-  }
-}
-
 /* ---- 2. Pill Mode Ringan di Sidebar (gantikan tombol Hemat CPU duplikat) ---- */
 html body #nav #skdEcoBtn,
 html body #nav button#skdEcoBtn.skd-eco-btn,

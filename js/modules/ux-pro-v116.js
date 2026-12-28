@@ -296,14 +296,14 @@
     }
     var curFont = lsGet("skd-font") || "default";
     var curSepia = lsGet("skd-sepia") === "1";
-    var curEco = document.documentElement.classList.contains("eco-cpu");
+    var curEco = document.documentElement.classList.contains("skd-lite") || document.documentElement.classList.contains("eco-cpu");
     var isDark = document.documentElement.getAttribute("data-theme") === "dark";
     ov.querySelector("#skdSetBox").innerHTML =
       '<div class="sset-hd"><h3>Pengaturan Tampilan</h3><button type="button" class="pgx-btn" id="ssetX">Tutup</button></div>' +
       '<div class="sset-row"><span>Tema warna</span><button type="button" id="ssetTheme">' + (isDark ? "Gelap" : "Terang") + '</button></div>' +
       '<div class="sset-row"><span>Mode Kertas Sepia</span><button type="button" id="ssetSepia">' + (curSepia ? "ON" : "OFF") + '</button></div>' +
       '<div class="sset-row"><span>Font baca</span><select id="ssetFont"><option value="default"' + (curFont === "default" ? " selected" : "") + '>Figtree (Default)</option><option value="serif"' + (curFont === "serif" ? " selected" : "") + '>Georgia (Serif)</option><option value="lexend"' + (curFont === "lexend" ? " selected" : "") + '>Lega (Easy Read)</option></select></div>' +
-      '<div class="sset-row"><span>Mode Hemat CPU</span><button type="button" id="ssetEco">' + (curEco ? "Aktif" : "OFF") + '</button></div>' +
+      '<div class="sset-row"><span>Mode Ringan (HP Kentang)</span><button type="button" id="ssetEco">' + (curEco ? "ON" : "OFF") + '</button></div>' +
       '<div class="sset-row"><span>Panduan awal</span><button type="button" id="ssetOnb">Lihat ulang</button></div>';
     ov.hidden = false;
     ov.querySelector("#ssetX").onclick = function () { ov.hidden = true; };
@@ -321,8 +321,12 @@
     ov.querySelector("#ssetSepia").onclick = function () { applySepia(!document.documentElement.classList.contains("skd-sepia")); openSettings(); };
     ov.querySelector("#ssetFont").onchange = function () { applyFont(this.value); };
     ov.querySelector("#ssetEco").onclick = function () {
-      var eb = document.getElementById("skdEcoBtn");
-      if (eb) eb.click();
+      var next = !(document.documentElement.classList.contains("skd-lite") || document.documentElement.classList.contains("eco-cpu"));
+      if (typeof window.__skdSetLite === "function") window.__skdSetLite(next, true);
+      else {
+        var eb = document.getElementById("skdEcoBtn");
+        if (eb) eb.click();
+      }
       openSettings();
     };
     var onb = ov.querySelector("#ssetOnb");

@@ -20,15 +20,18 @@
      ======================================================================== */
   var LITE_KEY = "skd-lite-mode";
   function isLowEndDevice() {
-    var mem = navigator.deviceMemory || 8;
-    var cpu = navigator.hardwareConcurrency || 8;
-    var mobile = window.innerWidth <= 899 || /Android|Mobile|iPhone/i.test(navigator.userAgent || "");
-    return mem <= 4 || cpu <= 4 || mobile;
+    var mem = typeof navigator.deviceMemory === "number" ? navigator.deviceMemory : 0;
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    return (mem > 0 && mem <= 2) || saveData || reduceMotion;
   }
   function getLitePref() {
     var saved = lsGet(LITE_KEY, "");
     if (saved === "1") return true;
     if (saved === "0") return false;
+    var ecoSaved = lsGet("skd-eco-cpu", "");
+    if (ecoSaved === "1") return true;
+    if (ecoSaved === "0") return false;
     return isLowEndDevice();
   }
   function stripHeavySvgAnim() {
@@ -57,6 +60,7 @@
       if (st) st.textContent = on ? "ON" : "OFF";
     });
   }
+  window.__skdSetLite = applyLite;
   applyLite(getLitePref(), false);
 
   /* ========================================================================
