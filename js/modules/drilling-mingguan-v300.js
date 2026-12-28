@@ -424,8 +424,8 @@
   function buildDailySet(seed) {
     var rng = mulberry32(seed);
     var hots = getAllHotsBank().slice().sort(function () { return rng() - 0.5; }).slice(0, 10);
-    var num = genFreshNumericSet(seed + 777, 10);
-    var fig = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(seed + 313, 5) : [];
+    var num = genFreshNumericSet(seed + 777, 9);
+    var fig = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(seed + 313, 6) : [];
     return hots.concat(num, fig).sort(function () { return rng() - 0.5; });
   }
 
@@ -765,7 +765,7 @@
             '<button type="button" class="skd-drill-btn is-fig" id="drBtnFig">' +
               '<span class="skd-db-ic">' + IC_FIG + '</span>' +
               '<b>Figural HOTS</b>' +
-              '<small>6 pola SVG sulit<br>matriks &amp; XOR</small>' +
+              '<small>12 pola SVG HOTS<br>4-nilai, kubus &amp; lipatan</small>' +
               '<span class="skd-db-pill">12 soal baru</span>' +
             '</button>' +
             '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
