@@ -2234,18 +2234,14 @@ html[data-theme="dark"] body div#kopiHome#kopiHome.kopi .kopi-offer .pv-btn {
   border-color: rgba(148, 163, 184, 0.28) !important;
 }
 
-/* #kopiThanks: Tali gantung pendek pas & rapat */
+/* #kopiThanks: Tali gantung otomatis pas menempel atas & bawah lewat var(--tali) */
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks {
-  margin-top: 16px !important;
+  margin-top: 6px !important;
   padding: 18px 22px 18px !important;
   border-radius: 24px !important;
   background: #FFFFFF !important;
   border: 1px solid rgba(15, 23, 42, 0.07) !important;
   box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
-}
-html body section#kopiThanks#kopiThanks.kopi-thanks::after {
-  top: -18px !important;
-  height: 23px !important;
 }
 html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks {
   background: #162236 !important;
