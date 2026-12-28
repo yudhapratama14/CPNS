@@ -119,6 +119,127 @@ html[data-theme="dark"] .skd-lite-btn.is-on b {
   background: rgba(34, 197, 94, 0.2);
 }
 
+/* ---- 2a. Hero Beranda, Lanjut Baca, Pencarian & Maskot — Selaras dengan Subtes & Drilling ---- */
+html body #lbCard,
+html:not([data-theme="dark"]) body #lbCard {
+  border-radius: 22px !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 10px 26px -16px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+html[data-theme="dark"] body #lbCard {
+  background: #162236 !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.5) !important;
+}
+@media (hover: hover) {
+  html body #lbCard:hover {
+    transform: translateY(-2px) !important;
+  }
+}
+html body #lbCard .lb-ic {
+  border-radius: 999px !important;
+}
+html body #lbCard .lb-bar {
+  height: 5px !important;
+  border-radius: 999px !important;
+}
+
+html body header.home .hero,
+html:not([data-theme="dark"]) body header.home .hero {
+  border-radius: 26px !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 14px 34px -18px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+html[data-theme="dark"] body header.home .hero {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.55) !important;
+}
+html body header.home .hero .hero-clock {
+  border-radius: 18px !important;
+  box-shadow: 0 10px 22px -12px rgba(16, 44, 82, 0.42) !important;
+}
+html body header.home .hero .rf-btn {
+  border-radius: 999px !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.14) !important;
+}
+html[data-theme="dark"] body header.home .hero .rf-btn {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+html body header.home .hero .live-card {
+  border-radius: 16px !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+html[data-theme="dark"] body header.home .hero .live-card {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+/* Search bar pill lembut */
+html body #peta .search,
+html:not([data-theme="dark"]) body #peta .search {
+  border-radius: 999px !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.15), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+}
+html[data-theme="dark"] body #peta .search {
+  background: #162236 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+html body #peta .search .s-ic,
+html body #peta .search > svg,
+html body #peta .search button[type="submit"],
+html body #peta .search .srch-ic {
+  border-radius: 999px !important;
+}
+
+/* Gelembung Maskot (.mk-bubble): perbaiki tombol bawah terpotong & selaraskan kartu */
+html body header.home .mk-bubble,
+html:not([data-theme="dark"]) body header.home .mk-bubble {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 18px 20px 16px !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 10px 26px -16px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+}
+html[data-theme="dark"] body header.home .mk-bubble {
+  background: #162236 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.5) !important;
+}
+html body header.home .mk-bubble .mk-ft {
+  margin-top: 12px !important;
+  padding-top: 10px !important;
+}
+
+/* Kartu Update Kepmen (.upd-badge) */
+html body header.home .upd-badge,
+html:not([data-theme="dark"]) body header.home .upd-badge {
+  border-radius: 22px !important;
+  padding: 16px 20px !important;
+  border: 1px solid rgba(22, 163, 74, 0.2) !important;
+  box-shadow: 0 10px 26px -16px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+}
+html[data-theme="dark"] body header.home .upd-badge {
+  border-color: rgba(34, 197, 94, 0.28) !important;
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Mode Ringan HP Kentang: seluruh kartu beranda ikut datar & hemat GPU */
+html.skd-lite body #lbCard,
+html.skd-lite body header.home .hero,
+html.skd-lite body #peta .search,
+html.skd-lite body header.home .mk-bubble,
+html.skd-lite body header.home .upd-badge {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
 /* ---- 2b. Kartu Subtes (#tiles: TWK, TIU, TKP) — Gaya Kartu Miring + Garis Putus-Putus ---- */
 html body #tiles.tiles,
 html:not([data-theme="dark"]) body #tiles.tiles {
