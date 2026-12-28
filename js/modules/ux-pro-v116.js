@@ -245,11 +245,34 @@
     };
     row.querySelector("#kmCpy").onclick = function () {
       var b = this;
+      var done = function () {
+        b.textContent = "✓ Tersalin";
+        setTimeout(function () { b.textContent = "Salin"; }, 1800);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(kode).then(function () {
-          b.textContent = "✓ Tersalin";
-          setTimeout(function () { b.textContent = "Salin"; }, 1800);
+        navigator.clipboard.writeText(kode).then(done, function () {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = kode;
+            ta.style.cssText = "position:fixed;opacity:0;top:0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+            done();
+          } catch (e) {}
         });
+      } else {
+        try {
+          var ta2 = document.createElement("textarea");
+          ta2.value = kode;
+          ta2.style.cssText = "position:fixed;opacity:0;top:0";
+          document.body.appendChild(ta2);
+          ta2.select();
+          document.execCommand("copy");
+          ta2.remove();
+          done();
+        } catch (e) {}
       }
     };
     card.insertBefore(row, card.querySelector(".skd-email-rec"));

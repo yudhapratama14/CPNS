@@ -23,7 +23,7 @@
     if (Array.isArray(hist2) && hist2.length) hist = hist.concat(hist2);
     var logs = jget("skd-skorlog", []);
     if (!Array.isArray(logs)) logs = [];
-    var all = logs.length ? logs : hist;
+    var all = hist.concat(logs);
     var act = jget("skd-actlog", {});
     if (!act || typeof act !== "object") act = {};
     var skRaw = jget("skd-streak", null);
@@ -119,7 +119,7 @@
       var cur = getRealStats();
       var txt = "📊 Ringkasan Saku CPNS gw\n• Skor terbaik: " + cur.best.tot + "/550 (TWK " + cur.best.twk + " · TIU " + cur.best.tiu + " · TKP " + cur.best.tkp + ")\n• Streak belajar: " + cur.streak + " hari\nBelajar gratis di https://yudhapratama14.github.io/CPNS";
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { say("✓ Weekly Wrapped tersalin! Siap paste ke Story/WA."); }, function () { say("Gagal menyalin otomatis."); });
+        navigator.clipboard.writeText(txt).then(function () { say("✓ Ringkasan progres tersalin! Siap paste ke Story/WA."); }, function () { say("Gagal menyalin otomatis."); });
       } else say("Browser belum mendukung salin otomatis.");
     });
     wrap.querySelector("#pgxNotif").addEventListener("click", function () {
