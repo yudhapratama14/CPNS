@@ -104,7 +104,7 @@ var K='#14161C',S='<g class="cup-st" fill="none" stroke="'+K+'" stroke-width="2"
 +'<ellipse cx="11.6" cy="35" rx="2.6" ry="1.8" fill="#FF9DB0"/><ellipse cx="36.4" cy="35" rx="2.6" ry="1.8" fill="#FF9DB0"/>';
 function skin(){document.querySelectorAll('.kopi-ic svg:not([data-kx])').forEach(function(s){s.setAttribute('data-kx','1');s.innerHTML=S})}
 var q;function go(){if(q)return;q=requestAnimationFrame(function(){q=0;skin()})}
-function init(){skin();new MutationObserver(go).observe(document.body,{childList:true,subtree:true})}
+function init(){skin();setTimeout(skin,800)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 ;

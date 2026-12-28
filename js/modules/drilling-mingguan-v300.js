@@ -62,6 +62,9 @@
   }
   window.__skdSetLite = applyLite;
   applyLite(getLitePref(), false);
+  document.addEventListener("visibilitychange", function () {
+    document.documentElement.classList.toggle("skd-tab-hidden", !!document.hidden);
+  });
 
   /* ========================================================================
      2. BANK DRILLING KHUSUS TWK & TKP HOTS BARU (Berbeda dari Latihan Reguler!)

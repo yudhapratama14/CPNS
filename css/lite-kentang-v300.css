@@ -5,7 +5,51 @@
    - Kartu & Modal Drilling Soal Segar yang super ringan & bersih
    ========================================================================== */
 
-/* ---- 1. MODE RINGAN (HP KENTANG): aktif otomatis di HP / RAM<=4GB atau toggle manual ---- */
+/* ---- 0. GLOBAL COOL-CPU BASELINE (Aktif di SEMUA laptop & HP agar kipas tidak nyala saat idle!) ---- */
+html.skd-tab-hidden *,
+html.skd-tab-hidden *::before,
+html.skd-tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+/* Hapus backdrop-filter blur permanen di #nav (hemat ~80% GPU compositing tanpa ubah tampilan) */
+html body #nav {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #FFFFFF !important;
+}
+html[data-theme="dark"] body #nav {
+  background: #131D2E !important;
+}
+/* Hentikan animasi 60FPS dekoratif pemakan CPU/GPU (conic-gradient, box-shadow glow, steam, breathing) */
+html body .kw li[data-t="4"],
+html body .kw li[data-t="4"]::before,
+html body .kw li[data-t="4"]::after,
+html body .kw li[data-t="4"] .kw-av,
+html body .kw li[data-t="4"] .kw-bdg,
+html body #kopiHome .kq-nm::after,
+html body .cta-wrap .cta-latih,
+html body .cta-wrap .cta-latih::after,
+html body .cta-ic svg,
+html body .cta-go,
+html body #pwaBar.on,
+html body .mk-all,
+html body .mk-arm,
+html body .mk-arm-l,
+html body .mk-tail,
+html body .mk-eyes,
+html body .mk-shadow,
+html body .cup-st,
+html body .nk-steam,
+html body .ab-steam,
+html body .kc-steam,
+html body .kc-cup,
+html body .lv-dot,
+html body .dd .s {
+  animation: none !important;
+  filter: none !important;
+}
+
+/* ---- 1. MODE RINGAN (HP KENTANG): aktif otomatis di HP / RAM<=2GB atau toggle manual ---- */
 html.skd-lite *,
 html.skd-lite *::before,
 html.skd-lite *::after {
