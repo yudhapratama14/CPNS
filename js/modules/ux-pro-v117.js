@@ -161,7 +161,7 @@
       ],
       [
         "Apa bedanya Progres Saya Rp5.000 dengan Traktir Kopi?",
-        "<b>Progres Saya (Rp5.000)</b> fokus untuk analitik belajar, simpan cloud lintas perangkat, dan download PDF pembahasan tryout. <b>Traktir Kopi (Rp20rb / Rp25rb / Rp30rb)</b> terpisah dan berhadiah PDF Jurus Kilat materi (TKP / TIU / TWK)."
+        "<b>Progres Saya (Rp5.000)</b> fokus untuk analitik belajar, simpan cloud lintas perangkat, dan download PDF pembahasan tryout. <b>Traktir Kopi (Rp20rb / Rp25rb / Rp30rb / Rp50rb+ The Leader)</b> terpisah dan berhadiah PDF Jurus Kilat materi (TKP / TIU / TWK)."
       ],
       [
         "Apakah perlu bikin akun atau login email?",

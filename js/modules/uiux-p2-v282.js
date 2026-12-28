@@ -69,7 +69,7 @@
   function enhanceKopiModal() {
     var ov = document.querySelector(".kp-ov.is-open");
     if (!ov || ov.querySelector(".skd-tier-step")) return;
-    var anchor = ov.querySelector(".kp-pdfpromo, .kp-sub, .kp-hd, h3");
+    var anchor = ov.querySelector(".kp-hero") || ov.querySelector(".kp-pdfpromo, .kp-sub, h3");
     if (!anchor) return;
     var step = document.createElement("div");
     step.className = "skd-tier-step";

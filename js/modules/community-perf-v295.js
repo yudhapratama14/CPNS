@@ -128,7 +128,7 @@
           ["Gimana cara pindah progres dari HP ke Laptop?", "Buka menu Progres Saya → Pindah Progres, klik Simpan progres sekarang (atau pakai QR Transfer), lalu di perangkat baru masukkan kode 8 karakter lu di tab Pulihkan di sini."],
           ["Kenapa muncul peringatan simpanan baru dari perangkat lain?", "Artinya kode lu baru dipakai menyimpan dari HP/laptop lain. Jika itu perangkat lu sendiri, klik Simpan progres sekarang untuk menggabung. Jika bukan, klik Ganti kode baru supaya kode lama langsung dimatikan."],
           ["Lupa kode Progres Saya, gimana cara pulihkan?", "Buka menu Progres Saya → Pindah Progres → tab Pulihkan di sini → klik Lupa kode? Cari lewat No HP, atau simpan cadangan pakai Backup Kode (.txt)."],
-          ["Bedanya Progres Saya Rp5.000 dengan Traktir Kopi?", "Rp5.000 membuka fitur Progres Saya + cloud sync + PDF pembahasan tryout. Traktir Kopi (Rp20rb TKP, Rp25rb TKP+TIU, Rp30rb TKP+TIU+TWK) terpisah dan berhadiah PDF Jurus Kilat materi."],
+          ["Bedanya Progres Saya Rp5.000 dengan Traktir Kopi?", "Rp5.000 membuka fitur Progres Saya + cloud sync + PDF pembahasan tryout. Traktir Kopi (Rp20rb TKP, Rp25rb TKP+TIU, Rp30rb TKP+TIU+TWK, Rp50rb+ The Leader + semua PDF) terpisah dan berhadiah PDF Jurus Kilat materi."],
           ["Kenapa progres suka reset kalau dibuka dari IG / X / TikTok?", "Browser bawaan aplikasi sosmed menghapus data lokal saat tab ditutup. Selalu buka Saku CPNS langsung di Chrome atau Safari agar progres awet."],
           ["Gimana cara instal Saku CPNS jadi aplikasi di HP?", "Di Android (Chrome): ketuk titik tiga kanan atas → Tambahkan ke layar utama. Di iPhone (Safari): ketuk ikon Share (kotak panah atas) → Add to Home Screen."]
         ];
