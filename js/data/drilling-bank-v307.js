@@ -1,0 +1,400 @@
+/* ==========================================================================
+   Saku CPNS - Bank Soal Tambahan Drilling Kasus HOTS TWK & TKP (v307)
+   30 kasus HOTS baru (12 TWK + 18 TKP) mengacu Kepmen PANRB 674/2026.
+   Total bersama 15 kasus inti = 45 kasus HOTS non-bab (seimbang, bukan panjang=benar).
+   ========================================================================== */
+window.SKD_DRILL_EXTRA = [
+  /* ---- 12 TWK HOTS BARU ---- */
+  {
+    g: "TWK · Integritas",
+    q: "Seorang pejabat pembuat komitmen menerima kiriman bingkisan hari raya bernilai Rp1.500.000 dari vendor yang sedang mengikuti lelang di kantornya, dan bingkisan itu diantar langsung ke rumah saat ia sedang dinas luar. Tindakan yang paling sesuai Pasal 12B UU Tipikor adalah...",
+    o: [
+      "Menyimpan bingkisan tersebut di gudang rumah sampai proses lelang selesai diumumkan",
+      "Melaporkan penerimaan bingkisan ke KPK atau UPG paling lambat 30 hari kerja sejak diterima",
+      "Membagikan isi bingkisan kepada tetangga sekitar agar tidak dinikmati oleh keluarga sendiri",
+      "Mengembalikan bingkisan secara diam-diam tanpa perlu membuat catatan atau laporan resmi",
+      "Menyerahkan bingkisan kepada panitia lelang lain agar nilainya dibagi rata untuk operasional"
+    ],
+    a: 1,
+    e: "Gratifikasi yang berhubungan dengan jabatan dan berlawanan dengan kewajiban wajib dilaporkan ke KPK (atau melalui Unit Pengendalian Gratifikasi) maksimal 30 hari kerja sejak diterima agar pidana Pasal 12B gugur (Pasal 12C)."
+  },
+  {
+    g: "TWK · Integritas",
+    q: "Dalam audit internal, seorang auditor muda menemukan selisih nota perjalanan dinas milik atasannya sendiri sebesar Rp850.000. Atasan tersebut memintanya menutup temuan karena nilainya dianggap kecil. Sikap berintegritas yang tepat adalah...",
+    o: [
+      "Menghapus temuan tersebut dari draf laporan demi menjaga keharmonisan hubungan kerja tim",
+      "Tetap mencatat temuan secara objektif dalam kertas kerja audit dan melaporkannya sesuai prosedur",
+      "Meminta atasan mengganti uang tersebut secara pribadi lalu menghilangkan seluruh bukti nota",
+      "Menunda penyerahan laporan audit sampai atasan tersebut dipindah tugaskan ke unit kerja lain",
+      "Mengumumkan selisih nota tersebut di grup percakapan umum pegawai agar menjadi pelajaran bersama"
+    ],
+    a: 1,
+    e: "Integritas auditor menuntut objektivitas tanpa pandang bulu dan tanpa memandang besar kecilnya nominal. Temuan wajib dicatat sesuai bukti audit dan diproses lewat jalur resmi."
+  },
+  {
+    g: "TWK · Nasionalisme",
+    q: "Sejumlah pelaku usaha lokal menolak menggunakan produk tekstil dalam negeri untuk seragam perusahaan dengan alasan merek impor lebih bergengsi, padahal kualitas dan harga produksi UMKM dalam negeri setara. Sikap tersebut kurang selaras dengan semangat nasionalisme ekonomi karena...",
+    o: [
+      "Perusahaan swasta dilarang keras membeli barang apa pun yang berasal dari luar negeri",
+      "Mengabaikan keberpihakan pada daya saing produksi dalam negeri yang menopang kemandirian bangsa",
+      "Setiap seragam perusahaan swasta wajib disetujui terlebih dahulu oleh Kementerian Perindustrian",
+      "Produk impor selalu dikenakan sanksi pidana jika dipakai untuk kebutuhan seragam kerja rutin",
+      "Nasionalisme ekonomi menuntut penghentian seluruh hubungan perdagangan internasional secara total"
+    ],
+    a: 1,
+    e: "Nasionalisme ekonomi bukan menutup diri secara total dari perdagangan global (bukan chauvinisme), melainkan berpihak pada produk dalam negeri yang berkualitas untuk memperkuat kemandirian ekonomi nasional."
+  },
+  {
+    g: "TWK · Bela Negara",
+    q: "Seorang tenaga kesehatan ASN mengajukan diri bertugas selama enam bulan di pulau terluar yang mengalami kekurangan dokter meski tunjangan daerahnya tidak lebih besar daripada di kota asal. Unsur dasar bela negara yang paling dominan ditunjukkan adalah...",
+    o: [
+      "Kesadaran berbangsa melalui penguasaan taktik pertahanan wilayah laut secara militer",
+      "Rela berkorban untuk bangsa dan negara demi pemerataan hak kesehatan warga perbatasan",
+      "Kemampuan awal bela negara berupa ketangkasan fisik menghadapi ancaman bersenjata asing",
+      "Kepatuhan administratif semata karena setiap ASN wajib menerima mutasi tanpa syarat apa pun",
+      "Keyakinan pada ideologi negara dengan cara membentuk organisasi politik di wilayah perbatasan"
+    ],
+    a: 1,
+    e: "Lima nilai dasar bela negara meliputi cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila, rela berkorban untuk bangsa dan negara, serta kemampuan awal bela negara. Mengesampingkan kenyamanan pribadi demi warga terluar mencerminkan rela berkorban."
+  },
+  {
+    g: "TWK · Bela Negara",
+    q: "Dalam kerangka Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata) menurut Pasal 30 ayat (2) UUD 1945, kedudukan Polri dan warga negara masing-masing adalah...",
+    o: [
+      "TNI dan Polri sebagai kekuatan utama, sedangkan seluruh rakyat sebagai kekuatan pendukung",
+      "TNI sebagai kekuatan utama tunggal, sedangkan Polri dan rakyat menjadi kekuatan cadangan",
+      "Rakyat sebagai kekuatan utama, sedangkan TNI dan Polri bertindak sebagai kekuatan pendukung",
+      "Polri sebagai kekuatan utama keamanan luar negeri, sedangkan TNI fokus pada ketertiban sipil",
+      "TNI, Polri, dan seluruh organisasi kemasyarakatan berkedudukan sejajar sebagai kekuatan utama"
+    ],
+    a: 0,
+    e: "Pasal 30 ayat (2) UUD 1945 menegaskan usaha pertahanan dan keamanan negara dilaksanakan melalui Sishankamrata oleh TNI dan Polri sebagai kekuatan utama, serta rakyat sebagai kekuatan pendukung."
+  },
+  {
+    g: "TWK · Pancasila",
+    q: "Pemerintah menetapkan kebijakan subsidi listrik tepat sasaran hanya bagi rumah tangga miskin dan rentan, sambil mencabut subsidi bagi golongan rumah tangga mewah. Kebijakan ini paling kuat mengaktualisasikan nilai instrumental sila...",
+    o: [
+      "Sila kedua karena seluruh warga negara berhak menerima jumlah subsidi rupiah yang sama persis",
+      "Sila kelima karena distribusi sumber daya diarahkan pada keadilan proporsional dan pemerataan",
+      "Sila ketiga karena penghematan anggaran listrik bertujuan memperkuat persatuan antarprovinsi",
+      "Sila keempat karena penetapan tarif listrik diputuskan melalui jajak pendapat seluruh pelanggan",
+      "Sila pertama karena kebijakan subsidi mendorong masyarakat hidup hemat sesuai ajaran agama"
+    ],
+    a: 1,
+    e: "Keadilan sosial (Sila ke-5) bersifat proporsional (bukan rata sama persis untuk kaya dan miskin), yakni memprioritaskan kelompok rentan agar kesenjangan sosial berkurang."
+  },
+  {
+    g: "TWK · UUD 1945",
+    q: "Apabila DPR tidak menyetujui rancangan APBN yang diusulkan Presiden untuk tahun anggaran mendatang, ketentuan konstitusional yang berlaku menurut Pasal 23 ayat (3) UUD 1945 adalah...",
+    o: [
+      "Presiden membubarkan DPR dan membentuk panitia anggaran darurat bersama Mahkamah Agung",
+      "Pemerintah menjalankan APBN tahun lalu sambil menunggu pembahasan anggaran berikutnya",
+      "MPR menggelar sidang istimewa untuk mengambil alih kewenangan pengesahan APBN dari DPR",
+      "Menteri Keuangan menerbitkan peraturan menteri yang langsung berlaku sebagai APBN baru",
+      "Seluruh belanja operasional kementerian dibekukan total sampai rancangan baru disetujui"
+    ],
+    a: 1,
+    e: "Pasal 23 ayat (3) UUD 1945 menyatakan: apabila DPR tidak menyetujui rancangan APBN yang diusulkan Presiden, Pemerintah menjalankan APBN tahun yang lalu."
+  },
+  {
+    g: "TWK · UUD 1945",
+    q: "Seorang warga negara merasa hak konstitusionalnya dirugikan oleh berlakunya sebuah pasal dalam Undang-Undang, sedangkan warga lain menilai sebuah Peraturan Pemerintah bertentangan dengan Undang-Undang di atasnya. Jalur uji materi yang tepat secara berurutan adalah...",
+    o: [
+      "Mahkamah Agung untuk uji Undang-Undang, lalu Mahkamah Konstitusi untuk Peraturan Pemerintah",
+      "Mahkamah Konstitusi untuk uji Undang-Undang, lalu Mahkamah Agung untuk Peraturan Pemerintah",
+      "Mahkamah Konstitusi untuk keduanya karena sama-sama menyangkut pengujian peraturan tertulis",
+      "Komisi Yudisial untuk uji Undang-Undang, lalu Mahkamah Agung untuk Peraturan Pemerintah",
+      "Mahkamah Agung untuk keduanya karena berada di puncak kekuasaan kehakiman di Indonesia"
+    ],
+    a: 1,
+    e: "Ingat batas tegas Pasal 24A dan 24C UUD 1945: MK menguji Undang-Undang terhadap UUD 1945, sedangkan MA menguji peraturan perundang-undangan di bawah UU (PP, Perpres, Perda) terhadap UU."
+  },
+  {
+    g: "TWK · NKRI",
+    q: "Seorang kepala daerah ingin menerbitkan kebijakan wajib belajar 12 tahun di wilayahnya dan sekaligus membentuk pengadilan khusus tindak pidana daerah. Ditinjau dari pembagian urusan pemerintahan dalam UU 23/2014, penilaian yang tepat adalah...",
+    o: [
+      "Kedua kebijakan sah dijalankan daerah selama mendapat persetujuan tertulis dari DPRD setempat",
+      "Pendidikan termasuk urusan konkuren, tetapi pembentukan pengadilan urusan absolut pusat",
+      "Kedua kebijakan tersebut terlarang karena pendidikan dan yustisi sama-sama urusan absolut pusat",
+      "Pembentukan pengadilan boleh dilakukan provinsi, sedangkan pendidikan dasar dikelola pusat",
+      "Kedua kebijakan hanya boleh dilaksanakan daerah setelah disetujui Mahkamah Konstitusi"
+    ],
+    a: 1,
+    e: "Pendidikan adalah urusan pemerintahan konkuren wajib pelayanan dasar (dibagi pusat-daerah), sedangkan yustisi/peradilan adalah salah satu dari 6 urusan absolut Pemerintah Pusat (PO-HAN-KAM-YUS-MON-AG)."
+  },
+  {
+    g: "TWK · Bhinneka",
+    q: "Di sebuah sekolah negeri, panitia pentas seni mewajibkan seluruh siswa menampilkan tarian dari satu daerah mayoritas saja dan melarang penampilan budaya daerah minoritas dengan alasan efisiensi acara. Sikap yang paling tepat untuk meluruskan kebijakan tersebut adalah...",
+    o: [
+      "Menyetujui kebijakan panitia karena budaya mayoritas lebih mudah dipahami mayoritas penonton",
+      "Mengusulkan format panggung kolaboratif lintas budaya agar keberagaman siswa terwakili adil",
+      "Membatalkan seluruh pentas seni daerah dan menggantinya dengan kompetisi olahraga antar kelas",
+      "Meminta siswa dari daerah minoritas menyelenggarakan acara terpisah di luar lingkungan sekolah",
+      "Menyerahkan penentuan jenis tarian sepenuhnya lewat pemungutan suara terbanyak seluruh siswa"
+    ],
+    a: 1,
+    e: "Bhinneka Tunggal Ika menolak penyeragaman maupun segregasi (pemisahan). Format kolaboratif lintas budaya menjaga persatuan sekaligus menghargai identitas seluruh kelompok secara adil."
+  },
+  {
+    g: "TWK · Bahasa Indonesia",
+    q: "Cermati kalimat berikut: 'Meskipun anggaran terbatas, namun dinas tetap mengoptimalkan kualitas layanan publik di seluruh kecamatan.' Kalimat tersebut tidak efektif karena...",
+    o: [
+      "Penggunaan kata 'kualitas' tidak baku dan seharusnya diganti dengan bentuk 'kwalitas'",
+      "Memakai dua konjungsi pertentangan sekaligus ('meskipun' dan 'namun') dalam satu kalimat",
+      "Kata depan 'di' pada frasa 'di seluruh kecamatan' seharusnya ditulis serangkai tanpa spasi",
+      "Subjek kalimat hilang karena didahului kata 'dinas' yang bukan merupakan unsur pelaku resmi",
+      "Tanda koma setelah kata 'terbatas' seharusnya dihilangkan agar menjadi kalimat majemuk setara"
+    ],
+    a: 1,
+    e: "Dalam kalimat majemuk bertingkat, konjungsi 'meskipun/walaupun' tidak boleh dipasangkan dengan 'tetapi/namun' karena menimbulkan pleonasme konjungsi. Pilih salah satu saja."
+  },
+  {
+    g: "TWK · Bahasa Indonesia",
+    q: "Cermati paragraf berikut: 'Transparansi anggaran desa melalui papan informasi digital menurunkan aduan warga hingga 60%. Akan tetapi, desa di wilayah blank spot masih mengandalkan papan pengumuman cetak di balai desa.' Gagasan utama yang paling tepat adalah...",
+    o: [
+      "Papan pengumuman cetak di balai desa sudah tidak relevan lagi digunakan pada era digital",
+      "Transparansi anggaran tekan aduan warga, meski wilayah tanpa sinyal masih pakai media cetak",
+      "Seluruh desa di Indonesia telah berhasil menurunkan aduan warga sebesar enam puluh persen",
+      "Pemerintah daerah gagal menyediakan infrastruktur jaringan internet di seluruh wilayah pedesaan",
+      "Warga desa lebih memercayai papan pengumuman cetak daripada papan informasi berbasis digital"
+    ],
+    a: 1,
+    e: "Gagasan utama harus merangkum kedua klausa inti tanpa menyimpulkan berlebihan (overclaiming). Opsi A, C, D, dan E melampaui atau memelintir isi teks."
+  },
+
+  /* ---- 18 TKP HOTS BARU (Kepmen PANRB 674/2026) ---- */
+  {
+    g: "TKP · Pelayanan Publik",
+    q: "Antrean loket administrasi membeludak karena sistem verifikasi pusat melambat selama 30 menit, sehingga beberapa warga mulai memprotes dengan nada tinggi. Langkah pertama yang paling tepat Anda lakukan adalah...",
+    o: [
+      "Menutup loket sementara sampai jaringan kembali normal agar petugas tidak terus dimarahi warga",
+      "Menjelaskan kendala sistem secara tenang, memberi estimasi waktu, dan menata antrean prioritas",
+      "Meminta petugas keamanan menegur warga yang bersuara keras agar situasi ruang tunggu tenang",
+      "Tetap diam di balik kaca loket sambil fokus me-refresh layar komputer tanpa menanggapi protes",
+      "Menyarankan seluruh warga yang mengantre untuk pulang dan mendaftar ulang di minggu depan"
+    ],
+    a: 1,
+    e: "Skor 5: Komunikasi transparan, empatik, menenangkan warga dengan informasi jelas + mitigasi antrean prioritas (lansia/ibu hamil/disabilitas). Diam pasif atau menyuruh pulang tanpa solusi bernilai rendah."
+  },
+  {
+    g: "TKP · Pelayanan Publik",
+    q: "Seorang warga penyandang tunarungu datang ke kantor pelayanan untuk mengurus perpanjangan izin usaha, namun tidak ada petugas yang fasih bahasa isyarat. Sikap paling solutif yang Anda ambil adalah...",
+    o: [
+      "Meminta warga tersebut pulang terlebih dahulu untuk membawa pendamping keluarga yang bisa bicara",
+      "Melayani ramah memakai tulisan jelas di kertas atau layar serta memandu tiap tahap layanan",
+      "Mengalihkan warga tersebut ke loket lain dengan harapan ada petugas yang lebih berpengalaman",
+      "Berbicara lebih keras sambil menunjuk papan pengumuman syarat agar warga membaca sendiri",
+      "Memproses berkasnya belakangan setelah seluruh antrean warga umum selesai dilayani seluruhnya"
+    ],
+    a: 1,
+    e: "Skor 5: Inklusif, proaktif menyediakan alternatif komunikasi tertulis/visual yang jelas dan memandu langsung hingga layanan tuntas tanpa diskriminasi."
+  },
+  {
+    g: "TKP · Pelayanan Publik",
+    q: "Setelah Anda selesai membantu seorang pemohon mengurus surat keterangan secara cepat dan sesuai SOP, ia menyelipkan amplop berisi uang Rp100.000 di atas meja sebagai ucapan terima kasih. Sikap Anda adalah...",
+    o: [
+      "Menerima amplop itu lalu memasukkannya ke kotak amal kantor agar tidak digunakan pribadi",
+      "Menolak dengan santun sambil menegaskan bahwa seluruh layanan kantor ini gratis tanpa imbalan",
+      "Meminta pemohon memberikan amplop tersebut di luar jam kantor agar tidak melanggar aturan meja",
+      "Menerimanya demi menghargai niat baik warga supaya ia tidak merasa tersinggung atau kecewa",
+      "Menyuruh rekan kerja lain yang menerima amplop tersebut untuk membeli konsumsi seluruh petugas"
+    ],
+    a: 1,
+    e: "Skor 5: Menolak tegas namun tetap ramah dan edukatif bahwa pelayanan publik bebas pungli/gratifikasi. Memasukkan ke kas kantor atau menerima di luar jam kerja tetap melanggar etika layanan."
+  },
+  {
+    g: "TKP · Jejaring Kerja",
+    q: "Anda ditunjuk memimpin rapat koordinasi lintas bidang, namun dua kepala seksi bersikeras mempertahankan ego program masing-masing sehingga diskusi mulai memanas. Langkah moderasi terbaik Anda adalah...",
+    o: [
+      "Menutup rapat lebih cepat dan menyerahkan seluruh keputusan akhir kepada pimpinan tertinggi",
+      "Menengahi dengan merujuk tujuan bersama, memetakan titik temu, dan menyepakati pembagian peran",
+      "Memihak salah satu bidang yang anggarannya lebih besar agar rapat segera menghasilkan keputusan",
+      "Membiarkan keduanya berdebat sampai selesai supaya tidak terkesan membatasi kebebasan pendapat",
+      "Menyusun notulen rapat versi sendiri tanpa melibatkan kedua kepala seksi tersebut lagi"
+    ],
+    a: 1,
+    e: "Skor 5: Membangun kolaborasi lintas unit secara objektif, mengembalikan fokus ke target organisasi bersama, dan menghasilkan pembagian peran konkret."
+  },
+  {
+    g: "TKP · Jejaring Kerja",
+    q: "Seorang rekan baru dari unit lain kesulitan memahami format laporan triwulan yang harus disetor sore ini, sementara pekerjaan Anda sendiri masih tersisa cukup banyak. Sikap Anda adalah...",
+    o: [
+      "Menolak membantunya karena Anda harus memprioritaskan pekerjaan sendiri agar tidak kena tegur",
+      "Menyisihkan waktu singkat memberi contoh template dan poin kunci, lalu melanjutkan tugas Anda",
+      "Mengerjakan seluruh laporan milik rekan baru tersebut sampai selesai meski tugas Anda tertunda",
+      "Menyuruhnya membaca buku pedoman setebal seratus halaman yang tersimpan di lemari arsip",
+      "Meminta atasan memindahkan rekan baru itu karena dianggap belum siap menangani laporan rutin"
+    ],
+    a: 1,
+    e: "Skor 5: Kolaboratif sekaligus profesional menjaga keseimbangan tanggung jawab sendiri (memberi arahan/template ringkas yang memberdayakan tanpa mengorbankan tugas inti sendiri)."
+  },
+  {
+    g: "TKP · Jejaring Kerja",
+    q: "Setelah sebuah program bersama berhasil meraih penghargaan, pimpinan justru memuji kontribusi Anda saja di forum rapat, padahal keberhasilan itu hasil kerja keras tiga rekan tim lainnya. Sikap Anda adalah...",
+    o: [
+      "Menerima pujian tersebut dengan tenang karena memang Anda yang paling aktif saat presentasi",
+      "Menyampaikan terima kasih sekaligus menegaskan peran nyata ketiga rekan tim di forum itu",
+      "Diam saja saat rapat berlangsung, lalu mentraktir ketiga rekan tim setelah acara selesai nanti",
+      "Merendah dengan mengatakan bahwa penghargaan itu sebenarnya hanya faktor keberuntungan tim",
+      "Meminta pimpinan mengulang rapat khusus besok hanya untuk membacakan nama ketiga rekan tim"
+    ],
+    a: 1,
+    e: "Skor 5: Menghargai kontribusi tim secara terbuka dan proporsional saat itu juga sehingga memperkuat kepercayaan serta soliditas jejaring kerja."
+  },
+  {
+    g: "TKP · Sosial Budaya",
+    q: "Di ruang kerja Anda yang multikultural, seorang rekan sering melontarkan candaan yang menyinggung logat daerah rekan lain sehingga suasana ruangan menjadi canggung. Sikap Anda adalah...",
+    o: [
+      "Ikut tertawa sekadarnya agar tidak dianggap kaku dan suasana ruangan tetap terasa santai",
+      "Mengingatkan rekan tersebut secara personal dan santun agar candaan tetap saling hormat",
+      "Menegurnya dengan nada tinggi di depan semua pegawai agar langsung jera dan malu",
+      "Memilih diam saja selama candaan tersebut tidak ditujukan langsung kepada daerah asal Anda",
+      "Menghindari interaksi dengan kedua rekan tersebut agar tidak ikut terseret masalah pribadi"
+    ],
+    a: 1,
+    e: "Skor 5: Menjaga keharmonisan sosial budaya secara asertif dan bermartabat (mengingatkan secara personal dan santun agar empati terjaga tanpa mempermalukan di depan umum)."
+  },
+  {
+    g: "TKP · Sosial Budaya",
+    q: "Saat melakukan sosialisasi program sanitasi di desa adat, warga ragu menerima materi karena penyampaian tim terlalu teknis dan kurang menghargai tata krama lokal. Langkah adaptif Anda adalah...",
+    o: [
+      "Tetap memakai materi standar kantor agar tidak menyimpang dari teks panduan pusat sedikit pun",
+      "Berdialog dengan tokoh adat lokal, menyederhanakan bahasa, dan menyesuaikan pendekatan",
+      "Menghentikan sosialisasi lalu melaporkan ke dinas bahwa warga desa menolak program pemerintah",
+      "Meminta kepala desa memaksa warga menandatangani daftar hadir agar target kegiatan tercapai",
+      "Membagikan brosur teknis saja kepada warga lalu segera kembali ke kantor kabupaten"
+    ],
+    a: 1,
+    e: "Skor 5: Peka budaya, melibatkan tokoh lokal, dan menyesuaikan gaya komunikasi agar substansi program diterima masyarakat dengan baik."
+  },
+  {
+    g: "TKP · Sosial Budaya",
+    q: "Jadwal rapat evaluasi rutin bertepatan dengan waktu ibadah penting salah satu rekan kerja yang berbeda keyakinan. Sebagai koordinator rapat, keputusan terbaik Anda adalah...",
+    o: [
+      "Tetap menjalankan rapat sesuai jadwal awal dan meminta rekan tersebut menyusul setelah selesai",
+      "Menyesuaikan jam rapat atau memberi jeda waktu ibadah agar seluruh anggota bisa ikut tenang",
+      "Meminta rekan tersebut tidak perlu hadir dalam rapat dan cukup membaca ringkasan notulen saja",
+      "Mengadakan pemungutan suara mayoritas apakah jadwal rapat perlu digeser atau tetap berjalan",
+      "Membatalkan rapat evaluasi bulan ini secara keseluruhan agar tidak menimbulkan rasa tidak enak"
+    ],
+    a: 1,
+    e: "Skor 5: Toleransi aktif dan inklusif dalam praktik kerja nyata (menyesuaikan jadwal/jeda tanpa mengorbankan agenda evaluasi)."
+  },
+  {
+    g: "TKP · TIK",
+    q: "Anda menerima surel resmi tampak mirip dari bagian kepegawaian yang meminta login NIP dan kata sandi lewat tautan eksternal dalam 1 jam agar tunjangan tidak hangus. Sikap Anda adalah...",
+    o: [
+      "Segera mengisi NIP dan kata sandi lewat tautan tersebut agar tunjangan bulan ini tetap aman",
+      "Tidak klik tautan, cek alamat pengirim, lalu konfirmasi dan lapor ke tim IT/kepegawaian",
+      "Meneruskan surel tersebut ke grup kantor agar rekan lain ikut mengecek apakah itu benar",
+      "Mengklik tautannya dulu sekadar melihat tampilannya tanpa memasukkan data apa pun di dalamnya",
+      "Menghapus surel itu diam-diam tanpa memberi tahu tim IT maupun rekan kerja di kantor"
+    ],
+    a: 1,
+    e: "Skor 5: Waspada phishing (jangan klik/forward), verifikasi lewat kanal resmi, dan laporkan ke tim IT agar rekan lain tidak menjadi korban."
+  },
+  {
+    g: "TKP · TIK",
+    q: "Aplikasi presensi dan kinerja baru kantor mengalami kendala ringan saat hari pertama dipakai, sehingga banyak rekan mulai mengeluh dan ingin kembali ke absen kertas. Sikap Anda adalah...",
+    o: [
+      "Ikut mengusulkan kembali ke absen kertas sampai aplikasi benar-benar sempurna tanpa celah",
+      "Mencatat detail kendala teknis, melaporkannya ke tim pengembang, dan bantu rekan memakai fitur",
+      "Tetap memakai aplikasi baru untuk diri sendiri tanpa memedulikan keluhan rekan kerja lainnya",
+      "Menulis keluhan panjang di media sosial pribadi agar pengembang aplikasi segera memperbaikinya",
+      "Membiarkan sistem tidak dipakai selama seminggu sampai ada pengumuman resmi dari pimpinan"
+    ],
+    a: 1,
+    e: "Skor 5: Adaptif terhadap transformasi digital, konstruktif memberi umpan balik bug ke tim teknis, sekaligus membantu rekan beradaptasi."
+  },
+  {
+    g: "TKP · TIK",
+    q: "Anda diminta membuat ringkasan kebijakan dari dokumen internal yang bersifat terbatas, lalu terpikir memakai asisten AI agar lebih cepat selesai. Cara paling bijak dan aman adalah...",
+    o: [
+      "Mengunggah seluruh dokumen internal ke layanan AI gratis karena jauh lebih cepat daripada manual",
+      "Menyusun ringkasan mandiri atau memakai AI internal resmi tanpa unggah dokumen rahasia",
+      "Menyalin separuh isi dokumen yang dianggap tidak terlalu penting ke layanan AI publik gratis",
+      "Meminta rekan magang mengunggah dokumen tersebut memakai akun pribadinya agar aman bagi Anda",
+      "Menolak tugas membuat ringkasan karena merasa pekerjaan tersebut terlalu memakan waktu lama"
+    ],
+    a: 1,
+    e: "Skor 5: Memanfaatkan teknologi secara bertanggung jawab dengan tetap menjaga kerahasiaan dokumen negara/instansi (keamanan informasi)."
+  },
+  {
+    g: "TKP · Profesionalisme",
+    q: "Menjelang tenggat pengumpulan laporan kinerja, Anda menyadari ada kekeliruan input angka pada tabel yang sudah Anda kirim ke atasan satu jam sebelumnya. Langkah profesional Anda adalah...",
+    o: [
+      "Membiarkannya dulu dengan harapan atasan tidak memeriksa bagian tabel tersebut secara rinci",
+      "Segera hubungi atasan, akui kekeliruan dengan jujur, dan langsung kirim versi revisinya",
+      "Menyalahkan rekan pengolah data awal yang memberi angka mentah kurang rapi kepada Anda",
+      "Menunggu atasan menegur terlebih dahulu baru kemudian menyiapkan perbaikan laporan tersebut",
+      "Mengirim file baru diam-diam ke alamat surel lama tanpa memberi keterangan adanya perubahan"
+    ],
+    a: 1,
+    e: "Skor 5: Akuntabel, jujur mengakui kesalahan lebih awal, dan proaktif langsung membawa solusi perbaikan sebelum berdampak lebih luas."
+  },
+  {
+    g: "TKP · Profesionalisme",
+    q: "Menjelang masa pemilihan kepala daerah, seorang teman dekat yang menjadi tim sukses calon tertentu mengajak Anda ikut berfoto sambil mengacungkan simbol nomor urut di acara reuni. Sikap Anda adalah...",
+    o: [
+      "Ikut berfoto di barisan paling belakang agar wajah tidak terlalu jelas terlihat di media sosial",
+      "Menolak secara santun dan menjelaskan kewajiban netralitas ASN di luar maupun dalam jam kerja",
+      "Tetap ikut berfoto asalkan tidak mengenakan seragam dinas dan dilakukan pada hari libur resmi",
+      "Langsung meninggalkan acara reuni tanpa berpamitan agar tidak terjadi perdebatan panjang",
+      "Ikut berfoto namun meminta teman tersebut berjanji tidak mengunggahnya ke internet"
+    ],
+    a: 1,
+    e: "Skor 5: Menjaga netralitas ASN secara tegas namun santun (UU 20/2023 tentang ASN berlaku melekat baik di dalam maupun luar jam kerja, dengan atau tanpa seragam)."
+  },
+  {
+    g: "TKP · Profesionalisme",
+    q: "Anda mendapat dua penugasan mendesak di hari yang sama: menyelesaikan bahan paparan pimpinan untuk besok pagi dan membantu rekap arsip rutin bulanan. Langkah manajemen kerja terbaik adalah...",
+    o: [
+      "Mengerjakan kedua tugas secara bergantian tiap sepuluh menit agar semuanya terlihat berjalan",
+      "Memprioritaskan bahan paparan yang tenggatnya besok pagi, lalu menjadwalkan rekap arsip terukur",
+      "Meminta rekan lain mengerjakan seluruh bahan paparan pimpinan karena Anda sedang sibuk arsip",
+      "Menyelesaikan rekap arsip rutin dulu yang lebih mudah, lalu lembur semalaman untuk bahan paparan",
+      "Melapor ke pimpinan bahwa Anda tidak sanggup menyelesaikan kedua tugas di minggu yang sama"
+    ],
+    a: 1,
+    e: "Skor 5: Menerapkan prioritas berbasis urgensi & dampak (matriks Eisenhower) secara terukur dan komunikatif."
+  },
+  {
+    g: "TKP · Anti Radikalisme",
+    q: "Dalam sebuah forum diskusi daring lingkungan tempat tinggal, seseorang menyebarkan narasi bahwa dasar negara Pancasila bertentangan dengan nilai agama dan mengajak warga menolak upacara bendera. Sikap Anda adalah...",
+    o: [
+      "Membalas dengan umpatan keras agar penyebar narasi tersebut segera keluar dari forum warga",
+      "Meluruskan secara tenang berbasis fakta kebangsaan bahwa Pancasila selaras dengan nilai agama",
+      "Membiarkan pesan tersebut berlalu karena merasa bukan merupakan tanggung jawab pekerjaan kantor",
+      "Menyebarkan ulang pesan tersebut ke grup lain sambil bertanya apakah pernyataan itu benar",
+      "Menghapus akun media sosial pribadi agar tidak pernah lagi membaca diskusi yang sensitif"
+    ],
+    a: 1,
+    e: "Skor 5: Aktif melakukan kontra-narasi yang santun, edukatif, dan konstitusional untuk menjaga ideologi Pancasila tanpa memancing konflik emosional."
+  },
+  {
+    g: "TKP · Anti Radikalisme",
+    q: "Anda mengetahui ada ajakan kajian tertutup di luar kantor yang mulai mengarahkan peserta untuk menganggap rekan kerja berbeda keyakinan sebagai musuh dan tidak perlu dilayani. Tindakan tepat Anda adalah...",
+    o: [
+      "Ikut menghadiri kajian tersebut beberapa kali dulu untuk memastikan sendiri isi ceramahnya",
+      "Menolak ajakan tegas, menjaga sikap inklusif, lalu melapor indikasi tersebut ke atasan/PPK",
+      "Membiarkannya saja karena kegiatan tersebut dilakukan di luar gedung kantor dan di luar jam kerja",
+      "Menceritakan kecurigaan tersebut secara luas sebagai gosip di kantin agar pegawai lain waspada",
+      "Memutuskan seluruh komunikasi kerja dengan rekan yang mengajak tanpa melapor ke pihak berwenang"
+    ],
+    a: 1,
+    e: "Skor 5: Menolak tegas paham eksklusif/intoleran yang mengancam layanan publik dan melaporkannya melalui jalur resmi atasan/PPK agar ditangani secara prosedural."
+  },
+  {
+    g: "TKP · Anti Radikalisme",
+    q: "Menjelang hari besar keagamaan, beredar pesan berantai provokatif tanpa sumber jelas yang menuduh kelompok tertentu akan mengganggu ibadah warga di wilayah Anda. Langkah pertama Anda sebagai ASN adalah...",
+    o: [
+      "Langsung meneruskan pesan itu ke grup keluarga agar mereka segera waspada dan tidak keluar rumah",
+      "Memverifikasi kebenaran informasi ke kanal resmi aparat/pemda dan mengimbau warga tidak ikut sebar",
+      "Menuliskan komentar spekulatif di media sosial untuk menanyakan kebenaran isu tersebut ke publik",
+      "Menyimpan pesan itu tanpa mengecek sumbernya sambil mulai membatasi interaksi dengan warga sekitar",
+      "Membuat pesan tandingan berisi ancaman balik agar kelompok pengganggu mengurungkan niatnya"
+    ],
+    a: 1,
+    e: "Skor 5: Saring sebelum sharing, verifikasi ke kanal resmi (Polri/Pemda/Komdigi), serta berperan aktif meredam penyebaran hoaks provokatif di lingkungan sekitar."
+  }
+];

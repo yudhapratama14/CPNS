@@ -119,6 +119,11 @@
     return { o: vals.map(fmt || function (x) { return String(x); }), a: a };
   }
 
+  function getAllHotsBank() {
+    var extra = Array.isArray(window.SKD_DRILL_EXTRA) ? window.SKD_DRILL_EXTRA : [];
+    return FRESH_HOTS.concat(extra);
+  }
+
   function frac(n, d) {
     return '<span class="skd-frac" aria-label="' + esc(String(n)) + ' per ' + esc(String(d)) + '"><span class="fn">' + n + '</span><span class="fd">' + d + '</span></span>';
   }
@@ -127,7 +132,7 @@
     var rng = mulberry32(seed);
     var out = [];
     for (var i = 0; i < count; i++) {
-      var type = i % 5;
+      var type = i % 10;
       if (type === 0) {
         // Pecahan Istimewa: (3/8 atau 5/8 atau 7/8 atau 1/6) dari kelipatan
         var fracs = [
@@ -150,7 +155,7 @@
           e: "Ubah " + f.p + " menjadi pecahan istimewa " + frac(f.n, f.d) + ". Maka " + frac(f.n, f.d) + " × " + base + " = " + (f.n * mult) + ". Lalu " + (f.n * mult) + " + " + addN + " = " + ans + "."
         });
       } else if (type === 1) {
-        // Identitas Aljabar: (a^3 - b^3) / (a^2 + ab + b^2) + c
+        // Identitas Aljabar Selisih Kubus
         var a = 2020 + Math.floor(rng() * 15);
         var diff = 2 + Math.floor(rng() * 6);
         var b = a - diff;
@@ -190,7 +195,7 @@
           o: built.o, a: built.a,
           e: "Rumus diskon ganda: a + b − " + frac("a × b", "100") + " = " + d1 + " + " + d2 + " − " + frac(d1 + " × " + d2, "100") + " = " + tot + "%. Jebakan klasik adalah menjumlahkan langsung jadi " + (d1 + d2) + "%."
         });
-      } else {
+      } else if (type === 4) {
         // Proyek Berbalik Nilai Fresh
         var p1 = [12, 15, 18, 20, 24][Math.floor(rng() * 5)];
         var h1 = [10, 12, 15, 20][Math.floor(rng() * 4)];
@@ -205,6 +210,82 @@
           q: "Suatu pekerjaan dapat diselesaikan " + p1 + " pekerja dalam " + h1 + " hari. Jika pekerjaan harus selesai dalam " + h2 + " hari, tambahan pekerja yang dibutuhkan adalah ...",
           o: built.o, a: built.a,
           e: "Perbandingan berbalik nilai: P₂ = " + frac(p1 + " × " + h1, h2) + " = " + p2 + " pekerja. Tambahan pekerja = " + p2 + " − " + p1 + " = " + addP + " orang."
+        });
+      } else if (type === 5) {
+        // Identitas Aljabar Selisih Kuadrat: (a^2 - b^2) / (a + b) + c
+        var a2 = 2021 + Math.floor(rng() * 12);
+        var df2 = 4 + Math.floor(rng() * 11);
+        var b2 = a2 - df2;
+        var c2 = 6 + Math.floor(rng() * 15);
+        var ans2 = df2 + c2;
+        var built2 = makeUniqueOpts(ans2, [-4, -2, 2, 5, 8], rng);
+        out.push({
+          g: "TIU · Aljabar Kilat Fresh",
+          q: "Nilai dari " + frac(a2 + "² − " + b2 + "²", a2 + " + " + b2) + " + " + c2 + " adalah ...",
+          o: built2.o, a: built2.a,
+          e: "Gunakan identitas selisih kuadrat: " + frac("a² − b²", "a + b") + " = a − b = " + a2 + " − " + b2 + " = " + df2 + ". Maka " + df2 + " + " + c2 + " = " + ans2 + "."
+        });
+      } else if (type === 6) {
+        // Waktu Papasan (Jarak / (v1 + v2))
+        var v1 = [40, 45, 50, 55, 60][Math.floor(rng() * 5)];
+        var v2 = [50, 55, 60, 65, 70][Math.floor(rng() * 5)];
+        var hrs = [2, 3, 4][Math.floor(rng() * 3)];
+        var jarak = (v1 + v2) * hrs;
+        var mins = hrs * 60;
+        var built6 = makeUniqueOpts(mins, [-30, -15, 15, 30, 45], rng, function (x) { return x + " menit"; });
+        out.push({
+          g: "TIU · Jarak & Kecepatan Fresh",
+          q: "Dua mobil berangkat bersamaan dari dua kota berjarak " + jarak + " km saling mendekat dengan kecepatan " + v1 + " km/jam dan " + v2 + " km/jam. Keduanya akan berpapasan setelah ...",
+          o: built6.o, a: built6.a,
+          e: "Waktu papasan = " + frac("Jarak", "v₁ + v₂") + " = " + frac(jarak, v1 + " + " + v2) + " = " + hrs + " jam = " + mins + " menit."
+        });
+      } else if (type === 7) {
+        // Perbandingan Rasio (Selisih diketahui -> cari Jumlah)
+        var pairs = [[3, 5], [4, 7], [5, 8], [3, 7], [2, 5]];
+        var pr = pairs[Math.floor(rng() * pairs.length)];
+        var unit = 4 + Math.floor(rng() * 9);
+        var sel = (pr[1] - pr[0]) * unit;
+        var jml = (pr[1] + pr[0]) * unit;
+        var built7 = makeUniqueOpts(jml, [-12, -6, 6, 12, 18], rng);
+        out.push({
+          g: "TIU · Perbandingan Fresh",
+          q: "Perbandingan kelereng Andi dan Budi adalah " + pr[0] + " : " + pr[1] + ". Jika selisih kelereng mereka " + sel + " butir, jumlah seluruh kelereng mereka adalah ...",
+          o: built7.o, a: built7.a,
+          e: "Jumlah = " + frac(pr[0] + " + " + pr[1], pr[1] + " − " + pr[0]) + " × " + sel + " = " + frac(pr[0] + pr[1], pr[1] - pr[0]) + " × " + sel + " = " + jml + " butir."
+        });
+      } else if (type === 8) {
+        // Balik Harga Beli dari Harga Jual & Untung
+        var pcts = [10, 20, 25];
+        var up = pcts[Math.floor(rng() * pcts.length)];
+        var hb = [80, 100, 120, 160, 200][Math.floor(rng() * 5)] * 1000;
+        var hj = Math.round(hb * (100 + up) / 100);
+        var fmtRp = function (x) { return "Rp" + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+        var built8 = makeUniqueOpts(hb, [-20000, -10000, 10000, 20000, 30000], rng, fmtRp);
+        out.push({
+          g: "TIU · Aritmetika Sosial Fresh",
+          q: "Sebuah barang dijual seharga " + fmtRp(hj) + " dengan keuntungan " + up + "%. Harga beli awal barang tersebut adalah ...",
+          o: built8.o, a: built8.a,
+          e: "Harga Beli = " + frac("100", 100 + up) + " × " + fmtRp(hj) + " = " + fmtRp(hb) + ". Jangan langsung potong " + up + "% dari harga jual."
+        });
+      } else {
+        // Perbandingan Kuantitatif P vs Q Fresh (Pecahan silang)
+        var pairsQ = [
+          { pn: 5, pd: 8, qn: 7, qd: 11 },
+          { pn: 7, pd: 9, qn: 5, qd: 7 },
+          { pn: 4, pd: 7, qn: 5, qd: 9 },
+          { pn: 3, pd: 8, qn: 6, qd: 16 },
+          { pn: 5, pd: 6, qn: 7, qd: 8 }
+        ];
+        var pq = pairsQ[Math.floor(rng() * pairsQ.length)];
+        var lhs = pq.pn * pq.qd, rhs = pq.qn * pq.pd;
+        var ansIdx = lhs > rhs ? 0 : (lhs < rhs ? 1 : 2);
+        var relStr = lhs > rhs ? "P > Q" : (lhs < rhs ? "P < Q" : "P = Q");
+        out.push({
+          g: "TIU · Perbandingan Kuantitatif",
+          q: "Diketahui P = " + frac(pq.pn, pq.pd) + " dan Q = " + frac(pq.qn, pq.qd) + ". Hubungan yang tepat antara kuantitas P dan Q adalah ...",
+          o: ["P > Q", "P < Q", "P = Q", "2P = Q", "Hubungan P dan Q tidak dapat ditentukan"],
+          a: ansIdx,
+          e: "Kali silang pembilang dan penyebut: P × penyebut Q = " + pq.pn + " × " + pq.qd + " = " + lhs + ", sedangkan Q × penyebut P = " + pq.qn + " × " + pq.pd + " = " + rhs + ". Karena " + lhs + (lhs > rhs ? " > " : (lhs < rhs ? " < " : " = ")) + rhs + ", maka " + relStr + "."
         });
       }
     }
@@ -226,7 +307,7 @@
 
   function buildWeeklySet(seed) {
     var rng = mulberry32(seed);
-    var hots = FRESH_HOTS.slice().sort(function () { return rng() - 0.5; }).slice(0, 10);
+    var hots = getAllHotsBank().slice().sort(function () { return rng() - 0.5; }).slice(0, 10);
     var num = genFreshNumericSet(seed + 777, 10);
     return hots.concat(num).sort(function () { return rng() - 0.5; });
   }
@@ -511,18 +592,18 @@
           '<button type="button" class="skd-drill-btn is-num" id="drBtnNum">' +
             '<span class="skd-db-ic">' + IC_NUM + '</span>' +
             '<span class="skd-db-body">' +
-              '<span class="skd-db-kicker">Generator Tak Terbatas</span>' +
+              '<span class="skd-db-kicker">10 Pola · Tak Terbatas</span>' +
               '<b>Numerik &amp; Deret Fresh</b>' +
-              '<small>Angka selalu baru tiap sesi, anti hafal kunci</small>' +
+              '<small>Aljabar, deret, papasan, rasio &amp; P vs Q selalu baru</small>' +
             '</span>' +
             '<span class="skd-db-go">' + IC_ARROW + '</span>' +
           '</button>' +
           '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
             '<span class="skd-db-ic">' + IC_CASE + '</span>' +
             '<span class="skd-db-body">' +
-              '<span class="skd-db-kicker">15 Kasus Non-Bab</span>' +
+              '<span class="skd-db-kicker">' + getAllHotsBank().length + ' Kasus Non-Bab</span>' +
               '<b>Kasus HOTS TWK &amp; TKP</b>' +
-              '<small>Studi kasus Kepmen PANRB 674/2026 bebas hafalan</small>' +
+              '<small>Ambil 15 kasus acak Kepmen 674/2026 tiap sesi</small>' +
             '</span>' +
             '<span class="skd-db-go">' + IC_ARROW + '</span>' +
           '</button>' +
@@ -541,7 +622,7 @@
       };
       card.querySelector("#drBtnHots").onclick = function () {
         var runH = function () {
-          var shuf = FRESH_HOTS.slice().sort(function () { return Math.random() - 0.5; });
+          var shuf = getAllHotsBank().slice().sort(function () { return Math.random() - 0.5; }).slice(0, 15);
           openDrillModal("Drilling Kasus HOTS TWK & TKP", shuf, runH);
         };
         runH();
