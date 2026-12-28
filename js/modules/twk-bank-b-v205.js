@@ -15,7 +15,7 @@
         q(
           "Sebuah undang-undang yang baru disahkan dinilai membatasi hak warga memperoleh informasi publik secara tidak proporsional. Langkah konstitusional yang paling tepat ditempuh warga negara untuk menguji keberlakuan pasal tersebut adalah...",
           [
-            "Mengajukan permohonan pengujian undang-undang terhadap UUD 1945 ke Mahkamah Konstitusi",
+            "Mengajukan uji materi undang-undang terhadap UUD 1945 ke MK",
             "Mengajukan uji materiil terhadap undang-undang tersebut ke Mahkamah Agung",
             "Meminta Komisi Yudisial membatalkan pasal undang-undang yang merugikan warga",
             "Mengajukan petisi ke MPR agar langsung mencabut undang-undang tersebut",
@@ -41,7 +41,7 @@
           [
             "Presiden dapat membubarkan DPR asalkan mendapat persetujuan Mahkamah Konstitusi",
             "DPR otomatis bubar jika menolak RAPBN dua kali berturut-turut dalam satu periode",
-            "Presiden tidak dapat membubarkan DPR, dan jika RAPBN ditolak maka dipakai APBN tahun lalu",
+            "Presiden tak dapat bubarkan DPR; jika RAPBN ditolak, pakai APBN tahun lalu",
             "MPR akan mengambil alih penyusunan APBN dan memberhentikan Presiden sementara",
             "Presiden dapat membubarkan DPR melalui penerbitan Perppu dalam keadaan genting"
           ],
@@ -67,7 +67,7 @@
             "Seleksi kerja daerah wajib disetujui DPR terlebih dahulu sebelum diundangkan",
             "Perda seharusnya disahkan dalam bentuk Peraturan Presiden agar berlaku nasional",
             "Perda hanya boleh mengatur retribusi daerah dan tidak boleh memuat larangan",
-            "Aturan yang lebih rendah tidak boleh bertentangan dengan hak persamaan warga dalam UUD 1945"
+            "Aturan lebih rendah tak boleh bertentangan dengan hak warga di UUD 1945"
           ],
           4,
           "Kunci E. Asas hierarki (lex superior derogat legi inferiori): Perda di tingkat bawah tidak boleh bertentangan dengan UUD 1945 (Pasal 27(2) & 28D tentang hak pekerjaan dan persamaan di depan hukum)."
@@ -91,7 +91,7 @@
             "Karena setiap provinsi kini memiliki konstitusi daerah yang berdiri sendiri",
             "Karena MPR telah dibubarkan dan fungsinya digantikan oleh Mahkamah Konstitusi",
             "Karena Indonesia beralih dari sistem presidensial menjadi sistem parlementer murni",
-            "Karena kedaulatan rakyat dilaksanakan menurut UUD dengan kedudukan lembaga negara yang sejajar dan saling mengimbangi"
+            "Kedaulatan rakyat dijalankan menurut UUD dengan lembaga negara yang sejajar"
           ],
           4,
           "Kunci E. Amandemen Pasal 1 ayat (2) menegaskan kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD, sehingga MPR, DPR, DPD, Presiden, MA, MK, KY, BPK sejajar dalam checks and balances."
@@ -99,7 +99,7 @@
         q(
           "Sebuah usulan perubahan pasal UUD 1945 hendak diajukan di MPR dengan salah satu poin mengubah bentuk Negara Kesatuan menjadi negara serikat. Berdasarkan Pasal 37 ayat (5) UUD 1945, sikap konstitusional terhadap usulan tersebut adalah...",
           [
-            "Tidak dapat dilakukan karena khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat diubah",
+            "Tidak dapat dilakukan karena bentuk NKRI dikunci Pasal 37 ayat (5) UUD 1945",
             "Dapat dibahas asalkan diusulkan minimal 1/3 anggota MPR secara tertulis",
             "Dapat disahkan apabila disetujui 2/3 anggota MPR yang hadir dalam sidang paripurna",
             "Wajib diuji terlebih dahulu melalui referendum nasional di seluruh provinsi",
@@ -114,7 +114,7 @@
             "Sah karena daerah memiliki otonomi penuh menentukan persentase seluruh pos anggaran",
             "Tepat selama gedung perkantoran baru tersebut memiliki ruang perpustakaan",
             "Diperbolehkan asalkan pemerintah pusat menutup kekurangan 8% lewat dana hibah",
-            "Belum memenuhi amanat konstitusi yang mewajibkan anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD",
+            "Belum memenuhi amanat Pasal 31 ayat (4) tentang minimal 20% anggaran pendidikan",
             "Hanya melanggar peraturan menteri dan bukan ketentuan konstitusi"
           ],
           3,
@@ -124,7 +124,7 @@
           "Dalam sebuah RUU tentang perimbangan keuangan pusat dan daerah, DPD meminta dilibatkan sejak tahap pengajuan dan pembahasan awal bersama DPR dan Presiden. Dasar konstitusional peran DPD tersebut tercantum dalam Pasal 22D UUD 1945, yaitu...",
           [
             "DPD berwenang mengesahkan RUU otonomi daerah secara mandiri tanpa persetujuan DPR",
-            "DPD dapat mengajukan dan ikut membahas RUU yang berkaitan dengan otonomi serta perimbangan keuangan pusat-daerah",
+            "DPD dapat mengajukan dan ikut membahas RUU otonomi serta perimbangan keuangan",
             "DPD memiliki hak veto untuk membatalkan undang-undang yang sudah disahkan Presiden",
             "DPD hanya boleh memberi masukan setelah undang-undang resmi diundangkan",
             "DPD menggantikan seluruh fungsi legislasi DPR khusus di wilayah provinsi"
@@ -137,7 +137,7 @@
         q(
           "Sebuah pemerintah kabupaten menerbitkan peraturan yang memungut bea masuk khusus atas barang dagangan dari provinsi lain untuk melindungi produk lokalnya. Ditinjau dari prinsip NKRI dan UU 23/2014, kebijakan tersebut keliru karena...",
           [
-            "Kebijakan moneter, fiskal nasional, dan kesatuan pasar dalam negeri adalah kewenangan pusat demi keutuhan NKRI",
+            "Kebijakan fiskal nasional dan kesatuan pasar adalah kewenangan mutlak pusat",
             "Tarif bea masuk daerah seharusnya lebih rendah daripada tarif impor luar negeri",
             "Kabupaten harus menunggu persetujuan seluruh kabupaten tetangga sebelum memungut bea",
             "Bea masuk antarprovinsi hanya boleh dipungut pada musim panen raya",
@@ -176,7 +176,7 @@
             "Karena daerah-daerah tersebut memiliki konstitusi sendiri di luar UUD 1945",
             "Karena status khusus diberikan agar daerah dapat menentukan politik luar negerinya sendiri",
             "Karena pemerintah pusat tidak lagi memiliki kewenangan pertahanan di wilayah tersebut",
-            "Karena Pasal 18B ayat (1) UUD 1945 mengakui satuan pemerintahan daerah bersifat khusus/istimewa dalam kerangka NKRI",
+            "Pasal 18B ayat (1) mengakui daerah khusus/istimewa dalam kerangka NKRI",
             "Karena sistem ketatanegaraan Indonesia menggabungkan negara kesatuan dan federal"
           ],
           3,
@@ -199,7 +199,7 @@
           [
             "Hak berdaulat terbatas khusus penangkapan ikan saja",
             "Zona pengelolaan bersama dengan negara-negara tetangga di kawasan",
-            "Kedaulatan penuh meliputi perairan, ruang udara di atasnya, serta dasar laut di bawahnya",
+            "Kedaulatan penuh atas laut, ruang udara, dan dasar lautnya",
             "Hak pengawasan kepabeanan tanpa kewenangan penegakan hukum pidana",
             "Wilayah laut bebas yang hanya boleh dilalui kapal militer"
           ],
@@ -213,7 +213,7 @@
             "Otonomi daerah mencakup seluruh bidang kecuali urusan pariwisata dan perdagangan",
             "Kepala daerah boleh menolak asalkan mendapat persetujuan tertulis dari DPRD",
             "Urusan keamanan baru menjadi wewenang pusat jika terjadi konflik bersenjata",
-            "Pertahanan dan keamanan adalah urusan absolut pemerintah pusat yang tidak didesentralisasikan"
+            "Pertahanan dan keamanan adalah urusan absolut pemerintah pusat"
           ],
           4,
           "Kunci E. Ingat 6 urusan absolut pusat (Po-Per-Ke-Yu-Mo-A): Politik LN, Pertahanan, Keamanan, Yustisi, Moneter/Fiskal, dan Agama, sepenuhnya kewenangan pemerintah pusat."
@@ -221,7 +221,7 @@
         q(
           "Pemerintah membangun jembatan dan pelabuhan penghubung antarpulau kecil di kawasan timur Indonesia meski secara komersial belum langsung menguntungkan dalam jangka pendek. Tujuan strategis kebijakan ini dalam kerangka NKRI adalah...",
           [
-            "Mewujudkan pemerataan pembangunan, konektivitas Nusantara, dan keadilan sosial seluruh wilayah",
+            "Mewujudkan pemerataan pembangunan dan konektivitas Nusantara",
             "Meningkatkan persaingan dagang antarprovinsi agar saling mendominasi",
             "Memindahkan seluruh pusat industri nasional ke pulau-pulau kecil terluar",
             "Mengurangi jumlah kapal tradisional yang beroperasi di wilayah perairan timur",
@@ -236,7 +236,7 @@
             "Membiarkan warga kedua kabupaten menentukan batas melalui kesepakatan informal",
             "Mengajukan sengketa batas antarkabupaten tersebut ke pengadilan internasional",
             "Menutup akses jalan penghubung antarkabupaten sampai salah satu pihak mengalah",
-            "Menyelesaikan melalui fasilitasi gubernur dan pemerintah pusat berdasarkan dokumen hukum yang sah",
+            "Diselesaikan via fasilitasi gubernur dan pusat berdasar dokumen sah",
             "Mengadakan pemungutan suara sepihak hanya di salah satu kabupaten terdampak"
           ],
           3,
@@ -259,7 +259,7 @@
         q(
           "Di sebuah kantor cabang yang pegawainya beragam agama, panitia rapat rutin selalu menjadwalkan rapat besar tepat pada waktu ibadah Jumat sehingga sebagian pegawai tidak nyaman. Langkah pimpinan yang paling mencerminkan Bhinneka Tunggal Ika adalah...",
           [
-            "Mengatur ulang jadwal rapat di luar waktu ibadah wajib seluruh pemeluk agama pegawai",
+            "Mengatur ulang jadwal rapat di luar waktu ibadah wajib pegawai",
             "Tetap mengadakan rapat pada jam tersebut agar jadwal tahunan tidak berubah",
             "Membolehkan pegawai yang beribadah tidak mengikuti rapat tanpa diberi notulen",
             "Menghapus rapat rutin tatap muka dan menggantinya dengan pengumuman satu arah",
@@ -272,7 +272,7 @@
           "Sebuah sekolah memiliki siswa dari berbagai latar belakang suku. Beberapa siswa baru berlogat daerah kental sering ditertawakan saat presentasi di kelas. Tindakan guru yang paling tepat untuk menanamkan Bhinneka Tunggal Ika adalah...",
           [
             "Meminta siswa baru berlatih menghilangkan logat daerahnya sebelum presentasi lagi",
-            "Menghentikan ejekan dengan tenang dan menjelaskan bahwa ragam logat adalah kekayaan budaya bangsa",
+            "Menghentikan ejekan dan menjelaskan ragam logat sebagai kekayaan budaya",
             "Membebaskan siswa baru dari tugas presentasi lisan agar tidak merasa malu",
             "Mengelompokkan siswa berdasarkan kesamaan asal daerah saat tugas presentasi",
             "Membiarkan hal itu berlalu karena dianggap candaan biasa antarsiswa"
@@ -298,7 +298,7 @@
             "Tepat karena efisiensi anggaran sebaiknya difokuskan pada budaya yang paling populer",
             "Sudah sesuai prinsip persatuan karena menghindari kerumitan teknis panggung",
             "Wajar dilakukan selama komunitas lain tetap diizinkan menonton secara gratis",
-            "Kurang inklusif karena semestinya memberi ruang setara bagi ragam budaya yang hidup di kota itu",
+            "Kurang inklusif karena seharusnya memberi ruang setara bagi ragam budaya",
             "Sebaiknya seluruh tarian daerah diganti tarian modern agar netral bagi semua"
           ],
           3,
@@ -311,7 +311,7 @@
             "Membiarkan aturan adat berjalan tanpa perlu dicatat dalam tata ruang daerah",
             "Memindahkan masyarakat adat ke kawasan permukiman kota agar lebih mudah dibina",
             "Menyerahkan seluruh hutan larangan kepada investor tanpa konsultasi warga adat",
-            "Mengakui dan menghormati hak masyarakat hukum adat selama masih hidup dan sesuai prinsip NKRI"
+            "Menghormati hak masyarakat hukum adat sesuai perkembangan dan prinsip NKRI"
           ],
           4,
           "Kunci E. Sesuai Pasal 18B ayat (2) UUD 1945: negara mengakui dan menghormati kesatuan masyarakat hukum adat beserta hak-hak tradisionalnya sepanjang masih hidup dan sesuai perkembangan masyarakat & prinsip NKRI."
@@ -321,7 +321,7 @@
           [
             "Karena mendorong setiap daerah melestarikan bahasa dan kesenian tradisionalnya",
             "Karena meningkatkan minat wisatawan mempelajari adat istiadat daerah tertentu",
-            "Karena menilai budaya kelompok lain memakai standar superioritas budayanya sendiri sehingga memicu prasangka",
+            "Menilai budaya lain dengan standar superioritas suku sendiri",
             "Karena membuat setiap suku memiliki ciri khas pakaian adat yang berbeda",
             "Karena mendorong kolaborasi seni lintas daerah dalam festival nasional"
           ],
@@ -335,7 +335,7 @@
             "Meminta penghuni mengurangi interaksi di ruang bersama agar suasana selalu hening",
             "Melarang mahasiswa berbicara dengan logat daerah di seluruh area asrama",
             "Memberi surat peringatan kepada penghuni yang intonasi bicaranya terdengar keras",
-            "Mengadakan forum perkenalan budaya dan menyepakati etika komunikasi bersama yang saling memahami"
+            "Menggelar forum perkenalan budaya dan menyepakati etika komunikasi bersama"
           ],
           4,
           "Kunci E. Akar masalah adalah kesalahpahaman budaya komunikasi. Edukasi lintas budaya + etika bersama membangun saling pengertian tanpa segregasi (A) atau penyeragaman paksa (C)."
@@ -343,7 +343,7 @@
         q(
           "Prinsip 'konvergen' dalam Bhinneka Tunggal Ika mengandung makna bahwa keberagaman suku, agama, ras, dan golongan di Indonesia diarahkan untuk...",
           [
-            "Menemukan titik temu kebersamaan dan memperkuat persatuan tanpa menghilangkan kekhasan masing-masing",
+            "Memperkuat persatuan tanpa menghapus kekhasan budaya masing-masing",
             "Menghapus seluruh perbedaan budaya lokal menjadi satu identitas tunggal yang seragam",
             "Mempertajam batas identitas tiap kelompok agar tidak saling memengaruhi",
             "Menyerahkan penentuan norma bersama sepenuhnya kepada kelompok terbesar",
@@ -358,7 +358,7 @@
             "Menghapus hari batik dan menggantinya dengan kemeja polos warna seragam",
             "Mewajibkan pegawai membeli lima seragam baru dari lima pulau sekaligus",
             "Memilih motif daerah asal pimpinan kantor agar keputusan cepat selesai",
-            "Membuat jadwal bergilir atau memadukan motif lokal dengan kebebasan memakai batik nusantara pada hari tertentu",
+            "Menjadwalkan pemakaian batik lokal dan nusantara secara bergilir",
             "Membiarkan perdebatan berlanjut tanpa jadwal penggunaan batik yang jelas"
           ],
           3,
@@ -368,7 +368,7 @@
           "Dalam sebuah proyek sosial desa, warga dari berbagai latar belakang keyakinan bekerja sama membangun jembatan bambu untuk akses sekolah anak-anak. Tindakan ini merupakan contoh nyata dari...",
           [
             "Sinkretisme yang mencampurkan ajaran berbagai agama menjadi satu ritual",
-            "Toleransi aktif yang diwujudkan lewat gotong royong nyata bagi kepentingan bersama",
+            "Toleransi aktif lewat gotong royong nyata bagi kepentingan bersama",
             "Toleransi pasif karena masing-masing kelompok hanya menghindari perselisihan",
             "Asimilasi paksa yang meleburkan identitas keyakinan warga desa",
             "Eksklusivisme sosial berbasis ikatan profesi warga setempat"
@@ -465,7 +465,7 @@
         q(
           "Cermati paragraf berikut: \"Meskipun anggaran pemeliharaan terbatas, namun dinas tetap menjaga mutu jalan desa. Oleh karena itu, warga diimbau tidak melintas membawa muatan berlebih.\" Kesalahan kaidah yang terdapat pada kalimat pertama adalah...",
           [
-            "Pemakaian konjungsi ganda 'Meskipun ... namun' dalam satu kalimat",
+            "Konjungsi ganda 'Meskipun ... namun' dalam satu kalimat",
             "Pemakaian kata 'terbatas' yang tidak baku",
             "Pemakaian tanda koma sebelum kata 'namun'",
             "Penulisan kata 'diimbau' yang seharusnya 'dihimbau'",
@@ -490,7 +490,7 @@
           "Cermati paragraf berikut: \"Digitalisasi arsip desa mempercepat pencarian surat warga dari 20 menit menjadi 2 menit. Namun, perangkat desa lanjut usia masih memerlukan pendampingan rutin agar tidak kembali ke pencatatan manual.\" Simpulan yang paling tepat tanpa melampaui isi teks adalah...",
           [
             "Digitalisasi arsip desa gagal diterapkan karena perangkat desa menolak teknologi",
-            "Digitalisasi arsip efektif mempercepat layanan, tetapi keberlanjutannya memerlukan pendampingan bagi perangkat senior",
+            "Arsip digital mempercepat layanan, namun butuh pendampingan pegawai senior",
             "Seluruh perangkat desa lanjut usia sebaiknya diganti agar arsip digital lancar",
             "Pencatatan manual lebih aman daripada arsip digital bagi kantor desa",
             "Warga desa tidak lagi membutuhkan surat tercetak setelah arsip didigitalkan"

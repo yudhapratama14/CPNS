@@ -15,7 +15,7 @@
         q(
           "Sebuah dinas pariwisata merancang aplikasi panduan wisata daerah dalam bahasa Inggris agar mudah diakses turis asing, tetapi lupa menyediakan versi bahasa Indonesia bagi wisatawan domestik yang justru mencapai 85% pengunjung. Langkah paling tepat untuk menjaga jati diri bangsa dalam layanan tersebut adalah...",
           [
-            "Menjadikan bahasa Indonesia sebagai bahasa utama dan bahasa Inggris sebagai pilihan pendamping",
+            "Pakai bahasa Indonesia sebagai bahasa utama dengan pilihan bahasa Inggris",
             "Menghapus seluruh menu bahasa Inggris agar aplikasi sepenuhnya berbahasa Indonesia",
             "Membuat aplikasi terpisah khusus wisatawan lokal dengan fitur yang lebih sederhana",
             "Menambahkan gambar ikon budaya nasional pada halaman pembuka aplikasi berbahasa Inggris",
@@ -28,7 +28,7 @@
           "Komunitas pemuda kota ingin menghidupkan kembali kuliner tradisional yang mulai ditinggalkan generasi muda. Sebagian anggota mengusulkan kampanye boikot makanan cepat saji asing, sedangkan anggota lain menilai anak muda sebenarnya jarang mengenal rasa dan cerita di balik kuliner lokal. Langkah paling efektif yang mencerminkan nasionalisme konstruktif adalah...",
           [
             "Mengampanyekan boikot gerai makanan asing agar anak muda beralih ke kuliner lokal",
-            "Menggelar festival cicip rasa dan kisah kuliner daerah dengan kemasan menarik bagi anak muda",
+            "Menggelar festival kuliner daerah berkemasan menarik bagi anak muda",
             "Meminta pemerintah daerah membatasi izin buka restoran waralaba asing di sekitar sekolah",
             "Menyusun buku resep tebal kuliner tradisional untuk disimpan di perpustakaan daerah",
             "Mewajibkan seluruh anggota komunitas mengunggah foto makanan daerah setiap akhir pekan"
@@ -41,7 +41,7 @@
           [
             "Tetap mengadakan upacara singkat agar persiapan ujian siswa tidak terganggu sama sekali",
             "Menunda peringatan Sumpah Pemuda hingga seluruh rangkaian ujian semester selesai",
-            "Menyelenggarakan upacara sekaligus sesi dialog singkat lintas budaya yang terintegrasi jam pelajaran",
+            "Menggelar upacara sekaligus dialog lintas budaya terintegrasi jam belajar",
             "Memberi sanksi skorsing otomatis kepada setiap siswa yang mengejek asal daerah temannya",
             "Menugaskan siswa menulis esai sejarah Sumpah Pemuda di rumah sebagai nilai tambahan"
           ],
@@ -54,7 +54,7 @@
             "Menutup seluruh penjualan ke luar daerah sampai generasi muda lokal mampu membeli",
             "Menurunkan harga tenun secara drastis di pasar lokal agar cepat laku terjual",
             "Mengganti seluruh motif tradisional menjadi motif modern polos agar tidak mudah ditiru",
-            "Mencatatkan indikasi geografis motif tenun lalu membuka ekspor dengan label asal daerah",
+            "Mendaftarkan indikasi geografis motif tenun dan ekspor berlabel daerah",
             "Meminta pemerintah membeli seluruh stok tenun koperasi setiap bulan"
           ],
           3,
@@ -67,7 +67,7 @@
             "Memotong pembicaraan narasumber di panggung dan menghentikan acara seketika",
             "Meminta peserta mengabaikan bagian yang menyinggung bangsa lain secara pribadi",
             "Menghapus rekaman acara dari kanal resmi tanpa memberi penjelasan kepada peserta",
-            "Menyampaikan simpulan penutup yang menekankan kebanggaan bangsa tanpa merendahkan bangsa lain"
+            "Menutup acara dengan menekankan kebanggaan bangsa tanpa merendahkan pihak lain"
           ],
           4,
           "Kunci E. Membedakan nasionalisme inklusif dari chauvinisme secara elegan dan edukatif di hadapan peserta. A membiarkan chauvinisme; B memicu kericuhan; D/C tidak meluruskan pemahaman peserta."
@@ -77,7 +77,7 @@
           [
             "Menolak kerja sama agar teknologi pertanian sepenuhnya lahir dari dalam negeri",
             "Menyerahkan seluruh pengembangan kepada mitra asing agar sistem segera selesai dipakai",
-            "Menerima kolaborasi disertai klausul alih pengetahuan bagi peneliti lokal dan akses terbuka petani",
+            "Berkolaborasi dengan klausul alih teknologi bagi peneliti lokal dan petani",
             "Menunda proyek lima tahun sampai seluruh tenaga ahli lokal lulus pendidikan doktoral",
             "Menerima kerja sama tanpa syarat tertulis selama biaya riset ditanggung pihak asing"
           ],
@@ -91,7 +91,7 @@
             "Memindahkan anak-anak desa perbatasan ke sekolah berasrama di ibu kota provinsi",
             "Membagikan poster peta Indonesia kepada setiap keluarga di wilayah perbatasan",
             "Menggelar lomba pidato kebangsaan setahun sekali saat peringatan hari kemerdekaan",
-            "Memperluas akses siaran nasional sekaligus mengaktifkan sanggar seni lokal di sekolah desa"
+            "Memperluas siaran nasional dan menghidupkan sanggar seni lokal di sekolah"
           ],
           4,
           "Kunci E. Langsung menyasar penyebab utama (akses siaran & paparan budaya lokal). A sulit ditegakkan & represif; C/D kurang menyentuh keseharian; B mencabut anak dari lingkungannya."
@@ -137,7 +137,7 @@
         q(
           "Seorang verifikator bantuan sosial mendapati nama kerabat jauhnya lolos sistem padahal kondisi ekonominya sudah mampu, akibat data lama belum diperbarui. Atasan tidak mengetahui hubungan keluarga tersebut. Tindakan paling berintegritas yang dilakukan verifikator adalah...",
           [
-            "Melaporkan ketidaksesuaian data untuk verifikasi ulang dan menyatakan adanya hubungan keluarga",
+            "Melaporkan selisih data untuk verifikasi ulang dan ungkap hubungan keluarga",
             "Membiarkan data lolos karena kesalahan berasal dari sistem pusat sebelumnya",
             "Langsung menghapus nama kerabatnya dari sistem secara diam-diam tanpa berita acara",
             "Menghubungi kerabatnya agar bersedia mengembalikan bantuan setelah dana cair",
@@ -150,7 +150,7 @@
           "Panitia seleksi penghargaan desa terbaik menerima bingkisan hasil panen bernilai wajar dari kepala desa peserta saat kunjungan lapangan. Kepala desa menyebut bingkisan itu sekadar tradisi menyambut tamu. Langkah panitia yang paling menjaga objektivitas penilaian adalah...",
           [
             "Menerima bingkisan dan membagikannya kepada seluruh warga sekitar lokasi kunjungan",
-            "Menolak dengan santun sambil menjelaskan aturan independensi penilai selama proses seleksi",
+            "Menolak santun sambil menjelaskan aturan independensi selama seleksi",
             "Menerima bingkisan agar tidak menyinggung tuan rumah lalu tetap menilai secara objektif",
             "Meminta kepala desa mengganti bingkisan tersebut dengan cenderamata berlogo desa",
             "Menerima bingkisan dan mencatatnya di buku catatan pribadi tanpa melapor ke panitia"
@@ -163,7 +163,7 @@
           [
             "Mengganti selisih Rp400.000 dari uang pribadi agar tidak merepotkan narasumber",
             "Membiarkan kelebihan tersebut karena nominalnya kecil dan masih masuk batas anggaran",
-            "Menghubungi narasumber dengan sopan disertai bukti transfer dan memproses pengembalian resmi ke kas",
+            "Menghubungi narasumber dengan bukti transfer dan memproses pengembalian ke kas",
             "Memotong honor narasumber pada kegiatan tahun depan tanpa pemberitahuan tertulis",
             "Mengubah rincian kuitansi agar sesuai dengan nominal yang telanjur ditransfer"
           ],
@@ -176,7 +176,7 @@
             "Menyetujui angka 85% dengan syarat tim menandatangani komitmen mengejar target bulan depan",
             "Menuliskan angka 80% sebagai jalan tengah agar tidak terlalu jauh dari kenyataan",
             "Meminta pimpinan rapat memutuskan sendiri angka yang ingin ditulis agar tidak berdebat",
-            "Menolak manipulasi angka dan melaporkan capaian riil 78% disertai rencana percepatan yang terukur",
+            "Menolak ubah angka dan lapor capaian riil 78% plus rencana percepatan",
             "Mengirimkan laporan tanpa mencantumkan persentase capaian pada triwulan ini"
           ],
           3,
@@ -189,7 +189,7 @@
             "Hanya perlu ditegur lisan apabila ada warga lain yang melayangkan protes resmi",
             "Wajar dilakukan selama hanya membantu teman dekat di luar jam sibuk loket",
             "Tepat sebagai bentuk kepedulian sosial dan jejaring kerja yang baik",
-            "Melanggar keadilan layanan karena mendahulukan relasi pribadi di atas antrean warga lain"
+            "Melanggar keadilan karena mendahulukan kerabat di atas antrean warga"
           ],
           4,
           "Kunci E. Integritas bukan cuma soal bebas uang, tapi juga bebas pilih kasih/nepotisme. Memotong antrean merampas hak warga lain yang tertib. A/C/D/B menormalisasi perlakuan khusus."
@@ -199,7 +199,7 @@
           [
             "Tetap melanjutkan dokumen lelang karena tim teknis yang menyusun spesifikasi tersebut",
             "Mengganti diam-diam spesifikasi menjadi merek termurah tanpa pembahasan ulang tim",
-            "Mengusulkan revisi spesifikasi agar berbasis kinerja umum sehingga persaingan terbuka dan adil",
+            "Mengusulkan revisi spesifikasi berbasis kinerja umum agar lelang adil",
             "Meminta merek kenalan atasan menurunkan harganya agar mendekati merek lain",
             "Menunda lelang sampai pergantian pimpinan agar terhindar dari konflik"
           ],
@@ -213,7 +213,7 @@
             "Menyindir kebiasaan pegawai senior tersebut melalui status media sosial pribadi",
             "Membiarkan senior meminjam kendaraan asalkan bahan bakarnya diisi sendiri",
             "Mengunci kendaraan setiap akhir pekan tanpa membuat catatan peminjaman resmi",
-            "Menggunakan kendaraan hanya untuk tugas dinas dan mencatat pemakaian secara terbuka di log"
+            "Memakai kendaraan khusus tugas dinas dan mencatatnya terbuka di log"
           ],
           4,
           "Kunci E. Integritas adalah konsisten menjaga aset negara lewat keteladanan dan transparansi catatan, bukan ikut arus kebiasaan keliru (A/C) atau sindiran tidak etis (B)."
@@ -221,7 +221,7 @@
         q(
           "Seorang analis kebijakan diminta menyusun kajian cepat, tetapi waktunya sangat mepet sehingga ia tergoda menyalin sebagian besar laporan daerah lain tanpa mencantumkan sumber. Alasan yang paling tepat menolak tindakan tersebut adalah...",
           [
-            "Plagiarisme merusak kejujuran ilmiah dan berisiko menghasilkan kebijakan yang tak sesuai kondisi lokal",
+            "Plagiarisme merusak integritas ilmiah dan berisiko melenceng dari kondisi lokal",
             "Laporan daerah lain biasanya memakai format huruf yang berbeda dari instansi sendiri",
             "Atasan mungkin sudah pernah membaca laporan daerah lain tersebut sebelumnya",
             "Menyalin laporan memakan waktu lebih lama daripada menulis ringkasan baru",
@@ -236,7 +236,7 @@
             "Membiarkan sekali ini karena kemacetan merupakan kendala di luar kendali pegawai",
             "Langsung melaporkan ke inspektorat pusat tanpa berbicara lebih dulu dengan rekan tersebut",
             "Ikut membantu mengisi daftar hadir ketika rekan tersebut suatu hari terlambat juga",
-            "Mengingatkan dengan baik bahwa titip absen melanggar kejujuran dan menyarankan izin resmi sesuai aturan",
+            "Mengingatkan bahwa titip absen melanggar kejujuran dan sarankan izin resmi",
             "Menghapus tanda tangan palsu tersebut secara diam-diam saat ruangan sedang kosong"
           ],
           3,
@@ -246,7 +246,7 @@
           "Pimpinan memuji keberhasilan sebuah proyek digital di depan forum rapat dan menyebut nama lu sebagai penggagas utama, padahal ide awalnya lahir dari staf junior yang sedang tidak hadir. Tindakan paling berintegritas yang lu lakukan saat itu adalah...",
           [
             "Menerima pujian tersebut lalu mentraktir staf junior seusai rapat sebagai tanda terima kasih",
-            "Menyampaikan secara terbuka di forum bahwa gagasan utama merupakan kontribusi staf junior dan tim",
+            "Menyampaikan terbuka di rapat bahwa gagasan utama berasal dari staf junior",
             "Diam saja di forum agar tidak memotong pembicaraan pimpinan, lalu meluruskannya bulan depan",
             "Meminta pimpinan tidak menyebut nama siapa pun pada rapat-rapat berikutnya",
             "Mengirim pesan pribadi ke staf junior bahwa pimpinan sangat menyukai hasil kerja tim"
@@ -259,7 +259,7 @@
         q(
           "Di sebuah kecamatan pesisir, abrasi mulai mengikis jalan utama penghubung antar-desa. Pemerintah menyiapkan bibit mangrove gratis, tetapi partisipasi warga rendah karena mereka menganggap penanaman adalah tugas dinas semata. Langkah tokoh pemuda yang paling mencerminkan bela negara adalah...",
           [
-            "Mengajak warga berdialog soal dampak abrasi bagi ekonomi desa lalu menggerakkan tanam mangrove bersama",
+            "Berdialog soal dampak abrasi lalu menggerakkan tanam mangrove bersama warga",
             "Menanam seluruh bibit sendiri bersama tiga pengurus karang taruna tanpa mengajak warga",
             "Membuat petisi daring menuntut dinas segera membangun tanggul beton mahal",
             "Mengunggah foto jalan yang terkikis abrasi agar mendapat perhatian warganet",
@@ -272,7 +272,7 @@
           "Sebuah rumor palsu tentang pencemaran air bersih menyebar cepat di grup warga hingga memicu kepanikan dan penimbunan air kemasan. Seorang petugas kesehatan desa memiliki hasil uji laboratorium resmi yang menyatakan air aman. Tindakan paling tepat sebagai wujud bela negara adalah...",
           [
             "Menunggu pengumuman resmi dari pemerintah pusat agar tidak melangkahi wewenang",
-            "Segera membagikan ringkasan hasil uji resmi secara jelas ke grup warga dan berkoordinasi dengan tokoh RT",
+            "Membagikan ringkasan hasil uji lab resmi dan koordinasi dengan RT",
             "Menghapus pesan rumor dari ponsel pribadi dan menyarankan keluarga tidak panik",
             "Menegur keras penyebar rumor pertama agar segera menghapus unggahannya",
             "Menyarankan warga tetap membeli air kemasan untuk berjaga-jaga selama sepekan"
@@ -285,7 +285,7 @@
           [
             "Membebaskan pegawai administrasi dari praktik lapangan agar fokus pada teori kantor",
             "Mengganti seluruh sesi evakuasi dengan diskusi peraturan kepegawaian agar lebih sesuai",
-            "Menjelaskan bahwa kesiapsiagaan darurat adalah kemampuan awal bela negara yang wajib dimiliki setiap ASN",
+            "Kesiapsiagaan darurat adalah kemampuan awal bela negara wajib bagi setiap ASN",
             "Mewajibkan peserta mengikuti sesi hanya demi memenuhi syarat kelulusan sertifikat",
             "Menyerahkan penanganan bencana kantor sepenuhnya kepada petugas keamanan gedung"
           ],
@@ -298,7 +298,7 @@
             "Melarang warga pendatang membuka usaha di kawasan wisata demi melindungi warga asli",
             "Menutup sementara desa wisata sampai kedua kelompok berdamai dengan sendirinya",
             "Menyerahkan seluruh pengelolaan wisata kepada pihak swasta luar agar konflik berhenti",
-            "Memfasilitasi musyawarah penyusunan aturan usaha yang adil dan melibatkan warga lokal serta pendatang",
+            "Memfasilitasi musyawarah aturan usaha adil bagi warga lokal dan pendatang",
             "Memberikan izin usaha hanya kepada pihak yang membayar retribusi paling tinggi"
           ],
           3,
@@ -311,7 +311,7 @@
             "Meminta orang tua siswa membeli paket data satelit agar anak tetap bisa mengakses modul",
             "Menunggu pemasangan menara sinyal selesai sebelum memulai materi modul terbaru",
             "Mengajar menggunakan buku lama saja karena kendala sinyal berada di luar tanggung jawab guru",
-            "Mengunduh materi saat berada di kota kecamatan dan mengadaptasinya menjadi lembar belajar luring bagi siswa"
+            "Mengunduh materi di kecamatan lalu menyusun lembar belajar luring bagi siswa"
           ],
           4,
           "Kunci E. Solutif, adaptif, dan berkorban tenaga demi memastikan hak pendidikan anak bangsa di daerah sulit tetap terpenuhi. A/C/D pasif; B membebani warga."
@@ -368,7 +368,7 @@
           "Dalam menghadapi ketimpangan harga pangan antarwilayah akibat rantai distribusi yang panjang, pemerintah mendorong kerja sama antardaerah penghasil dan konsumen. Ditinjau dari konsepsi Astagatra, kebijakan ini secara langsung memperkuat gatra...",
           [
             "Geografi pada Trigatra karena mengubah batas wilayah provinsi",
-            "Ekonomi pada Pancagatra untuk menjaga stabilitas dan ketahanan nasional",
+            "Ekonomi pada Pancagatra demi stabilitas dan ketahanan nasional",
             "Demografi pada Trigatra karena memindahkan penduduk desa ke kota",
             "Pertahanan pada Trigatra karena melibatkan pengawalan militer penuh",
             "Ideologi pada Pancagatra karena menyeragamkan jenis tanaman pangan"
@@ -381,7 +381,7 @@
         q(
           "Warga sebuah kompleks perumahan bersepakat membangun musala sekaligus merapikan akses jalan menuju rumah ibadah umat lain yang berada di ujung gang yang sama. Nilai Pancasila yang paling menonjol dari kesepakatan tersebut adalah...",
           [
-            "Sila ke-1 karena menghormati kebebasan dan kenyamanan beribadah antarumat",
+            "Sila ke-1 karena menghormati kebebasan beribadah antarumat",
             "Sila ke-2 karena membantu warga yang rumahnya jauh dari jalan utama",
             "Sila ke-3 karena menata keindahan kompleks agar seragam",
             "Sila ke-4 karena keputusan diambil oleh pengurus perumahan",
@@ -394,7 +394,7 @@
           "Dalam musyawarah karang taruna, usulan mayoritas anggota akhirnya disepakati sebagai program utama, tetapi seorang anggota yang usulannya tidak terpilih menolak ikut bekerja bakti pada hari pelaksanaan. Kekeliruan sikap anggota tersebut terhadap sila keempat adalah...",
           [
             "Tidak menyampaikan pendapatnya secara tertulis sebelum rapat dimulai",
-            "Gagal melaksanakan keputusan musyawarah yang telah disepakati bersama dengan iktikad baik",
+            "Gagal menjalankan keputusan musyawarah bersama dengan iktikad baik",
             "Memilih hadir di rapat padahal tidak setuju dengan agenda pembahasan",
             "Tidak meminta pemungutan suara ulang saat usulannya kalah dukungan",
             "Berbeda pandangan dengan mayoritas anggota saat diskusi berlangsung"
@@ -407,7 +407,7 @@
           [
             "Mengutamakan kecepatan keputusan demi efisiensi waktu rapat dinas",
             "Menjaga kewibawaan pimpinan agar rapat berjalan satu arah dan tertib",
-            "Tidak memaksakan kehendak kepada orang lain dalam mengambil keputusan bersama",
+            "Tidak memaksakan kehendak dalam pengambilan keputusan bersama",
             "Menghindari perbedaan pendapat yang dapat memicu perdebatan panjang",
             "Memastikan seluruh rancangan pimpinan terlaksana tanpa perubahan"
           ],
@@ -420,7 +420,7 @@
             "Sila ke-1 karena meringankan beban warga menuju rumah ibadah",
             "Sila ke-2 karena menolong warga yang sedang mengalami musibah mendadak",
             "Sila ke-3 karena mendorong semua warga naik kendaraan yang sama",
-            "Sila ke-5 karena mewujudkan keadilan sosial dan akses layanan yang berkeadilan",
+            "Sila ke-5 karena mewujudkan keadilan sosial dan akses layanan",
             "Sila ke-4 karena tarif ditetapkan melalui rapat dewan transportasi"
           ],
           3,
@@ -433,7 +433,7 @@
             "Sila ke-5 tentang kewajiban bergaya hidup hemat dan sederhana",
             "Sila ke-3 tentang kebanggaan menggunakan busana daerah",
             "Sila ke-4 tentang tata cara bermusyawarah di ruang publik",
-            "Sila ke-2 tentang pengakuan persamaan derajat dan martabat manusia"
+            "Sila ke-2 tentang persamaan derajat dan martabat manusia"
           ],
           4,
           "Kunci E (Sila ke-2). Membedakan perlakuan manusia berdasarkan penampilan/status sosial melanggar harkat, martabat, dan persamaan derajat manusia (Kemanusiaan yang adil dan beradab)."
@@ -443,7 +443,7 @@
           [
             "Warga menunggu perintah resmi pemerintah daerah sebelum mulai bergerak",
             "Seluruh bantuan dicatat secara rinci untuk dilaporkan dalam rapat kecamatan",
-            "Adanya solidaritas persatuan lintas wilayah yang digerakkan oleh empati menyelamatkan sesama",
+            "Solidaritas persatuan lintas daerah yang didorong empati kemanusiaan",
             "Warga hanya membantu desa yang memiliki ikatan kekerabatan paling dekat",
             "Kegiatan tersebut dilakukan pada hari libur agar tidak mengganggu pekerjaan"
           ],
@@ -457,7 +457,7 @@
             "Sah apabila telah disetujui secara lisan oleh tokoh adat dan pengurus RT",
             "Dapat diterapkan sementara selama tidak ada pendatang yang mengajukan keberatan",
             "Sesuai sila ketiga karena bertujuan menjaga keaslian budaya penduduk setempat",
-            "Bertentangan dengan Pancasila sehingga tidak boleh diberlakukan meski hasil musyawarah"
+            "Bertentangan dengan Pancasila sehingga batal meski hasil musyawarah"
           ],
           4,
           "Kunci E. Pancasila adalah sumber dari segala sumber hukum negara; kesepakatan musyawarah (Sila 4) tidak boleh menabrak nilai kemanusiaan (Sila 2) dan persatuan NKRI (Sila 3)."
@@ -465,7 +465,7 @@
         q(
           "Seorang pejabat daerah gemar memamerkan koleksi barang mewah di media sosial saat sebagian warga di wilayahnya masih kesulitan mendapatkan air bersih. Ditinjau dari pengamalan sila kelima Pancasila, perilaku tersebut bertentangan dengan nilai...",
           [
-            "Hidup sederhana, tidak bergaya hidup mewah, dan kepekaan terhadap keadilan sosial",
+            "Hidup sederhana, tidak bergaya mewah, dan peka keadilan sosial",
             "Kebebasan berekspresi setiap warga negara di ruang digital",
             "Kewajiban melaporkan seluruh harta kekayaan setiap akhir pekan di media sosial",
             "Semangat persaingan usaha sehat di sektor perdagangan barang mewah",
@@ -480,7 +480,7 @@
             "Sila ke-1 karena menjaga suasana rapat tetap damai dan tenang",
             "Sila ke-2 karena menghindari perdebatan yang dapat melukai perasaan",
             "Sila ke-3 karena memaksa kedua kelompok melebur tanpa syarat",
-            "Sila ke-4 karena mengutamakan musyawarah rasional untuk mufakat terbaik",
+            "Sila ke-4 karena mengutamakan musyawarah untuk mufakat bersama",
             "Sila ke-5 karena membagi porsi pekerjaan sama besar bagi dua kelompok"
           ],
           3,
@@ -490,7 +490,7 @@
           "Mengapa Pancasila disebut sebagai ideologi terbuka yang tetap relevan menghadapi perkembangan kecerdasan buatan dan ekonomi digital saat ini?",
           [
             "Karena lima silanya dapat diubah atau diganti menyesuaikan tren teknologi global",
-            "Karena nilai dasarnya tetap, sementara nilai instrumental dan praksisnya adaptif terhadap perkembangan zaman",
+            "Nilai dasarnya tetap, sedangkan nilai instrumental dan praksisnya adaptif",
             "Karena seluruh aturan teknologi digital sudah tertulis secara rinci dalam lima sila",
             "Karena Pancasila membebaskan setiap warga menafsirkan dasar negara tanpa batas",
             "Karena Pancasila menyerap seluruh ideologi asing tanpa penyaringan nilai"

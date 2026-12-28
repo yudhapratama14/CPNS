@@ -43,6 +43,8 @@ for (const f of jsFiles) {
 const bankFiles = [
   "js/modules/twk-tkp-hots-674.js",
   "js/modules/tiu-hots-674.js",
+  "js/modules/twk-bank-a-v205.js",
+  "js/modules/twk-bank-b-v205.js",
   "js/modules/twk-bank50-a-v270.js",
   "js/modules/twk-bank50-b-v270.js",
   "js/modules/tiu-bank50-a-v270.js",
