@@ -490,7 +490,12 @@
   }
 
   var activeKeyHandler = null;
+  var drillTimerId = null;
+  function stopDrillTimer() {
+    if (drillTimerId) { clearInterval(drillTimerId); drillTimerId = null; }
+  }
   function closeDrillModal() {
+    stopDrillTimer();
     var ov = document.getElementById("skdDrillOv");
     if (ov) ov.hidden = true;
     document.documentElement.classList.remove("skd-drill-open");
@@ -498,6 +503,34 @@
       document.removeEventListener("keydown", activeKeyHandler, true);
       activeKeyHandler = null;
     }
+  }
+
+  function stripHtmlPlain(s) {
+    return String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function saveToWrongBook(item) {
+    try {
+      var wb = lsJson("wrong-book", []);
+      if (!Array.isArray(wb)) wb = [];
+      var qTxt = stripHtmlPlain(item.q).slice(0, 260);
+      if (!qTxt) return false;
+      var dup = wb.some(function (x) { return x && x.q === qTxt; });
+      if (!dup) {
+        wb.push({
+          sid: "drill",
+          g: item.g || "Drilling",
+          q: qTxt,
+          o: item.fig ? null : item.o,
+          a: item.a,
+          e: stripHtmlPlain(item.e).slice(0, 320),
+          t: Date.now()
+        });
+        if (wb.length > 80) wb = wb.slice(-80);
+        lsSet("wrong-book", JSON.stringify(wb));
+        try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
+      }
+      return true;
+    } catch (e) { return false; }
   }
 
   function openDrillModal(title, questions, onRefresh) {
@@ -513,6 +546,8 @@
     }
     var box = ov.querySelector("#skdDrillBox");
     var idx = 0, score = 0;
+    var picks = [];
+    var timerOn = lsGet("skd-dr-timer", "0") === "1";
     var L = ["A", "B", "C", "D", "E"];
 
     if (activeKeyHandler) document.removeEventListener("keydown", activeKeyHandler, true);
@@ -541,6 +576,7 @@
     document.addEventListener("keydown", activeKeyHandler, true);
 
     function render() {
+      stopDrillTimer();
       if (idx >= questions.length) {
         var pct = Math.round((score / questions.length) * 100);
         var wrong = questions.length - score;
@@ -558,6 +594,11 @@
           mountProgresDrillCard();
         } catch (e) {}
 
+        var revGrid = questions.map(function (q, qi) {
+          var isOk = picks[qi] === q.a;
+          return '<button type="button" class="skd-dr-rnum ' + (isOk ? "is-ok" : "is-no") + '" data-ri="' + qi + '" title="Lihat soal ' + (qi + 1) + '">' + (qi + 1) + '</button>';
+        }).join("");
+
         box.innerHTML =
           '<div class="skd-dr-top">' +
             '<div class="skd-dr-title-wrap"><span class="skd-dr-cat">Hasil Drilling</span><h3>' + esc(title) + '</h3></div>' +
@@ -572,6 +613,11 @@
               '<div class="skd-dr-kpi"><b>' + questions.length + '</b><span>Total</span></div>' +
             '</div>' +
             '<div class="skd-dr-saved">Tersimpan otomatis ke Progres Saya</div>' +
+            '<div class="skd-dr-revwrap">' +
+              '<div class="skd-dr-revttl">Review Cepat (ketuk nomor untuk lihat pembahasan)</div>' +
+              '<div class="skd-dr-rgrid">' + revGrid + '</div>' +
+              '<div class="skd-dr-rbox" id="drRevBox" hidden></div>' +
+            '</div>' +
           '</div>' +
           '<div class="skd-dr-foot">' +
             '<button type="button" class="skd-dr-act is-sec" id="drDone">Kembali</button>' +
@@ -580,14 +626,33 @@
         box.querySelector("#drX").onclick = closeDrillModal;
         box.querySelector("#drDone").onclick = closeDrillModal;
         box.querySelector("#drFresh").onclick = function () { if (onRefresh) onRefresh(); };
+        box.querySelectorAll(".skd-dr-rnum").forEach(function (rb) {
+          rb.onclick = function () {
+            var ri = +rb.dataset.ri;
+            var rq = questions[ri];
+            var rp = picks[ri];
+            box.querySelectorAll(".skd-dr-rnum").forEach(function (x) { x.classList.toggle("is-cur", x === rb); });
+            var rbox = box.querySelector("#drRevBox");
+            rbox.hidden = false;
+            rbox.innerHTML =
+              '<div class="skd-dr-rbox-hd"><b>Soal #' + (ri + 1) + ' · ' + esc(rq.g) + '</b><span>Jawaban lu: ' + (rp != null ? L[rp] : "-") + ' · Kunci: ' + L[rq.a] + '</span></div>' +
+              '<div class="skd-dr-rbox-q">' + rq.q + '</div>' +
+              '<div class="skd-dr-rbox-e">' + rq.e + '</div>';
+            if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 20);
+          };
+        });
         return;
       }
       var it = questions[idx];
       var prog = Math.round(((idx + 1) / questions.length) * 100);
+      var isTkp = /TKP/i.test(it.g || "");
       box.innerHTML =
         '<div class="skd-dr-top">' +
           '<div class="skd-dr-title-wrap"><span class="skd-dr-cat">' + esc(it.g) + '</span><h3>' + esc(title) + '</h3></div>' +
-          '<button type="button" class="skd-dr-x" id="drX" aria-label="Tutup">' + IC_CLOSE + '</button>' +
+          '<div class="skd-dr-top-acts">' +
+            '<button type="button" class="skd-dr-tbtn' + (timerOn ? ' is-on' : '') + '" id="drTimerBtn" title="Toggle target 50 detik per soal">⏱ ' + (timerOn ? '50d' : 'Timer') + '</button>' +
+            '<button type="button" class="skd-dr-x" id="drX" aria-label="Tutup">' + IC_CLOSE + '</button>' +
+          '</div>' +
         '</div>' +
         '<div class="skd-dr-prog-row">' +
           '<div class="skd-dr-prog"><i style="width:' + prog + '%"></i></div>' +
@@ -597,7 +662,7 @@
         '<div class="skd-dr-q">' + it.q + '</div>' +
         '<div class="skd-dr-opts' + (it.fig ? ' is-fig' : '') + '">' +
           it.o.map(function (opt, j) {
-            return '<button type="button" class="skd-dr-opt' + (it.fig ? ' is-fig' : '') + '" data-j="' + j + '"><span class="skd-dr-key">' + L[j] + '</span><span class="skd-dr-txt">' + opt + '</span></button>';
+            return '<button type="button" class="skd-dr-opt' + (it.fig ? ' is-fig' : '') + '" data-j="' + j + '" title="Klik kanan untuk coret opsi"><span class="skd-dr-key">' + L[j] + '</span><span class="skd-dr-txt">' + opt + '</span></button>';
           }).join("") +
         '</div>' +
         '<div class="skd-dr-fb" id="drFb" hidden></div>' +
@@ -607,17 +672,79 @@
         '</div>';
       box.querySelector("#drX").onclick = closeDrillModal;
       box.querySelector("#drRe").onclick = function () { if (onRefresh) onRefresh(); };
+
       var locked = false;
+      var tBtn = box.querySelector("#drTimerBtn");
+      var leftSec = 50;
+      function startQTimer() {
+        stopDrillTimer();
+        if (!timerOn || locked) return;
+        leftSec = 50;
+        tBtn.textContent = "⏱ " + leftSec + "d";
+        tBtn.classList.remove("is-warn", "is-bad");
+        drillTimerId = setInterval(function () {
+          if (document.hidden || locked) return;
+          leftSec--;
+          tBtn.textContent = "⏱ " + Math.max(0, leftSec) + "d";
+          tBtn.classList.toggle("is-warn", leftSec <= 20 && leftSec > 10);
+          tBtn.classList.toggle("is-bad", leftSec <= 10);
+          if (leftSec <= 0) {
+            stopDrillTimer();
+            tBtn.textContent = "⏱ Habis";
+          }
+        }, 1000);
+      }
+      tBtn.onclick = function () {
+        timerOn = !timerOn;
+        lsSet("skd-dr-timer", timerOn ? "1" : "0");
+        tBtn.classList.toggle("is-on", timerOn);
+        if (timerOn) startQTimer();
+        else { stopDrillTimer(); tBtn.textContent = "⏱ Timer"; tBtn.classList.remove("is-warn", "is-bad"); }
+      };
+      if (timerOn) startQTimer();
+
       box.querySelectorAll(".skd-dr-opt").forEach(function (b) {
+        /* #41: Coret opsi salah (klik kanan di desktop atau tahan 420ms di HP) */
+        b.addEventListener("contextmenu", function (ev) {
+          if (locked) return;
+          ev.preventDefault();
+          b.classList.toggle("is-struck");
+        });
+        var lpT = null, lpFired = false;
+        b.addEventListener("pointerdown", function () {
+          if (locked) return;
+          lpFired = false;
+          lpT = setTimeout(function () {
+            lpFired = true;
+            b.classList.toggle("is-struck");
+            try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+          }, 420);
+        }, { passive: true });
+        var clearLp = function () { if (lpT) { clearTimeout(lpT); lpT = null; } };
+        b.addEventListener("pointerup", clearLp, { passive: true });
+        b.addEventListener("pointerleave", clearLp, { passive: true });
+        b.addEventListener("pointercancel", clearLp, { passive: true });
+
         b.onclick = function () {
+          if (lpFired) { lpFired = false; return; }
           if (locked) return;
           locked = true;
+          stopDrillTimer();
           var pick = +b.dataset.j, ok = pick === it.a;
+          picks[idx] = pick;
           if (ok) score++;
           box.querySelectorAll(".skd-dr-opt").forEach(function (x, j) {
             x.disabled = true;
-            if (j === it.a) x.classList.add("is-ok");
-            else if (j === pick) x.classList.add("is-no");
+            x.classList.remove("is-struck");
+            if (j === it.a) {
+              x.classList.add("is-ok");
+              if (isTkp) {
+                var pTag = document.createElement("span");
+                pTag.className = "skd-dr-tkp5";
+                pTag.textContent = "Skor 5";
+                x.appendChild(pTag);
+              }
+            } else if (j === pick) x.classList.add("is-no");
             else x.classList.add("is-dim");
           });
           var scEl = box.querySelector(".skd-dr-score");
@@ -626,8 +753,18 @@
           fb.hidden = false;
           fb.className = "skd-dr-fb " + (ok ? "is-ok" : "is-no");
           fb.innerHTML =
-            '<div class="skd-dr-fb-hd">' + (ok ? "✓ Jawaban Tepat!" : "Belum Pas · Kunci " + L[it.a]) + '</div>' +
+            '<div class="skd-dr-fb-hd"><span>' + (ok ? "✓ Jawaban Tepat!" : "Belum Pas · Kunci " + L[it.a]) + '</span>' +
+            '<button type="button" class="skd-dr-wb" id="drSaveWb">+ Buku Salah</button></div>' +
             '<p>' + it.e + '</p>';
+          var wbBtn = fb.querySelector("#drSaveWb");
+          if (wbBtn) {
+            wbBtn.onclick = function () {
+              if (saveToWrongBook(it)) {
+                wbBtn.textContent = "✓ Tersimpan";
+                wbBtn.disabled = true;
+              }
+            };
+          }
           if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 20);
           var nx = box.querySelector("#drNx");
           nx.hidden = false;

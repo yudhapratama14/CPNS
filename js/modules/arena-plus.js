@@ -21,6 +21,28 @@
     clearTimeout(el._t);
     el._t = setTimeout(function () { el.hidden = true; }, ms || 3800);
   }
+  window.__skdToast = toast;
+
+  function skdConfirmModal(title, body, okLabel, onOk) {
+    var ov = document.getElementById("skdCfmOv");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "skdCfmOv";
+      ov.setAttribute("role", "dialog");
+      ov.setAttribute("aria-modal", "true");
+      ov.innerHTML = '<div class="skd-cfm-box"><h3 id="skdCfmT"></h3><p id="skdCfmB"></p><div class="skd-cfm-acts"><button type="button" class="skd-cfm-no" id="skdCfmNo">Batal</button><button type="button" class="skd-cfm-ok" id="skdCfmOk"></button></div></div>';
+      ov.addEventListener("click", function (e) { if (e.target === ov) ov.hidden = true; });
+      document.body.appendChild(ov);
+    }
+    ov.querySelector("#skdCfmT").textContent = title || "Konfirmasi";
+    ov.querySelector("#skdCfmB").textContent = body || "";
+    var okB = ov.querySelector("#skdCfmOk");
+    okB.textContent = okLabel || "Ya, lanjut";
+    ov.hidden = false;
+    ov.querySelector("#skdCfmNo").onclick = function () { ov.hidden = true; };
+    okB.onclick = function () { ov.hidden = true; if (typeof onOk === "function") onOk(); };
+  }
+  window.__skdConfirm = skdConfirmModal;
 
   /* ---- #98: Offline Tryout Queue & Auto-Sync ---- */
   var QKEY = "skd-offline-q";
@@ -56,9 +78,12 @@
   window.addEventListener("online", updateOnlineBar);
   window.addEventListener("offline", updateOnlineBar);
 
-  /* ---- #42: Peringatan waktu halus saat Tryout (30, 10, 5 menit) ---- */
+  /* ---- #42 & #12: Peringatan waktu halus saat Tryout (skip saat tab tersembunyi / tidak di Tryout) ---- */
   var warned = {};
   setInterval(function () {
+    if (document.hidden) return;
+    var vt = document.getElementById("view-tryout");
+    if (!vt || !vt.classList.contains("is-active")) return;
     var tEl = document.querySelector("#ar .timer, #ar [role='timer'], .ex-timer");
     if (!tEl) { warned = {}; return; }
     var m = (tEl.textContent || "").match(/(\d{1,3}):(\d{2})/);
@@ -345,7 +370,7 @@
           del.textContent = "×";
           del.addEventListener("click", function (ev) {
             ev.stopPropagation();
-            if (!confirm("Hapus riwayat tryout ini?")) return;
+            skdConfirmModal("Hapus Riwayat Tryout?", "Riwayat ini akan dihapus permanen dari perangkat ini dan cloud sync.", "Ya, Hapus", function () {
             var arr = jget("arena-hist", []);
             var removed = null;
             if (Array.isArray(arr)) {
@@ -413,6 +438,7 @@
             }
             try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
             toast("✓ Riwayat tryout dihapus.");
+            });
           });
           wrap.appendChild(del);
         }
@@ -463,6 +489,51 @@
     apply("all");
   }
 
+  /* ---- #13: Virtualisasi bertahap Pembahasan 110 Soal Tryout (anti force close HP kentang) ---- */
+  function mountRevVirtualize() {
+    var rev = document.querySelector("#ar .rev");
+    if (!rev || rev.dataset.skdVirt) return;
+    var items = Array.from(rev.querySelectorAll(":scope > details, :scope > .rev-item"));
+    if (items.length <= 30) return;
+    rev.dataset.skdVirt = "1";
+    var PAGE = 25;
+    var shown = PAGE;
+    for (var i = PAGE; i < items.length; i++) items[i].setAttribute("data-virt-hide", "1");
+    var moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "skd-virt-more";
+    var upd = function () {
+      var left = Math.max(0, items.length - shown);
+      if (left <= 0) { moreBtn.remove(); return; }
+      moreBtn.textContent = "Tampilkan " + Math.min(PAGE, left) + " pembahasan lagi (" + shown + "/" + items.length + ")";
+    };
+    var showNext = function (all) {
+      var target = all ? items.length : Math.min(items.length, shown + PAGE);
+      for (var k = shown; k < target; k++) items[k].removeAttribute("data-virt-hide");
+      shown = target;
+      upd();
+    };
+    moreBtn.addEventListener("click", function () { showNext(false); });
+    rev.appendChild(moreBtn);
+    upd();
+    /* Jika user klik filter (Salah / Kosong / TKP < 5), buka semua item agar hasil filter akurat */
+    rev.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest(".skd-rev-flt button")) {
+        showNext(true);
+      }
+    }, true);
+    /* Auto-load halus saat scroll mendekati tombol di bawah */
+    if (typeof IntersectionObserver === "function") {
+      var io = new IntersectionObserver(function (ents) {
+        if (ents[0] && ents[0].isIntersecting) {
+          showNext(false);
+          if (shown >= items.length) io.disconnect();
+        }
+      }, { rootMargin: "220px" });
+      io.observe(moreBtn);
+    }
+  }
+
   function tick() {
     mountArenaTools();
     mountCompare();
@@ -470,6 +541,7 @@
     mountEmailRecovery();
     enhanceHistPdf();
     mountRankTabs();
+    mountRevVirtualize();
     mountLessonGreeting();
     trackPracticeStreak();
     mountNotifAsk();

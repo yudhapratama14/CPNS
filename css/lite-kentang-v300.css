@@ -1831,3 +1831,247 @@ html body #peta #dboHome.dbo-end {
     margin-bottom: 24px !important;
   }
 }
+
+/* ==========================================================================
+   v334: Gelombang 1-3 CSS (Virtualisasi Pembahasan, Drilling Pro, Confirm Modal, Reduced Motion)
+   ========================================================================== */
+#ar .rev [data-virt-hide="1"] {
+  display: none !important;
+}
+.skd-virt-more {
+  display: block;
+  width: 100%;
+  margin: 14px auto 4px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(16, 44, 82, 0.24);
+  background: #F8FAFC;
+  color: #102C52;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-virt-more {
+  background: #162236;
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #E2E8F0;
+}
+
+/* Drilling Pro: Timer 50d, Coret Opsi, Simpan Buku Salah, Skor 5 TKP, Review Grid 1-20 */
+.skd-dr-top-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.skd-dr-tbtn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(16, 44, 82, 0.16);
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.skd-dr-tbtn.is-on {
+  background: #ECFDF5;
+  border-color: rgba(15, 107, 58, 0.35);
+  color: #0F6B3A;
+}
+.skd-dr-tbtn.is-warn {
+  background: #FFFBEB;
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #B45309;
+}
+.skd-dr-tbtn.is-bad {
+  background: #FEF2F2;
+  border-color: rgba(220, 38, 38, 0.45);
+  color: #B91C1C;
+}
+html[data-theme="dark"] .skd-dr-tbtn {
+  background: #1B2B44;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #CBD5E1;
+}
+.skd-dr-opt.is-struck {
+  opacity: 0.42;
+  text-decoration: line-through;
+  border-style: dashed;
+}
+.skd-dr-opt.is-struck .skd-dr-txt {
+  text-decoration: line-through;
+}
+.skd-dr-tkp5 {
+  margin-left: auto;
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0F6B3A;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.skd-dr-fb-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.skd-dr-wb {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(16, 44, 82, 0.22);
+  background: #FFFFFF;
+  color: #102C52;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.skd-dr-wb:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+html[data-theme="dark"] .skd-dr-wb {
+  background: #162236;
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #F8FAFC;
+}
+.skd-dr-revwrap {
+  margin-top: 14px;
+  text-align: left;
+  width: 100%;
+}
+.skd-dr-revttl {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+  margin-bottom: 8px;
+  text-align: center;
+}
+html[data-theme="dark"] .skd-dr-revttl { color: #94A3B8; }
+.skd-dr-rgrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.skd-dr-rnum {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.skd-dr-rnum.is-ok { background: #ECFDF5; color: #0F6B3A; border-color: rgba(15, 107, 58, 0.28); }
+.skd-dr-rnum.is-no { background: #FEF2F2; color: #B91C1C; border-color: rgba(220, 38, 38, 0.28); }
+.skd-dr-rnum.is-cur { box-shadow: 0 0 0 2px #102C52; }
+.skd-dr-rbox {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #F8FAFC;
+  border: 1px solid rgba(16, 44, 82, 0.12);
+  font-size: 13px;
+  line-height: 1.55;
+}
+html[data-theme="dark"] .skd-dr-rbox {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+.skd-dr-rbox-hd {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.skd-dr-rbox-e {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(16, 44, 82, 0.14);
+  font-size: 12.5px;
+}
+
+/* #60 & #77: Custom Confirm Modal Saku CPNS */
+#skdCfmOv {
+  position: fixed;
+  inset: 0;
+  z-index: 10120;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.56);
+}
+#skdCfmOv[hidden] { display: none !important; }
+.skd-cfm-box {
+  width: min(100%, 380px);
+  padding: 20px;
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 20px 50px -16px rgba(15, 23, 42, 0.35);
+}
+html[data-theme="dark"] .skd-cfm-box {
+  background: #162236;
+  color: #F8FAFC;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.skd-cfm-box h3 {
+  margin: 0 0 8px;
+  font-size: 16.5px;
+  font-weight: 800;
+}
+.skd-cfm-box p {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #475569;
+}
+html[data-theme="dark"] .skd-cfm-box p { color: #CBD5E1; }
+.skd-cfm-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.skd-cfm-no,
+.skd-cfm-ok {
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.skd-cfm-no {
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid rgba(16, 44, 82, 0.12);
+}
+.skd-cfm-ok {
+  background: #DC2626;
+  color: #FFFFFF;
+  border: 0;
+}
+html[data-theme="dark"] .skd-cfm-no {
+  background: #1E293B;
+  color: #E2E8F0;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* #80: Global prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .skd-drill-btn,
+  .skd-db-ic,
+  .skd-db-pill,
+  #tiles .tile,
+  #tiles .tile .tl-ic,
+  #groups .lcard {
+    transition: none !important;
+    animation: none !important;
+  }
+}

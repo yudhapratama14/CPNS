@@ -489,7 +489,7 @@ ov.innerHTML=['<div class="pd-box"><button type="button" class="pd-x" aria-label
 '<ol class="pd-steps"><li>Bayar minimal <b>Rp5.000</b> lewat QRIS atau Saweria.</li><li>Unggah bukti pembayarannya di bawah.</li><li>Kalau bukti terbaca, kode langsung muncul.</li></ol>',
 '<img class="pd-qr" id="pdQr" alt="QRIS pembayaran" hidden><a class="btn pd-wide" href="https://saweria.co/yudprt" target="_blank" rel="noopener noreferrer">Bayar lewat Saweria</a>',
 '<label class="pd-file"><input type="file" id="pdB" accept="image/*"><span>Pilih bukti pembayaran</span></label><span class="pd-fn" id="pdFn"></span>',
-'<input type="text" class="pd-txt" id="pdNoHp" inputmode="tel" maxlength="15" placeholder="No HP (opsional, jaga-jaga kalau lupa kode)" aria-label="Nomor HP opsional">',
+'<input type="text" class="pd-txt" id="pdNoHp" inputmode="tel" maxlength="15" placeholder="No HP opsional (untuk lupa kode)" aria-label="Nomor HP opsional">',
 '<p class="pd-i">Aman: nomor ini cuma dipakai buat bantu cari kode lu kalau lupa, tidak ditampilkan ke publik atau dibagikan.</p>',
 '<div id="pdKlw" hidden><button type="button" class="pd-link" id="pdKlb">Nominalnya salah? Koreksi</button><div id="pdKlf" hidden><input type="text" class="pd-kin pd-kl" id="pdKl" inputmode="numeric" maxlength="10" placeholder="Nominal sebenarnya, contoh: 5000" aria-label="Nominal sebenarnya (Rp)"><p class="pd-i">Koreksi dicek manual. Kode aktif setelah bukti pembayaran lu dicek.</p></div></div>',
 '<input type="text" class="pd-hp" id="pdHp" tabindex="-1" autocomplete="off" aria-hidden="true">',
