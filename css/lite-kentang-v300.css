@@ -358,7 +358,7 @@ html[data-theme="dark"] body #lbCard {
   border-color: rgba(148, 163, 184, 0.16) !important;
   box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.5) !important;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   html body #lbCard:hover {
     transform: translateY(-2px) !important;
   }
@@ -512,7 +512,7 @@ html:not([data-theme="dark"]) body #tiles.tiles .tile:nth-child(2) { transform: 
 html body #tiles.tiles .tile:nth-child(3),
 html:not([data-theme="dark"]) body #tiles.tiles .tile:nth-child(3) { transform: rotate(-2.4deg) translateY(3px); }
 
-@media (hover: hover) {
+@media (any-hover: hover) {
   html body #tiles.tiles:hover .tile:not(:hover),
   html:not([data-theme="dark"]) body #tiles.tiles:hover .tile:not(:hover) {
     opacity: 0.88;
@@ -669,7 +669,7 @@ html[data-theme="dark"] body #groups .lcard {
   border: 1px solid rgba(148, 163, 184, 0.16) !important;
   box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.5) !important;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   html body #groups .lcard:hover,
   html:not([data-theme="dark"]) body #groups .lcard:hover {
     transform: translateY(-3px) !important;
@@ -874,15 +874,15 @@ html[data-theme="dark"] .skd-drill-wave {
 .skd-drill-btn:nth-child(3) { transform: rotate(-1.8deg) translateY(2px); }
 .skd-drill-btn:nth-child(4) { transform: rotate(2.4deg) translateY(-2px); }
 
-@media (hover: hover) {
+@media (any-hover: hover) {
   .skd-drill-grid:hover .skd-drill-btn:not(:hover) {
     opacity: 0.86;
   }
-  .skd-drill-btn:hover {
-    z-index: 6;
-    transform: rotate(0deg) translateY(-10px) scale(1.038);
-    border-color: rgba(16, 44, 82, 0.24);
-    box-shadow: 0 22px 42px -16px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.06);
+  html:not(.skd-lite) body .skd-drill-grid .skd-drill-btn:hover {
+    z-index: 8 !important;
+    transform: rotate(0deg) translateY(-12px) scale(1.045) !important;
+    border-color: rgba(16, 44, 82, 0.28) !important;
+    box-shadow: 0 24px 44px -16px rgba(15, 23, 42, 0.26), 0 4px 12px rgba(15, 23, 42, 0.06) !important;
   }
   .skd-drill-btn.is-hero:hover {
     border-color: rgba(37, 99, 235, 0.34);
@@ -900,15 +900,15 @@ html[data-theme="dark"] .skd-drill-wave {
     border-color: rgba(13, 148, 136, 0.36);
     box-shadow: 0 22px 42px -16px rgba(13, 148, 136, 0.26), 0 4px 12px rgba(15, 23, 42, 0.05);
   }
-  .skd-drill-btn:hover .skd-db-ic {
-    transform: translateY(-3px) scale(1.13) rotate(-6deg);
+  html:not(.skd-lite) body .skd-drill-grid .skd-drill-btn:hover .skd-db-ic {
+    transform: translateY(-4px) scale(1.15) rotate(-7deg) !important;
   }
   .skd-drill-btn.is-hero:hover .skd-db-ic { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.12); }
   .skd-drill-btn.is-num:hover .skd-db-ic { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.14); }
   .skd-drill-btn.is-fig:hover .skd-db-ic { box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.13); }
   .skd-drill-btn.is-case:hover .skd-db-ic { box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.13); }
-  .skd-drill-btn:hover .skd-db-pill {
-    transform: translateY(-1px) scale(1.05);
+  html:not(.skd-lite) body .skd-drill-grid .skd-drill-btn:hover .skd-db-pill {
+    transform: translateY(-2px) scale(1.06) !important;
   }
   .skd-drill-btn.is-hero:hover .skd-db-pill {
     background: #1D4ED8;
@@ -934,7 +934,7 @@ html[data-theme="dark"] .skd-drill-btn {
   border-color: rgba(148, 163, 184, 0.18);
   box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55);
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   html[data-theme="dark"] .skd-drill-btn:hover {
     background: #1B2B44;
     border-color: rgba(148, 163, 184, 0.34);
@@ -2203,7 +2203,7 @@ html body div#kopiHome#kopiHome.kopi .kopi-btn {
   box-shadow: 0 12px 24px -10px rgba(14, 37, 68, 0.55) !important;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   html body div#kopiHome#kopiHome.kopi .kopi-btn:hover {
     transform: translateY(-3px) scale(1.02) !important;
     box-shadow: 0 16px 28px -10px rgba(14, 37, 68, 0.65) !important;
@@ -2236,7 +2236,7 @@ html body div#kopiHome#kopiHome.kopi .kopi-offer .pv-btn {
   box-shadow: 0 4px 10px -6px rgba(180, 83, 9, 0.28) !important;
   transition: transform 0.2s ease, background-color 0.2s ease !important;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   html body div#kopiHome#kopiHome.kopi .kopi-offer .pv-btn:hover {
     background: #FEF3C7 !important;
     transform: translateY(-1px) !important;
@@ -2285,7 +2285,7 @@ html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figur
   box-shadow: 0 8px 20px -14px rgba(180, 83, 9, 0.2) !important;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figure:hover {
     transform: translateY(-3px) !important;
     box-shadow: 0 14px 26px -14px rgba(180, 83, 9, 0.26) !important;
@@ -2302,7 +2302,7 @@ html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figur
   border-top: 3px solid #F5B800 !important;
   box-shadow: 0 16px 32px -16px rgba(14, 37, 68, 0.6) !important;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figure.kq-leader:hover {
     transform: translateY(-4px) !important;
     box-shadow: 0 22px 36px -16px rgba(14, 37, 68, 0.72) !important;
@@ -2353,7 +2353,7 @@ html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thank
   background: linear-gradient(95deg, rgba(245, 184, 0, 0.14) 0%, rgba(245, 184, 0, 0.24) 100%) !important;
   border-color: rgba(245, 184, 0, 0.38) !important;
 }
-@media (hover: hover) {
+@media (any-hover: hover) {
   html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-wall:hover {
     transform: translateY(-2px) !important;
     box-shadow: 0 12px 24px -12px rgba(180, 83, 9, 0.45) !important;
