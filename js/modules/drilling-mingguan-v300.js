@@ -46,9 +46,13 @@
     } else {
       root.classList.remove("eco-cpu");
     }
-    if (manual) lsSet(LITE_KEY, on ? "1" : "0");
+    if (manual) {
+      lsSet(LITE_KEY, on ? "1" : "0");
+      lsSet("skd-eco-cpu", on ? "1" : "0");
+    }
     document.querySelectorAll(".skd-lite-btn").forEach(function (b) {
       b.classList.toggle("is-on", !!on);
+      b.setAttribute("aria-pressed", String(!!on));
       var st = b.querySelector("b");
       if (st) st.textContent = on ? "ON" : "OFF";
     });
@@ -247,6 +251,17 @@
     el.textContent = st.count + " sesi · Rata-rata " + st.avg + "%";
   }
 
+  var activeKeyHandler = null;
+  function closeDrillModal() {
+    var ov = document.getElementById("skdDrillOv");
+    if (ov) ov.hidden = true;
+    document.documentElement.classList.remove("skd-drill-open");
+    if (activeKeyHandler) {
+      document.removeEventListener("keydown", activeKeyHandler, true);
+      activeKeyHandler = null;
+    }
+  }
+
   function openDrillModal(title, questions, onRefresh) {
     var ov = document.getElementById("skdDrillOv");
     if (!ov) {
@@ -254,13 +269,38 @@
       ov.id = "skdDrillOv";
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
-      ov.innerHTML = '<div class="skd-drill-box" id="skdDrillBox"></div>';
-      ov.addEventListener("click", function (ev) { if (ev.target === ov) ov.hidden = true; });
+      ov.innerHTML = '<div class="skd-drill-box" id="skdDrillBox" tabindex="-1"></div>';
+      ov.addEventListener("click", function (ev) { if (ev.target === ov) closeDrillModal(); });
       document.body.appendChild(ov);
     }
     var box = ov.querySelector("#skdDrillBox");
     var idx = 0, score = 0;
     var L = ["A", "B", "C", "D", "E"];
+
+    if (activeKeyHandler) document.removeEventListener("keydown", activeKeyHandler, true);
+    activeKeyHandler = function (ev) {
+      if (!ov || ov.hidden) return;
+      if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeDrillModal(); return; }
+      var k = String(ev.key || "").toUpperCase();
+      var optIdx = k >= "1" && k <= "5" ? (+k - 1) : L.indexOf(k);
+      if (optIdx >= 0) {
+        var btn = box.querySelector('.skd-dr-opt[data-j="' + optIdx + '"]:not(:disabled)');
+        if (btn) { ev.preventDefault(); ev.stopPropagation(); btn.click(); }
+        return;
+      }
+      if (ev.key === "Enter" || ev.key === "ArrowRight") {
+        var nx = box.querySelector("#drNx:not([hidden])");
+        if (nx) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          nx.click();
+        } else if (ev.key === "Enter" && document.activeElement && !ov.contains(document.activeElement)) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
+      }
+    };
+    document.addEventListener("keydown", activeKeyHandler, true);
 
     function render() {
       if (idx >= questions.length) {
@@ -275,6 +315,7 @@
           lsSet("skd-drill-hist", JSON.stringify(dh));
           window.dispatchEvent(new Event("skd-pd-change"));
           refreshDrillStatBadge();
+          mountProgresDrillCard();
         } catch (e) {}
 
         box.innerHTML =
@@ -296,8 +337,8 @@
             '<button type="button" class="skd-dr-act is-sec" id="drDone">Kembali</button>' +
             '<button type="button" class="skd-dr-act is-pri" id="drFresh">' + IC_REFRESH + '<span>Acak Soal Baru</span></button>' +
           '</div>';
-        box.querySelector("#drX").onclick = function () { ov.hidden = true; };
-        box.querySelector("#drDone").onclick = function () { ov.hidden = true; };
+        box.querySelector("#drX").onclick = closeDrillModal;
+        box.querySelector("#drDone").onclick = closeDrillModal;
         box.querySelector("#drFresh").onclick = function () { if (onRefresh) onRefresh(); };
         return;
       }
@@ -324,7 +365,7 @@
           '<button type="button" class="skd-dr-act is-sec" id="drRe">' + IC_REFRESH + '<span>Acak Paket Baru</span></button>' +
           '<button type="button" class="skd-dr-act is-pri" id="drNx" hidden><span>' + (idx + 1 >= questions.length ? "Lihat Hasil" : "Soal Berikutnya") + '</span>' + IC_ARROW + '</button>' +
         '</div>';
-      box.querySelector("#drX").onclick = function () { ov.hidden = true; };
+      box.querySelector("#drX").onclick = closeDrillModal;
       box.querySelector("#drRe").onclick = function () { if (onRefresh) onRefresh(); };
       var locked = false;
       box.querySelectorAll(".skd-dr-opt").forEach(function (b) {
@@ -347,23 +388,68 @@
           fb.innerHTML =
             '<div class="skd-dr-fb-hd">' + (ok ? "✓ Jawaban Tepat!" : "Belum Pas · Kunci " + L[it.a]) + '</div>' +
             '<p>' + it.e + '</p>';
+          if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 20);
           var nx = box.querySelector("#drNx");
           nx.hidden = false;
           nx.onclick = function () { idx++; render(); };
         };
       });
-      if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 30);
+      if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 25);
     }
 
     ov.hidden = false;
+    document.documentElement.classList.add("skd-drill-open");
+    try {
+      if (document.activeElement && typeof document.activeElement.blur === "function") document.activeElement.blur();
+      if (box && typeof box.focus === "function") box.focus({ preventScroll: true });
+    } catch (e) {}
     render();
+  }
+
+  function mountProgresDrillCard() {
+    var panel = document.getElementById("bpPanel");
+    if (!panel) return;
+    var dh = lsJson("skd-drill-hist", []);
+    var old = document.getElementById("skdPgDrillCard");
+    if (!Array.isArray(dh) || !dh.length) {
+      if (old) old.remove();
+      return;
+    }
+    var st = getDrillStats();
+    var recent = dh.slice(-3).reverse();
+    var el = old || document.createElement("section");
+    el.id = "skdPgDrillCard";
+    el.className = "skd-pg-drill";
+    el.innerHTML =
+      '<div class="skd-pg-dr-hd">' +
+        '<div><h3>Riwayat Drilling Soal Segar</h3><small>' + st.count + ' sesi selesai · Rata-rata akurasi ' + st.avg + '%</small></div>' +
+        '<button type="button" class="skd-dr-act is-pri" id="pgDrGo"><span>Drilling Lagi</span>' + IC_ARROW + '</button>' +
+      '</div>' +
+      '<div class="skd-pg-dr-list">' +
+        recent.map(function (r) {
+          var dt = new Date(r.t || Date.now()).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+          var cls = r.pct >= 75 ? "is-ok" : (r.pct >= 50 ? "is-mid" : "is-no");
+          return '<div class="skd-pg-dr-row"><b>' + esc(r.title || "Drilling") + '</b><span>' + dt + '</span><i class="' + cls + '">' + r.ok + '/' + r.n + ' (' + r.pct + '%)</i></div>';
+        }).join("") +
+      '</div>';
+    if (!old) panel.appendChild(el);
+    var go = el.querySelector("#pgDrGo");
+    if (go) {
+      go.onclick = function () {
+        var wk = getWeekInfo();
+        var runW = function (s) { openDrillModal("Drilling Mingguan #" + wk.week, buildWeeklySet(s), function () { runW(Date.now()); }); };
+        runW(wk.seed);
+      };
+    }
   }
 
   /* ========================================================================
      6. MOUNT UI (Mode Ringan Toggle + Drilling Card on #peta)
      ======================================================================== */
   function mountUI() {
-    // A. Mode Ringan toggle in sidebar (right after #skdInfoBtn or #navMotiBox)
+    // A. Mode Ringan toggle in sidebar (gantikan #skdEcoBtn duplikat)
+    var oldEco = document.getElementById("skdEcoBtn");
+    if (oldEco) oldEco.hidden = true;
     var anchorNav = document.getElementById("skdInfoBtn") || document.getElementById("navMotiBox");
     if (anchorNav && !document.getElementById("skdLiteBtn")) {
       var lb = document.createElement("button");
@@ -371,7 +457,8 @@
       lb.type = "button";
       var curOn = document.documentElement.classList.contains("skd-lite");
       lb.className = "skd-lite-btn" + (curOn ? " is-on" : "");
-      lb.innerHTML = '<span>Mode Ringan (HP Kentang)</span><b>' + (curOn ? "ON" : "OFF") + '</b>';
+      lb.setAttribute("aria-pressed", String(curOn));
+      lb.innerHTML = '<span class="skd-lite-lbl">' + IC_BOLT + '<span>Mode Ringan</span></span><b>' + (curOn ? "ON" : "OFF") + '</b>';
       lb.title = "Matikan animasi & efek blur agar super lancar di HP spek rendah";
       lb.onclick = function () {
         var next = !document.documentElement.classList.contains("skd-lite");
@@ -456,7 +543,13 @@
 
   function init() {
     mountUI();
-    setTimeout(mountUI, 400);
+    mountProgresDrillCard();
+    setTimeout(function () { mountUI(); mountProgresDrillCard(); }, 400);
+    document.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-view="progres"]')) {
+        setTimeout(mountProgresDrillCard, 120);
+      }
+    }, true);
     if (document.documentElement.classList.contains("skd-lite")) {
       setTimeout(stripHeavySvgAnim, 600);
     }
