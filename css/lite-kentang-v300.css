@@ -2077,33 +2077,33 @@ html[data-theme="dark"] .skd-cfm-no {
 }
 
 /* ==========================================================================
-   v335: Zero-Fan Silent Engine (Matikan animasi infinite 60FPS dekoratif & blur berat)
-   - GPU & CPU laptop langsung turun ke 0% saat idle (kipas diam total)
-   - Efek hover interaktif (Drilling, Subtes, tombol) tetap 100% halus
-   - Spinner loading (.skd-spin) tetap berputar normal
+   v338: Scoped Zero-Fan Animations (Animasi hidup di Mode Normal, mati di Mode Ringan)
+   - Mode Ringan OFF: animasi maskot, stikman materi, hover, & mikro-animasi tetap jalan normal
+   - Mode Ringan ON (html.skd-lite): seluruh animasi infinite dimatikan total
+   - backdrop-filter: blur berat tetap dimatikan pada elemen permanen agar GPU tetap adem
    ========================================================================== */
-html body *:not(.skd-spin):not(.skd-ldr):not([class*="spin"]):not([role="progressbar"]),
-html body *::before,
-html body *::after {
+html.skd-lite body *:not(.skd-spin):not(.skd-ldr):not([class*="spin"]):not([role="progressbar"]),
+html.skd-lite body *::before,
+html.skd-lite body *::after {
   animation-iteration-count: 1 !important;
 }
-html body a.bk-line,
-html body a.bk-line::before,
-html body a.bk-line::after,
-html body a.bk-line *,
-html body a.bk-line *::after,
-html body .kopi,
-html body .kopi *,
-html body .kopi-thanks,
-html body .kopi-thanks::before,
-html body .kopi-thanks::after,
-html body .kopi-thanks *,
-html body .kopi-joke,
-html body .home-mascot *,
-html body .mk-svg *,
-html body #dboHome *,
-html body .live-dot,
-html body .skd-stk * {
+html.skd-lite body a.bk-line,
+html.skd-lite body a.bk-line::before,
+html.skd-lite body a.bk-line::after,
+html.skd-lite body a.bk-line *,
+html.skd-lite body a.bk-line *::after,
+html.skd-lite body .kopi,
+html.skd-lite body .kopi *,
+html.skd-lite body .kopi-thanks,
+html.skd-lite body .kopi-thanks::before,
+html.skd-lite body .kopi-thanks::after,
+html.skd-lite body .kopi-thanks *,
+html.skd-lite body .kopi-joke,
+html.skd-lite body .home-mascot *,
+html.skd-lite body .mk-svg *,
+html.skd-lite body #dboHome *,
+html.skd-lite body .live-dot,
+html.skd-lite body .skd-stk * {
   animation: none !important;
 }
 html body #nav,
