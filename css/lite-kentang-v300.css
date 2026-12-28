@@ -67,31 +67,29 @@ html.skd-drill-open #pmo {
     padding-top: 14px !important;
   }
 
-  /* Samakan #skdInfoBtn & #skdLiteBtn persis dengan baris menu Bagikan / Tampilan */
+  /* Samakan #skdInfoBtn & #skdLiteBtn persis 1px dengan #skdSetBtn (Tampilan) */
   html body:not(.nav-collapsed) #nav #skdInfoBtn,
   html body:not(.nav-collapsed) #nav #skdLiteBtn {
-    margin: 4px 0 0 !important;
+    margin: 2px 0 !important;
     width: 100% !important;
-    min-height: 46px !important;
-    padding: 5px 10px !important;
-    border-radius: 14px !important;
+    min-height: 44px !important;
+    padding: 6px 10px 6px 6px !important;
+    border-radius: 999px !important;
     border: 0 !important;
     background: transparent !important;
-    color: var(--ink, #1E293B) !important;
+    color: #334155 !important;
+    font-family: inherit !important;
     font-size: 13.5px !important;
     font-weight: 700 !important;
+    line-height: 1.2 !important;
     white-space: nowrap !important;
-    cursor: pointer;
+    cursor: pointer !important;
     display: flex !important;
     align-items: center !important;
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
     gap: 10px !important;
     text-align: left !important;
     box-shadow: none !important;
-  }
-  html body:not(.nav-collapsed) #nav #skdInfoBtn {
-    justify-content: flex-start !important;
-    gap: 12px !important;
   }
   html body:not(.nav-collapsed) #nav #skdInfoBtn::before {
     content: "i";
@@ -115,22 +113,29 @@ html.skd-drill-open #pmo {
   }
   html body:not(.nav-collapsed) #nav #skdInfoBtn:hover,
   html body:not(.nav-collapsed) #nav #skdLiteBtn:hover {
-    background: rgba(16, 44, 82, 0.05) !important;
+    background: rgba(16, 44, 82, 0.06) !important;
+    color: #102C52 !important;
   }
   html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdInfoBtn,
   html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdLiteBtn {
-    color: #E6EDF7 !important;
+    color: #CBD5E1 !important;
   }
   html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdInfoBtn:hover,
   html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdLiteBtn:hover {
     background: rgba(255, 255, 255, 0.06) !important;
+    color: #F8FAFC !important;
   }
 
   .skd-lite-lbl {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    flex: 1;
     min-width: 0;
+  }
+  .skd-lite-lbl > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .skd-lite-ic {
     flex: none;
@@ -160,10 +165,13 @@ html.skd-drill-open #pmo {
     color: #86EFAC;
   }
   .skd-lite-btn > b {
-    padding: 3px 8px;
-    border-radius: 8px;
-    font-size: 11px;
+    flex: none;
+    margin-left: auto;
+    padding: 3px 6px;
+    border-radius: 7px;
+    font-size: 10px;
     font-weight: 800;
+    line-height: 1.1;
     border: 1px solid rgba(16, 44, 82, 0.14);
     background: #FFFFFF;
     color: #475569;

@@ -217,7 +217,8 @@
       ib.id = "skdInfoBtn";
       ib.type = "button";
       ib.className = "skd-info-trigger";
-      ib.textContent = "Info, FAQ & Pembaruan";
+      ib.textContent = "Info & FAQ";
+      ib.title = "Info, FAQ & Pembaruan";
       ib.onclick = function () { openInfoModal("baru"); };
       navMoti.insertAdjacentElement("afterend", ib);
     }
