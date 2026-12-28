@@ -2135,7 +2135,8 @@ html body div#kopiHome#kopiHome.kopi {
   background: radial-gradient(110% 130% at 100% 0%, #FFF7E0 0%, #FFFFFF 58%) !important;
   border: 1px solid rgba(217, 119, 6, 0.18) !important;
   border-radius: 24px !important;
-  padding: 24px 26px !important;
+  padding: 20px 22px 16px !important;
+  margin-bottom: 0 !important;
   box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
   overflow: visible !important;
   gap: 16px !important;
@@ -2233,14 +2234,18 @@ html[data-theme="dark"] body div#kopiHome#kopiHome.kopi .kopi-offer .pv-btn {
   border-color: rgba(148, 163, 184, 0.28) !important;
 }
 
-/* #kopiThanks: Pertahankan tali gantung + upgrade jadi kartu kontributor editorial bersih */
+/* #kopiThanks: Tali gantung pendek pas & rapat */
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks {
-  margin-top: 28px !important;
-  padding: 22px 24px !important;
+  margin-top: 16px !important;
+  padding: 18px 22px 18px !important;
   border-radius: 24px !important;
   background: #FFFFFF !important;
   border: 1px solid rgba(15, 23, 42, 0.07) !important;
   box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+}
+html body section#kopiThanks#kopiThanks.kopi-thanks::after {
+  top: -18px !important;
+  height: 23px !important;
 }
 html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks {
   background: #162236 !important;
