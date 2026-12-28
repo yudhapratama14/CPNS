@@ -65,7 +65,7 @@
     });
   }
 
-  /* ---- P2 #37: Traktir / PDF Bonus 3-Tier Stepper ---- */
+  /* ---- P2 #37: Traktir / PDF Bonus 4-Tier Stepper (termasuk Rp50.000 The Leader) ---- */
   function enhanceKopiModal() {
     var ov = document.querySelector(".kp-ov.is-open");
     if (!ov || ov.querySelector(".skd-tier-step")) return;
@@ -76,7 +76,8 @@
     step.innerHTML =
       '<div class="skd-tier-item"><b>Rp20.000</b><span>Bonus PDF TKP</span></div>' +
       '<div class="skd-tier-item"><b>Rp25.000</b><span>PDF TKP + TIU</span></div>' +
-      '<div class="skd-tier-item is-top"><b>Rp30.000</b><span>Lengkap TKP + TIU + TWK</span></div>';
+      '<div class="skd-tier-item is-top"><b>Rp30.000</b><span>Lengkap TKP + TIU + TWK</span></div>' +
+      '<div class="skd-tier-item is-leader"><b>Rp50.000+</b><span>♛ The Leader + Semua PDF</span></div>';
     anchor.insertAdjacentElement("afterend", step);
   }
 

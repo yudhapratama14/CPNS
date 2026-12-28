@@ -259,16 +259,16 @@ html[data-theme="dark"] .skd-feyn-saved {
   }
 }
 
-/* ---- P2 #37: Traktir / PDF Bonus 3-Tier Visual Stepper ---- */
+/* ---- P2 #37: Traktir / PDF Bonus 4-Tier Visual Stepper (2x2 Grid) ---- */
 .skd-tier-step {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   margin: 10px 0 12px;
 }
 .skd-tier-item {
-  padding: 8px 9px;
-  border-radius: 10px;
+  padding: 9px 10px;
+  border-radius: 12px;
   border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.14));
   background: var(--rc-soft, #F8FAFC);
   text-align: center;
@@ -277,13 +277,21 @@ html[data-theme="dark"] .skd-feyn-saved {
 }
 .skd-tier-item b {
   display: block;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--rc-head, #102C52);
   margin-bottom: 2px;
 }
 .skd-tier-item.is-top {
   border-color: rgba(212, 161, 56, 0.55);
-  background: rgba(212, 161, 56, 0.1);
+  background: rgba(212, 161, 56, 0.12);
+}
+.skd-tier-item.is-leader {
+  border-color: rgba(245, 184, 0, 0.65);
+  background: linear-gradient(135deg, #0E2544 0%, #173A69 100%);
+  color: #FDE68A;
+}
+.skd-tier-item.is-leader b {
+  color: #FFFFFF;
 }
 html[data-theme="dark"] .skd-tier-item {
   background: #0F172A;
