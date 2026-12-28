@@ -416,7 +416,7 @@
     var vp = document.getElementById("view-progres");
     if (vp) new MutationObserver(sched).observe(vp, { attributes: true, attributeFilter: ["class"] });
     var ar = document.getElementById("ar");
-    if (ar) new MutationObserver(sched).observe(ar, { childList: true, subtree: true });
+    if (ar) new MutationObserver(sched).observe(ar, { childList: true });
     window.addEventListener("skd-pd-change", sched);
   }
 

@@ -27,7 +27,7 @@ window.__LB={MO:MO,count:function(id){var h=hubs[id];return h?h.subs.length:0}}}
 ;
 
 /* === script#11 === */
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".sbt button");if(!b)return;setTimeout(function(){try{b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}catch(x){}},30)});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".sbt button");if(!b)return;setTimeout(function(){try{var bar=b.closest(".sbt");if(bar&&bar.scrollWidth>bar.clientWidth){bar.scrollTo({left:Math.max(0,b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2),behavior:"auto"})}}catch(x){}},30)});
 ;
 
 /* === script#12 #kp-v3-js === */

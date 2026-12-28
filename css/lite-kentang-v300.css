@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Saku CPNS - Mode Ringan (HP Kentang) + Drilling Soal Segar & Mingguan (v300)
+   - Matikan seluruh 239 animasi infinite & 91 backdrop-filter blur di HP / Mode Ringan
+   - Anti-lag, anti-patah-patah, hemat RAM & GPU agar tidak pernah force close
+   - Kartu & Modal Drilling Soal Segar yang super ringan & bersih
+   ========================================================================== */
+
+/* ---- 1. MODE RINGAN (HP KENTANG): aktif otomatis di HP / RAM<=4GB atau toggle manual ---- */
+html.skd-lite *,
+html.skd-lite *::before,
+html.skd-lite *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.skd-lite .dd .s {
+  filter: none !important;
+}
+html.skd-lite .skd-is-busy::after {
+  animation: skdSpin 0.65s linear infinite !important;
+}
+html.skd-lite .cf-box {
+  display: none !important;
+}
+html.skd-lite body #nav {
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12) !important;
+}
+html.skd-lite[data-theme="dark"] body #nav {
+  background: #131D2E !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45) !important;
+}
+html.skd-lite .lcard,
+html.skd-lite details.mc,
+html.skd-lite .card,
+html.skd-lite .pgx-card {
+  box-shadow: none !important;
+}
+
+/* Matikan backdrop-filter & animasi infinite secara default di layar HP (<=899px) */
+@media (max-width: 899px) {
+  html:not(.skd-lite-off) *,
+  html:not(.skd-lite-off) *::before,
+  html:not(.skd-lite-off) *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  html:not(.skd-lite-off) body #nav {
+    background: #FFFFFF !important;
+  }
+  html:not(.skd-lite-off)[data-theme="dark"] body #nav {
+    background: #131D2E !important;
+  }
+}
+
+/* ---- 2. Pill Mode Ringan di Sidebar / Beranda ---- */
+.skd-lite-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.14));
+  background: var(--rc-bg, #FFFFFF);
+  color: var(--rc-head, #102C52);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.skd-lite-btn.is-on {
+  background: rgba(20, 123, 84, 0.1);
+  border-color: rgba(20, 123, 84, 0.3);
+  color: #147B54;
+}
+html[data-theme="dark"] .skd-lite-btn {
+  background: #131D2E;
+  color: #E6EDF7;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+html[data-theme="dark"] .skd-lite-btn.is-on {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86EFAC;
+  border-color: rgba(34, 197, 94, 0.35);
+}
+
+/* ---- 3. Kartu Drilling Soal Segar & Mingguan di Ruang Belajar (#peta) ---- */
+.skd-drill-card {
+  margin: 14px 0 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.13));
+  background: var(--rc-bg, #FFFFFF);
+  color: var(--rc-ink, #1E293B);
+}
+html[data-theme="dark"] .skd-drill-card {
+  background: #131D2E;
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #E6EDF7;
+}
+.skd-drill-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.skd-drill-hd h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--rc-head, #102C52);
+}
+html[data-theme="dark"] .skd-drill-hd h2 { color: #F1F5F9; }
+.skd-drill-week {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(16, 44, 82, 0.08);
+  color: var(--rc-head, #102C52);
+}
+html[data-theme="dark"] .skd-drill-week {
+  background: rgba(212, 161, 56, 0.2);
+  color: #F5CE72;
+}
+.skd-drill-sub {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rc-muted, #475569);
+}
+html[data-theme="dark"] .skd-drill-sub { color: #B8C5D6; }
+.skd-drill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.skd-drill-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 13px;
+  min-height: 58px;
+  border-radius: 12px;
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.16));
+  background: var(--rc-soft, #F8FAFC);
+  color: var(--rc-head, #102C52);
+  text-align: left;
+  cursor: pointer;
+}
+.skd-drill-btn.pri {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+.skd-drill-btn b { font-size: 13.5px; font-weight: 700; }
+.skd-drill-btn small { font-size: 11.5px; opacity: 0.82; line-height: 1.35; }
+html[data-theme="dark"] .skd-drill-btn {
+  background: #182438;
+  color: #E6EDF7;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+html[data-theme="dark"] .skd-drill-btn.pri {
+  background: #D4A138;
+  color: #0F172A;
+  border-color: #D4A138;
+}
+
+/* ---- 4. Modal Drilling Soal (Super Ringan) ---- */
+#skdDrillOv {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 10050);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: rgba(15, 23, 42, 0.62);
+}
+#skdDrillOv[hidden] { display: none !important; }
+.skd-drill-box {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--rc-bg, #FFFFFF);
+  color: var(--rc-ink, #1E293B);
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.14));
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+html[data-theme="dark"] .skd-drill-box {
+  background: #131D2E;
+  color: #E6EDF7;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.skd-dr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.skd-dr-top h3 { margin: 0; font-size: 15.5px; color: var(--rc-head, #102C52); }
+html[data-theme="dark"] .skd-dr-top h3 { color: #F1F5F9; }
+.skd-dr-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rc-muted, #475569);
+  margin-bottom: 10px;
+}
+.skd-dr-q {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.65;
+  margin: 0 0 12px;
+}
+.skd-dr-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skd-dr-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.16));
+  background: var(--rc-soft, #F8FAFC);
+  color: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.skd-dr-opt.is-ok {
+  border-color: #16A34A !important;
+  background: rgba(22, 163, 74, 0.12) !important;
+}
+.skd-dr-opt.is-no {
+  border-color: #DC2626 !important;
+  background: rgba(220, 38, 38, 0.1) !important;
+}
+html[data-theme="dark"] .skd-dr-opt {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.skd-dr-fb {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--rc-soft, #F8FAFC);
+  border: 1px solid var(--rc-border, rgba(16, 44, 82, 0.12));
+  font-size: 13px;
+  line-height: 1.6;
+}
+html[data-theme="dark"] .skd-dr-fb {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+.skd-dr-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+@media (max-width: 768px) {
+  .skd-drill-grid {
+    grid-template-columns: 1fr;
+  }
+  #skdDrillOv {
+    align-items: end;
+    padding: 0;
+  }
+  .skd-drill-box {
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding: 16px 14px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}

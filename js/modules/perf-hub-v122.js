@@ -24,7 +24,7 @@
     setTimeout(function () {
       if (typeof requestAnimationFrame === "function") requestAnimationFrame(flush);
       else flush();
-    }, 240);
+    }, 450);
   }
 
   window.__skdWatch = function (fn) {
@@ -37,7 +37,8 @@
     if (window.__skdHubStarted) return;
     window.__skdHubStarted = true;
     try {
-      new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+      var target = document.getElementById("main") || document.body;
+      new MutationObserver(schedule).observe(target, { childList: true });
     } catch (e) {}
   }
 

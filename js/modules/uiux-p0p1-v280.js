@@ -345,17 +345,17 @@
   var t = 0;
   function sched() {
     clearTimeout(t);
-    t = setTimeout(runAll, 60);
+    t = setTimeout(runAll, 160);
   }
 
   function init() {
     runAll();
     var les = document.getElementById("lesson");
-    if (les) new MutationObserver(sched).observe(les, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    if (les) new MutationObserver(sched).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
     var peta = document.getElementById("peta");
     if (peta) new MutationObserver(sched).observe(peta, { childList: true, attributes: true, attributeFilter: ["hidden"] });
     var ar = document.getElementById("ar");
-    if (ar) new MutationObserver(sched).observe(ar, { childList: true, subtree: true });
+    if (ar) new MutationObserver(sched).observe(ar, { childList: true });
     var vp = document.getElementById("view-progres");
     if (vp) new MutationObserver(sched).observe(vp, { attributes: true, attributeFilter: ["class"] });
 

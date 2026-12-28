@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Saku CPNS - Mode Ringan (HP Kentang) + Drilling Soal Segar & Mingguan (v300)
+   1. Auto-detect HP kentang (RAM <= 4GB / CPU <= 4 core / layar HP) -> matikan
+      animasi berat, backdrop-filter, dan SVG <animate> agar mulus & anti force close.
+   2. Menu Drilling Soal Segar dengan 3 mode berbeda dari Latihan Soal reguler:
+      - Drilling Mingguan (20 soal rotasi otomatis tiap pekan)
+      - Drilling Numerik & Deret Fresh (generator prosedural tak terbatas)
+      - Drilling Kasus HOTS Baru TWK & TKP (bank soal khusus non-duplikat)
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
+  function lsJson(k, fb) { try { var v = lsGet(k, null); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+
+  /* ========================================================================
+     1. MODE RINGAN (HP KENTANG) - Auto-Detect + Toggle Manual
+     ======================================================================== */
+  var LITE_KEY = "skd-lite-mode";
+  function isLowEndDevice() {
+    var mem = navigator.deviceMemory || 8;
+    var cpu = navigator.hardwareConcurrency || 8;
+    var mobile = window.innerWidth <= 899 || /Android|Mobile|iPhone/i.test(navigator.userAgent || "");
+    return mem <= 4 || cpu <= 4 || mobile;
+  }
+  function getLitePref() {
+    var saved = lsGet(LITE_KEY, "");
+    if (saved === "1") return true;
+    if (saved === "0") return false;
+    return isLowEndDevice();
+  }
+  function stripHeavySvgAnim() {
+    try {
+      document.querySelectorAll("svg animate, svg animateTransform, svg animateMotion").forEach(function (n) { n.remove(); });
+    } catch (e) {}
+  }
+  function applyLite(on, manual) {
+    var root = document.documentElement;
+    root.classList.toggle("skd-lite", !!on);
+    root.classList.toggle("skd-lite-off", !on);
+    if (on) {
+      root.classList.add("eco-cpu");
+      stripHeavySvgAnim();
+    } else {
+      root.classList.remove("eco-cpu");
+    }
+    if (manual) lsSet(LITE_KEY, on ? "1" : "0");
+    document.querySelectorAll(".skd-lite-btn").forEach(function (b) {
+      b.classList.toggle("is-on", !!on);
+      var st = b.querySelector("b");
+      if (st) st.textContent = on ? "ON" : "OFF";
+    });
+  }
+  applyLite(getLitePref(), false);
+
+  /* ========================================================================
+     2. BANK DRILLING KHUSUS TWK & TKP HOTS BARU (Berbeda dari Latihan Reguler!)
+        - 5 opsi seimbang (0% panjang = benar)
+        - Mengacu Kepmen PANRB 674/2026
+     ======================================================================== */
+  var FRESH_HOTS = [
+    { g: "TWK · Integritas", q: "Seorang bendahara pengeluaran menemukan sisa uang perjalanan dinas Rp1.200.000 yang tidak terpakai, lalu rekan tim menyarankan uang itu disimpan sebagai dana darurat ruangan tanpa disetor balik. Sikap yang paling sesuai prinsip akuntabilitas adalah...", o: ["Menyimpan dana tersebut di rekening pribadi sementara sampai akhir tahun anggaran", "Mengembalikan sisa dana ke kas negara melalui mekanisme penyetoran resmi", "Membagi rata sisa dana kepada seluruh peserta perjalanan sebagai kompensasi lelah", "Menggunakan sisa dana untuk membeli perlengkapan rapat agar tetap bermanfaat", "Mencatatnya sebagai pengeluaran habis pakai supaya laporan cepat ditandatangani"], a: 1, e: "Sisa dana APBN/APBD yang tidak digunakan wajib disetor kembali ke kas negara/daerah secara resmi. Menyimpan sebagai kas tak resmi (opsi A, D) atau mencatat fiktif (opsi E) melanggar akuntabilitas keuangan negara." },
+    { g: "TWK · UUD 1945", q: "Dalam sengketa kewenangan antara sebuah kementerian dan lembaga negara non-kementerian yang kewenangannya diberikan langsung oleh UUD 1945, jalur penyelesaian konstitusional yang tepat menurut Pasal 24C ayat (1) adalah...", o: ["Mengajukan permohonan pemutusan sengketa ke Mahkamah Konstitusi", "Meminta Mahkamah Agung menerbitkan fatwa yang mengikat kedua lembaga", "Menyerahkan penyelesaian kepada Komisi Yudisial sebagai pengawas lembaga hukum", "Membentuk panitia khusus di DPR untuk membatalkan salah satu kewenangan", "Mengadakan sidang istimewa MPR guna menerbitkan ketetapan pembagian tugas"], a: 0, e: "Pasal 24C ayat (1) UUD 1945 menetapkan MK berwenang memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD 1945. MA, KY, DPR, dan MPR tidak berwenang memutus sengketa ini." },
+    { g: "TWK · NKRI", q: "Pemerintah daerah menerbitkan peraturan bupati yang menetapkan syarat izin khusus bagi pendirian rumah ibadah berbasis kuota penduduk asli setempat. Ditinjau dari UU 23/2014 tentang Pemerintahan Daerah, aturan tersebut bermasalah karena...", o: ["Peraturan bupati harus disahkan terlebih dahulu melalui persetujuan tertulis MPR", "Urusan agama merupakan kewenangan absolut pemerintah pusat dan jaminan konstitusi", "Kuota penduduk asli hanya boleh diatur melalui peraturan desa yang disepakati warga", "Pemerintah kabupaten seharusnya menyerahkan pengaturan izin kepada pihak swasta", "Pengaturan syarat izin ibadah hanya berlaku bagi provinsi berstatus otonomi khusus"], a: 1, e: "Berdasarkan UU 23/2014, agama adalah salah satu dari 6 urusan absolut Pemerintah Pusat (PO-HAN-KAM-YUS-MON-AG), sekaligus kebebasan beribadah dijamin Pasal 29 UUD 1945." },
+    { g: "TWK · Nasionalisme", q: "Sebuah komunitas pemuda di wilayah perbatasan menginisiasi kelas bahasa Indonesia dan sejarah nasional bagi anak pekerja migran tanpa menunggu proyek pemerintah. Nilai utama yang paling kuat tercermin dari tindakan nyata tersebut adalah...", o: ["Chauvinisme budaya untuk menolak pengaruh sekolah negara tetangga setempat", "Bela negara nonfisik lewat kepedulian nyata menjaga identitas bangsa", "Primordialisme daerah demi mempertahankan bahasa ibu di perbatasan negara", "Patriotisme militer dalam mempertahankan kedaulatan garis batas negara", "Etnosentrisme positif untuk membuktikan keunggulan kurikulum nasional"], a: 1, e: "Tindakan nyata warga menjaga identitas kebangsaan lewat pendidikan merupakan wujud bela negara nonfisik (Pasal 27 ayat 3). Chauvinisme, primordialisme, dan etnosentrisme bermakna negatif/sempit." },
+    { g: "TWK · Bahasa Indonesia", q: "Cermati kalimat berikut: 'Bagi seluruh peserta seleksi diwajibkan membawa kartu ujian asli serta fotokopi ijasah yang sudah dilegalisir.' Perbaikan yang paling tepat sesuai kaidah EYD V dan kalimat efektif adalah...", o: ["Seluruh peserta seleksi wajib membawa kartu ujian asli dan fotokopi ijazah berlegalisasi.", "Bagi peserta seleksi diwajibkan membawa kartu ujian asli dan fotokopi ijasah legalisir.", "Peserta seleksi wajib membawa kartu ujian asli serta foto kopi ijazah yang dilegalisir.", "Untuk seluruh peserta seleksi agar membawa kartu ujian asli dan fotokopi ijazah resmi.", "Seluruh peserta seleksi diwajibkan membawa kartu ujian asli dan fotokopi ijasah legalisasi."], a: 0, e: "Hilangkan kata depan 'Bagi' di depan subjek agar kalimat bersubjek jelas; bentuk baku KBBI adalah 'ijazah' (bukan ijasah), 'fotokopi' (rangkai), dan 'legalisasi' (bukan legalisir)." },
+    { g: "TWK · Pancasila", q: "Dalam musyawarah pembagian bantuan alat pertanian, kelompok petani besar mengusulkan pembagian berdasar luas lahan, namun forum akhirnya memprioritaskan petani kecil agar produktivitas desa merata. Keputusan ini terutama mencerminkan perpaduan sila...", o: ["Sila pertama dan sila kedua karena mengutamakan ketulusan ibadah dan empati", "Sila keempat dan sila kelima karena diputuskan bermusyawarah demi keadilan sosial", "Sila kedua dan sila ketiga karena menjaga persatuan seluruh kelompok tani desa", "Sila pertama dan sila keempat karena musyawarah dipimpin langsung oleh tokoh adat", "Sila ketiga dan sila keempat karena mencegah perpecahan antarkelompok tani lokal"], a: 1, e: "Proses pengambilan keputusan lewat musyawarah mufakat mencerminkan Sila ke-4, sedangkan hasil yang memprioritaskan pemerataan kesejahteraan petani kecil mencerminkan Sila ke-5." },
+    { g: "TWK · UUD 1945", q: "Presiden hendak memberikan amnesti kepada sekelompok narapidana kasus tertentu sekaligus memberikan rehabilitasi kepada seorang warga yang terbukti tidak bersalah. Lembaga yang wajib dimintai pertimbangan secara berurutan menurut Pasal 14 adalah...", o: ["Mahkamah Agung untuk amnesti, lalu DPR untuk rehabilitasi", "DPR untuk amnesti, lalu Mahkamah Agung untuk rehabilitasi", "MPR untuk amnesti, lalu Mahkamah Konstitusi untuk rehabilitasi", "Komisi Yudisial untuk amnesti, lalu Mahkamah Agung untuk rehabilitasi", "DPR untuk amnesti sekaligus DPR untuk pemberian rehabilitasi"], a: 1, e: "Ingat jembatan keledai: AA-DPR (Amnesti & Abolisi dengan pertimbangan DPR) dan GR-MA (Grasi & Rehabilitasi dengan pertimbangan MA) sesuai Pasal 14 ayat (1) dan (2) UUD 1945." },
+    { g: "TWK · Bhinneka", q: "Seorang anak lahir di negara X yang menganut asas Ius Soli, sedangkan kedua orang tuanya berkewarganegaraan negara Y yang menganut asas Ius Sanguinis. Status kewarganegaraan anak tersebut adalah...", o: ["Apatride karena kedua negara menolak memberikan status kewarganegaraan", "Bipatride karena memperoleh kewarganegaraan dari tempat lahir dan keturunan", "Naturalisasi biasa karena anak lahir di luar wilayah negara asal orang tuanya", "Kewarganegaraan tunggal negara X karena asas tempat lahir lebih kuat", "Kewarganegaraan tunggal negara Y karena mengikuti darah kedua orang tuanya"], a: 1, e: "Negara X memberi status karena lahir di sana (Ius Soli), sementara negara Y memberi status karena keturunan warganya (Ius Sanguinis). Anak mendapat dua kewarganegaraan (Bipatride)." },
+    { g: "TKP · Pelayanan Publik", q: "Saat jam pelayanan hampir tutup, seorang ibu dari desa terpencil datang mengurus surat rujukan darurat tetapi kurang satu salinan fotokopi KK. Sikap Anda sebagai petugas loket yang paling tepat adalah...", o: ["Menjelaskan jam layanan sudah hampir selesai lalu memintanya datang pagi besok", "Menerima berkasnya dulu, mengecek data di sistem kependudukan, dan membantu cetak", "Menyarankan ibu tersebut mencari warung fotokopi terdekat lalu antre ulang dari awal", "Meminta rekan loket lain yang sedang senggang untuk mengambil alih seluruh berkas", "Menolak berkas secara sopan karena standar operasional mensyaratkan dokumen fisik lengkap"], a: 1, e: "Skor 5: Solutif dan empatik pada kondisi darurat/rentan tanpa melanggar verifikasi (memanfaatkan data resmi di sistem terintegrasi). Menolak pasif (A, E) atau menyuruh antre ulang (C) hanya skor rendah." },
+    { g: "TKP · TIK", q: "Unit Anda baru meluncurkan portal pelaporan daring, tetapi dua rekan senior masih mencetak laporan manual karena takut salah klik. Sebagai ASN muda yang menguasai aplikasi tersebut, langkah paling tepat adalah...", o: ["Mengerjakan seluruh input daring milik kedua rekan senior agar laporan cepat rampung", "Melaporkan ke atasan agar kedua rekan senior diberi surat peringatan kedisiplinan", "Membuat panduan singkat bergambar lalu mendampingi praktik mereka sampai mandiri", "Membiarkan mereka memakai cara manual sampai masa adaptasi kantor benar-benar habis", "Mengirimkan tautan video tutorial panjang di grup kantor lalu menunggu mereka mencoba"], a: 2, e: "Skor 5: Memberdayakan rekan (sustainable) melalui panduan ringkas + pendampingan langsung sampai mandiri. Mengerjakan terus-menerus (A) bikin ketergantungan (Skor 4), melapor/membiarkan (B, D) skor rendah." },
+    { g: "TKP · Profesionalisme", q: "Anda menjadi anggota tim verifikasi bantuan UMKM dan mendapati berkas usaha milik sepupu Anda tidak memenuhi syarat omzet, lalu ia mengirim pesan pribadi meminta kelonggaran. Sikap terbaik Anda adalah...", o: ["Meloloskan berkasnya kali ini saja sambil mengingatkan agar tahun depan lebih jujur", "Menolak permintaan dengan santun, tetap menilai objektif, dan lapor potensi konflik", "Memindahkan berkas sepupu ke meja rekan tanpa memberi tahu adanya hubungan keluarga", "Mengabaikan pesannya dan menunda verifikasi berkasnya sampai batas akhir pendaftaran", "Meminta sepupu merevisi angka omzet di formulir supaya terlihat memenuhi persyaratan"], a: 1, e: "Skor 5: Menjaga integritas secara struktural dengan menolak santun, bersikap objektif, dan melaporkan potensi benturan kepentingan ke atasan/ketua tim." },
+    { g: "TKP · Jejaring Kerja", q: "Proyek layanan terpadu lintas dinas terhambat karena dinas mitra belum mengirim pembaruan data selama sepekan. Langkah kolaboratif yang paling efektif Anda lakukan adalah...", o: ["Mengirim surat teguran resmi agar keterlambatan tercatat bukan kesalahan dinas Anda", "Menghubungi PIC dinas mitra, tanyakan kendala teknis, lalu sepakati format bantu", "Menjalankan proyek memakai data tahun lalu agar tenggat laporan kantor tidak terlewat", "Menunggu dinas mitra menyelesaikan datanya sendiri supaya tidak terkesan mencampuri", "Melaporkan kelambatan dinas mitra di grup koordinasi besar agar segera merasa malu"], a: 1, e: "Skor 5: Jemput bola asertif, mencari akar hambatan mitra, dan menawarkan solusi kolaboratif tanpa ego sektoral." },
+    { g: "TKP · Sosial Budaya", q: "Anda ditugaskan di daerah baru yang mayoritas warganya menggunakan bahasa daerah saat datang ke kantor layanan, sehingga beberapa warga sungkan berbicara dengan Anda. Langkah adaptif terbaik adalah...", o: ["Memasang pengumuman besar bahwa seluruh warga wajib berbahasa Indonesia di loket", "Mempelajari sapaan dasar bahasa setempat dan tetap melayani hangat secara inklusif", "Meminta rekan putra daerah menggantikan posisi Anda di meja layanan setiap hari", "Menggunakan bahasa isyarat seperlunya tanpa perlu mempelajari kosakata daerah setempat", "Meminta warga selalu membawa pendamping yang fasih berbahasa Indonesia ke loket"], a: 1, e: "Skor 5: Proaktif beradaptasi budaya (belajar sapaan dasar lokal) sambil menjaga kualitas layanan ramah dan inklusif." },
+    { g: "TKP · Anti Radikalisme", q: "Seorang rekan kerja rutin membagikan tautan artikel bernada intoleran yang merendahkan kelompok agama tertentu di grup pesan informal kantor. Sikap Anda yang paling tepat adalah...", o: ["Langsung keluar dari grup tersebut tanpa berbicara sepatah kata pun kepada anggota lain", "Membalas dengan komentar keras di grup agar semua rekan kerja tahu sikap tegas Anda", "Mengingatkan santun soal etika ASN, lalu melapor jalur resmi jika tetap berlanjut", "Membiarkan saja selama tautan tersebut dikirim di luar jam operasional kantor resmi", "Menyimpan tangkapan layar lalu membagikannya ke media sosial agar mendapat sanksi publik"], a: 2, e: "Skor 5: Tegas, elegan, edukatif berbasis etika ASN, dan menempuh jalur pelaporan resmi atasan/PPK bila perilaku tetap berlanjut (bukan diam pasif atau debat kasar)." },
+    { g: "TKP · TIK & AI", q: "Rekan kerja menyarankan mengunggah daftar lengkap NIK dan alamat warga penerima bantuan ke layanan AI publik agar analisis sebaran kemiskinan selesai dalam lima menit. Sikap Anda adalah...", o: ["Setuju mengunggah langsung asalkan nama layanan AI tersebut sudah populer digunakan", "Menolak unggah data warga ke AI publik lalu memakai anonimisasi atau sistem resmi", "Mengunggah separuh data terlebih dahulu untuk menguji keamanan layanan AI publik itu", "Menyerahkan keputusan sepenuhnya kepada rekan kerja karena ia lebih paham teknologi", "Menghapus kolom nama warga saja namun tetap mengunggah NIK dan nomor telepon lengkap"], a: 1, e: "Skor 5: Melindungi data pribadi warga (UU PDP & keamanan informasi negara) sambil tetap menawarkan cara kerja aman (anonimisasi / perangkat internal resmi)." }
+  ];
+
+  /* ========================================================================
+     3. PROCEDURAL TIU GENERATOR (Soal Numerik, Deret, Aljabar & P vs Q FRESH!)
+        Menghasilkan soal 100% baru & berbeda di setiap sesi!
+     ======================================================================== */
+  function mulberry32(seed) {
+    return function () {
+      var t = (seed += 0x6D2B79F5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeUniqueOpts(correct, deltas, rng, fmt) {
+    var vals = [correct];
+    for (var i = 0; i < deltas.length && vals.length < 5; i++) {
+      var v = correct + deltas[i];
+      if (vals.indexOf(v) === -1 && v >= 0) vals.push(v);
+    }
+    var step = 1;
+    while (vals.length < 5) {
+      var cand = correct + step * 3;
+      if (vals.indexOf(cand) === -1) vals.push(cand);
+      step++;
+    }
+    // Shuffle
+    for (var j = vals.length - 1; j > 0; j--) {
+      var k = Math.floor(rng() * (j + 1));
+      var tmp = vals[j]; vals[j] = vals[k]; vals[k] = tmp;
+    }
+    var a = vals.indexOf(correct);
+    return { o: vals.map(fmt || function (x) { return String(x); }), a: a };
+  }
+
+  function genFreshNumericSet(seed, count) {
+    var rng = mulberry32(seed);
+    var out = [];
+    for (var i = 0; i < count; i++) {
+      var type = i % 5;
+      if (type === 0) {
+        // Pecahan Istimewa: (3/8 atau 5/8 atau 7/8 atau 1/6) dari kelipatan
+        var fracs = [
+          { p: "37,5%", n: 3, d: 8, lbl: "3/8" },
+          { p: "62,5%", n: 5, d: 8, lbl: "5/8" },
+          { p: "87,5%", n: 7, d: 8, lbl: "7/8" },
+          { p: "16,67%", n: 1, d: 6, lbl: "1/6" },
+          { p: "83,33%", n: 5, d: 6, lbl: "5/6" }
+        ];
+        var f = fracs[Math.floor(rng() * fracs.length)];
+        var mult = 20 + Math.floor(rng() * 55);
+        var base = f.d * mult;
+        var addN = 10 + Math.floor(rng() * 40);
+        var ans = f.n * mult + addN;
+        var built = makeUniqueOpts(ans, [-16, -8, 8, 16, 24], rng);
+        out.push({
+          g: "TIU · Berhitung Fresh",
+          q: "Nilai dari " + f.p + " × " + base + " + " + addN + " adalah ...",
+          o: built.o, a: built.a,
+          e: "Ubah " + f.p + " menjadi pecahan istimewa " + f.lbl + ". Maka (" + f.lbl + ") × " + base + " = " + (f.n * mult) + ". Lalu " + (f.n * mult) + " + " + addN + " = " + ans + "."
+        });
+      } else if (type === 1) {
+        // Identitas Aljabar: (a^2 - b^2) / (a + b) + c  atau  (a^3 - b^3) / (a^2 + ab + b^2) + c
+        var a = 2020 + Math.floor(rng() * 15);
+        var diff = 2 + Math.floor(rng() * 6);
+        var b = a - diff;
+        var c = 5 + Math.floor(rng() * 15);
+        var ans = diff + c;
+        var built = makeUniqueOpts(ans, [-3, -1, 2, 4, 6], rng);
+        out.push({
+          g: "TIU · Aljabar Kilat Fresh",
+          q: "Nilai dari (" + a + "³ − " + b + "³) / (" + a + "² + " + a + "×" + b + " + " + b + "²) + " + c + " adalah ...",
+          o: built.o, a: built.a,
+          e: "Gunakan identitas selisih kubus: (a³ − b³) / (a² + ab + b²) = a − b = " + a + " − " + b + " = " + diff + ". Kemudian " + diff + " + " + c + " = " + ans + "."
+        });
+      } else if (type === 2) {
+        // Deret Bertingkat 2 Fresh
+        var s0 = 2 + Math.floor(rng() * 12);
+        var d0 = 2 + Math.floor(rng() * 5);
+        var step = 2 + Math.floor(rng() * 3);
+        var seq = [s0];
+        for (var k = 0; k < 5; k++) seq.push(seq[k] + d0 + k * step);
+        var ans = seq[5];
+        var built = makeUniqueOpts(ans, [-4, -2, 2, 5, 7], rng);
+        out.push({
+          g: "TIU · Deret Fresh",
+          q: "Angka yang tepat untuk melengkapi deret berikut: " + seq.slice(0, 5).join(", ") + ", ... adalah ...",
+          o: built.o, a: built.a,
+          e: "Pola deret bertingkat 2 dengan selisih awal +" + d0 + " yang bertambah +" + step + " tiap langkah. Selisih terakhir +" + (d0 + 4 * step) + ", sehingga " + seq[4] + " + " + (d0 + 4 * step) + " = " + ans + "."
+        });
+      } else if (type === 3) {
+        // Diskon Ganda Fresh
+        var d1 = [20, 25, 30, 40, 50][Math.floor(rng() * 5)];
+        var d2 = [10, 20, 25][Math.floor(rng() * 3)];
+        var tot = d1 + d2 - (d1 * d2) / 100;
+        var built = makeUniqueOpts(tot, [-5, -2, 3, 5, (d1 + d2 - tot)], rng, function (x) { return String(x).replace(".", ",") + "%"; });
+        out.push({
+          g: "TIU · Aritmetika Sosial Fresh",
+          q: "Sebuah toko memberikan diskon ganda " + d1 + "% + " + d2 + "%. Total diskon tunggal yang setara adalah ...",
+          o: built.o, a: built.a,
+          e: "Rumus diskon ganda: a + b − (a×b)/100 = " + d1 + " + " + d2 + " − (" + d1 + "×" + d2 + ")/100 = " + tot + "%. Jebakan klasik adalah menjumlahkan langsung jadi " + (d1 + d2) + "%."
+        });
+      } else {
+        // Proyek Berbalik Nilai Fresh
+        var p1 = [12, 15, 18, 20, 24][Math.floor(rng() * 5)];
+        var h1 = [10, 12, 15, 20][Math.floor(rng() * 4)];
+        var prod = p1 * h1;
+        var divs = [6, 8, 9, 10, 12, 15, 20, 24, 30].filter(function (x) { return prod % x === 0 && x !== h1 && x < h1; });
+        var h2 = divs.length ? divs[Math.floor(rng() * divs.length)] : Math.max(4, Math.floor(h1 / 2));
+        var p2 = Math.round(prod / h2);
+        var addP = Math.max(1, p2 - p1);
+        var built = makeUniqueOpts(addP, [-3, -1, 2, 4, p2 - addP], rng, function (x) { return x + " orang"; });
+        out.push({
+          g: "TIU · Soal Cerita Fresh",
+          q: "Suatu pekerjaan dapat diselesaikan " + p1 + " pekerja dalam " + h1 + " hari. Jika pekerjaan harus selesai dalam " + h2 + " hari, tambahan pekerja yang dibutuhkan adalah ...",
+          o: built.o, a: built.a,
+          e: "Perbandingan berbalik nilai: P₂ = (" + p1 + " × " + h1 + ") / " + h2 + " = " + p2 + " pekerja. Tambahan pekerja = " + p2 + " − " + p1 + " = " + addP + " orang."
+        });
+      }
+    }
+    return out;
+  }
+
+  /* ========================================================================
+     4. WEEKLY ROTATION CALCULATION
+     ======================================================================== */
+  function getWeekInfo() {
+    var now = new Date();
+    var start = new Date(now.getFullYear(), 0, 1);
+    var dayOfYear = Math.floor((now - start) / 86400000);
+    var weekNo = Math.ceil((dayOfYear + start.getDay() + 1) / 7);
+    var dayOfWeek = now.getDay(); // 0=Sun..6=Sat
+    var daysUntilMon = dayOfWeek === 0 ? 1 : (8 - dayOfWeek);
+    return { year: now.getFullYear(), week: weekNo, seed: now.getFullYear() * 100 + weekNo, daysLeft: daysUntilMon };
+  }
+
+  function buildWeeklySet(seed) {
+    var rng = mulberry32(seed);
+    var hots = FRESH_HOTS.slice().sort(function () { return rng() - 0.5; }).slice(0, 10);
+    var num = genFreshNumericSet(seed + 777, 10);
+    return hots.concat(num).sort(function () { return rng() - 0.5; });
+  }
+
+  /* ========================================================================
+     5. INTERACTIVE DRILLING MODAL (Zero Lag, Connected to Progres Saya)
+     ======================================================================== */
+  function openDrillModal(title, questions, onRefresh) {
+    var ov = document.getElementById("skdDrillOv");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "skdDrillOv";
+      ov.setAttribute("role", "dialog");
+      ov.setAttribute("aria-modal", "true");
+      ov.innerHTML = '<div class="skd-drill-box" id="skdDrillBox"></div>';
+      ov.addEventListener("click", function (ev) { if (ev.target === ov) ov.hidden = true; });
+      document.body.appendChild(ov);
+    }
+    var box = ov.querySelector("#skdDrillBox");
+    var idx = 0, score = 0;
+    var L = ["A", "B", "C", "D", "E"];
+
+    function render() {
+      if (idx >= questions.length) {
+        var pct = Math.round((score / questions.length) * 100);
+        // Save session to Progres Saya (skd-drill-hist)
+        try {
+          var dh = lsJson("skd-drill-hist", []);
+          if (!Array.isArray(dh)) dh = [];
+          dh.push({ t: Date.now(), title: title, ok: score, n: questions.length, pct: pct });
+          if (dh.length > 30) dh = dh.slice(-30);
+          lsSet("skd-drill-hist", JSON.stringify(dh));
+          window.dispatchEvent(new Event("skd-pd-change"));
+        } catch (e) {}
+
+        box.innerHTML =
+          '<div class="skd-dr-top"><h3>Selesai: ' + esc(title) + '</h3><button type="button" class="pgx-btn" id="drX">Tutup</button></div>' +
+          '<p style="font-size:15.5px;line-height:1.6">Skor Drilling lu: <b>' + score + ' / ' + questions.length + ' benar (' + pct + '%)</b>.</p>' +
+          '<p style="font-size:13px;opacity:.85">Riwayat drilling otomatis tersimpan ke Progres Saya.</p>' +
+          '<div class="skd-dr-foot">' +
+            '<button type="button" class="skd-pj-btn pri" id="drFresh">Acak Soal Baru Lagi</button>' +
+            '<button type="button" class="skd-pj-btn" id="drDone">Kembali</button>' +
+          '</div>';
+        box.querySelector("#drX").onclick = function () { ov.hidden = true; };
+        box.querySelector("#drDone").onclick = function () { ov.hidden = true; };
+        box.querySelector("#drFresh").onclick = function () { if (onRefresh) onRefresh(); };
+        return;
+      }
+      var it = questions[idx];
+      box.innerHTML =
+        '<div class="skd-dr-top"><h3>' + esc(title) + '</h3><button type="button" class="pgx-btn" id="drX">Tutup</button></div>' +
+        '<div class="skd-dr-meta"><span>Soal ' + (idx + 1) + ' dari ' + questions.length + ' · ' + esc(it.g) + '</span><span>Benar: ' + score + '</span></div>' +
+        '<div class="skd-dr-q">' + it.q + '</div>' +
+        '<div class="skd-dr-opts">' +
+          it.o.map(function (opt, j) {
+            return '<button type="button" class="skd-dr-opt" data-j="' + j + '"><b>' + L[j] + '.</b><span>' + opt + '</span></button>';
+          }).join("") +
+        '</div>' +
+        '<div class="skd-dr-fb" id="drFb" hidden></div>' +
+        '<div class="skd-dr-foot">' +
+          '<button type="button" class="skd-pj-btn" id="drRe">Acak Paket Baru</button>' +
+          '<button type="button" class="skd-pj-btn pri" id="drNx" hidden>' + (idx + 1 >= questions.length ? "Lihat Hasil" : "Soal Berikutnya →") + '</button>' +
+        '</div>';
+      box.querySelector("#drX").onclick = function () { ov.hidden = true; };
+      box.querySelector("#drRe").onclick = function () { if (onRefresh) onRefresh(); };
+      var locked = false;
+      box.querySelectorAll(".skd-dr-opt").forEach(function (b) {
+        b.onclick = function () {
+          if (locked) return;
+          locked = true;
+          var pick = +b.dataset.j, ok = pick === it.a;
+          if (ok) score++;
+          box.querySelectorAll(".skd-dr-opt").forEach(function (x, j) {
+            if (j === it.a) x.classList.add("is-ok");
+            else if (j === pick) x.classList.add("is-no");
+          });
+          var fb = box.querySelector("#drFb");
+          fb.hidden = false;
+          fb.innerHTML = (ok ? "<b>✓ Tepat!</b> " : "<b>Belum pas. Kunci: " + L[it.a] + ".</b> ") + it.e;
+          var nx = box.querySelector("#drNx");
+          nx.hidden = false;
+          nx.onclick = function () { idx++; render(); };
+        };
+      });
+      if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 30);
+    }
+
+    ov.hidden = false;
+    render();
+  }
+
+  /* ========================================================================
+     6. MOUNT UI (Mode Ringan Toggle + Drilling Card on #peta)
+     ======================================================================== */
+  function mountUI() {
+    // A. Mode Ringan toggle in sidebar (right after #skdInfoBtn or #navMotiBox)
+    var anchorNav = document.getElementById("skdInfoBtn") || document.getElementById("navMotiBox");
+    if (anchorNav && !document.getElementById("skdLiteBtn")) {
+      var lb = document.createElement("button");
+      lb.id = "skdLiteBtn";
+      lb.type = "button";
+      var curOn = document.documentElement.classList.contains("skd-lite");
+      lb.className = "skd-lite-btn" + (curOn ? " is-on" : "");
+      lb.innerHTML = '<span>Mode Ringan (HP Kentang)</span><b>' + (curOn ? "ON" : "OFF") + '</b>';
+      lb.title = "Matikan animasi & efek blur agar super lancar di HP spek rendah";
+      lb.onclick = function () {
+        var next = !document.documentElement.classList.contains("skd-lite");
+        applyLite(next, true);
+      };
+      anchorNav.insertAdjacentElement("afterend", lb);
+    }
+
+    // B. Drilling Soal Segar & Mingguan Card on #peta
+    var peta = document.getElementById("peta");
+    if (peta && !peta.querySelector("#skdDrillCard")) {
+      var wk = getWeekInfo();
+      var card = document.createElement("section");
+      card.id = "skdDrillCard";
+      card.className = "skd-drill-card";
+      card.setAttribute("aria-label", "Drilling Soal Segar dan Mingguan");
+      card.innerHTML =
+        '<div class="skd-drill-hd">' +
+          '<h2>Drilling Soal Segar (Beda dari Latihan Bab)</h2>' +
+          '<span class="skd-drill-week">Paket Minggu #' + wk.week + ' · Ganti ' + wk.daysLeft + ' hari lagi</span>' +
+        '</div>' +
+        '<p class="skd-drill-sub">Soal campuran rotasi mingguan dan generator numerik tak terbatas dengan tipe soal berbeda dari latihan soal reguler. Super ringan dan langsung terhubung ke Progres Saya.</p>' +
+        '<div class="skd-drill-grid">' +
+          '<button type="button" class="skd-drill-btn pri" id="drBtnWeek"><b>Drilling Mingguan (20 Soal)</b><small>TWK + TIU + TKP · Ganti otomatis tiap Senin</small></button>' +
+          '<button type="button" class="skd-drill-btn" id="drBtnNum"><b>Drilling Numerik Fresh</b><small>Generator tak terbatas · Selalu angka baru</small></button>' +
+          '<button type="button" class="skd-drill-btn" id="drBtnHots"><b>Drilling Kasus TWK &amp; TKP</b><small>15 kasus HOTS baru beda dari latihan bab</small></button>' +
+        '</div>';
+      var grp = peta.querySelector("#groups");
+      if (grp) grp.insertAdjacentElement("beforebegin", card);
+      else peta.appendChild(card);
+
+      card.querySelector("#drBtnWeek").onclick = function () {
+        var runW = function (s) { openDrillModal("Drilling Mingguan #" + wk.week, buildWeeklySet(s), function () { runW(Date.now()); }); };
+        runW(wk.seed);
+      };
+      card.querySelector("#drBtnNum").onclick = function () {
+        var runN = function () { openDrillModal("Drilling Numerik & Deret Fresh (15 Soal)", genFreshNumericSet(Date.now(), 15), runN); };
+        runN();
+      };
+      card.querySelector("#drBtnHots").onclick = function () {
+        var runH = function () {
+          var shuf = FRESH_HOTS.slice().sort(function () { return Math.random() - 0.5; });
+          openDrillModal("Drilling Kasus HOTS TWK & TKP (15 Soal)", shuf, runH);
+        };
+        runH();
+      };
+    }
+  }
+
+  function init() {
+    mountUI();
+    setTimeout(mountUI, 400);
+    if (document.documentElement.classList.contains("skd-lite")) {
+      setTimeout(stripHeavySvgAnim, 600);
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

@@ -162,10 +162,9 @@ html[data-theme="dark"] .skd-empty-reset {
   border-color: #D4A138;
 }
 
-/* ---- P3 #49: Paint Performance on Long Review Lists ---- */
-#ar .ar-rev {
-  content-visibility: auto;
-  contain-intrinsic-size: 180px;
+/* ---- P3 #49: Safe scroll anchoring (hindari content-visibility jump di Chrome HP) ---- */
+html, body {
+  overflow-anchor: auto;
 }
 
 /* ---- P3 #50: WCAG AA (>= 4.5:1) Muted Text Contrast Hardening ---- */

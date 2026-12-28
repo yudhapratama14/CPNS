@@ -1504,7 +1504,7 @@ if(s&&!(e.state&&e.state.bkAr)){
  s.click();tick(sync);return}
 },true);
 try{new MutationObserver(function(){sync()}).observe($("#view-tryout")||D.body,{childList:true,subtree:true})}catch(e){}
-setInterval(sync,300);
+setInterval(sync,1800);
 D.addEventListener("click",function(){setTimeout(sync,60);setTimeout(sync,400)},true);
 sync();
 })();

@@ -313,7 +313,7 @@
     sched();
     handleDeepLinkSoal();
     var les = document.getElementById("lesson");
-    if (les) new MutationObserver(sched).observe(les, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    if (les) new MutationObserver(sched).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
     window.addEventListener("skd-lesson-change", sched);
     document.addEventListener("click", function (ev) {
       if (ev.target && ev.target.closest && ev.target.closest(".sr-cta, [data-saran], #lesson .tabs2 button")) {

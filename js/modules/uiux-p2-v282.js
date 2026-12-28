@@ -109,7 +109,7 @@
   function init() {
     sched();
     var les = document.getElementById("lesson");
-    if (les) new MutationObserver(sched).observe(les, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    if (les) new MutationObserver(sched).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
     window.addEventListener("skd-lesson-change", sched);
     window.addEventListener("resize", sched, { passive: true });
     document.addEventListener("click", function (ev) {

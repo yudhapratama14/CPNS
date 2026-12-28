@@ -2,10 +2,9 @@
    Saku CPNS — Community, Transparency, Presentation & Perf (v295, #73-#90)
    ========================================================================== */
 
-/* ---- #87: Paint performance on Peta Materi groups ---- */
+/* ---- #87: Clean scroll stability on Peta Materi groups ---- */
 #peta .grp {
-  content-visibility: auto;
-  contain-intrinsic-size: 320px;
+  contain: layout style;
 }
 
 /* ---- #73, #76, #77, #80: Info, Changelog, Transparansi & FAQ Modal ---- */
