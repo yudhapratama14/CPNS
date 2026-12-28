@@ -902,7 +902,7 @@
             '<button type="button" class="skd-drill-btn is-fig" id="drBtnFig">' +
               '<span class="skd-db-ic">' + IC_FIG + '</span>' +
               '<b>Figural HOTS</b>' +
-              '<small>Hitam-putih CAT BKN<br>matriks 4-angka &amp; pola</small>' +
+              '<small>Matriks, rotasi &amp;<br>pola figural sulit</small>' +
               '<span class="skd-db-pill">20 soal baru</span>' +
             '</button>' +
             '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
@@ -928,7 +928,7 @@
       card.querySelector("#drBtnFig").onclick = function () {
         var runF = function () {
           var list = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(Date.now(), 20) : [];
-          if (list.length) openDrillModal("Drilling Figural CAT BKN (20 Soal)", list, runF);
+          if (list.length) openDrillModal("Drilling Figural HOTS (20 Soal)", list, runF);
         };
         runF();
       };
