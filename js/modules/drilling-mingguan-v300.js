@@ -602,55 +602,45 @@
       card.setAttribute("aria-label", "Drilling Soal Segar dan Harian");
       card.innerHTML =
         '<div class="skd-drill-top">' +
-          '<div class="skd-drill-brand">' +
-            '<span class="skd-drill-mark">' + IC_BOLT + '</span>' +
-            '<div class="skd-drill-titles">' +
-              '<h2>Drilling Soal Harian</h2>' +
-              '<p class="skd-drill-sub">Soal baru ganti tiap hari, beda dari latihan bab · masuk Progres Saya</p>' +
-            '</div>' +
+          '<div class="skd-drill-titles">' +
+            '<h2>Drilling Soal Harian</h2>' +
+            '<p class="skd-drill-sub">Soal baru beda dari latihan bab · masuk otomatis ke Progres Saya</p>' +
           '</div>' +
           '<div class="skd-drill-badges">' +
             '<span class="skd-drill-week">Edisi ' + esc(dy.label) + ' · Ganti ' + dy.hrsLeft + ' jam lagi</span>' +
             '<span class="skd-drill-stat" id="skdDrillStat"' + (st ? '' : ' hidden') + '>' + (st ? (st.count + ' sesi · Rata-rata ' + st.avg + '%') : '') + '</span>' +
           '</div>' +
         '</div>' +
-        '<div class="skd-drill-grid">' +
-          '<button type="button" class="skd-drill-btn is-hero" id="drBtnWeek">' +
-            '<span class="skd-db-ic">' + IC_CAL + '</span>' +
-            '<span class="skd-db-body">' +
-              '<span class="skd-db-kicker">Rotasi Otomatis Tiap Hari</span>' +
-              '<b>Drilling Harian (20 Soal)</b>' +
-              '<small>Campuran TWK, TIU Numerik, Figural SVG &amp; TKP segar tiap hari</small>' +
-            '</span>' +
-            '<span class="skd-db-cta"><span>Mulai</span>' + IC_ARROW + '</span>' +
-          '</button>' +
-          '<button type="button" class="skd-drill-btn is-num" id="drBtnNum">' +
-            '<span class="skd-db-ic">' + IC_NUM + '</span>' +
-            '<span class="skd-db-body">' +
-              '<span class="skd-db-kicker">10 Pola · Tak Terbatas</span>' +
-              '<b>Numerik &amp; Deret Fresh</b>' +
-              '<small>Aljabar, deret, papasan, rasio &amp; P vs Q selalu baru</small>' +
-            '</span>' +
-            '<span class="skd-db-go">' + IC_ARROW + '</span>' +
-          '</button>' +
-          '<button type="button" class="skd-drill-btn is-fig" id="drBtnFig">' +
-            '<span class="skd-db-ic">' + IC_FIG + '</span>' +
-            '<span class="skd-db-body">' +
-              '<span class="skd-db-kicker">4 Pola SVG · Tak Terbatas</span>' +
-              '<b>Figural SVG Fresh</b>' +
-              '<small>Serial, analogi, ketidaksamaan &amp; rotasi selalu baru</small>' +
-            '</span>' +
-            '<span class="skd-db-go">' + IC_ARROW + '</span>' +
-          '</button>' +
-          '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
-            '<span class="skd-db-ic">' + IC_CASE + '</span>' +
-            '<span class="skd-db-body">' +
-              '<span class="skd-db-kicker">' + getAllHotsBank().length + ' Kasus Non-Bab</span>' +
-              '<b>Kasus HOTS TWK &amp; TKP</b>' +
-              '<small>Ambil 15 kasus acak Kepmen 674/2026 tiap sesi</small>' +
-            '</span>' +
-            '<span class="skd-db-go">' + IC_ARROW + '</span>' +
-          '</button>' +
+        '<div class="skd-drill-stage">' +
+          '<svg class="skd-drill-wave" viewBox="0 0 900 120" preserveAspectRatio="none" aria-hidden="true">' +
+            '<path d="M-20,92 C140,18 290,18 450,62 C610,106 760,102 920,30" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round"/>' +
+          '</svg>' +
+          '<div class="skd-drill-grid">' +
+            '<button type="button" class="skd-drill-btn is-hero" id="drBtnWeek">' +
+              '<span class="skd-db-ic">' + IC_CAL + '</span>' +
+              '<b>Drilling Harian</b>' +
+              '<small>20 soal campur<br>ganti tiap hari</small>' +
+              '<span class="skd-db-pill">Mulai →</span>' +
+            '</button>' +
+            '<button type="button" class="skd-drill-btn is-num" id="drBtnNum">' +
+              '<span class="skd-db-ic">' + IC_NUM + '</span>' +
+              '<b>Numerik Fresh</b>' +
+              '<small>10 pola hitungan<br>angka selalu baru</small>' +
+              '<span class="skd-db-pill">Tak terbatas</span>' +
+            '</button>' +
+            '<button type="button" class="skd-drill-btn is-fig" id="drBtnFig">' +
+              '<span class="skd-db-ic">' + IC_FIG + '</span>' +
+              '<b>Figural SVG</b>' +
+              '<small>4 pola gambar<br>rotasi &amp; analogi</small>' +
+              '<span class="skd-db-pill">12 soal baru</span>' +
+            '</button>' +
+            '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
+              '<span class="skd-db-ic">' + IC_CASE + '</span>' +
+              '<b>Kasus HOTS</b>' +
+              '<small>TWK &amp; TKP 674<br>non-latihan bab</small>' +
+              '<span class="skd-db-pill">' + getAllHotsBank().length + ' kasus</span>' +
+            '</button>' +
+          '</div>' +
         '</div>';
       var grp = peta.querySelector("#groups");
       if (grp) grp.insertAdjacentElement("beforebegin", card);

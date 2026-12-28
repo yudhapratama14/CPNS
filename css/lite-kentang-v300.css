@@ -119,64 +119,32 @@ html[data-theme="dark"] .skd-lite-btn.is-on b {
   background: rgba(34, 197, 94, 0.2);
 }
 
-/* ---- 3. Kartu Drilling Soal Segar & Mingguan di Ruang Belajar (#peta) ---- */
+/* ---- 3. Kartu Drilling Soal Harian (Gaya Playful Tilted Cards + Garis Putus-Putus) ---- */
 .skd-drill-card {
-  margin: 14px 0 22px;
-  padding: 20px;
-  border-radius: 20px;
-  border: 1.5px solid rgba(16, 44, 82, 0.12);
-  border-bottom-width: 3px;
-  background: #FFFFFF;
+  margin: 18px 0 26px;
+  padding: 6px 2px 10px;
+  background: transparent;
+  border: 0;
   color: #1E293B;
 }
 html[data-theme="dark"] .skd-drill-card {
-  background: #131D2E;
-  border-color: rgba(148, 163, 184, 0.18);
-  border-bottom-color: rgba(8, 13, 24, 0.75);
   color: #E6EDF7;
 }
 
 .skd-drill-top {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
-.skd-drill-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.skd-drill-mark {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: #FEF3C7;
-  color: #B45309;
-  border: 1px solid rgba(217, 119, 6, 0.22);
-}
-.skd-drill-mark svg {
-  width: 20px;
-  height: 20px;
-}
-html[data-theme="dark"] .skd-drill-mark {
-  background: rgba(230, 181, 74, 0.14);
-  color: #F5CE72;
-  border-color: rgba(230, 181, 74, 0.28);
-}
-
 .skd-drill-titles {
   min-width: 0;
 }
 .skd-drill-titles h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -212,9 +180,9 @@ html[data-theme="dark"] .skd-drill-sub {
   letter-spacing: -0.01em;
 }
 .skd-drill-week {
-  background: #F1F5F9;
+  background: #FFFFFF;
   color: #102C52;
-  border: 1px solid rgba(16, 44, 82, 0.1);
+  border: 1px solid rgba(16, 44, 82, 0.12);
 }
 .skd-drill-stat {
   background: #ECFDF5;
@@ -222,9 +190,9 @@ html[data-theme="dark"] .skd-drill-sub {
   border: 1px solid rgba(15, 107, 58, 0.18);
 }
 html[data-theme="dark"] .skd-drill-week {
-  background: #1B2840;
+  background: #18253A;
   color: #E2E8F0;
-  border-color: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.22);
 }
 html[data-theme="dark"] .skd-drill-stat {
   background: rgba(34, 197, 94, 0.14);
@@ -232,185 +200,203 @@ html[data-theme="dark"] .skd-drill-stat {
   border-color: rgba(34, 197, 94, 0.28);
 }
 
-/* Grid: Featured Weekly Banner on top + 3 Fresh Modes below */
+/* Stage dengan garis putus-putus melengkung statis (0% CPU, super ringan di HP kentang) */
+.skd-drill-stage {
+  position: relative;
+  padding: 12px 4px 14px;
+}
+.skd-drill-wave {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(100% + 16px);
+  height: 108px;
+  color: #93C5FD;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="dark"] .skd-drill-wave {
+  color: #3B82F6;
+  opacity: 0.32;
+}
+
+/* 4 Kartu Miring Bersih ala Referensi */
 .skd-drill-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
 }
 
 .skd-drill-btn {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 13px;
+  justify-content: center;
+  gap: 7px;
   width: 100%;
-  padding: 14px 16px;
-  border-radius: 15px;
-  border: 1.5px solid rgba(16, 44, 82, 0.12);
-  border-bottom-width: 3px;
-  background: #F8FAFC;
+  padding: 20px 14px 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(16, 44, 82, 0.08);
+  background: #FFFFFF;
   color: #0F172A;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
   font-family: inherit;
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s ease, border-color 0.18s ease;
 }
-.skd-drill-btn:hover {
-  border-color: rgba(16, 44, 82, 0.28);
-  background: #F1F5F9;
+.skd-drill-btn:nth-child(1) { transform: rotate(-2.4deg) translateY(3px); }
+.skd-drill-btn:nth-child(2) { transform: rotate(2deg) translateY(-4px); }
+.skd-drill-btn:nth-child(3) { transform: rotate(-1.8deg) translateY(2px); }
+.skd-drill-btn:nth-child(4) { transform: rotate(2.4deg) translateY(-2px); }
+
+@media (hover: hover) {
+  .skd-drill-btn:hover {
+    transform: rotate(0deg) translateY(-5px);
+    border-color: rgba(16, 44, 82, 0.22);
+  }
 }
 .skd-drill-btn:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
+
+/* Mode Ringan HP Kentang: matikan rotasi & shadow agar 100% datar dan instan */
+html.skd-lite .skd-drill-btn {
+  transform: none !important;
+  box-shadow: none !important;
+  border: 1.5px solid rgba(16, 44, 82, 0.14);
+}
+html.skd-lite[data-theme="dark"] .skd-drill-btn {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
 html[data-theme="dark"] .skd-drill-btn {
-  background: #18253A;
-  color: #F1F5F9;
-  border-color: rgba(148, 163, 184, 0.18);
-  border-bottom-color: rgba(7, 12, 22, 0.7);
-}
-html[data-theme="dark"] .skd-drill-btn:hover {
-  background: #1E2E47;
-  border-color: rgba(148, 163, 184, 0.34);
-}
-
-/* Hero Featured Card: Drilling Mingguan */
-.skd-drill-btn.is-hero {
-  grid-column: 1 / -1;
-  padding: 16px 18px;
-  background: linear-gradient(135deg, #102C52 0%, #193E72 100%);
-  border-color: #102C52;
-  border-bottom-color: #091B36;
-  color: #FFFFFF;
-}
-.skd-drill-btn.is-hero:hover {
-  background: linear-gradient(135deg, #143666 0%, #1E4986 100%);
-  border-color: #1E4986;
-}
-html[data-theme="dark"] .skd-drill-btn.is-hero {
-  background: linear-gradient(135deg, #192E52 0%, #1E3A68 100%);
-  border-color: rgba(230, 181, 74, 0.42);
-  border-bottom-color: rgba(230, 181, 74, 0.6);
+  background: #162236;
   color: #F8FAFC;
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55);
 }
-html[data-theme="dark"] .skd-drill-btn.is-hero:hover {
-  background: linear-gradient(135deg, #1E3762 0%, #24467C 100%);
-  border-color: rgba(245, 206, 114, 0.65);
+@media (hover: hover) {
+  html[data-theme="dark"] .skd-drill-btn:hover {
+    background: #1B2B44;
+    border-color: rgba(148, 163, 184, 0.34);
+  }
 }
 
+/* Ikon Bulat Pastel di Atas Tengah */
 .skd-db-ic {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
   display: grid;
   place-items: center;
+  margin-bottom: 2px;
 }
 .skd-db-ic svg {
-  width: 21px;
-  height: 21px;
+  width: 22px;
+  height: 22px;
 }
 .skd-drill-btn.is-hero .skd-db-ic {
-  background: rgba(255, 255, 255, 0.14);
-  color: #FFD15C;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #DBEAFE;
+  color: #1D4ED8;
 }
 .skd-drill-btn.is-num .skd-db-ic {
-  background: #FFF3D6;
+  background: #FEF3C7;
   color: #B45309;
-  border: 1px solid rgba(217, 119, 6, 0.2);
 }
 .skd-drill-btn.is-fig .skd-db-ic {
   background: #EDE9FE;
   color: #6D28D9;
-  border: 1px solid rgba(109, 40, 217, 0.2);
 }
 .skd-drill-btn.is-case .skd-db-ic {
-  background: #E0F4F4;
+  background: #CCFBF1;
   color: #0F766E;
-  border: 1px solid rgba(15, 118, 110, 0.2);
+}
+
+html[data-theme="dark"] .skd-drill-btn.is-hero .skd-db-ic {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93C5FD;
 }
 html[data-theme="dark"] .skd-drill-btn.is-num .skd-db-ic {
-  background: rgba(245, 158, 11, 0.14);
+  background: rgba(245, 158, 11, 0.18);
   color: #FCD34D;
-  border-color: rgba(245, 158, 11, 0.28);
 }
 html[data-theme="dark"] .skd-drill-btn.is-fig .skd-db-ic {
-  background: rgba(167, 139, 250, 0.15);
+  background: rgba(167, 139, 250, 0.18);
   color: #C4B5FD;
-  border-color: rgba(167, 139, 250, 0.3);
 }
 html[data-theme="dark"] .skd-drill-btn.is-case .skd-db-ic {
-  background: rgba(45, 212, 191, 0.14);
+  background: rgba(45, 212, 191, 0.18);
   color: #5EEAD4;
-  border-color: rgba(45, 212, 191, 0.28);
 }
 
-.skd-db-body {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.skd-db-kicker {
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.72;
-}
-.skd-drill-btn.is-hero .skd-db-kicker {
-  color: #FFD15C;
-  opacity: 1;
-}
-.skd-db-body b {
-  font-size: 14.5px;
+.skd-drill-btn b {
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #0F172A;
 }
-.skd-drill-btn.is-hero .skd-db-body b {
-  font-size: 15.5px;
+html[data-theme="dark"] .skd-drill-btn b {
+  color: #F8FAFC;
 }
-.skd-db-body small {
-  font-size: 12px;
+.skd-drill-btn small {
+  font-size: 12.2px;
   line-height: 1.4;
-  opacity: 0.78;
+  color: #64748B;
+}
+html[data-theme="dark"] .skd-drill-btn small {
+  color: #9FB0C8;
 }
 
-.skd-db-cta {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 14px;
-  border-radius: 11px;
-  background: #F5B800;
-  color: #102C52;
-  font-size: 13px;
-  font-weight: 800;
-  white-space: nowrap;
+/* Pill Pastel Bawah ala Kartu Subtes Saku CPNS */
+.skd-db-pill {
+  margin-top: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
 }
-.skd-db-cta svg {
-  width: 15px;
-  height: 15px;
+.skd-drill-btn.is-hero .skd-db-pill {
+  background: #102C52;
+  color: #FFFFFF;
 }
-.skd-db-go {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: rgba(16, 44, 82, 0.06);
-  color: #102C52;
+.skd-drill-btn.is-num .skd-db-pill {
+  background: #FEF3C7;
+  color: #92400E;
 }
-.skd-db-go svg {
-  width: 15px;
-  height: 15px;
+.skd-drill-btn.is-fig .skd-db-pill {
+  background: #EDE9FE;
+  color: #5B21B6;
 }
-html[data-theme="dark"] .skd-db-go {
-  background: rgba(255, 255, 255, 0.07);
-  color: #CBD5E1;
+.skd-drill-btn.is-case .skd-db-pill {
+  background: #CCFBF1;
+  color: #115E59;
+}
+
+html[data-theme="dark"] .skd-drill-btn.is-hero .skd-db-pill {
+  background: #E6B54A;
+  color: #0F172A;
+}
+html[data-theme="dark"] .skd-drill-btn.is-num .skd-db-pill {
+  background: rgba(245, 158, 11, 0.18);
+  color: #FCD34D;
+}
+html[data-theme="dark"] .skd-drill-btn.is-fig .skd-db-pill {
+  background: rgba(167, 139, 250, 0.18);
+  color: #DDD6FE;
+}
+html[data-theme="dark"] .skd-drill-btn.is-case .skd-db-pill {
+  background: rgba(45, 212, 191, 0.18);
+  color: #99F6E4;
 }
 
 /* ---- 4. Modal Drilling Soal (Super Ringan & Rapi) ---- */
@@ -857,12 +843,26 @@ html[data-theme="dark"] .skd-dr-act.is-pri {
 
 @media (max-width: 780px) {
   .skd-drill-card {
-    padding: 16px 14px;
-    border-radius: 18px;
+    padding: 4px 0 8px;
+  }
+  .skd-drill-stage {
+    padding: 6px 2px 10px;
+  }
+  .skd-drill-wave {
+    display: none;
   }
   .skd-drill-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
   }
+  .skd-drill-btn {
+    padding: 16px 10px 15px;
+    border-radius: 18px;
+  }
+  .skd-drill-btn:nth-child(1) { transform: rotate(-1.4deg); }
+  .skd-drill-btn:nth-child(2) { transform: rotate(1.4deg); }
+  .skd-drill-btn:nth-child(3) { transform: rotate(1.2deg); }
+  .skd-drill-btn:nth-child(4) { transform: rotate(-1.2deg); }
   .skd-dr-opts.is-fig {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -873,15 +873,6 @@ html[data-theme="dark"] .skd-dr-act.is-pri {
   .skd-fig-opt {
     width: 56px;
     height: 56px;
-  }
-  .skd-drill-btn.is-hero {
-    flex-wrap: wrap;
-    padding: 14px;
-  }
-  .skd-db-cta {
-    width: 100%;
-    justify-content: center;
-    margin-top: 4px;
   }
   #skdDrillOv {
     align-items: end;
