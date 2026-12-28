@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v295 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v330 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
@@ -124,10 +124,13 @@
           '</ul>';
       } else if (tab === "faq") {
         var faqs = [
-          ["Gimana cara pindah progres dari HP ke Laptop?", "Buka menu Progres Saya, klik Simpan dari sini untuk unggah ke cloud, lalu di perangkat baru masukkan kode 8 karakter lu di tab Pulihkan di sini."],
-          ["Traktir Rp25.000 atau Rp30.000 dapat PDF apa saja?", "Rp20.000 dapat PDF Jurus Kilat TKP, Rp25.000 dapat TKP + TIU, dan Rp30.000 dapat lengkap TKP + TIU + TWK lewat kode bukti yang sama."],
-          ["Gimana cara instal Saku CPNS jadi aplikasi di HP?", "Di Android (Chrome): ketuk titik tiga kanan atas → Tambahkan ke layar utama. Di iPhone (Safari): ketuk ikon Share (kotak panah atas) → Add to Home Screen."],
-          ["Lupa kode Progres Saya, gimana cara pulihkan?", "Buka menu Progres Saya → Lupa kode, lalu masukkan nomor HP yang didaftarkan saat aktivasi, atau kirim bukti lewat Kotak Saran."]
+          ["Apa saja fitur Progres Saya (Rp5.000)?", "Sekali bayar permanen (bukan langganan) untuk membuka Peta Kelemahan & Radar SKD, Tren Skor & Prediksi Lulus, Heatmap & Riwayat Drilling, Rencana Belajar, Sinkronisasi Cloud HP ↔ Laptop, Backup 3 Versi, serta Download PDF Pembahasan Tryout & Ringkasan Bab."],
+          ["Gimana cara pindah progres dari HP ke Laptop?", "Buka menu Progres Saya → Pindah Progres, klik Simpan progres sekarang (atau pakai QR Transfer), lalu di perangkat baru masukkan kode 8 karakter lu di tab Pulihkan di sini."],
+          ["Kenapa muncul peringatan simpanan baru dari perangkat lain?", "Artinya kode lu baru dipakai menyimpan dari HP/laptop lain. Jika itu perangkat lu sendiri, klik Simpan progres sekarang untuk menggabung. Jika bukan, klik Ganti kode baru supaya kode lama langsung dimatikan."],
+          ["Lupa kode Progres Saya, gimana cara pulihkan?", "Buka menu Progres Saya → Pindah Progres → tab Pulihkan di sini → klik Lupa kode? Cari lewat No HP, atau simpan cadangan pakai Backup Kode (.txt)."],
+          ["Bedanya Progres Saya Rp5.000 dengan Traktir Kopi?", "Rp5.000 membuka fitur Progres Saya + cloud sync + PDF pembahasan tryout. Traktir Kopi (Rp20rb TKP, Rp25rb TKP+TIU, Rp30rb TKP+TIU+TWK) terpisah dan berhadiah PDF Jurus Kilat materi."],
+          ["Kenapa progres suka reset kalau dibuka dari IG / X / TikTok?", "Browser bawaan aplikasi sosmed menghapus data lokal saat tab ditutup. Selalu buka Saku CPNS langsung di Chrome atau Safari agar progres awet."],
+          ["Gimana cara instal Saku CPNS jadi aplikasi di HP?", "Di Android (Chrome): ketuk titik tiga kanan atas → Tambahkan ke layar utama. Di iPhone (Safari): ketuk ikon Share (kotak panah atas) → Add to Home Screen."]
         ];
         body = faqs.map(function (f) {
           return '<details class="skd-faq-item"><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>';
@@ -139,10 +142,6 @@
             '<div class="skd-stat-card"><b>' + st.qN.toLocaleString("id-ID") + '+</b><span>Soal Latihan + Pembahasan</span></div>' +
             '<div class="skd-stat-card"><b>22 Paket</b><span>Simulasi Tryout CAT (2.420 Soal)</span></div>' +
             '<div class="skd-stat-card"><b>' + APP_VER.split(" ")[0] + '</b><span>Versi Aplikasi &amp; Offline PWA</span></div>' +
-          '</div>' +
-          '<div class="skd-testi-list">' +
-            '<div class="skd-testi-card">"Pembahasan kenapa opsi lain salah dan drill TKP skor 4 vs 5 bikin skor TKP gw naik dari 178 ke 204 pas simulasi."<small>Raka · Pejuang Formasi Analis Kebijakan</small></div>' +
-            '<div class="skd-testi-card">"Enak banget bisa belajar offline di kereta pakai HP, terus tinggal sinkron progres ke laptop pas malam."<small>Nadia · Pejuang Formasi Pranata Komputer</small></div>' +
           '</div>';
       }
 
@@ -151,7 +150,7 @@
         '<div class="skd-info-tabs">' +
           '<button type="button" class="skd-info-tab' + (tab === "baru" ? " is-on" : "") + '" data-it="baru">Apa yang Baru?</button>' +
           '<button type="button" class="skd-info-tab' + (tab === "faq" ? " is-on" : "") + '" data-it="faq">FAQ Bantuan</button>' +
-          '<button type="button" class="skd-info-tab' + (tab === "stat" ? " is-on" : "") + '" data-it="stat">Statistik &amp; Cerita</button>' +
+          '<button type="button" class="skd-info-tab' + (tab === "stat" ? " is-on" : "") + '" data-it="stat">Statistik</button>' +
         '</div>' +
         body;
       box.querySelector("#skdInfoX").onclick = function () { ov.hidden = true; };

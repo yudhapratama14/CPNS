@@ -145,18 +145,57 @@
     });
   }
 
-  /* ---- 5. FAQ Super Ringkas di Progres Saya ---- */
+  /* ---- 5. FAQ Lengkap Fitur Progres Saya (tampil untuk PRO maupun sebelum aktivasi) ---- */
   function mountFaqCard() {
-    var host = document.getElementById("skdPgPlus");
-    if (!host || document.getElementById("skdFaqCard")) return;
+    var host = document.getElementById("skdPgPlus") || document.querySelector("#view-progres .view-inner");
+    if (!host) return;
+    var existing = document.getElementById("skdFaqCard");
+    if (existing) {
+      if (existing.parentNode !== host) host.appendChild(existing);
+      return;
+    }
+    var faqs = [
+      [
+        "Apa saja fitur yang terbuka di Progres Saya (Rp5.000)?",
+        "Sekali bayar permanen (bukan langganan) untuk membuka Peta Kelemahan & Radar SKD, Tren Skor & Prediksi Lulus, Heatmap & Riwayat Drilling, Target & Rencana Belajar, Sinkronisasi Cloud HP ↔ Laptop, Backup 3 Versi (Rollback), serta Download PDF Pembahasan Tryout & Ringkasan Bab."
+      ],
+      [
+        "Apa bedanya Progres Saya Rp5.000 dengan Traktir Kopi?",
+        "<b>Progres Saya (Rp5.000)</b> fokus untuk analitik belajar, simpan cloud lintas perangkat, dan download PDF pembahasan tryout. <b>Traktir Kopi (Rp20rb / Rp25rb / Rp30rb)</b> terpisah dan berhadiah PDF Jurus Kilat materi (TKP / TIU / TWK)."
+      ],
+      [
+        "Apakah perlu bikin akun atau login email?",
+        "Tidak perlu bikin akun atau password. Progres otomatis tersimpan di browser perangkat lu. Setelah aktivasi Rp5.000, lu dapat <b>kode pribadi 8 karakter</b> untuk simpan dan pulihkan data di HP atau laptop mana pun."
+      ],
+      [
+        "Gimana cara pindah atau sinkron progres dari HP ke Laptop?",
+        "Di perangkat lama, buka <b>Pindah Progres</b> lalu klik <b>Simpan progres sekarang</b> (atau pakai <b>QR Transfer HP ↔ Laptop</b>). Di perangkat baru, buka tab <b>Pulihkan di sini</b> lalu masukkan kode 8 karakter lu."
+      ],
+      [
+        "Kenapa muncul peringatan 'Terdeteksi simpanan baru dari perangkat lain'?",
+        "Artinya kode lu baru dipakai menyimpan dari perangkat lain. Kalau itu HP/laptop lu sendiri, klik <b>Simpan progres sekarang</b> untuk menggabung. Kalau bukan perangkat lu atau kode sempat tersebar, klik <b>Ganti kode baru</b> supaya kode lama langsung dimatikan."
+      ],
+      [
+        "Lupa kode 8 karakter, gimana cara mengembalikannya?",
+        "Buka <b>Pindah Progres</b> → tab <b>Pulihkan di sini</b> → klik <b>Lupa kode? Cari lewat No HP</b>. Supaya makin aman, simpan juga cadangan lewat tombol <b>Backup Kode (.txt)</b> atau <b>Unduh cadangan (.json)</b>."
+      ],
+      [
+        "Kenapa progres suka reset pas dibuka dari IG / X / TikTok?",
+        "Browser bawaan aplikasi sosmed menghapus penyimpanan lokal otomatis saat tab ditutup. Selalu buka Saku CPNS langsung lewat <b>Chrome atau Safari</b>, lalu simpan progres secara berkala ke cloud."
+      ],
+      [
+        "Sudah bayar Rp5.000 tapi fitur Progres atau PDF masih terkunci?",
+        "Buka <b>Pindah Progres</b> → tab <b>Pulihkan di sini</b> lalu tempel kode 8 karakter lu. Jika bukti pembayaran masih dalam pengecekan manual, buka tab pertama lalu klik <b>Cek status</b>."
+      ]
+    ];
     var c = document.createElement("div");
     c.id = "skdFaqCard";
-    c.className = "pgx-card";
+    c.className = "pgx-card pgx-wide";
     c.innerHTML =
-      '<h3><span>Tanya Jawab Cepat (FAQ)</span></h3>' +
-      '<details><summary>Progres belajar kesimpen di mana? Perlu akun?</summary><p>Tidak perlu bikin akun, semua progres otomatis tersimpan di browser perangkat lu. Gunakan fitur <b>Backup Kode (.txt)</b> supaya aman kalau ganti HP.</p></details>' +
-      '<details><summary>Kenapa pas dibuka dari IG / X / TikTok progres suka reset?</summary><p>Browser bawaan aplikasi sosmed menghapus penyimpanan otomatis saat tab ditutup. Selalu buka lewat <b>Chrome / Safari</b> agar progres awet.</p></details>' +
-      '<details><summary>Sudah bayar Rp5.000 tapi fitur PDF masih terkunci?</summary><p>Klik tombol <b>Sudah bayar Progres? Masukkan kode</b> di kartu PDF lalu tempel kode 8 karakter lu. Setelah aktif, tombol PDF otomatis terbuka.</p></details>';
+      '<h3><span>FAQ Fitur Progres Saya</span></h3>' +
+      faqs.map(function (f) {
+        return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>';
+      }).join("");
     host.appendChild(c);
   }
 
