@@ -135,10 +135,10 @@
   function mountCompare() {
     var root = document.querySelector("#view-tryout .view-inner");
     if (!root || document.getElementById("skdCmpBox")) return;
-    var hist = jget("skd-ar-hist", []);
+    var hist = jget("arena-hist", []);
     var items = [];
     if (Array.isArray(hist) && hist.length >= 2) {
-      /* skd-ar-hist terbaru ada di index 0 */
+      /* arena-hist terbaru ada di index 0 */
       items = [hist[1], hist[0]].map(function (h) {
         var sc = h.sc || {};
         var w = +(h.twk || sc.twk || 0);
@@ -346,12 +346,72 @@
           del.addEventListener("click", function (ev) {
             ev.stopPropagation();
             if (!confirm("Hapus riwayat tryout ini?")) return;
-            var arr = jget("skd-ar-hist", []);
+            var arr = jget("arena-hist", []);
+            var removed = null;
             if (Array.isArray(arr)) {
-              arr = arr.filter(function (r) { return String(r.id) !== String(hid); });
-              lsSet("skd-ar-hist", JSON.stringify(arr));
+              arr = arr.filter(function (r) {
+                if (r && String(r.id) === String(hid)) { removed = r; return false; }
+                return true;
+              });
+              lsSet("arena-hist", JSON.stringify(arr));
+            }
+            /* Bersihkan juga sisa key lama jika pernah tersimpan */
+            try {
+              var legacy = jget("skd-ar-hist", []);
+              if (Array.isArray(legacy) && legacy.length) {
+                lsSet("skd-ar-hist", JSON.stringify(legacy.filter(function (r) { return r && String(r.id) !== String(hid); })));
+              }
+            } catch (e) {}
+            /* Catat tombstone agar cloud sync Progres Saya tidak mengembalikan riwayat yang sudah dihapus */
+            try {
+              var tomb = jget("arena-hist-del", []);
+              if (!Array.isArray(tomb)) tomb = [];
+              var sid = String(hid);
+              if (tomb.indexOf(sid) < 0) tomb.push(sid);
+              if (removed && removed.t) {
+                var tsKey = "t:" + String(removed.t);
+                if (tomb.indexOf(tsKey) < 0) tomb.push(tsKey);
+              }
+              lsSet("arena-hist-del", JSON.stringify(tomb.slice(-60)));
+            } catch (e) {}
+            /* Hapus juga entri terkait di skd-skorlog & skor 0/550 di arena-best agar bersih total */
+            if (removed) {
+              try {
+                var logs = jget("skd-skorlog", []);
+                if (Array.isArray(logs) && logs.length) {
+                  var nextLogs = logs.filter(function (e) {
+                    if (!e) return false;
+                    if (removed.t && e.t === removed.t) return false;
+                    if (removed.t && String(e.pk) === String(removed.pk) && Math.abs((e.t || 0) - removed.t) < 60000) return false;
+                    return true;
+                  });
+                  if (nextLogs.length !== logs.length) lsSet("skd-skorlog", JSON.stringify(nextLogs));
+                }
+              } catch (e) {}
+              try {
+                if (+removed.total === 0 && removed.pk != null) {
+                  var best = jget("arena-best", {});
+                  if (best && typeof best === "object" && best[removed.pk] && +best[removed.pk].t === 0) {
+                    delete best[removed.pk];
+                    lsSet("arena-best", JSON.stringify(best));
+                  }
+                }
+              } catch (e) {}
             }
             row.remove();
+            if (box) {
+              if (!Array.isArray(arr) || !arr.length) {
+                box.remove();
+              } else {
+                var subEl = box.querySelector(".ar-hist-hd small");
+                if (subEl) {
+                  var top = arr[0];
+                  var nm = top.pk === "acak" ? "Acak" : ("Paket " + top.pk);
+                  subEl.textContent = arr.length + " riwayat · Terakhir: " + nm + " (" + top.total + "/" + top.tmax + ")";
+                }
+              }
+            }
+            try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
             toast("✓ Riwayat tryout dihapus.");
           });
           wrap.appendChild(del);

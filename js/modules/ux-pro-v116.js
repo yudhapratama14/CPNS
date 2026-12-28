@@ -203,7 +203,7 @@
     btn.textContent = "📱 Unduh Kartu IG Story (9:16)";
     btn.addEventListener("click", function () {
       var hist = [];
-      try { hist = JSON.parse(localStorage.getItem("skd-ar-hist") || "[]"); } catch (e) {}
+      try { hist = JSON.parse(localStorage.getItem("arena-hist") || "[]"); } catch (e) {}
       var h = hist[0] || {};
       var sc = h.sc || {};
       var nama = (lsGet("skd-nama") || lsGet("rk-nama") || "Pejuang CPNS");

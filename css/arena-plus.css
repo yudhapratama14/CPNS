@@ -411,11 +411,19 @@ html[data-theme=dark] #view-tryout details.ar-hist > summary strong,
 html[data-theme=dark] #view-tryout details.ar-hist > summary b {
   color: #FDE68A !important;
 }
+#view-tryout details.ar-hist {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+#view-tryout details.ar-hist .ar-hist-list {
+  overflow-x: hidden !important;
+}
 .skd-hist-acts {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 .skd-hist-pdf {
   padding: 7px 11px !important;

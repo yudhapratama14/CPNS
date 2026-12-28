@@ -24,7 +24,7 @@
     var ar = document.getElementById("ar");
     if (!ar || document.getElementById("skdResBento")) return;
     if (!ar.querySelector(".ar-rev, .ar-revcard")) return;
-    var hist = jget("skd-ar-hist", []);
+    var hist = jget("arena-hist", []);
     if (!Array.isArray(hist) || !hist.length) return;
     var h = hist[0] || {};
     var sc = h.sc || {};
