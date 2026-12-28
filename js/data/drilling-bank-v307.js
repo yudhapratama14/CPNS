@@ -400,19 +400,21 @@ window.SKD_DRILL_EXTRA = [
 ];
 
 /* ==========================================================================
-   Generator Prosedural TIU Figural SVG Fresh (12 Pola HOTS BKN · Tak Terbatas)
-   0. Serial Rotasi + Siklus 3 Warna + Titik Sudut Berjalan
-   1. Analogi Transformasi 2-Aturan (A : B :: C : ?)
-   2. Ketidaksamaan Rotasi vs Cerminan (Cari 1 yang Berbeda)
-   3. Serial Penambahan Elemen + Putaran Jarum
-   4. Matriks 3x3 Raven (Bentuk + Warna + Rotasi)
-   5. Superposisi XOR (Garis Sama Hilang, Beda Muncul)
-   6. Nilai-Nilai 4 Simbol (Deduksi Bobot 4 Biji -> Cari Total Nilai Target)
-   7. Serial 4-Biji / 4-Kuadran Independen (Grid 2x2 Multi-Aturan)
-   8. Jaring-Jaring Kubus 3D Isometrik (Lipat Kubus BKN)
-   9. Lipatan & Lubang Kertas 2x Lipat (Paper Folding & Punching)
-   10. Pencerminan + Rotasi Ganda (Asimetris 2-Tahap)
-   11. Hukum Nilai Sisi Poligon + Titik (Ketidaksamaan 4-Sama 1-Beda)
+   Generator Prosedural TIU Figural SVG Fresh (Hitam-Putih CAT BKN · 20 Soal)
+   100% Monokrom (#111827, #9CA3AF, #FFFFFF) tanpa warna-warni & tanpa kubus:
+   0. Matriks 3x3 Angka 4-Posisi (4 Variasi: Tambah Baris, Tambah Kolom, Campuran +/-, Rotasi+Step)
+   1. Matriks 3x3 Multi-Elemen Monokrom (Objek Rotasi 45/90 + Hitam-Abu-Putih + Wajik Sudut + Titik 3->1)
+   2. Serial Rotasi 90 + Siklus 3 Warna + Titik Sudut Berjalan
+   3. Analogi Transformasi 2-Aturan Monokrom (A : B :: C : ?)
+   4. Ketidaksamaan 4 Rotasi vs 1 Cerminan (Asimetris Monokrom)
+   5. Serial Penambahan Titik + Putaran Jarum
+   6. Matriks 3x3 Raven (3 Bentuk Unik x 3 Warna x Rotasi Baris)
+   7. Superposisi XOR Monokrom (Garis Sama Hilang, Beda Muncul)
+   8. Nilai 4 Simbol Monokrom (4 Biji per Kotak -> Deduksi Bobot -> Target)
+   9. Serial 4-Kuadran Independen Monokrom (Grid 2x2 Multi-Aturan)
+   10. Lipatan & Lubang Kertas 2x Lipat Monokrom
+   11. Pencerminan + Rotasi 90 Ganda Monokrom
+   12. Hukum Nilai Sisi Poligon + Titik Hitam (Ketidaksamaan 4-Sama 1-Beda)
    ========================================================================== */
 window.SKD_DRILL_FIGURAL = function (seed, count) {
   function rngMake(s) {
@@ -444,7 +446,7 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
 
   function miniSym(symId, cx, cy, sz, opts) {
     var r = sz || 10;
-    var fill = (opts && opts.fill) || "#102C52";
+    var fill = (opts && opts.fill) || "#111827";
     var rot = (opts && opts.rot) || 0;
     var el = "";
     if (symId === 0) {
@@ -452,7 +454,7 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
     } else if (symId === 1) {
       el = '<polygon points="0,' + (-r) + ' ' + r + ',' + (r * 0.85) + ' ' + (-r) + ',' + (r * 0.85) + '" fill="' + fill + '" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>';
     } else if (symId === 2) {
-      el = '<rect x="' + (-r * 0.85) + '" y="' + (-r * 0.85) + '" width="' + (r * 1.7) + '" height="' + (r * 1.7) + '" rx="2" fill="' + fill + '" stroke="#111827" stroke-width="1.8"/>';
+      el = '<rect x="' + (-r * 0.85) + '" y="' + (-r * 0.85) + '" width="' + (r * 1.7) + '" height="' + (r * 1.7) + '" rx="1.5" fill="' + fill + '" stroke="#111827" stroke-width="1.8"/>';
     } else if (symId === 3) {
       el = '<polygon points="0,' + (-r * 1.05) + ' ' + (r * 0.32) + ',' + (-r * 0.32) + ' ' + (r * 1.05) + ',' + (-r * 0.32) + ' ' + (r * 0.45) + ',' + (r * 0.2) + ' ' + (r * 0.68) + ',' + (r * 0.95) + ' 0,' + (r * 0.48) + ' ' + (-r * 0.68) + ',' + (r * 0.95) + ' ' + (-r * 0.45) + ',' + (r * 0.2) + ' ' + (-r * 1.05) + ',' + (-r * 0.32) + ' ' + (-r * 0.32) + ',' + (-r * 0.32) + '" fill="' + fill + '" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>';
     } else if (symId === 4) {
@@ -463,18 +465,19 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
     return '<g transform="translate(' + cx + ',' + cy + ') rotate(' + rot + ')">' + el + '</g>';
   }
 
-  function box(inner, isOpt) {
+  function box(inner, isOpt, square) {
     var cls = isOpt ? "skd-fig-opt" : "skd-fig-cell";
-    return '<svg viewBox="0 0 80 80" class="' + cls + '" role="img" aria-label="Gambar figural"><rect x="2" y="2" width="76" height="76" rx="8" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>' + inner + '</svg>';
+    var rx = square ? "0" : "4";
+    return '<svg viewBox="0 0 80 80" class="' + cls + '" role="img" aria-label="Gambar figural"><rect x="2" y="2" width="76" height="76" rx="' + rx + '" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>' + inner + '</svg>';
   }
 
   function dotAt(cIdx, filled) {
     var p = CORNERS[((cIdx % 4) + 4) % 4];
-    return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="' + (filled ? "#111827" : "#FFFFFF") + '" stroke="#111827" stroke-width="2"/>';
+    return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5.8" fill="' + (filled ? "#111827" : "#FFFFFF") + '" stroke="#111827" stroke-width="2"/>';
   }
 
-  function qBox() {
-    return box('<text x="40" y="52" text-anchor="middle" font-size="36" font-weight="900" fill="#102C52">?</text>', false);
+  function qBox(square) {
+    return box('<text x="40" y="53" text-anchor="middle" font-size="36" font-weight="900" fill="#111827">?</text>', false, square);
   }
 
   function shuffleOpts(correctSvg, distractors) {
@@ -494,20 +497,188 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
     };
   }
 
+  // Helper gambar sel 4-angka: [kiri, atas, bawah, kanan] (persis Gambar 2 CAT BKN)
+  function drawNum4Cell(nums, isOpt, tight) {
+    var inner =
+      '<text x="16" y="47" text-anchor="middle" font-size="22" font-weight="900" fill="#111827">' + nums[0] + '</text>' +
+      '<text x="40" y="31" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">' + nums[1] + '</text>' +
+      '<text x="40" y="61" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">' + nums[2] + '</text>' +
+      '<text x="64" y="47" text-anchor="middle" font-size="22" font-weight="900" fill="#111827">' + nums[3] + '</text>';
+    if (tight) {
+      return '<div class="skd-fig-tcell"><svg viewBox="0 0 80 80" role="img" aria-label="Sel angka">' + inner + '</svg></div>';
+    }
+    return box(inner, isOpt, true);
+  }
+
+  function genNum4Matrix(subVar) {
+    // subVar: 0 = Kol3 = Kol1 + Kol2, 1 = Bar3 = Bar1 + Bar2, 2 = Campuran (Kiri/Kanan tambah, Atas/Bawah selisih), 3 = Rotasi 90 CW + tambah step
+    var rInt = function (a, b) { return a + Math.floor(rng() * (b - a + 1)); };
+    var grid = [];
+    var ruleTxt = "";
+    var ans = [0, 0, 0, 0];
+
+    if (subVar === 0) {
+      for (var r = 0; r < 3; r++) {
+        var c0 = [rInt(1, 4), rInt(1, 4), rInt(1, 5), rInt(1, 4)];
+        var c1 = [rInt(1, 4), rInt(1, 4), rInt(1, 4), rInt(1, 5)];
+        var c2 = [c0[0] + c1[0], c0[1] + c1[1], c0[2] + c1[2], c0[3] + c1[3]];
+        grid.push([c0, c1, c2]);
+      }
+      ans = grid[2][2];
+      ruleTxt = "Pola horizontal tiap baris: angka pada Kolom 3 adalah hasil PENJUMLAHAN Kolom 1 + Kolom 2 di posisi yang sama. Baris ke-3: kiri " + grid[2][0][0] + "+" + grid[2][1][0] + "=" + ans[0] + ", atas " + grid[2][0][1] + "+" + grid[2][1][1] + "=" + ans[1] + ", bawah " + grid[2][0][2] + "+" + grid[2][1][2] + "=" + ans[2] + ", kanan " + grid[2][0][3] + "+" + grid[2][1][3] + "=" + ans[3] + ".";
+    } else if (subVar === 1) {
+      var row0 = [], row1 = [], row2 = [];
+      for (var c = 0; c < 3; c++) {
+        var a0 = [rInt(1, 4), rInt(1, 4), rInt(1, 4), rInt(1, 4)];
+        var a1 = [rInt(1, 4), rInt(1, 4), rInt(1, 4), rInt(1, 4)];
+        var a2 = [a0[0] + a1[0], a0[1] + a1[1], a0[2] + a1[2], a0[3] + a1[3]];
+        row0.push(a0); row1.push(a1); row2.push(a2);
+      }
+      grid = [row0, row1, row2];
+      ans = grid[2][2];
+      ruleTxt = "Pola vertikal tiap kolom: angka pada Baris 3 adalah hasil PENJUMLAHAN Baris 1 + Baris 2 di posisi yang sama. Kolom ke-3: kiri " + grid[0][2][0] + "+" + grid[1][2][0] + "=" + ans[0] + ", atas " + grid[0][2][1] + "+" + grid[1][2][1] + "=" + ans[1] + ", bawah " + grid[0][2][2] + "+" + grid[1][2][2] + "=" + ans[2] + ", kanan " + grid[0][2][3] + "+" + grid[1][2][3] + "=" + ans[3] + ".";
+    } else if (subVar === 2) {
+      for (var r2 = 0; r2 < 3; r2++) {
+        var x0 = [rInt(1, 4), rInt(4, 8), rInt(4, 8), rInt(1, 4)];
+        var x1 = [rInt(1, 4), rInt(1, 3), rInt(1, 3), rInt(1, 4)];
+        var x2 = [x0[0] + x1[0], x0[1] - x1[1], x0[2] - x1[2], x0[3] + x1[3]];
+        grid.push([x0, x1, x2]);
+      }
+      ans = grid[2][2];
+      ruleTxt = "Pola campuran horizontal tiap baris: posisi KIRI & KANAN dijumlahkan (Kol 1 + Kol 2), sedangkan posisi ATAS & BAWAH dikurangkan (Kol 1 − Kol 2). Baris 3 menghasilkan kiri=" + ans[0] + ", atas=" + ans[1] + ", bawah=" + ans[2] + ", kanan=" + ans[3] + ".";
+    } else {
+      // Rotasi 4 posisi searah jarum jam (Kiri->Atas->Kanan->Bawah->Kiri) + tambah 1 tiap kolom
+      // index order: 0=Kiri, 1=Atas, 2=Bawah, 3=Kanan -> CW cycle: newAtas=oldKiri+1, newKanan=oldAtas+1, newBawah=oldKanan+1, newKiri=oldBawah+1
+      var rotCW = function (a) { return [a[2] + 1, a[0] + 1, a[3] + 1, a[1] + 1]; };
+      for (var r3 = 0; r3 < 3; r3++) {
+        var b0 = [rInt(1, 4), rInt(1, 4), rInt(1, 4), rInt(1, 4)];
+        var b1 = rotCW(b0);
+        var b2 = rotCW(b1);
+        grid.push([b0, b1, b2]);
+      }
+      ans = grid[2][2];
+      ruleTxt = "Pola rotasi + penambahan tiap kolom ke kanan: keempat angka berputar searah jarum jam (Kiri → Atas → Kanan → Bawah → Kiri) sambil masing-masing bertambah +1. Dari Kolom 2 baris ke-3 (" + grid[2][1].join(",") + "), hasil Kolom 3 adalah kiri=" + ans[0] + ", atas=" + ans[1] + ", bawah=" + ans[2] + ", kanan=" + ans[3] + ".";
+    }
+
+    var matHtml = '<div class="skd-fig-tmat">';
+    for (var rr = 0; rr < 3; rr++) {
+      for (var cc = 0; cc < 3; cc++) {
+        if (rr === 2 && cc === 2) {
+          matHtml += '<div class="skd-fig-tcell"><svg viewBox="0 0 80 80" role="img" aria-label="Tanda tanya"><text x="40" y="54" text-anchor="middle" font-size="38" font-weight="900" fill="#111827">?</text></svg></div>';
+        } else {
+          matHtml += drawNum4Cell(grid[rr][cc], false, true);
+        }
+      }
+    }
+    matHtml += '</div>';
+
+    var ansSvg = drawNum4Cell(ans, true, false);
+    var dists = [
+      drawNum4Cell([ans[0], ans[2], ans[1], ans[3]], true, false), // atas-bawah tertukar
+      drawNum4Cell([ans[3], ans[1], ans[2], ans[0]], true, false), // kiri-kanan tertukar
+      drawNum4Cell([ans[0] + 1, ans[1], ans[2], ans[3]], true, false),
+      drawNum4Cell([ans[0], ans[1] + 1, Math.max(1, ans[2] - 1), ans[3]], true, false),
+      drawNum4Cell([Math.max(1, ans[0] - 1), ans[1], ans[2] + 1, ans[3]], true, false),
+      drawNum4Cell([ans[0], ans[1], ans[2], ans[3] + 1], true, false)
+    ];
+    var built = shuffleOpts(ansSvg, dists);
+    return {
+      g: "TIU · Figural Matriks 4-Angka (HOTS)",
+      fig: true,
+      q: "Perhatikan pola 4 angka pada matriks 3×3 berikut! Kotak yang tepat untuk mengisi tanda tanya (?) adalah:" + matHtml,
+      o: built.o, a: built.a,
+      e: ruleTxt
+    };
+  }
+
+  function genMultiRuleMatrix(subVar) {
+    // Persis Gambar 3 CAT BKN:
+    // 3 baris masing-masing bentuk unik (pent/chev/arrow/tri/pin), rotasi bertahap tiap kolom (45 atau 90 deg),
+    // warna isi Hitam -> Abu -> Putih (atau Putih -> Abu -> Hitam),
+    // wajik kecil di sudut yang ikut berputar 45 deg tiap kolom & pindah sudut tiap baris,
+    // titik-titik hitam di bawah (3->2->1 atau 1->2->3).
+    var poolK = ["pent", "chev", "arrow", "tri", "pin"].sort(function () { return rng() - 0.5; }).slice(0, 3);
+    var rotStep = subVar === 0 ? -45 : (subVar === 1 ? 45 : 90);
+    var colDir = subVar === 1 ? 1 : -1; // -1: Hitam(2)->Abu(1)->Putih(0), +1: Putih(0)->Abu(1)->Hitam(2)
+    var dotsDesc = subVar !== 2; // true: 3,2,1; false: 1,2,3
+    var cStart = Math.floor(rng() * 4);
+    var cornerPos = [[14, 65], [14, 15], [66, 15], [66, 65]]; // BL, TL, TR, BR
+
+    var drawCell3 = function (kd, fIdx, rotObj, cIdx, wajikRot, nDots, isOpt) {
+      var cp = cornerPos[((cIdx % 4) + 4) % 4];
+      var wajik = '<g transform="translate(' + cp[0] + ',' + cp[1] + ') rotate(' + wajikRot + ')"><polygon points="0,-6 3.6,0 0,6 -3.6,0" fill="#111827"/></g>';
+      var dots = "";
+      var dx = 11;
+      var x0 = 40 - ((nDots - 1) * dx) / 2;
+      for (var d = 0; d < nDots; d++) {
+        dots += '<circle cx="' + (x0 + d * dx) + '" cy="68" r="2.7" fill="#111827"/>';
+      }
+      var obj = '<g transform="translate(0,-3)">' + shape(kd, fIdx, rotObj, 0.92) + '</g>';
+      return box(obj + wajik + dots, isOpt, true);
+    };
+
+    var matHtml = '<div class="skd-fig-mat">';
+    for (var r = 0; r < 3; r++) {
+      for (var c = 0; c < 3; c++) {
+        if (r === 2 && c === 2) {
+          matHtml += qBox(true);
+        } else {
+          var fI = colDir < 0 ? (2 - c) : c;
+          var nD = dotsDesc ? (3 - c) : (c + 1);
+          matHtml += drawCell3(poolK[r], fI, c * rotStep, cStart + r, c * 45, nD, false);
+        }
+      }
+    }
+    matHtml += '</div>';
+
+    var ansF = colDir < 0 ? 0 : 2;
+    var ansDots = dotsDesc ? 1 : 3;
+    var ansRot = 2 * rotStep;
+    var ansCorner = cStart + 2;
+    var ansSvg = drawCell3(poolK[2], ansF, ansRot, ansCorner, 90, ansDots, true);
+    var dists = [
+      drawCell3(poolK[2], 1, ansRot, ansCorner, 90, ansDots, true),                   // salah warna (abu)
+      drawCell3(poolK[2], ansF, ansRot + rotStep, ansCorner, 90, ansDots, true),      // salah rotasi objek
+      drawCell3(poolK[2], ansF, ansRot, ansCorner, 90, 2, true),                      // salah jumlah titik
+      drawCell3(poolK[2], ansF, ansRot, ansCorner + 1, 90, ansDots, true),            // salah sudut wajik
+      drawCell3(poolK[2], ansF, ansRot, ansCorner, 0, ansDots, true)                  // salah rotasi wajik
+    ];
+    var built = shuffleOpts(ansSvg, dists);
+    return {
+      g: "TIU · Figural Matriks 3×3 Multi-Aturan",
+      fig: true,
+      q: "Perhatikan matriks 3×3 berikut! Gambar yang tepat untuk melengkapi tanda tanya (?) adalah:" + matHtml,
+      o: built.o, a: built.a,
+      e: "Cermati 4 aturan serentak di tiap baris ke kanan: (1) objek utama berputar " + Math.abs(rotStep) + "° " + (rotStep > 0 ? "searah" : "berlawanan") + " jarum jam, (2) warna isi berganti " + (colDir < 0 ? "hitam → abu-abu → putih" : "putih → abu-abu → hitam") + ", (3) jumlah titik di bawah " + (dotsDesc ? "berkurang 3 → 2 → 1" : "bertambah 1 → 2 → 3") + ", dan (4) wajik sudut tetap di sudut baris ke-3 sambil berputar 45° tiap kolom (kolom 3 menjadi horizontal)."
+    };
+  }
+
   var kinds = ["arrow", "tri", "chev", "pent", "pin"];
-  var newModes = [6, 7, 8, 9, 10, 11].sort(function () { return rng() - 0.5; });
-  var oldModes = [0, 1, 2, 3, 4, 5].sort(function () { return rng() - 0.5; });
-  var modeOrder = [];
-  for (var m = 0; m < 6; m++) {
-    modeOrder.push(newModes[m]);
-    modeOrder.push(oldModes[m]);
+  var totalN = count || 20;
+  // Susun 20 slot: 4x Matriks 4-Angka (4 variasi!), 3x Matriks Multi-Aturan (3 variasi!), + 13 pola HOTS monokrom lainnya
+  var plan = [
+    { m: 0, v: 0 }, { m: 1, v: 0 }, { m: 0, v: 1 }, { m: 1, v: 1 },
+    { m: 0, v: 2 }, { m: 1, v: 2 }, { m: 0, v: 3 },
+    { m: 2 }, { m: 3 }, { m: 4 }, { m: 5 }, { m: 6 },
+    { m: 7 }, { m: 8 }, { m: 9 }, { m: 10 }, { m: 11 },
+    { m: 12 }, { m: 7 }, { m: 9 }
+  ];
+  // Acak urutan soal (tetap jaga variasi Gambar 2 & Gambar 3 merata)
+  for (var sh = plan.length - 1; sh > 0; sh--) {
+    var rk = Math.floor(rng() * (sh + 1));
+    var tp = plan[sh]; plan[sh] = plan[rk]; plan[rk] = tp;
   }
 
   var out = [];
-  for (var i = 0; i < (count || 12); i++) {
-    var mode = modeOrder[i % modeOrder.length];
+  for (var i = 0; i < totalN; i++) {
+    var slot = plan[i % plan.length];
+    var mode = slot.m;
     if (mode === 0) {
-      // 1. Serial Rotasi 90 deg + Siklus 3 Warna + Titik Sudut Berjalan
+      out.push(genNum4Matrix(slot.v != null ? slot.v : (i % 4)));
+    } else if (mode === 1) {
+      out.push(genMultiRuleMatrix(slot.v != null ? slot.v : (i % 3)));
+    } else if (mode === 2) {
+      // Serial Rotasi 90 deg + Siklus 3 Warna + Titik Sudut Berjalan
       var kd = kinds[Math.floor(rng() * kinds.length)];
       var r0 = [0, 90, 180, 270][Math.floor(rng() * 4)];
       var rStep = rng() < 0.5 ? 90 : -90;
@@ -530,14 +701,14 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       ];
       var built = shuffleOpts(ansSvg, dist);
       out.push({
-        g: "TIU · Figural Serial Fresh",
+        g: "TIU · Figural Serial Monokrom",
         fig: true,
         q: "Tentukan gambar yang paling tepat untuk melanjutkan pola deret berikut:" + seqHtml,
         o: built.o, a: built.a,
         e: "Ada 3 aturan serentak: (1) objek utama berputar " + (rStep > 0 ? "90° searah jarum jam" : "90° berlawanan jarum jam") + " tiap langkah, (2) warna isi berganti siklus putih → abu-abu → hitam (kotak ke-4 kembali " + FNAME[((fAns % 3) + 3) % 3] + "), dan (3) titik sudut bergeser 1 sudut " + (cStep > 0 ? "searah" : "berlawanan") + " jarum jam."
       });
-    } else if (mode === 1) {
-      // 2. Analogi Transformasi 2-Aturan (A : B :: C : ?)
+    } else if (mode === 3) {
+      // Analogi Transformasi 2-Aturan (A : B :: C : ?)
       var k1 = kinds[Math.floor(rng() * kinds.length)];
       var k2 = kinds[(kinds.indexOf(k1) + 1 + Math.floor(rng() * 3)) % kinds.length];
       var rA = [0, 90, 180, 270][Math.floor(rng() * 4)];
@@ -560,20 +731,20 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       ];
       var built2 = shuffleOpts(ansSvg2, dist2);
       out.push({
-        g: "TIU · Figural Analogi Fresh",
+        g: "TIU · Figural Analogi Monokrom",
         fig: true,
         q: "Pilih gambar yang memiliki hubungan transformasi sama seperti pasangan pertama:" + rowHtml,
         o: built2.o, a: built2.a,
         e: "Pola transformasi dari kotak 1 ke kotak 2: objek utama diputar " + dR + "° searah jarum jam, warna objek utama dan titik sudut saling berkebalikan (putih ↔ hitam), dan titik sudut berpindah ke sudut diagonal seberangnya."
       });
-    } else if (mode === 2) {
-      // 3. Ketidaksamaan: 4 Rotasi Asimetris vs 1 Cerminan (Mirror)
+    } else if (mode === 4) {
+      // Ketidaksamaan: 4 Rotasi Asimetris vs 1 Cerminan (100% Monokrom)
       var flipBase = function (rot, mirrored) {
         var tr = 'translate(40,40) rotate(' + rot + ')' + (mirrored ? ' scale(-1,1)' : '');
         return box(
           '<g transform="' + tr + '">' +
-            '<path d="M-16,-18 H-4 V6 H16 V18 H-16 Z" fill="#102C52" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>' +
-            '<circle cx="11" cy="-10" r="6" fill="#F5B800" stroke="#111827" stroke-width="2"/>' +
+            '<path d="M-16,-18 H-4 V6 H16 V18 H-16 Z" fill="#111827" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>' +
+            '<circle cx="11" cy="-10" r="6" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>' +
           '</g>',
           true
         );
@@ -585,21 +756,21 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       var dist3 = rots.map(function (rt) { return flipBase(rt, baseMirror); });
       var built3 = shuffleOpts(ansSvg3, dist3);
       out.push({
-        g: "TIU · Figural Ketidaksamaan Fresh",
+        g: "TIU · Figural Ketidaksamaan",
         fig: true,
         q: "Empat gambar di bawah ini adalah objek yang sama yang hanya diputar. Tentukan SATU gambar yang berbeda (hasil pencerminan):",
         o: built3.o, a: built3.a,
-        e: "Empat opsi lainnya identik jika diputar 90°/180°/270° (posisi lingkaran kuning selalu berada di sisi cekungan dalam huruf L yang sama). Hanya opsi kunci yang dicerminkan sehingga posisi kaki L dan lingkaran berlawanan arah."
+        e: "Empat opsi lainnya identik jika diputar 90°/180°/270° (lingkaran putih selalu berada di sisi cekungan dalam huruf L yang sama). Hanya opsi kunci yang dicerminkan sehingga posisi kaki L dan lingkaran berlawanan arah."
       });
-    } else if (mode === 3) {
-      // 4. Serial Penambahan Elemen (1 -> 2 -> 3 -> 4 titik) + Rotasi Jarum
+    } else if (mode === 5) {
+      // Serial Penambahan Elemen (1 -> 2 -> 3 -> 4 titik) + Rotasi Jarum Monokrom
       var rStart = [0, 90, 180, 270][Math.floor(rng() * 4)];
       var rDir = rng() < 0.5 ? 90 : -90;
       var makeDial = function (nDots, rot, isOpt) {
         var dots = "";
         for (var d = 0; d < nDots; d++) dots += dotAt(d, true);
-        var hand = '<g transform="translate(40,40) rotate(' + rot + ')"><line x1="0" y1="8" x2="0" y2="-16" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/><polygon points="0,-22 5,-13 -5,-13" fill="#102C52"/></g>';
-        return box(dots + '<circle cx="40" cy="40" r="24" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>' + hand, isOpt);
+        var hand = '<g transform="translate(40,40) rotate(' + rot + ')"><line x1="0" y1="8" x2="0" y2="-16" stroke="#111827" stroke-width="3.2" stroke-linecap="round"/><polygon points="0,-22 5,-13 -5,-13" fill="#111827"/></g>';
+        return box(dots + '<circle cx="40" cy="40" r="24" fill="none" stroke="#9CA3AF" stroke-width="1.5"/>' + hand, isOpt);
       };
       var seq4 = '<div class="skd-fig-row">';
       for (var s4 = 0; s4 < 3; s4++) {
@@ -616,14 +787,14 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       ];
       var built4 = shuffleOpts(ansSvg4, dist4);
       out.push({
-        g: "TIU · Figural Serial Fresh",
+        g: "TIU · Figural Serial Jarum",
         fig: true,
         q: "Amati perubahan jumlah titik sudut dan arah panah. Gambar selanjutnya yang tepat adalah:" + seq4,
         o: built4.o, a: built4.a,
         e: "Jumlah titik hitam di sudut bertambah +1 di setiap kotak (1 → 2 → 3 → 4 titik penuh), sementara jarum tengah berputar " + (rDir > 0 ? "90° searah jarum jam" : "90° berlawanan jarum jam") + " tiap langkah."
       });
-    } else if (mode === 4) {
-      // 5. HARD: Matriks 3x3 Raven (Bentuk unik tiap baris/kolom + siklus 3 warna + rotasi baris)
+    } else if (mode === 6) {
+      // Matriks 3x3 Raven Monokrom
       var sh3 = kinds.slice().sort(function () { return rng() - 0.5; }).slice(0, 3);
       var rotBase = [0, 90, 180];
       var fShift = Math.floor(rng() * 3);
@@ -631,11 +802,11 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       for (var r = 0; r < 3; r++) {
         for (var c = 0; c < 3; c++) {
           if (r === 2 && c === 2) {
-            matHtml += qBox();
+            matHtml += qBox(true);
           } else {
             var kIdx = (r + c) % 3;
             var fIdx = (fShift + r + 2 * c) % 3;
-            matHtml += box(shape(sh3[kIdx], fIdx, rotBase[r], 0.95), false);
+            matHtml += box(shape(sh3[kIdx], fIdx, rotBase[r], 0.95), false, true);
           }
         }
       }
@@ -643,35 +814,35 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       var ansK = (2 + 2) % 3;
       var ansF = (fShift + 2 + 4) % 3;
       var ansR = rotBase[2];
-      var ansSvg5 = box(shape(sh3[ansK], ansF, ansR, 0.95), true);
+      var ansSvg5 = box(shape(sh3[ansK], ansF, ansR, 0.95), true, true);
       var dist5 = [
-        box(shape(sh3[ansK], (ansF + 1) % 3, ansR, 0.95), true),
-        box(shape(sh3[(ansK + 1) % 3], ansF, ansR, 0.95), true),
-        box(shape(sh3[ansK], ansF, 0, 0.95), true),
-        box(shape(sh3[(ansK + 2) % 3], (ansF + 2) % 3, 90, 0.95), true)
+        box(shape(sh3[ansK], (ansF + 1) % 3, ansR, 0.95), true, true),
+        box(shape(sh3[(ansK + 1) % 3], ansF, ansR, 0.95), true, true),
+        box(shape(sh3[ansK], ansF, 0, 0.95), true, true),
+        box(shape(sh3[(ansK + 2) % 3], (ansF + 2) % 3, 90, 0.95), true, true)
       ];
       var built5 = shuffleOpts(ansSvg5, dist5);
       out.push({
-        g: "TIU · Figural Matriks 3×3 (HOTS)",
+        g: "TIU · Figural Matriks 3×3 Raven",
         fig: true,
         q: "Lengkapi kotak kanan bawah pada matriks 3×3 berikut dengan mencermati pola bentuk, warna isi, dan arah rotasi:" + matHtml,
         o: built5.o, a: built5.a,
         e: "Aturan Matriks 3×3: (1) setiap baris dan kolom memuat 3 bentuk berbeda tepat sekali, (2) setiap baris memuat 3 warna berbeda (putih, abu-abu, hitam), dan (3) seluruh objek di baris ke-3 menghadap rotasi 180°."
       });
-    } else if (mode === 5) {
-      // 6. HARD: Superposisi XOR (Kotak 1 + Kotak 2 -> garis sama hilang, garis beda muncul)
+    } else if (mode === 7) {
+      // Superposisi XOR Monokrom
       var SEGS = [
-        '<line x1="16" y1="16" x2="64" y2="16" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 0: top
-        '<line x1="64" y1="16" x2="64" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 1: right
-        '<line x1="16" y1="64" x2="64" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 2: bottom
-        '<line x1="16" y1="16" x2="16" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 3: left
-        '<line x1="16" y1="16" x2="64" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 4: diag1
-        '<line x1="64" y1="16" x2="16" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 5: diag2
-        '<line x1="40" y1="14" x2="40" y2="66" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 6: vert
-        '<line x1="14" y1="40" x2="66" y2="40" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>'  // 7: horiz
+        '<line x1="16" y1="16" x2="64" y2="16" stroke="#111827" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="64" y1="16" x2="64" y2="64" stroke="#111827" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="16" y1="64" x2="64" y2="64" stroke="#111827" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="16" y1="16" x2="16" y2="64" stroke="#111827" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="16" y1="16" x2="64" y2="64" stroke="#111827" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="64" y1="16" x2="16" y2="64" stroke="#111827" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="40" y1="14" x2="40" y2="66" stroke="#111827" stroke-width="4" stroke-linecap="round"/>',
+        '<line x1="14" y1="40" x2="66" y2="40" stroke="#111827" stroke-width="4" stroke-linecap="round"/>'
       ];
       var drawMask = function (mask, isOpt) {
-        var s = '<rect x="16" y="16" width="48" height="48" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>';
+        var s = '<rect x="16" y="16" width="48" height="48" fill="none" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>';
         for (var b = 0; b < 8; b++) if (mask & (1 << b)) s += SEGS[b];
         return box(s, isOpt);
       };
@@ -681,7 +852,7 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
         return m || 5;
       };
       var m1 = randMask(), m2 = randMask();
-      if ((m1 & m2) === 0) m2 |= (m1 & -m1); // pastikan ada minimal 1 garis beririsan (hilang saat XOR)
+      if ((m1 & m2) === 0) m2 |= (m1 & -m1);
       var mXor = (m1 ^ m2) || 9;
       if (mXor === m1 || mXor === m2) { m2 ^= 1; mXor = m1 ^ m2; }
       var xorHtml = '<div class="skd-fig-row">' + drawMask(m1, false) + '<span class="skd-fig-arr">⊕</span>' + drawMask(m2, false) + '<span class="skd-fig-arr">=</span>' + qBox() + '</div>';
@@ -695,46 +866,32 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       ];
       var built6 = shuffleOpts(ansSvg6, dist6);
       out.push({
-        g: "TIU · Figural Superposisi XOR (HOTS)",
+        g: "TIU · Figural Superposisi XOR",
         fig: true,
         q: "Aturan gabungan ⊕: garis yang sama di kedua kotak saling menghapus, sedangkan garis yang hanya ada di salah satu kotak tetap muncul. Hasil yang tepat adalah:" + xorHtml,
         o: built6.o, a: built6.a,
         e: "Gunakan logika XOR (beda = muncul, sama = hilang). Garis yang muncul di kotak 1 sekaligus kotak 2 terhapus, sedangkan garis yang unik hanya di salah satu kotak tetap bertahan di kotak hasil."
       });
-    } else if (mode === 6) {
-      // 7. HARD (FR BKN): Nilai-Nilai 4 Simbol (4 Biji per Kotak -> Deduksi Bobot -> Cari Total Target)
-      var wSets = [
-        [1, 2, 4, 5],
-        [2, 3, 5, 6],
-        [1, 3, 4, 6],
-        [2, 4, 5, 7],
-        [1, 2, 3, 6]
-      ];
+    } else if (mode === 8) {
+      // Nilai 4 Simbol Monokrom (Hitam, Abu, Putih, Garis)
+      var wSets = [[1, 2, 4, 5], [2, 3, 5, 6], [1, 3, 4, 6], [2, 4, 5, 7], [1, 2, 3, 6]];
       var w = wSets[Math.floor(rng() * wSets.length)];
       var sNames = ["Lingkaran", "Segitiga", "Persegi", "Bintang"];
-      var sCols = ["#102C52", "#D97706", "#0D9488", "#7C3AED"];
+      var sCols = ["#111827", "#FFFFFF", "#9CA3AF", "#111827"];
       var qPos = [[23, 23], [57, 23], [23, 57], [57, 57]];
       var drawQuad4 = function (ids, isOpt) {
-        var inner = '<line x1="40" y1="8" x2="40" y2="72" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="8" y1="40" x2="72" y2="40" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="3 3"/>';
+        var inner = '<line x1="40" y1="8" x2="40" y2="72" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="8" y1="40" x2="72" y2="40" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3"/>';
         for (var q = 0; q < 4; q++) {
           inner += miniSym(ids[q], qPos[q][0], qPos[q][1], 9.5, { fill: sCols[ids[q]] });
         }
         return box(inner, isOpt);
       };
       var sumIds = function (ids) { return w[ids[0]] + w[ids[1]] + w[ids[2]] + w[ids[3]]; };
-      var ex1 = [0, 0, 0, 0];
-      var ex2 = [0, 0, 1, 1];
-      var ex3 = [1, 1, 2, 2];
-      var ex4 = [2, 2, 3, 3];
+      var ex1 = [0, 0, 0, 0], ex2 = [0, 0, 1, 1], ex3 = [1, 1, 2, 2], ex4 = [2, 2, 3, 3];
       var exCard = function (ids) {
         return '<div class="skd-fig-valcard">' + drawQuad4(ids, false) + '<span class="skd-fig-val">Nilai = ' + sumIds(ids) + '</span></div>';
       };
-      var targetCombos = [
-        [0, 1, 2, 3],
-        [0, 2, 2, 3],
-        [1, 1, 2, 3],
-        [0, 1, 3, 3]
-      ];
+      var targetCombos = [[0, 1, 2, 3], [0, 2, 2, 3], [1, 1, 2, 3], [0, 1, 3, 3]];
       var ansIds = targetCombos[Math.floor(rng() * targetCombos.length)];
       var targetVal = sumIds(ansIds);
       var distPool = [
@@ -742,36 +899,27 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
         [0, 1, 2, 2], [0, 2, 3, 3], [1, 1, 1, 3], [1, 2, 2, 3],
         [1, 2, 3, 3], [0, 0, 0, 3], [1, 1, 3, 3], [0, 2, 2, 2]
       ].filter(function (c) { return sumIds(c) !== targetVal; }).sort(function () { return rng() - 0.5; });
-      var usedTotals = {};
-      usedTotals[targetVal] = true;
+      var usedTotals = {}; usedTotals[targetVal] = true;
       var distIds = [];
       for (var d6 = 0; d6 < distPool.length && distIds.length < 4; d6++) {
         var tv = sumIds(distPool[d6]);
-        if (!usedTotals[tv]) {
-          usedTotals[tv] = true;
-          distIds.push(distPool[d6]);
-        }
+        if (!usedTotals[tv]) { usedTotals[tv] = true; distIds.push(distPool[d6]); }
       }
-      while (distIds.length < 4 && distPool.length > distIds.length) {
-        distIds.push(distPool[distIds.length]);
-      }
+      while (distIds.length < 4 && distPool.length > distIds.length) distIds.push(distPool[distIds.length]);
       var exHtml = '<div class="skd-fig-row skd-fig-valrow">' + exCard(ex1) + exCard(ex2) + exCard(ex3) + exCard(ex4) + '</div>';
       var built7 = shuffleOpts(drawQuad4(ansIds, true), distIds.map(function (c) { return drawQuad4(c, true); }));
       out.push({
-        g: "TIU · Figural Nilai 4 Simbol (HOTS)",
+        g: "TIU · Figural Nilai 4 Simbol",
         fig: true,
         q: "Setiap simbol memiliki nilai tetap. Cermati 4 kartu contoh berikut, lalu pilih gambar yang memiliki total nilai tepat <b>" + targetVal + "</b>:" + exHtml,
         o: built7.o, a: built7.a,
         e: "Deduksi nilai tiap simbol dari 4 kartu contoh: " +
-          sNames[0] + " = " + w[0] + " (dari 4×" + w[0] + "=" + sumIds(ex1) + "), " +
-          sNames[1] + " = " + w[1] + " (dari kartu 2), " +
-          sNames[2] + " = " + w[2] + " (dari kartu 3), dan " +
-          sNames[3] + " = " + w[3] + " (dari kartu 4). " +
+          sNames[0] + " = " + w[0] + ", " + sNames[1] + " = " + w[1] + ", " + sNames[2] + " = " + w[2] + ", " + sNames[3] + " = " + w[3] + ". " +
           "Opsi kunci berisi " + ansIds.map(function (id) { return sNames[id] + "(" + w[id] + ")"; }).join(" + ") + " = " + targetVal + "."
       });
-    } else if (mode === 7) {
-      // 8. HARD: Serial 4-Biji / 4-Kuadran Independen (Grid 2x2 Multi-Aturan)
-      var qC = [[22, 22], [58, 22], [58, 58], [22, 58]]; // CW order: TL, TR, BR, BL
+    } else if (mode === 9) {
+      // Serial 4-Kuadran Independen Monokrom
+      var qC = [[22, 22], [58, 22], [58, 58], [22, 58]];
       var dir7 = rng() < 0.5 ? 1 : -1;
       var triRot0 = [0, 90, 180, 270][Math.floor(rng() * 4)];
       var dotDark0 = rng() < 0.5 ? 1 : 0;
@@ -782,18 +930,15 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
         var tRot = (triRot0 + (o.dRot != null ? o.dRot : step * 90) + 360) % 360;
         var dDark = (dotDark0 + (o.dCol != null ? o.dCol : step)) % 2 === 1;
         var inner = '<line x1="40" y1="6" x2="40" y2="74" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="6" y1="40" x2="74" y2="40" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3"/>';
-        // 4 elements placed at (sh + 0..3) % 4
         var p0 = qC[sh], p1 = qC[(sh + 1) % 4], p2 = qC[(sh + 2) % 4], p3 = qC[(sh + 3) % 4];
         inner += miniSym(0, p0[0], p0[1], 9, { fill: dDark ? "#111827" : "#FFFFFF" });
-        inner += miniSym(1, p1[0], p1[1], 9.5, { fill: "#102C52", rot: tRot });
-        inner += miniSym(2, p2[0], p2[1], 8.5, { fill: "#0D9488" });
-        inner += miniSym(4, p3[0], p3[1], 8.5, { fill: "#D97706" });
+        inner += miniSym(1, p1[0], p1[1], 9.5, { fill: "#111827", rot: tRot });
+        inner += miniSym(2, p2[0], p2[1], 8.5, { fill: "#9CA3AF" });
+        inner += miniSym(4, p3[0], p3[1], 8.5, { fill: "#FFFFFF" });
         return box(inner, isOpt);
       };
       var seq7 = '<div class="skd-fig-row">';
-      for (var s7 = 0; s7 < 3; s7++) {
-        seq7 += draw4Q(s7, null, false) + '<span class="skd-fig-arr">→</span>';
-      }
+      for (var s7 = 0; s7 < 3; s7++) seq7 += draw4Q(s7, null, false) + '<span class="skd-fig-arr">→</span>';
       seq7 += qBox() + '</div>';
       var ansSvg8 = draw4Q(3, null, true);
       var dist8 = [
@@ -804,72 +949,14 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       ];
       var built8 = shuffleOpts(ansSvg8, dist8);
       out.push({
-        g: "TIU · Figural 4-Kuadran (HOTS)",
+        g: "TIU · Figural 4-Kuadran Monokrom",
         fig: true,
         q: "Keempat elemen di dalam kotak berubah dengan aturan masing-masing secara serentak. Gambar ke-4 yang tepat adalah:" + seq7,
         o: built8.o, a: built8.a,
-        e: "Lacak 3 aturan serentak pada 4 kuadran: (1) seluruh 4 elemen bergeser 1 kuadran " + (dir7 > 0 ? "searah jarum jam" : "berlawanan jarum jam") + " tiap langkah, (2) segitiga biru berputar 90° searah jarum jam tiap langkah, dan (3) lingkaran berganti warna hitam ↔ putih setiap langkah."
+        e: "Lacak 3 aturan serentak pada 4 kuadran: (1) seluruh 4 elemen bergeser 1 kuadran " + (dir7 > 0 ? "searah jarum jam" : "berlawanan jarum jam") + " tiap langkah, (2) segitiga hitam berputar 90° searah jarum jam tiap langkah, dan (3) lingkaran berganti warna hitam ↔ putih setiap langkah."
       });
-    } else if (mode === 8) {
-      // 9. HARD: Jaring-Jaring Kubus 3D Isometrik (Lipat Kubus BKN)
-      // Cross net indices: 0=Top, 1=Front, 2=Bot, 3=Left, 4=Right, 5=Back
-      // Opposites: (0,2), (3,4), (1,5)
-      var syms = [0, 1, 2, 3, 4, 5].sort(function () { return rng() - 0.5; });
-      var cols6 = ["#102C52", "#D97706", "#0D9488", "#7C3AED", "#DC2626", "#2563EB"];
-      var symNames6 = ["Lingkaran", "Segitiga", "Persegi", "Bintang", "Silang", "Belah Ketupat"];
-      var netCells = [
-        [1, 0, syms[0]], // Top
-        [0, 1, syms[3]], // Left
-        [1, 1, syms[1]], // Front
-        [2, 1, syms[4]], // Right
-        [3, 1, syms[5]], // Back
-        [1, 2, syms[2]]  // Bot
-      ];
-      var netInner = "";
-      for (var nc = 0; nc < netCells.length; nc++) {
-        var gx = 8 + netCells[nc][0] * 26;
-        var gy = 5 + netCells[nc][1] * 26;
-        var sid = netCells[nc][2];
-        netInner += '<rect x="' + gx + '" y="' + gy + '" width="26" height="26" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>';
-        netInner += miniSym(sid, gx + 13, gy + 13, 7, { fill: cols6[sid] });
-      }
-      var netSvg = '<svg viewBox="0 0 120 88" class="skd-fig-net" role="img" aria-label="Jaring-jaring kubus">' + netInner + '</svg>';
-      var drawCube = function (topS, leftS, rightS) {
-        var cSvg =
-          '<polygon points="40,8 70,23 40,38 10,23" fill="#F8FAFC" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>' +
-          '<polygon points="10,23 40,38 40,72 10,57" fill="#E2E8F0" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>' +
-          '<polygon points="70,23 40,38 40,72 70,57" fill="#CBD5E1" stroke="#111827" stroke-width="2" stroke-linejoin="round"/>' +
-          miniSym(topS, 40, 23, 6.2, { fill: cols6[topS] }) +
-          miniSym(leftS, 25, 47, 6.2, { fill: cols6[leftS] }) +
-          miniSym(rightS, 55, 47, 6.2, { fill: cols6[rightS] });
-        return '<svg viewBox="0 0 80 80" class="skd-fig-opt" role="img" aria-label="Kubus 3D">' + cSvg + '</svg>';
-      };
-      // Valid corner triples (top, left-front, right-front) when folded inward:
-      // (Top, Front, Right) -> (syms[0], syms[1], syms[4]) or (Top, Left, Front) -> (syms[0], syms[3], syms[1])
-      var validTriples = [
-        [syms[0], syms[1], syms[4]],
-        [syms[0], syms[3], syms[1]],
-        [syms[0], syms[4], syms[5]]
-      ];
-      var chosenValid = validTriples[Math.floor(rng() * validTriples.length)];
-      var ansCube = drawCube(chosenValid[0], chosenValid[1], chosenValid[2]);
-      // 4 impossible cubes (each contains an opposite pair!)
-      var badCubes = [
-        drawCube(syms[0], syms[2], syms[4]), // Top + Bot opposite
-        drawCube(syms[1], syms[3], syms[4]), // Left + Right opposite
-        drawCube(syms[0], syms[1], syms[5]), // Front + Back opposite
-        drawCube(syms[2], syms[3], syms[0])  // Bot + Top opposite
-      ];
-      var built9 = shuffleOpts(ansCube, badCubes);
-      out.push({
-        g: "TIU · Figural Jaring Kubus 3D (HOTS)",
-        fig: true,
-        q: "Perhatikan jaring-jaring kubus berikut. Manakah kubus 3D yang <b>MUNGKIN</b> dibentuk jika jaring-jaring tersebut dilipat?<div class=\"skd-fig-row\">" + netSvg + "</div>",
-        o: built9.o, a: built9.a,
-        e: "Trik cepat jaring kubus (aturan lompat 1 kotak): pasangan sisi BERHADAPAN tidak mungkin muncul bersamaan. Pasangan berhadapan pada jaring ini adalah (" + symNames6[syms[0]] + " ↔ " + symNames6[syms[2]] + "), (" + symNames6[syms[3]] + " ↔ " + symNames6[syms[4]] + "), dan (" + symNames6[syms[1]] + " ↔ " + symNames6[syms[5]] + "). Keempat opsi salah menampilkan pasangan berhadapan; hanya opsi kunci yang menampilkan 3 sisi bersebelahan secara sah."
-      });
-    } else if (mode === 9) {
-      // 10. HARD: Lipatan & Lubang Kertas 2x Lipat (Paper Folding & Punching)
+    } else if (mode === 10) {
+      // Lipatan & Lubang Kertas 2x Lipat (100% Monokrom CAT BKN)
       var punchPresets = [
         { p1: [16, 16], p2: [30, 26] },
         { p1: [28, 15], p2: [15, 29] },
@@ -879,43 +966,36 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       var pp = punchPresets[Math.floor(rng() * punchPresets.length)];
       var drawHole = function (x, y, isDia) {
         return isDia
-          ? '<polygon points="' + x + ',' + (y - 4.5) + ' ' + (x + 4.5) + ',' + y + ' ' + x + ',' + (y + 4.5) + ' ' + (x - 4.5) + ',' + y + '" fill="#D97706" stroke="#111827" stroke-width="1.3"/>'
-          : '<circle cx="' + x + '" cy="' + y + '" r="4.2" fill="#102C52" stroke="#111827" stroke-width="1.3"/>';
+          ? '<polygon points="' + x + ',' + (y - 4.5) + ' ' + (x + 4.5) + ',' + y + ' ' + x + ',' + (y + 4.5) + ' ' + (x - 4.5) + ',' + y + '" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>'
+          : '<circle cx="' + x + '" cy="' + y + '" r="4.2" fill="#111827" stroke="#111827" stroke-width="1.3"/>';
       };
       var stepFold1 = box(
-        '<rect x="40" y="6" width="34" height="68" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>' +
-        '<line x1="40" y1="4" x2="40" y2="76" stroke="#102C52" stroke-width="1.8" stroke-dasharray="4 3"/>' +
-        '<path d="M58,40 H24 M24,40 L31,34 M24,40 L31,46" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+        '<rect x="40" y="6" width="34" height="68" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="3 2"/>' +
+        '<line x1="40" y1="4" x2="40" y2="76" stroke="#111827" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+        '<path d="M58,40 H24 M24,40 L31,34 M24,40 L31,46" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
         false
       );
       var stepFold2 = box(
-        '<rect x="6" y="40" width="34" height="34" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2"/>' +
-        '<rect x="40" y="6" width="34" height="68" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>' +
+        '<rect x="6" y="40" width="34" height="34" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="3 2"/>' +
+        '<rect x="40" y="6" width="34" height="68" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>' +
         '<rect x="6" y="6" width="34" height="34" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>' +
-        '<path d="M23,60 V44 M23,44 L18,49 M23,44 L28,49" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M23,60 V44 M23,44 L18,49 M23,44 L28,49" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
         drawHole(pp.p1[0], pp.p1[1], false) + drawHole(pp.p2[0], pp.p2[1], true),
         false
       );
       var drawUnfold = function (modeU) {
         var g = '<line x1="40" y1="4" x2="40" y2="76" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="4" y1="40" x2="76" y2="40" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="3 3"/>';
-        var pts = [
-          { x: pp.p1[0], y: pp.p1[1], d: false },
-          { x: pp.p2[0], y: pp.p2[1], d: true }
-        ];
+        var pts = [{ x: pp.p1[0], y: pp.p1[1], d: false }, { x: pp.p2[0], y: pp.p2[1], d: true }];
         pts.forEach(function (pt) {
           if (modeU === "ok") {
             g += drawHole(pt.x, pt.y, pt.d) + drawHole(80 - pt.x, pt.y, pt.d) + drawHole(pt.x, 80 - pt.y, pt.d) + drawHole(80 - pt.x, 80 - pt.y, pt.d);
           } else if (modeU === "trans") {
-            // Jebakan klasik: digeser biasa tanpa dicerminkan
             g += drawHole(pt.x, pt.y, pt.d) + drawHole(pt.x + 40, pt.y, pt.d) + drawHole(pt.x, pt.y + 40, pt.d) + drawHole(pt.x + 40, pt.y + 40, pt.d);
           } else if (modeU === "onlyH") {
-            // Hanya cermin kiri-kanan, bawah digeser
             g += drawHole(pt.x, pt.y, pt.d) + drawHole(80 - pt.x, pt.y, pt.d) + drawHole(pt.x, pt.y + 40, pt.d) + drawHole(80 - pt.x, pt.y + 40, pt.d);
           } else if (modeU === "onlyV") {
-            // Hanya cermin atas-bawah, kanan digeser
             g += drawHole(pt.x, pt.y, pt.d) + drawHole(pt.x + 40, pt.y, pt.d) + drawHole(pt.x, 80 - pt.y, pt.d) + drawHole(pt.x + 40, 80 - pt.y, pt.d);
           } else {
-            // Salah cerminan diagonal
             g += drawHole(pt.x, pt.y, pt.d) + drawHole(80 - pt.y, pt.x, pt.d) + drawHole(pt.y, 80 - pt.x, pt.d) + drawHole(80 - pt.x, 80 - pt.y, pt.d);
           }
         });
@@ -924,23 +1004,23 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       var foldHtml = '<div class="skd-fig-row">' + stepFold1 + '<span class="skd-fig-arr">→</span>' + stepFold2 + '<span class="skd-fig-arr">→</span>' + qBox() + '</div>';
       var built10 = shuffleOpts(drawUnfold("ok"), [drawUnfold("trans"), drawUnfold("onlyH"), drawUnfold("onlyV"), drawUnfold("diag")]);
       out.push({
-        g: "TIU · Figural Lipatan Kertas (HOTS)",
+        g: "TIU · Figural Lipatan Kertas",
         fig: true,
         q: "Selembar kertas persegi dilipat 2 kali lalu dilubangi seperti gambar. Jika kertas dibuka kembali sepenuhnya, pola lubang yang terbentuk adalah:" + foldHtml,
         o: built10.o, a: built10.a,
         e: "Setiap bukaan lipatan menghasilkan PENCERMINAN terhadap garis lipat (bukan geseran biasa). Lubang yang dekat garis lipatan tengah tetap berdekatan di tengah setelah dibuka, sedangkan lubang di sudut luar muncul simetris di keempat sudut."
       });
-    } else if (mode === 10) {
-      // 11. HARD: Pencerminan + Rotasi 90 deg (2-Tahap Asimetris)
-      var mirAxis = rng() < 0.5 ? "V" : "H"; // V = cermin vertikal (scale -1,1), H = cermin horizontal (scale 1,-1)
+    } else if (mode === 11) {
+      // Pencerminan + Rotasi 90 deg Ganda (100% Monokrom)
+      var mirAxis = rng() < 0.5 ? "V" : "H";
       var rotDeg = rng() < 0.5 ? 90 : -90;
       var drawAsym = function (sx, sy, rot, isOpt) {
         var tr = 'translate(40,40) rotate(' + rot + ') scale(' + sx + ',' + sy + ')';
         var inner =
           '<g transform="' + tr + '">' +
-            '<path d="M-15,-18 H14 V-9 H-5 V-2 H8 V7 H-5 V18 H-15 Z" fill="#102C52" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>' +
-            '<circle cx="12" cy="12" r="5.5" fill="#F5B800" stroke="#111827" stroke-width="1.8"/>' +
-            '<line x1="-15" y1="-18" x2="14" y2="18" stroke="#0D9488" stroke-width="2" stroke-dasharray="3 2"/>' +
+            '<path d="M-15,-18 H14 V-9 H-5 V-2 H8 V7 H-5 V18 H-15 Z" fill="#111827" stroke="#111827" stroke-width="1.8" stroke-linejoin="round"/>' +
+            '<circle cx="12" cy="12" r="5.5" fill="#FFFFFF" stroke="#111827" stroke-width="2"/>' +
+            '<line x1="-15" y1="-18" x2="14" y2="18" stroke="#6B7280" stroke-width="2" stroke-dasharray="3 2"/>' +
           '</g>';
         return box(inner, isOpt);
       };
@@ -951,21 +1031,21 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       var row10 = '<div class="skd-fig-row">' + drawAsym(1, 1, 0, false) + '<span class="skd-fig-badge">' + mirLabel + ' → ' + rotLabel + '</span>' + qBox() + '</div>';
       var ansSvg11 = drawAsym(sxOk, syOk, rotDeg, true);
       var dist11 = [
-        drawAsym(sxOk, syOk, 0, true),         // hanya cermin
-        drawAsym(1, 1, rotDeg, true),          // hanya putar
-        drawAsym(sxOk, syOk, -rotDeg, true),   // arah putar terbalik
-        drawAsym(-sxOk, -syOk, rotDeg, true)   // cermin salah sumbu + putar
+        drawAsym(sxOk, syOk, 0, true),
+        drawAsym(1, 1, rotDeg, true),
+        drawAsym(sxOk, syOk, -rotDeg, true),
+        drawAsym(-sxOk, -syOk, rotDeg, true)
       ];
       var built11 = shuffleOpts(ansSvg11, dist11);
       out.push({
-        g: "TIU · Figural Cermin + Rotasi (HOTS)",
+        g: "TIU · Figural Cermin + Rotasi",
         fig: true,
         q: "Tentukan hasil akhir jika objek awal dikenai dua transformasi berurutan berikut:" + row10,
         o: built11.o, a: built11.a,
-        e: "Kerjakan berurutan: (1) " + mirLabel + " membalik orientasi huruf F dan titik kuning, lalu (2) " + rotLabel + " memutar hasil cerminan tersebut 90°. Perhatikan posisi titik kuning terhadap kaki huruf F untuk menyingkirkan pengecoh."
+        e: "Kerjakan berurutan: (1) " + mirLabel + " membalik orientasi huruf F dan lingkaran putih, lalu (2) " + rotLabel + " memutar hasil cerminan tersebut 90°. Perhatikan posisi lingkaran putih terhadap kaki huruf F untuk menyingkirkan pengecoh."
       });
     } else {
-      // 12. HARD: Hukum Nilai Sisi Poligon + Titik (Ketidaksamaan 4-Sama 1-Beda)
+      // Hukum Nilai Sisi Poligon + Titik Hitam (100% Monokrom)
       var targetSum = rng() < 0.5 ? 8 : 9;
       var polySides = [3, 4, 5, 6];
       var drawPolyDots = function (sides, nDots) {
@@ -974,7 +1054,7 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
           var ang = -Math.PI / 2 + (p * 2 * Math.PI) / sides;
           pts.push((40 + 27 * Math.cos(ang)).toFixed(1) + "," + (40 + 27 * Math.sin(ang)).toFixed(1));
         }
-        var poly = '<polygon points="' + pts.join(" ") + '" fill="#F8FAFC" stroke="#102C52" stroke-width="2.4" stroke-linejoin="round"/>';
+        var poly = '<polygon points="' + pts.join(" ") + '" fill="#FFFFFF" stroke="#111827" stroke-width="2.4" stroke-linejoin="round"/>';
         var dotCoords = [
           [[40, 40]],
           [[33, 40], [47, 40]],
@@ -987,7 +1067,7 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
         var coords = dotCoords[Math.max(1, Math.min(nDots, 7)) - 1];
         var ds = "";
         for (var d = 0; d < coords.length; d++) {
-          ds += '<circle cx="' + coords[d][0] + '" cy="' + coords[d][1] + '" r="3.4" fill="#D97706" stroke="#111827" stroke-width="1.2"/>';
+          ds += '<circle cx="' + coords[d][0] + '" cy="' + coords[d][1] + '" r="3.4" fill="#111827"/>';
         }
         return box(poly + ds, true);
       };
@@ -998,7 +1078,7 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
       var dist12 = polySides.map(function (sd) { return drawPolyDots(sd, targetSum - sd); });
       var built12 = shuffleOpts(ansSvg12, dist12);
       out.push({
-        g: "TIU · Figural Nilai Sisi & Titik (HOTS)",
+        g: "TIU · Figural Nilai Sisi & Titik",
         fig: true,
         q: "Empat gambar di bawah ini memenuhi satu hukum nilai yang sama antara <b>jumlah sisi bangun</b> dan <b>jumlah titik</b> di dalamnya. Temukan SATU gambar yang tidak sesuai:",
         o: built12.o, a: built12.a,

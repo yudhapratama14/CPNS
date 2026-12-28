@@ -765,8 +765,8 @@
             '<button type="button" class="skd-drill-btn is-fig" id="drBtnFig">' +
               '<span class="skd-db-ic">' + IC_FIG + '</span>' +
               '<b>Figural HOTS</b>' +
-              '<small>12 pola SVG HOTS<br>4-nilai, kubus &amp; lipatan</small>' +
-              '<span class="skd-db-pill">12 soal baru</span>' +
+              '<small>Hitam-putih CAT BKN<br>matriks 4-angka &amp; pola</small>' +
+              '<span class="skd-db-pill">20 soal baru</span>' +
             '</button>' +
             '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
               '<span class="skd-db-ic">' + IC_CASE + '</span>' +
@@ -790,8 +790,8 @@
       };
       card.querySelector("#drBtnFig").onclick = function () {
         var runF = function () {
-          var list = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(Date.now(), 12) : [];
-          if (list.length) openDrillModal("Drilling Figural SVG Fresh", list, runF);
+          var list = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(Date.now(), 20) : [];
+          if (list.length) openDrillModal("Drilling Figural CAT BKN (20 Soal)", list, runF);
         };
         runF();
       };
