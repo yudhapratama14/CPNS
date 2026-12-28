@@ -121,7 +121,8 @@
 
   function getAllHotsBank() {
     var extra = Array.isArray(window.SKD_DRILL_EXTRA) ? window.SKD_DRILL_EXTRA : [];
-    return FRESH_HOTS.concat(extra);
+    var hard = Array.isArray(window.SKD_DRILL_HARD) ? window.SKD_DRILL_HARD : [];
+    return FRESH_HOTS.concat(extra, hard);
   }
 
   function frac(n, d) {
@@ -131,8 +132,9 @@
   function genFreshNumericSet(seed, count) {
     var rng = mulberry32(seed);
     var out = [];
+    var offset = Math.floor(rng() * 15);
     for (var i = 0; i < count; i++) {
-      var type = i % 10;
+      var type = (i + offset) % 15;
       if (type === 0) {
         // Pecahan Istimewa: (3/8 atau 5/8 atau 7/8 atau 1/6) dari kelipatan
         var fracs = [
@@ -267,7 +269,7 @@
           o: built8.o, a: built8.a,
           e: "Harga Beli = " + frac("100", 100 + up) + " × " + fmtRp(hj) + " = " + fmtRp(hb) + ". Jangan langsung potong " + up + "% dari harga jual."
         });
-      } else {
+      } else if (type === 9) {
         // Perbandingan Kuantitatif P vs Q Fresh (Pecahan silang)
         var pairsQ = [
           { pn: 5, pd: 8, qn: 7, qd: 11 },
@@ -286,6 +288,117 @@
           o: ["P > Q", "P < Q", "P = Q", "2P = Q", "Hubungan P dan Q tidak dapat ditentukan"],
           a: ansIdx,
           e: "Kali silang pembilang dan penyebut: P × penyebut Q = " + pq.pn + " × " + pq.qd + " = " + lhs + ", sedangkan Q × penyebut P = " + pq.qn + " × " + pq.pd + " = " + rhs + ". Karena " + lhs + (lhs > rhs ? " > " : (lhs < rhs ? " < " : " = ")) + rhs + ", maka " + relStr + "."
+        });
+      } else if (type === 10) {
+        // 11. HARD: Deret 2-Larik Selang-Seling (Interleaved Series)
+        var a1 = 4 + Math.floor(rng() * 10), da = 3 + Math.floor(rng() * 5);
+        var b1 = 30 + Math.floor(rng() * 20), db = 2 + Math.floor(rng() * 4);
+        var sArr = [a1, b1, a1 + da, b1 - db, a1 + 2 * da, b1 - 2 * db];
+        var ans10 = a1 + 3 * da;
+        var built10 = makeUniqueOpts(ans10, [-4, -2, 2, 4, (b1 - 3 * db) - ans10], rng);
+        out.push({
+          g: "TIU · Deret 2-Larik (HOTS)",
+          q: "Angka selanjutnya pada deret selang-seling berikut: " + sArr.join(", ") + ", ... adalah ...",
+          o: built10.o, a: built10.a,
+          e: "Deret 2-larik: posisi ganjil (1, 3, 5, 7) naik tetap +" + da + " (" + a1 + ", " + (a1 + da) + ", " + (a1 + 2 * da) + ", " + ans10 + "), sedangkan posisi genap (2, 4, 6) turun tetap −" + db + ". Suku ke-7 mengikuti larik ganjil = " + ans10 + "."
+        });
+      } else if (type === 11) {
+        // 12. HARD: Silogisme Rantai Modus Tollens & Jebakan Konvers/Sebagian
+        var silos = [
+          {
+            q: "P1: Jika anggaran disetujui tepat waktu, maka proyek jembatan dimulai bulan Maret. P2: Jika proyek dimulai bulan Maret, maka jalan alternatif ditutup sementara. P3: Ternyata jalan alternatif tidak ditutup sementara. Simpulan yang pasti benar adalah ...",
+            o: [
+              "Proyek jembatan tetap dimulai bulan Maret tanpa menutup jalan",
+              "Anggaran tidak disetujui tepat waktu",
+              "Anggaran disetujui tepat waktu namun kontraktor terlambat",
+              "Jalan alternatif ditutup pada bulan April saja",
+              "Tidak dapat ditarik kesimpulan yang sah"
+            ],
+            a: 1,
+            e: "Rantai implikasi: A → B → C. Diketahui ¬C (jalan tidak ditutup). Dengan Modus Tollens berantai: ¬C ⇒ ¬B ⇒ ¬A, jadi anggaran pasti tidak disetujui tepat waktu."
+          },
+          {
+            q: "P1: Semua peserta yang lolos administrasi berhak mengikuti tes SKD. P2: Sebagian peserta yang mengikuti tes SKD memilih formasi analis kebijakan. Simpulan yang paling tepat tanpa menambah asumsi adalah ...",
+            o: [
+              "Semua peserta yang lolos administrasi memilih formasi analis kebijakan",
+              "Sebagian peserta yang memilih formasi analis kebijakan lolos administrasi",
+              "Tidak ada peserta analis kebijakan yang gagal seleksi administrasi",
+              "Semua peserta formasi analis kebijakan pasti lolos tes SKD",
+              "Sebagian peserta yang tidak lolos administrasi ikut memilih formasi analis"
+            ],
+            a: 1,
+            e: "Peserta yang ikut SKD berasal dari yang lolos administrasi (semua lolos → berhak SKD). Sebagian peserta SKD memilih analis kebijakan, sehingga sebagian pemilih analis kebijakan pasti termasuk yang lolos administrasi."
+          },
+          {
+            q: "P1: Jika hujan deras turun, maka halaman kantor tergenang air. P2: Hari ini halaman kantor tergenang air. Simpulan yang sah menurut logika deduktif adalah ...",
+            o: [
+              "Hari ini pasti turun hujan deras di sekitar kantor",
+              "Hujan deras turun sejak pagi hari di seluruh kota",
+              "Saluran air kantor pasti tersumbat sampah dedaunan",
+              "Hari ini tidak turun hujan deras sama sekali",
+              "Tidak dapat disimpulkan pasti bahwa hujan deras telah turun"
+            ],
+            a: 4,
+            e: "Jebakan klasik menegaskan akibat (affirming the consequent): P → Q dan Q benar TIDAK memaksa P benar, karena halaman bisa tergenang akibat pipa bocor atau penyiraman."
+          }
+        ];
+        var sl = silos[Math.floor(rng() * silos.length)];
+        out.push({ g: "TIU · Silogisme HOTS", q: sl.q, o: sl.o, a: sl.a, e: sl.e });
+      } else if (type === 12) {
+        // 13. HARD: Kerja Bersama 2 Mesin/Pekerja (1/t = 1/a + 1/b)
+        var combos = [[6, 12, 4], [10, 15, 6], [12, 24, 8], [15, 30, 10], [20, 30, 12]];
+        var cb = combos[Math.floor(rng() * combos.length)];
+        var tTot = cb[2];
+        var built12 = makeUniqueOpts(tTot, [-2, -1, 2, 3, Math.round((cb[0] + cb[1]) / 2) - tTot], rng, function (x) { return x + " jam"; });
+        out.push({
+          g: "TIU · Kerja Bersama (HOTS)",
+          q: "Mesin A dapat menyelesaikan suatu cetakan dalam " + cb[0] + " jam, sedangkan Mesin B menyelesaikannya dalam " + cb[1] + " jam. Jika kedua mesin bekerja bersama sejak awal, pekerjaan selesai dalam ...",
+          o: built12.o, a: built12.a,
+          e: "Gunakan rumus kerja bersama: " + frac("1", "t") + " = " + frac("1", cb[0]) + " + " + frac("1", cb[1]) + " = " + frac(cb[0] + cb[1], cb[0] * cb[1]) + ", maka t = " + frac(cb[0] + " × " + cb[1], cb[0] + " + " + cb[1]) + " = " + tTot + " jam. Jebakan umum adalah merata-ratakan jadi " + ((cb[0] + cb[1]) / 2) + " jam."
+        });
+      } else if (type === 13) {
+        // 14. HARD: Persentase Naik p% lalu Turun p% (pasti turun p^2/100 %)
+        var pVal = [10, 20, 30, 40][Math.floor(rng() * 4)];
+        var drop = (pVal * pVal) / 100;
+        out.push({
+          g: "TIU · Jebakan Persentase (HOTS)",
+          q: "Harga suatu komoditas naik " + pVal + "% pada bulan pertama, kemudian turun " + pVal + "% dari harga baru pada bulan kedua. Perubahan harga akhir dibanding harga awal adalah ...",
+          o: [
+            "Tetap sama (0% perubahan)",
+            "Turun " + drop + "%",
+            "Naik " + drop + "%",
+            "Turun " + (drop * 2) + "%",
+            "Naik " + pVal + "%"
+          ],
+          a: 1,
+          e: "Naik p% lalu turun p% SELALU menghasilkan penurunan sebesar " + frac("p²", "100") + "% = " + frac(pVal + "²", "100") + "% = turun " + drop + "%. Contoh harga awal 100 → " + (100 + pVal) + " → " + (100 - drop) + "."
+        });
+      } else {
+        // 15. HARD: Perbandingan Kuantitatif Aljabar HOTS (0 < x < 1 vs x real)
+        var casesPQ = [
+          {
+            q: "Diketahui 0 < x < 1. Jika P = x² dan Q = x, hubungan yang tepat antara P dan Q adalah ...",
+            a: 1,
+            e: "Untuk bilangan pecahan murni 0 < x < 1 (misal x = " + frac("1", "2") + "), kuadratnya justru mengecil: P = " + frac("1", "4") + " < Q = " + frac("1", "2") + ". Jadi P < Q."
+          },
+          {
+            q: "Diketahui x adalah bilangan real sembarang. Jika P = x² dan Q = x, hubungan yang tepat antara P dan Q adalah ...",
+            a: 4,
+            e: "Uji dua nilai: untuk x = 2 → P = 4 > Q = 2; untuk x = " + frac("1", "2") + " → P = " + frac("1", "4") + " < Q = " + frac("1", "2") + ". Karena hasilnya berubah-ubah, hubungan P dan Q tidak dapat ditentukan."
+          },
+          {
+            q: "Jika P = 28% dari 75 dan Q = 75% dari 28, hubungan yang tepat antara P dan Q adalah ...",
+            a: 2,
+            e: "Sifat komutatif persentase: a% × b = " + frac("a × b", "100") + " = b% × a. Tanpa menghitung panjang, P dan Q bernilai sama persis (21), jadi P = Q."
+          }
+        ];
+        var cpq = casesPQ[Math.floor(rng() * casesPQ.length)];
+        out.push({
+          g: "TIU · Perbandingan Kuantitatif (HOTS)",
+          q: cpq.q,
+          o: ["P > Q", "P < Q", "P = Q", "2P = Q", "Hubungan P dan Q tidak dapat ditentukan"],
+          a: cpq.a,
+          e: cpq.e
         });
       }
     }
@@ -307,9 +420,9 @@
 
   function buildDailySet(seed) {
     var rng = mulberry32(seed);
-    var hots = getAllHotsBank().slice().sort(function () { return rng() - 0.5; }).slice(0, 8);
-    var num = genFreshNumericSet(seed + 777, 8);
-    var fig = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(seed + 313, 4) : [];
+    var hots = getAllHotsBank().slice().sort(function () { return rng() - 0.5; }).slice(0, 10);
+    var num = genFreshNumericSet(seed + 777, 10);
+    var fig = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(seed + 313, 5) : [];
     return hots.concat(num, fig).sort(function () { return rng() - 0.5; });
   }
 
@@ -619,25 +732,25 @@
             '<button type="button" class="skd-drill-btn is-hero" id="drBtnWeek">' +
               '<span class="skd-db-ic">' + IC_CAL + '</span>' +
               '<b>Drilling Harian</b>' +
-              '<small>20 soal campur<br>ganti tiap hari</small>' +
+              '<small>25 soal campur<br>ganti tiap hari</small>' +
               '<span class="skd-db-pill">Mulai →</span>' +
             '</button>' +
             '<button type="button" class="skd-drill-btn is-num" id="drBtnNum">' +
               '<span class="skd-db-ic">' + IC_NUM + '</span>' +
-              '<b>Numerik Fresh</b>' +
-              '<small>10 pola hitungan<br>angka selalu baru</small>' +
+              '<b>TIU HOTS Fresh</b>' +
+              '<small>15 pola numerik<br>&amp; logika sulit</small>' +
               '<span class="skd-db-pill">Tak terbatas</span>' +
             '</button>' +
             '<button type="button" class="skd-drill-btn is-fig" id="drBtnFig">' +
               '<span class="skd-db-ic">' + IC_FIG + '</span>' +
-              '<b>Figural SVG</b>' +
-              '<small>4 pola gambar<br>rotasi &amp; analogi</small>' +
+              '<b>Figural HOTS</b>' +
+              '<small>6 pola SVG sulit<br>matriks &amp; XOR</small>' +
               '<span class="skd-db-pill">12 soal baru</span>' +
             '</button>' +
             '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
               '<span class="skd-db-ic">' + IC_CASE + '</span>' +
-              '<b>Kasus HOTS</b>' +
-              '<small>TWK &amp; TKP 674<br>non-latihan bab</small>' +
+              '<b>Kasus Super-HOTS</b>' +
+              '<small>TWK &amp; TKP 674<br>jebakan maksimal</small>' +
               '<span class="skd-db-pill">' + getAllHotsBank().length + ' kasus</span>' +
             '</button>' +
           '</div>' +
@@ -663,8 +776,8 @@
       };
       card.querySelector("#drBtnHots").onclick = function () {
         var runH = function () {
-          var shuf = getAllHotsBank().slice().sort(function () { return Math.random() - 0.5; }).slice(0, 15);
-          openDrillModal("Drilling Kasus HOTS TWK & TKP", shuf, runH);
+          var shuf = getAllHotsBank().slice().sort(function () { return Math.random() - 0.5; }).slice(0, 20);
+          openDrillModal("Drilling Kasus Super-HOTS TWK & TKP", shuf, runH);
         };
         runH();
       };

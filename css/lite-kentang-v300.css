@@ -730,6 +730,17 @@ html[data-theme="dark"] .skd-dr-q {
   gap: 6px;
   margin-top: 12px;
 }
+.skd-fig-mat {
+  display: grid;
+  grid-template-columns: repeat(3, 66px);
+  justify-content: center;
+  gap: 6px;
+  margin: 12px auto 0;
+}
+.skd-fig-mat .skd-fig-cell {
+  width: 66px;
+  height: 66px;
+}
 .skd-fig-cell {
   width: 68px;
   height: 68px;

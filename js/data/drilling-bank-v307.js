@@ -467,8 +467,8 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
 
   var kinds = ["arrow", "tri", "chev", "pent", "pin"];
   var out = [];
-  for (var i = 0; i < (count || 10); i++) {
-    var mode = i % 4;
+  for (var i = 0; i < (count || 12); i++) {
+    var mode = i % 6;
     if (mode === 0) {
       // 1. Serial Rotasi 90 deg + Siklus 3 Warna + Titik Sudut Berjalan
       var kd = kinds[Math.floor(rng() * kinds.length)];
@@ -554,7 +554,7 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
         o: built3.o, a: built3.a,
         e: "Empat opsi lainnya identik jika diputar 90°/180°/270° (posisi lingkaran kuning selalu berada di sisi cekungan dalam huruf L yang sama). Hanya opsi kunci yang dicerminkan sehingga posisi kaki L dan lingkaran berlawanan arah."
       });
-    } else {
+    } else if (mode === 3) {
       // 4. Serial Penambahan Elemen (1 -> 2 -> 3 -> 4 titik) + Rotasi Jarum
       var rStart = [0, 90, 180, 270][Math.floor(rng() * 4)];
       var rDir = rng() < 0.5 ? 90 : -90;
@@ -584,6 +584,85 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
         q: "Amati perubahan jumlah titik sudut dan arah panah. Gambar selanjutnya yang tepat adalah:" + seq4,
         o: built4.o, a: built4.a,
         e: "Jumlah titik hitam di sudut bertambah +1 di setiap kotak (1 → 2 → 3 → 4 titik penuh), sementara jarum tengah berputar " + (rDir > 0 ? "90° searah jarum jam" : "90° berlawanan jarum jam") + " tiap langkah."
+      });
+    } else if (mode === 4) {
+      // 5. HARD: Matriks 3x3 Raven (Bentuk unik tiap baris/kolom + siklus 3 warna + rotasi baris)
+      var sh3 = kinds.slice().sort(function () { return rng() - 0.5; }).slice(0, 3);
+      var rotBase = [0, 90, 180];
+      var fShift = Math.floor(rng() * 3);
+      var matHtml = '<div class="skd-fig-mat">';
+      for (var r = 0; r < 3; r++) {
+        for (var c = 0; c < 3; c++) {
+          if (r === 2 && c === 2) {
+            matHtml += qBox();
+          } else {
+            var kIdx = (r + c) % 3;
+            var fIdx = (fShift + r + 2 * c) % 3;
+            matHtml += box(shape(sh3[kIdx], fIdx, rotBase[r], 0.95), false);
+          }
+        }
+      }
+      matHtml += '</div>';
+      var ansK = (2 + 2) % 3;
+      var ansF = (fShift + 2 + 4) % 3;
+      var ansR = rotBase[2];
+      var ansSvg5 = box(shape(sh3[ansK], ansF, ansR, 0.95), true);
+      var dist5 = [
+        box(shape(sh3[ansK], (ansF + 1) % 3, ansR, 0.95), true),
+        box(shape(sh3[(ansK + 1) % 3], ansF, ansR, 0.95), true),
+        box(shape(sh3[ansK], ansF, 0, 0.95), true),
+        box(shape(sh3[(ansK + 2) % 3], (ansF + 2) % 3, 90, 0.95), true)
+      ];
+      var built5 = shuffleOpts(ansSvg5, dist5);
+      out.push({
+        g: "TIU · Figural Matriks 3×3 (HOTS)",
+        fig: true,
+        q: "Lengkapi kotak kanan bawah pada matriks 3×3 berikut dengan mencermati pola bentuk, warna isi, dan arah rotasi:" + matHtml,
+        o: built5.o, a: built5.a,
+        e: "Aturan Matriks 3×3: (1) setiap baris dan kolom memuat 3 bentuk berbeda tepat sekali, (2) setiap baris memuat 3 warna berbeda (putih, abu-abu, hitam), dan (3) seluruh objek di baris ke-3 menghadap rotasi 180°."
+      });
+    } else {
+      // 6. HARD: Superposisi XOR (Kotak 1 + Kotak 2 -> garis sama hilang, garis beda muncul)
+      var SEGS = [
+        '<line x1="16" y1="16" x2="64" y2="16" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 0: top
+        '<line x1="64" y1="16" x2="64" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 1: right
+        '<line x1="16" y1="64" x2="64" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 2: bottom
+        '<line x1="16" y1="16" x2="16" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 3: left
+        '<line x1="16" y1="16" x2="64" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 4: diag1
+        '<line x1="64" y1="16" x2="16" y2="64" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 5: diag2
+        '<line x1="40" y1="14" x2="40" y2="66" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>', // 6: vert
+        '<line x1="14" y1="40" x2="66" y2="40" stroke="#102C52" stroke-width="4" stroke-linecap="round"/>'  // 7: horiz
+      ];
+      var drawMask = function (mask, isOpt) {
+        var s = '<rect x="16" y="16" width="48" height="48" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>';
+        for (var b = 0; b < 8; b++) if (mask & (1 << b)) s += SEGS[b];
+        return box(s, isOpt);
+      };
+      var randMask = function () {
+        var m = 0;
+        for (var b = 0; b < 8; b++) if (rng() < 0.48) m |= (1 << b);
+        return m || 5;
+      };
+      var m1 = randMask(), m2 = randMask();
+      if ((m1 & m2) === 0) m2 |= (m1 & -m1); // pastikan ada minimal 1 garis beririsan (hilang saat XOR)
+      var mXor = (m1 ^ m2) || 9;
+      if (mXor === m1 || mXor === m2) { m2 ^= 1; mXor = m1 ^ m2; }
+      var xorHtml = '<div class="skd-fig-row">' + drawMask(m1, false) + '<span class="skd-fig-arr">⊕</span>' + drawMask(m2, false) + '<span class="skd-fig-arr">=</span>' + qBox() + '</div>';
+      var ansSvg6 = drawMask(mXor, true);
+      var dist6 = [
+        drawMask(m1 | m2, true),
+        drawMask(m1 & m2 || (mXor ^ 2), true),
+        drawMask(mXor ^ 1, true),
+        drawMask(mXor ^ 4, true),
+        drawMask(mXor ^ 16, true)
+      ];
+      var built6 = shuffleOpts(ansSvg6, dist6);
+      out.push({
+        g: "TIU · Figural Superposisi XOR (HOTS)",
+        fig: true,
+        q: "Aturan gabungan ⊕: garis yang sama di kedua kotak saling menghapus, sedangkan garis yang hanya ada di salah satu kotak tetap muncul. Hasil yang tepat adalah:" + xorHtml,
+        o: built6.o, a: built6.a,
+        e: "Gunakan logika XOR (beda = muncul, sama = hilang). Garis yang muncul di kotak 1 sekaligus kotak 2 terhapus, sedangkan garis yang unik hanya di salah satu kotak tetap bertahan di kotak hasil."
       });
     }
   }
