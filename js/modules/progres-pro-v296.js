@@ -32,11 +32,12 @@
     try {
       var pr = lsGet("skd-progress", "{}");
       var hist = lsGet("arena-hist", "[]");
+      var drill = lsGet("skd-drill-hist", "[]");
       var snaps = lsJson("skd-pro-snapshots", []);
       if (!Array.isArray(snaps)) snaps = [];
-      var sig = pr.length + ":" + hist.length;
+      var sig = pr.length + ":" + hist.length + ":" + drill.length;
       if (snaps[0] && snaps[0].sig === sig) return;
-      snaps.unshift({ t: Date.now(), reason: reason || "Auto-backup", sig: sig, pr: pr, hist: hist });
+      snaps.unshift({ t: Date.now(), reason: reason || "Auto-backup", sig: sig, pr: pr, hist: hist, drill: drill });
       if (snaps.length > 3) snaps = snaps.slice(0, 3);
       lsSet("skd-pro-snapshots", JSON.stringify(snaps));
     } catch (e) {}
@@ -369,10 +370,12 @@
       var doneN = Object.keys(pr).filter(function (k) { return k.indexOf("qz|") === 0; }).length;
       var okN = Object.keys(pr).filter(function (k) { return k.indexOf("qz|") === 0 && pr[k] === "paham"; }).length;
       var acc = doneN ? Math.round((okN / doneN) * 100) : 0;
+      var dh = lsJson("skd-drill-hist", []);
+      var drAvg = (Array.isArray(dh) && dh.length) ? Math.round(dh.reduce(function (s, x) { return s + (+x.pct || 0); }, 0) / dh.length) : 0;
       var body =
         '<h2>Ringkasan Performa</h2>' +
-        '<table><tr><th>Target Instansi</th><th>Formasi</th><th>Soal Dikerjakan</th><th>Akurasi Latihan</th><th>Total Tryout</th></tr>' +
-        '<tr><td>' + esc(prof.inst || "-") + '</td><td>' + esc(prof.form || "-") + '</td><td>' + doneN + ' soal</td><td>' + acc + '%</td><td>' + hist.length + ' paket</td></tr></table>' +
+        '<table><tr><th>Target Instansi</th><th>Formasi</th><th>Soal Latihan</th><th>Akurasi Latihan</th><th>Drilling Segar</th><th>Total Tryout</th></tr>' +
+        '<tr><td>' + esc(prof.inst || "-") + '</td><td>' + esc(prof.form || "-") + '</td><td>' + doneN + ' soal</td><td>' + acc + '%</td><td>' + (Array.isArray(dh) ? dh.length : 0) + ' sesi (' + drAvg + '%)</td><td>' + hist.length + ' paket</td></tr></table>' +
         '<h2>Rekomendasi 3 Prioritas Minggu Depan</h2>' +
         '<ol><li>Habisi semua soal yang tercatat salah lewat fitur <b>Ujian Khusus Soal Salah</b>.</li>' +
         '<li>Kerjakan minimal 1 paket Tryout dalam <b>Mode CAT BKN Asli</b> dan evaluasi pembahasan per subtes.</li>' +
@@ -396,6 +399,7 @@
         if (!pick) return;
         lsSet("skd-progress", pick.pr);
         lsSet("arena-hist", pick.hist);
+        if (pick.drill) lsSet("skd-drill-hist", pick.drill);
         try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
         b.textContent = "✓ Dipulihkan";
       };

@@ -323,6 +323,37 @@
   var IC_REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
   var IC_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function logDrillActivity(count) {
+    try {
+      var td = todayStr();
+      // 1. Update skd-actlog (Heatmap & Kalender Mingguan di Progres Saya)
+      var act = lsJson("skd-actlog", {});
+      if (!act || typeof act !== "object" || Array.isArray(act)) act = {};
+      act[td] = (+act[td] || 0) + count;
+      lsSet("skd-actlog", JSON.stringify(act));
+      // 2. Update skd-day (Misi Harian & Target Soal Hari Ini)
+      var day = lsJson("skd-day", {});
+      if (!day || day.d !== td) day = { d: td, n: 0 };
+      day.n = (+day.n || 0) + count;
+      lsSet("skd-day", JSON.stringify(day));
+      // 3. Update skd-streak (Streak Belajar Harian)
+      var sk = lsJson("skd-streak", null);
+      if (!sk || typeof sk !== "object") sk = { last: "", n: 0, best: 0 };
+      if (sk.last !== td) {
+        var yest = new Date();
+        yest.setDate(yest.getDate() - 1);
+        var ys = yest.getFullYear() + "-" + String(yest.getMonth() + 1).padStart(2, "0") + "-" + String(yest.getDate()).padStart(2, "0");
+        sk.n = (sk.last === ys ? (+sk.n || 0) + 1 : 1);
+        sk.last = td;
+        sk.best = Math.max(+sk.best || 0, sk.n);
+        lsSet("skd-streak", JSON.stringify(sk));
+      }
+    } catch (e) {}
+  }
   function getDrillStats() {
     var dh = lsJson("skd-drill-hist", []);
     if (!Array.isArray(dh) || !dh.length) return null;
@@ -402,7 +433,9 @@
           dh.push({ t: Date.now(), title: title, ok: score, n: questions.length, pct: pct });
           if (dh.length > 30) dh = dh.slice(-30);
           lsSet("skd-drill-hist", JSON.stringify(dh));
+          logDrillActivity(questions.length);
           window.dispatchEvent(new Event("skd-pd-change"));
+          window.dispatchEvent(new Event("skd-radar"));
           refreshDrillStatBadge();
           mountProgresDrillCard();
         } catch (e) {}
@@ -630,15 +663,29 @@
     }
   }
 
+  var pgDrillT = 0;
+  function schedPgDrill() {
+    clearTimeout(pgDrillT);
+    pgDrillT = setTimeout(mountProgresDrillCard, 120);
+  }
+
   function init() {
     mountUI();
     mountProgresDrillCard();
     setTimeout(function () { mountUI(); mountProgresDrillCard(); }, 400);
+    window.addEventListener("skd-pd-change", schedPgDrill);
+    window.addEventListener("skd-radar", schedPgDrill);
     document.addEventListener("click", function (ev) {
       if (ev.target && ev.target.closest && ev.target.closest('[data-view="progres"]')) {
-        setTimeout(mountProgresDrillCard, 120);
+        schedPgDrill();
       }
     }, true);
+    var bp = document.getElementById("bpPanel");
+    if (bp && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (!document.getElementById("skdPgDrillCard")) schedPgDrill();
+      }).observe(bp, { childList: true });
+    }
     if (document.documentElement.classList.contains("skd-lite")) {
       setTimeout(stripHeavySvgAnim, 600);
     }
