@@ -170,10 +170,15 @@ html.skd-drill-open #pmo {
     color: #F8FAFC !important;
   }
 
+  html body:not(.nav-collapsed) #nav #skdLiteBtn {
+    padding: 6px 6px 6px 6px !important;
+    gap: 6px !important;
+    font-size: 13px !important;
+  }
   .skd-lite-lbl {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     flex: 1;
     min-width: 0;
   }
