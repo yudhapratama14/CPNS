@@ -513,10 +513,18 @@ html body #tiles.tiles .tile:nth-child(3),
 html:not([data-theme="dark"]) body #tiles.tiles .tile:nth-child(3) { transform: rotate(-2.4deg) translateY(3px); }
 
 @media (hover: hover) {
+  html body #tiles.tiles:hover .tile:not(:hover),
+  html:not([data-theme="dark"]) body #tiles.tiles:hover .tile:not(:hover) {
+    opacity: 0.88;
+  }
   html body #tiles.tiles .tile:hover,
   html:not([data-theme="dark"]) body #tiles.tiles .tile:hover {
-    transform: rotate(0deg) translateY(-6px) !important;
-    box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.22) !important;
+    z-index: 6;
+    transform: rotate(0deg) translateY(-10px) scale(1.035) !important;
+    box-shadow: 0 22px 42px -16px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.06) !important;
+  }
+  html body #tiles.tiles .tile:hover .tl-ic {
+    transform: translateY(-2px) scale(1.12) rotate(-6deg);
   }
 }
 html body #tiles.tiles .tile.is-on,
@@ -859,7 +867,7 @@ html[data-theme="dark"] .skd-drill-wave {
   cursor: pointer;
   font-family: inherit;
   box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04);
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease, opacity 0.25s ease;
 }
 .skd-drill-btn:nth-child(1) { transform: rotate(-2.4deg) translateY(3px); }
 .skd-drill-btn:nth-child(2) { transform: rotate(2deg) translateY(-4px); }
@@ -867,13 +875,47 @@ html[data-theme="dark"] .skd-drill-wave {
 .skd-drill-btn:nth-child(4) { transform: rotate(2.4deg) translateY(-2px); }
 
 @media (hover: hover) {
+  .skd-drill-grid:hover .skd-drill-btn:not(:hover) {
+    opacity: 0.86;
+  }
   .skd-drill-btn:hover {
-    transform: rotate(0deg) translateY(-5px);
-    border-color: rgba(16, 44, 82, 0.22);
+    z-index: 6;
+    transform: rotate(0deg) translateY(-10px) scale(1.038);
+    border-color: rgba(16, 44, 82, 0.24);
+    box-shadow: 0 22px 42px -16px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  .skd-drill-btn.is-hero:hover {
+    border-color: rgba(37, 99, 235, 0.34);
+    box-shadow: 0 22px 42px -16px rgba(37, 99, 235, 0.28), 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+  .skd-drill-btn.is-num:hover {
+    border-color: rgba(217, 119, 6, 0.38);
+    box-shadow: 0 22px 42px -16px rgba(217, 119, 6, 0.26), 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+  .skd-drill-btn.is-fig:hover {
+    border-color: rgba(124, 58, 237, 0.36);
+    box-shadow: 0 22px 42px -16px rgba(124, 58, 237, 0.26), 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+  .skd-drill-btn.is-case:hover {
+    border-color: rgba(13, 148, 136, 0.36);
+    box-shadow: 0 22px 42px -16px rgba(13, 148, 136, 0.26), 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+  .skd-drill-btn:hover .skd-db-ic {
+    transform: translateY(-3px) scale(1.13) rotate(-6deg);
+  }
+  .skd-drill-btn.is-hero:hover .skd-db-ic { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.12); }
+  .skd-drill-btn.is-num:hover .skd-db-ic { box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.14); }
+  .skd-drill-btn.is-fig:hover .skd-db-ic { box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.13); }
+  .skd-drill-btn.is-case:hover .skd-db-ic { box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.13); }
+  .skd-drill-btn:hover .skd-db-pill {
+    transform: translateY(-1px) scale(1.05);
+  }
+  .skd-drill-btn.is-hero:hover .skd-db-pill {
+    background: #1D4ED8;
   }
 }
 .skd-drill-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.975);
 }
 
 /* Mode Ringan HP Kentang: matikan rotasi & shadow agar 100% datar dan instan */
@@ -908,6 +950,7 @@ html[data-theme="dark"] .skd-drill-btn {
   display: grid;
   place-items: center;
   margin-bottom: 2px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
 .skd-db-ic svg {
   width: 22px;
@@ -974,6 +1017,7 @@ html[data-theme="dark"] .skd-drill-btn small {
   font-size: 11px;
   font-weight: 700;
   line-height: 1.2;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
 }
 .skd-drill-btn.is-hero .skd-db-pill {
   background: #102C52;
