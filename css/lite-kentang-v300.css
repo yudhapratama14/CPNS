@@ -120,94 +120,118 @@ html[data-theme="dark"] .skd-lite-btn.is-on b {
 }
 
 /* ---- 2b. Kartu Subtes (#tiles: TWK, TIU, TKP) — Gaya Kartu Miring + Garis Putus-Putus ---- */
-html body #tiles.tiles {
+html body #tiles.tiles,
+html:not([data-theme="dark"]) body #tiles.tiles {
   position: relative;
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 16px !important;
-  padding: 14px 4px 18px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 120' preserveAspectRatio='none'%3E%3Cpath d='M-20,90 C160,16 320,16 450,62 C580,108 740,100 920,28' fill='none' stroke='%2393C5FD' stroke-opacity='.72' stroke-width='3' stroke-dasharray='10 10' stroke-linecap='round'/%3E%3C/svg%3E");
+  grid-template-columns: repeat(3, minmax(0, 224px)) !important;
+  justify-content: center !important;
+  gap: 28px !important;
+  padding: 18px 28px 24px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M-10,96 C150,22 300,20 450,66 C600,112 750,104 910,30' fill='none' stroke='%2393C5FD' stroke-opacity='.82' stroke-width='3.2' stroke-dasharray='11 11' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: 100% 108px;
+  background-size: 100% 118px;
 }
 html[data-theme="dark"] body #tiles.tiles {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 120' preserveAspectRatio='none'%3E%3Cpath d='M-20,90 C160,16 320,16 450,62 C580,108 740,100 920,28' fill='none' stroke='%233B82F6' stroke-opacity='.34' stroke-width='3' stroke-dasharray='10 10' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M-10,96 C150,22 300,20 450,66 C600,112 750,104 910,30' fill='none' stroke='%233B82F6' stroke-opacity='.38' stroke-width='3.2' stroke-dasharray='11 11' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
-html body #tiles.tiles .tile {
+html body #tiles.tiles .tile,
+html:not([data-theme="dark"]) body #tiles.tiles .tile {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
   text-align: center !important;
-  gap: 5px !important;
-  padding: 22px 16px 20px !important;
-  border-radius: 22px !important;
-  border: 1px solid rgba(16, 44, 82, 0.08) !important;
+  gap: 6px !important;
+  min-height: 204px !important;
+  padding: 24px 18px 22px !important;
+  border-radius: 24px !important;
+  border: 1px solid rgba(15, 23, 42, 0.05) !important;
   background: #FFFFFF !important;
-  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-  transition: transform 0.18s ease, border-color 0.18s ease !important;
+  box-shadow: 0 14px 34px -16px rgba(15, 23, 42, 0.16), 0 3px 10px -2px rgba(15, 23, 42, 0.05) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
 }
 html[data-theme="dark"] body #tiles.tiles .tile {
   background: #162236 !important;
-  border-color: rgba(148, 163, 184, 0.18) !important;
-  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.55) !important;
 }
 
-html body #tiles.tiles .tile:nth-child(1) { transform: rotate(-2.2deg) translateY(3px); }
-html body #tiles.tiles .tile:nth-child(2) { transform: rotate(1.8deg) translateY(-4px); }
-html body #tiles.tiles .tile:nth-child(3) { transform: rotate(-2deg) translateY(2px); }
+html body #tiles.tiles .tile:nth-child(1),
+html:not([data-theme="dark"]) body #tiles.tiles .tile:nth-child(1) { transform: rotate(-3deg) translateY(4px); }
+html body #tiles.tiles .tile:nth-child(2),
+html:not([data-theme="dark"]) body #tiles.tiles .tile:nth-child(2) { transform: rotate(2.4deg) translateY(-5px); }
+html body #tiles.tiles .tile:nth-child(3),
+html:not([data-theme="dark"]) body #tiles.tiles .tile:nth-child(3) { transform: rotate(-2.4deg) translateY(3px); }
 
 @media (hover: hover) {
-  html body #tiles.tiles .tile:hover {
-    transform: rotate(0deg) translateY(-5px) !important;
+  html body #tiles.tiles .tile:hover,
+  html:not([data-theme="dark"]) body #tiles.tiles .tile:hover {
+    transform: rotate(0deg) translateY(-6px) !important;
+    box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.22) !important;
   }
 }
-html body #tiles.tiles .tile.is-on {
+html body #tiles.tiles .tile.is-on,
+html:not([data-theme="dark"]) body #tiles.tiles .tile.is-on {
   transform: rotate(0deg) translateY(-2px) !important;
 }
-html body #tiles.tiles .tile:active {
+html body #tiles.tiles .tile:active,
+html:not([data-theme="dark"]) body #tiles.tiles .tile:active {
   transform: scale(0.98) !important;
 }
 
 html body #tiles.tiles .tile::before,
-html body #tiles.tiles .tile::after {
+html body #tiles.tiles .tile::after,
+html:not([data-theme="dark"]) body #tiles.tiles .tile::before,
+html:not([data-theme="dark"]) body #tiles.tiles .tile::after {
   display: none !important;
   content: none !important;
 }
 
-html body #tiles.tiles .tile .tl-ic {
-  width: 54px !important;
-  height: 54px !important;
-  min-height: 54px !important;
+html body #tiles.tiles .tile .tl-ic,
+html:not([data-theme="dark"]) body #tiles.tiles .tile .tl-ic {
+  align-self: center !important;
+  justify-self: center !important;
+  width: 56px !important;
+  height: 56px !important;
+  min-height: 56px !important;
   border-radius: 999px !important;
-  margin: 0 0 6px !important;
+  margin: 0 auto 8px !important;
   display: grid !important;
   place-items: center !important;
+  box-shadow: none !important;
 }
-html body #tiles.tiles .tile > b {
-  font-size: calc(19px * var(--fs, 1)) !important;
+html body #tiles.tiles .tile > b,
+html:not([data-theme="dark"]) body #tiles.tiles .tile > b {
+  font-size: calc(18px * var(--fs, 1)) !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em;
   line-height: 1.2 !important;
+  text-align: center !important;
 }
-html body #tiles.tiles .tile > span {
+html body #tiles.tiles .tile > span,
+html:not([data-theme="dark"]) body #tiles.tiles .tile > span {
   margin: 0 !important;
   font-size: calc(12.5px * var(--fs, 1)) !important;
-  line-height: 1.35 !important;
+  line-height: 1.38 !important;
+  text-align: center !important;
 }
-html body #tiles.tiles .tile > small {
+html body #tiles.tiles .tile > small,
+html:not([data-theme="dark"]) body #tiles.tiles .tile > small {
+  align-self: center !important;
   justify-self: center !important;
-  margin: 6px 0 0 !important;
+  margin: 6px auto 0 !important;
   padding: 4px 12px !important;
   border-radius: 999px !important;
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
 }
 
 /* Mode Ringan HP Kentang: Subtes ikut datar & hemat GPU */
-html.skd-lite body #tiles.tiles .tile {
+html.skd-lite body #tiles.tiles .tile,
+html.skd-lite:not([data-theme="dark"]) body #tiles.tiles .tile {
   transform: none !important;
   box-shadow: none !important;
   border: 1.5px solid rgba(16, 44, 82, 0.14) !important;
@@ -217,37 +241,49 @@ html.skd-lite[data-theme="dark"] body #tiles.tiles .tile {
 }
 
 @media (max-width: 780px) {
-  html body #tiles.tiles {
+  html body #tiles.tiles,
+  html:not([data-theme="dark"]) body #tiles.tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 10px !important;
     padding: 8px 2px 12px !important;
     background-size: 100% 76px;
   }
-  html body #tiles.tiles .tile {
+  html body #tiles.tiles .tile,
+  html:not([data-theme="dark"]) body #tiles.tiles .tile {
+    min-height: 0 !important;
     padding: 14px 8px 13px !important;
     border-radius: 18px !important;
     gap: 4px !important;
   }
-  html body #tiles.tiles .tile:nth-child(1) { transform: rotate(-1.5deg); }
-  html body #tiles.tiles .tile:nth-child(2) { transform: rotate(1.4deg) translateY(-2px); }
-  html body #tiles.tiles .tile:nth-child(3) { transform: rotate(-1.4deg); }
-  html body #tiles.tiles .tile .tl-ic {
+  html body #tiles.tiles .tile:nth-child(1),
+  html:not([data-theme="dark"]) body #tiles.tiles .tile:nth-child(1) { transform: rotate(-1.5deg); }
+  html body #tiles.tiles .tile:nth-child(2),
+  html:not([data-theme="dark"]) body #tiles.tiles .tile:nth-child(2) { transform: rotate(1.4deg) translateY(-2px); }
+  html body #tiles.tiles .tile:nth-child(3),
+  html:not([data-theme="dark"]) body #tiles.tiles .tile:nth-child(3) { transform: rotate(-1.4deg); }
+  html body #tiles.tiles .tile .tl-ic,
+  html:not([data-theme="dark"]) body #tiles.tiles .tile .tl-ic {
     width: 44px !important;
     height: 44px !important;
     min-height: 44px !important;
-    margin-bottom: 3px !important;
+    margin: 0 auto 3px !important;
   }
-  html body #tiles.tiles .tile .tl-ic svg {
+  html body #tiles.tiles .tile .tl-ic svg,
+  html:not([data-theme="dark"]) body #tiles.tiles .tile .tl-ic svg {
     width: 22px !important;
     height: 22px !important;
   }
-  html body #tiles.tiles .tile > b {
+  html body #tiles.tiles .tile > b,
+  html:not([data-theme="dark"]) body #tiles.tiles .tile > b {
     font-size: 15.5px !important;
   }
-  html body #tiles.tiles .tile > span {
+  html body #tiles.tiles .tile > span,
+  html:not([data-theme="dark"]) body #tiles.tiles .tile > span {
     display: none !important;
   }
-  html body #tiles.tiles .tile > small {
-    margin-top: 3px !important;
+  html body #tiles.tiles .tile > small,
+  html:not([data-theme="dark"]) body #tiles.tiles .tile > small {
+    margin: 3px auto 0 !important;
     padding: 3px 7px !important;
     font-size: 10px !important;
     line-height: 1.25 !important;
