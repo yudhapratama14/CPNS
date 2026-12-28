@@ -1103,7 +1103,7 @@ function tick(){
   var mr=LS.get("mat-read",{});if(!mr||typeof mr!=="object")mr={};
   fin.forEach(function(p){DONE[p[0]]=1;DONE[p[1]]=1;mr[p[0]]=1;mr[p[1]]=1;p[2].classList.add("is-read")});
   LS.set(KD,DONE);LS.set("mat-read",mr);celebrate(fin.length)}
-setInterval(tick,1000);
+setInterval(function(){if(document.hidden)return;var ls=document.getElementById("lesson");if(!ls||ls.hidden)return;tick()},2500);
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.matches&&d.matches("#lesson details.mc")){if(d.open&&Date.now()-lastAct<1500){var k=kk(d),kc=kkClean(d);DONE[k]=1;DONE[kc]=1;LS.set(KD,DONE)}snapLater(350)}},true);
 document.addEventListener("click",function(e){
   var mp=e.target.closest&&e.target.closest("#lesson .mp-done");
@@ -1504,7 +1504,7 @@ if(s&&!(e.state&&e.state.bkAr)){
  s.click();tick(sync);return}
 },true);
 try{new MutationObserver(function(){sync()}).observe($("#view-tryout")||D.body,{childList:true,subtree:true})}catch(e){}
-setInterval(sync,1800);
+setTimeout(sync,600);
 D.addEventListener("click",function(){setTimeout(sync,60);setTimeout(sync,400)},true);
 sync();
 })();
@@ -1713,7 +1713,7 @@ document.addEventListener("scroll",function(e){var t=e.target;if(!t||t.nodeType!
     var g=Math.round(t.getBoundingClientRect().top-p.getBoundingClientRect().bottom);
     if(g>=0&&g<=120)t.style.setProperty("--tali",g+"px");
   }
-  setInterval(function(){if(!document.hidden)run()},2000);   // kartu dirender ulang oleh skrip lain, jadi dicek berkala
+  setTimeout(run,1200);   // kartu dirender ulang oleh skrip lain, jadi dicek berkala
   window.addEventListener("resize",run);
   window.addEventListener("load",function(){setTimeout(run,300)});
   setTimeout(run,800);

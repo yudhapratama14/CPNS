@@ -2075,3 +2075,51 @@ html[data-theme="dark"] .skd-cfm-no {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   v335: Zero-Fan Silent Engine (Matikan animasi infinite 60FPS dekoratif & blur berat)
+   - GPU & CPU laptop langsung turun ke 0% saat idle (kipas diam total)
+   - Efek hover interaktif (Drilling, Subtes, tombol) tetap 100% halus
+   - Spinner loading (.skd-spin) tetap berputar normal
+   ========================================================================== */
+html body *:not(.skd-spin):not(.skd-ldr):not([class*="spin"]):not([role="progressbar"]),
+html body *::before,
+html body *::after {
+  animation-iteration-count: 1 !important;
+}
+html body a.bk-line,
+html body a.bk-line::before,
+html body a.bk-line::after,
+html body a.bk-line *,
+html body a.bk-line *::after,
+html body .kopi,
+html body .kopi *,
+html body .kopi-thanks,
+html body .kopi-thanks::before,
+html body .kopi-thanks::after,
+html body .kopi-thanks *,
+html body .kopi-joke,
+html body .home-mascot *,
+html body .mk-svg *,
+html body #dboHome *,
+html body .live-dot,
+html body .skd-stk * {
+  animation: none !important;
+}
+html body #nav,
+html body .topbar,
+html body .bnav,
+html body .hero,
+html body .search,
+html body .mk-bubble,
+html body .kopi,
+html body .kopi-thanks,
+html body a.bk-line,
+html body .upd-badge,
+html body #lbCard,
+html body #dboHome,
+html body .tile,
+html body .lcard {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
