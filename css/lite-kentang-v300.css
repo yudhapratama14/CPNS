@@ -2125,62 +2125,67 @@ html body .lcard {
 }
 
 /* ==========================================================================
-   v337: Redesign #kopiHome & #kopiThanks — Selaras Gaya Airy Modern Saku CPNS
-   - Hapus tali gantung & border 3D tebal ala 2010an
-   - Kartu putih bersih beraksen krem hangat, .kopi-offer full-width 100%
-   - Kartu The Leader & Kontributor sejajar, footer bar kontributor rapi & elegan
+   v344: Redesign #kopiHome & #kopiThanks — Hangat, Hidup, & Proporsional
+   - Permukaan krem-emas hangat bertekstur halus (tidak pucat/hening)
+   - Kartu promo .kopi-offer kontras dengan aksen kiri emas + tombol Contoh tegas
+   - Kartu Kontributor & bar 100+ Kontributor hidup & selaras dengan The Leader
    ========================================================================== */
 html body div#kopiHome#kopiHome.kopi {
   position: relative !important;
-  background: radial-gradient(110% 130% at 100% 0%, #FFF7E0 0%, #FFFFFF 58%) !important;
-  border: 1px solid rgba(217, 119, 6, 0.18) !important;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(217, 119, 6, 0.055) 1.2px, transparent 1.3px) 0 0 / 20px 20px,
+    linear-gradient(135deg, #FFFDF5 0%, #FFF6DA 55%, #FFEDC0 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.28) !important;
   border-radius: 24px !important;
-  padding: 20px 22px 16px !important;
+  padding: 20px 24px 18px !important;
   margin-bottom: 0 !important;
-  box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 14px 32px -18px rgba(180, 83, 9, 0.22), 0 2px 8px rgba(15, 23, 42, 0.04) !important;
   overflow: visible !important;
-  gap: 16px !important;
+  gap: 14px 18px !important;
+  align-items: start !important;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
 }
 html[data-theme="dark"] body div#kopiHome#kopiHome.kopi {
-  background: radial-gradient(110% 130% at 100% 0%, rgba(245, 184, 0, 0.1) 0%, #162236 58%) !important;
-  border-color: rgba(245, 184, 0, 0.22) !important;
-  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.52) !important;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(245, 184, 0, 0.07) 1.2px, transparent 1.3px) 0 0 / 20px 20px,
+    linear-gradient(135deg, #162236 0%, #1C2942 60%, #262C3D 100%) !important;
+  border-color: rgba(245, 184, 0, 0.3) !important;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.55) !important;
 }
 html body div#kopiHome#kopiHome.kopi::before,
 html body div#kopiHome#kopiHome.kopi::after {
   box-shadow: none !important;
 }
 html body div#kopiHome#kopiHome.kopi .kopi-joke {
-  top: -12px !important;
+  top: -13px !important;
   right: 22px !important;
-  padding: 5px 13px !important;
+  padding: 5px 14px !important;
   border-radius: 999px !important;
-  background: #7F1D1D !important;
+  background: linear-gradient(135deg, #7F1D1D, #991B1B) !important;
   color: #FEF2F2 !important;
   font-size: 11.5px !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
   letter-spacing: 0.01em !important;
-  box-shadow: 0 6px 14px -6px rgba(127, 29, 29, 0.45) !important;
-  border: 2px solid #FFFFFF !important;
+  box-shadow: 0 8px 18px -6px rgba(127, 29, 29, 0.5) !important;
+  border: 2px solid #FFFDF5 !important;
 }
 html[data-theme="dark"] body div#kopiHome#kopiHome.kopi .kopi-joke {
   border-color: #162236 !important;
 }
 html body div#kopiHome#kopiHome.kopi .kopi-ic {
-  width: 58px !important;
-  height: 58px !important;
+  width: 60px !important;
+  height: 60px !important;
   border-radius: 18px !important;
-  background: #FFFBEB !important;
-  border: 1px solid rgba(217, 119, 6, 0.2) !important;
-  box-shadow: 0 4px 12px -6px rgba(217, 119, 6, 0.25) !important;
+  background: linear-gradient(145deg, #FFFFFF, #FEF3C7) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.3) !important;
+  box-shadow: 0 8px 18px -10px rgba(180, 83, 9, 0.35) !important;
 }
 html[data-theme="dark"] body div#kopiHome#kopiHome.kopi .kopi-ic {
-  background: rgba(245, 184, 0, 0.12) !important;
-  border-color: rgba(245, 184, 0, 0.24) !important;
+  background: rgba(245, 184, 0, 0.14) !important;
+  border-color: rgba(245, 184, 0, 0.32) !important;
 }
 html body div#kopiHome#kopiHome.kopi .kopi-tx strong {
-  font-size: calc(18px * var(--fs, 1)) !important;
+  font-size: calc(18.5px * var(--fs, 1)) !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
   color: #0F172A !important;
@@ -2190,73 +2195,82 @@ html[data-theme="dark"] body div#kopiHome#kopiHome.kopi .kopi-tx strong {
 }
 html body div#kopiHome#kopiHome.kopi .kopi-btn {
   border-radius: 999px !important;
-  padding: 12px 22px !important;
-  background: #102C52 !important;
+  padding: 12px 24px !important;
+  background: linear-gradient(135deg, #0E2544 0%, #1B4278 100%) !important;
   color: #FFFFFF !important;
-  border: 0 !important;
+  border: 1.5px solid rgba(245, 184, 0, 0.45) !important;
   font-weight: 800 !important;
-  box-shadow: 0 10px 20px -10px rgba(16, 44, 82, 0.55) !important;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease !important;
+  box-shadow: 0 12px 24px -10px rgba(14, 37, 68, 0.55) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
 }
 @media (hover: hover) {
   html body div#kopiHome#kopiHome.kopi .kopi-btn:hover {
-    background: #1B4278 !important;
-    transform: translateY(-2px) !important;
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow: 0 16px 28px -10px rgba(14, 37, 68, 0.65) !important;
   }
 }
 html body div#kopiHome#kopiHome.kopi .kopi-offer {
   grid-column: 1 / -1 !important;
   width: 100% !important;
   max-width: 100% !important;
-  margin-top: 8px !important;
-  padding: 14px 18px !important;
+  margin-top: 10px !important;
+  padding: 13px 16px !important;
   border-radius: 16px !important;
-  background: #F8FAFC !important;
-  border: 1px solid rgba(16, 44, 82, 0.09) !important;
-  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.24) !important;
+  border-left: 4px solid #D97706 !important;
+  box-shadow: 0 6px 16px -12px rgba(180, 83, 9, 0.22) !important;
 }
 html[data-theme="dark"] body div#kopiHome#kopiHome.kopi .kopi-offer {
-  background: rgba(15, 23, 42, 0.55) !important;
-  border-color: rgba(148, 163, 184, 0.18) !important;
+  background: rgba(15, 23, 42, 0.7) !important;
+  border-color: rgba(245, 184, 0, 0.26) !important;
+  border-left-color: #F5B800 !important;
 }
 html body div#kopiHome#kopiHome.kopi .kopi-offer .pv-btn {
   border-radius: 999px !important;
   padding: 8px 16px !important;
-  background: #FFFFFF !important;
-  color: #102C52 !important;
-  border: 1.5px solid rgba(16, 44, 82, 0.16) !important;
-  font-weight: 700 !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  background: #FFFBEB !important;
+  color: #92400E !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.38) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 10px -6px rgba(180, 83, 9, 0.28) !important;
+  transition: transform 0.2s ease, background-color 0.2s ease !important;
+}
+@media (hover: hover) {
+  html body div#kopiHome#kopiHome.kopi .kopi-offer .pv-btn:hover {
+    background: #FEF3C7 !important;
+    transform: translateY(-1px) !important;
+  }
 }
 html[data-theme="dark"] body div#kopiHome#kopiHome.kopi .kopi-offer .pv-btn {
-  background: #1B2B44 !important;
-  color: #F8FAFC !important;
-  border-color: rgba(148, 163, 184, 0.28) !important;
+  background: rgba(245, 184, 0, 0.16) !important;
+  color: #FDE68A !important;
+  border-color: rgba(245, 184, 0, 0.36) !important;
 }
 
-/* #kopiThanks: Tali gantung otomatis pas menempel atas & bawah lewat var(--tali) */
+/* #kopiThanks: Hangat, hidup, dan nyambung rapi dengan tali gantung var(--tali) */
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks {
   margin-top: 6px !important;
   padding: 18px 22px 18px !important;
   border-radius: 24px !important;
-  background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.07) !important;
-  box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFF8E6 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.22) !important;
+  box-shadow: 0 14px 30px -18px rgba(180, 83, 9, 0.18), 0 2px 8px rgba(15, 23, 42, 0.03) !important;
 }
 html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks {
-  background: #162236 !important;
-  border-color: rgba(148, 163, 184, 0.16) !important;
-  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.5) !important;
+  background: linear-gradient(180deg, #162236 0%, #19253B 100%) !important;
+  border-color: rgba(245, 184, 0, 0.24) !important;
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.5) !important;
 }
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kt-h {
   font-size: 11.5px !important;
   font-weight: 800 !important;
-  letter-spacing: 0.1em !important;
-  color: #64748B !important;
+  letter-spacing: 0.11em !important;
+  color: #92400E !important;
   margin-bottom: 14px !important;
 }
 html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kt-h {
-  color: #94A3B8 !important;
+  color: #FDE68A !important;
 }
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote {
   gap: 14px !important;
@@ -2265,88 +2279,99 @@ html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote {
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figure {
   border-radius: 18px !important;
   padding: 18px 20px !important;
-  background: #F8FAFC !important;
-  border: 1px solid rgba(16, 44, 82, 0.09) !important;
-  box-shadow: none !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.22) !important;
+  border-top: 3px solid #F59E0B !important;
+  box-shadow: 0 8px 20px -14px rgba(180, 83, 9, 0.2) !important;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease !important;
 }
+@media (hover: hover) {
+  html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figure:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 14px 26px -14px rgba(180, 83, 9, 0.26) !important;
+  }
+}
 html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figure {
-  background: #0F172A !important;
-  border-color: rgba(148, 163, 184, 0.16) !important;
+  background: #101A2E !important;
+  border-color: rgba(245, 184, 0, 0.22) !important;
+  border-top-color: #F5B800 !important;
 }
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figure.kq-leader {
-  background: linear-gradient(135deg, #0E2544 0%, #173A69 100%) !important;
-  border: 1px solid rgba(245, 184, 0, 0.42) !important;
-  box-shadow: 0 14px 28px -16px rgba(14, 37, 68, 0.55) !important;
+  background: linear-gradient(135deg, #0C2140 0%, #173B6E 55%, #1E4985 100%) !important;
+  border: 1.5px solid rgba(245, 184, 0, 0.55) !important;
+  border-top: 3px solid #F5B800 !important;
+  box-shadow: 0 16px 32px -16px rgba(14, 37, 68, 0.6) !important;
 }
 @media (hover: hover) {
   html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-quote figure.kq-leader:hover {
     transform: translateY(-4px) !important;
-    box-shadow: 0 20px 34px -16px rgba(14, 37, 68, 0.65) !important;
+    box-shadow: 0 22px 36px -16px rgba(14, 37, 68, 0.72) !important;
   }
 }
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kq-nm[data-g="The Leader"]::after {
-  background: #FDE68A !important;
-  color: #78350F !important;
+  background: linear-gradient(135deg, #FEF08A, #F5B800) !important;
+  color: #451A03 !important;
   border: 0 !important;
-  box-shadow: none !important;
+  box-shadow: 0 2px 8px rgba(245, 184, 0, 0.35) !important;
   letter-spacing: 0.08em !important;
-  padding: 3px 9px !important;
+  padding: 3px 10px !important;
   border-radius: 999px !important;
 }
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kq-nm:not([data-g="The Leader"])::after {
   background: #FEF3C7 !important;
   color: #92400E !important;
-  border: 1px solid rgba(217, 119, 6, 0.22) !important;
+  border: 1px solid rgba(217, 119, 6, 0.28) !important;
   box-shadow: none !important;
   border-radius: 999px !important;
 }
 html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kq-nm:not([data-g="The Leader"])::after {
   background: rgba(245, 184, 0, 0.16) !important;
   color: #FDE68A !important;
-  border-color: rgba(245, 184, 0, 0.3) !important;
+  border-color: rgba(245, 184, 0, 0.32) !important;
 }
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kq-more {
-  background: rgba(255, 255, 255, 0.12) !important;
-  border: 1px solid rgba(253, 230, 138, 0.36) !important;
-  color: #FDE68A !important;
+  background: rgba(245, 184, 0, 0.14) !important;
+  border: 1px solid rgba(253, 230, 138, 0.48) !important;
+  color: #FEF08A !important;
   border-radius: 999px !important;
   padding: 6px 14px !important;
   font-size: 12px !important;
   font-weight: 700 !important;
 }
 
-/* Bar bawah 100+ Kontributor: lembut, rapi, tanpa lip 3D berat */
+/* Bar bawah 100+ Kontributor: emas hangat yang hidup, modern, tanpa lip 3D berat */
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-wall {
   margin-top: 14px !important;
-  padding: 12px 16px !important;
-  border-radius: 16px !important;
-  background: linear-gradient(90deg, #FFFBF0 0%, #FFF5D6 100%) !important;
-  border: 1px solid rgba(217, 119, 6, 0.24) !important;
-  box-shadow: none !important;
-  transition: transform 0.22s ease, border-color 0.22s ease !important;
+  padding: 13px 18px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(95deg, #FEF3C7 0%, #FDE68A 55%, #FCD34D 100%) !important;
+  border: 1.5px solid rgba(217, 119, 6, 0.38) !important;
+  box-shadow: 0 8px 20px -14px rgba(180, 83, 9, 0.38) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
 }
 html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-wall {
-  background: linear-gradient(90deg, rgba(245, 184, 0, 0.08) 0%, rgba(245, 184, 0, 0.15) 100%) !important;
-  border-color: rgba(245, 184, 0, 0.26) !important;
+  background: linear-gradient(95deg, rgba(245, 184, 0, 0.14) 0%, rgba(245, 184, 0, 0.24) 100%) !important;
+  border-color: rgba(245, 184, 0, 0.38) !important;
 }
 @media (hover: hover) {
   html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-wall:hover {
     transform: translateY(-2px) !important;
-    border-color: rgba(217, 119, 6, 0.45) !important;
+    box-shadow: 0 12px 24px -12px rgba(180, 83, 9, 0.45) !important;
   }
 }
 html body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-wall .kw-go {
-  background: #102C52 !important;
+  background: linear-gradient(135deg, #0E2544, #1B4278) !important;
   color: #FFFFFF !important;
+  border: 1px solid rgba(245, 184, 0, 0.35) !important;
   border-radius: 999px !important;
-  padding: 9px 16px !important;
-  font-weight: 700 !important;
-  box-shadow: none !important;
+  padding: 9px 18px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 14px -8px rgba(14, 37, 68, 0.55) !important;
 }
 html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thanks .kopi-wall .kw-go {
   background: #F5B800 !important;
   color: #0F172A !important;
+  border-color: transparent !important;
 }
 @media (max-width: 780px) {
   html body div#kopiHome#kopiHome.kopi {
