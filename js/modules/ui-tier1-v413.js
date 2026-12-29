@@ -313,15 +313,108 @@
     tEl.classList.toggle("is-danger", sec > 0 && sec <= 300);
   }
 
+  /* ---- #14: Pencarian Cepat 25 Bab di dalam Sidebar (#nav) ---- */
+  function mountSidebarSearch() {
+    var nav = document.getElementById("nav");
+    if (!nav || document.getElementById("skdNavSearch")) return;
+    var list = nav.querySelector(".nav-list");
+    if (!list) return;
+
+    var box = document.createElement("div");
+    box.id = "skdNavSearch";
+    box.className = "skd-ns-box";
+    box.innerHTML =
+      '<div class="skd-ns-in">' +
+        '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input type="search" id="skdNavQ" class="skd-ns-q" placeholder="Cari 25 bab..." autocomplete="off" aria-label="Cari cepat 25 bab materi">' +
+      "</div>" +
+      '<div id="skdNavRes" class="skd-ns-res" hidden></div>';
+    list.insertAdjacentElement("beforebegin", box);
+
+    var inp = box.querySelector("#skdNavQ");
+    var res = box.querySelector("#skdNavRes");
+
+    function renderMatches() {
+      var q = (inp.value || "").trim().toLowerCase();
+      if (!q) { res.hidden = true; res.innerHTML = ""; return; }
+      var hits = BAB_ORDER.filter(function (b) {
+        return b.t.toLowerCase().indexOf(q) >= 0 || b.g.toLowerCase().indexOf(q) >= 0 || b.id.indexOf(q) >= 0;
+      }).slice(0, 7);
+      if (!hits.length) {
+        res.innerHTML = '<div class="skd-ns-empty">Bab tidak ditemukan</div>';
+        res.hidden = false;
+        return;
+      }
+      res.innerHTML = hits.map(function (b) {
+        return '<button type="button" class="skd-ns-item" data-bid="' + b.id + '"><span class="skd-ns-g">' + b.g + "</span><b>" + b.t + "</b></button>";
+      }).join("");
+      res.hidden = false;
+    }
+
+    inp.addEventListener("input", renderMatches);
+    inp.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { inp.value = ""; renderMatches(); inp.blur(); }
+      else if (ev.key === "Enter") {
+        var first = res.querySelector(".skd-ns-item");
+        if (first) { ev.preventDefault(); first.click(); }
+      }
+    });
+    res.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest && ev.target.closest(".skd-ns-item");
+      if (!btn) return;
+      var bid = btn.getAttribute("data-bid");
+      var found = BAB_ORDER.find(function (b) { return b.id === bid; });
+      if (!found) return;
+      var belBtn = document.querySelector('#nav .nav-btn[data-view="belajar"]');
+      if (belBtn && !belBtn.classList.contains("is-active")) belBtn.click();
+      setTimeout(function () { openBabTarget(found); }, 60);
+      inp.value = "";
+      renderMatches();
+    });
+    document.addEventListener("click", function (ev) {
+      if (!box.contains(ev.target)) { res.hidden = true; }
+    });
+  }
+
+  /* ---- #57: Highlight tombol "Ulangi yang salah" di hasil Latihan (.lt-res) ---- */
+  function enhanceWrongRetryBtn() {
+    var btn = document.getElementById("qWrongGo");
+    if (btn && !btn.classList.contains("skd-wrong-cta")) {
+      btn.classList.add("skd-wrong-cta");
+    }
+  }
+
+  /* ---- #97: State "Mengirim..." cegah klik ganda pada tombol submit ---- */
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest && ev.target.closest("#pdSend, #saranSend, #pdClaim, #srSend, #kpSend, button[data-submit-guard]");
+    if (!btn || btn.disabled || btn.dataset.skdBusy === "1") return;
+    btn.dataset.skdBusy = "1";
+    var origTxt = btn.textContent;
+    btn.classList.add("is-sending");
+    btn.setAttribute("aria-busy", "true");
+    setTimeout(function () {
+      if (btn.disabled) return; // original handler already disabled it
+      btn.textContent = "Mengirim...";
+    }, 30);
+    setTimeout(function () {
+      btn.dataset.skdBusy = "0";
+      btn.classList.remove("is-sending");
+      btn.removeAttribute("aria-busy");
+      if (btn.textContent === "Mengirim...") btn.textContent = origTxt;
+    }, 2600);
+  }, true);
+
   /* ---- Debounced mount loop ---- */
   var rafT = 0;
   function runAll() {
     rafT = 0;
+    mountSidebarSearch();
     var ls = document.getElementById("lesson");
     if (ls && !ls.hidden) {
       buildReadTools(ls);
       buildBabNav(ls);
       markZoomableSvgs(ls);
+      enhanceWrongRetryBtn();
     }
     decorateTkpScores();
     checkCatTimer();

@@ -344,6 +344,7 @@
           '<span class="skd-aud-ttl">' + cfg.title + "</span>" +
           (!pro && id === "nas" ? '<span class="skd-aud-free">Sampel Gratis</span>' : "") +
           (done ? '<span class="skd-aud-done">✓ Sudah didengar</span>' : "") +
+          (savedPos > 3 ? '<span class="skd-aud-res" title="Lanjut dari posisi terakhir">Lanjut ' + fmtTime(savedPos) + ' <button type="button" class="skd-aud-rst" aria-label="Ulang dari 0:00" title="Ulang dari 0:00">↺</button></span>' : "") +
           '<span class="skd-aud-sub">' + cfg.sub + "</span>" +
         "</div>" +
         '<div class="skd-aud-ctrl">' +
@@ -359,7 +360,26 @@
     var seek = bar.querySelector(".skd-aud-seek");
     var tm = bar.querySelector(".skd-aud-tm");
     var btnSpd = bar.querySelector(".skd-aud-spd");
+    var btnRst = bar.querySelector(".skd-aud-rst");
     var lastSaveT = 0;
+
+    if (btnRst) {
+      btnRst.onclick = function (ev) {
+        ev.stopPropagation();
+        savedPos = 0;
+        posRestored = true;
+        saveAudPos(id, 0);
+        if (audEl) { try { audEl.currentTime = 0; } catch (e) {} }
+        var resEl = bar.querySelector(".skd-aud-res");
+        if (resEl) resEl.remove();
+        syncTime();
+      };
+    }
+
+    function setLoading(on) {
+      bar.classList.toggle("is-loading", !!on);
+      if (audMiniEl) audMiniEl.classList.toggle("is-loading", !!on);
+    }
 
     /* ---- v413 #32: Mini floating sticky audio bar when main bar scrolls out of view ---- */
     audMiniEl = document.createElement("div");
@@ -466,8 +486,12 @@
     };
     audEl.ondurationchange = syncTime;
     audEl.ontimeupdate = syncTime;
-    audEl.onplay = syncUI;
-    audEl.onpause = syncUI;
+    audEl.onwaiting = function () { if (audEl && !audEl.paused) setLoading(true); };
+    audEl.onplaying = function () { setLoading(false); syncUI(); };
+    audEl.oncanplay = function () { setLoading(false); };
+    audEl.onerror = function () { setLoading(false); syncUI(); };
+    audEl.onplay = function () { if (audEl && audEl.readyState < 3) setLoading(true); syncUI(); };
+    audEl.onpause = function () { setLoading(false); syncUI(); };
     audEl.onended = function () {
       markBarDone();
       saveAudPos(id, 0);
