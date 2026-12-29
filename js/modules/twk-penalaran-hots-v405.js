@@ -186,6 +186,13 @@
         if (!existing.has(it.q)) window.__ARENA_NEW.twk.push([it.id, it.q, it.o, it.a, it.e]);
       });
     }
+    /* Wire juga ke bank Drilling (TWK HOTS, Kasus Super-HOTS, & Gabungan) */
+    var GMAP = { nas: "TWK · Nasionalisme (HOTS)", int: "TWK · Integritas (HOTS)", bela: "TWK · Bela Negara (HOTS)", bti: "TWK · Pilar Negara (HOTS)" };
+    if (!Array.isArray(window.SKD_DRILL_HARD)) window.SKD_DRILL_HARD = [];
+    ITEMS.forEach(function (it) {
+      var dup = window.SKD_DRILL_HARD.some(function (x) { return x && x.q === it.q; });
+      if (!dup) window.SKD_DRILL_HARD.push({ g: GMAP[it.id] || "TWK · Penalaran (HOTS)", q: it.q, o: it.o, a: it.a, e: it.e });
+    });
   } catch (e) {
     console.error("twk-penalaran-hots-v405", e);
   }

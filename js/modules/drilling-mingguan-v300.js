@@ -453,7 +453,16 @@
     var rng = mulberry32(seed);
     var hots = getAllHotsBank().slice().sort(function () { return rng() - 0.5; }).slice(0, 10);
     var num = genFreshNumericSet(seed + 777, 9);
-    var fig = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(seed + 313, 6) : [];
+    function pickFiguralMix(seed, total, bknCount) {
+      var bkn = Array.isArray(window.SKD_FIGMATRIKS_2026) ? window.SKD_FIGMATRIKS_2026.slice() : [];
+      var takeBkn = Math.min(bknCount || 0, bkn.length, total);
+      bkn.sort(function () { return Math.random() - 0.5; });
+      var chosenBkn = bkn.slice(0, takeBkn);
+      var rem = Math.max(0, total - chosenBkn.length);
+      var gen = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(seed, rem) : [];
+      return chosenBkn.concat(gen).sort(function () { return Math.random() - 0.5; });
+    }
+    var fig = pickFiguralMix(seed + 313, 6, 2);
     return hots.concat(num, fig).sort(function () { return rng() - 0.5; });
   }
 
@@ -1025,7 +1034,9 @@
       };
       card.querySelector("#drBtnFig").onclick = function () {
         var runF = function () {
-          var list = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(Date.now(), 20) : [];
+          var bkn = Array.isArray(window.SKD_FIGMATRIKS_2026) ? window.SKD_FIGMATRIKS_2026.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 7) : [];
+          var gen = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(Date.now(), 20 - bkn.length) : [];
+          var list = bkn.concat(gen).sort(function () { return Math.random() - 0.5; });
           if (list.length) openDrillModal("Drilling Figural HOTS (20 Soal)", list, runF);
         };
         runF();
@@ -1047,8 +1058,9 @@
       card.querySelector("#drSubTiu").onclick = function () {
         var runI = function () {
           var num = genFreshNumericSet(Date.now(), 10);
-          var fig = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(Date.now() + 99, 5) : [];
-          openDrillModal("Drilling Khusus TIU (Numerik + Figural)", num.concat(fig).sort(function () { return Math.random() - 0.5; }), runI);
+          var bkn = Array.isArray(window.SKD_FIGMATRIKS_2026) ? window.SKD_FIGMATRIKS_2026.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2) : [];
+          var fig = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(Date.now() + 99, 5 - bkn.length) : [];
+          openDrillModal("Drilling Khusus TIU (Numerik + Figural)", num.concat(bkn, fig).sort(function () { return Math.random() - 0.5; }), runI);
         };
         runI();
       };

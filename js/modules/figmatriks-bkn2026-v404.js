@@ -615,6 +615,10 @@
         if (!existing.has(it.q)) window.__ARENA_NEW.tiu.push([it.id, it.q, it.o, it.a, it.e]);
       });
     }
+    /* Expose ke Drilling Figural HOTS, TIU, & Gabungan */
+    window.SKD_FIGMATRIKS_2026 = ITEMS.map(function (it) {
+      return { g: "TIU · Matriks 3×3 BKN 2026", q: it.q, o: it.o, a: it.a, e: it.e };
+    });
   } catch (e) {
     console.error("figmatriks-bkn2026-v404", e);
   }
