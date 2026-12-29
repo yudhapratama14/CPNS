@@ -4801,6 +4801,14 @@ html[data-theme="dark"] body #lesson .anx .anx-d {
 html[data-theme="dark"] body #lesson .anx .anx-d > summary {
   color: #E2E8F0 !important;
 }
+
+/* v403: Angkat tombol timer #pmo di mobile agar tidak menimpa tab Belajar di bottom bar */
+@media (max-width: 899px) {
+  html body #pmo,
+  html body [aria-label="Timer fokus belajar"] {
+    bottom: calc(var(--bottombar-h, 64px) + env(safe-area-inset-bottom, 0px) + 12px) !important;
+  }
+}
 html[data-theme="dark"] body .sg-box,
 html[data-theme="dark"] body .sg-top,
 html[data-theme="dark"] body .sg-chips {
