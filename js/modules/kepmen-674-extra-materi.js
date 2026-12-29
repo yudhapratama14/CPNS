@@ -11,13 +11,12 @@
 
     function card(badge, bg, title, svg, tip) {
       return (
-        '<div class="mc-cx" style="margin:14px 0;padding:15px 16px;border-radius:18px;background:#FFFEFA;border:1.5px solid rgba(16,44,82,.12);box-shadow:0 8px 22px -14px rgba(16,44,82,.18);color:#0F172A">' +
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
-        '<span style="padding:3px 10px;border-radius:999px;background:' + bg + ';color:#FFFFFF;font-size:10.5px;font-weight:800;letter-spacing:.04em">' + badge + '</span>' +
-        '<b style="font-size:14.5px;color:#102C52">' + title + '</b>' +
+        '<div class="mc-cx" style="margin:14px 0;padding:15px 16px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(15,23,42,.1);color:#0F172A">' +
+        '<div style="margin-bottom:10px">' +
+        '<b style="font-size:14.5px;color:#0F172A">' + title + '</b>' +
         '</div>' +
-        '<div style="background:#FFFFFF;border:1px solid rgba(16,44,82,.08);border-radius:14px;padding:10px;overflow-x:auto">' + svg + '</div>' +
-        '<div style="margin-top:9px;padding:8px 11px;border-radius:10px;background:#FFFBEB;border-left:3.5px solid #F59E0B;font-size:12.5px;line-height:1.55;color:#78350F">' + tip + '</div>' +
+        '<div style="background:#F8FAFC;border:1px solid rgba(15,23,42,.07);border-radius:12px;padding:10px;overflow-x:auto">' + svg + '</div>' +
+        '<div style="margin-top:9px;padding-top:8px;border-top:1px solid rgba(15,23,42,.08);font-size:12.8px;line-height:1.55;color:#475569">' + tip + '</div>' +
         '</div>'
       );
     }
@@ -162,12 +161,11 @@
     ));
     /* 7. TWK pancasila: Lambang ASLI Garuda Pancasila + 5 Perisai Resmi (bukan coretan!) */
     var garudaHtml =
-      '<div class="mc-cx" style="margin:14px 0;padding:16px;border-radius:18px;background:radial-gradient(75% 55% at 50% 0%,rgba(245,166,35,.14),transparent 70%),#FFFEFA;border:1.5px solid rgba(217,119,6,.36);box-shadow:0 10px 26px -16px rgba(16,44,82,.22);color:#0F172A">' +
-      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">' +
-      '<span style="padding:3px 10px;border-radius:999px;background:#102C52;color:#FDE68A;font-size:10.5px;font-weight:800;letter-spacing:.04em">LAMBANG RESMI</span>' +
-      '<b style="font-size:15px;color:#102C52">Garuda Pancasila &amp; Makna 17 · 8 · 19 · 45</b>' +
+      '<div class="mc-cx" style="margin:14px 0;padding:16px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(15,23,42,.1);color:#0F172A">' +
+      '<div style="margin-bottom:12px">' +
+      '<b style="font-size:15px;color:#0F172A">Garuda Pancasila &amp; Makna 17 · 8 · 19 · 45</b>' +
       '</div>' +
-      '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;background:#FFFFFF;border:1px solid rgba(16,44,82,.08);border-radius:14px;padding:14px">' +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;background:#F8FAFC;border:1px solid rgba(15,23,42,.07);border-radius:12px;padding:14px">' +
       '<img src="assets/images/svg-ac795b92.svg" alt="Lambang Garuda Pancasila" style="width:170px;height:auto;max-width:100%;display:block" loading="lazy">' +
       '<div style="flex:1 1 200px;min-width:190px;font-size:13px;line-height:1.55;color:#1E293B">' +
       '<div style="font-weight:800;color:#102C52;margin-bottom:6px">Jumlah Bulu = Proklamasi 17 Agustus 1945</div>' +

@@ -12,16 +12,15 @@
 
     function box(title, svg, bullets, tip) {
       return (
-        '<div class="mc-cx" style="margin:14px 0;padding:15px 16px;border-radius:18px;background:#FFFEFA;border:1.5px solid rgba(16,44,82,.12);box-shadow:0 8px 22px -14px rgba(16,44,82,.18);color:#0F172A">' +
-        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">' +
-        '<span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#102C52;color:#FDE68A;font-size:11px;font-weight:800;letter-spacing:.04em">CORETAN VISUAL</span>' +
-        '<b style="font-size:14.5px;color:#102C52">' + title + '</b>' +
+        '<div class="mc-cx" style="margin:14px 0;padding:15px 16px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(15,23,42,.1);color:#0F172A">' +
+        '<div style="margin-bottom:10px">' +
+        '<b style="font-size:14.5px;color:#0F172A">' + title + '</b>' +
         '</div>' +
-        '<div style="background:#FFFFFF;border:1px solid rgba(16,44,82,.08);border-radius:14px;padding:10px;overflow-x:auto">' + svg.replace(/font-family="system-ui,sans-serif"/g, 'font-family="Coret,cursive"') + '</div>' +
+        '<div style="background:#F8FAFC;border:1px solid rgba(15,23,42,.07);border-radius:12px;padding:10px;overflow-x:auto">' + svg.replace(/font-family="system-ui,sans-serif"/g, 'font-family="Coret,cursive"') + '</div>' +
         '<ul style="margin:10px 0 6px;padding-left:18px;font-size:13.5px;line-height:1.6;color:#334155">' +
         bullets.map(function (b) { return '<li style="margin:3px 0">' + b + '</li>'; }).join("") +
         '</ul>' +
-        (tip ? '<div style="margin-top:8px;padding:8px 11px;border-radius:10px;background:#FFFBEB;border-left:3.5px solid #F59E0B;font-size:12.5px;color:#78350F"><b>Trik Anti-Jebakan:</b> ' + tip + '</div>' : '') +
+        (tip ? '<div style="margin-top:9px;padding-top:8px;border-top:1px solid rgba(15,23,42,.08);font-size:12.8px;line-height:1.55;color:#475569"><b style="color:#0F172A">Catatan:</b> ' + tip + '</div>' : '') +
         '</div>'
       );
     }

@@ -2257,9 +2257,8 @@ html body div#kopiHome#kopiHome.kopi .kopi-offer {
   padding: 13px 16px !important;
   border-radius: 16px !important;
   background: rgba(255, 255, 255, 0.92) !important;
-  border: 1.5px solid rgba(217, 119, 6, 0.24) !important;
-  border-left: 4px solid #D97706 !important;
-  box-shadow: 0 6px 16px -12px rgba(180, 83, 9, 0.22) !important;
+  border: 1px solid rgba(180, 83, 9, 0.2) !important;
+  box-shadow: 0 2px 8px -6px rgba(180, 83, 9, 0.16) !important;
 }
 html[data-theme="dark"] body div#kopiHome#kopiHome.kopi .kopi-offer {
   background: rgba(15, 23, 42, 0.7) !important;
@@ -3301,9 +3300,8 @@ html[data-theme="dark"] .skd-dr-why {
   margin: 10px 0 12px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #F1F5F9;
-  border: 1px solid rgba(16, 44, 82, 0.12);
-  border-left: 3.5px solid #2563EB;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.1);
   color: #334155;
   font-size: 12.5px;
   line-height: 1.5;
@@ -4328,10 +4326,10 @@ html body .sg-r p {
 }
 html body .sg-r .ans {
   margin: 7px 0 6px !important;
-  padding: 6px 10px !important;
+  padding: 7px 10px !important;
   border-radius: 8px !important;
-  background: #F0FDF4 !important;
-  border-left: 3px solid #16A34A !important;
+  background: #F8FAFC !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
   color: #166534 !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
@@ -4445,6 +4443,28 @@ html[data-theme="dark"] body .sg-ltr {
 }
 html[data-theme="dark"] body .sg-ltr::after {
   background: rgba(148, 163, 184, 0.16) !important;
+}
+/* v394: Bersihkan garis tebal kiri & kotak kuning AI-slop di seluruh halaman */
+html body .skd-greet-pill {
+  background: #F8FAFC !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-left: 1px solid rgba(15, 23, 42, 0.08) !important;
+  color: #334155 !important;
+}
+html[data-theme="dark"] body .skd-greet-pill {
+  background: #131C2E !important;
+  border-color: rgba(148, 163, 184, 0.14) !important;
+  color: #CBD5E1 !important;
+}
+html body .skd-trap-note {
+  background: #FEF2F2 !important;
+  border: 1px solid #FECACA !important;
+  border-left: 1px solid #FECACA !important;
+}
+html[data-theme="dark"] body .skd-trap-note {
+  background: rgba(220, 38, 38, 0.12) !important;
+  border-color: rgba(248, 113, 113, 0.28) !important;
+  border-left-color: rgba(248, 113, 113, 0.28) !important;
 }
 html[data-theme="dark"] body .sg-box,
 html[data-theme="dark"] body .sg-top,

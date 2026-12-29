@@ -602,32 +602,30 @@
     function cheatCard(no, name, ciri, pilih, hindari, trik) {
       return (
         '<div style="border:1.5px solid rgba(16,44,82,.16);border-radius:16px;overflow:hidden;background:#FFFFFF;margin:10px 0">' +
-          '<div style="background:#102C52;color:#FFFFFF;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px">' +
+          '<div style="padding:12px 16px;border-bottom:1px solid rgba(15,23,42,.08);display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13.5px;color:#0F172A">' +
             '<span>TKP · Aspek ' + no + '/6, ' + name + '</span>' +
-            '<span style="color:#FBBF24;font-size:11px;letter-spacing:.06em">CONTEKAN KILAT</span>' +
+            '<span style="color:#64748B;font-size:12px;font-weight:700">Ringkasan cepat</span>' +
           '</div>' +
           '<div style="padding:14px 16px;display:grid;gap:12px">' +
-            '<div style="background:#FEFCE8;border:1px solid #FDE68A;border-radius:11px;padding:10px 12px;font-size:13.5px;color:#1E293B">' +
-              '<span style="display:inline-block;background:#FEF08A;color:#78350F;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-bottom:4px">CIRI SOAL</span><br>' +
-              ciri +
+            '<div style="font-size:13.5px;line-height:1.55;color:#334155">' +
+              '<b style="color:#0F172A">Ciri soal:</b> ' + ciri +
             '</div>' +
-            '<div>' +
-              '<span style="display:inline-block;background:#047857;color:#FFFFFF;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;margin-bottom:6px">✓ PILIH</span>' +
+            '<div style="padding-top:10px;border-top:1px solid rgba(15,23,42,.07)">' +
+              '<div style="font-size:12.5px;font-weight:800;color:#047857;margin-bottom:6px">Pilih sikap</div>' +
               '<ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:13.5px;color:#0F172A">' +
-                pilih.map(function (p) { return '<li><b>' + p + '</b></li>'; }).join('') +
+                pilih.map(function (p) { return '<li>' + p + '</li>'; }).join('') +
               '</ul>' +
             '</div>' +
-            '<div>' +
-              '<span style="display:inline-block;background:#B91C1C;color:#FFFFFF;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;margin-bottom:6px">✕ HINDARI</span>' +
+            '<div style="padding-top:10px;border-top:1px solid rgba(15,23,42,.07)">' +
+              '<div style="font-size:12.5px;font-weight:800;color:#B91C1C;margin-bottom:6px">Hindari</div>' +
               '<div style="display:flex;flex-wrap:wrap;gap:6px">' +
                 hindari.map(function (h) {
-                  return '<span style="background:#FEE2E2;color:#991B1B;padding:4px 9px;border-radius:8px;font-size:12.5px;font-weight:700;text-decoration:line-through;text-decoration-thickness:1.8px">' + h + '</span>';
+                  return '<span style="background:#F8FAFC;border:1px solid rgba(15,23,42,.1);color:#64748B;padding:4px 9px;border-radius:8px;font-size:12.5px;font-weight:600;text-decoration:line-through">' + h + '</span>';
                 }).join('') +
               '</div>' +
             '</div>' +
-            '<div style="background:#FFFBEB;border:1.5px dashed #D97706;border-radius:11px;padding:10px 12px;font-size:13.5px;color:#78350F">' +
-              '<span style="display:inline-block;background:#B45309;color:#FFFFFF;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;margin-bottom:4px">TRIK JAWAB</span><br>' +
-              '<b>' + trik + '</b>' +
+            '<div style="padding-top:10px;border-top:1px solid rgba(15,23,42,.07);font-size:13.5px;color:#334155">' +
+              '<b style="color:#0F172A">Trik jawab:</b> ' + trik +
             '</div>' +
           '</div>' +
         '</div>'

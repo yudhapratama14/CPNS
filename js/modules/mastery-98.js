@@ -223,16 +223,15 @@
       var p = PACK[id];
       var html =
         '<h4>3 hal wajib ingat dan jebakan nomor 1</h4>' +
-        '<div class="mc-cx m98-card" style="margin:14px 0;padding:15px 16px;border-radius:18px;background:#FFFEFA;border:1.5px solid rgba(16,44,82,.14);box-shadow:0 8px 22px -14px rgba(16,44,82,.2);color:#0F172A">' +
-        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-        '<span style="padding:3px 10px;border-radius:999px;background:#102C52;color:#FDE68A;font-size:10.5px;font-weight:800;letter-spacing:.04em">HAFALAN H-1</span>' +
-        '<b style="font-size:14.5px;color:#102C52">3 Hal Wajib Ingat Sebelum Ujian</b>' +
+        '<div class="mc-cx m98-card" style="margin:14px 0;padding:15px 16px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(15,23,42,.1);color:#0F172A">' +
+        '<div style="margin-bottom:8px">' +
+        '<b style="font-size:14.5px;color:#0F172A">3 Hal Wajib Ingat Sebelum Ujian</b>' +
         '</div>' +
-        '<ol style="margin:6px 0 10px;padding-left:20px;font-size:13.5px;line-height:1.65;color:#1E293B">' +
+        '<ol style="margin:6px 0 10px;padding-left:20px;font-size:13.5px;line-height:1.65;color:#334155">' +
         p.pts.map(function (x) { return '<li style="margin:4px 0">' + x + '</li>'; }).join("") +
         '</ol>' +
-        '<div style="padding:9px 12px;border-radius:11px;background:#FEF2F2;border-left:3.5px solid #DC2626;font-size:12.8px;line-height:1.5;color:#7F1D1D">' +
-        '<b>⚠ Jebakan #1:</b> ' + p.trap +
+        '<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(15,23,42,.08);font-size:12.8px;line-height:1.55;color:#991B1B">' +
+        '<b>Jebakan utama:</b> ' + p.trap +
         '</div></div>';
       MATERI[id] += html;
       if (typeof OUTLINE !== "undefined" && Array.isArray(OUTLINE[id])) {
