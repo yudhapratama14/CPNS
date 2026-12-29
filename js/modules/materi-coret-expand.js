@@ -330,6 +330,8 @@
     function mountReadTime() {
       var lesson = document.getElementById("lesson");
       if (!lesson || lesson.hidden || lesson.querySelector(".skd-read-time")) return;
+      /* Jangan duplikasi jika header bab sudah menampilkan badge "±X menit baca" */
+      if (/menit baca/i.test((lesson.textContent || "").slice(0, 320))) return;
       var h = lesson.querySelector("h2, h3");
       if (!h) return;
       var words = (lesson.textContent || "").trim().split(/\s+/).filter(Boolean).length;

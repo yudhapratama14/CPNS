@@ -523,8 +523,6 @@
           '<button type="button" data-act="more" class="ltool-more-btn" aria-expanded="false" title="Alat baca lainnya"><span>Lainnya ▾</span></button>' +
         '</div>' +
         '<div class="ltool-grp ltool-more" hidden>' +
-          '<button type="button" data-act="tts" title="Bacakan materi dengan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Dengar</span></button>' +
-          '<button type="button" data-act="ttsspd" id="skdTtsSpd" hidden title="Ubah kecepatan suara">1×</button>' +
           '<button type="button" data-act="print" title="Cetak ringkasan bab ke PDF A4"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Cetak Bab</span></button>' +
         '</div>';
 
