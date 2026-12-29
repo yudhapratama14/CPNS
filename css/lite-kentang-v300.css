@@ -494,12 +494,19 @@ html:not([data-theme="dark"]) body #tiles.tiles {
   justify-content: center !important;
   gap: 28px !important;
   padding: 18px 28px 24px !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M-10,96 C150,22 300,20 450,66 C600,112 750,104 910,30' fill='none' stroke='%2393C5FD' stroke-opacity='.82' stroke-width='3.2' stroke-dasharray='11 11' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M-10,96 C150,22 300,20 450,66 C600,112 750,104 910,30' fill='none' stroke='%2393C5FD' stroke-opacity='.85' stroke-width='3.2' stroke-dasharray='11 11' stroke-linecap='round'%3E%3Canimate attributeName='stroke-dashoffset' from='0' to='-44' dur='2.4s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: 100% 118px;
 }
 html[data-theme="dark"] body #tiles.tiles {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M-10,96 C150,22 300,20 450,66 C600,112 750,104 910,30' fill='none' stroke='%233B82F6' stroke-opacity='.42' stroke-width='3.2' stroke-dasharray='11 11' stroke-linecap='round'%3E%3Canimate attributeName='stroke-dashoffset' from='0' to='-44' dur='2.4s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+}
+html.skd-lite body #tiles.tiles,
+html.skd-lite:not([data-theme="dark"]) body #tiles.tiles {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M-10,96 C150,22 300,20 450,66 C600,112 750,104 910,30' fill='none' stroke='%2393C5FD' stroke-opacity='.82' stroke-width='3.2' stroke-dasharray='11 11' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+html.skd-lite[data-theme="dark"] body #tiles.tiles {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M-10,96 C150,22 300,20 450,66 C600,112 750,104 910,30' fill='none' stroke='%233B82F6' stroke-opacity='.38' stroke-width='3.2' stroke-dasharray='11 11' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
@@ -859,6 +866,16 @@ html[data-theme="dark"] .skd-drill-stat {
 html[data-theme="dark"] .skd-drill-wave {
   color: #3B82F6;
   opacity: 0.32;
+}
+@keyframes skdWaveFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -40; }
+}
+html:not(.skd-lite) .skd-drill-wave path {
+  animation: skdWaveFlow 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skd-drill-wave path { animation: none !important; }
 }
 
 /* 4 Kartu Miring Bersih ala Referensi */
