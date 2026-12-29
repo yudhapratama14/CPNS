@@ -2681,3 +2681,126 @@ html[data-theme="dark"] .skd-cache-rst {
   border-color: rgba(148, 163, 184, 0.28);
   color: #E2E8F0;
 }
+
+/* ==========================================================================
+   v353: Ringkasan Audio Tutor Player (ringan, bersih, tanpa animasi berat)
+   ========================================================================== */
+.skd-aud-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(16, 44, 82, 0.14);
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.skd-aud-bar.is-playing {
+  border-color: rgba(37, 99, 235, 0.42);
+  background: #F8FBFF;
+}
+.skd-aud-play {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 0;
+  background: #102C52;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.skd-aud-bar.is-playing .skd-aud-play {
+  background: #2563EB;
+}
+.skd-aud-mid {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.skd-aud-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.skd-aud-ttl {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0F172A;
+}
+.skd-aud-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+}
+.skd-aud-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.skd-aud-seek {
+  flex: 1 1 auto;
+  min-width: 80px;
+  height: 5px;
+  accent-color: #102C52;
+  cursor: pointer;
+}
+.skd-aud-bar.is-playing .skd-aud-seek {
+  accent-color: #2563EB;
+}
+.skd-aud-tm {
+  flex: none;
+  font: 700 11px/1 ui-monospace, Menlo, Consolas, monospace;
+  color: #475569;
+  min-width: 72px;
+  text-align: right;
+}
+.skd-aud-spd {
+  flex: none;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.16);
+  background: #F8FAFC;
+  color: #102C52;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-aud-bar {
+  background: #162235;
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: none;
+}
+html[data-theme="dark"] .skd-aud-bar.is-playing {
+  border-color: rgba(96, 165, 250, 0.5);
+  background: #1B2A42;
+}
+html[data-theme="dark"] .skd-aud-play {
+  background: #3B82F6;
+}
+html[data-theme="dark"] .skd-aud-ttl {
+  color: #F1F5F9;
+}
+html[data-theme="dark"] .skd-aud-sub,
+html[data-theme="dark"] .skd-aud-tm {
+  color: #94A3B8;
+}
+html[data-theme="dark"] .skd-aud-spd {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #E2E8F0;
+}
+@media (max-width: 520px) {
+  .skd-aud-bar {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .skd-aud-sub {
+    display: none;
+  }
+}

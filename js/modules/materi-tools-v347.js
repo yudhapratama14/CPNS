@@ -182,9 +182,138 @@
     }
   });
 
+  /* ==========================================================================
+     Ringkasan Audio Tutor (Pre-generated Neural Voice MP3 per bab)
+     ========================================================================== */
+  var AUDIO_MAP = {
+    nasionalisme: {
+      src: "audio/materi/nas.mp3",
+      title: "Ringkasan Audio · Nasionalisme",
+      sub: "Inti konsep, beda tipis & jebakan BKN"
+    }
+  };
+  var PLAY_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
+  var PAUSE_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+  var SPEEDS = [1, 1.25, 1.5];
+  var audEl = null;
+  var audBab = "";
+  var audRateIdx = 0;
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return "0:00";
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function stopAudio() {
+    if (audEl) {
+      try { audEl.pause(); } catch (e) {}
+    }
+  }
+
+  function mountAudio(ls, bab) {
+    var old = ls.querySelector("#skdAudBar");
+    var cfg = AUDIO_MAP[bab];
+    if (!cfg) {
+      if (old) old.remove();
+      if (audBab && audBab !== bab) { stopAudio(); audBab = ""; }
+      return;
+    }
+    if (old && old.dataset.bab === bab) return;
+    if (old) old.remove();
+    stopAudio();
+    audBab = bab;
+
+    if (!audEl) {
+      audEl = new Audio();
+      audEl.preload = "metadata";
+    }
+    audEl.src = cfg.src + "?v=353";
+    audEl.playbackRate = SPEEDS[audRateIdx];
+
+    var bar = document.createElement("div");
+    bar.id = "skdAudBar";
+    bar.className = "skd-aud-bar";
+    bar.dataset.bab = bab;
+    bar.innerHTML =
+      '<button type="button" class="skd-aud-play" aria-label="Putar ringkasan audio">' + PLAY_ICO + "</button>" +
+      '<div class="skd-aud-mid">' +
+        '<div class="skd-aud-top">' +
+          '<span class="skd-aud-ttl">' + cfg.title + "</span>" +
+          '<span class="skd-aud-sub">' + cfg.sub + "</span>" +
+        "</div>" +
+        '<div class="skd-aud-ctrl">' +
+          '<input type="range" class="skd-aud-seek" min="0" max="100" value="0" step="0.1" aria-label="Posisi audio">' +
+          '<span class="skd-aud-tm">0:00 / --:--</span>' +
+        "</div>" +
+      "</div>" +
+      '<button type="button" class="skd-aud-spd" aria-label="Kecepatan putar">' + SPEEDS[audRateIdx] + "x</button>";
+
+    var btnPlay = bar.querySelector(".skd-aud-play");
+    var seek = bar.querySelector(".skd-aud-seek");
+    var tm = bar.querySelector(".skd-aud-tm");
+    var btnSpd = bar.querySelector(".skd-aud-spd");
+
+    function syncUI() {
+      var playing = audEl && !audEl.paused && !audEl.ended;
+      btnPlay.innerHTML = playing ? PAUSE_ICO : PLAY_ICO;
+      btnPlay.setAttribute("aria-label", playing ? "Jeda ringkasan audio" : "Putar ringkasan audio");
+      bar.classList.toggle("is-playing", !!playing);
+    }
+
+    function syncTime() {
+      if (!audEl) return;
+      var dur = audEl.duration || 0;
+      var cur = audEl.currentTime || 0;
+      if (dur > 0) {
+        seek.value = String((cur / dur) * 100);
+        tm.textContent = fmtTime(cur) + " / " + fmtTime(dur);
+      } else {
+        tm.textContent = fmtTime(cur) + " / --:--";
+      }
+    }
+
+    audEl.onloadedmetadata = syncTime;
+    audEl.ontimeupdate = syncTime;
+    audEl.onplay = syncUI;
+    audEl.onpause = syncUI;
+    audEl.onended = function () {
+      syncUI();
+      if (audEl) audEl.currentTime = 0;
+      syncTime();
+    };
+
+    btnPlay.onclick = function () {
+      if (!audEl) return;
+      if (audEl.paused) {
+        var p = audEl.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } else {
+        audEl.pause();
+      }
+    };
+
+    seek.oninput = function () {
+      if (!audEl || !audEl.duration) return;
+      audEl.currentTime = (Number(seek.value) / 100) * audEl.duration;
+      syncTime();
+    };
+
+    btnSpd.onclick = function () {
+      audRateIdx = (audRateIdx + 1) % SPEEDS.length;
+      if (audEl) audEl.playbackRate = SPEEDS[audRateIdx];
+      btnSpd.textContent = SPEEDS[audRateIdx] + "x";
+    };
+
+    var anchor = ls.querySelector(".lmeta") || ls.querySelector("h2");
+    if (anchor) anchor.insertAdjacentElement("afterend", bar);
+    else ls.insertBefore(bar, ls.firstChild);
+  }
+
   function mountHl() {
     var ls = document.getElementById("lesson");
-    if (!ls || ls.hidden) { hideHlPop(); return; }
+    if (!ls || ls.hidden) { hideHlPop(); stopAudio(); return; }
     var bab = curBabKey();
     if (!bab) return;
     if (ls.dataset.hlBab !== bab) {
@@ -192,6 +321,7 @@
       applyHighlightsForBab(bab);
     }
     syncHlChip(bab);
+    mountAudio(ls, bab);
   }
 
   function init() {
