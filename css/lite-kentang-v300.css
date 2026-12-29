@@ -4622,6 +4622,22 @@ html[data-theme="dark"] .pd-resume-pill {
     border-color: #2563EB !important;
   }
 }
+
+/* v401: Hapus kotak luar (.lc.materi) agar tidak ada double-border mepet di semua halaman materi */
+html body:not(.skd-printing-bab) #lesson .lc.materi,
+html body:not(.skd-printing-bab) #lesson .subm {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 4px 0 8px !important;
+}
+html[data-theme="dark"] body:not(.skd-printing-bab) #lesson .lc.materi,
+html[data-theme="dark"] body:not(.skd-printing-bab) #lesson .subm {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
 html[data-theme="dark"] body .sg-box,
 html[data-theme="dark"] body .sg-top,
 html[data-theme="dark"] body .sg-chips {
