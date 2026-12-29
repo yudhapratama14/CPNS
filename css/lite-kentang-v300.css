@@ -4407,6 +4407,11 @@ html body .sg-ltr::after {
   height: 1px !important;
   background: rgba(15, 23, 42, 0.09) !important;
 }
+html body .sg-ov .sg-g::before,
+html body .sg-r.sg-g::before {
+  content: none !important;
+  display: none !important;
+}
 html body .sg-r.sg-g,
 html body .sg-r.sg-g[data-g="TWK"],
 html body .sg-r.sg-g[data-g="TIU"],
