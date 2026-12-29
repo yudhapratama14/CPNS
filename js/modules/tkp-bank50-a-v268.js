@@ -26,7 +26,7 @@
       {
         q: "Di loket Mal Pelayanan Publik, server verifikasi kependudukan pusat mengalami gangguan nasional sehingga antrean memanjang dan warga mulai gelisah. Tindakan paling tepat Anda adalah...",
         o: [
-          "Menjelaskan kendala terbuka, mencatat antrean manual, dan memberi kepastian estimasi.",
+          "Menjelaskan kendala secara terbuka sambil mencatat antrean manual dan estimasi waktu.",
           "Menutup loket sementara sambil menempel pengumuman gangguan sistem agar warga bisa pulang dan kembali esok hari.",
           "Meminta warga menunggu di kursi karena gangguan bukan kesalahan unit Anda.",
           "Menerima seluruh berkas warga dengan janji selesai sore ini meskipun belum ada kepastian kapan server pusat pulih.",
@@ -68,7 +68,7 @@
           "Menerima amplop agar warga tidak tersinggung, lalu menyumbangkannya ke kotak amal.",
           "Menolak secara tegas dengan nada tinggi agar warga lain di ruang tunggu paham bahwa loket Anda bebas suap.",
           "Menyimpan amplop tersebut dan melaporkannya ke Unit Pengendali Gratifikasi pada akhir bulan bersama laporan rutin.",
-          "Menolak santun, menjelaskan layanan gratis, dan mengembalikan amplop di hadapannya.",
+          "Menolak secara santun sambil menjelaskan layanan gratis dan mengembalikan amplop.",
           "Meminta warga menukar uang itu menjadi makanan ringan bagi seluruh petugas loket."
         ],
         a: 3,
@@ -82,7 +82,7 @@
           "Menghapus komentar warga di akun resmi agar tidak memicu opini negatif publik.",
           "Membuat klarifikasi panjang di kolom komentar bahwa keterlambatan terjadi karena pemohon kurang teliti melengkapi syarat.",
           "Melaporkan unggahan warga ke bagian hukum atas dugaan pencemaran nama baik.",
-          "Memverifikasi berkas, menghubungi warga untuk solusi, dan mencatatnya di sistem pengaduan."
+          "Memverifikasi berkas untuk memberi solusi kepada warga lalu mencatatnya di sistem."
         ],
         a: 4,
         s: [3, 1, 4, 2, 5],
@@ -104,8 +104,8 @@
       {
         q: "Anda menemukan kesalahan penulisan nama pada izin operasional yang baru diterbitkan unit Anda akibat kelalaian input rekan kerja, sementara pemohon belum menyadarinya. Sikap Anda adalah...",
         o: [
-          "Membiarkan dulu sampai pemohon datang melapor agar unit tidak terlihat ceroboh.",
-          "Segera menghubungi pemohon, meminta maaf, dan menerbitkan revisi gratis secepatnya.",
+          "Menunggu pemohon datang melapor terlebih dahulu sebelum memproses perbaikan izin.",
+          "Segera menghubungi pemohon untuk meminta maaf serta menerbitkan revisi tanpa biaya.",
           "Menyuruh rekan yang salah input menghubungi pemohon secara pribadi tanpa perlu dicatat dalam log perbaikan layanan.",
           "Meminta pemohon mengajukan permohonan ulang dari awal secara daring agar jejak revisi tercatat rapi di aplikasi.",
           "Mencoret nama yang salah dengan pulpen lalu membubuhkan paraf dan stempel basah."
@@ -198,7 +198,7 @@
           "Meminta warga tersebut kembali besok bersama pendamping yang paham bahasa isyarat.",
           "Berbicara lebih keras dan lambat tepat di depan wajah pemohon agar ia dapat membaca gerak bibir Anda.",
           "Meminta satpam mencari pengunjung lain di ruang tunggu yang kebetulan bisa berbahasa isyarat untuk membantu.",
-          "Berkomunikasi ramah melalui tulisan jelas, layar teks, dan bahasa tubuh sopan.",
+          "Berkomunikasi secara ramah menggunakan media tulisan jelas atau layar teks.",
           "Memproses dokumennya berdasarkan perkiraan berkas tanpa mengonfirmasi kebutuhannya dulu."
         ],
         a: 3,
@@ -221,7 +221,7 @@
       {
         q: "Dalam standar pelayanan ditetapkan waktu penyelesaian dokumen 3 hari kerja, namun karena lonjakan permohonan musiman, antrean verifikasi diperkirakan baru selesai pada hari ke-5. Tindakan Anda...",
         o: [
-          "Mengusulkan tambahan verifikator, memberi estimasi realistis, dan menyediakan akses pemantauan status berkas.",
+          "Mengusulkan tambahan verifikator sambil memberi estimasi realistis dan pelacakan status.",
           "Tetap menulis janji selesai 3 hari di tanda terima sesuai SOP standar.",
           "Menyuruh pemohon menelepon kantor setiap pagi mulai hari ketiga untuk menanyakan apakah dokumennya sudah jadi.",
           "Memperlambat penerimaan berkas baru dengan membatasi kuota harian secara sepihak tanpa persetujuan pimpinan.",
@@ -235,7 +235,7 @@
         q: "Seorang warga penerima bantuan sosial mengadu bahwa namanya tiba-tiba terhapus dari daftar penerima, padahal kondisi ekonominya masih rentan. Sebagai petugas layanan sosial, Anda...",
         o: [
           "Menjelaskan penghapusan adalah wewenang pusat sehingga daerah tidak bisa berbuat apa-apa.",
-          "Mengecek data DTKS, menjelaskan penyebabnya, dan memandu pengajuan verifikasi ulang.",
+          "Mengecek data DTKS untuk menjelaskan penyebabnya lalu memandu pengajuan verifikasi.",
           "Berjanji memasukkan kembali namanya bulan depan agar warga merasa tenang dan tidak membuat keributan di kantor.",
           "Menyarankan warga menemui ketua RT saja karena seluruh usulan bantuan sosial sepenuhnya ditentukan di tingkat lingkungan.",
           "Memberikan uang pribadi sekadarnya sambil memintanya tidak lagi mengadu ke dinas."
@@ -326,9 +326,9 @@
         q: "Seorang warga menuntut kompensasi sesuai maklumat layanan karena dokumennya terlambat terbit dua hari akibat kesalahan distribusi berkas internal. Sikap paling akuntabel adalah...",
         o: [
           "Meminta maaf saja sambil menjelaskan bahwa keterlambatan dua hari masih wajar mengingat tingginya volume berkas.",
-          "Menyalahkan bagian ekspedisi internal di hadapan warga agar loket tidak disalahkan.",
+          "Menjelaskan bahwa kendala terjadi pada distribusi internal di luar kewenangan loket.",
           "Menolak pemberian kompensasi dengan alasan aturan kompensasi hanya berlaku untuk keterlambatan di atas tujuh hari.",
-          "Mengakui keterlambatan, menuntaskan dokumen, dan memproses kompensasi sesuai maklumat.",
+          "Mengakui keterlambatan sambil menuntaskan dokumen dan memproses kompensasi maklumat.",
           "Memberikan uang pribadi sekadarnya agar warga tidak melapor ke Ombudsman."
         ],
         a: 3,
@@ -351,9 +351,9 @@
       {
         q: "Seorang pemohon mengeluhkan hasil verifikasi lapangan tim Anda tidak sesuai fakta karena menurutnya petugas hanya memotret dari luar pagar. Tindakan paling profesional adalah...",
         o: [
-          "Menerima keberatan terbuka, memeriksa bukti tim, dan menjadwalkan verifikasi ulang bersama pemohon.",
+          "Menerima keberatan secara terbuka lalu mengaudit bukti dan menjadwalkan verifikasi ulang.",
           "Mempertahankan laporan tim karena petugas lapangan sudah disumpah bekerja secara objektif.",
-          "Langsung menyalahkan petugas lapangan lalu meloloskan berkas tanpa pengecekan ulang.",
+          "Langsung membatalkan hasil pemeriksaan petugas lalu meloloskan berkas tanpa cek ulang.",
           "Meminta pemohon mengirimkan foto kondisi lokasi sendiri melalui pesan instan sebagai dasar revisi.",
           "Mengarahkan pemohon menggugat ke PTUN jika tidak puas dengan hasil verifikasi."
         ],
@@ -416,7 +416,7 @@
       {
         q: "Di loket pertanahan, seorang warga mengeluh bingung karena persyaratan pendaftaran tanah yang tertulis di situs web berbeda dengan informasi petugas loket. Tindakan Anda adalah...",
         o: [
-          "Meminta maaf, menjelaskan syarat sesuai regulasi resmi, dan melaporkan pembaruan web.",
+          "Menjelaskan syarat sesuai regulasi terbaru sambil melaporkan pembaruan situs web.",
           "Menyatakan bahwa informasi di situs web sudah lama sehingga warga wajib mengikuti ketentuan terbaru di loket saja.",
           "Memproses berkas memakai syarat lama di web agar warga tidak kecewa.",
           "Menyuruh warga mengadu ke bagian humas karena pembaruan situs web bukan tugas petugas loket pelayanan.",
@@ -458,7 +458,7 @@
           "Menegur petugas parkir setelah jam pelayanan selesai agar kejadian serupa tidak terulang pada hari berikutnya.",
           "Menawarkan menggendong kursi roda melewati tangga agar tidak repot memindahkan motor.",
           "Melayani warga tersebut di luar gedung dekat area parkir saja supaya ia tidak perlu menaiki jalur landai.",
-          "Segera membebaskan jalur landai, memastikan akses aman, dan mengusulkan penertiban parkir pegawai.",
+          "Segera membebaskan jalur landai agar akses aman lalu mengusulkan penertiban parkir.",
           "Mengirim pesan di grup kantor lalu menunggu pemilik motor memindahkan sendiri."
         ],
         a: 3,
@@ -484,11 +484,11 @@
       {
         q: "Dua instansi mitra saling menyalahkan di tengah rapat koordinasi lintas sektor terkait keterlambatan penyaluran bantuan logistik bencana. Sebagai fasilitator rapat, Anda...",
         o: [
-          "Menengahi netral, fokus pada data hambatan lapangan, dan menyepakati pembagian tugas.",
+          "Menengahi secara netral berbasis data hambatan lapangan lalu menyepakati pembagian tugas.",
           "Menutup rapat lebih awal agar ketegangan mereda, lalu menjadwalkan ulang pertemuan koordinasi pada minggu depan.",
           "Meminta kedua pihak menyampaikan kronologi lengkap guna menentukan siapa paling bersalah.",
           "Mengambil alih seluruh pekerjaan kedua instansi tersebut oleh unit Anda agar bantuan logistik segera tersalurkan.",
-          "Membiarkan perdebatan berjalan sampai kedua pihak lelah dan sepakat sendiri."
+          "Memberi ruang diskusi terbuka tanpa intervensi hingga kedua pihak mencapai kesepakatan sendiri."
         ],
         a: 0,
         s: [5, 3, 2, 4, 1],
@@ -591,8 +591,8 @@
           "Mewajibkan seluruh anggota membalas pesan maksimal sepuluh menit kapan pun.",
           "Memindahkan seluruh komunikasi ke panggilan telepon mendadak setiap kali muncul pertanyaan kecil di tim.",
           "Mengurangi interaksi dengan anggota tim di zona waktu berbeda dan membagi pekerjaan secara terpisah total.",
-          "Menyepakati jam koordinasi inti, papan kerja daring, dan etika komunikasi tertulis.",
-          "Membiarkan pola komunikasi apa adanya karena setiap anggota sudah dewasa."
+          "Menyepakati jam koordinasi inti bersama papan kerja daring dan etika komunikasi.",
+          "Mempertahankan pola komunikasi berjalan karena setiap anggota dianggap sudah profesional."
         ],
         a: 3,
         s: [2, 3, 4, 5, 1],
@@ -670,7 +670,7 @@
           "Menerima audiensi sekadar formalitas tanpa menindaklanjuti masukan agar citra instansi terlihat demokratis.",
           "Meminta LSM menandatangani janji tidak memublikasikan kritik sebelum audiensi berlangsung.",
           "Mengarahkan mereka mengirim surat tertulis saja agar tidak terjadi perdebatan langsung di ruang kantor.",
-          "Menerima audiensi terbuka, mencatat bukti temuan, dan mengoordinasikan tindak lanjut teknis."
+          "Menerima audiensi secara terbuka untuk mencatat bukti temuan serta menindaklanjutinya."
         ],
         a: 4,
         s: [1, 3, 2, 4, 5],
@@ -679,8 +679,8 @@
       {
         q: "Nota Kesepahaman (MoU) antara instansi Anda dan perbankan untuk pendampingan UMKM sudah ditandatangani enam bulan lalu, namun belum ada kegiatan nyata. Tindakan Anda...",
         o: [
-          "Menginisiasi rapat operasional menyusun rencana aksi terukur, PIC jelas, dan jadwal evaluasi.",
-          "Membiarkannya karena penandatanganan MoU sudah memenuhi indikator kinerja kerja sama.",
+          "Menginisiasi rapat operasional untuk menyusun rencana aksi terukur beserta PIC dan jadwal.",
+          "Menganggap kerja sama sudah terpenuhi secara administratif karena dokumen MoU telah ditandatangani.",
           "Mengusulkan pembatalan MoU karena mitra dianggap tidak serius menjalankan komitmen tertulis bersama.",
           "Menjalankan pelatihan sendiri tanpa perbankan lalu tetap mencantumkan logo mereka.",
           "Menunggu pihak perbankan menghubungi terlebih dahulu karena mereka yang lebih membutuhkan nasabah UMKM."
@@ -694,9 +694,9 @@
         o: [
           "Langsung menuliskannya sebagai catatan kesalahan rekan tersebut di laporan final tanpa konfirmasi terlebih dahulu.",
           "Mengonfirmasi temuan secara objektif dengan bukti data agar koreksi disepakati bersama.",
-          "Mengabaikan ketidaksesuaian kecil demi menjaga perasaan dan hubungan instansi mitra.",
+          "Menerima ketidaksesuaian kecil tersebut demi menjaga harmoni kerja sama lintas instansi.",
           "Meminta ketua tim menegur rekan tersebut di depan seluruh anggota rapat.",
-          "Memperbaiki bagian rekan tersebut secara diam-diam tanpa memberitahunya agar tidak menimbulkan perdebatan."
+          "Memperbaiki bagian rekan tersebut secara langsung tanpa konfirmasi agar tidak memicu perdebatan."
         ],
         a: 1,
         s: [3, 5, 1, 2, 4],
@@ -865,7 +865,7 @@
           "Mempercepat persetujuan dengan memangkas telaah hukum agar tidak dianggap lamban.",
           "Menyerahkan keputusan operasional kepada BUMN selama tanggung jawab hukum di mereka.",
           "Mengusulkan kerja sama dilakukan secara terpisah agar masing-masing pihak bisa bekerja dengan ritmenya sendiri.",
-          "Menjelaskan alur regulasi awal, menyepakati jadwal paralel realistis, dan menunjuk penghubung."
+          "Menjelaskan alur regulasi sejak awal sambil menyepakati jadwal paralel dan narahubung."
         ],
         a: 4,
         s: [3, 1, 2, 4, 5],

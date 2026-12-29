@@ -167,11 +167,11 @@ window.SKD_DRILL_EXTRA = [
     g: "TKP · Pelayanan Publik",
     q: "Antrean loket administrasi membeludak karena sistem verifikasi pusat melambat selama 30 menit, sehingga beberapa warga mulai memprotes dengan nada tinggi. Langkah pertama yang paling tepat Anda lakukan adalah...",
     o: [
-      "Menutup loket sementara sampai jaringan kembali normal agar petugas tidak terus dimarahi warga",
-      "Menjelaskan kendala sistem secara tenang, memberi estimasi waktu, dan menata antrean prioritas",
-      "Meminta petugas keamanan menegur warga yang bersuara keras agar situasi ruang tunggu tenang",
-      "Tetap diam di balik kaca loket sambil fokus me-refresh layar komputer tanpa menanggapi protes",
-      "Menyarankan seluruh warga yang mengantre untuk pulang dan mendaftar ulang di minggu depan"
+      "Menutup loket sementara sampai sistem pusat pulih agar antrean tidak semakin menumpuk",
+      "Menjelaskan kendala sistem dengan tenang sambil menata antrean prioritas warga rentan",
+      "Meminta petugas keamanan menertibkan ruang tunggu agar antrean berjalan lebih kondusif",
+      "Tetap fokus memantau layar sistem di loket sambil menunggu arahan resmi dari koordinator",
+      "Menyarankan warga yang antreannya panjang untuk menjadwalkan ulang kunjungan esok hari"
     ],
     a: 1,
     e: "Skor 5: Komunikasi transparan, empatik, menenangkan warga dengan informasi jelas + mitigasi antrean prioritas (lansia/ibu hamil/disabilitas). Diam pasif atau menyuruh pulang tanpa solusi bernilai rendah."
@@ -206,11 +206,11 @@ window.SKD_DRILL_EXTRA = [
     g: "TKP · Jejaring Kerja",
     q: "Anda ditunjuk memimpin rapat koordinasi lintas bidang, namun dua kepala seksi bersikeras mempertahankan ego program masing-masing sehingga diskusi mulai memanas. Langkah moderasi terbaik Anda adalah...",
     o: [
-      "Menutup rapat lebih cepat dan menyerahkan seluruh keputusan akhir kepada pimpinan tertinggi",
-      "Menengahi dengan merujuk tujuan bersama, memetakan titik temu, dan menyepakati pembagian peran",
-      "Memihak salah satu bidang yang anggarannya lebih besar agar rapat segera menghasilkan keputusan",
-      "Membiarkan keduanya berdebat sampai selesai supaya tidak terkesan membatasi kebebasan pendapat",
-      "Menyusun notulen rapat versi sendiri tanpa melibatkan kedua kepala seksi tersebut lagi"
+      "Menutup rapat lebih cepat dan menyerahkan keputusan akhir kepada pimpinan tertinggi",
+      "Menengahi diskusi dengan merujuk tujuan bersama lalu menyepakati pembagian peran",
+      "Mendukung usulan bidang yang memiliki porsi anggaran lebih besar agar rapat cepat tuntas",
+      "Memberi ruang kedua pihak berargumen lebih lama sampai salah satu bersedia mengalah",
+      "Menyusun usulan kompromi secara mandiri lalu mengirimkannya lewat surat edaran kantor"
     ],
     a: 1,
     e: "Skor 5: Membangun kolaborasi lintas unit secara objektif, mengembalikan fokus ke target organisasi bersama, dan menghasilkan pembagian peran konkret."
@@ -245,11 +245,11 @@ window.SKD_DRILL_EXTRA = [
     g: "TKP · Sosial Budaya",
     q: "Di ruang kerja Anda yang multikultural, seorang rekan sering melontarkan candaan yang menyinggung logat daerah rekan lain sehingga suasana ruangan menjadi canggung. Sikap Anda adalah...",
     o: [
-      "Ikut tertawa sekadarnya agar tidak dianggap kaku dan suasana ruangan tetap terasa santai",
+      "Ikut tersenyum sekadarnya agar suasana ruangan tetap santai dan tidak menimbulkan ketegangan",
       "Mengingatkan rekan tersebut secara personal dan santun agar candaan tetap saling hormat",
-      "Menegurnya dengan nada tinggi di depan semua pegawai agar langsung jera dan malu",
-      "Memilih diam saja selama candaan tersebut tidak ditujukan langsung kepada daerah asal Anda",
-      "Menghindari interaksi dengan kedua rekan tersebut agar tidak ikut terseret masalah pribadi"
+      "Menyampaikan teguran terbuka di ruang kerja agar semua pegawai memahami batas etika",
+      "Tetap fokus menyelesaikan tugas sendiri karena menganggap hal itu urusan antarpersonal",
+      "Membatasi percakapan hanya pada urusan pekerjaan agar hubungan dengan keduanya tetap netral"
     ],
     a: 1,
     e: "Skor 5: Menjaga keharmonisan sosial budaya secara asertif dan bermartabat (mengingatkan secara personal dan santun agar empati terjaga tanpa mempermalukan di depan umum)."
@@ -258,11 +258,11 @@ window.SKD_DRILL_EXTRA = [
     g: "TKP · Sosial Budaya",
     q: "Saat melakukan sosialisasi program sanitasi di desa adat, warga ragu menerima materi karena penyampaian tim terlalu teknis dan kurang menghargai tata krama lokal. Langkah adaptif Anda adalah...",
     o: [
-      "Tetap memakai materi standar kantor agar tidak menyimpang dari teks panduan pusat sedikit pun",
-      "Berdialog dengan tokoh adat lokal, menyederhanakan bahasa, dan menyesuaikan pendekatan",
-      "Menghentikan sosialisasi lalu melaporkan ke dinas bahwa warga desa menolak program pemerintah",
-      "Meminta kepala desa memaksa warga menandatangani daftar hadir agar target kegiatan tercapai",
-      "Membagikan brosur teknis saja kepada warga lalu segera kembali ke kantor kabupaten"
+      "Tetap memakai materi standar kantor agar penyampaian sesuai teks panduan pusat",
+      "Berdialog dengan tokoh adat setempat untuk menyederhanakan pendekatan materi",
+      "Menunda kegiatan sosialisasi dan melaporkan kendala lapangan kepada pimpinan dinas",
+      "Meminta perangkat desa membantu mengarahkan warga agar target kehadiran terpenuhi",
+      "Membagikan selebaran ringkas kepada warga agar mereka dapat membacanya secara mandiri"
     ],
     a: 1,
     e: "Skor 5: Peka budaya, melibatkan tokoh lokal, dan menyesuaikan gaya komunikasi agar substansi program diterima masyarakat dengan baik."
@@ -297,11 +297,11 @@ window.SKD_DRILL_EXTRA = [
     g: "TKP · TIK",
     q: "Aplikasi presensi dan kinerja baru kantor mengalami kendala ringan saat hari pertama dipakai, sehingga banyak rekan mulai mengeluh dan ingin kembali ke absen kertas. Sikap Anda adalah...",
     o: [
-      "Ikut mengusulkan kembali ke absen kertas sampai aplikasi benar-benar sempurna tanpa celah",
-      "Mencatat detail kendala teknis, melaporkannya ke tim pengembang, dan bantu rekan memakai fitur",
-      "Tetap memakai aplikasi baru untuk diri sendiri tanpa memedulikan keluhan rekan kerja lainnya",
-      "Menulis keluhan panjang di media sosial pribadi agar pengembang aplikasi segera memperbaikinya",
-      "Membiarkan sistem tidak dipakai selama seminggu sampai ada pengumuman resmi dari pimpinan"
+      "Mengusulkan penggunaan absen kertas sementara sampai seluruh fitur aplikasi stabil",
+      "Melaporkan detail kendala ke tim teknis sambil mendampingi rekan memakai aplikasi",
+      "Tetap menjalankan presensi di aplikasi baru secara mandiri sesuai ketentuan kantor",
+      "Menyampaikan masukan tertulis di forum evaluasi bulanan agar sistem segera dibenahi",
+      "Menunggu surat edaran resmi dari pimpinan sebelum mengajak rekan beralih ke aplikasi"
     ],
     a: 1,
     e: "Skor 5: Adaptif terhadap transformasi digital, konstruktif memberi umpan balik bug ke tim teknis, sekaligus membantu rekan beradaptasi."
@@ -323,11 +323,11 @@ window.SKD_DRILL_EXTRA = [
     g: "TKP · Profesionalisme",
     q: "Menjelang tenggat pengumpulan laporan kinerja, Anda menyadari ada kekeliruan input angka pada tabel yang sudah Anda kirim ke atasan satu jam sebelumnya. Langkah profesional Anda adalah...",
     o: [
-      "Membiarkannya dulu dengan harapan atasan tidak memeriksa bagian tabel tersebut secara rinci",
-      "Segera hubungi atasan, akui kekeliruan dengan jujur, dan langsung kirim versi revisinya",
-      "Menyalahkan rekan pengolah data awal yang memberi angka mentah kurang rapi kepada Anda",
-      "Menunggu atasan menegur terlebih dahulu baru kemudian menyiapkan perbaikan laporan tersebut",
-      "Mengirim file baru diam-diam ke alamat surel lama tanpa memberi keterangan adanya perubahan"
+      "Menyimpan catatan perbaikan secara pribadi untuk disampaikan bila atasan menanyakan rincian",
+      "Segera menghubungi atasan untuk mengakui kekeliruan sekaligus mengirim versi revisinya",
+      "Meminta rekan pengolah data awal mengecek ulang angka mentah sebelum melapor ke atasan",
+      "Menunggu umpan balik dari pemeriksaan atasan terlebih dahulu lalu mengajukan revisi resmi",
+      "Mengirim ulang berkas yang sudah diperbarui ke surel atasan tanpa menyoroti bagian keliru"
     ],
     a: 1,
     e: "Skor 5: Akuntabel, jujur mengakui kesalahan lebih awal, dan proaktif langsung membawa solusi perbaikan sebelum berdampak lebih luas."
@@ -362,11 +362,11 @@ window.SKD_DRILL_EXTRA = [
     g: "TKP · Anti Radikalisme",
     q: "Dalam sebuah forum diskusi daring lingkungan tempat tinggal, seseorang menyebarkan narasi bahwa dasar negara Pancasila bertentangan dengan nilai agama dan mengajak warga menolak upacara bendera. Sikap Anda adalah...",
     o: [
-      "Membalas dengan umpatan keras agar penyebar narasi tersebut segera keluar dari forum warga",
-      "Meluruskan secara tenang berbasis fakta kebangsaan bahwa Pancasila selaras dengan nilai agama",
-      "Membiarkan pesan tersebut berlalu karena merasa bukan merupakan tanggung jawab pekerjaan kantor",
-      "Menyebarkan ulang pesan tersebut ke grup lain sambil bertanya apakah pernyataan itu benar",
-      "Menghapus akun media sosial pribadi agar tidak pernah lagi membaca diskusi yang sensitif"
+      "Membalas argumen tersebut dengan nada tegas agar penulisnya menghentikan ajakan di forum",
+      "Meluruskan secara tenang berbasis fakta kebangsaan bahwa Pancasila selaras nilai agama",
+      "Tidak menanggapi pesan tersebut karena menganggap diskusi warga di luar lingkup kantor",
+      "Meneruskan pesan tersebut ke grup rekan kerja untuk meminta pendapat mengenai kebenarannya",
+      "Keluar dari forum diskusi warga sementara waktu agar tidak terlibat dalam perdebatan sensitif"
     ],
     a: 1,
     e: "Skor 5: Aktif melakukan kontra-narasi yang santun, edukatif, dan konstitusional untuk menjaga ideologi Pancasila tanpa memancing konflik emosional."

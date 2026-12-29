@@ -22,11 +22,11 @@
       {
         q: "Menjelang Pilkada, akun media sosial pribadi Anda ditandai rekan lama pada unggahan kampanye pasangan calon tertentu dengan kalimat dukungan yang mencantumkan jabatan ASN Anda. Sikap paling profesional adalah...",
         o: [
-          "Menghapus tanda tag, menegur rekan secara pribadi, dan melaporkan insiden ke atasan.",
+          "Menghapus tanda tag segera lalu melaporkan insiden tersebut secara resmi kepada atasan.",
           "Menghapus tanda tag segera lalu mengunci pengaturan privasi akun agar tidak terulang di masa mendatang.",
-          "Membiarkan unggahan tersebut karena Anda tidak ikut mengomentari atau menyukai postingan kampanye itu.",
+          "Tidak mengambil tindakan atas unggahan tersebut karena Anda tidak ikut mengomentari atau menyukai postingan itu.",
           "Membalas di kolom komentar dengan pernyataan panjang bahwa akun Anda hanya dipakai untuk kepentingan pribadi.",
-          "Menghapus seluruh akun media sosial Anda secara permanen agar tidak pernah terseret isu politik."
+          "Menonaktifkan seluruh akun pribadi secara permanen agar tidak pernah terseret isu politik."
         ],
         a: 0,
         s: [5, 4, 2, 3, 1],
@@ -87,7 +87,7 @@
       {
         q: "Pimpinan menuntut laporan evaluasi program selesai hari ini juga, tetapi data dari dua kecamatan masih mengandung anomali angka yang belum terverifikasi. Langkah profesional Anda adalah...",
         o: [
-          "Melaporkan temuan anomali ke pimpinan, menyerahkan data terverifikasi, dan mengajukan jadwal susulan revisi.",
+          "Menyerahkan data terverifikasi kepada pimpinan disertai laporan anomali dan jadwal susulan revisinya.",
           "Tetap memasukkan angka sementara dari dua kecamatan tersebut dengan catatan kaki kecil agar laporan selesai tepat waktu.",
           "Menunda pengiriman seluruh laporan tanpa memberi kabar kepada pimpinan sampai seluruh data benar-benar bersih.",
           "Mengoreksi sendiri angka yang janggal berdasarkan tren bulan lalu agar laporan terlihat rapi dan konsisten.",
@@ -101,7 +101,7 @@
         q: "Rekan satu ruangan sering pulang dua jam lebih awal tanpa izin dan meminta Anda menutupi ketidakhadirannya bila atasan menanyakan keberadaannya. Sikap Anda sesuai PP 94/2021 adalah...",
         o: [
           "Mengingatkan rekan tersebut secara kekeluargaan berkali-kali agar sadar sendiri tanpa pernah melaporkannya ke atasan.",
-          "Menolak menutupi pelanggaran disiplin, menasihati rekan, dan melapor berjenjang bila terus berulang.",
+          "Menolak menutupi ketidakhadiran serta mengingatkan rekan sebelum melapor berjenjang bila terus berulang.",
           "Mengatakan kepada atasan bahwa Anda tidak tahu keberadaannya agar terhindar dari konflik antarteman.",
           "Membantu menyelesaikan sebagian tugasnya agar pelayanan unit tidak terganggu akibat ketidakhadirannya.",
           "Mengambil foto mejanya yang kosong lalu menyebarkannya ke grup pegawai agar menimbulkan efek jera."
@@ -152,7 +152,7 @@
       {
         q: "Inspektorat sedang mengaudit unit Anda dan meminta dokumen pengadaan tahun lalu yang ternyata terselip akibat perpindahan arsip. Reaksi paling akuntabel adalah...",
         o: [
-          "Mengakui kendala pencarian secara jujur, mencatat berita acara sementara, dan melacak arsip bersama tim.",
+          "Menyampaikan kendala pencarian secara jujur dalam berita acara sementara sambil melacak arsip bersama tim.",
           "Meminta tim arsip membuat ulang salinan dokumen dari file komputer agar auditor segera menerima berkas lengkap.",
           "Menyerahkan dokumen lain yang mirip terlebih dahulu sambil mencari berkas asli agar tidak mendapat catatan temuan.",
           "Menjelaskan secara panjang bahwa kehilangan berkas adalah kesalahan petugas arsip lama sebelum Anda bergabung.",
@@ -166,7 +166,7 @@
         q: "Atasan memberikan tugas baru yang membutuhkan keterampilan analisis data tingkat lanjut yang belum Anda kuasai, sementara tenggat waktunya dua pekan. Langkah terbaik Anda adalah...",
         o: [
           "Menolak penugasan tersebut secara halus dan mengusulkan rekan lain yang latar pendidikannya lebih sesuai.",
-          "Belajar cepat metode analisis, berkonsultasi ahli internal, dan melapor progres berkala.",
+          "Mempelajari metode analisis secara mandiri bersama ahli internal sambil melaporkan progres berkala.",
           "Mengerjakan menggunakan rumus sederhana yang Anda kuasai saja asalkan tabel laporan tetap tersaji rapi.",
           "Meminta perpanjangan tenggat satu bulan di awal agar Anda bisa mengikuti kursus berbayar terlebih dahulu.",
           "Menyerahkan seluruh pengolahan data mentah kepada staf magang yang lebih paham perangkat lunak statistik."
@@ -208,7 +208,7 @@
           "Menarik kembali seluruh usulan inovasi tersebut agar rapat tidak berlarut dalam perdebatan terbuka.",
           "Mencatat keberatannya lalu menyampaikan pembelaan tertulis kepada pimpinan setelah rapat berakhir.",
           "Menanyakan balik apa kontribusi unitnya selama ini sebelum menilai kelemahan rancangan Anda.",
-          "Menerima masukan dengan tenang, meminta data beban kerjanya, dan menyempurnakan rancangan bersama."
+          "Menerima masukan dengan tenang lalu menyempurnakan rancangan berbasis data beban kerjanya."
         ],
         a: 4,
         s: [2, 3, 4, 1, 5],
@@ -217,11 +217,11 @@
       {
         q: "Anda mendelegasikan penyusunan laporan bulanan kepada staf baru, lalu saat presentasi pimpinan ditemukan kesalahan tabel yang cukup fatal. Sikap akuntabel Anda adalah...",
         o: [
-          "Mengakui kelalaian supervisi, meminta maaf, dan segera mengirim revisi terverifikasi.",
+          "Mengakui kelalaian supervisi secara terbuka lalu segera mengirimkan revisi laporan terverifikasi.",
           "Menjelaskan di hadapan pimpinan bahwa tabel tersebut disusun staf baru yang masih dalam tahap penyesuaian.",
           "Meminta staf baru tersebut langsung menjelaskan kesalahannya di depan forum agar ia belajar bertanggung jawab.",
           "Mengakui kekurangan laporan namun mengusulkan penundaan evaluasi hingga staf baru mendapat pelatihan khusus.",
-          "Menyalahkan aplikasi pengolah data yang sempat bermasalah saat proses penggabungan berkas terakhir."
+          "Menjelaskan bahwa aplikasi pengolah data sempat bermasalah saat proses penggabungan berkas terakhir."
         ],
         a: 0,
         s: [5, 2, 3, 4, 1],
@@ -269,11 +269,11 @@
       {
         q: "Di tengah padatnya target triwulan, Anda menemukan ketidaksesuaian kecil antara nota belanja ATK dan daftar barang yang diterima gudang sebesar Rp150.000. Tindakan Anda adalah...",
         o: [
-          "Mengabaikan selisih kecil tersebut karena waktu Anda lebih dibutuhkan untuk mengejar target program utama.",
+          "Menunda penelusuran selisih kecil tersebut agar waktu Anda terfokus mengejar target program utama.",
           "Menutup selisih tersebut menggunakan uang pribadi Anda agar proses pelaporan keuangan segera tuntas.",
           "Mencatat selisihnya di buku catatan pribadi untuk digabungkan saat pemeriksaan akhir tahun nanti.",
           "Menegur penyedia secara lisan dan memintanya mengganti selisih barang pada pemesanan bulan depan.",
-          "Menahan pengesahan penerimaan, memverifikasi ulang bersama penyedia, dan meminta koreksi nota resmi."
+          "Menahan pengesahan penerimaan untuk verifikasi ulang bersama penyedia serta koreksi nota resmi."
         ],
         a: 4,
         s: [1, 2, 3, 4, 5],
@@ -282,7 +282,7 @@
       {
         q: "Anda diundang menjadi narasumber seminar berbayar oleh universitas swasta pada jam kerja dinas dengan topik yang berkaitan langsung dengan tugas jabatan Anda. Langkah tepat adalah...",
         o: [
-          "Meminta izin tertulis atasan, memastikan tugas utama aman, dan mengikuti aturan honorarium ASN.",
+          "Meminta izin tertulis atasan dengan memastikan tugas utama aman sesuai ketentuan honorarium ASN.",
           "Mengambil cuti tahunan satu hari penuh agar Anda bebas menerima honorarium tanpa terikat aturan dinas.",
           "Datang memenuhi undangan secara gratis tanpa surat tugas supaya tidak melanggar ketentuan gratifikasi.",
           "Mengirimkan materi presentasi saja kepada panitia dan meminta rekan lain hadir mewakili Anda.",
@@ -296,7 +296,7 @@
         q: "Menjelang rotasi jabatan, Anda diminta menyerahkan seluruh pekerjaan kepada pengganti yang baru akan bergabung pekan depan. Agar transisi berjalan profesional, Anda...",
         o: [
           "Menyimpan seluruh file kerja di folder bersama lalu menyerahkan tautannya pada hari terakhir kerja.",
-          "Menyusun panduan serah terima status berkas, tenggat kritis, dan kontak penting sebelum pindah.",
+          "Menyusun dokumen serah terima berisi status berkas beserta tenggat kritis dan kontak pentingnya.",
           "Menyelesaikan hanya berkas yang mudah dan menyerahkan berkas bermasalah agar ditangani pejabat baru.",
           "Mengajak pengganti makan siang santai untuk menceritakan dinamika internal kantor secara informal.",
           "Menunggu pengganti menghubungi Anda terlebih dahulu bila ia mengalami kesulitan memahami pekerjaan lama."
@@ -322,8 +322,8 @@
         q: "Rekan satu tim menyalin sebagian besar naskah kajian milik instansi lain tanpa mencantumkan sumber untuk mengejar tenggat laporan kebijakan. Sikap Anda sebagai ketua tim adalah...",
         o: [
           "Tetap mengirimkan naskah tersebut dahulu lalu memperbaiki daftar pustakanya bila diminta oleh pimpinan.",
-          "Menghapus bagian yang disalin secara diam-diam tanpa memberi tahu rekan agar ia tidak tersinggung.",
-          "Membiarkan bagian tersebut karena dokumen kajian hanya digunakan untuk konsumsi internal pimpinan saja.",
+          "Menghapus sendiri bagian yang disalin tanpa memberi tahu rekan agar hubungan tim tetap terjaga.",
+          "Mempertahankan bagian tersebut karena dokumen kajian hanya digunakan untuk konsumsi internal pimpinan.",
           "Meminta revisi sitasi dan parafrasa berbasis data lokal, serta memberi pembinaan etika penulisan.",
           "Melaporkan tindakan plagiarisme rekan tersebut ke bagian kepegawaian sebelum mendiskusikannya di tim."
         ],
@@ -361,7 +361,7 @@
         q: "Anda diberi mandat menjadi pembina apel pagi, tetapi semalam Anda lembur menyelesaikan laporan nasional sehingga bangun sedikit terlambat. Keputusan terbaik Anda adalah...",
         o: [
           "Meminta rekan menggantikan tanpa melapor ke pimpinan agar apel tetap berjalan seperti biasa.",
-          "Mengabari pimpinan segera, koordinasi pelimpahan sementara, dan hadir secepatnya.",
+          "Segera mengabari pimpinan untuk pelimpahan sementara lalu menyusul hadir ke kantor secepatnya.",
           "Mengajukan izin sakit mendadak agar tidak tercatat terlambat pada daftar hadir apel pagi.",
           "Datang langsung setelah apel selesai lalu menjelaskan alasan lembur kepada seluruh staf di ruangan.",
           "Meminta jadwal apel diundur 20 menit agar Anda tetap bisa memimpin sesuai jadwal semula."
@@ -387,10 +387,10 @@
         q: "Anda menemukan akun media sosial pegawai di unit Anda kerap mengunggah keluhan bernada menghina masyarakat pemohon layanan di jam kerja. Tindakan Anda sebagai rekan sejawat adalah...",
         o: [
           "Mengambil tangkapan layar unggahannya lalu membagikannya ke grup kantor agar ia merasa malu.",
-          "Mengabaikan unggahan tersebut karena akun media sosial adalah ranah kebebasan berekspresi pribadi.",
+          "Tidak menanggapi unggahan tersebut karena akun pribadi dianggap ranah kebebasan berekspresi.",
           "Memberi komentar teguran keras secara terbuka di unggahan tersebut agar masyarakat tahu itu sikap pribadi.",
           "Mengingatkannya secara pribadi tentang kode etik ASN dan melapor ke atasan bila tetap berlanjut.",
-          "Memblokir akun media sosial rekan tersebut agar Anda tidak ikut terseret bila unggahannya viral."
+          "Memutus pertemanan daring dengan rekan tersebut agar Anda tidak ikut terseret bila unggahannya viral."
         ],
         a: 3,
         s: [1, 2, 4, 5, 3],
@@ -415,11 +415,11 @@
       {
         q: "Dalam grup WhatsApp resmi bidang, seorang pegawai meneruskan video berdurasi pendek yang mengajak menolak upacara bendera karena dianggap bertentangan dengan tafsir keyakinan tertentu. Langkah paling tepat adalah...",
         o: [
-          "Mengingatkan sopan bahwa grup khusus dinas, meluruskan nilai kebangsaan, dan melapor ke atasan.",
+          "Mengingatkan sopan fungsi grup dinas sambil meluruskan nilai kebangsaan lalu melapor ke atasan.",
           "Mengeluarkan pegawai tersebut dari grup secara langsung tanpa pemberitahuan agar pesan tidak dibaca anggota lain.",
           "Membalas dengan perdebatan teologis panjang di dalam grup supaya anggota lain memahami kesalahannya.",
           "Menghapus pesan di perangkat pribadi Anda dan memilih diam agar suasana kerja tetap tenang.",
-          "Mengambil tangkapan layar lalu mengunggahnya ke media sosial pribadi sebagai bentuk peringatan publik."
+          "Mengambil tangkapan layar lalu menyebarkannya ke ruang publik daring sebagai bentuk peringatan."
         ],
         a: 0,
         s: [5, 4, 3, 2, 1],
@@ -443,8 +443,8 @@
         o: [
           "Meneruskan rekaman itu ke grup keluarga dengan tambahan keterangan agar semua orang berhati-hati.",
           "Menyimpan rekaman tersebut untuk bahan diskusi internal kantor sambil menunggu klarifikasi resmi dari media.",
-          "Tidak menyebarkan, memverifikasi lewat kanal cek fakta resmi, dan melaporkan ke aparat atau Komdigi.",
-          "Membuat unggahan balasan bernada marah di akun pribadi untuk mengecam pembuat rekaman tersebut.",
+          "Menahan penyebaran lalu memverifikasi lewat kanal cek fakta resmi dan melaporkannya ke aparat atau Komdigi.",
+          "Membuat unggahan balasan bernada keras di akun pribadi untuk mengecam pembuat rekaman tersebut.",
           "Menghapus rekaman dari ponsel Anda tanpa memberi tahu siapa pun karena khawatir ikut diperiksa."
         ],
         a: 2,
@@ -471,7 +471,7 @@
           "Meminta pemohon yang dihina agar bersabar dan pindah ke ruang tunggu lain demi meredam keributan.",
           "Memarahi pelaku ujaran kebencian dengan suara keras agar pengunjung lain melihat ketegasan petugas.",
           "Tetap memproses berkas tanpa berkomentar apa pun karena petugas hanya berwenang soal administrasi.",
-          "Menengahi tenang, menegakkan aturan antidiskriminasi, dan melibatkan keamanan bila perlu."
+          "Menengahi tenang sambil menegakkan aturan antidiskriminasi serta melibatkan keamanan bila perlu."
         ],
         a: 4,
         s: [2, 3, 4, 1, 5],
@@ -480,8 +480,8 @@
       {
         q: "Rekan kerja Anda mengajak seluruh staf menyumbang dana kemanusiaan melalui rekening pribadi sebuah lembaga yang tidak terdaftar resmi dan diduga terafiliasi kelompok ekstrem. Sikap Anda adalah...",
         o: [
-          "Menolak santun, menyarankan penyaluran lewat lembaga resmi negara, dan melapor potensi risiko ke atasan.",
-          "Menolak ikut menyumbang secara diam-diam tanpa memperingatkan rekan lain agar tidak terjadi perdebatan.",
+          "Menolak santun sambil menyarankan penyaluran lewat lembaga resmi serta melapor risiko ke atasan.",
+          "Menolak ikut menyumbang secara pribadi tanpa memperingatkan rekan lain agar tidak terjadi perdebatan.",
           "Menyumbang nominal kecil saja demi menjaga kerukunan tim asalkan niat Anda murni untuk kemanusiaan.",
           "Menuduh rekan tersebut terlibat jaringan terorisme di depan pegawai lain agar semua orang menjauhinya.",
           "Memeriksa sendiri latar belakang lembaga tersebut berbulan-bulan sebelum memutuskan apakah perlu melapor."
@@ -521,9 +521,9 @@
         o: [
           "Mengusir peserta tersebut keluar ruangan saat itu juga agar pemikirannya tidak menular ke peserta lain.",
           "Mengalihkan topik diskusi ke materi teknis lain agar forum tidak berubah menjadi debat ideologi.",
-          "Membiarkan peserta lain membantahnya sendiri sementara Anda bertindak pasif sebagai pengamat saja.",
+          "Menyerahkan bantahan kepada peserta lain sementara Anda bertindak pasif sebagai pengamat saja.",
           "Mendengar tenang, lalu meluruskan fungsi konstitusi lewat dialog kritis berbasis data.",
-          "Mencatat namanya secara diam-diam lalu menyerahkannya ke kepolisian setempat tanpa membuka ruang dialog."
+          "Mencatat identitasnya secara sepihak lalu menyerahkannya ke kepolisian setempat tanpa membuka dialog."
         ],
         a: 3,
         s: [2, 4, 3, 5, 1],
@@ -573,9 +573,9 @@
         o: [
           "Membakar seluruh buku sumbangan tersebut di halaman sekolah agar tidak pernah dibaca oleh siswa.",
           "Meminta guru menyembunyikan buku tersebut di gudang sekolah tanpa melaporkan kepada dinas terkait.",
-          "Mengamankan buku sebagai bukti, melacak sumbernya, dan melapor ke pimpinan serta aparat.",
+          "Mengamankan buku sebagai bukti untuk melacak sumbernya lalu melapor ke pimpinan dan aparat.",
           "Mengembalikan buku tersebut langsung kepada penyumbang disertai pesan agar tidak mengirim lagi.",
-          "Membiarkan siswa membacanya dengan pendampingan guru sebagai latihan berpikir kritis di kelas."
+          "Tetap mengizinkan siswa membacanya dengan pendampingan guru sebagai latihan berpikir kritis."
         ],
         a: 2,
         s: [2, 3, 5, 4, 1],
@@ -599,9 +599,9 @@
         o: [
           "Menandatangani petisi menggunakan nama samaran agar aspirasi tetap tersampaikan tanpa risiko sanksi.",
           "Membagikan tautan petisi tersebut ke grup alumni sekadar untuk mengetahui pendapat teman-teman lain.",
-          "Membiarkan tautan beredar di grup kantor karena setiap pegawai berhak menentukan sikap masing-masing.",
+          "Tidak menanggapi tautan di grup kantor karena setiap pegawai berhak menentukan sikap masing-masing.",
           "Menuliskan komentar penolakan yang keras di halaman petisi agar publik melihat loyalitas Anda.",
-          "Menolak ikut, mengingatkan rekan soal loyalitas NKRI, dan melapor ke saluran resmi."
+          "Menolak ikut serta mengingatkan rekan tentang loyalitas NKRI lalu melapor ke saluran resmi."
         ],
         a: 4,
         s: [1, 2, 3, 4, 5],
@@ -638,9 +638,9 @@
         o: [
           "Mendatangi lokasi pengajian bersama beberapa tetangga untuk membubarkan kegiatan secara langsung.",
           "Menjauhi seluruh keluarga yang mengikuti kegiatan tersebut agar anak-anak Anda tidak ikut terpengaruh.",
-          "Memverifikasi fakta, berkoordinasi dengan RT dan atasan, serta melibatkan FKPT bila terbukti.",
+          "Memverifikasi fakta bersama RT dan atasan lalu melibatkan FKPT apabila indikasi tersebut terbukti.",
           "Menyebarkan peringatan tentang kelompok tersebut di grup warga agar semua orang segera melapor polisi.",
-          "Mengabaikan kabar tersebut karena kegiatan ibadah di dalam rumah merupakan urusan pribadi masing-masing."
+          "Tidak menindaklanjuti kabar tersebut karena kegiatan ibadah di rumah dianggap urusan pribadi."
         ],
         a: 2,
         s: [1, 3, 5, 2, 4],
@@ -688,11 +688,11 @@
       {
         q: "Dalam sebuah seminar nasional, seorang narasumber eksternal mendadak menyisipkan kampanye kebencian terhadap etnis tertentu di luar materi yang disepakati panitia. Sebagai moderator ASN, Anda...",
         o: [
-          "Membiarkan narasumber menyelesaikan paparannya agar tidak dianggap tidak sopan terhadap tamu undangan.",
-          "Menginterupsi sopan, mengembalikan diskusi ke koridor materi, dan menegaskan netralitas forum.",
+          "Menunggu narasumber menyelesaikan paparannya agar tetap menjaga kesopanan terhadap tamu undangan.",
+          "Menginterupsi secara sopan untuk mengembalikan diskusi ke koridor materi dan netralitas forum.",
           "Langsung mematikan mikrofon narasumber tanpa bicara apa pun lalu menutup acara secara mendadak.",
           "Menunggu sesi tanya jawab selesai baru meminta maaf kepada peserta atas pernyataan narasumber itu.",
-          "Menuliskan sanggahan panjang di media sosial pribadi Anda setelah acara seminar resmi berakhir."
+          "Menuliskan sanggahan panjang melalui kanal pribadi Anda setelah acara seminar resmi berakhir."
         ],
         a: 1,
         s: [1, 5, 3, 4, 2],
@@ -701,9 +701,9 @@
       {
         q: "Anda menemukan grup obrolan tidak resmi berisi sejumlah pegawai lintas unit yang kerap membagikan potongan ceramah yang menyulut kebencian terhadap kelompok agama lain. Langkah terbaik Anda adalah...",
         o: [
-          "Keluar dari grup secara diam-diam agar nama Anda tidak ikut tercatat bila suatu saat grup diperiksa.",
+          "Keluar dari grup tanpa pemberitahuan agar nama Anda tidak tercatat bila suatu saat grup diperiksa.",
           "Tetap berada di grup tanpa berkomentar apa pun sambil menyimpan seluruh riwayat pesan di ponsel.",
-          "Mengingatkan sopan, keluar bila diabaikan, dan melapor ke atasan atau BKPSDM.",
+          "Mengingatkan secara sopan lalu keluar bila tidak diindahkan dan melapor ke atasan atau BKPSDM.",
           "Mengirimkan pesan kemarahan yang menandai seluruh admin grup sebelum meninggalkan obrolan tersebut.",
           "Membagikan berita hiburan setiap hari di grup itu untuk mengalihkan perhatian dari konten provokatif."
         ],
@@ -728,8 +728,8 @@
         q: "Seorang mahasiswa magang di unit Anda mengunggah tulisan opini di blog pribadinya yang membenarkan aksi kekerasan terhadap kelompok minoritas. Tindakan Anda sebagai pembimbing lapangan adalah...",
         o: [
           "Langsung memulangkan mahasiswa tersebut ke kampusnya tanpa memberi tahu alasan pembatalan magang.",
-          "Membiarkan tulisan tersebut karena ditulis di luar jam magang dan menggunakan perangkat pribadi.",
-          "Menyuruhnya menghapus tulisan itu secara diam-diam agar nama baik instansi tempat magang tidak tercoreng.",
+          "Tidak menindaklanjuti tulisan tersebut karena dibuat di luar jam magang dengan perangkat pribadi.",
+          "Memintanya menghapus tulisan tersebut secara tertutup agar nama baik instansi tempat magang tidak tercoreng.",
           "Memintanya menulis ulang artikel tentang toleransi sebagai syarat tambahan nilai kelulusan magang.",
           "Mengajaknya berdialog meluruskan bahaya kekerasan dan berkoordinasi dengan dosen pembimbing kampusnya."
         ],
@@ -755,8 +755,8 @@
         o: [
           "Menolak melayani permohonan dokumennya dan memintanya segera meninggalkan gedung pelayanan.",
           "Tetap melayani administrasinya sesuai prosedur dan melaporkan koordinasi ke aparat.",
-          "Memotret pemohon tersebut secara diam-diam lalu menyebarkannya ke media sosial agar segera ditindak.",
-          "Mengabaikan atribut tersebut sepenuhnya karena petugas loket tidak perlu peduli urusan ideologi warga.",
+          "Memotret pemohon tersebut tanpa izin lalu menyebarkannya ke ruang daring agar segera ditindak.",
+          "Tidak mencatat atribut tersebut karena petugas loket merasa cukup fokus pada urusan administrasi warga.",
           "Menegurnya dengan suara keras di depan antrean dan memintanya melepas atribut sebelum dilayani."
         ],
         a: 1,
@@ -805,8 +805,8 @@
       {
         q: "Dalam kegiatan orientasi pegawai baru, Anda ditunjuk menjadi mentor. Salah satu mentee mengaku sering mendapat ajakan masuk grup daring tertutup yang menjelekkan pemerintah dan Pancasila. Langkah Anda adalah...",
         o: [
-          "Mengapresiasi keterbukaan, menguatkan wawasan kebangsaan, dan melapor berjenjang.",
-          "Memintanya tetap berada di dalam grup tersebut diam-diam untuk memantau seluruh rencana kegiatan mereka.",
+          "Mengapresiasi keterbukaannya sambil menguatkan wawasan kebangsaan lalu melapor berjenjang.",
+          "Memintanya tetap berada di grup tersebut secara tertutup untuk memantau seluruh rencana kegiatan mereka.",
           "Menasihatinya agar langsung memblokir nomor pengajak tanpa perlu menceritakan hal ini kepada pimpinan.",
           "Mengganti topik pembicaraan karena tugas mentor hanya membimbing penguasaan keterampilan teknis pekerjaan.",
           "Melaporkannya langsung ke tim disiplin karena dianggap sudah pernah berinteraksi dengan kelompok radikal."
@@ -819,9 +819,9 @@
         q: "Sebuah akun anonim di media sosial memicu perdebatan sengit di kolom komentar unggahan resmi instansi dengan menyebarkan fitnah bernuansa SARA. Sebagai admin media sosial instansi, Anda...",
         o: [
           "Menutup kolom komentar seluruh unggahan instansi secara permanen agar tidak ada lagi perdebatan.",
-          "Menyembunyikan komentar SARA sesuai pedoman, mengarsipkan bukti, dan merespons tenang.",
+          "Menyembunyikan komentar SARA sesuai pedoman sambil mengarsipkan bukti lalu merespons tenang.",
           "Membalas komentar akun anonim tersebut dengan nada sindiran tajam agar warganet lain mendukung instansi.",
-          "Membiarkan komentar tersebut tetap terpampang agar masyarakat sendiri yang menilai dan membalasnya.",
+          "Tetap menayangkan komentar tersebut agar masyarakat sendiri yang menilai dan menanggapi isinya.",
           "Menghapus unggahan resmi instansi tersebut supaya perdebatan di kolom komentar segera berhenti."
         ],
         a: 1,
@@ -845,9 +845,9 @@
         q: "Menjelang tahun politik, seorang pegawai membagikan poster yang mengaitkan pilihan politik tertentu dengan keimanan seseorang di papan pengumuman ruang istirahat kantor. Tindakan Anda adalah...",
         o: [
           "Menempelkan poster balasan yang mendukung toleransi di sebelahnya tanpa menurunkan poster provokatif itu.",
-          "Membiarkan poster tersebut terpasang sampai jam pulang kerja lalu membuangnya secara diam-diam.",
+          "Menunggu hingga jam pulang kerja baru mencopot poster tersebut tanpa membuat catatan resmi.",
           "Menanyakan kepada seluruh pegawai di ruang istirahat siapa yang setuju dengan isi poster tersebut.",
-          "Menurunkan poster setelah mendokumentasikan bukti, mengingatkan pelaku santun, dan melapor ke atasan.",
+          "Mendokumentasikan bukti lalu menurunkan poster sambil mengingatkan pelaku santun dan melapor ke atasan.",
           "Memotret poster tersebut lalu mengirimkannya ke media lokal agar instansi segera mengambil tindakan."
         ],
         a: 3,

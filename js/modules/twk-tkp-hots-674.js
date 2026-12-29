@@ -71,10 +71,10 @@
           "Atasan meminta staf mengubah tanggal tanda tangan berita acara pemeriksaan barang agar anggaran tidak hangus di akhir tahun, dan berjanji menanggung seluruh risiko bila ada audit. Sikap berintegritas adalah...",
           [
             "Menurut karena atasan bersedia menanggung risiko",
-            "Menyetujui secara diam-diam sambil menyimpan bukti asli",
+            "Menyetujui perubahan sambil menyimpan salinan dokumen asli",
             "Menolak tegas sesuai prosedur resmi",
             "Mengubah tanggal hanya pada salinan berkas arsip internal",
-            "Langsung mengunggah memo perintah atasan ke media sosial"
+            "Menyebarkan memo perintah atasan ke grup publik agar viral"
           ],
           2,
           "Kunci C. Integritas menuntut keberanian menolak manipulasi dokumen meski atas perintah atasan. Jebakan B tetap membuat staf turut serta memalsukan dokumen, sementara E melanggar etika/jalur resmi."
@@ -345,10 +345,10 @@
           "Seorang warga marah-marah dan merekam Anda di loket karena mengira berkasnya sengaja diperlambat, padahal keterlambatan terjadi akibat gangguan jaringan pusat. Respons terbaik Anda adalah...",
           [
             "Memintanya menghapus rekaman sebelum berkas dilayani",
-            "Tenang, jelaskan kendala, beri estimasi",
-            "Membalas dengan nada tinggi agar warga lain tidak ikut marah",
-            "Meninggalkan loket sampai warga tersebut berhenti marah",
-            "Diam saja dan membiarkan rekan sebelah yang menghadapi"
+            "Menjelaskan kendala jaringan secara tenang beserta estimasi waktu",
+            "Menjelaskan dengan nada tinggi agar warga lain memahami duduk perkara",
+            "Menunda layanan sementara hingga suasana di depan loket lebih tenang",
+            "Mengalihkan warga tersebut ke loket sebelah agar ditangani rekan lain"
           ],
           1,
           "Kunci B (skor 5). Mengendalikan emosi, transparan soal kendala sistem, dan memberi kepastian waktu layanan. A memicu konflik baru meski aturan memang bisa dijelaskan belakangan."
@@ -461,11 +461,11 @@
         mkQ(
           "Kantor baru menerapkan aplikasi arsip cloud menggantikan tumpukan map fisik. Rekan senior tampak kewalahan dan tetap ingin mencetak semua berkas. Sikap terbaik Anda adalah...",
           [
-            "Membiarkannya karena ia berhak memakai cara lamanya",
-            "Menyimpan versi digitalnya diam-diam tanpa mengajarinya",
-            "Mengeluh kepada atasan bahwa rekan senior menghambat kerja",
-            "Memintanya belajar sendiri lewat buku manual tebal",
-            "Bimbing bertahap dengan panduan ringkas"
+            "Menghormati pilihannya untuk tetap memakai arsip cetak sementara",
+            "Membantu mengunggah versi digitalnya sendiri tanpa merepotkan beliau",
+            "Melaporkan kepada atasan bahwa transisi arsip digital belum merata",
+            "Menyarankannya mempelajari fitur aplikasi lewat buku panduan kantor",
+            "Membimbingnya secara bertahap dengan panduan ringkas yang praktis"
           ],
           4,
           "Kunci E (skor 5). Kolaboratif mendorong adopsi TIK lintas generasi tanpa merendahkan rekan senior."
@@ -500,11 +500,11 @@
         mkQ(
           "Anda menyadari ada kesalahan perhitungan kecil pada laporan yang sudah telanjur dikirimkan ke pimpinan kemarin. Sikap paling bertanggung jawab adalah...",
           [
-            "Berharap kesalahan kecil itu tidak disadari saat rapat",
-            "Segera melapor, mengakui keliru, dan mengirim revisi akurat",
-            "Mengubah file di server diam-diam tanpa memberi tahu",
-            "Menyalahkan rekan yang memasok data mentah sebelumnya",
-            "Menunggu sampai pimpinan menegur terlebih dahulu"
+            "Menyiapkan catatan koreksi mandiri bila nanti ditanyakan saat rapat",
+            "Segera melapor kepada pimpinan dan mengirim versi revisi yang akurat",
+            "Memperbarui berkas di server bersama tanpa mengirim pemberitahuan ulang",
+            "Meminta rekan pemasok data mentah mengklarifikasi angka tersebut dulu",
+            "Menunggu hasil pemeriksaan pimpinan sebelum mengajukan perbaikan berkas"
           ],
           1,
           "Kunci B (skor 5). Transparan, berani bertanggung jawab, dan proaktif memberi solusi perbaikan sebelum kesalahan membesar."

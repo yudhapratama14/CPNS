@@ -43,8 +43,8 @@
             "Menyetujui usulan tersebut karena mayoritas pegawai memang merayakannya dan anggaran sedang ketat",
             "Menghapus seluruh dekorasi hari besar keagamaan sepanjang tahun agar tidak memicu perdebatan di kantor",
             "Menampilkan ucapan lintas hari besar secara proporsional sesuai kalender nasional",
-            "Mengadakan pemungutan suara tertutup di grup kantor agar keputusan dianggap demokratis dan tidak memihak",
-            "Membiarkan tiap bidang memasang dekorasi masing-masing sesuai keyakinan kepala bidangnya di area lobi"
+            "Mengadakan pemungutan suara tertutup di grup kantor agar keputusan dianggap demokratis dan objektif",
+            "Menyerahkan pemasangan dekorasi di lobi kepada tiap bidang sesuai keyakinan kepala bidangnya"
           ],
           a: 2,
           s: [2, 3, 5, 4, 1],
@@ -223,9 +223,9 @@
           q: "Saat banjir melanda dua kelurahan bertetangga, posko pengungsian dipadati warga dari berbagai latar agama dan kelompok usia. Terjadi rebutan tempat istirahat yang nyaman di aula utama. Sebagai koordinator posko, Anda...",
           o: [
             "Membagi area aula berdasarkan kedatangan tercepat sehingga warga yang datang lebih awal berhak memilih tempat",
-            "Menata zona prioritas bagi lansia, anak, disabilitas, dan ruang ibadah bersama",
+            "Menata zona prioritas kelompok rentan beserta ruang ibadah bersama yang tertib",
             "Mengelompokkan pengungsi berdasarkan asal RT dan kesamaan agama agar mereka merasa lebih akrab",
-            "Membiarkan warga mengatur sendiri penempatan tikarnya asalkan tidak terjadi keributan fisik di dalam aula",
+            "Menyerahkan pengaturan penempatan tikar kepada warga sendiri selama suasana di aula tetap tertib",
             "Meminta seluruh kepala keluarga dewasa mengalah tidur di tenda luar tanpa memeriksa kondisi kesehatan mereka"
           ],
           a: 1,
@@ -261,10 +261,10 @@
         {
           q: "Di lingkungan kantor, sebuah kelompok kajian internal mulai sering menyebarkan materi yang merendahkan kelompok berbeda paham di grup pesan resmi dinas. Sebagai sesama pegawai yang melihat hal itu, langkah tepat Anda adalah...",
           o: [
-            "Keluar dari grup pesan dinas secara diam-diam agar tidak ikut terlibat dalam perdebatan yang memanas",
+            "Keluar dari grup pesan dinas secara pribadi agar tidak ikut terlibat dalam perdebatan yang memanas",
             "Membalas unggahan tersebut dengan argumen panjang yang menyerang balik kelompok pengirim di grup dinas",
-            "Menyimpan tangkapan layar lalu menyebarkannya ke media sosial publik agar instansi segera bertindak",
-            "Membiarkannya karena setiap pegawai memiliki kebebasan berpendapat tentang keyakinan di ruang obrolan bersama",
+            "Menyimpan tangkapan layar lalu menyebarkannya ke forum publik daring agar instansi segera bertindak",
+            "Tidak menanggapi unggahan tersebut karena menganggap setiap pegawai bebas berpendapat di ruang obrolan",
             "Mengingatkan etika grup dinas dan melapor kepada pimpinan atau pembina kepegawaian"
           ],
           a: 4,
@@ -434,7 +434,7 @@
         {
           q: "Anda menerima surel berlogo instansi kepegawaian yang meminta pembaruan kata sandi akun SSO dalam dua jam melalui tautan beralamat domain tidak resmi. Rekan sebelah meja mengaku sudah mengkliknya. Tindakan tercepat Anda adalah...",
           o: [
-            "Tidak mengklik tautan, melapor ke tim IT, dan meminta rekan segera ganti sandi",
+            "Melaporkan surel ke tim IT tanpa mengklik tautan serta meminta rekan mengganti sandi",
             "Menghapus surel tersebut dari kotak masuk Anda sendiri tanpa perlu memberi tahu rekan kerja lain",
             "Membuka tautannya lewat mode penyamaran peramban untuk memastikan apakah situs tersebut benar-benar palsu",
             "Membalas surel pengirim tersebut untuk menanyakan kebenaran identitas dan nomor surat tugas resminya",
@@ -499,11 +499,11 @@
         {
           q: "Tim Anda menemukan adanya celah kebocoran data pribadi warga pada portal layanan daring instansi. Sesuai semangat UU 27/2022 tentang Pelindungan Data Pribadi, langkah prioritas paling tepat yang Anda rekomendasikan adalah...",
           o: [
-            "Menutup celah segera, melapor pimpinan, dan menyiapkan notifikasi resmi maksimal 3x24 jam",
-            "Memperbaiki celah secara diam-diam tanpa memberi tahu publik agar citra pelayanan instansi tetap terjaga",
+            "Menutup celah segera sambil melapor pimpinan untuk notifikasi resmi maksimal 3x24 jam",
+            "Memperbaiki celah secara internal tanpa pemberitahuan publik agar citra layanan instansi tetap terjaga",
             "Menunggu hasil audit eksternal bulan depan sebelum menyampaikan pemberitahuan kepada pihak mana pun",
             "Menghapus log akses server agar tidak ada pihak luar yang mengetahui kapan celah tersebut pertama kali muncul",
-            "Mengumumkan langsung detail celah teknis server di media sosial kantor agar warga segera mengganti sandinya"
+            "Mengumumkan langsung detail celah teknis server di kanal publik kantor agar warga segera mengganti sandinya"
           ],
           a: 0,
           s: [5, 3, 4, 1, 2],
@@ -513,9 +513,9 @@
           q: "Seorang warga mengunggah keluhan bernada marah di media sosial mengenai layanan aplikasi instansi Anda yang sering gagal unggah dokumen. Sebagai admin pengelola kanal resmi, respons paling profesional Anda adalah...",
           o: [
             "Menghapus komentar warga tersebut agar tidak memengaruhi penilaian masyarakat lain terhadap aplikasi instansi",
-            "Menanggapi santun, meminta detail kendala lewat pesan resmi, dan meneruskan ke tim teknis",
+            "Menanggapi secara santun untuk meminta detail lewat pesan resmi lalu meneruskannya ke tim teknis",
             "Membalas bahwa aplikasi sebenarnya lancar dan kemungkinan besar ponsel atau sinyal warga yang bermasalah",
-            "Mengabaikan keluhan di media sosial karena instansi sudah menyediakan formulir pengaduan resmi di situs web",
+            "Menunggu warga mengisi formulir pengaduan resmi di situs web sebelum memproses laporan kendala aplikasi",
             "Meminta warga tersebut mengirimkan foto KTP dan kata sandi akunnya di kolom komentar agar segera dicek"
           ],
           a: 1,
@@ -578,9 +578,9 @@
           q: "Menjelang pemeliharaan server sistem layanan daring selama empat jam pada akhir pekan, Anda bertugas menyiapkan komunikasi publik. Praktik layanan digital yang paling bertanggung jawab adalah...",
           o: [
             "Langsung mematikan server saat jam pemeliharaan tiba karena akhir pekan biasanya jarang diakses warga",
-            "Mengumumkan jadwal gangguan jauh hari, menyediakan estimasi selesai, dan kanal darurat",
+            "Mengumumkan jadwal pemeliharaan jauh hari beserta estimasi selesai dan kanal darurat",
             "Menampilkan halaman eror standar bawaan sistem tanpa penjelasan agar warga mengira jaringan sedang sibuk",
-            "Mengumumkan pemeliharaan hanya di grup internal pegawai supaya tidak menimbulkan keluhan warga di media sosial",
+            "Mengumumkan pemeliharaan hanya di grup internal pegawai supaya tidak memicu keresahan di ruang publik",
             "Menunda pemeliharaan keamanan kritis tersebut tanpa batas waktu agar aplikasi tidak pernah mengalami jeda akses"
           ],
           a: 1,
@@ -694,7 +694,7 @@
         {
           q: "Seorang warga mengadukan bahwa nomor teleponnya terus menerima pesan penawaran produk swasta tak lama setelah ia mengisi formulir layanan daring di instansi Anda. Sebagai pejabat pengelola layanan digital, tindakan Anda adalah...",
           o: [
-            "Mengaudit akses data, menelusuri dugaan kebocoran, dan menindaklanjuti pengaduan secara transparan",
+            "Mengaudit akses data untuk menelusuri dugaan kebocoran lalu menindaklanjuti pengaduan",
             "Menyampaikan kepada warga bahwa kebocoran nomor telepon bisa terjadi dari aplikasi lain di luar instansi Anda",
             "Mengganti seluruh tampilan formulir daring tanpa memeriksa siapa saja pegawai yang mengunduh basis datanya",
             "Meminta warga memblokir sendiri nomor pengirim pesan promosi tersebut karena hal itu umum terjadi sekarang",
