@@ -142,7 +142,7 @@ window.SKD_DRILL_HARD = [
       "Chauvinisme ekonomi karena menolak seluruh produk pertanian dari negara tempat tinggalnya",
       "Nasionalisme konstruktif yang berkontribusi nyata bagi kemajuan bangsa lintas batas",
       "Primordialisme modern karena hanya membantu komunitas petani dari kampung kelahirannya",
-      "Kosmpolitanisme radikal yang meleburkan seluruh identitas kebangsaan demi pasar global",
+      "Kosmopolitanisme radikal yang meleburkan seluruh identitas kebangsaan demi pasar global",
       "Patriotisme simbolik karena kontribusinya tidak dilakukan secara fisik di wilayah NKRI"
     ],
     a: 1,
