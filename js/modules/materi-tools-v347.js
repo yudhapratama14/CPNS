@@ -535,6 +535,71 @@
     moTimer = setTimeout(function () { moTimer = 0; mountHl(); }, 95);
   }
 
+  /* ---- v402: Interactive Click-to-Answer untuk semua Contoh Soal (.anx .anx-o > i) ---- */
+  function findNextDetails(oWrap) {
+    var el = oWrap && oWrap.nextElementSibling;
+    while (el) {
+      if (el.tagName === "DETAILS" && el.classList.contains("anx-d")) return el;
+      if (el.classList && el.classList.contains("anx-o")) break;
+      el = el.nextElementSibling;
+    }
+    var par = oWrap && oWrap.closest(".anx");
+    return par ? par.querySelector("details.anx-d") : null;
+  }
+
+  function parseCorrectKey(det) {
+    if (!det) return "";
+    var aEl = det.querySelector(".anx-a") || det;
+    var txt = (aEl.textContent || "").trim();
+    var m = /(?:Jawaban|Kunci|Skor\s*5)[^A-E]{0,20}\b([A-E])\b/i.exec(txt);
+    if (m) return m[1].toUpperCase();
+    var st = aEl.querySelector("strong, b");
+    if (st) {
+      var m2 = /\b([A-E])\b/.exec(st.textContent || "");
+      if (m2) return m2[1].toUpperCase();
+    }
+    return "";
+  }
+
+  function handleAnxPick(optEl) {
+    var wrap = optEl && optEl.closest(".anx-o");
+    if (!wrap || wrap.classList.contains("is-done")) return;
+    var em = optEl.querySelector("em");
+    var picked = em ? (em.textContent || "").replace(/[^A-Ea-e]/g, "").toUpperCase() : "";
+    if (!picked) return;
+
+    var det = findNextDetails(wrap);
+    var ans = parseCorrectKey(det);
+    wrap.classList.add("is-done");
+
+    var opts = wrap.querySelectorAll(":scope > i");
+    opts.forEach(function (it) {
+      var e = it.querySelector("em");
+      var k = e ? (e.textContent || "").replace(/[^A-Ea-e]/g, "").toUpperCase() : "";
+      it.classList.remove("is-ok", "is-no", "is-pick");
+      if (ans) {
+        if (k === ans) {
+          it.classList.add("is-ok");
+          it.setAttribute("data-tag", k === picked ? "Tepat" : "Kunci");
+        } else if (k === picked) {
+          it.classList.add("is-no");
+          it.setAttribute("data-tag", "Pilihan lu");
+        }
+      } else if (k === picked) {
+        it.classList.add("is-pick");
+      }
+    });
+
+    if (det) det.open = true;
+  }
+
+  document.addEventListener("click", function (ev) {
+    var opt = ev.target && ev.target.closest && ev.target.closest("#lesson .anx .anx-o > i");
+    if (!opt) return;
+    ev.preventDefault();
+    handleAnxPick(opt);
+  });
+
   function init() {
     mountHl();
     window.addEventListener("skd-pd-change", schedMount);

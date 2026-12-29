@@ -4638,6 +4638,169 @@ html[data-theme="dark"] body:not(.skd-printing-bab) #lesson .subm {
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* v402: Interactive Contoh Soal (.anx) - pilihan A-E bisa diklik + tampilan modern bersih */
+html body #lesson .anx {
+  padding: 18px 20px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.12) !important;
+}
+html body #lesson .anx .anx-q {
+  display: block !important;
+  margin: 6px 0 13px !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.62 !important;
+  color: #0F172A !important;
+}
+html body #lesson .anx .anx-o {
+  display: grid !important;
+  gap: 8px !important;
+  margin: 0 0 14px !important;
+  border: 0 !important;
+}
+html body #lesson .anx .anx-o > i {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  padding: 10px 13px !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.11) !important;
+  border-radius: 11px !important;
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  font-style: normal !important;
+  font-size: 14px !important;
+  line-height: 1.48 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease !important;
+}
+html body #lesson .anx .anx-o > i > em {
+  flex: none !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  background: #F1F5F9 !important;
+  color: #102C52 !important;
+  font-style: normal !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+html body #lesson .anx .anx-o > i > em::after {
+  content: none !important;
+}
+html body #lesson .anx .anx-o > i > span {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+html body #lesson .anx .anx-o:not(.is-done) > i:hover {
+  border-color: #102C52 !important;
+  background: #F8FAFC !important;
+}
+html body #lesson .anx .anx-o:not(.is-done) > i:hover > em {
+  background: #102C52 !important;
+  color: #FFFFFF !important;
+}
+html body #lesson .anx .anx-o.is-done > i {
+  cursor: default !important;
+}
+html body #lesson .anx .anx-o.is-done > i:not(.is-ok):not(.is-no) {
+  opacity: 0.62 !important;
+}
+html body #lesson .anx .anx-o > i.is-ok {
+  border-color: #16A34A !important;
+  background: #F0FDF4 !important;
+  color: #14532D !important;
+  font-weight: 700 !important;
+}
+html body #lesson .anx .anx-o > i.is-ok > em {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+}
+html body #lesson .anx .anx-o > i.is-no {
+  border-color: #DC2626 !important;
+  background: #FEF2F2 !important;
+  color: #7F1D1D !important;
+}
+html body #lesson .anx .anx-o > i.is-no > em {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+}
+html body #lesson .anx .anx-o > i[data-tag]::after {
+  content: attr(data-tag) !important;
+  flex: none !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+html body #lesson .anx .anx-o > i.is-ok[data-tag]::after {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+}
+html body #lesson .anx .anx-o > i.is-no[data-tag]::after {
+  background: #FEE2E2 !important;
+  color: #991B1B !important;
+}
+html body #lesson .anx .anx-d {
+  border-radius: 12px !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  background: #F8FAFC !important;
+}
+html body #lesson .anx .anx-d > summary {
+  padding: 11px 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #102C52 !important;
+}
+html[data-theme="dark"] body #lesson .anx {
+  background: #131C2E !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+html[data-theme="dark"] body #lesson .anx .anx-q {
+  color: #F8FAFC !important;
+}
+html[data-theme="dark"] body #lesson .anx .anx-o > i {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  color: #E2E8F0 !important;
+}
+html[data-theme="dark"] body #lesson .anx .anx-o > i > em {
+  background: #1E293B !important;
+  color: #93C5FD !important;
+}
+html[data-theme="dark"] body #lesson .anx .anx-o:not(.is-done) > i:hover {
+  border-color: #60A5FA !important;
+  background: #162236 !important;
+}
+html[data-theme="dark"] body #lesson .anx .anx-o:not(.is-done) > i:hover > em {
+  background: #2563EB !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] body #lesson .anx .anx-o > i.is-ok {
+  border-color: #22C55E !important;
+  background: rgba(22, 163, 74, 0.16) !important;
+  color: #BBF7D0 !important;
+}
+html[data-theme="dark"] body #lesson .anx .anx-o > i.is-no {
+  border-color: #EF4444 !important;
+  background: rgba(220, 38, 38, 0.16) !important;
+  color: #FECACA !important;
+}
+html[data-theme="dark"] body #lesson .anx .anx-d {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+html[data-theme="dark"] body #lesson .anx .anx-d > summary {
+  color: #E2E8F0 !important;
+}
 html[data-theme="dark"] body .sg-box,
 html[data-theme="dark"] body .sg-top,
 html[data-theme="dark"] body .sg-chips {
