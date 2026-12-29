@@ -205,20 +205,85 @@ html[data-theme=dark] .skd-cmp-sc { color: #F8FAFC; }
 .skd-rep-btn:hover { background: #FEF2F2; }
 .skd-rep-btn.done { border-style: solid; border-color: #16A34A; color: #166534; }
 
-/* #42 & #98: Toast peringatan waktu / offline banner */
+/* #42 & #98: Toast notifikasi ringan (rapi di bawah, tidak menempel tepi atas) */
 #skdToast {
   position: fixed;
-  top: 16px;
+  top: auto;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
-  z-index: 10001;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: #102C52;
-  color: #FFFFFF;
+  z-index: 10090;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 28px));
+  padding: 11px 12px 11px 14px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid rgba(15, 23, 42, 0.12);
   font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 10px 26px rgba(16, 44, 82, 0.3);
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+  animation: skdToastUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#skdToast .skd-t-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #2563EB;
+}
+#skdToast .skd-t-msg {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#skdToast .skd-t-x {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #64748B;
+  font-size: 16px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+#skdToast .skd-t-x:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+html[data-theme="dark"] #skdToast {
+  background: #1E293B;
+  color: #F8FAFC;
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+html[data-theme="dark"] #skdToast .skd-t-dot {
+  background: #60A5FA;
+}
+html[data-theme="dark"] #skdToast .skd-t-x {
+  color: #94A3B8;
+}
+html[data-theme="dark"] #skdToast .skd-t-x:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+}
+@media (max-width: 899px) {
+  #skdToast {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 10px 10px 13px;
+    font-size: 12.5px;
+  }
+}
+@keyframes skdToastUp {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
 #skdToast[hidden] { display: none !important; }
 #skdOfflineBar {

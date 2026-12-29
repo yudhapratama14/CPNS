@@ -15,8 +15,20 @@
 
   function toast(msg, ms) {
     var el = document.getElementById("skdToast");
-    if (!el) { el = document.createElement("div"); el.id = "skdToast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
-    el.textContent = msg;
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "skdToast";
+      el.setAttribute("role", "status");
+      el.innerHTML = '<span class="skd-t-dot" aria-hidden="true"></span><span class="skd-t-msg"></span><button type="button" class="skd-t-x" aria-label="Tutup">×</button>';
+      el.querySelector(".skd-t-x").addEventListener("click", function () {
+        clearTimeout(el._t);
+        el.hidden = true;
+      });
+      document.body.appendChild(el);
+    }
+    var msgEl = el.querySelector(".skd-t-msg");
+    if (msgEl) msgEl.textContent = msg;
+    else el.textContent = msg;
     el.hidden = false;
     clearTimeout(el._t);
     el._t = setTimeout(function () { el.hidden = true; }, ms || 3800);
