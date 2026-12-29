@@ -152,35 +152,7 @@
     else if (b.style.display === "none") b.style.display = "";
   }
 
-  /* ---- #76: Polite Custom Install PWA Prompt (setelah sesi ke-2) ---- */
-  var deferredPrompt = null;
-  var visits = (+lsGet("skd-visits", "0") || 0) + 1;
-  lsSet("skd-visits", String(visits));
-  window.addEventListener("beforeinstallprompt", function (ev) {
-    if (lsGet("skd-pwa-dismiss", "0") === "1" || visits < 2) return;
-    ev.preventDefault();
-    deferredPrompt = ev;
-    setTimeout(function () {
-      if (!deferredPrompt || document.getElementById("skdPwaPrompt") || document.querySelector("#ar #arT")) return;
-      var p = document.createElement("div");
-      p.id = "skdPwaPrompt";
-      p.className = "skd-pwa-prompt";
-      p.innerHTML =
-        '<span><b>Pasang Saku CPNS</b> biar bisa dibuka cepat &amp; 100% offline.</span>' +
-        '<div class="skd-pwa-acts"><button type="button" class="skd-pwa-ok" id="skdPwaOk">Pasang</button>' +
-        '<button type="button" class="skd-pwa-no" id="skdPwaNo" aria-label="Tutup">×</button></div>';
-      document.body.appendChild(p);
-      p.querySelector("#skdPwaOk").onclick = function () {
-        p.remove();
-        if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-      };
-      p.querySelector("#skdPwaNo").onclick = function () {
-        lsSet("skd-pwa-dismiss", "1");
-        p.remove();
-        deferredPrompt = null;
-      };
-    }, 3500);
-  });
+  /* ---- #76: PWA Install Prompt sudah ditangani oleh #pwaBar bawaan (hindari banner ganda) ---- */
 
   /* ---- #77: Tombol 1-Klik Kalender Belajar Harian (.ics) di Progres Saya ---- */
   function mountCalendarBtn() {

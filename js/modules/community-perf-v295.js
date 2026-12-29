@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v362 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v363 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
