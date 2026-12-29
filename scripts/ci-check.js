@@ -51,7 +51,8 @@ const bankFiles = [
   "js/modules/tiu-bank50-b-v270.js",
   "js/modules/tkp-bank50-a-v268.js",
   "js/modules/tkp-bank50-b-v268.js",
-  "js/modules/tkp-bank50-c-v268.js"
+  "js/modules/tkp-bank50-c-v268.js",
+  "js/data/bank-hots-v347.js"
 ];
 const TKP_SET = new Set(["pel", "jej", "sos", "tik", "prof", "anti"]);
 for (const qFile of bankFiles) {

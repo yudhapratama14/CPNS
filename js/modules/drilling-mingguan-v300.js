@@ -125,7 +125,8 @@
   function getAllHotsBank() {
     var extra = Array.isArray(window.SKD_DRILL_EXTRA) ? window.SKD_DRILL_EXTRA : [];
     var hard = Array.isArray(window.SKD_DRILL_HARD) ? window.SKD_DRILL_HARD : [];
-    return FRESH_HOTS.concat(extra, hard);
+    var v347 = Array.isArray(window.SKD_DRILL_HOTS_V347) ? window.SKD_DRILL_HOTS_V347 : [];
+    return FRESH_HOTS.concat(extra, hard, v347);
   }
 
   function frac(n, d) {
@@ -533,7 +534,8 @@
     } catch (e) { return false; }
   }
 
-  function openDrillModal(title, questions, onRefresh) {
+  function openDrillModal(title, questions, onRefresh, opts) {
+    opts = opts || {};
     var ov = document.getElementById("skdDrillOv");
     if (!ov) {
       ov = document.createElement("div");
@@ -547,7 +549,8 @@
     var box = ov.querySelector("#skdDrillBox");
     var idx = 0, score = 0;
     var picks = [];
-    var timerOn = lsGet("skd-dr-timer", "0") === "1";
+    var timerSec = opts.timerSec || 50;
+    var timerOn = opts.autoTimer ? true : (lsGet("skd-dr-timer", "0") === "1");
     var L = ["A", "B", "C", "D", "E"];
 
     if (activeKeyHandler) document.removeEventListener("keydown", activeKeyHandler, true);
@@ -675,18 +678,18 @@
 
       var locked = false;
       var tBtn = box.querySelector("#drTimerBtn");
-      var leftSec = 50;
+      var leftSec = timerSec;
       function startQTimer() {
         stopDrillTimer();
         if (!timerOn || locked) return;
-        leftSec = 50;
+        leftSec = timerSec;
         tBtn.textContent = "⏱ " + leftSec + "d";
         tBtn.classList.remove("is-warn", "is-bad");
         drillTimerId = setInterval(function () {
           if (document.hidden || locked) return;
           leftSec--;
           tBtn.textContent = "⏱ " + Math.max(0, leftSec) + "d";
-          tBtn.classList.toggle("is-warn", leftSec <= 20 && leftSec > 10);
+          tBtn.classList.toggle("is-warn", leftSec <= Math.round(timerSec * 0.4) && leftSec > 10);
           tBtn.classList.toggle("is-bad", leftSec <= 10);
           if (leftSec <= 0) {
             stopDrillTimer();
@@ -733,6 +736,17 @@
           var pick = +b.dataset.j, ok = pick === it.a;
           picks[idx] = pick;
           if (ok) score++;
+          /* #28: Catat akurasi per tipe pola Drilling */
+          try {
+            var dtMap = lsJson("skd-drill-types", {});
+            if (!dtMap || typeof dtMap !== "object" || Array.isArray(dtMap)) dtMap = {};
+            var gKey = String(it.g || "Umum").replace(/\s*\(HOTS\)\s*/i, "").trim().slice(0, 38);
+            var curG = dtMap[gKey] || { ok: 0, n: 0 };
+            curG.n = (+curG.n || 0) + 1;
+            if (ok) curG.ok = (+curG.ok || 0) + 1;
+            dtMap[gKey] = curG;
+            lsSet("skd-drill-types", JSON.stringify(dtMap));
+          } catch (e) {}
           box.querySelectorAll(".skd-dr-opt").forEach(function (x, j) {
             x.disabled = true;
             x.classList.remove("is-struck");
@@ -794,6 +808,22 @@
     }
     var st = getDrillStats();
     var recent = dh.slice(-3).reverse();
+    var dtMap = lsJson("skd-drill-types", {});
+    var typeChips = "";
+    if (dtMap && typeof dtMap === "object" && !Array.isArray(dtMap)) {
+      var entries = Object.keys(dtMap).map(function (k) {
+        var v = dtMap[k] || {};
+        var n = +v.n || 0, ok = +v.ok || 0;
+        return { k: k, n: n, pct: n ? Math.round((ok / n) * 100) : 0 };
+      }).filter(function (x) { return x.n >= 2; }).sort(function (a, b) { return a.pct - b.pct; }).slice(0, 5);
+      if (entries.length) {
+        typeChips = '<div class="skd-pg-dr-types"><span>Akurasi per tipe pola:</span>' +
+          entries.map(function (x) {
+            var c = x.pct >= 75 ? "is-ok" : (x.pct >= 50 ? "is-mid" : "is-no");
+            return '<em class="' + c + '">' + esc(x.k) + ' · ' + x.pct + '%</em>';
+          }).join("") + '</div>';
+      }
+    }
     var el = old || document.createElement("section");
     el.id = "skdPgDrillCard";
     el.className = "skd-pg-drill";
@@ -808,7 +838,7 @@
           var cls = r.pct >= 75 ? "is-ok" : (r.pct >= 50 ? "is-mid" : "is-no");
           return '<div class="skd-pg-dr-row"><b>' + esc(r.title || "Drilling") + '</b><span>' + dt + '</span><i class="' + cls + '">' + r.ok + '/' + r.n + ' (' + r.pct + '%)</i></div>';
         }).join("") +
-      '</div>';
+      '</div>' + typeChips;
     if (!old) panel.appendChild(el);
     var go = el.querySelector("#pgDrGo");
     if (go) {
@@ -912,6 +942,12 @@
               '<span class="skd-db-pill">' + getAllHotsBank().length + ' kasus</span>' +
             '</button>' +
           '</div>' +
+        '</div>' +
+        '<div class="skd-drill-quick" aria-label="Filter dan mode cepat drilling">' +
+          '<button type="button" class="skd-dq-pill" id="drSubTwk">Khusus TWK (15)</button>' +
+          '<button type="button" class="skd-dq-pill" id="drSubTiu">Khusus TIU (15)</button>' +
+          '<button type="button" class="skd-dq-pill" id="drSubTkp54">TKP Skor 5 vs 4 (20)</button>' +
+          '<button type="button" class="skd-dq-pill is-speed" id="drSpeed30">⚡ Berhitung Cepat 30 Detik</button>' +
         '</div>';
       var grp = peta.querySelector("#groups");
       if (grp) grp.insertAdjacentElement("beforebegin", card);
@@ -938,6 +974,34 @@
           openDrillModal("Drilling Kasus Super-HOTS TWK & TKP", shuf, runH);
         };
         runH();
+      };
+      card.querySelector("#drSubTwk").onclick = function () {
+        var runT = function () {
+          var list = getAllHotsBank().filter(function (x) { return /^TWK/i.test(x.g || ""); }).sort(function () { return Math.random() - 0.5; }).slice(0, 15);
+          if (list.length) openDrillModal("Drilling Khusus TWK HOTS", list, runT);
+        };
+        runT();
+      };
+      card.querySelector("#drSubTiu").onclick = function () {
+        var runI = function () {
+          var num = genFreshNumericSet(Date.now(), 10);
+          var fig = typeof window.SKD_DRILL_FIGURAL === "function" ? window.SKD_DRILL_FIGURAL(Date.now() + 99, 5) : [];
+          openDrillModal("Drilling Khusus TIU (Numerik + Figural)", num.concat(fig).sort(function () { return Math.random() - 0.5; }), runI);
+        };
+        runI();
+      };
+      card.querySelector("#drSubTkp54").onclick = function () {
+        var runK = function () {
+          var list = getAllHotsBank().filter(function (x) { return /^TKP/i.test(x.g || ""); }).sort(function () { return Math.random() - 0.5; }).slice(0, 20);
+          if (list.length) openDrillModal("Drilling TKP Skor 5 vs 4 (20 Soal)", list, runK);
+        };
+        runK();
+      };
+      card.querySelector("#drSpeed30").onclick = function () {
+        var runS = function () {
+          openDrillModal("Berhitung Cepat 30 Detik (15 Soal)", genFreshNumericSet(Date.now(), 15), runS, { autoTimer: true, timerSec: 30 });
+        };
+        runS();
       };
     }
   }

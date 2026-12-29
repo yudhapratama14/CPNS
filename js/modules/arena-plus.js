@@ -724,9 +724,9 @@
     ov.querySelector("#ssStay").onclick = function () { ov.hidden = true; };
     ov.querySelector("#ssLeave").onclick = function () { ov.hidden = true; onLeave && onLeave(); };
   }
+  /* #78: Guard beforeunload hanya saat Tryout aktif (tidak mengganggu saat santai baca materi) */
   window.addEventListener("beforeunload", function (e) {
-    if (isTryoutActive()) return;
-    if (!isInStudy()) return;
+    if (!isTryoutActive()) return;
     e.preventDefault();
     e.returnValue = "";
   });

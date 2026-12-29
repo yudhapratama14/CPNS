@@ -655,13 +655,13 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
 
   var kinds = ["arrow", "tri", "chev", "pent", "pin"];
   var totalN = count || 20;
-  // Susun 20 slot: 4x Matriks 4-Angka (4 variasi!), 3x Matriks Multi-Aturan (3 variasi!), + 13 pola HOTS monokrom lainnya
+  // Susun 20 slot: 3x Matriks 4-Angka, 2x Matriks Multi-Aturan, 3x Tipe Baru (#22 Lipatan Segitiga, #23 Seri 5 Kotak, #24 Matriks Operasi Simbol) + 12 pola HOTS monokrom
   var plan = [
-    { m: 0, v: 0 }, { m: 1, v: 0 }, { m: 0, v: 1 }, { m: 1, v: 1 },
-    { m: 0, v: 2 }, { m: 1, v: 2 }, { m: 0, v: 3 },
+    { m: 0, v: 0 }, { m: 1, v: 0 }, { m: 13 }, { m: 14 }, { m: 15 },
+    { m: 0, v: 1 }, { m: 1, v: 1 }, { m: 0, v: 2 },
     { m: 2 }, { m: 3 }, { m: 4 }, { m: 5 }, { m: 6 },
     { m: 7 }, { m: 8 }, { m: 9 }, { m: 10 }, { m: 11 },
-    { m: 12 }, { m: 7 }, { m: 9 }
+    { m: 12 }, { m: 15 }
   ];
   // Acak urutan soal (tetap jaga variasi Gambar 2 & Gambar 3 merata)
   for (var sh = plan.length - 1; sh > 0; sh--) {
@@ -1044,7 +1044,7 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
         o: built11.o, a: built11.a,
         e: "Kerjakan berurutan: (1) " + mirLabel + " membalik orientasi huruf F dan lingkaran putih, lalu (2) " + rotLabel + " memutar hasil cerminan tersebut 90°. Perhatikan posisi lingkaran putih terhadap kaki huruf F untuk menyingkirkan pengecoh."
       });
-    } else {
+    } else if (mode === 12) {
       // Hukum Nilai Sisi Poligon + Titik Hitam (100% Monokrom)
       var targetSum = rng() < 0.5 ? 8 : 9;
       var polySides = [3, 4, 5, 6];
@@ -1083,6 +1083,116 @@ window.SKD_DRILL_FIGURAL = function (seed, count) {
         q: "Empat gambar di bawah ini memenuhi satu hukum nilai yang sama antara <b>jumlah sisi bangun</b> dan <b>jumlah titik</b> di dalamnya. Temukan SATU gambar yang tidak sesuai:",
         o: built12.o, a: built12.a,
         e: "Hitung total (Jumlah Sisi + Jumlah Titik) di setiap kotak. Keempat opsi lainnya selalu berjumlah tepat " + targetSum + " (segitiga+" + (targetSum - 3) + ", persegi+" + (targetSum - 4) + ", segilima+" + (targetSum - 5) + ", segienam+" + (targetSum - 6) + "). Hanya opsi kunci yang berjumlah " + (oddSide + oddDots) + " (" + oddSide + " sisi + " + oddDots + " titik)."
+      });
+    } else if (mode === 13) {
+      // #22: Lipatan Segitiga Diagonal & Lubang Asimetris (Monokrom CAT BKN)
+      var diagPresets = [
+        { a: [18, 52], b: [26, 64] },
+        { a: [16, 46], b: [32, 62] },
+        { a: [20, 58], b: [36, 66] }
+      ];
+      var dp = diagPresets[Math.floor(rng() * diagPresets.length)];
+      var holeD = function (x, y, sq) {
+        return sq
+          ? '<rect x="' + (x - 4) + '" y="' + (y - 4) + '" width="8" height="8" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>'
+          : '<circle cx="' + x + '" cy="' + y + '" r="4.3" fill="#111827"/>';
+      };
+      var f1 = box(
+        '<polygon points="4,4 76,4 76,76" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="3 2"/>' +
+        '<line x1="4" y1="4" x2="76" y2="76" stroke="#111827" stroke-width="1.8" stroke-dasharray="4 3"/>' +
+        '<path d="M56,24 L32,48 M32,48 L34,38 M32,48 L42,46" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+        false
+      );
+      var f2 = box(
+        '<polygon points="4,4 76,76 4,76" fill="#FFFFFF" stroke="#111827" stroke-width="1.8"/>' +
+        '<polygon points="4,4 76,4 76,76" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1"/>' +
+        holeD(dp.a[0], dp.a[1], false) + holeD(dp.b[0], dp.b[1], true),
+        false
+      );
+      var drawDiagOut = function (kindU) {
+        var g = '<line x1="4" y1="4" x2="76" y2="76" stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="3 3"/>';
+        var pts = [{ x: dp.a[0], y: dp.a[1], s: false }, { x: dp.b[0], y: dp.b[1], s: true }];
+        pts.forEach(function (pt) {
+          g += holeD(pt.x, pt.y, pt.s);
+          if (kindU === "ok") g += holeD(pt.y, pt.x, pt.s); // cermin diagonal y = x
+          else if (kindU === "horiz") g += holeD(80 - pt.x, pt.y, pt.s);
+          else if (kindU === "vert") g += holeD(pt.x, 80 - pt.y, pt.s);
+          else if (kindU === "rot180") g += holeD(80 - pt.x, 80 - pt.y, pt.s);
+          else g += holeD(80 - pt.y, 80 - pt.x, pt.s);
+        });
+        return box(g, true);
+      };
+      var dHtml = '<div class="skd-fig-row">' + f1 + '<span class="skd-fig-arr">→</span>' + f2 + '<span class="skd-fig-arr">→</span>' + qBox() + '</div>';
+      var b13 = shuffleOpts(drawDiagOut("ok"), [drawDiagOut("horiz"), drawDiagOut("vert"), drawDiagOut("rot180"), drawDiagOut("anti")]);
+      out.push({
+        g: "TIU · Figural Lipatan Segitiga",
+        fig: true,
+        q: "Kertas persegi dilipat diagonal membentuk segitiga lalu dilubangi dua titik. Jika dibuka kembali, hasil lubang yang tepat adalah:" + dHtml,
+        o: b13.o, a: b13.a,
+        e: "Lipatan sepanjang diagonal utama (kiri atas ke kanan bawah) mencerminkan koordinat (x, y) menjadi (y, x). Titik bulat & kotak di segitiga kiri bawah muncul simetris terhadap garis diagonal di segitiga kanan atas."
+      });
+    } else if (mode === 14) {
+      // #23: Seri 5 Kotak (4 Kotak -> ?) dengan 2 Objek Independen Berlawanan Arah
+      var cStart5 = Math.floor(rng() * 4);
+      var pStart5 = [0, 90, 180, 270][Math.floor(rng() * 4)];
+      var kd5 = kinds[Math.floor(rng() * kinds.length)];
+      var draw5 = function (step, isOpt, ovC, ovR) {
+        var ci = (cStart5 + (ovC != null ? ovC : step) + 16) % 4;
+        var rt = (pStart5 + (ovR != null ? ovR : -step * 90) + 720) % 360;
+        var fI = step % 2 === 0 ? 2 : 0;
+        return box(shape(kd5, fI, rt, 0.92) + dotAt(ci, step % 2 === 0), isOpt);
+      };
+      var row5 = '<div class="skd-fig-row">';
+      for (var s5 = 0; s5 < 4; s5++) row5 += draw5(s5, false) + '<span class="skd-fig-arr">→</span>';
+      row5 += qBox() + '</div>';
+      var b14 = shuffleOpts(draw5(4, true), [
+        draw5(4, true, 3, -360),
+        draw5(4, true, 4, -270),
+        draw5(3, true, 4, -360),
+        draw5(4, true, 5, -90)
+      ]);
+      out.push({
+        g: "TIU · Figural Seri 5 Kotak",
+        fig: true,
+        q: "Amati pola 4 kotak berurutan berikut (2 objek bergerak berlawanan arah). Kotak ke-5 yang tepat adalah:" + row5,
+        o: b14.o, a: b14.a,
+        e: "Ada 3 aturan serentak: (1) titik sudut bergerak 1 sudut searah jarum jam tiap langkah (kotak ke-5 kembali ke sudut awal), (2) objek tengah berputar 90° berlawanan jarum jam tiap langkah (kotak ke-5 genap 360° kembali arah awal), dan (3) warna isi berganti hitam ↔ putih tiap kotak (kotak ke-5 hitam)."
+      });
+    } else {
+      // #24: Matriks 3x3 Operasi Simbol (Tambah Elemen: Kolom 3 = Kolom 1 + Kolom 2)
+      var symK = Math.floor(rng() * 3); // 0=lingkaran, 1=segitiga, 2=persegi
+      var symN = ["lingkaran", "segitiga", "persegi"][symK];
+      var pos6 = [[24, 24], [56, 24], [24, 56], [56, 56], [40, 40], [40, 20]];
+      var drawCnt = function (n, isOpt) {
+        var g = "";
+        var coords = n <= 4 ? pos6.slice(0, n) : (n === 5 ? pos6.slice(0, 5) : [[22, 22], [40, 22], [58, 22], [22, 56], [40, 56], [58, 56]]);
+        for (var c = 0; c < coords.length; c++) {
+          g += miniSym(symK, coords[c][0], coords[c][1], 7.2, { fill: c % 2 === 0 ? "#111827" : "#FFFFFF" });
+        }
+        return box(g, isOpt, true);
+      };
+      var rowsM = [
+        [1, 2, 3],
+        [2, 2, 4],
+        [2, 3, 5]
+      ];
+      if (rng() < 0.5) rowsM = [[1, 3, 4], [2, 1, 3], [2, 4, 6]];
+      var matS = '<div class="skd-fig-mat">';
+      for (var rm = 0; rm < 3; rm++) {
+        for (var cm = 0; cm < 3; cm++) {
+          matS += (rm === 2 && cm === 2) ? qBox(true) : drawCnt(rowsM[rm][cm], false);
+        }
+      }
+      matS += '</div>';
+      var ansN = rowsM[2][2];
+      var distNums = [1, 2, 3, 4, 5, 6].filter(function (n) { return n !== ansN; }).sort(function () { return rng() - 0.5; }).slice(0, 4);
+      var b15 = shuffleOpts(drawCnt(ansN, true), distNums.map(function (n) { return drawCnt(n, true); }));
+      out.push({
+        g: "TIU · Figural Matriks Operasi Simbol",
+        fig: true,
+        q: "Cermati jumlah simbol di setiap baris matriks 3×3 berikut! Kotak kanan bawah yang tepat adalah:" + matS,
+        o: b15.o, a: b15.a,
+        e: "Pola operasi penambahan horizontal tiap baris: jumlah " + symN + " di Kolom 3 = Kolom 1 + Kolom 2. Baris ke-3 berisi " + rowsM[2][0] + " + " + rowsM[2][1] + " = " + ansN + " simbol."
       });
     }
   }

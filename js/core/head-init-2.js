@@ -69,36 +69,93 @@ if(window.ResizeObserver){window.ResizeObserver=class extends ResizeObserver{con
     window.MutationObserver.prototype = OrigMO.prototype;
   }
 
-  /* #84: Proteksi QuotaExceededError pada localStorage (otomatis bersihkan cache non-esensial & ulang simpan) */
+  /* #66: In-memory read-through cache for localStorage + #84 QuotaExceededError Guard */
   try {
+    var origGet = Storage.prototype.getItem;
     var origSet = Storage.prototype.setItem;
+    var origRem = Storage.prototype.removeItem;
+    var origClr = Storage.prototype.clear;
     if (origSet && !Storage.prototype.__skdGuarded) {
       Storage.prototype.__skdGuarded = true;
+      var lsCache = Object.create(null);
+      Storage.prototype.getItem = function (k) {
+        if (this === window.localStorage) {
+          var key = String(k);
+          if (key in lsCache) return lsCache[key];
+          var val = origGet.call(this, key);
+          lsCache[key] = val;
+          return val;
+        }
+        return origGet.call(this, k);
+      };
+      Storage.prototype.removeItem = function (k) {
+        if (this === window.localStorage) delete lsCache[String(k)];
+        return origRem.call(this, k);
+      };
+      Storage.prototype.clear = function () {
+        if (this === window.localStorage) lsCache = Object.create(null);
+        return origClr.call(this);
+      };
+      window.addEventListener("storage", function (ev) {
+        if (!ev || !ev.key) lsCache = Object.create(null);
+        else delete lsCache[ev.key];
+      });
       Storage.prototype.setItem = function (k, v) {
+        var key = String(k), val = String(v);
         try {
-          return origSet.call(this, k, v);
+          origSet.call(this, key, val);
+          if (this === window.localStorage) lsCache[key] = val;
+          return;
         } catch (err) {
           if (this === window.localStorage && err && (err.name === "QuotaExceededError" || err.code === 22)) {
             try {
               var toDel = [];
               for (var i = 0; i < localStorage.length; i++) {
-                var key = localStorage.key(i);
-                if (key && (/^skd-offcache-/.test(key) || key === "skd-ar-hist")) toDel.push(key);
+                var dk = localStorage.key(i);
+                if (dk && (/^skd-offcache-/.test(dk) || dk === "skd-ar-hist")) toDel.push(dk);
               }
-              toDel.forEach(function (dk) { try { localStorage.removeItem(dk); } catch (e) {} });
-              var snaps = localStorage.getItem("skd-pro-snapshots");
+              toDel.forEach(function (dk) { try { origRem.call(localStorage, dk); delete lsCache[dk]; } catch (e) {} });
+              var snaps = origGet.call(localStorage, "skd-pro-snapshots");
               if (snaps && snaps.length > 40000) {
                 var arr = JSON.parse(snaps);
                 if (Array.isArray(arr) && arr.length > 1) {
-                  origSet.call(localStorage, "skd-pro-snapshots", JSON.stringify(arr.slice(0, 1)));
+                  var trimmed = JSON.stringify(arr.slice(0, 1));
+                  origSet.call(localStorage, "skd-pro-snapshots", trimmed);
+                  lsCache["skd-pro-snapshots"] = trimmed;
                 }
               }
-              return origSet.call(this, k, v);
+              origSet.call(this, key, val);
+              lsCache[key] = val;
+              return;
             } catch (e2) {}
           }
           throw err;
         }
       };
+    }
+  } catch (e) {}
+
+  /* #75: Auto-Heal corrupted JSON keys in localStorage on boot so app never blanks */
+  try {
+    var jsonKeys = [
+      ["skd-progress", "{}"],
+      ["arena-hist", "[]"],
+      ["arena-hist-del", "[]"],
+      ["arena-best", "{}"],
+      ["skd-skorlog", "[]"],
+      ["skd-drill-hist", "[]"],
+      ["skd-drill-types", "{}"],
+      ["wrong-book", "[]"],
+      ["skd-actlog", "{}"],
+      ["skd-highlights", "{}"]
+    ];
+    for (var ji = 0; ji < jsonKeys.length; ji++) {
+      var jk = jsonKeys[ji][0], raw = localStorage.getItem(jk);
+      if (raw != null && raw !== "") {
+        try { JSON.parse(raw); } catch (badJson) {
+          localStorage.setItem(jk, jsonKeys[ji][1]);
+        }
+      }
     }
   } catch (e) {}
 

@@ -2386,3 +2386,239 @@ html[data-theme="dark"] body section#kopiThanks#kopiThanks#kopiThanks.kopi-thank
     padding: 15px 14px !important;
   }
 }
+
+/* ==========================================================================
+   v347: Materi Tools (Audio TTS + Stabilo), Drilling Quick Pills, Glosarium Window, PWA & CWV
+   ========================================================================== */
+.skd-mat-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1px solid rgba(16, 44, 82, 0.1);
+}
+html[data-theme="dark"] .skd-mat-tools {
+  background: #162236;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+.skd-mt-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(16, 44, 82, 0.16);
+  background: #FFFFFF;
+  color: #102C52;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.skd-mt-btn.is-on {
+  background: #102C52;
+  color: #FFFFFF;
+  border-color: #102C52;
+}
+.skd-mt-btn.is-stop {
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #B91C1C;
+}
+.skd-mt-btn.is-hl {
+  background: #FEF9C3;
+  border-color: rgba(202, 138, 4, 0.4);
+  color: #854D0E;
+}
+html[data-theme="dark"] .skd-mt-btn {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #E2E8F0;
+}
+html[data-theme="dark"] .skd-mt-btn.is-on {
+  background: #F5B800;
+  color: #0F172A;
+  border-color: #F5B800;
+}
+.skd-mt-tip {
+  font-size: 11.5px;
+  color: #64748B;
+  margin-left: auto;
+}
+html[data-theme="dark"] .skd-mt-tip { color: #94A3B8; }
+mark.skd-hl {
+  background: #FEF08A;
+  color: #111827;
+  padding: 1px 3px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+html[data-theme="dark"] mark.skd-hl {
+  background: rgba(250, 204, 21, 0.34);
+  color: #FEF9C3;
+}
+#skdHlPop {
+  position: absolute;
+  z-index: 10090;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #CA8A04;
+  background: #FEF9C3;
+  color: #713F12;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px -8px rgba(113, 63, 18, 0.45);
+  cursor: pointer;
+}
+#skdHlPop[hidden] { display: none !important; }
+
+/* #21, #25, #26: Quick Filter & Mode Pills under Drilling Cards */
+.skd-drill-quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.skd-dq-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.14);
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 12.2px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+.skd-dq-pill.is-speed {
+  background: #FFFBEB;
+  border-color: rgba(217, 119, 6, 0.36);
+  color: #92400E;
+}
+@media (any-hover: hover) {
+  .skd-dq-pill:hover {
+    transform: translateY(-2px);
+    border-color: #102C52;
+  }
+}
+html[data-theme="dark"] .skd-dq-pill {
+  background: #162236;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #E2E8F0;
+}
+html[data-theme="dark"] .skd-dq-pill.is-speed {
+  background: rgba(245, 184, 0, 0.14);
+  border-color: rgba(245, 184, 0, 0.35);
+  color: #FDE68A;
+}
+
+/* #28: Akurasi per Tipe Pola Drilling di Progres Saya */
+.skd-pg-dr-types {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(16, 44, 82, 0.12);
+  font-size: 11.5px;
+}
+.skd-pg-dr-types > span {
+  font-weight: 700;
+  color: #64748B;
+  margin-right: 4px;
+}
+.skd-pg-dr-types em {
+  font-style: normal;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.skd-pg-dr-types em.is-ok { background: #ECFDF5; color: #0F6B3A; }
+.skd-pg-dr-types em.is-mid { background: #FFFBEB; color: #B45309; }
+.skd-pg-dr-types em.is-no { background: #FEF2F2; color: #B91C1C; }
+
+/* #67: Glosarium Windowing */
+.sg-ov [data-gl-hide="1"],
+#view-glosarium [data-gl-hide="1"] {
+  display: none !important;
+}
+
+/* #76: Polite Custom Install PWA Prompt */
+.skd-pwa-prompt {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 10070;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 420px);
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.55);
+}
+.skd-pwa-acts { display: flex; align-items: center; gap: 6px; flex: none; }
+.skd-pwa-ok {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: #F5B800;
+  color: #0F172A;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.skd-pwa-no {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* #79: Error Boundary Bar & #97 CWV Panel */
+.skd-err-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 10110;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #7F1D1D;
+  color: #FEF2F2;
+  font-size: 12px;
+  font-weight: 700;
+}
+.skd-err-bar button {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.skd-cwv-panel {
+  position: fixed;
+  right: 12px;
+  top: 12px;
+  z-index: 10130;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #86EFAC;
+  font: 700 11.5px/1.3 ui-monospace, Menlo, Consolas, monospace;
+}
