@@ -226,10 +226,15 @@
     wrap.dataset.proState = stateSig;
 
     if (!pro) {
+      /* #16: Hindari kotak kunci duplikat jika #bpPanel .pg-lock sudah tampil di atas */
+      if (vp.querySelector("#bpPanel .pg-lock")) {
+        wrap.innerHTML = "";
+        return;
+      }
       wrap.innerHTML =
         '<div class="skd-pj-card">' +
-          '<div class="skd-pj-hd"><h3>Paket Lengkap Progres Saya (Rp5.000 Permanen)</h3><span class="skd-pro-tag">Eksklusif</span></div>' +
-          '<p class="skd-pj-sub">Aktifkan sekali untuk membuka 11 fitur pro yang tersinkron antar HP dan Laptop: Ringkasan Audio Tutor 25 Bab (TWK, TIU, TKP), Profil Pejuang NIP, Generator Jadwal Belajar Otomatis, Perbandingan 2 Tryout, Backup Rollback 3 Versi, Ujian Khusus Soal Salah, Cheat-Sheet A4 per Bab, PDF Pembahasan Tryout, Rapor Mingguan, Auto-Sync Cloud, &amp; Akses Awal Paket TO baru.</p>' +
+          '<div class="skd-pj-hd"><h3>Progres Saya (Rp5.000 Permanen)</h3><span class="skd-pro-tag">Eksklusif</span></div>' +
+          '<p class="skd-pj-sub">Aktifkan sekali untuk membuka seluruh fitur Progres Saya yang tersinkron antar HP dan Laptop: Ringkasan Audio 25 Bab (TWK, TIU, TKP), Profil Pejuang NIP, Jadwal Belajar Otomatis, Perbandingan 2 Tryout, Backup 3 Versi, Ujian Khusus Soal Salah, Cheat-Sheet A4, PDF Pembahasan Tryout, &amp; Rapor Mingguan.</p>' +
           '<button type="button" class="skd-pj-btn pri" id="skdPjUnlock">Aktifkan Progres Saya (Rp5.000)</button>' +
         '</div>';
       wrap.querySelector("#skdPjUnlock").onclick = openActivate;

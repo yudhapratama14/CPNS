@@ -105,6 +105,11 @@
     ];
 
     function openChangelog() {
+      if (typeof window.__skdInfo === "function") {
+        lset("skd-seen-ver", VER);
+        window.__skdInfo("baru");
+        return;
+      }
       var ov = document.getElementById("skdLogOv");
       if (!ov) {
         ov = document.createElement("div");
@@ -156,7 +161,7 @@
         }
       } catch (e) {}
       if (!count) {
-        alert("Belum ada catatan pribadi yang tersimpan. Tulis catatan dulu lewat tombol Catatan di dalam materi ya!");
+        if (window.__skdToast) window.__skdToast("Belum ada catatan pribadi. Tulis catatan dulu lewat tombol Catatan di dalam materi ya!");
         return;
       }
       var blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });

@@ -242,13 +242,13 @@ html[data-theme=dark] .skd-cmp-sc { color: #F8FAFC; }
 }
 #skdToast .skd-t-x {
   flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   border: 0;
   background: transparent;
   color: #64748B;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1;
   display: grid;
   place-items: center;
@@ -288,15 +288,17 @@ html[data-theme="dark"] #skdToast .skd-t-x:hover {
 #skdToast[hidden] { display: none !important; }
 #skdOfflineBar {
   position: fixed;
-  bottom: 14px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
-  z-index: 9999;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: #92400E;
-  color: #FFFBEB;
-  font-size: 12px;
+  z-index: 10085;
+  padding: 9px 15px;
+  border-radius: 14px;
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid rgba(180, 83, 9, 0.25);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+  font-size: 12.5px;
   font-weight: 700;
 }
 #skdOfflineBar[hidden] { display: none !important; }

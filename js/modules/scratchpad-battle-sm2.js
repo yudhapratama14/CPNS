@@ -274,7 +274,7 @@
     }
     var qs = getBattlePool(seed, 15);
     if (!qs.length) {
-      alert("Soal battle sedang dimuat, tunggu 1–2 detik lalu klik lagi ya.");
+      if (window.__skdToast) window.__skdToast("Soal battle sedang dimuat, tunggu 1-2 detik lalu klik lagi ya.");
       return;
     }
     var hasTarget = typeof targetSc === "number" && !isNaN(targetSc) && targetSc >= 0 && targetSc <= 15;

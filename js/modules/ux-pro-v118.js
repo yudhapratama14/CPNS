@@ -54,7 +54,9 @@
       });
       var clr = card.querySelector("#skdFavClr");
       if (clr) clr.onclick = function () {
-        if (!confirm("Hapus semua soal favorit tersimpan?")) return;
+        var doClear = function () { localStorage.removeItem(BM_KEY); renderBm(); if (window.__skdToast) window.__skdToast("Semua soal favorit dihapus."); };
+        if (typeof window.__skdConfirm === "function") { window.__skdConfirm("Hapus semua favorit?", "Semua soal favorit tersimpan akan dihapus.", "Hapus", doClear); return; }
+        doClear(); return;
         lsSet(FAV_KEY, "[]");
         draw();
       };

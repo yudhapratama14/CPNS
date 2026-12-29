@@ -834,13 +834,21 @@ function lockHtml(){
   var wait=false;try{wait=typeof window.__pdPending==="function"&&window.__pdPending()}catch(e){}
   var ic='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   if(wait)return'<div class="bp-card pg-lock"><span class="pg-lic">'+ic+'</span><h3 class="bp-t">Menunggu verifikasi</h3><p class="bp-sub">Bukti pembayaran lu sedang dicek. Begitu kode keluar, Progres langsung aktif di perangkat ini.</p><button type="button" class="bp-btn pri wide" data-pd>Cek status</button></div>';
-  return'<div class="bp-card pg-lock"><span class="pg-lic">'+ic+'</span><h3 class="bp-t">Aktifkan Progres</h3><p class="bp-sub">Pantau kemajuan lu dengan jelas, lalu bawa ke perangkat mana pun.</p>'
-   +'<ul class="pg-perk"><li><b>Ringkasan Audio Materi 25 Bab</b> (TWK, TIU, TKP) lengkap dengan kontrol kecepatan 1x-1,5x</li><li>Download PDF hasil tryout, pembahasannya, dan <b>Cetak PDF ringkasan bab materi</b></li><li>Peta kelemahan per subtes dan titik lemah</li><li>Prediksi skor hari H dan peluang lolos, plus grafik tren per subtes</li><li>Rencana belajar harian yang bergeser otomatis</li></ul>'
-   +'<details class="pg-more"><summary>Lihat semua fitur</summary><ul class="pg-perk"><li>Target skor per subtes dengan prediksi dari tren tryout</li><li>Analisis kecepatan dan jenis kesalahan, serta posisi lu di antara peserta lain</li><li>Rekap mingguan untuk dibagikan dan laporan progres PDF</li><li>Simulator lolos ambang SKD, riwayat tryout, lencana, dan kalender aktivitas</li><li>Profil belajar yang bisa lu personalisasi</li><li>Kode permanen untuk pindah progres antara HP dan komputer</li></ul></details>'
-   +'<div class="pg-why"><b>Ini bukan bayaran belajar.</b> Semua materi, soal, tryout, dan pembahasan tetap gratis. Rp5.000 adalah sumbangan kecil untuk membantu biaya sewa cloud dan server yang menyimpan progres lu, supaya bisa dipindah antar HP dan komputer.</div><div class="pg-price"><b>Rp5.000</b><span>sekali bayar, tanpa langganan</span></div><p class="pg-count" id="pgCount" hidden></p>'
-   +'<button type="button" class="bp-btn pri wide" data-pd>Aktifkan Progres</button><button type="button" class="pg-link" data-pd data-pdtab="terima">Sudah punya kode? Pulihkan</button></div>'+audioPreviewHtml()+previewHtml()+predPreviewHtml()+trendPreviewHtml()+errPreviewHtml()+rankPreviewHtml()+sharePreviewHtml()+simPreviewHtml()+histPreviewHtml()+badgePreviewHtml()+kodePreviewHtml()}
+  return'<div class="bp-card pg-lock"><span class="pg-lic">'+ic+'</span><h3 class="bp-t">Aktifkan Progres Saya</h3><p class="bp-sub">Pantau kemajuan lu dengan jelas, dengarkan ringkasan audio 25 bab, dan simpan ke cloud.</p>'
+   +'<ul class="pg-perk"><li><b>Ringkasan Audio 25 Bab</b> (TWK, TIU, TKP) dengan kontrol kecepatan 1x-1,5x &amp; skip 10 detik</li><li>Download PDF hasil tryout, pembahasannya, dan <b>Cetak PDF ringkasan bab &amp; Cheat-Sheet A4</b></li><li>Peta kelemahan per subtes, prediksi skor hari H, &amp; grafik tren</li><li>Rencana belajar harian 30 hari &amp; sinkronisasi cloud antar HP dan Laptop</li></ul>'
+   +'<details class="pg-more"><summary>Lihat semua fitur</summary><ul class="pg-perk"><li>Target skor per subtes &amp; perbandingan 2 percobaan tryout</li><li>Analisis kecepatan, jenis kesalahan, serta posisi lu di antara peserta lain</li><li>Ujian khusus soal salah lintas bab, rekap mingguan, dan laporan progres PDF</li><li>Simulator lolos ambang SKD, riwayat tryout, lencana, kalender aktivitas &amp; backup 3 versi</li><li>Kode permanen 8 karakter untuk pindah progres antar perangkat</li></ul></details>'
+   +'<div class="pg-why"><b>Ini bukan bayaran belajar.</b> Semua materi, soal, tryout, dan pembahasan tetap gratis. Rp5.000 adalah dukungan kecil untuk biaya cloud dan server agar progres lu aman dan bisa dipindah antar HP dan komputer.</div><div class="pg-price"><b>Rp5.000</b><span>sekali bayar, tanpa langganan</span></div><p class="pg-count" id="pgCount" hidden></p>'
+   +'<button type="button" class="bp-btn pri wide" data-pd>Aktifkan Progres Saya</button><button type="button" class="pg-link" data-pd data-pdtab="terima">Sudah punya kode? Pulihkan</button></div>'
+   +'<div class="skd-pv-tabs" role="tablist" aria-label="Pilih contoh fitur Progres Saya">'
+     +'<button type="button" role="tab" class="is-on" data-pvt="0" aria-selected="true">Audio &amp; Peta</button>'
+     +'<button type="button" role="tab" data-pvt="1" aria-selected="false">Prediksi &amp; Tren</button>'
+     +'<button type="button" role="tab" data-pvt="2" aria-selected="false">Riwayat &amp; Cloud</button>'
+   +'</div>'
+   +'<div class="skd-pv-pane" data-pvp="0">'+audioPreviewHtml()+previewHtml()+simPreviewHtml()+'</div>'
+   +'<div class="skd-pv-pane" data-pvp="1" hidden>'+predPreviewHtml()+trendPreviewHtml()+errPreviewHtml()+rankPreviewHtml()+'</div>'
+   +'<div class="skd-pv-pane" data-pvp="2" hidden>'+sharePreviewHtml()+histPreviewHtml()+badgePreviewHtml()+kodePreviewHtml()+'</div>'}
 function audioPreviewHtml(){
-  return'<div class="bp-card pg-prev"><div class="bp-top"><h3 class="bp-t">Contoh Ringkasan Audio Tutor</h3><span class="bp-chip">Sampel Gratis</span></div>'
+  return'<div class="bp-card pg-prev"><div class="bp-top"><h3 class="bp-t">Contoh Ringkasan Audio</h3><span class="bp-chip">Sampel Gratis</span></div>'
    +'<p class="bp-sub">Dengarkan rangkuman inti materi, rumus cepat, dan jebakan BKN langsung sambil santai. Coba putar sampel bab <b>Nasionalisme</b> di bawah ini:</p>'
    +'<div class="skd-aud-prev-slot" data-aud-id="nas"></div>'
    +'<div class="pg-pt" aria-hidden="true"><span class="on">8 Bab TWK</span><span>11 Bab TIU</span><span>6 Bab TKP</span></div>'
@@ -909,7 +917,7 @@ function render(){
   try{var ae=document.activeElement;if(ui.pp&&panel&&document.body.contains(panel)&&ae&&panel.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))return}catch(e){}
   hideAbout(unlocked());
   if(!mount())return;
-  if(!unlocked()){panel.innerHTML=lockHtml();loadCount();return}
+  if(!unlocked()){panel.innerHTML=lockHtml();panel.querySelectorAll(".skd-pv-tabs button[data-pvt]").forEach(function(b){b.onclick=function(){var t=b.getAttribute("data-pvt");panel.querySelectorAll(".skd-pv-tabs button[data-pvt]").forEach(function(x){var on=x===b;x.classList.toggle("is-on",on);x.setAttribute("aria-selected",on?"true":"false")});panel.querySelectorAll(".skd-pv-pane[data-pvp]").forEach(function(p){p.hidden=p.getAttribute("data-pvp")!==t})}});loadCount();return}
   try{var t=curTab();panel.innerHTML=personCard()+heroCard()+syncBar()+segHtml(t)+'<div class="pg-pane" role="tabpanel">'+paneHtml(t)+'</div>'}catch(e){panel.innerHTML="";return}
   bind();try{bindPers();bindAn()}catch(e){}try{if(window.__rdrMount)window.__rdrMount()}catch(e){}}
 

@@ -246,7 +246,7 @@
     var cs = CHEATS[key];
     if (!cs) return;
     var w = window.open("", "_blank", "width=840,height=1040");
-    if (!w) { alert("Izinkan popup di browser untuk mencetak Cheat-Sheet A4."); return; }
+    if (!w) { if (window.__skdToast) window.__skdToast("Izinkan popup di browser untuk mencetak Cheat-Sheet A4."); return; }
     var html =
       '<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>' + escHtml(cs.title) + '</title>' +
       '<style>@page{size:A4 portrait;margin:12mm}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#0F172A;margin:0;padding:18px;font-size:11.5px;line-height:1.48}' +
@@ -323,19 +323,9 @@
     var host = document.getElementById("skdPgPlus");
     var isPro = isProgresAktif();
 
-    // Also show teaser inside locked Progres Saya (#bpPanel .pg-lock) if not Pro
-    var lockCard = document.querySelector("#bpPanel .pg-lock");
-    if (lockCard && !isPro && !document.getElementById("skdProPerksTeaser")) {
-      var teaser = document.createElement("div");
-      teaser.id = "skdProPerksTeaser";
-      teaser.className = "skd-pro-lockbox";
-      teaser.innerHTML =
-        '<b>Termasuk otomatis di Progres Saya (Rp5.000):</b><br>' +
-        '• <b>Ringkasan Audio Materi 25 Bab</b> (TWK, TIU, TKP) + kontrol kecepatan 1x-1,5x<br>' +
-        '• <b>Cheat-Sheet 1 Halaman Siap Cetak A4</b> (TWK, TIU, TKP)<br>' +
-        '• <b>Peta Jalan Belajar 30 Hari</b> dengan checklist otomatis tersinkron ke cloud';
-      lockCard.appendChild(teaser);
-    }
+    // #17: Teaser perks sudah terintegrasi langsung di #bpPanel .pg-lock agar tidak duplikat
+    var oldTeaser = document.getElementById("skdProPerksTeaser");
+    if (oldTeaser) oldTeaser.remove();
 
     if (!host) return;
 

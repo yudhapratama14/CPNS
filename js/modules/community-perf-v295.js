@@ -1,12 +1,32 @@
 /* ==========================================================================
-   Saku CPNS — Community, Transparency, Diagnostics & Offline Cache (v295)
-   Covers #73-#80, #85, #86, #89, #90
+   Saku CPNS - Community, Transparency, Diagnostics & Offline Cache (v295+)
+   Covers #73-#80, #85, #86, #89, #90 + Global Helpers (#38, #49)
    ========================================================================== */
 (function () {
   "use strict";
 
-  var APP_VER = "v365 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v366 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
+
+  /* #49: Single source of truth untuk status & aktivasi Progres Saya */
+  window.__skdPro = {
+    isPro: function () {
+      try { return (typeof window.__pdKode === "function" && !!window.__pdKode()) || !!localStorage.getItem("pd-kode"); }
+      catch (e) { return false; }
+    },
+    openActivate: function () {
+      if (typeof window.__pdOpen === "function") { window.__pdOpen(); return; }
+      var b = document.getElementById("pdBtn") || document.querySelector("[data-pd], .pd-btn, [data-pd-open]");
+      if (b) b.click();
+    }
+  };
+
+  /* #38: Body scroll lock helper saat modal terbuka */
+  function syncModalLock() {
+    var anyOpen = !!document.querySelector("#skdInfoOv:not([hidden]), #skdUpdOv:not([hidden]), #skdCfmOv:not([hidden]), #skdLogOv:not([hidden])");
+    document.documentElement.classList.toggle("skd-modal-lock", anyOpen);
+  }
+  window.__skdSyncModalLock = syncModalLock;
 
   /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
   window.addEventListener("error", function (e) {
@@ -104,7 +124,7 @@
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
       ov.innerHTML = '<div class="skd-info-box" id="skdInfoBox"></div>';
-      ov.addEventListener("click", function (ev) { if (ev.target === ov) ov.hidden = true; });
+      ov.addEventListener("click", function (ev) { if (ev.target === ov) { ov.hidden = true; syncModalLock(); } });
       document.body.appendChild(ov);
     }
     var box = ov.querySelector("#skdInfoBox");
@@ -134,7 +154,10 @@
         ];
         body = faqs.map(function (f) {
           return '<details class="skd-faq-item"><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>';
-        }).join("");
+        }).join("") +
+        (!((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone || window.__skdPwaDone)
+          ? '<button type="button" class="skd-cache-rst" id="skdFaqInstallBtn" style="margin-top:12px">Pasang Saku CPNS ke Layar Utama (Offline)</button>'
+          : "");
       } else {
         body =
           '<div class="skd-stat-grid">' +
@@ -153,12 +176,25 @@
           '<button type="button" class="skd-info-tab' + (tab === "stat" ? " is-on" : "") + '" data-it="stat">Statistik</button>' +
         '</div>' +
         body;
-      box.querySelector("#skdInfoX").onclick = function () { ov.hidden = true; };
+      box.querySelector("#skdInfoX").onclick = function () { ov.hidden = true; syncModalLock(); };
+      var faqInst = box.querySelector("#skdFaqInstallBtn");
+      if (faqInst) {
+        faqInst.onclick = function () {
+          ov.hidden = true;
+          syncModalLock();
+          if (typeof window.__skdPwaPrompt === "function" && window.__skdPwaPrompt()) return;
+          var msg = window.__skdPwaIos
+            ? "Di Safari iPhone: ketuk ikon Bagikan (kotak panah atas) lalu pilih Tambah ke Layar Utama."
+            : "Ketuk ikon instal di address bar browser atau menu titik tiga lalu pilih Pasang Saku CPNS.";
+          if (typeof window.__skdToast === "function") window.__skdToast(msg, 5200);
+        };
+      }
       box.querySelectorAll("[data-it]").forEach(function (b) {
         b.onclick = function () { tab = b.getAttribute("data-it"); render(); };
       });
     }
     ov.hidden = false;
+    syncModalLock();
     render();
   }
 
@@ -178,9 +214,21 @@
     ex.hidden = !on;
   }
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && document.documentElement.classList.contains("skd-present")) {
+    if (e.key !== "Escape") return;
+    if (document.documentElement.classList.contains("skd-present")) {
       togglePresent(false);
+      return;
     }
+    ["skdCfmOv", "skdUpdOv", "skdInfoOv", "skdLogOv"].some(function (id) {
+      var el = document.getElementById(id);
+      if (el && !el.hidden) {
+        if (id === "skdUpdOv") { try { localStorage.setItem(UPD_KEY, UPD_VER); } catch (_) {} }
+        el.hidden = true;
+        syncModalLock();
+        return true;
+      }
+      return false;
+    });
   });
 
   /* ---- #74: Deep-Link 1 Soal (?soal=sid|idx) ---- */
@@ -374,6 +422,7 @@
         var closePop = function () {
           try { localStorage.setItem(UPD_KEY, UPD_VER); } catch (e) {}
           ov.hidden = true;
+          syncModalLock();
         };
         ov.addEventListener("click", function (ev) { if (ev.target === ov) closePop(); });
         ov.querySelector("#skdUpdClose").onclick = closePop;
@@ -383,6 +432,7 @@
         };
       }
       ov.hidden = false;
+      syncModalLock();
     } catch (e) {}
   }
 

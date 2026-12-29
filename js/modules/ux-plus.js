@@ -252,7 +252,7 @@
   }
 
   function toggleSpeak(btn) {
-    if (!("speechSynthesis" in window)) { alert("Browser ini belum mendukung baca suara."); return; }
+    if (!("speechSynthesis" in window)) { if (window.__skdToast) window.__skdToast("Browser ini belum mendukung baca suara."); return; }
     if (speaking) { stopSpeak(btn); return; }
     var area = document.querySelector("#lesson .lc.materi");
     if (!area) return;

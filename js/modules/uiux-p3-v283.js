@@ -32,7 +32,15 @@
         var x = ov.querySelector(".sr-x");
         if (x) x.click();
       });
-    } else if (window.confirm("Ketikan saran lu belum dikirim. Yakin mau tutup?")) {
+    } else if (typeof window.__skdConfirm === "function") {
+      window.__skdConfirm("Tutup kotak saran?", "Ketikan saran lu belum dikirim. Yakin mau tutup?", "Tutup", function () {
+        ta.value = "";
+        b.click();
+      });
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    } else {
       ov.dataset.skdDirtyOk = "1";
       var x2 = ov.querySelector(".sr-x");
       if (x2) x2.click();

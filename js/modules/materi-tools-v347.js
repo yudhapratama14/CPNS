@@ -183,51 +183,70 @@
   });
 
   /* ==========================================================================
-     Ringkasan Audio Tutor (Pre-generated Neural Voice MP3 per bab - 25/25 ID)
+     Ringkasan Audio (Pre-generated MP3 25/25 bab - preload="none", durasi statis,
+     skip -10d/+10d, persist speed & status sudah didengar, debounced observer)
      ========================================================================== */
   var AUDIO_MAP = {
-    nas: { src: "audio/materi/nas.mp3", title: "Ringkasan Audio · Nasionalisme", sub: "Inti konsep, beda tipis & jebakan BKN" },
-    int: { src: "audio/materi/int.mp3", title: "Ringkasan Audio · Integritas", sub: "9 nilai KPK, gratifikasi & dilema jabatan" },
-    bela: { src: "audio/materi/bela.mp3", title: "Ringkasan Audio · Bela Negara", sub: "5 nilai dasar & aksi nyata non-militer" },
-    pancasila: { src: "audio/materi/pancasila.mp3", title: "Ringkasan Audio · Pancasila", sub: "Beda tipis pengamalan Sila 1 sampai 5" },
-    uud: { src: "audio/materi/uud.mp3", title: "Ringkasan Audio · UUD 1945", sub: "Sistem presidensial, lembaga & pasal kunci" },
-    nkri: { src: "audio/materi/nkri.mp3", title: "Ringkasan Audio · NKRI", sub: "6 urusan absolut pusat & wawasan nusantara" },
-    bti: { src: "audio/materi/bti.mp3", title: "Ringkasan Audio · Bhinneka Tunggal Ika", sub: "Solusi inklusif konflik keberagaman" },
-    bhs: { src: "audio/materi/bhs.mp3", title: "Ringkasan Audio · Bahasa Negara", sub: "Kalimat efektif, ide pokok, EYD V & kata baku" },
-    silo: { src: "audio/materi/silo.mp3", title: "Ringkasan Audio · Silogisme", sub: "Modus ponens, tollens, rantai & jebakan kuantor" },
-    induktif: { src: "audio/materi/induktif.mp3", title: "Ringkasan Audio · Penalaran Induktif", sub: "Anti over-generalisasi & cek kata ekstrem" },
-    analitis: { src: "audio/materi/analitis.mp3", title: "Ringkasan Audio · Analitis", sub: "Trik jangkar, blok nempel & eliminasi cepat" },
-    hitung: { src: "audio/materi/hitung.mp3", title: "Ringkasan Audio · Berhitung", sub: "Pecahan istimewa, selisih kuadrat & taksiran" },
-    deret: { src: "audio/materi/deret.mp3", title: "Ringkasan Audio · Deret Angka", sub: "Urutan scan 5 pola utama dalam 30 detik" },
-    banding: { src: "audio/materi/banding.mp3", title: "Ringkasan Audio · Perbandingan P vs Q", sub: "Trik 3 angka uji & jebakan akar kuadrat" },
-    cerita: { src: "audio/materi/cerita.mp3", title: "Ringkasan Audio · Soal Cerita", sub: "Berbalik nilai, susul-papasan & diskon bertingkat" },
-    ctabel: { src: "audio/materi/ctabel.mp3", title: "Ringkasan Audio · Soal Cerita Tabel", sub: "Baca pertanyaan dulu, cek satuan & rasio cepat" },
-    figanalogi: { src: "audio/materi/figanalogi.mp3", title: "Ringkasan Audio · Figural Analogi", sub: "Bedah 1 elemen mencolok untuk gugurkan opsi" },
-    figmatriks: { src: "audio/materi/figmatriks.mp3", title: "Ringkasan Audio · Penalaran Matriks", sub: "4 pola matriks 3x3 & trik pindah cek kolom" },
-    figserial: { src: "audio/materi/figserial.mp3", title: "Ringkasan Audio · Figural Serial", sub: "Teknik pecah objek ganda & langkah bertingkat" },
-    pel: { src: "audio/materi/pel.mp3", title: "Ringkasan Audio · Pelayanan Publik", sub: "Skor 5 ramah, solutif & tetap taat SOP" },
-    jej: { src: "audio/materi/jej.mp3", title: "Ringkasan Audio · Jejaring Kerja", sub: "Kolaborasi sinergis & hindari hero syndrome" },
-    sos: { src: "audio/materi/sos.mp3", title: "Ringkasan Audio · Sosial Budaya", sub: "Adaptif kearifan lokal & pendekatan persuasif" },
-    tik: { src: "audio/materi/tik.mp3", title: "Ringkasan Audio · Adaptasi TIK", sub: "Pro-inovasi, bantu rekan & jaga keamanan data" },
-    prof: { src: "audio/materi/prof.mp3", title: "Ringkasan Audio · Profesionalisme", sub: "Prioritas tugas, kelola kritik & anti baper" },
-    anti: { src: "audio/materi/anti.mp3", title: "Ringkasan Audio · Anti Radikalisme", sub: "Tegas moderat, edukasi bijak & lapor jalur resmi" }
+    nas: { src: "audio/materi/nas.mp3", dur: "1:56", title: "Ringkasan Audio · Nasionalisme", sub: "Inti konsep, beda tipis & jebakan BKN" },
+    int: { src: "audio/materi/int.mp3", dur: "1:12", title: "Ringkasan Audio · Integritas", sub: "9 nilai KPK, gratifikasi & dilema jabatan" },
+    bela: { src: "audio/materi/bela.mp3", dur: "1:20", title: "Ringkasan Audio · Bela Negara", sub: "5 nilai dasar & aksi nyata non-militer" },
+    pancasila: { src: "audio/materi/pancasila.mp3", dur: "1:14", title: "Ringkasan Audio · Pancasila", sub: "Beda tipis pengamalan Sila 1 sampai 5" },
+    uud: { src: "audio/materi/uud.mp3", dur: "1:16", title: "Ringkasan Audio · UUD 1945", sub: "Sistem presidensial, lembaga & pasal kunci" },
+    nkri: { src: "audio/materi/nkri.mp3", dur: "1:09", title: "Ringkasan Audio · NKRI", sub: "6 urusan absolut pusat & wawasan nusantara" },
+    bti: { src: "audio/materi/bti.mp3", dur: "1:05", title: "Ringkasan Audio · Bhinneka Tunggal Ika", sub: "Solusi inklusif konflik keberagaman" },
+    bhs: { src: "audio/materi/bhs.mp3", dur: "1:06", title: "Ringkasan Audio · Bahasa Negara", sub: "Kalimat efektif, ide pokok, EYD V & kata baku" },
+    silo: { src: "audio/materi/silo.mp3", dur: "1:10", title: "Ringkasan Audio · Silogisme", sub: "Modus ponens, tollens, rantai & jebakan kuantor" },
+    induktif: { src: "audio/materi/induktif.mp3", dur: "1:04", title: "Ringkasan Audio · Penalaran Induktif", sub: "Anti over-generalisasi & cek kata ekstrem" },
+    analitis: { src: "audio/materi/analitis.mp3", dur: "1:08", title: "Ringkasan Audio · Analitis", sub: "Trik jangkar, blok nempel & eliminasi cepat" },
+    hitung: { src: "audio/materi/hitung.mp3", dur: "1:06", title: "Ringkasan Audio · Berhitung", sub: "Pecahan istimewa, selisih kuadrat & taksiran" },
+    deret: { src: "audio/materi/deret.mp3", dur: "1:04", title: "Ringkasan Audio · Deret Angka", sub: "Urutan scan 5 pola utama dalam 30 detik" },
+    banding: { src: "audio/materi/banding.mp3", dur: "1:08", title: "Ringkasan Audio · Perbandingan P vs Q", sub: "Trik 3 angka uji & jebakan akar kuadrat" },
+    cerita: { src: "audio/materi/cerita.mp3", dur: "1:05", title: "Ringkasan Audio · Soal Cerita", sub: "Berbalik nilai, susul-papasan & diskon bertingkat" },
+    ctabel: { src: "audio/materi/ctabel.mp3", dur: "0:56", title: "Ringkasan Audio · Soal Cerita Tabel", sub: "Baca pertanyaan dulu, cek satuan & rasio cepat" },
+    figanalogi: { src: "audio/materi/figanalogi.mp3", dur: "1:01", title: "Ringkasan Audio · Figural Analogi", sub: "Bedah 1 elemen mencolok untuk gugurkan opsi" },
+    figmatriks: { src: "audio/materi/figmatriks.mp3", dur: "1:02", title: "Ringkasan Audio · Penalaran Matriks", sub: "4 pola matriks 3x3 & trik pindah cek kolom" },
+    figserial: { src: "audio/materi/figserial.mp3", dur: "0:58", title: "Ringkasan Audio · Figural Serial", sub: "Teknik pecah objek ganda & langkah bertingkat" },
+    pel: { src: "audio/materi/pel.mp3", dur: "1:02", title: "Ringkasan Audio · Pelayanan Publik", sub: "Skor 5 ramah, solutif & tetap taat SOP" },
+    jej: { src: "audio/materi/jej.mp3", dur: "0:59", title: "Ringkasan Audio · Jejaring Kerja", sub: "Kolaborasi sinergis & hindari hero syndrome" },
+    sos: { src: "audio/materi/sos.mp3", dur: "0:52", title: "Ringkasan Audio · Sosial Budaya", sub: "Adaptif kearifan lokal & pendekatan persuasif" },
+    tik: { src: "audio/materi/tik.mp3", dur: "0:52", title: "Ringkasan Audio · Adaptasi TIK", sub: "Pro-inovasi, bantu rekan & jaga keamanan data" },
+    prof: { src: "audio/materi/prof.mp3", dur: "0:59", title: "Ringkasan Audio · Profesionalisme", sub: "Prioritas tugas, kelola kritik & anti baper" },
+    anti: { src: "audio/materi/anti.mp3", dur: "0:56", title: "Ringkasan Audio · Anti Radikalisme", sub: "Tegas moderat, edukasi bijak & lapor jalur resmi" }
   };
   var PLAY_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
   var PAUSE_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
   var LOCK_ICO = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
+  var HP_ICO = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.5"/><rect x="18" y="14" width="4" height="6" rx="1.5"/></svg>';
   var SPEEDS = [1, 1.25, 1.5];
   var audEl = null;
+  var prevAudEl = null;
   var audBab = "";
-  var audRateIdx = 0;
+  var audRateIdx = Math.max(0, Math.min(SPEEDS.length - 1, parseInt(lsGet("skd-aud-rate", "0"), 10) || 0));
 
   function isPro() {
+    if (window.__skdPro && typeof window.__skdPro.isPro === "function") return window.__skdPro.isPro();
     try { return (typeof window.__pdKode === "function" && !!window.__pdKode()) || !!lsGet("pd-kode", ""); }
     catch (e) { return false; }
   }
   function openActivate() {
+    if (window.__skdPro && typeof window.__skdPro.openActivate === "function") { window.__skdPro.openActivate(); return; }
     if (typeof window.__pdOpen === "function") { window.__pdOpen(); return; }
     var b = document.getElementById("pdBtn") || document.querySelector("[data-pd], .pd-btn, [data-pd-open]");
     if (b) b.click();
+  }
+  function getAudDone() { var o = lsJson("skd-aud-done", {}); return (o && typeof o === "object") ? o : {}; }
+  function markAudDone(id) {
+    var o = getAudDone();
+    if (o[id]) return;
+    o[id] = 1;
+    lsSet("skd-aud-done", JSON.stringify(o));
+  }
+  function getAudPos(id) { var o = lsJson("skd-aud-pos", {}); return (o && typeof o[id] === "number") ? o[id] : 0; }
+  function saveAudPos(id, sec) {
+    var o = lsJson("skd-aud-pos", {});
+    if (!o || typeof o !== "object") o = {};
+    o[id] = Math.floor(sec || 0);
+    lsSet("skd-aud-pos", JSON.stringify(o));
   }
 
   function curAudioId(ls) {
@@ -247,9 +266,12 @@
   }
 
   function stopAudio() {
-    if (audEl) {
-      try { audEl.pause(); } catch (e) {}
-    }
+    if (audEl) { try { audEl.pause(); } catch (e) {} }
+    if (prevAudEl) { try { prevAudEl.pause(); } catch (e) {} }
+  }
+
+  function anyOverlayOpen() {
+    return !!document.querySelector("#pdOv:not([hidden]), #skdInfoOv:not([hidden]), #skdUpdOv:not([hidden]), .kp-ov.is-open, #drOv:not([hidden]), #view-tryout.is-active");
   }
 
   function mountAudio(ls) {
@@ -264,7 +286,8 @@
     }
     var pro = isPro();
     var unlocked = pro || id === "nas";
-    var stateKey = id + ":" + (pro ? "pro" : (unlocked ? "free" : "lock"));
+    var done = !!getAudDone()[id];
+    var stateKey = id + ":" + (pro ? "pro" : (unlocked ? "free" : "lock")) + ":" + (done ? "1" : "0");
     if (old && old.dataset.state === stateKey) return;
     if (old) old.remove();
     stopAudio();
@@ -284,7 +307,7 @@
             '<span class="skd-aud-ttl">' + cfg.title + "</span>" +
             '<span class="skd-aud-tag">Progres Saya</span>' +
           "</div>" +
-          '<div class="skd-aud-sub">' + cfg.sub + " · Buka semua 25 audio tutor sekali bayar Rp5.000</div>" +
+          '<div class="skd-aud-sub">' + cfg.dur + " · Buka semua 25 audio sekali bayar Rp5.000</div>" +
         "</div>" +
         '<button type="button" class="skd-aud-unlock">Buka Audio</button>';
       bar.querySelector(".skd-aud-unlock").onclick = openActivate;
@@ -294,23 +317,28 @@
 
     if (!audEl) {
       audEl = new Audio();
-      audEl.preload = "metadata";
+      audEl.preload = "none";
     }
-    audEl.src = cfg.src + "?v=358";
+    audEl.src = cfg.src + "?v=366";
     audEl.playbackRate = SPEEDS[audRateIdx];
+    var savedPos = getAudPos(id);
+    var posRestored = false;
 
-    bar.className = "skd-aud-bar";
+    bar.className = "skd-aud-bar" + (done ? " is-done" : "");
     bar.innerHTML =
       '<button type="button" class="skd-aud-play" aria-label="Putar ringkasan audio">' + PLAY_ICO + "</button>" +
       '<div class="skd-aud-mid">' +
         '<div class="skd-aud-top">' +
           '<span class="skd-aud-ttl">' + cfg.title + "</span>" +
           (!pro && id === "nas" ? '<span class="skd-aud-free">Sampel Gratis</span>' : "") +
+          (done ? '<span class="skd-aud-done">✓ Sudah didengar</span>' : "") +
           '<span class="skd-aud-sub">' + cfg.sub + "</span>" +
         "</div>" +
         '<div class="skd-aud-ctrl">' +
+          '<button type="button" class="skd-aud-skp" data-d="-10" aria-label="Mundur 10 detik">-10d</button>' +
           '<input type="range" class="skd-aud-seek" min="0" max="100" value="0" step="0.1" aria-label="Posisi audio">' +
-          '<span class="skd-aud-tm">0:00 / --:--</span>' +
+          '<button type="button" class="skd-aud-skp" data-d="10" aria-label="Maju 10 detik">+10d</button>' +
+          '<span class="skd-aud-tm">' + (savedPos > 3 ? fmtTime(savedPos) : "0:00") + " / " + cfg.dur + "</span>" +
         "</div>" +
       "</div>" +
       '<button type="button" class="skd-aud-spd" aria-label="Kecepatan putar">' + SPEEDS[audRateIdx] + "x</button>";
@@ -319,6 +347,7 @@
     var seek = bar.querySelector(".skd-aud-seek");
     var tm = bar.querySelector(".skd-aud-tm");
     var btnSpd = bar.querySelector(".skd-aud-spd");
+    var lastSaveT = 0;
 
     function syncUI() {
       var playing = audEl && !audEl.paused && !audEl.ended;
@@ -334,17 +363,35 @@
       if (isFinite(dur) && dur > 0) {
         seek.value = String((cur / dur) * 100);
         tm.textContent = fmtTime(cur) + " / " + fmtTime(dur);
+        if (cur / dur >= 0.85 && !bar.classList.contains("is-done")) {
+          markAudDone(id);
+          bar.classList.add("is-done");
+        }
       } else {
-        tm.textContent = fmtTime(cur) + " / --:--";
+        tm.textContent = fmtTime(cur) + " / " + cfg.dur;
+      }
+      var now = Date.now();
+      if (now - lastSaveT > 3000 && cur > 2) {
+        lastSaveT = now;
+        saveAudPos(id, cur);
       }
     }
 
-    audEl.onloadedmetadata = syncTime;
+    audEl.onloadedmetadata = function () {
+      if (!posRestored && savedPos > 3 && isFinite(audEl.duration) && savedPos < audEl.duration - 4) {
+        posRestored = true;
+        try { audEl.currentTime = savedPos; } catch (e) {}
+      }
+      syncTime();
+    };
     audEl.ondurationchange = syncTime;
     audEl.ontimeupdate = syncTime;
     audEl.onplay = syncUI;
     audEl.onpause = syncUI;
     audEl.onended = function () {
+      markAudDone(id);
+      saveAudPos(id, 0);
+      bar.classList.add("is-done");
       syncUI();
       if (audEl) audEl.currentTime = 0;
       syncTime();
@@ -353,12 +400,24 @@
     btnPlay.onclick = function () {
       if (!audEl) return;
       if (audEl.paused) {
+        if (prevAudEl) { try { prevAudEl.pause(); } catch (e) {} }
+        audEl.playbackRate = SPEEDS[audRateIdx];
         var p = audEl.play();
         if (p && typeof p.catch === "function") p.catch(function () {});
       } else {
         audEl.pause();
       }
     };
+
+    bar.querySelectorAll(".skd-aud-skp").forEach(function (sb) {
+      sb.onclick = function () {
+        if (!audEl) return;
+        var delta = Number(sb.getAttribute("data-d")) || 0;
+        var dur = isFinite(audEl.duration) ? audEl.duration : 999;
+        audEl.currentTime = Math.max(0, Math.min(dur, (audEl.currentTime || 0) + delta));
+        syncTime();
+      };
+    });
 
     seek.oninput = function () {
       if (!audEl || !isFinite(audEl.duration) || !audEl.duration) return;
@@ -368,6 +427,7 @@
 
     btnSpd.onclick = function () {
       audRateIdx = (audRateIdx + 1) % SPEEDS.length;
+      lsSet("skd-aud-rate", String(audRateIdx));
       if (audEl) audEl.playbackRate = SPEEDS[audRateIdx];
       btnSpd.textContent = SPEEDS[audRateIdx] + "x";
     };
@@ -376,7 +436,6 @@
   }
 
   /* Hydrate custom audio preview player inside locked Progres Saya (.skd-aud-prev-slot) */
-  var prevAudEl = null;
   function mountPreviewAudio() {
     var vp = document.getElementById("view-progres");
     if (!vp || !vp.classList.contains("is-active")) {
@@ -390,21 +449,21 @@
     var cfg = AUDIO_MAP[id] || AUDIO_MAP.nas;
     if (!prevAudEl) {
       prevAudEl = new Audio();
-      prevAudEl.preload = "metadata";
+      prevAudEl.preload = "none";
     }
-    prevAudEl.src = cfg.src + "?v=360";
-    var pRate = 0;
+    prevAudEl.src = cfg.src + "?v=366";
+    prevAudEl.playbackRate = SPEEDS[audRateIdx];
     slot.innerHTML =
       '<div class="skd-aud-bar" style="margin:8px 0">' +
         '<button type="button" class="skd-aud-play" aria-label="Putar sampel audio">' + PLAY_ICO + "</button>" +
         '<div class="skd-aud-mid">' +
-          '<div class="skd-aud-top"><span class="skd-aud-ttl">Nasionalisme (1:55)</span></div>' +
+          '<div class="skd-aud-top"><span class="skd-aud-ttl">Nasionalisme (' + cfg.dur + ')</span></div>' +
           '<div class="skd-aud-ctrl">' +
             '<input type="range" class="skd-aud-seek" min="0" max="100" value="0" step="0.1" aria-label="Posisi sampel audio">' +
-            '<span class="skd-aud-tm">0:00 / --:--</span>' +
+            '<span class="skd-aud-tm">0:00 / ' + cfg.dur + "</span>" +
           "</div>" +
         "</div>" +
-        '<button type="button" class="skd-aud-spd" aria-label="Kecepatan putar">1x</button>' +
+        '<button type="button" class="skd-aud-spd" aria-label="Kecepatan putar">' + SPEEDS[audRateIdx] + "x</button>" +
       "</div>";
     var bar = slot.querySelector(".skd-aud-bar");
     var btnPlay = slot.querySelector(".skd-aud-play");
@@ -423,7 +482,7 @@
         seek.value = String((c / d) * 100);
         tm.textContent = fmtTime(c) + " / " + fmtTime(d);
       } else {
-        tm.textContent = fmtTime(c) + " / --:--";
+        tm.textContent = fmtTime(c) + " / " + cfg.dur;
       }
     }
     prevAudEl.onloadedmetadata = pSyncTime;
@@ -435,7 +494,8 @@
     btnPlay.onclick = function () {
       if (!prevAudEl) return;
       if (prevAudEl.paused) {
-        stopAudio();
+        if (audEl) { try { audEl.pause(); } catch (e) {} }
+        prevAudEl.playbackRate = SPEEDS[audRateIdx];
         var p = prevAudEl.play();
         if (p && typeof p.catch === "function") p.catch(function () {});
       } else {
@@ -448,16 +508,35 @@
       pSyncTime();
     };
     btnSpd.onclick = function () {
-      pRate = (pRate + 1) % SPEEDS.length;
-      if (prevAudEl) prevAudEl.playbackRate = SPEEDS[pRate];
-      btnSpd.textContent = SPEEDS[pRate] + "x";
+      audRateIdx = (audRateIdx + 1) % SPEEDS.length;
+      lsSet("skd-aud-rate", String(audRateIdx));
+      if (prevAudEl) prevAudEl.playbackRate = SPEEDS[audRateIdx];
+      btnSpd.textContent = SPEEDS[audRateIdx] + "x";
     };
   }
 
+  /* #25: Badge halus ikon audio di kartu Peta Belajar */
+  function mountCardAudioBadges() {
+    var groups = document.getElementById("groups");
+    if (!groups || groups.offsetParent === null) return;
+    groups.querySelectorAll(".lcard").forEach(function (card) {
+      if (card.querySelector(".skd-card-aud")) return;
+      var meta = card.querySelector(".lmeta, .lm, small");
+      if (!meta) return;
+      var sp = document.createElement("span");
+      sp.className = "skd-card-aud";
+      sp.title = "Tersedia Ringkasan Audio";
+      sp.innerHTML = HP_ICO + " Audio";
+      meta.appendChild(sp);
+    });
+  }
+
   function mountHl() {
+    if (anyOverlayOpen()) stopAudio();
     mountPreviewAudio();
+    mountCardAudioBadges();
     var ls = document.getElementById("lesson");
-    if (!ls || ls.hidden) { hideHlPop(); stopAudio(); return; }
+    if (!ls || ls.hidden) { hideHlPop(); if (audEl) { try { audEl.pause(); } catch (e) {} } return; }
     var bab = curBabKey();
     if (!bab) return;
     if (ls.dataset.hlBab !== bab) {
@@ -468,10 +547,16 @@
     mountAudio(ls);
   }
 
+  var moTimer = 0;
+  function schedMount() {
+    if (moTimer) return;
+    moTimer = setTimeout(function () { moTimer = 0; mountHl(); }, 95);
+  }
+
   function init() {
     mountHl();
-    window.addEventListener("skd-pd-change", mountHl);
-    var obs = new MutationObserver(mountHl);
+    window.addEventListener("skd-pd-change", schedMount);
+    var obs = new MutationObserver(schedMount);
     obs.observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

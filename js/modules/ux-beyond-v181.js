@@ -134,7 +134,7 @@
           });
         }
       } catch (e) {}
-      if (!vqPool.length) { alert("Bank soal teks belum siap."); return; }
+      if (!vqPool.length) { if (window.__skdToast) window.__skdToast("Bank soal teks belum siap."); return; }
       vqIdx = Math.floor(Math.random() * vqPool.length);
 
       var ov = makeModal("skdVoiceOv", "🎙️ Kuis Suara Hands-Free",
@@ -552,7 +552,7 @@
       var kode = "";
       try { kode = typeof window.__pdKode === "function" ? (window.__pdKode() || "") : ""; } catch (e) {}
       if (!kode) {
-        alert("Aktifkan Kode Progres dulu di menu Pindah Progres agar bisa buat link transfer antar-perangkat.");
+        if (window.__skdToast) window.__skdToast("Aktifkan Kode Progres dulu di menu Pindah Progres agar bisa buat link transfer antar-perangkat.");
         return;
       }
       var link = location.origin + location.pathname + "#pd=" + kode;

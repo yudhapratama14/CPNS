@@ -211,7 +211,7 @@
         });
       });
     }
-    if (!pool.length) { alert("Soal sedang dimuat, tunggu sebentar lalu klik lagi ya."); return; }
+    if (!pool.length) { if (window.__skdToast) window.__skdToast("Soal sedang dimuat, tunggu sebentar lalu klik lagi ya."); return; }
     for (var i = pool.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
