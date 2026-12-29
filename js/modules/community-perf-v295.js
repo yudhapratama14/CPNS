@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v384 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v385 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -48,6 +48,12 @@
       "Error lokal: " + (diagErrors.length ? diagErrors.join(" | ") : "0")
     ].join(" · ");
   }
+  window.__skdDiag = {
+    getErrors: function () { return diagErrors.slice(); },
+    clearErrors: function () { diagErrors.length = 0; },
+    getText: getDiagText,
+    getVersion: function () { return APP_VER; }
+  };
 
   /* ---- #85: Integrity Checksum Helper (FNV-1a 32-bit) for Progres JSON ---- */
   window.__skdChecksum = function (str) {

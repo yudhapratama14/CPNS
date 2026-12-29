@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Saku CPNS v384 - Hidden Admin Console (Ctrl+Shift+A + PIN)
+   Saku CPNS v385 - Hidden Admin Console (Ctrl+Shift+A + PIN)
    - Nol tombol terlihat di UI publik; DOM baru dibuat saat admin membuka panel.
-   - 3 Tab: Simulasi & QA, Data Lokal, Shortcut Backend (URL tersimpan lokal saja).
+   - 4 Tab: Sistem (kesehatan & traffic), Donate Terakhir, Saran Terakhir, QA & Data.
    ========================================================================== */
 (function () {
   "use strict";
@@ -11,7 +11,32 @@
   var SESS_KEY = "skd-adm-sess";
   var LINKS_KEY = "skd-adm-links";
   var SIM_BAK_KEY = "skd-adm-sim-bak";
-  var tab = "qa";
+  var ADM_KEY_LS = "skd-adm-backend-key";
+
+  var tab = "sys";
+  var donQuery = "";
+  var sarFilter = "all";
+
+  var state = {
+    sysLoading: false,
+    sysLoaded: false,
+    apiOk: null,
+    apiMs: null,
+    online: null,
+    proCount: null,
+    cacheInfo: null,
+    donLoading: false,
+    donLoaded: false,
+    donErr: "",
+    donList: [],
+    donFromAdmin: false,
+    donStat: null,
+    sarLoading: false,
+    sarLoaded: false,
+    sarErr: "",
+    sarList: [],
+    sarStat: null
+  };
 
   function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v === null ? fb : v; } catch (e) { return fb; } }
   function lsSet(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
@@ -24,6 +49,44 @@
   function notify(msg) {
     if (typeof window.__skdToast === "function") window.__skdToast(msg, 3600);
   }
+  function fmtNum(n) {
+    var x = Number(n);
+    if (!isFinite(x)) return "-";
+    try { return x.toLocaleString("id-ID"); } catch (e) { return String(x); }
+  }
+  function fmtRp(n) {
+    var x = Number(n);
+    if (!isFinite(x) || x <= 0) return "-";
+    return "Rp" + fmtNum(x);
+  }
+  function relTime(ms) {
+    if (!ms || !isFinite(ms)) return "-";
+    var diff = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+    if (diff < 60) return "baru saja";
+    if (diff < 3600) return Math.floor(diff / 60) + " mnt lalu";
+    if (diff < 86400) return Math.floor(diff / 3600) + " jam lalu";
+    var d = Math.floor(diff / 86400);
+    if (d < 30) return d + " hari lalu";
+    return Math.floor(d / 30) + " bln lalu";
+  }
+  function fmtDate(ms) {
+    if (!ms || !isFinite(ms)) return "";
+    try {
+      return new Date(ms).toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return ""; }
+  }
+  function tierInfo(v) {
+    var n = Number(v) || 0;
+    if (n >= 4) return { label: "50rb+ Leader", cls: "t4" };
+    if (n === 3) return { label: "25rb+", cls: "t3" };
+    if (n === 2) return { label: "20rb+", cls: "t2" };
+    if (n === 1) return { label: "10rb+", cls: "t1" };
+    return { label: "<10rb", cls: "t0" };
+  }
+  function katLabel(k) {
+    var m = { "bug": "Bug", "soal-salah": "Soal Salah", "materi-keliru": "Materi Keliru", "saran": "Saran", "lainnya": "Lainnya" };
+    return m[String(k || "").toLowerCase()] || String(k || "Saran");
+  }
 
   async function sha256(str) {
     var buf = new TextEncoder().encode("saku-adm:" + String(str || "").trim());
@@ -34,10 +97,8 @@
   }
 
   function isAuthed() {
-    try {
-      var exp = +sessionStorage.getItem(SESS_KEY) || 0;
-      return exp > Date.now();
-    } catch (e) { return false; }
+    try { return (+sessionStorage.getItem(SESS_KEY) || 0) > Date.now(); }
+    catch (e) { return false; }
   }
   function setAuthed(on) {
     try {
@@ -46,7 +107,7 @@
     } catch (e) {}
   }
 
-  function getStats() {
+  function getLocalStats() {
     var qzMap = typeof QZ !== "undefined" ? QZ : window.QZ;
     var matMap = typeof MATERI !== "undefined" ? MATERI : window.MATERI;
     var qN = 0, mN = 0, lsBytes = 0;
@@ -59,15 +120,37 @@
         lsBytes += (k.length + (localStorage.getItem(k) || "").length) * 2;
       }
     } catch (e) {}
+    var kb = lsBytes / 1024;
+    var pct = Math.min(100, Math.round((kb / 1800) * 100));
     var pro = !!(window.__skdPro ? window.__skdPro.isPro() : lsGet("pd-kode", ""));
     var simOn = lsGet("pd-kode", "") === "ADMPRO99";
     var tier = document.documentElement.getAttribute("data-perf-tier") || "-";
     var lite = document.documentElement.classList.contains("skd-lite");
+    var swOn = "serviceWorker" in navigator && !!navigator.serviceWorker.controller;
+    var errs = (window.__skdDiag && typeof window.__skdDiag.getErrors === "function") ? window.__skdDiag.getErrors() : [];
+    var ver = (window.__skdDiag && typeof window.__skdDiag.getVersion === "function") ? window.__skdDiag.getVersion() : "-";
+
+    var dcl = "-", loadMs = "-", fcp = "-";
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (nav) {
+        if (nav.domContentLoadedEventEnd > 0) dcl = Math.round(nav.domContentLoadedEventEnd) + " ms";
+        if (nav.loadEventEnd > 0) loadMs = Math.round(nav.loadEventEnd) + " ms";
+      }
+      var paints = performance.getEntriesByType && performance.getEntriesByType("paint");
+      if (paints) {
+        for (var j = 0; j < paints.length; j++) {
+          if (paints[j].name === "first-contentful-paint") fcp = Math.round(paints[j].startTime) + " ms";
+        }
+      }
+    } catch (e) {}
+
     return {
-      qN: qN, mN: mN,
-      kb: (lsBytes / 1024).toFixed(1),
-      pro: pro, simOn: simOn,
-      tier: tier, lite: lite
+      qN: qN, mN: mN, kb: kb.toFixed(1), pct: pct,
+      pro: pro, simOn: simOn, tier: tier, lite: lite,
+      swOn: swOn, errs: errs, ver: ver,
+      dcl: dcl, loadMs: loadMs, fcp: fcp,
+      onlineNet: navigator.onLine !== false
     };
   }
 
@@ -78,18 +161,443 @@
     } catch (e) { return {}; }
   }
 
+  function fetchJson(url, opts, ms) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 12000) : null;
+    var o = Object.assign({ cache: "no-store" }, opts || {});
+    if (ctl) o.signal = ctl.signal;
+    return fetch(url, o).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r.json();
+    }, function (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
+
+  function loadSystemData(ov, force) {
+    if (state.sysLoading || (state.sysLoaded && !force)) return;
+    state.sysLoading = true;
+    renderPanel(ov);
+
+    var ep = window.SAKU_ENDPOINT;
+    var tasks = [];
+
+    if ("caches" in window) {
+      tasks.push(
+        caches.keys().then(function (keys) {
+          return Promise.all(keys.map(function (k) {
+            return caches.open(k).then(function (c) { return c.keys(); }).then(function (reqs) { return reqs.length; });
+          })).then(function (counts) {
+            var sum = counts.reduce(function (a, b) { return a + b; }, 0);
+            state.cacheInfo = { caches: keys.length, items: sum, latest: keys[keys.length - 1] || "-" };
+          });
+        }).catch(function () { state.cacheInfo = null; })
+      );
+    }
+
+    if (ep) {
+      var t0 = performance.now();
+      tasks.push(
+        fetchJson(ep + "?a=online", null, 12000).then(function (j) {
+          state.apiMs = Math.round(performance.now() - t0);
+          state.apiOk = !!(j && j.ok);
+          if (j && j.ok) state.online = j;
+        }).catch(function () {
+          state.apiOk = false;
+          state.apiMs = null;
+        })
+      );
+      tasks.push(
+        fetchJson(ep + "?a=jumlah", null, 12000).then(function (j) {
+          if (j && j.ok && j.jumlah != null) state.proCount = j.jumlah;
+        }).catch(function () {})
+      );
+    }
+
+    Promise.all(tasks).then(function () {
+      state.sysLoading = false;
+      state.sysLoaded = true;
+      renderPanel(ov);
+    });
+  }
+
+  function loadAdminBundle(ov, force) {
+    var key = lsGet(ADM_KEY_LS, "").trim();
+    var ep = window.SAKU_ENDPOINT;
+    if (!key || !ep) return Promise.resolve(false);
+    if (state.sarLoading && !force) return Promise.resolve(false);
+    state.sarLoading = true;
+    state.sarErr = "";
+    renderPanel(ov);
+
+    return fetchJson(ep, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ a: "admin_ringkasan", k: key })
+    }, 15000).then(function (j) {
+      state.sarLoading = false;
+      if (j && j.ok && Array.isArray(j.saran)) {
+        state.sarLoaded = true;
+        state.sarList = j.saran;
+        state.sarStat = j.saranStat || null;
+        if (Array.isArray(j.traktir)) {
+          state.donLoaded = true;
+          state.donFromAdmin = true;
+          state.donList = j.traktir.map(function (x) {
+            return { n: x.nama, p: x.pesan, t: x.t, v: x.tier, nominal: x.nominal, status: x.status };
+          });
+          state.donStat = j.traktirStat || null;
+        }
+        renderPanel(ov);
+        return true;
+      }
+      state.sarLoaded = true;
+      state.sarErr = (j && j.err) || "Endpoint admin_ringkasan belum aktif di Apps Script (atau Admin Key salah).";
+      renderPanel(ov);
+      return false;
+    }).catch(function (e) {
+      state.sarLoading = false;
+      state.sarLoaded = true;
+      state.sarErr = "Gagal menghubungi server: " + ((e && e.message) || "timeout");
+      renderPanel(ov);
+      return false;
+    });
+  }
+
+  function loadDonors(ov, force) {
+    if (state.donLoading || (state.donLoaded && !force)) return;
+    var key = lsGet(ADM_KEY_LS, "").trim();
+    var ep = window.SAKU_ENDPOINT;
+    if (!ep) { state.donErr = "SAKU_ENDPOINT tidak ditemukan."; renderPanel(ov); return; }
+
+    state.donLoading = true;
+    state.donErr = "";
+    renderPanel(ov);
+
+    var runPublic = function () {
+      fetchJson(ep, null, 12000).then(function (j) {
+        state.donLoading = false;
+        state.donLoaded = true;
+        if (j && j.ok && Array.isArray(j.list)) {
+          state.donFromAdmin = false;
+          state.donList = j.list;
+          state.donStat = null;
+        } else {
+          state.donErr = "Format data donatur tidak sesuai.";
+        }
+        renderPanel(ov);
+      }).catch(function (e) {
+        state.donLoading = false;
+        state.donLoaded = true;
+        state.donErr = "Gagal mengambil data donatur: " + ((e && e.message) || "offline");
+        renderPanel(ov);
+      });
+    };
+
+    if (key) {
+      loadAdminBundle(ov, force).then(function (ok) {
+        state.donLoading = false;
+        if (!ok) runPublic();
+      });
+    } else {
+      runPublic();
+    }
+  }
+
   function closeModal() {
     var ov = document.getElementById("skdAdmOv");
     if (ov) ov.hidden = true;
     document.documentElement.classList.remove("skd-modal-lock");
   }
 
+  function renderSystemTab(st) {
+    var healthCls = "ok", healthTxt = "Sistem Sehat";
+    if (st.errs.length > 0 || state.apiOk === false || st.pct >= 90) {
+      healthCls = "bad";
+      healthTxt = st.errs.length > 0 ? (st.errs.length + " Error Lokal") : (state.apiOk === false ? "API Bermasalah" : "Storage Penuh");
+    } else if (!st.swOn || (state.apiMs && state.apiMs > 3000) || st.pct >= 70) {
+      healthCls = "warn";
+      healthTxt = "Perlu Cek";
+    }
+
+    var on = state.online;
+    var perHtml = "";
+    if (on && on.per && typeof on.per === "object") {
+      var ks = Object.keys(on.per);
+      if (ks.length) {
+        perHtml = '<div class="adm-pills">' + ks.map(function (k) {
+          return '<span class="adm-pill">' + esc(k) + ': <b>' + esc(on.per[k]) + '</b></span>';
+        }).join("") + '</div>';
+      }
+    }
+
+    var meterCls = st.pct >= 90 ? "bad" : (st.pct >= 70 ? "warn" : "ok");
+    var cacheStr = state.cacheInfo
+      ? (state.cacheInfo.caches + " cache · " + state.cacheInfo.items + " file")
+      : (st.swOn ? "Aktif" : "Belum aktif");
+
+    var errHtml = st.errs.length
+      ? '<div class="adm-err-list">' + st.errs.map(function (e, idx) {
+          return '<div class="adm-err-item"><span>#' + (idx + 1) + '</span>' + esc(e) + '</div>';
+        }).join("") + '</div>'
+      : '<div class="adm-ok-bar">0 error runtime lokal terdeteksi di sesi ini.</div>';
+
+    return (
+      '<div class="adm-bar">' +
+        '<span class="adm-health is-' + healthCls + '">' + esc(healthTxt) + '</span>' +
+        '<span class="adm-ver">' + esc(st.ver) + '</span>' +
+        '<button type="button" class="adm-btn sm" id="admRefSys"' + (state.sysLoading ? " disabled" : "") + '>' + (state.sysLoading ? "Memuat..." : "Refresh") + '</button>' +
+      '</div>' +
+
+      '<div class="adm-sec">' +
+        '<h4>Traffic &amp; Backend Live</h4>' +
+        '<div class="adm-grid four">' +
+          '<div class="adm-stat"><small>Online Sekarang</small><b>' + (on ? fmtNum(on.online) : (state.sysLoading ? "..." : "-")) + '</b></div>' +
+          '<div class="adm-stat"><small>Pengunjung Hari Ini</small><b>' + (on ? fmtNum(on.hariIni) : (state.sysLoading ? "..." : "-")) + '</b></div>' +
+          '<div class="adm-stat"><small>Total Pengunjung</small><b>' + (on ? fmtNum(on.total) : (state.sysLoading ? "..." : "-")) + '</b></div>' +
+          '<div class="adm-stat"><small>Pengguna Progres</small><b>' + (state.proCount != null ? fmtNum(state.proCount) : (state.sysLoading ? "..." : "-")) + '</b></div>' +
+        '</div>' +
+        perHtml +
+        '<div class="adm-grid" style="margin-top:8px">' +
+          '<div class="adm-stat"><small>Status &amp; Latensi API</small><b>' + (state.apiOk === true ? ("OK · " + state.apiMs + " ms") : (state.apiOk === false ? "Offline / Gagal" : "Menguji...")) + '</b></div>' +
+          '<div class="adm-stat"><small>Bank Konten &amp; Audio</small><b>' + st.mN + ' bab · ' + st.qN + ' soal · 25 MP3</b></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="adm-sec">' +
+        '<h4>Performa &amp; Penyimpanan Perangkat</h4>' +
+        '<div class="adm-grid four">' +
+          '<div class="adm-stat"><small>FCP</small><b>' + esc(st.fcp) + '</b></div>' +
+          '<div class="adm-stat"><small>DOM Ready</small><b>' + esc(st.dcl) + '</b></div>' +
+          '<div class="adm-stat"><small>Full Load</small><b>' + esc(st.loadMs) + '</b></div>' +
+          '<div class="adm-stat"><small>Tier · Mode Ringan</small><b>' + esc(st.tier) + ' · ' + (st.lite ? "ON" : "OFF") + '</b></div>' +
+        '</div>' +
+        '<div class="adm-meter-box">' +
+          '<div class="adm-meter-top"><span>LocalStorage: <b>' + st.kb + ' KB</b> / 1.800 KB (' + st.pct + '%)</span><span>SW: <b>' + esc(cacheStr) + '</b></span></div>' +
+          '<div class="adm-meter"><i class="is-' + meterCls + '" style="width:' + st.pct + '%"></i></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="adm-sec">' +
+        '<div class="adm-sec-hd"><h4>Log Error Lokal</h4><div class="adm-acts">' +
+          '<button type="button" class="adm-btn sm" id="admCopyDiag">Salin Diagnostik</button>' +
+          (st.errs.length ? '<button type="button" class="adm-btn sm" id="admClrErr">Bersihkan</button>' : '') +
+        '</div></div>' +
+        errHtml +
+      '</div>'
+    );
+  }
+
+  function renderDonateTab() {
+    var list = state.donList || [];
+    var q = donQuery.trim().toLowerCase();
+    var filtered = q ? list.filter(function (x) {
+      return String(x.n || "").toLowerCase().indexOf(q) > -1 || String(x.p || "").toLowerCase().indexOf(q) > -1;
+    }) : list;
+
+    var leaderN = 0, midN = 0;
+    list.forEach(function (x) {
+      var v = Number(x.v) || 0;
+      if (v >= 4) leaderN++;
+      else if (v >= 2) midN++;
+    });
+    var latestRel = list.length && list[0].t ? relTime(list[0].t) : "-";
+
+    var statsHtml = state.donFromAdmin && state.donStat
+      ? '<div class="adm-grid four">' +
+          '<div class="adm-stat"><small>Approved</small><b>' + fmtNum(state.donStat.approved) + '</b></div>' +
+          '<div class="adm-stat"><small>Pending Cek</small><b>' + fmtNum(state.donStat.pending) + '</b></div>' +
+          '<div class="adm-stat"><small>Total Nominal</small><b>' + fmtRp(state.donStat.totalNominal) + '</b></div>' +
+          '<div class="adm-stat"><small>Terakhir Masuk</small><b>' + esc(latestRel) + '</b></div>' +
+        '</div>'
+      : '<div class="adm-grid four">' +
+          '<div class="adm-stat"><small>Donatur Tampil</small><b>' + fmtNum(list.length) + '</b></div>' +
+          '<div class="adm-stat"><small>The Leader (50rb+)</small><b>' + fmtNum(leaderN) + '</b></div>' +
+          '<div class="adm-stat"><small>Tier 20rb - 49rb</small><b>' + fmtNum(midN) + '</b></div>' +
+          '<div class="adm-stat"><small>Terakhir Masuk</small><b>' + esc(latestRel) + '</b></div>' +
+        '</div>';
+
+    var rowsHtml = "";
+    if (state.donLoading && !list.length) {
+      rowsHtml = '<div class="adm-empty">Mengambil daftar donatur terbaru...</div>';
+    } else if (state.donErr && !list.length) {
+      rowsHtml = '<div class="adm-err">' + esc(state.donErr) + '</div>';
+    } else if (!filtered.length) {
+      rowsHtml = '<div class="adm-empty">Tidak ada donatur yang cocok.</div>';
+    } else {
+      rowsHtml = '<div class="adm-list">' + filtered.slice(0, 60).map(function (x) {
+        var ti = tierInfo(x.v);
+        var badge = (state.donFromAdmin && x.nominal)
+          ? '<span class="adm-badge ' + ti.cls + '">' + esc(fmtRp(x.nominal)) + '</span>'
+          : '<span class="adm-badge ' + ti.cls + '">' + esc(ti.label) + '</span>';
+        var stBadge = (state.donFromAdmin && x.status && x.status !== "approved")
+          ? '<span class="adm-badge pend">' + esc(x.status) + '</span>'
+          : "";
+        return (
+          '<div class="adm-row">' +
+            '<div class="adm-row-top">' +
+              '<div class="adm-row-name"><b>' + esc(x.n || "Anonim") + '</b>' + badge + stBadge + '</div>' +
+              '<span class="adm-row-time" title="' + esc(fmtDate(x.t)) + '">' + esc(relTime(x.t)) + '</span>' +
+            '</div>' +
+            (x.p ? '<p class="adm-row-msg">' + esc(x.p) + '</p>' : '') +
+          '</div>'
+        );
+      }).join("") + '</div>';
+    }
+
+    return (
+      statsHtml +
+      '<div class="adm-toolbar">' +
+        '<input type="search" id="admDonSearch" placeholder="Cari nama atau pesan donatur..." value="' + esc(donQuery) + '">' +
+        '<button type="button" class="adm-btn sm" id="admRefDon"' + (state.donLoading ? " disabled" : "") + '>' + (state.donLoading ? "Memuat..." : "Refresh") + '</button>' +
+      '</div>' +
+      rowsHtml +
+      (!state.donFromAdmin ? '<p class="adm-note">Menampilkan maks 100 donatur approved terbaru. Isi Admin Key di tab Saran untuk melihat nominal asli &amp; status pending.</p>' : '')
+    );
+  }
+
+  function renderSaranTab() {
+    var key = lsGet(ADM_KEY_LS, "").trim();
+    var lk = getLinks();
+
+    if (!key || state.sarErr) {
+      return (
+        '<div class="adm-setup">' +
+          '<h4>Hubungkan Ringkasan Saran Terakhir</h4>' +
+          '<p class="adm-sub">Sheet <b>Saran</b> bersifat privat di backend. Untuk membaca 50 saran terbaru langsung di sini:</p>' +
+          '<ol class="adm-ol">' +
+            '<li>Deploy versi terbaru <code>backend/Code.gs</code> (sudah ditambah fungsi <code>adminRingkasan_</code>) di Google Apps Script.</li>' +
+            '<li>Di Apps Script buka <b>Project Settings &gt; Script Properties</b>, tambah property <code>ADMIN_KEY</code> dengan kode rahasia bebas.</li>' +
+            '<li>Masukkan <code>ADMIN_KEY</code> yang sama di bawah (hanya tersimpan lokal di browser ini).</li>' +
+          '</ol>' +
+          '<div class="adm-pin-form" style="margin-top:10px">' +
+            '<input type="password" id="admKeyIn" placeholder="Masukkan ADMIN_KEY..." value="' + esc(key) + '" autocomplete="off">' +
+            '<button type="button" class="adm-btn pri" id="admSaveKey">Simpan &amp; Muat</button>' +
+          '</div>' +
+          (state.sarErr ? '<p class="adm-err">' + esc(state.sarErr) + '</p>' : '') +
+          '<div class="adm-acts" style="margin-top:10px">' +
+            (lk.sheet ? '<a class="adm-btn sm" href="' + esc(lk.sheet) + '" target="_blank" rel="noopener noreferrer">Buka Google Sheet</a>' : '') +
+            (lk.gas ? '<a class="adm-btn sm" href="' + esc(lk.gas) + '" target="_blank" rel="noopener noreferrer">Buka Apps Script</a>' : '') +
+            (key ? '<button type="button" class="adm-btn sm" id="admDelKey">Hapus Key Lokal</button>' : '') +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    if (state.sarLoading && !state.sarList.length) {
+      return '<div class="adm-empty">Mengambil rangkuman saran terbaru...</div>';
+    }
+
+    var ss = state.sarStat || { total: state.sarList.length, baru: 0, bug: 0, soalSalah: 0, materiKeliru: 0, saran: 0 };
+    var list = state.sarList || [];
+    var filtered = list.filter(function (x) {
+      if (sarFilter === "all") return true;
+      if (sarFilter === "baru") return String(x.status || "").toLowerCase() === "baru";
+      return String(x.kat || "").toLowerCase() === sarFilter;
+    });
+
+    var filters = [
+      ["all", "Semua (" + list.length + ")"],
+      ["baru", "Baru (" + ss.baru + ")"],
+      ["bug", "Bug (" + ss.bug + ")"],
+      ["soal-salah", "Soal (" + ss.soalSalah + ")"],
+      ["materi-keliru", "Materi (" + ss.materiKeliru + ")"],
+      ["saran", "Saran (" + ss.saran + ")"]
+    ];
+
+    var rowsHtml = filtered.length
+      ? '<div class="adm-list">' + filtered.map(function (x) {
+          var isBaru = String(x.status || "").toLowerCase() === "baru";
+          return (
+            '<div class="adm-row">' +
+              '<div class="adm-row-top">' +
+                '<div class="adm-row-name">' +
+                  '<span class="adm-badge kat-' + esc(String(x.kat || "saran").toLowerCase()) + '">' + esc(katLabel(x.kat)) + '</span>' +
+                  '<span class="adm-badge ' + (isBaru ? "pend" : "t0") + '">' + esc(x.status || "baru") + '</span>' +
+                  '<b>' + esc(x.nama || "Anonim") + '</b>' +
+                '</div>' +
+                '<span class="adm-row-time" title="' + esc(fmtDate(x.t)) + '">' + esc(relTime(x.t)) + '</span>' +
+              '</div>' +
+              '<p class="adm-row-msg">' + esc(x.pesan) + '</p>' +
+              (x.hal ? '<div class="adm-row-meta">Halaman: ' + esc(x.hal) + '</div>' : '') +
+            '</div>'
+          );
+        }).join("") + '</div>'
+      : '<div class="adm-empty">Tidak ada saran pada filter ini.</div>';
+
+    return (
+      '<div class="adm-grid four">' +
+        '<div class="adm-stat"><small>Total Saran</small><b>' + fmtNum(ss.total) + '</b></div>' +
+        '<div class="adm-stat"><small>Belum Dibaca</small><b>' + fmtNum(ss.baru) + '</b></div>' +
+        '<div class="adm-stat"><small>Laporan Bug</small><b>' + fmtNum(ss.bug) + '</b></div>' +
+        '<div class="adm-stat"><small>Soal / Materi</small><b>' + fmtNum(ss.soalSalah + ss.materiKeliru) + '</b></div>' +
+      '</div>' +
+      '<div class="adm-toolbar">' +
+        '<div class="adm-chips">' + filters.map(function (f) {
+          return '<button type="button" class="adm-chip' + (sarFilter === f[0] ? " is-on" : "") + '" data-sf="' + f[0] + '">' + esc(f[1]) + '</button>';
+        }).join("") + '</div>' +
+        '<button type="button" class="adm-btn sm" id="admRefSar"' + (state.sarLoading ? " disabled" : "") + '>' + (state.sarLoading ? "Memuat..." : "Refresh") + '</button>' +
+      '</div>' +
+      rowsHtml
+    );
+  }
+
+  function renderQaTab(st) {
+    var lk = getLinks();
+    return (
+      '<div class="adm-sec" style="margin-top:0">' +
+        '<h4>Simulasi &amp; Preview Cepat</h4>' +
+        '<div class="adm-acts">' +
+          '<button type="button" class="adm-btn pri" id="admTogPro">' + (st.simOn ? "Matikan Simulasi PRO (Kembali Gratis)" : "Aktifkan Simulasi Progres Saya (PRO)") + '</button>' +
+          '<button type="button" class="adm-btn" id="admPrevUpd">Preview Pop-up Update</button>' +
+          '<button type="button" class="adm-btn" id="admPrevPd">Preview Modal Aktivasi</button>' +
+          '<button type="button" class="adm-btn" id="admTestToast">Test Toast</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="adm-sec">' +
+        '<h4>Data Lokal &amp; Cache</h4>' +
+        '<div class="adm-acts">' +
+          '<button type="button" class="adm-btn" id="admExpJson">Export Backup JSON</button>' +
+          '<button type="button" class="adm-btn" id="admImpJson">Import Backup JSON</button>' +
+          '<button type="button" class="adm-btn" id="admRstFlags">Reset Flag Pop-up</button>' +
+          '<button type="button" class="adm-btn" id="admClrCache">Bersihkan Cache &amp; SW</button>' +
+        '</div>' +
+        '<input type="file" id="admImpFile" accept="application/json" hidden>' +
+      '</div>' +
+      '<div class="adm-sec">' +
+        '<h4>Ganti PIN Admin (Lokal Perangkat Ini)</h4>' +
+        '<div class="adm-pin-form">' +
+          '<input type="password" id="admNewPin" inputmode="numeric" maxlength="16" placeholder="PIN baru (min 4 digit)">' +
+          '<button type="button" class="adm-btn" id="admSavePin">Simpan PIN</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="adm-sec">' +
+        '<h4>Shortcut Backend (Tersimpan Lokal)</h4>' +
+        '<div class="adm-form">' +
+          '<label><span>Google Sheet Donatur / Saran</span><input type="url" id="admLkSheet" placeholder="https://docs.google.com/spreadsheets/..." value="' + esc(lk.sheet || "") + '"></label>' +
+          '<label><span>Google Apps Script Editor</span><input type="url" id="admLkGas" placeholder="https://script.google.com/..." value="' + esc(lk.gas || "") + '"></label>' +
+          '<label><span>Dashboard Saweria / QRIS</span><input type="url" id="admLkPay" placeholder="https://saweria.co/..." value="' + esc(lk.pay || "") + '"></label>' +
+        '</div>' +
+        '<div class="adm-acts" style="margin-top:8px">' +
+          '<button type="button" class="adm-btn pri" id="admSaveLinks">Simpan Shortcut</button>' +
+          (lk.sheet ? '<a class="adm-btn" href="' + esc(lk.sheet) + '" target="_blank" rel="noopener noreferrer">Buka Sheet</a>' : '') +
+          (lk.gas ? '<a class="adm-btn" href="' + esc(lk.gas) + '" target="_blank" rel="noopener noreferrer">Buka Apps Script</a>' : '') +
+          (lk.pay ? '<a class="adm-btn" href="' + esc(lk.pay) + '" target="_blank" rel="noopener noreferrer">Buka Saweria</a>' : '') +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function renderPanel(ov) {
+    if (!ov || ov.hidden) return;
     var box = ov.querySelector("#skdAdmBox");
+    if (!box) return;
+
     if (!isAuthed()) {
       box.innerHTML =
         '<div class="adm-hd"><h3>Akses Admin</h3><button type="button" class="adm-x" id="admX" aria-label="Tutup">×</button></div>' +
-        '<p class="adm-sub">Masukkan PIN admin untuk membuka panel kontrol lokal.</p>' +
+        '<p class="adm-sub">Masukkan PIN admin untuk membuka dashboard pemantauan.</p>' +
         '<form id="admPinForm" class="adm-pin-form">' +
           '<input type="password" id="admPinIn" inputmode="numeric" maxlength="16" placeholder="PIN Admin" autocomplete="off" required>' +
           '<button type="submit" class="adm-btn pri">Masuk</button>' +
@@ -107,6 +615,7 @@
           if (h === targetHash) {
             setAuthed(true);
             renderPanel(ov);
+            loadSystemData(ov, false);
           } else {
             err.textContent = "PIN tidak sesuai.";
             err.hidden = false;
@@ -121,82 +630,87 @@
       return;
     }
 
-    var st = getStats();
+    var st = getLocalStats();
     var body = "";
-    if (tab === "qa") {
-      body =
-        '<div class="adm-grid">' +
-          '<div class="adm-stat"><small>Sub-bab / Soal</small><b>' + st.mN + ' / ' + st.qN + '</b></div>' +
-          '<div class="adm-stat"><small>LocalStorage</small><b>' + st.kb + ' KB</b></div>' +
-          '<div class="adm-stat"><small>Status Progres</small><b>' + (st.simOn ? "Simulasi PRO" : (st.pro ? "PRO Asli" : "Gratis")) + '</b></div>' +
-          '<div class="adm-stat"><small>Perf Tier / Lite</small><b>' + esc(st.tier) + ' · ' + (st.lite ? "ON" : "OFF") + '</b></div>' +
-        '</div>' +
-        '<div class="adm-sec">' +
-          '<h4>Simulasi &amp; Preview Cepat</h4>' +
-          '<div class="adm-acts">' +
-            '<button type="button" class="adm-btn pri" id="admTogPro">' + (st.simOn ? "Matikan Simulasi PRO (Kembali Gratis)" : "Aktifkan Simulasi Progres Saya (PRO)") + '</button>' +
-            '<button type="button" class="adm-btn" id="admPrevUpd">Preview Pop-up Update</button>' +
-            '<button type="button" class="adm-btn" id="admPrevPd">Preview Modal Aktivasi (#pdOv)</button>' +
-            '<button type="button" class="adm-btn" id="admTestToast">Test Toast Notifikasi</button>' +
-            '<button type="button" class="adm-btn" id="admPingApi">Ping Backend API</button>' +
-          '</div>' +
-          '<p class="adm-note" id="admQaOut"></p>' +
-        '</div>';
-    } else if (tab === "data") {
-      body =
-        '<div class="adm-sec">' +
-          '<h4>Kelola Data Lokal &amp; Cache</h4>' +
-          '<div class="adm-acts">' +
-            '<button type="button" class="adm-btn pri" id="admExpJson">Export Backup JSON</button>' +
-            '<button type="button" class="adm-btn" id="admImpJson">Import Backup JSON</button>' +
-            '<button type="button" class="adm-btn" id="admRstFlags">Reset Flag Pop-up &amp; Onboarding</button>' +
-            '<button type="button" class="adm-btn" id="admClrCache">Bersihkan Cache &amp; SW (Progres Aman)</button>' +
-          '</div>' +
-          '<input type="file" id="admImpFile" accept="application/json" hidden>' +
-        '</div>' +
-        '<div class="adm-sec">' +
-          '<h4>Ganti PIN Admin (Lokal Perangkat Ini)</h4>' +
-          '<div class="adm-pin-form">' +
-            '<input type="password" id="admNewPin" inputmode="numeric" maxlength="16" placeholder="PIN baru (min 4 digit)">' +
-            '<button type="button" class="adm-btn" id="admSavePin">Simpan PIN</button>' +
-          '</div>' +
-        '</div>';
-    } else {
-      var lk = getLinks();
-      body =
-        '<div class="adm-sec">' +
-          '<h4>Shortcut Backend (Tersimpan Lokal, Tidak Ada di Kode Publik)</h4>' +
-          '<div class="adm-form">' +
-            '<label><span>Google Sheet Donatur / Kode Progres</span><input type="url" id="admLkSheet" placeholder="https://docs.google.com/spreadsheets/..." value="' + esc(lk.sheet || "") + '"></label>' +
-            '<label><span>Google Apps Script Editor</span><input type="url" id="admLkGas" placeholder="https://script.google.com/..." value="' + esc(lk.gas || "") + '"></label>' +
-            '<label><span>Dashboard Saweria / QRIS</span><input type="url" id="admLkPay" placeholder="https://saweria.co/..." value="' + esc(lk.pay || "") + '"></label>' +
-          '</div>' +
-          '<div class="adm-acts" style="margin-top:10px">' +
-            '<button type="button" class="adm-btn pri" id="admSaveLinks">Simpan Shortcut</button>' +
-            (lk.sheet ? '<a class="adm-btn" href="' + esc(lk.sheet) + '" target="_blank" rel="noopener noreferrer">Buka Sheet</a>' : "") +
-            (lk.gas ? '<a class="adm-btn" href="' + esc(lk.gas) + '" target="_blank" rel="noopener noreferrer">Buka Apps Script</a>' : "") +
-            (lk.pay ? '<a class="adm-btn" href="' + esc(lk.pay) + '" target="_blank" rel="noopener noreferrer">Buka Saweria</a>' : "") +
-          '</div>' +
-          '<p class="adm-note">Endpoint aktif: <code>' + esc(window.SAKU_ENDPOINT || "(belum diset)") + '</code></p>' +
-        '</div>';
-    }
+    if (tab === "sys") body = renderSystemTab(st);
+    else if (tab === "don") body = renderDonateTab();
+    else if (tab === "sar") body = renderSaranTab();
+    else body = renderQaTab(st);
+
+    var baruBadge = (state.sarStat && state.sarStat.baru > 0) ? (' <span class="adm-dot">' + state.sarStat.baru + '</span>') : "";
 
     box.innerHTML =
-      '<div class="adm-hd"><h3>Panel Admin Terpencil</h3><div class="adm-hd-r"><button type="button" class="adm-btn sm" id="admLock">Kunci</button><button type="button" class="adm-x" id="admX" aria-label="Tutup">×</button></div></div>' +
+      '<div class="adm-hd"><h3>Panel Admin Saku CPNS</h3><div class="adm-hd-r"><button type="button" class="adm-btn sm" id="admLock">Kunci</button><button type="button" class="adm-x" id="admX" aria-label="Tutup">×</button></div></div>' +
       '<div class="adm-tabs">' +
-        '<button type="button" class="' + (tab === "qa" ? "is-on" : "") + '" data-at="qa">Simulasi &amp; QA</button>' +
-        '<button type="button" class="' + (tab === "data" ? "is-on" : "") + '" data-at="data">Data Lokal</button>' +
-        '<button type="button" class="' + (tab === "be" ? "is-on" : "") + '" data-at="be">Backend</button>' +
+        '<button type="button" class="' + (tab === "sys" ? "is-on" : "") + '" data-at="sys">Sistem</button>' +
+        '<button type="button" class="' + (tab === "don" ? "is-on" : "") + '" data-at="don">Donate</button>' +
+        '<button type="button" class="' + (tab === "sar" ? "is-on" : "") + '" data-at="sar">Saran' + baruBadge + '</button>' +
+        '<button type="button" class="' + (tab === "qa" ? "is-on" : "") + '" data-at="qa">QA &amp; Data</button>' +
       '</div>' +
-      body;
+      '<div class="adm-body">' + body + '</div>';
 
     box.querySelector("#admX").onclick = closeModal;
     box.querySelector("#admLock").onclick = function () { setAuthed(false); renderPanel(ov); };
     box.querySelectorAll("[data-at]").forEach(function (b) {
-      b.onclick = function () { tab = b.getAttribute("data-at"); renderPanel(ov); };
+      b.onclick = function () {
+        tab = b.getAttribute("data-at");
+        renderPanel(ov);
+        if (tab === "sys" && !state.sysLoaded) loadSystemData(ov, false);
+        if (tab === "don" && !state.donLoaded) loadDonors(ov, false);
+        if (tab === "sar" && !state.sarLoaded && lsGet(ADM_KEY_LS, "").trim()) loadAdminBundle(ov, false);
+      };
     });
 
-    if (tab === "qa") {
+    if (tab === "sys") {
+      box.querySelector("#admRefSys").onclick = function () { loadSystemData(ov, true); };
+      box.querySelector("#admCopyDiag").onclick = function () {
+        var txt = (window.__skdDiag && typeof window.__skdDiag.getText === "function") ? window.__skdDiag.getText() : st.ver;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { notify("Info diagnostik disalin."); }, function () { notify(txt); });
+        } else { notify(txt); }
+      };
+      var clr = box.querySelector("#admClrErr");
+      if (clr) clr.onclick = function () {
+        if (window.__skdDiag && typeof window.__skdDiag.clearErrors === "function") window.__skdDiag.clearErrors();
+        renderPanel(ov);
+      };
+    } else if (tab === "don") {
+      box.querySelector("#admRefDon").onclick = function () { loadDonors(ov, true); };
+      var ds = box.querySelector("#admDonSearch");
+      if (ds) ds.oninput = function () {
+        donQuery = ds.value;
+        var pos = ds.selectionStart;
+        renderPanel(ov);
+        var ds2 = box.querySelector("#admDonSearch");
+        if (ds2) { ds2.focus(); try { ds2.setSelectionRange(pos, pos); } catch (e) {} }
+      };
+    } else if (tab === "sar") {
+      var saveKeyBtn = box.querySelector("#admSaveKey");
+      if (saveKeyBtn) {
+        saveKeyBtn.onclick = function () {
+          var v = (box.querySelector("#admKeyIn").value || "").trim();
+          if (!v) { notify("Masukkan ADMIN_KEY terlebih dahulu."); return; }
+          lsSet(ADM_KEY_LS, v);
+          state.sarErr = "";
+          loadAdminBundle(ov, true);
+        };
+      }
+      var delKeyBtn = box.querySelector("#admDelKey");
+      if (delKeyBtn) {
+        delKeyBtn.onclick = function () {
+          lsDel(ADM_KEY_LS);
+          state.sarErr = "";
+          state.sarLoaded = false;
+          state.sarList = [];
+          renderPanel(ov);
+        };
+      }
+      var refSar = box.querySelector("#admRefSar");
+      if (refSar) refSar.onclick = function () { loadAdminBundle(ov, true); };
+      box.querySelectorAll("[data-sf]").forEach(function (c) {
+        c.onclick = function () { sarFilter = c.getAttribute("data-sf"); renderPanel(ov); };
+      });
+    } else if (tab === "qa") {
       box.querySelector("#admTogPro").onclick = function () {
         if (lsGet("pd-kode", "") === "ADMPRO99") {
           var bak = lsGet(SIM_BAK_KEY, "");
@@ -220,29 +734,13 @@
         closeModal();
         if (window.__skdPro) window.__skdPro.openActivate();
       };
-      box.querySelector("#admTestToast").onclick = function () {
-        notify("Test toast admin berhasil.");
-      };
-      box.querySelector("#admPingApi").onclick = function () {
-        var out = box.querySelector("#admQaOut");
-        var ep = window.SAKU_ENDPOINT;
-        if (!ep) { out.textContent = "SAKU_ENDPOINT tidak ditemukan."; return; }
-        var t0 = performance.now();
-        out.textContent = "Menguji koneksi ke backend...";
-        fetch(ep + "?a=jumlah", { cache: "no-store" })
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
-            out.textContent = "Backend OK (" + Math.round(performance.now() - t0) + " ms) · jumlah=" + (j && j.jumlah != null ? j.jumlah : "-");
-          })
-          .catch(function (e) { out.textContent = "Gagal ping backend: " + (e && e.message || e); });
-      };
-    } else if (tab === "data") {
+      box.querySelector("#admTestToast").onclick = function () { notify("Test toast admin berhasil."); };
       box.querySelector("#admExpJson").onclick = function () {
         var dump = {};
         try {
           for (var i = 0; i < localStorage.length; i++) {
             var k = localStorage.key(i);
-            if (k && k !== PIN_KEY) dump[k] = localStorage.getItem(k);
+            if (k && k !== PIN_KEY && k !== ADM_KEY_LS) dump[k] = localStorage.getItem(k);
           }
           var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
           var a = document.createElement("a");
@@ -263,7 +761,7 @@
         r.onload = function () {
           try {
             var obj = JSON.parse(String(r.result || "{}"));
-            Object.keys(obj).forEach(function (k) { if (k !== PIN_KEY) lsSet(k, obj[k]); });
+            Object.keys(obj).forEach(function (k) { if (k !== PIN_KEY && k !== ADM_KEY_LS) lsSet(k, obj[k]); });
             try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
             notify("Import selesai. Muat ulang halaman untuk sinkron penuh.");
           } catch (e) { notify("File JSON tidak valid."); }
@@ -285,7 +783,6 @@
         box.querySelector("#admNewPin").value = "";
         notify("PIN admin perangkat ini diperbarui.");
       };
-    } else {
       box.querySelector("#admSaveLinks").onclick = function () {
         var data = {
           sheet: (box.querySelector("#admLkSheet").value || "").trim(),
@@ -314,9 +811,13 @@
     ov.hidden = false;
     document.documentElement.classList.add("skd-modal-lock");
     renderPanel(ov);
+    if (isAuthed()) {
+      if (tab === "sys" && !state.sysLoaded) loadSystemData(ov, false);
+      if (tab === "don" && !state.donLoaded) loadDonors(ov, false);
+      if (tab === "sar" && !state.sarLoaded && lsGet(ADM_KEY_LS, "").trim()) loadAdminBundle(ov, false);
+    }
   }
 
-  /* Trigger utama: Ctrl + Shift + A (tidak terpicu saat sedang mengetik di input/textarea) */
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       var ov = document.getElementById("skdAdmOv");
