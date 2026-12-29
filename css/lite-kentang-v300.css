@@ -3982,6 +3982,42 @@ html[data-theme="dark"] #ar .card.ar-pdf .arp-cform .btn.ghost {
   background: #F8FAFC;
   border: 1px solid rgba(15, 23, 42, 0.08);
 }
+.adm-row.adm-pick { cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease; }
+.adm-row.adm-pick:hover { border-color: rgba(16, 44, 82, 0.25); }
+.adm-row.adm-pick.is-sel { background: #EFF6FF; border-color: #2563EB; }
+.adm-chk { width: 15px; height: 15px; margin: 0 2px 0 0; accent-color: #102C52; cursor: pointer; flex: none; }
+.adm-pbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+}
+.adm-pbar-l { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.adm-pbar-hint { font-size: 11.5px; color: #64748B; }
+.adm-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.adm-prev {
+  width: 100%;
+  height: 150px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  resize: vertical;
+}
+html[data-theme="dark"] .adm-pbar,
+html[data-theme="dark"] .adm-prev { background: #0F172A; border-color: rgba(148, 163, 184, 0.2); color: #E2E8F0; }
+html[data-theme="dark"] .adm-row.adm-pick.is-sel { background: rgba(37, 99, 235, 0.18); border-color: #3B82F6; }
 .adm-row-top {
   display: flex;
   align-items: center;

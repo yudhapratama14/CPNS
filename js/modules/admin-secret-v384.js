@@ -16,6 +16,8 @@
   var tab = "sys";
   var donQuery = "";
   var sarFilter = "all";
+  var sarSel = {};
+  var sarShowPrev = false;
 
   var state = {
     sysLoading: false,
@@ -86,6 +88,77 @@
   function katLabel(k) {
     var m = { "bug": "Bug", "soal-salah": "Soal Salah", "materi-keliru": "Materi Keliru", "saran": "Saran", "lainnya": "Lainnya" };
     return m[String(k || "").toLowerCase()] || String(k || "Saran");
+  }
+  function sarKey(x, idx) {
+    return String(x.t || 0) + "|" + String(x.pesan || "").slice(0, 40) + "|" + (idx != null ? idx : "");
+  }
+  function getSelectedSaran() {
+    var list = state.sarList || [];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      if (sarSel[sarKey(list[i], i)]) out.push(list[i]);
+    }
+    return out;
+  }
+  function buildFixPrompt(items) {
+    var ver = (window.__skdDiag && typeof window.__skdDiag.getVersion === "function") ? window.__skdDiag.getVersion() : "Saku CPNS";
+    var tgl = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    var order = ["bug", "soal-salah", "materi-keliru", "saran", "lainnya"];
+    var groups = {};
+    items.forEach(function (x) {
+      var k = String(x.kat || "lainnya").toLowerCase();
+      if (order.indexOf(k) < 0) k = "lainnya";
+      if (!groups[k]) groups[k] = [];
+      groups[k].push(x);
+    });
+    var lines = [
+      "Tolong kerjakan daftar laporan/saran pengguna Saku CPNS berikut sampai tuntas dan zero-bug.",
+      "Konteks: " + ver + " · Tanggal: " + tgl + " · Total dipilih: " + items.length + " item.",
+      ""
+    ];
+    var num = 1;
+    order.forEach(function (k) {
+      var arr = groups[k];
+      if (!arr || !arr.length) return;
+      lines.push("## " + katLabel(k) + " (" + arr.length + ")");
+      arr.forEach(function (x) {
+        var meta = [];
+        if (x.hal) meta.push("Halaman: " + x.hal);
+        if (x.nama) meta.push("Dari: " + x.nama);
+        if (x.t) meta.push("Waktu: " + fmtDate(x.t));
+        lines.push(num + ". " + String(x.pesan || "").replace(/\s+/g, " ").trim());
+        if (meta.length) lines.push("   [" + meta.join(" · ") + "]");
+        num++;
+      });
+      lines.push("");
+    });
+    lines.push("## Instruksi Pengerjaan:");
+    lines.push("1. Investigasi akar masalah setiap poin di atas pada codebase Saku CPNS dan perbaiki secara tuntas.");
+    lines.push("2. Jika menyangkut UI/UX, pastikan rapi di desktop, mobile (390px), dan dark mode, serta hindari gaya AI-slop.");
+    lines.push("3. Jika menyangkut soal/materi, cek juga soal serupa agar konsisten dan akurat.");
+    lines.push("4. Setelah semua selesai, bump versi (node scripts/bump.js), jalankan npm run verify sampai 100% lulus tanpa error, lalu commit & push ke main (jangan commit folder backend/).");
+    return lines.join("\n");
+  }
+  function downloadTextFile(filename, content) {
+    var blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { try { URL.revokeObjectURL(a.href); } catch (e) {} }, 2000);
+  }
+  function printPromptPdf(content) {
+    var w = window.open("", "_blank", "width=820,height=720");
+    if (!w) { notify("Pop-up diblokir browser. Pakai tombol Download .txt atau Salin Prompt."); return; }
+    w.document.write(
+      '<!doctype html><html><head><meta charset="utf-8"><title>Prompt Perbaikan Saku CPNS</title>' +
+      '<style>body{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:28px;color:#0F172A;line-height:1.55;font-size:13px;white-space:pre-wrap;word-break:break-word}@media print{body{padding:10px}}</style>' +
+      '</head><body>' + esc(content) + '</body></html>'
+    );
+    w.document.close();
+    setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 250);
   }
 
   async function sha256(str) {
@@ -497,11 +570,17 @@
 
     var ss = state.sarStat || { total: state.sarList.length, baru: 0, bug: 0, soalSalah: 0, materiKeliru: 0, saran: 0 };
     var list = state.sarList || [];
-    var filtered = list.filter(function (x) {
+    var indexed = list.map(function (x, i) { return { item: x, key: sarKey(x, i) }; });
+    var filtered = indexed.filter(function (o) {
+      var x = o.item;
       if (sarFilter === "all") return true;
       if (sarFilter === "baru") return String(x.status || "").toLowerCase() === "baru";
       return String(x.kat || "").toLowerCase() === sarFilter;
     });
+
+    var selItems = getSelectedSaran();
+    var selCount = selItems.length;
+    var allVisSelected = filtered.length > 0 && filtered.every(function (o) { return !!sarSel[o.key]; });
 
     var filters = [
       ["all", "Semua (" + list.length + ")"],
@@ -512,13 +591,30 @@
       ["saran", "Saran (" + ss.saran + ")"]
     ];
 
+    var promptBar =
+      '<div class="adm-pbar">' +
+        '<div class="adm-pbar-l">' +
+          '<button type="button" class="adm-btn sm" id="admSelAll">' + (allVisSelected ? "Batal Pilih" : "Pilih Semua") + '</button>' +
+          (selCount ? '<button type="button" class="adm-btn sm" id="admSelClr">Reset (' + selCount + ')</button>' : '<span class="adm-pbar-hint">Centang saran untuk buat prompt</span>') +
+        '</div>' +
+        '<div class="adm-acts">' +
+          '<button type="button" class="adm-btn sm pri" id="admCopyPrompt"' + (selCount ? "" : " disabled") + '>Salin Prompt</button>' +
+          '<button type="button" class="adm-btn sm" id="admDlTxt"' + (selCount ? "" : " disabled") + '>.txt</button>' +
+          '<button type="button" class="adm-btn sm" id="admDlPdf"' + (selCount ? "" : " disabled") + '>PDF</button>' +
+          '<button type="button" class="adm-btn sm" id="admTogPrev"' + (selCount ? "" : " disabled") + '>' + (sarShowPrev ? "Tutup" : "Preview") + '</button>' +
+        '</div>' +
+      '</div>' +
+      (sarShowPrev && selCount ? '<textarea class="adm-prev" id="admPrevTa" readonly>' + esc(buildFixPrompt(selItems)) + '</textarea>' : '');
+
     var rowsHtml = filtered.length
-      ? '<div class="adm-list">' + filtered.map(function (x) {
+      ? '<div class="adm-list">' + filtered.map(function (o) {
+          var x = o.item, k = o.key, on = !!sarSel[k];
           var isBaru = String(x.status || "").toLowerCase() === "baru";
           return (
-            '<div class="adm-row">' +
+            '<div class="adm-row adm-pick' + (on ? " is-sel" : "") + '" data-sk="' + esc(k) + '">' +
               '<div class="adm-row-top">' +
                 '<div class="adm-row-name">' +
+                  '<input type="checkbox" class="adm-chk" data-sk="' + esc(k) + '"' + (on ? " checked" : "") + ' aria-label="Pilih saran">' +
                   '<span class="adm-badge kat-' + esc(String(x.kat || "saran").toLowerCase()) + '">' + esc(katLabel(x.kat)) + '</span>' +
                   '<span class="adm-badge ' + (isBaru ? "pend" : "t0") + '">' + esc(x.status || "baru") + '</span>' +
                   '<b>' + esc(x.nama || "Anonim") + '</b>' +
@@ -548,6 +644,7 @@
           '<button type="button" class="adm-btn sm" id="admDelKey">Putuskan Key</button>' +
         '</div>' +
       '</div>' +
+      promptBar +
       rowsHtml
     );
   }
@@ -738,6 +835,58 @@
       box.querySelectorAll("[data-sf]").forEach(function (c) {
         c.onclick = function () { sarFilter = c.getAttribute("data-sf"); renderPanel(ov); };
       });
+      box.querySelectorAll(".adm-row.adm-pick").forEach(function (row) {
+        row.onclick = function (ev) {
+          var k = row.getAttribute("data-sk");
+          if (!k) return;
+          if (ev.target && ev.target.classList && ev.target.classList.contains("adm-chk")) {
+            sarSel[k] = !!ev.target.checked;
+          } else {
+            sarSel[k] = !sarSel[k];
+          }
+          if (!sarSel[k]) delete sarSel[k];
+          renderPanel(ov);
+        };
+      });
+      var selAllBtn = box.querySelector("#admSelAll");
+      if (selAllBtn) selAllBtn.onclick = function () {
+        var list = state.sarList || [];
+        var vis = [];
+        for (var i = 0; i < list.length; i++) {
+          var x = list[i];
+          var match = sarFilter === "all" || (sarFilter === "baru" ? String(x.status || "").toLowerCase() === "baru" : String(x.kat || "").toLowerCase() === sarFilter);
+          if (match) vis.push(sarKey(x, i));
+        }
+        var allOn = vis.length > 0 && vis.every(function (k) { return !!sarSel[k]; });
+        vis.forEach(function (k) { if (allOn) delete sarSel[k]; else sarSel[k] = true; });
+        renderPanel(ov);
+      };
+      var selClrBtn = box.querySelector("#admSelClr");
+      if (selClrBtn) selClrBtn.onclick = function () { sarSel = {}; sarShowPrev = false; renderPanel(ov); };
+      var copyP = box.querySelector("#admCopyPrompt");
+      if (copyP) copyP.onclick = function () {
+        var items = getSelectedSaran();
+        if (!items.length) return;
+        var txt = buildFixPrompt(items);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { notify("Prompt (" + items.length + " item) disalin! Tinggal paste ke chat."); }, function () { downloadTextFile("prompt-perbaikan-saku-cpns.txt", txt); });
+        } else { downloadTextFile("prompt-perbaikan-saku-cpns.txt", txt); }
+      };
+      var dlTxt = box.querySelector("#admDlTxt");
+      if (dlTxt) dlTxt.onclick = function () {
+        var items = getSelectedSaran();
+        if (!items.length) return;
+        downloadTextFile("prompt-perbaikan-saku-cpns-" + new Date().toISOString().slice(0, 10) + ".txt", buildFixPrompt(items));
+        notify("File prompt .txt diunduh.");
+      };
+      var dlPdf = box.querySelector("#admDlPdf");
+      if (dlPdf) dlPdf.onclick = function () {
+        var items = getSelectedSaran();
+        if (!items.length) return;
+        printPromptPdf(buildFixPrompt(items));
+      };
+      var togPrev = box.querySelector("#admTogPrev");
+      if (togPrev) togPrev.onclick = function () { sarShowPrev = !sarShowPrev; renderPanel(ov); };
     } else if (tab === "qa") {
       box.querySelector("#admTogPro").onclick = function () {
         if (lsGet("pd-kode", "") === "ADMPRO99") {
