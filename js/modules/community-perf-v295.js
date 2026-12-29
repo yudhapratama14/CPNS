@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v357 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v358 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
@@ -124,11 +124,11 @@
           '</ul>';
       } else if (tab === "faq") {
         var faqs = [
-          ["Apa saja fitur Progres Saya (Rp5.000)?", "Sekali bayar permanen (bukan langganan) untuk membuka Peta Kelemahan & Radar SKD, Tren Skor & Prediksi Lulus, Heatmap & Riwayat Drilling, Rencana Belajar, Sinkronisasi Cloud HP ↔ Laptop, Backup 3 Versi, serta Download PDF Pembahasan Tryout & Ringkasan Bab."],
+          ["Apa saja fitur Progres Saya (Rp5.000)?", "Sekali bayar permanen (bukan langganan) untuk membuka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP), Peta Kelemahan & Radar SKD, Tren Skor & Prediksi Lulus, Heatmap & Riwayat Drilling, Rencana Belajar, Sinkronisasi Cloud HP ↔ Laptop, Backup 3 Versi, serta Download PDF Pembahasan Tryout & Ringkasan Bab."],
           ["Gimana cara pindah progres dari HP ke Laptop?", "Buka menu Progres Saya → Pindah Progres, klik Simpan progres sekarang (atau pakai QR Transfer), lalu di perangkat baru masukkan kode 8 karakter lu di tab Pulihkan di sini."],
           ["Kenapa muncul peringatan simpanan baru dari perangkat lain?", "Artinya kode lu baru dipakai menyimpan dari HP/laptop lain. Jika itu perangkat lu sendiri, klik Simpan progres sekarang untuk menggabung. Jika bukan, klik Ganti kode baru supaya kode lama langsung dimatikan."],
           ["Lupa kode Progres Saya, gimana cara pulihkan?", "Buka menu Progres Saya → Pindah Progres → tab Pulihkan di sini → klik Lupa kode? Cari lewat No HP, atau simpan cadangan pakai Backup Kode (.txt)."],
-          ["Bedanya Progres Saya Rp5.000 dengan Traktir Kopi?", "Rp5.000 membuka fitur Progres Saya + cloud sync + PDF pembahasan tryout. Traktir Kopi (Rp20rb TKP, Rp25rb TKP+TIU, Rp30rb TKP+TIU+TWK, Rp50rb+ The Leader + semua PDF) terpisah dan berhadiah PDF Jurus Kilat materi."],
+          ["Bedanya Progres Saya Rp5.000 dengan Traktir Kopi?", "Rp5.000 membuka fitur Progres Saya + Ringkasan Audio Tutor 25 bab + cloud sync + PDF pembahasan tryout. Traktir Kopi (Rp20rb TKP, Rp25rb TKP+TIU, Rp30rb TKP+TIU+TWK, Rp50rb+ The Leader + semua PDF) terpisah dan berhadiah PDF Jurus Kilat materi."],
           ["Kenapa progres suka reset kalau dibuka dari IG / X / TikTok?", "Browser bawaan aplikasi sosmed menghapus data lokal saat tab ditutup. Selalu buka Saku CPNS langsung di Chrome atau Safari agar progres awet."],
           ["Gimana cara instal Saku CPNS jadi aplikasi di HP?", "Di Android (Chrome): ketuk titik tiga kanan atas → Tambahkan ke layar utama. Di iPhone (Safari): ketuk ikon Share (kotak panah atas) → Add to Home Screen."]
         ];
@@ -311,7 +311,7 @@
 
   /* ---- Pop-up Update 1x per versi baru ---- */
   var UPD_KEY = "skd-upd-seen";
-  var UPD_VER = "v355";
+  var UPD_VER = "v358";
   function showUpdatePopup(force) {
     try {
       if (!force && localStorage.getItem(UPD_KEY) === UPD_VER) return;
@@ -331,9 +331,9 @@
           '<div class="skd-upd-card">' +
             '<span class="skd-upd-pill">UPDATE BARU · ' + UPD_VER.toUpperCase() + '</span>' +
             '<h3>Ringkasan Audio Tutor hadir di semua 25 bab!</h3>' +
-            '<p class="skd-upd-lead">Sekarang lu bisa dengerin rangkuman inti materi TWK, TIU, dan TKP pakai suara natural gaya ngobrol, pas banget buat belajar sambil santai.</p>' +
+            '<p class="skd-upd-lead">Sekarang lu bisa dengerin rangkuman inti materi TWK, TIU, dan TKP pakai suara natural gaya ngobrol. Gratis dicoba di bab Nasionalisme, dan otomatis terbuka semua 25 bab buat pengguna Progres Saya (Rp5.000 sekali bayar).</p>' +
             '<ul class="skd-upd-list">' +
-              '<li><span class="skd-upd-dot"></span><span><b>Lengkap 25 bab:</b> fokus ke inti konsep, trik cepat, dan jebakan klasik BKN.</span></li>' +
+              '<li><span class="skd-upd-dot"></span><span><b>Manfaat baru Progres Saya:</b> buka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP) tanpa biaya tambahan.</span></li>' +
               '<li><span class="skd-upd-dot"></span><span><b>Ringan &amp; praktis:</b> ada kontrol kecepatan 1x sampai 1,5x, seek bar, dan aman buat HP kentang.</span></li>' +
               '<li><span class="skd-upd-dot"></span><span><b>Perbaikan soal:</b> opsi &amp; pembahasan Analitis #30 sudah dibetulkan.</span></li>' +
             '</ul>' +

@@ -214,10 +214,21 @@
   };
   var PLAY_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
   var PAUSE_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+  var LOCK_ICO = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
   var SPEEDS = [1, 1.25, 1.5];
   var audEl = null;
   var audBab = "";
   var audRateIdx = 0;
+
+  function isPro() {
+    try { return (typeof window.__pdKode === "function" && !!window.__pdKode()) || !!lsGet("pd-kode", ""); }
+    catch (e) { return false; }
+  }
+  function openActivate() {
+    if (typeof window.__pdOpen === "function") { window.__pdOpen(); return; }
+    var b = document.getElementById("pdBtn") || document.querySelector("[data-pd], .pd-btn, [data-pd-open]");
+    if (b) b.click();
+  }
 
   function curAudioId(ls) {
     if (!ls || ls.hidden) return "";
@@ -251,27 +262,50 @@
       if (audBab && audBab !== id) { stopAudio(); audBab = ""; }
       return;
     }
-    if (old && old.dataset.bab === id) return;
+    var pro = isPro();
+    var unlocked = pro || id === "nas";
+    var stateKey = id + ":" + (pro ? "pro" : (unlocked ? "free" : "lock"));
+    if (old && old.dataset.state === stateKey) return;
     if (old) old.remove();
     stopAudio();
     audBab = id;
+
+    var bar = document.createElement("div");
+    bar.id = "skdAudBar";
+    bar.dataset.bab = id;
+    bar.dataset.state = stateKey;
+
+    if (!unlocked) {
+      bar.className = "skd-aud-bar is-locked";
+      bar.innerHTML =
+        '<div class="skd-aud-play is-lock" aria-hidden="true">' + LOCK_ICO + "</div>" +
+        '<div class="skd-aud-mid">' +
+          '<div class="skd-aud-top">' +
+            '<span class="skd-aud-ttl">' + cfg.title + "</span>" +
+            '<span class="skd-aud-tag">Progres Saya</span>' +
+          "</div>" +
+          '<div class="skd-aud-sub">' + cfg.sub + " · Buka semua 25 audio tutor sekali bayar Rp5.000</div>" +
+        "</div>" +
+        '<button type="button" class="skd-aud-unlock">Buka Audio</button>';
+      bar.querySelector(".skd-aud-unlock").onclick = openActivate;
+      matBox.insertAdjacentElement("beforebegin", bar);
+      return;
+    }
 
     if (!audEl) {
       audEl = new Audio();
       audEl.preload = "metadata";
     }
-    audEl.src = cfg.src + "?v=357";
+    audEl.src = cfg.src + "?v=358";
     audEl.playbackRate = SPEEDS[audRateIdx];
 
-    var bar = document.createElement("div");
-    bar.id = "skdAudBar";
     bar.className = "skd-aud-bar";
-    bar.dataset.bab = id;
     bar.innerHTML =
       '<button type="button" class="skd-aud-play" aria-label="Putar ringkasan audio">' + PLAY_ICO + "</button>" +
       '<div class="skd-aud-mid">' +
         '<div class="skd-aud-top">' +
           '<span class="skd-aud-ttl">' + cfg.title + "</span>" +
+          (!pro && id === "nas" ? '<span class="skd-aud-free">Sampel Gratis</span>' : "") +
           '<span class="skd-aud-sub">' + cfg.sub + "</span>" +
         "</div>" +
         '<div class="skd-aud-ctrl">' +
@@ -355,6 +389,7 @@
 
   function init() {
     mountHl();
+    window.addEventListener("skd-pd-change", mountHl);
     var obs = new MutationObserver(mountHl);
     obs.observe(document.body, { childList: true, subtree: true });
   }

@@ -2771,6 +2771,63 @@ html[data-theme="dark"] .skd-cache-rst {
   font-weight: 800;
   cursor: pointer;
 }
+.skd-aud-bar.is-locked {
+  border-style: dashed;
+  border-color: rgba(16, 44, 82, 0.24);
+  background: #F8FAFC;
+}
+.skd-aud-play.is-lock {
+  background: #E2E8F0;
+  color: #475569;
+  cursor: default;
+}
+.skd-aud-tag,
+.skd-aud-free {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.skd-aud-tag {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+.skd-aud-free {
+  background: #ECFDF5;
+  color: #047857;
+}
+.skd-aud-unlock {
+  flex: none;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 0;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+html[data-theme="dark"] .skd-aud-bar.is-locked {
+  background: #111C2E;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+html[data-theme="dark"] .skd-aud-play.is-lock {
+  background: #1E293B;
+  color: #94A3B8;
+}
+html[data-theme="dark"] .skd-aud-tag {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93C5FD;
+}
+html[data-theme="dark"] .skd-aud-free {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6EE7B7;
+}
+html[data-theme="dark"] .skd-aud-unlock {
+  background: #2563EB;
+}
 html[data-theme="dark"] .skd-aud-bar {
   background: #162235;
   border-color: rgba(148, 163, 184, 0.22);

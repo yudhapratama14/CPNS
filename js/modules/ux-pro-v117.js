@@ -157,11 +157,11 @@
     var faqs = [
       [
         "Apa saja fitur yang terbuka di Progres Saya (Rp5.000)?",
-        "Sekali bayar permanen (bukan langganan) untuk membuka Peta Kelemahan & Radar SKD, Tren Skor & Prediksi Lulus, Heatmap & Riwayat Drilling, Target & Rencana Belajar, Sinkronisasi Cloud HP ↔ Laptop, Backup 3 Versi (Rollback), serta Download PDF Pembahasan Tryout & Ringkasan Bab."
+        "Sekali bayar permanen (bukan langganan) untuk membuka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP), Peta Kelemahan & Radar SKD, Tren Skor & Prediksi Lulus, Heatmap & Riwayat Drilling, Target & Rencana Belajar, Sinkronisasi Cloud HP ↔ Laptop, Backup 3 Versi (Rollback), serta Download PDF Pembahasan Tryout & Ringkasan Bab."
       ],
       [
         "Apa bedanya Progres Saya Rp5.000 dengan Traktir Kopi?",
-        "<b>Progres Saya (Rp5.000)</b> fokus untuk analitik belajar, simpan cloud lintas perangkat, dan download PDF pembahasan tryout. <b>Traktir Kopi (Rp20rb / Rp25rb / Rp30rb / Rp50rb+ The Leader)</b> terpisah dan berhadiah PDF Jurus Kilat materi (TKP / TIU / TWK)."
+        "<b>Progres Saya (Rp5.000)</b> fokus untuk analitik belajar, Ringkasan Audio Tutor 25 bab, simpan cloud lintas perangkat, dan download PDF pembahasan tryout. <b>Traktir Kopi (Rp20rb / Rp25rb / Rp30rb / Rp50rb+ The Leader)</b> terpisah dan berhadiah PDF Jurus Kilat materi (TKP / TIU / TWK)."
       ],
       [
         "Apakah perlu bikin akun atau login email?",
