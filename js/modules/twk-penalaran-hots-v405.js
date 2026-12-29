@@ -15,7 +15,7 @@
         o: [
           "Membuat kegiatan pameran seni daerah rutin agar pelajar semakin mengenal tradisi setempat.",
           "Menyusun konten budaya lokal melalui kanal media sosial agar tampil lebih dekat dengan pelajar.",
-          "Mengintegrasikan nilai budaya nasional ke dalam pembelajaran yang selaras dengan wawasan global.",
+          "Mengintegrasikan nilai budaya lokal ke pembelajaran yang selaras wawasan global.",
           "Menjalin kerja sama dengan komunitas adat setempat untuk menyelenggarakan lokakarya budaya.",
           "Mengadakan lomba kreativitas seni tradisi antarsekolah guna menumbuhkan kebanggaan daerah."
         ],
@@ -41,7 +41,7 @@
         o: [
           "Memberikan bantuan modal usaha secara merata kepada seluruh kelompok warga yang aktif.",
           "Mengadakan sosialisasi mengenai pentingnya semangat kebersamaan dalam membangun ekonomi desa.",
-          "Memfasilitasi pendampingan manajemen usaha terstruktur agar potensi warga tumbuh berkelanjutan.",
+          "Memfasilitasi pendampingan manajemen usaha agar potensi warga tumbuh terarah.",
           "Mendorong warga membentuk panitia kegiatan rutin untuk mempromosikan produk unggulan desa.",
           "Mengajak tokoh masyarakat ikut mengawasi pelaksanaan kegiatan ekonomi agar tetap kondusif."
         ],
@@ -54,7 +54,7 @@
         id: "int",
         q: "Mohammad Hatta dikenal sangat disiplin menjaga batas antara kepentingan pribadi dan fasilitas negara. Selepas menyelesaikan tugas perjalanan dinas, Anda mendapati masih terdapat sisa dana perjalanan dinas yang belum terpakai. Sikap paling tepat adalah...",
         o: [
-          "Mengembalikan sisa dana perjalanan dinas sesuai mekanisme administrasi keuangan yang berlaku.",
+          "Mengembalikan sisa dana dinas sesuai prosedur administrasi keuangan yang berlaku.",
           "Melaporkan adanya sisa dana kepada atasan langsung untuk menunggu petunjuk pemanfaatannya.",
           "Mengalokasikan sisa dana untuk pembelian perlengkapan rapat kantor atas seizin pimpinan.",
           "Mencantumkan rincian sisa dana tersebut di dalam berkas laporan akhir kegiatan dinas.",
@@ -94,7 +94,7 @@
         q: "Hoegeng Iman Santoso dikenal menolak bingkisan dari pihak yang berkepentingan dengan tugasnya. Setelah Anda membantu menyelesaikan perizinan usaha warga tepat waktu sesuai SOP, pemohon mengirimkan bingkisan makanan mahal ke ruang kerja Anda. Tindakan paling tepat adalah...",
         o: [
           "Mengucapkan terima kasih lalu membagikan bingkisan tersebut kepada seluruh pegawai di unit kerja.",
-          "Menolak bingkisan secara santun sambil menjelaskan bahwa pelayanan tersebut memang kewajiban ASN.",
+          "Menolak bingkisan secara santun karena layanan tepat waktu memang kewajiban ASN.",
           "Menerima bingkisan sementara lalu segera meminta pertimbangan atasan mengenai tindak lanjutnya.",
           "Mengembalikan bingkisan melalui petugas keamanan kantor agar pemohon tidak merasa tersinggung.",
           "Mencatat penerimaan bingkisan dalam buku tamu unit kerja sebagai bentuk transparansi kantor."
@@ -123,7 +123,7 @@
         o: [
           "Mengimbau masyarakat melalui media sosial agar tidak lagi membeli produk buatan luar negeri.",
           "Membeli produk kerajinan lokal secara pribadi setiap kali instansi mengadakan acara seremonial.",
-          "Memfasilitasi pelatihan mutu, kemasan, dan pemasaran digital agar produk lokal mampu bersaing.",
+          "Memfasilitasi pelatihan mutu, kemasan, dan pemasaran digital bagi pelaku UMKM.",
           "Mengusulkan pembatasan peredaran barang impor di pasar tradisional wilayah setempat.",
           "Mengadakan pameran kerajinan daerah satu kali setahun pada peringatan hari jadi kabupaten."
         ],
@@ -134,7 +134,7 @@
         id: "bela",
         q: "Jelang musim panen, beredar pesan berantai provokatif di grup warga yang menuduh instansi pemerintah menimbun pupuk bersubsidi sehingga memicu keresahan. Sebagai ASN yang memahami isu tersebut, sikap bela negara paling tepat adalah...",
         o: [
-          "Menyampaikan klarifikasi berbasis data distribusi resmi secara tenang melalui kanal informasi publik.",
+          "Menyampaikan klarifikasi data distribusi resmi lewat kanal informasi instansi.",
           "Meminta pengurus grup pesan segera menghapus unggahan tersebut agar tidak dibaca warga lain.",
           "Mengajak rekan sekantor ikut membantah isu tersebut melalui kolom komentar akun media sosial.",
           "Menunggu arahan tertulis dari pimpinan pusat sebelum memberikan tanggapan apa pun kepada warga.",
@@ -150,7 +150,7 @@
         q: "Sebuah kelurahan memiliki warga dari beragam latar belakang agama dan adat. Saat menyusun jadwal kegiatan kerja bakti lingkungan, panitia hampir menetapkannya bertepatan dengan waktu ibadah rutin salah satu kelompok warga. Sikap paling tepat sebagai ASN adalah...",
         o: [
           "Mengusulkan penetapan jadwal berdasarkan suara terbanyak warga yang hadir dalam rapat.",
-          "Menyarankan penyesuaian jadwal lewat musyawarah agar seluruh warga dapat ikut tanpa terganggu ibadah.",
+          "Menyesuaikan jadwal lewat musyawarah agar semua warga bisa ikut tanpa terganggu.",
           "Mengizinkan kelompok warga yang sedang beribadah untuk tidak hadir pada kegiatan kerja bakti.",
           "Mengusulkan agar kerja bakti dibagi menjadi dua lokasi terpisah sesuai kebiasaan tiap kelompok.",
           "Menyerahkan sepenuhnya keputusan jadwal kepada ketua panitia agar rapat segera selesai."
@@ -164,7 +164,7 @@
         o: [
           "Menyetujui usulan pengurus lingkungan demi menjaga keharmonisan sosial di wilayah tersebut.",
           "Membagi nominal bantuan menjadi lebih kecil agar seluruh warga asli dan pendatang kebagian.",
-          "Menjelaskan secara santun bahwa penyaluran bantuan mengacu pada kriteria sah tanpa membedakan asal-usul.",
+          "Menjelaskan secara santun bahwa bantuan mengacu pada kriteria sah tanpa beda asal.",
           "Mengusulkan pengadaan program bantuan terpisah khusus bagi warga pendatang pada anggaran berikutnya.",
           "Meminta warga pendatang mengurus surat rekomendasi tambahan dari tokoh adat setempat."
         ],
