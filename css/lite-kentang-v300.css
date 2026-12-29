@@ -111,8 +111,9 @@ html.skd-drill-open #pmo {
     padding-top: 14px !important;
   }
 
-  /* Samakan #skdInfoBtn & #skdLiteBtn persis 1px dengan #skdSetBtn (Tampilan) */
+  /* Samakan #skdInfoBtn, #skdPwaNavBtn & #skdLiteBtn persis 1px dengan #skdSetBtn (Tampilan) */
   html body:not(.nav-collapsed) #nav #skdInfoBtn,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn,
   html body:not(.nav-collapsed) #nav #skdLiteBtn {
     margin: 2px 0 !important;
     width: 100% !important;
@@ -135,11 +136,13 @@ html.skd-drill-open #pmo {
     text-align: left !important;
     box-shadow: none !important;
   }
-  html body:not(.nav-collapsed) #nav #skdInfoBtn::before {
+  html body:not(.nav-collapsed) #nav #skdInfoBtn::before,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn::before {
     display: none !important;
     content: none !important;
   }
-  .skd-info-ic {
+  .skd-info-ic,
+  .skd-pwa-ic {
     flex: none;
     width: 36px;
     height: 36px;
@@ -150,7 +153,12 @@ html.skd-drill-open #pmo {
     background: #EFF6FF;
     color: #2563EB;
   }
-  .skd-info-ic svg {
+  .skd-pwa-ic {
+    background: #ECFDF5;
+    color: #059669;
+  }
+  .skd-info-ic svg,
+  .skd-pwa-ic svg {
     width: 18px;
     height: 18px;
   }
@@ -158,16 +166,23 @@ html.skd-drill-open #pmo {
     background: rgba(59, 130, 246, 0.16);
     color: #93C5FD;
   }
+  html[data-theme="dark"] .skd-pwa-ic {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6EE7B7;
+  }
   html body:not(.nav-collapsed) #nav #skdInfoBtn:hover,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn:hover,
   html body:not(.nav-collapsed) #nav #skdLiteBtn:hover {
     background: rgba(16, 44, 82, 0.06) !important;
     color: #102C52 !important;
   }
   html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdInfoBtn,
+  html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdPwaNavBtn,
   html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdLiteBtn {
     color: #CBD5E1 !important;
   }
   html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdInfoBtn:hover,
+  html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdPwaNavBtn:hover,
   html[data-theme="dark"] body:not(.nav-collapsed) #nav #skdLiteBtn:hover {
     background: rgba(255, 255, 255, 0.06) !important;
     color: #F8FAFC !important;
@@ -246,7 +261,8 @@ html.skd-drill-open #pmo {
 
   /* Mode sidebar diperkecil (rail 72px): samakan 38px circle + 48px target persis dengan #skdSetBtn */
   html body.nav-collapsed #nav #skdLiteBtn,
-  html body.nav-collapsed #nav #skdInfoBtn {
+  html body.nav-collapsed #nav #skdInfoBtn,
+  html body.nav-collapsed #nav #skdPwaNavBtn {
     width: 48px !important;
     height: 48px !important;
     min-height: 48px !important;
@@ -269,18 +285,22 @@ html.skd-drill-open #pmo {
   html body.nav-collapsed #nav #skdLiteBtn .skd-lite-lbl > span,
   html body.nav-collapsed #nav #skdLiteBtn > b,
   html body.nav-collapsed #nav #skdInfoBtn > span,
-  html body.nav-collapsed #nav #skdInfoBtn::before {
+  html body.nav-collapsed #nav #skdInfoBtn::before,
+  html body.nav-collapsed #nav #skdPwaNavBtn > span,
+  html body.nav-collapsed #nav #skdPwaNavBtn::before {
     display: none !important;
     content: none !important;
   }
   html body.nav-collapsed #nav #skdLiteBtn .skd-lite-ic,
-  html body.nav-collapsed #nav #skdInfoBtn .skd-info-ic {
+  html body.nav-collapsed #nav #skdInfoBtn .skd-info-ic,
+  html body.nav-collapsed #nav #skdPwaNavBtn .skd-pwa-ic {
     width: 38px !important;
     height: 38px !important;
     border-radius: 50% !important;
   }
   html body.nav-collapsed #nav #skdLiteBtn .skd-lite-ic svg,
-  html body.nav-collapsed #nav #skdInfoBtn .skd-info-ic svg {
+  html body.nav-collapsed #nav #skdInfoBtn .skd-info-ic svg,
+  html body.nav-collapsed #nav #skdPwaNavBtn .skd-pwa-ic svg {
     width: 19px !important;
     height: 19px !important;
   }

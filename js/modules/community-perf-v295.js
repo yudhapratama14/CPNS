@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v363 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v364 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
@@ -222,6 +222,33 @@
       navMoti.insertAdjacentElement("afterend", ib);
     }
 
+    // 1b. Sidebar Pasang Aplikasi (muncul saat belum terinstal / setelah klik "Nanti" di banner PWA)
+    var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone || window.__skdPwaDone;
+    var existingPwaBtn = document.getElementById("skdPwaNavBtn");
+    var pwaReady = !standalone && (!!window.__skdPwaDef || !!window.__skdPwaIos || (+localStorage.getItem("pwa-dismiss") || 0) > 0);
+    if (!pwaReady) {
+      if (existingPwaBtn) existingPwaBtn.remove();
+    } else if (!existingPwaBtn) {
+      var anchor = document.getElementById("skdInfoBtn") || navMoti;
+      if (anchor) {
+        var pb2 = document.createElement("button");
+        pb2.id = "skdPwaNavBtn";
+        pb2.type = "button";
+        pb2.className = "skd-info-trigger";
+        pb2.innerHTML = '<i class="skd-pwa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></i><span>Pasang Aplikasi</span>';
+        pb2.title = "Pasang Saku CPNS ke layar utama (offline)";
+        pb2.onclick = function () {
+          if (typeof window.__skdPwaPrompt === "function" && window.__skdPwaPrompt()) return;
+          var msg = window.__skdPwaIos
+            ? "Di Safari iPhone: ketuk ikon Bagikan (kotak panah atas) lalu pilih Tambah ke Layar Utama."
+            : "Ketuk ikon instal di address bar browser atau menu titik tiga lalu pilih Pasang Saku CPNS.";
+          if (typeof window.__skdToast === "function") window.__skdToast(msg, 5200);
+          else openInfoModal("faq");
+        };
+        anchor.insertAdjacentElement("afterend", pb2);
+      }
+    }
+
     var les = document.getElementById("lesson");
     if (les && !les.hidden) {
       // #75: Verified Kepmen 674 badge inside .skd-meta-bar
@@ -373,6 +400,7 @@
       }).observe(vp, { attributes: true, attributeFilter: ["class"] });
     }
     window.addEventListener("skd-lesson-change", sched);
+    window.addEventListener("skd-pwa-ready", sched);
     document.addEventListener("click", function (ev) {
       if (ev.target && ev.target.closest && ev.target.closest(".sr-cta, [data-saran], #lesson .tabs2 button")) {
         setTimeout(sched, 120);
