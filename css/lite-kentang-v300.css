@@ -3076,25 +3076,6 @@ html[data-theme="sepia"] .skd-aud-tm {
   }
 }
 
-/* #25: Subtle Audio badge on Peta Belajar lesson cards */
-.skd-card-aud {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  margin-left: 6px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: rgba(37, 99, 235, 0.08);
-  color: #1D4ED8;
-  font-size: 11px;
-  font-weight: 700;
-  vertical-align: middle;
-}
-html[data-theme="dark"] .skd-card-aud {
-  background: rgba(96, 165, 250, 0.16);
-  color: #93C5FD;
-}
-
 /* #19: Compact 3-tab preview bar inside locked Progres Saya */
 .skd-pv-tabs {
   display: grid;

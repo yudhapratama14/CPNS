@@ -216,7 +216,6 @@
   var PLAY_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
   var PAUSE_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
   var LOCK_ICO = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
-  var HP_ICO = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="4" height="6" rx="1.5"/><rect x="18" y="14" width="4" height="6" rx="1.5"/></svg>';
   var SPEEDS = [1, 1.25, 1.5];
   var audEl = null;
   var prevAudEl = null;
@@ -515,26 +514,9 @@
     };
   }
 
-  /* #25: Badge halus ikon audio di kartu Peta Belajar */
-  function mountCardAudioBadges() {
-    var groups = document.getElementById("groups");
-    if (!groups || groups.offsetParent === null) return;
-    groups.querySelectorAll(".lcard").forEach(function (card) {
-      if (card.querySelector(".skd-card-aud")) return;
-      var meta = card.querySelector(".lmeta, .lm, small");
-      if (!meta) return;
-      var sp = document.createElement("span");
-      sp.className = "skd-card-aud";
-      sp.title = "Tersedia Ringkasan Audio";
-      sp.innerHTML = HP_ICO + " Audio";
-      meta.appendChild(sp);
-    });
-  }
-
   function mountHl() {
     if (anyOverlayOpen()) stopAudio();
     mountPreviewAudio();
-    mountCardAudioBadges();
     var ls = document.getElementById("lesson");
     if (!ls || ls.hidden) { hideHlPop(); if (audEl) { try { audEl.pause(); } catch (e) {} } return; }
     var bab = curBabKey();
