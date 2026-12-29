@@ -4568,6 +4568,60 @@ html[data-theme="dark"] .pd-resume-pill {
   background: #2563EB;
   border-color: rgba(255, 255, 255, 0.24);
 }
+
+/* v400: Tombol Hide Sidebar (#navToggle) sleek pill handle, tidak terpotong tepi sidebar */
+@media (min-width: 900px) {
+  html body #navToggle,
+  html body #app #navToggle {
+    z-index: 90 !important;
+    top: 24px !important;
+    left: calc(var(--sidebar-w, 212px) - 12px) !important;
+    width: 24px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    background: #FFFFFF !important;
+    color: #334155 !important;
+    border: 1px solid rgba(15, 23, 42, 0.13) !important;
+    box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.22), 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+    display: grid !important;
+    place-items: center !important;
+    cursor: pointer !important;
+    transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease !important;
+  }
+  html body.nav-collapsed #navToggle,
+  html body.nav-collapsed #app #navToggle {
+    top: 24px !important;
+    left: 60px !important;
+  }
+  html body #navToggle svg {
+    width: 14px !important;
+    height: 14px !important;
+    stroke-width: 2.3 !important;
+    display: block !important;
+  }
+  html body #navToggle:hover,
+  html body #app #navToggle:hover {
+    background: #102C52 !important;
+    color: #FFFFFF !important;
+    border-color: #102C52 !important;
+    transform: scale(1.06) !important;
+    box-shadow: 0 8px 18px -6px rgba(16, 44, 82, 0.42) !important;
+  }
+  html[data-theme="dark"] body #navToggle,
+  html[data-theme="dark"] body #app #navToggle {
+    background: #1E293B !important;
+    color: #CBD5E1 !important;
+    border-color: rgba(148, 163, 184, 0.26) !important;
+    box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.45) !important;
+  }
+  html[data-theme="dark"] body #navToggle:hover,
+  html[data-theme="dark"] body #app #navToggle:hover {
+    background: #2563EB !important;
+    color: #FFFFFF !important;
+    border-color: #2563EB !important;
+  }
+}
 html[data-theme="dark"] body .sg-box,
 html[data-theme="dark"] body .sg-top,
 html[data-theme="dark"] body .sg-chips {
