@@ -187,14 +187,14 @@
      skip -10d/+10d, persist speed & status sudah didengar, debounced observer)
      ========================================================================== */
   var AUDIO_MAP = {
-    nas: { src: "audio/materi/nas.mp3", dur: "2:43", title: "Ringkasan Audio · Nasionalisme", sub: "Inti konsep, beda tipis & jebakan BKN" },
-    int: { src: "audio/materi/int.mp3", dur: "2:29", title: "Ringkasan Audio · Integritas", sub: "9 nilai KPK, gratifikasi & dilema jabatan" },
-    bela: { src: "audio/materi/bela.mp3", dur: "2:26", title: "Ringkasan Audio · Bela Negara", sub: "5 nilai dasar & aksi nyata non-militer" },
-    pancasila: { src: "audio/materi/pancasila.mp3", dur: "2:07", title: "Ringkasan Audio · Pancasila", sub: "Beda tipis pengamalan Sila 1 sampai 5" },
-    uud: { src: "audio/materi/uud.mp3", dur: "2:21", title: "Ringkasan Audio · UUD 1945", sub: "Sistem presidensial, lembaga & pasal kunci" },
-    nkri: { src: "audio/materi/nkri.mp3", dur: "2:00", title: "Ringkasan Audio · NKRI", sub: "6 urusan absolut pusat & wawasan nusantara" },
-    bti: { src: "audio/materi/bti.mp3", dur: "1:50", title: "Ringkasan Audio · Bhinneka Tunggal Ika", sub: "Solusi inklusif konflik keberagaman" },
-    bhs: { src: "audio/materi/bhs.mp3", dur: "1:51", title: "Ringkasan Audio · Bahasa Negara", sub: "Kalimat efektif, ide pokok, EYD V & kata baku" },
+    nas: { src: "audio/materi/nas.mp3?v=411", dur: "7:54", title: "Ringkasan Audio · Nasionalisme", sub: "Inti konsep, beda tipis, studi kasus HOTS & jebakan BKN" },
+    int: { src: "audio/materi/int.mp3?v=411", dur: "7:34", title: "Ringkasan Audio · Integritas", sub: "9 nilai KPK, gratifikasi, benturan kepentingan & dilema jabatan" },
+    bela: { src: "audio/materi/bela.mp3?v=411", dur: "7:43", title: "Ringkasan Audio · Bela Negara", sub: "5 nilai dasar, Sishankamrata & aksi nyata non-militer" },
+    pancasila: { src: "audio/materi/pancasila.mp3?v=411", dur: "6:57", title: "Ringkasan Audio · Pancasila", sub: "Sejarah, 45 butir & beda tipis pengamalan Sila 1 sampai 5" },
+    uud: { src: "audio/materi/uud.mp3?v=411", dur: "7:15", title: "Ringkasan Audio · UUD 1945", sub: "Sistem presidensial, wewenang lembaga & pasal kunci" },
+    nkri: { src: "audio/materi/nkri.mp3?v=411", dur: "7:45", title: "Ringkasan Audio · NKRI", sub: "6 urusan absolut pusat, otonomi daerah & wawasan nusantara" },
+    bti: { src: "audio/materi/bti.mp3?v=411", dur: "6:47", title: "Ringkasan Audio · Bhinneka Tunggal Ika", sub: "Solusi inklusif konflik keberagaman & anti SARA" },
+    bhs: { src: "audio/materi/bhs.mp3?v=411", dur: "7:42", title: "Ringkasan Audio · Bahasa Negara", sub: "Kalimat efektif, ide pokok, EYD V & jebakan kata baku" },
     silo: { src: "audio/materi/silo.mp3", dur: "2:18", title: "Ringkasan Audio · Silogisme", sub: "Modus ponens, tollens, rantai & jebakan kuantor" },
     induktif: { src: "audio/materi/induktif.mp3", dur: "1:53", title: "Ringkasan Audio · Penalaran Induktif", sub: "Anti over-generalisasi & cek kata ekstrem" },
     analitis: { src: "audio/materi/analitis.mp3", dur: "2:02", title: "Ringkasan Audio · Analitis", sub: "Trik jangkar, blok nempel & eliminasi cepat" },
