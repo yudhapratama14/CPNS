@@ -3135,13 +3135,22 @@ html[data-theme="sepia"] .skd-aud-tm {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  align-items: start;
+  align-items: stretch;
 }
 .skd-pv-pane > .bp-card {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.skd-pv-pane > .bp-card:first-child:nth-last-child(3) {
+  grid-column: 1 / -1;
+}
+.skd-pv-pane > .bp-card .bp-note {
+  margin-top: auto;
+  padding-top: 10px;
 }
 .skd-aud-prev-slot {
   min-width: 0;
