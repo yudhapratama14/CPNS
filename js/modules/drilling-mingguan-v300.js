@@ -126,12 +126,14 @@
     var extra = Array.isArray(window.SKD_DRILL_EXTRA) ? window.SKD_DRILL_EXTRA : [];
     var hard = Array.isArray(window.SKD_DRILL_HARD) ? window.SKD_DRILL_HARD : [];
     var v347 = Array.isArray(window.SKD_DRILL_HOTS_V347) ? window.SKD_DRILL_HOTS_V347 : [];
-    return FRESH_HOTS.concat(extra, hard, v347);
+    var v405 = Array.isArray(window.SKD_DRILL_TWK_405) ? window.SKD_DRILL_TWK_405 : [];
+    return FRESH_HOTS.concat(extra, hard, v347, v405);
   }
   function getSuperHotsBank() {
     var hard = Array.isArray(window.SKD_DRILL_HARD) ? window.SKD_DRILL_HARD : [];
     var v347 = Array.isArray(window.SKD_DRILL_HOTS_V347) ? window.SKD_DRILL_HOTS_V347 : [];
-    return hard.concat(v347);
+    var v405 = Array.isArray(window.SKD_DRILL_TWK_405) ? window.SKD_DRILL_TWK_405 : [];
+    return hard.concat(v347, v405);
   }
   function shuffleOpts(q) {
     if (!q || !Array.isArray(q.o) || q.o.length !== 5 || q.fig) return q;
