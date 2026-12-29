@@ -1,4 +1,4 @@
-const V = 'saku-cpns-v375';
+const V = 'saku-cpns-v376';
 const CORE = [
   "./","index.html","manifest.json","icon-192.png","icon-512.png",
   "css/core.css","css/body.css?v=366","css/ui-upgrade.css?v=288","css/sidebar.css?v=13",
@@ -26,19 +26,14 @@ function fetchTimeout(req, opts, ms) {
   return fetch(req, Object.assign({}, opts, { signal: ac.signal })).finally(() => clearTimeout(t));
 }
 
-/* #70: Staged Precache — cache shell inti (HTML/CSS/Core JS) langsung saat install,
-   lalu precache bank soal/modul berat di background saat idle agar install PWA instan! */
+/* #70 + v376: Ultra-light Precache (hanya 5 file shell inti <120KB agar install SW <150ms,
+   tidak pernah membanjiri koneksi HTTP/2 GitHub Pages atau bikin browser stuck saat pertama buka!
+   Seluruh CSS/JS lainnya di-cache otomatis on-demand lewat fetch handler saat browser memuatnya.) */
 self.addEventListener('install', e => {
-  const shell = CORE.filter(u => !/bank50|bank-a|bank-b|bank-hots|hots-674|materi-p[01]/.test(u));
-  const bg = CORE.filter(u => /bank50|bank-a|bank-b|bank-hots|hots-674|materi-p[01]/.test(u));
+  const shell = CORE.filter(u => /^(?:\.\/|index\.html|manifest\.json|css\/core\.css|js\/core\/config\.js)/.test(u));
   e.waitUntil(
     caches.open(V)
-      .then(c => Promise.allSettled(shell.map(u => c.add(u).catch(() => {})))
-        .then(() => {
-          /* Background warm-up non-blocking */
-          Promise.allSettled(bg.map(u => c.add(u).catch(() => {})));
-        })
-      )
+      .then(c => Promise.allSettled(shell.map(u => c.add(u).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
