@@ -201,200 +201,200 @@ window.SKD_DRILL_HARD = [
     e: "Simpulan valid harus setia pada dua fakta teks (efektif memangkas waktu tempuh + kendala tarif integrasi membuat sebagian penumpang bertahan di motor) tanpa menggeneralisasi ('gagal total', 'pasti', 'tidak pernah')."
   },
 
-  /* ---- 15 TKP SUPER-HOTS (SKOR 5 vs SKOR 4 TIPIS, KEPMEN PANRB 674/2026) ---- */
+  /* ---- 15 TKP SUPER-HOTS (SEMUA OPSI TERDENGAR BAIK - JEBAKAN SKOR 5 vs 4 TIPIS) ---- */
   {
     g: "TKP · Pelayanan Publik (HOTS)",
-    q: "Loket Anda menerapkan antrean daring penuh, tetapi seorang warga lansia datang langsung dari desa jauh tanpa ponsel pintar untuk mengurus surat keterangan berobat hari ini juga. Sikap terbaik Anda adalah...",
+    q: "Loket Anda menerapkan antrean daring penuh, tetapi seorang warga lansia datang dari desa jauh tanpa ponsel pintar untuk mengurus surat keterangan berobat hari ini juga. Sikap terbaik Anda adalah...",
     o: [
-      "Menolak berkas secara sopan karena seluruh layanan wajib mendaftar lewat aplikasi daring",
-      "Membantu mendaftarkan antrean prioritas lewat perangkat loket lalu memproses berkasnya",
-      "Menyarankan warga tersebut meminjam ponsel warga lain di ruang tunggu untuk mendaftar",
-      "Memproses berkasnya secara manual tanpa mencatatnya di sistem agar tidak melanggar kuota",
-      "Meminta warga tersebut datang kembali besok bersama anak atau cucunya yang punya ponsel"
+      "Mengarahkan warga tersebut dengan santun ke meja informasi agar dibantu pendaftaran antrean daring esok hari",
+      "Membantu mendaftarkan antrean prioritas lewat perangkat loket resmi lalu memproses berkasnya hari itu juga",
+      "Memproses berkasnya secara manual langsung di loket tanpa pencatatan sistem agar warga cepat tertolong",
+      "Meminta izin koordinator loket untuk memproses berkas lansia tersebut setelah seluruh antrean daring selesai",
+      "Membantu meminjamkan ponsel pribadi Anda untuk mendaftarkan akun baru lalu memintanya antre sesuai giliran"
     ],
     a: 1,
-    e: "Skor 5: Inklusif bagi kelompok rentan (lansia/kendala akses digital) sekaligus tetap tertib administrasi dengan mendaftarkan lewat kanal resmi loket. Opsi D melanggar pencatatan sistem, opsi A/C/E kurang solutif."
+    e: "Skor 5: Inklusif untuk kelompok rentan (lansia/kendala digital) sekaligus tetap tertib administrasi lewat kanal resmi loket dan tuntas hari itu juga. Skor 4 (memproses manual tanpa sistem atau menunda sampai akhir) kalah karena melanggar audit trail atau menunda layanan darurat."
   },
   {
     g: "TKP · Pelayanan Publik (HOTS)",
     q: "Dua warga di ruang tunggu layanan terlibat adu mulut karena saling menuduh menyerobot antrean sehingga mengganggu kenyamanan pengunjung lain. Langkah penanganan paling tepat adalah...",
     o: [
-      "Membiarkan keduanya menyelesaikan sendiri selama tidak sampai terjadi kontak fisik",
-      "Melerai tenang, mengecek nomor antrean resmi di sistem, dan melayani sesuai urutan sah",
-      "Meminta petugas keamanan langsung mengeluarkan kedua warga tersebut dari area kantor",
-      "Mendahulukan warga yang paling keras suaranya agar kegaduhan di ruang tunggu segera reda",
-      "Menutup seluruh loket layanan selama lima belas menit sampai ruang tunggu kembali sepi"
+      "Menenangkan keduanya dengan ramah lalu menawarkan penyelesaian kekeluargaan agar salah satu mengalah",
+      "Melerai tenang, memverifikasi nomor antrean resmi di sistem, dan melayani keduanya sesuai urutan sah",
+      "Memanggil petugas keamanan agar keduanya dipisahkan ke ruang mediasi sementara loket tetap berjalan",
+      "Meminta maaf kepada pengunjung lain lalu membuka loket tambahan khusus untuk memisahkan kedua warga itu",
+      "Menjelaskan ulang tata tertib antrean melalui pengeras suara agar seluruh ruang tunggu kembali kondusif"
     ],
     a: 1,
-    e: "Skor 5: Menenangkan konflik secara profesional, adil berbasis bukti objektif (sistem nomor antrean), dan menjaga ketertiban layanan bagi warga lain."
+    e: "Skor 5: Menenangkan konflik secara tenang, adil berbasis bukti objektif (nomor antrean sistem), dan menjaga layanan tetap berjalan. Menyerahkan ke kesepakatan sepihak atau sekadar pengumuman tidak menyelesaikan pokok sengketa urutan."
   },
   {
     g: "TKP · Pelayanan Publik (HOTS)",
     q: "Hasil survei kepuasan masyarakat triwulan ini menunjukkan nilai tinggi pada keramahan petugas, namun rendah pada kejelasan syarat berkas di situs web instansi. Tindak lanjut terbaik Anda adalah...",
     o: [
-      "Merasa cukup puas karena nilai keramahan petugas sebagai indikator utama sudah sangat baik",
-      "Menyusun usulan perbaikan infografis syarat yang ringkas di situs web beserta daftar cek",
-      "Menyalahkan masyarakat yang dianggap malas membaca detail peraturan resmi di situs web",
-      "Menghapus kolom komentar terbuka di survei agar keluhan serupa tidak menurunkan skor",
-      "Menunggu arahan tertulis dari pimpinan pusat pada evaluasi tahunan mendatang terlebih dulu"
+      "Menyampaikan laporan hasil survei tersebut kepada atasan agar segera dijadwalkan rapat evaluasi situs web",
+      "Menyusun draf infografis syarat yang ringkas beserta daftar cek lalu mengusulkannya ke tim pengelola web",
+      "Memperbanyak penjelasan lisan secara lebih ramah di loket informasi agar warga tidak bingung soal syarat",
+      "Memasang cetak pengumuman syarat berukuran besar di papan ruang tunggu kantor untuk membantu pemohon",
+      "Mengumpulkan tambahan masukan dari beberapa warga minggu depan sebelum merumuskan perubahan di web"
     ],
     a: 1,
-    e: "Skor 5: Berorientasi perbaikan berkelanjutan berbasis data survei dengan menghadirkan solusi konkret yang memudahkan warga (infografis + checklist)."
+    e: "Skor 5: Proaktif membawa solusi konkret yang langsung menyasar akar masalah (halaman web) dalam bentuk draf infografis & checklist siap pakai. Skor 4 (melapor ke atasan saja atau pasang papan fisik) baik, tapi belum menyelesaikan sumber keluhan utama di web."
   },
   {
     g: "TKP · Jejaring Kerja (HOTS)",
     q: "Dalam tim proyek lintas kementerian, seorang anggota senior dari instansi lain jarang merespons pesan grup padahal bagian datanya dibutuhkan dua hari lagi untuk finalisasi. Langkah paling efektif adalah...",
     o: [
-      "Langsung mengirim surel keluhan ke pimpinan instansinya agar ia segera mendapat teguran",
-      "Menghubungi personal dengan sopan, tanyakan kendala, dan tawarkan bantuan format data",
-      "Mengerjakan bagian datanya memakai angka perkiraan sendiri supaya laporan tepat waktu",
-      "Menyebut namanya secara terbuka di grup besar agar seluruh anggota tim tahu penyebab telat",
-      "Menunda seluruh jadwal proyek sampai anggota senior tersebut membalas pesan grup sendiri"
+      "Mengirim pengingat sopan di grup proyek disertai tenggat waktu agar seluruh anggota tetap memantau progres",
+      "Menghubungi personal dengan santun, menanyakan kendala, dan menawarkan bantuan penyesuaian format data",
+      "Melaporkan potensi keterlambatan secara objektif kepada ketua tim agar segera dilakukan koordinasi formal",
+      "Menyiapkan draf awal memakai data tahun lalu sebagai cadangan sementara menunggu balasan di grup proyek",
+      "Meminta rekan lain yang lebih akrab dengan anggota senior tersebut untuk membantu menanyakan progresnya"
     ],
     a: 1,
-    e: "Skor 5: Komunikasi personal yang menghormati mitra, mencari kendala nyata, dan menawarkan solusi kolaboratif sebelum eskalasi formal."
+    e: "Skor 5: Komunikasi personal yang menghormati senioritas mitra, menggali kendala nyata, dan menawarkan solusi kolaboratif sebelum eskalasi. Mengingatkan di grup atau langsung lapor ketua berisiko terasa kaku sebelum ada pendekatan personal."
   },
   {
     g: "TKP · Jejaring Kerja (HOTS)",
     q: "Unit Anda dan unit lain sama-sama mengusulkan program pemberdayaan UMKM yang sasarannya tumpang tindih, sehingga berisiko memboroskan anggaran. Sikap kolaboratif Anda adalah...",
     o: [
-      "Mempertahankan usulan unit sendiri sekuat tenaga agar serapan anggaran unit tetap tinggi",
-      "Mengajak rapat sinkronisasi untuk membagi sasaran dan mengintegrasikan indikator kinerja",
-      "Membatalkan seluruh program unit Anda agar tidak terjadi gesekan dengan kepala unit lain",
-      "Menjalankan kedua program secara terpisah tanpa saling memberi tahu daftar penerimanya",
-      "Menyerahkan konflik anggaran tersebut ke media internal agar publik menilai program terbaik"
+      "Menyerahkan kedua proposal tersebut kepada pimpinan agar pimpinan memutuskan program mana yang diprioritaskan",
+      "Menginisiasi rapat sinkronisasi lintas unit untuk membagi sasaran dan mengintegrasikan indikator kinerja",
+      "Menyesuaikan lokasi sasaran unit Anda secara mandiri agar tidak lagi beririsan dengan jadwal unit sebelah",
+      "Mengusulkan penggabungan sebagian kegiatan pelatihan sambil tetap mempertahankan anggaran unit masing-masing",
+      "Meminta bagian perencanaan melakukan kajian ulang terhadap kedua usulan sebelum pelaksanaan triwulan depan"
     ],
     a: 1,
-    e: "Skor 5: Menghilangkan ego sektoral dengan menyinergikan program agar anggaran tepat sasaran dan dampak layanan lebih besar."
+    e: "Skor 5: Proaktif menghilangkan ego sektoral lewat sinkronisasi langsung, pembagian sasaran yang jelas, dan integrasi indikator kinerja. Menyesuaikan sepihak atau lempar ke pimpinan belum membangun sinergi berkelanjutan."
   },
   {
     g: "TKP · Sosial Budaya (HOTS)",
     q: "Anda ditugaskan memimpin pendataan warga di kawasan adat yang memiliki aturan larangan memotret area tertentu, sementara panduan pusat meminta dokumentasi foto lapangan. Solusi terbaik Anda adalah...",
     o: [
-      "Tetap mengambil foto secara diam-diam agar laporan pusat terpenuhi tanpa diketahui warga",
-      "Menghormati aturan adat, berkoordinasi dengan tokoh setempat, dan dokumentasi di area izin",
-      "Membatalkan seluruh kegiatan pendataan di kawasan adat tersebut lalu kembali ke kantor",
-      "Memaksa warga mengizinkan pemotretan karena tugas negara selalu di atas seluruh aturan adat",
-      "Menggunakan foto lama dari internet sebagai pengganti dokumentasi lapangan pada laporan"
+      "Menghentikan pemotretan di seluruh wilayah adat lalu menggantinya dengan laporan narasi deskriptif lengkap",
+      "Menghormati aturan adat, berdialog dengan tokoh setempat, dan mendokumentasikan foto di area yang diizinkan",
+      "Menjelaskan kepada warga bahwa foto hanya untuk laporan internal negara sehingga tidak akan dipublikasikan",
+      "Meminta arahan tertulis dari kantor pusat terlebih dahulu sambil menunda pengambilan dokumentasi lapangan",
+      "Menugaskan petugas lokal asli daerah tersebut untuk mengambil foto agar warga merasa lebih nyaman"
     ],
     a: 1,
-    e: "Skor 5: Menghormati kearifan lokal tanpa mengabaikan akuntabilitas tugas (negosiasi santun dengan tokoh adat + dokumentasi sah di area yang diperbolehkan, serta melampirkan catatan resmi)."
+    e: "Skor 5: Menyeimbangkan penghormatan penuh pada kearifan lokal dan akuntabilitas tugas lewat dialog tokoh adat + dokumentasi sah di area izin. Membujuk agar larangan dilonggarkan atau mengganti total tanpa dialog kurang optimal."
   },
   {
     g: "TKP · Sosial Budaya (HOTS)",
     q: "Menjelang acara ramah tamah kantor, beberapa pegawai baru merasa canggung karena pembagian meja cenderung mengelompok berdasarkan asal daerah dan alumni kampus. Langkah inklusif Anda sebagai panitia adalah...",
     o: [
-      "Membiarkan saja karena setiap orang wajar merasa lebih nyaman duduk dengan kelompok akrab",
-      "Mengatur tempat duduk acak lintas unit dan menyiapkan permainan perkenalan yang hangat",
-      "Membuat aturan larangan keras berbicara menggunakan bahasa daerah selama acara berlangsung",
-      "Memisahkan meja pegawai baru di ruangan tersendiri agar mereka saling mengenal lebih dulu",
-      "Menghapus sesi makan bersama agar tidak ada pegawai yang merasa tersisih dalam acara"
+      "Mengajak pegawai baru duduk bersama Anda di meja panitia agar mereka tidak merasa sendirian selama acara",
+      "Merancang tempat duduk acak lintas unit disertai sesi perkenalan singkat yang hangat untuk semua peserta",
+      "Mengimbau pegawai senior melalui grup kantor agar lebih ramah menyapa pegawai baru saat acara berlangsung",
+      "Menyiapkan satu meja khusus orientasi pegawai baru agar mereka lebih mudah akrab satu sama lain dulu",
+      "Mempersilakan semua peserta duduk bebas namun menambah sesi foto bersama lintas divisi di akhir acara"
     ],
     a: 1,
-    e: "Skor 5: Merancang interaksi inklusif secara halus dan menyenangkan agar sekat primordial mencair tanpa memaksakan larangan yang kaku."
+    e: "Skor 5: Solusi sistemik dan halus yang mencairkan sekat primordial seluruh peserta tanpa terkesan menggurui. Mengajak duduk di meja panitia atau meja khusus pegawai baru baik, tapi belum menyatukan lintas kelompok."
   },
   {
     g: "TKP · TIK (HOTS)",
     q: "Rekan satu tim rutin menyimpan salinan data kependudukan warga di akun cloud pribadi gratis miliknya agar mudah dibuka dari rumah saat akhir pekan. Sikap Anda yang paling tepat adalah...",
     o: [
-      "Ikut meminta akses folder pribadi tersebut agar Anda juga lebih praktis bekerja dari rumah",
-      "Mengingatkan risiko kebocoran data UU PDP dan bantu pindahkan kerja ke sistem resmi kantor",
-      "Membiarkannya saja karena ia melakukan hal tersebut semata demi menyelesaikan tugas cepat",
-      "Menghapus seluruh file di akun pribadinya secara diam-diam saat komputernya tidak dikunci",
-      "Langsung melaporkannya ke media sosial agar instansi segera memperketat aturan keamanan"
+      "Menyarankan rekan tersebut memasang kata sandi ganda dan enkripsi folder di akun cloud pribadinya agar aman",
+      "Mengingatkan risiko kebocoran data sesuai UU PDP dan bantu memindahkan alur kerja ke sistem resmi kantor",
+      "Melaporkan kebiasaan tersebut langsung ke bagian TI agar akses unduh data rekan tersebut segera dibatasi",
+      "Mengingatkan rekan tersebut untuk segera menghapus salinan data di cloud pribadinya setiap hari Senin pagi",
+      "Mengusulkan kepada atasan agar kantor membuat imbauan umum tentang keamanan data tanpa menyebut nama"
     ],
     a: 1,
-    e: "Skor 5: Peduli keamanan informasi dan perlindungan data pribadi (shadow IT risk), menegur edukatif, serta mengarahkan ke infrastruktur resmi yang aman."
+    e: "Skor 5: Tegas pada kepatuhan UU PDP (zero shadow IT untuk data warga) sekaligus kolaboratif membantu migrasi ke sistem resmi. Memasang sandi ganda di cloud pribadi tetap melanggar tata kelola data instansi."
   },
   {
     g: "TKP · TIK (HOTS)",
     q: "Draf surat keputusan yang dibuat rekan memakai bantuan AI ternyata memuat rujukan nomor peraturan fiktif yang tidak pernah ada. Sebagai pemeriksa draf sebelum naik ke pimpinan, sikap Anda adalah...",
     o: [
-      "Langsung meloloskan draf tersebut karena bahasa suratnya sudah sangat rapi dan meyakinkan",
-      "Memverifikasi dasar hukum di JDIH resmi, memperbaiki rujukan, dan edukasi rekan cek fakta AI",
-      "Menolak seluruh draf dengan komentar sinis di grup kantor agar ia kapok memakai bantuan AI",
-      "Menghapus semua nomor peraturan dari draf surat supaya tidak perlu repot mengecek ulang",
-      "Menyuruh staf magang memeriksa ulang draf tersebut sementara Anda menandatangani parafnya"
+      "Mengembalikan draf tersebut kepada rekan disertai catatan revisi agar ia mengecek ulang seluruh dasar hukum",
+      "Memverifikasi dasar hukum di JDIH resmi, memperbaiki rujukan, dan berbagi panduan cek fakta AI pada rekan",
+      "Memperbaiki langsung seluruh nomor peraturan yang keliru lalu segera menaikkannya agar tidak melewati tenggat",
+      "Mengusulkan kepada atasan agar penggunaan alat AI dilarang sementara untuk penyusunan seluruh naskah dinas",
+      "Menandai bagian rujukan yang meragukan lalu meminta bagian hukum melakukan pemeriksaan ulang menyeluruh"
     ],
     a: 1,
-    e: "Skor 5: Memahami keterbatasan AI (halusinasi regulasi), melakukan verifikasi ke sumber primer resmi (JDIH), memperbaiki konten, dan membina rekan secara konstruktif."
+    e: "Skor 5: Menjamin akurasi hukum lewat sumber primer resmi (JDIH), menuntaskan perbaikan tepat waktu, dan meningkatkan literasi digital rekan. Memperbaiki diam-diam tanpa edukasi berisiko membuat kesalahan terulang."
   },
   {
     g: "TKP · TIK (HOTS)",
-    q: "Kantor meluncurkan dasbor pelaporan real-time baru, tetapi beberapa kepala seksi masih meminta rekap manual lewat berkas spreadsheet terpisah setiap pekan sehingga kerja staf menjadi ganda. Sikap Anda adalah...",
+    q: "Kantor meluncurkan dasbor pelaporan real-time baru, tetapi beberapa kepala seksi masih meminta rekap manual lewat spreadsheet terpisah setiap pekan sehingga kerja staf menjadi ganda. Sikap Anda adalah...",
     o: [
-      "Tetap membuat rekap manual ganda selamanya tanpa berkomentar agar atasan selalu senang",
-      "Menunjukkan fitur ekspor otomatis dasbor ke atasan agar laporan cukup satu sumber data",
-      "Menolak permintaan rekap atasan secara sepihak karena merasa sudah mengisi dasbor daring",
-      "Mengisi dasbor daring secara asal-asalan saja lalu fokus merapikan berkas spreadsheet manual",
-      "Mengeluhkan beban kerja ganda tersebut kepada rekan lintas bidang tanpa memberi usul solusi"
+      "Tetap memenuhi rekap spreadsheet sambil sesekali mengingatkan bahwa data terbaru sudah tampil di dasbor",
+      "Mendemonstrasikan fitur ekspor otomatis dasbor ke kepala seksi agar laporan cukup satu sumber data resmi",
+      "Mengusulkan kepada bagian TI agar membuat surat edaran wajib menggunakan dasbor tanpa rekap spreadsheet lagi",
+      "Membuat tautan dasbor sebagai halaman depan berkas spreadsheet agar atasan perlahan terbiasa membukanya",
+      "Mengajak seluruh staf menyepakati jadwal pengisian spreadsheet dua pekan sekali untuk mengurangi beban ganda"
     ],
     a: 1,
-    e: "Skor 5: Mendorong efisiensi transformasi digital (single source of truth) lewat demonstrasi solusi praktis kepada pimpinan tanpa sikap konfrontatif."
+    e: "Skor 5: Mengatasi resistensi teknologi lewat demonstrasi manfaat nyata (ekspor 1-klik dari single source of truth) secara persuasif tanpa sikap konfrontatif."
   },
   {
     g: "TKP · Profesionalisme (HOTS)",
     q: "Atasan meminta Anda mempercepat pencairan dana kegiatan dengan menandatangani berita acara serah terima barang hari ini, padahal barangnya baru akan tiba di gudang tiga hari lagi. Sikap Anda adalah...",
     o: [
-      "Menandatangani hari ini demi loyalitas kepada atasan dan agar serapan anggaran cepat naik",
-      "Menolak santun dengan dasar aturan akuntabilitas, lalu usulkan verifikasi saat barang tiba",
-      "Meminta staf bawahan yang menandatangani berita acara agar Anda tidak ikut menanggung risiko",
-      "Menandatangani berita acara dengan tanggal dikosongkan lalu menyerahkannya kepada vendor",
-      "Mengambil cuti mendadak selama tiga hari agar tidak perlu berhadapan dengan permintaan itu"
+      "Meminta surat jaminan tertulis dari vendor bahwa barang pasti tiba tiga hari lagi sebelum Anda menandatangani",
+      "Menolak santun berdasar aturan akuntabilitas, lalu mengusulkan percepatan verifikasi fisik saat barang tiba",
+      "Menyiapkan seluruh dokumen pendukung pencairan hari ini dan meminta izin atasan menunda tanda tangan ke besok",
+      "Berkonsultasi diam-diam ke bagian inspektorat terlebih dahulu sebelum memberikan jawaban kepada atasan Anda",
+      "Menyarankan atasan menunjuk pejabat pemeriksa lain yang bersedia memproses pencairan lebih awal hari ini"
     ],
     a: 1,
-    e: "Skor 5: Loyalitas ASN tunduk pada aturan hukum dan akuntabilitas keuangan negara. Menolak santun disertai alternatif jadwal verifikasi yang sah adalah standar integritas tertinggi."
+    e: "Skor 5: Menjaga integritas & akuntabilitas keuangan negara secara tegas namun santun, disertai solusi percepatan proses begitu syarat fisik sah terpenuhi. Surat jaminan vendor tetap tidak membenarkan tanda tangan fiktif."
   },
   {
     g: "TKP · Profesionalisme (HOTS)",
     q: "Anda melihat rekan kerja mengunggah foto dokumen rapat internal berstempel 'Terbatas' di status aplikasi pesan pribadinya sebagai bentuk kebanggaan sedang lembur. Tindakan paling tepat adalah...",
     o: [
-      "Memberikan komentar pujian atas kerja kerasnya lembur tanpa menyinggung isi dokumen itu",
-      "Segera menghubungi secara pribadi untuk meminta status dihapus dan ingatkan kerahasiaan data",
-      "Mengambil tangkapan layar statusnya lalu menyebarkannya ke grup pegawai lain sebagai teguran",
-      "Membiarkannya saja karena status aplikasi pesan akan hilang otomatis dalam 24 jam ke depan",
-      "Langsung mengajukan surat pemecatan rekan tersebut kepada kepala dinas di malam itu juga"
+      "Menghubungi rekan tersebut keesokan paginya di kantor agar bisa berdiskusi empat mata dengan lebih enak",
+      "Segera menghubungi secara pribadi saat itu juga, minta status dihapus, dan ingatkan etika kerahasiaan data",
+      "Mengirimkan pesan singkat menyarankan agar bagian tulisan pada foto dokumen di statusnya diburamkan saja",
+      "Menyampaikan laporan langsung kepada atasan malam itu juga agar atasan yang menegur secara resmi",
+      "Mengirimkan ulang potongan aturan kode etik ASN di grup tim sebagai pengingat halus bagi semua pegawai"
     ],
     a: 1,
-    e: "Skor 5: Tanggap mengamankan kebocoran informasi internal secara cepat dan elegan lewat komunikasi pribadi, disertai pengingat etika kerahasiaan jabatan."
+    e: "Skor 5: Respons cepat mengamankan kebocoran informasi (tidak menunggu besok karena data menyebar dalam hitungan menit), dilakukan secara personal & bermartabat. Memburemkan saja tidak cukup untuk dokumen berstempel Terbatas."
   },
   {
     g: "TKP · Profesionalisme (HOTS)",
     q: "Menjelang pilkada, grup pesan alumni sekolah Anda ramai memperdebatkan calon kepala daerah dan beberapa teman menandai akun Anda untuk meminta komentar dukungan. Sikap terbaik Anda sebagai ASN adalah...",
     o: [
-      "Memberikan dukungan singkat kepada calon yang menurut Anda paling kompeten secara pribadi",
-      "Menyampaikan secara ramah bahwa sebagai ASN Anda menjaga netralitas dan tidak ikut kampanye",
-      "Langsung keluar dari grup alumni tanpa penjelasan agar tidak lagi ditandai oleh teman-teman",
-      "Ikut menyukai komentar dukungan salah satu calon saja tanpa menulis pesan balasan apa pun",
-      "Membalas dengan menyindir teman yang mendukung calon lain agar diskusi segera berhenti"
+      "Memilih tidak membalas pesan di grup tersebut sama sekali sampai seluruh tahapan pilkada selesai dilaksanakan",
+      "Menyampaikan secara ramah bahwa sebagai ASN Anda menjaga netralitas dan mendoakan yang terbaik bagi daerah",
+      "Memberikan tanggapan netral yang membahas kelebihan dan kekurangan semua pasangan calon secara seimbang",
+      "Mengalihkan topik pembicaraan di grup ke rencana reuni alumni tanpa menanggapi pertanyaan soal pilkada",
+      "Menjawab secara pribadi kepada teman yang menandai agar penjelasan posisi Anda tidak memicu debat baru"
     ],
     a: 1,
-    e: "Skor 5: Menegaskan netralitas ASN secara elegan dan konsisten (termasuk tidak memberi like/reaksi kampanye) sambil tetap menjaga silaturahmi baik."
+    e: "Skor 5: Menegaskan sikap netralitas ASN secara terbuka, ramah, dan edukatif sekaligus menjaga keharmonisan sosial. Membahas plus-minus paslon tetap berisiko ditafsirkan berpihak."
   },
   {
     g: "TKP · Anti Radikalisme (HOTS)",
     q: "Dalam kegiatan bakti sosial yang diikuti pegawai muda, seorang pembicara tamu menyelipkan narasi yang menolak sistem demokrasi Indonesia dan mengajak peserta tidak mematuhi aturan negara. Sikap Anda adalah...",
     o: [
-      "Diam mendengarkan sampai selesai demi kesopanan lalu pulang tanpa melaporkan kejadian itu",
-      "Mencatat substansi penyimpangan, meluruskan wawasan kebangsaan peserta, dan lapor ke pimpinan",
-      "Langsung merebut mikrofon dengan emosi di depan peserta agar pembicara merasa dipermalukan",
-      "Merekam ceramahnya lalu langsung mengunggah potongan video ke media sosial pribadi Anda",
-      "Meninggalkan ruangan diam-diam sambil mengajak teman dekat saja tanpa memberi tahu panitia"
+      "Mengajak beberapa pegawai muda berdiskusi santai setelah acara selesai agar mereka tidak terpengaruh narasi itu",
+      "Mencatat substansi penyimpangan, meluruskan wawasan kebangsaan peserta secara tenang, dan lapor ke pimpinan",
+      "Menyampaikan evaluasi tertulis kepada panitia penyelenggara agar lebih selektif memilih narasumber berikutnya",
+      "Mengajukan pertanyaan kritis di sesi tanya jawab lalu menyerahkan penilaian akhirnya kepada masing-masing peserta",
+      "Meminta moderator segera menutup sesi pemaparan lebih awal tanpa perlu memperpanjang pembahasan di forum"
     ],
     a: 1,
-    e: "Skor 5: Sigap menjaga ideologi negara secara terukur, meluruskan pemahaman peserta secara tenang, dan melaporkan resmi ke pimpinan/panitia agar tidak terulang."
+    e: "Skor 5: Penanganan lengkap dan terukur: mendokumentasikan bukti penyimpangan, meluruskan pemahaman peserta di forum agar tidak ada benih paham ekstrem, dan melaporkan resmi ke pimpinan agar ada tindak lanjut sistemik."
   },
   {
     g: "TKP · Anti Radikalisme (HOTS)",
     q: "Seorang warga penerima layanan menolak dilayani oleh rekan petugas Anda hanya karena perbedaan keyakinan dan meminta diganti petugas lain yang seagama. Sebagai koordinator loket, sikap Anda adalah...",
     o: [
-      "Langsung menuruti permintaan warga tersebut agar antrean cepat berjalan tanpa perdebatan",
-      "Menjelaskan santun bahwa semua petugas profesional tanpa diskriminasi dan tetap kawal layanan",
-      "Menolak melayani warga tersebut sama sekali dan memintanya mencari kantor layanan lain",
-      "Meminta rekan petugas tersebut pindah ke bagian belakang agar tidak memicu keluhan serupa",
-      "Merekam perilaku warga tersebut dengan ponsel untuk dijadikan konten edukasi media sosial"
+      "Mengambil alih pelayanan warga tersebut sendiri secara ramah demi menjaga kelancaran antrean ruang tunggu",
+      "Menjelaskan santun bahwa semua petugas profesional tanpa diskriminasi dan tetap mengawal layanan oleh rekan",
+      "Meminta warga tersebut mengisi formulir pengaduan resmi terlebih dahulu sebelum memutuskan pergantian petugas",
+      "Menanyakan kesediaan rekan petugas Anda secara pribadi apakah ia berkenan bertukar loket sementara waktu",
+      "Memindahkan warga tersebut ke ruang konsultasi khusus untuk menenangkan emosinya sebelum dilayani petugas lain"
     ],
     a: 1,
-    e: "Skor 5: Menegakkan prinsip layanan inklusif anti-intoleransi secara tegas namun santun, melindungi martabat rekan petugas, dan tetap memastikan layanan publik berjalan profesional."
+    e: "Skor 5: Menegakkan prinsip layanan publik anti-diskriminasi secara santun dan tegas tanpa mengorbankan martabat petugas maupun melanggar inklusivitas. Menuruti permintaan ganti petugas (meski ramah) justru membenarkan intoleransi."
   }
 ];

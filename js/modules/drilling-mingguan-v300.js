@@ -128,6 +128,22 @@
     var v347 = Array.isArray(window.SKD_DRILL_HOTS_V347) ? window.SKD_DRILL_HOTS_V347 : [];
     return FRESH_HOTS.concat(extra, hard, v347);
   }
+  function getSuperHotsBank() {
+    var hard = Array.isArray(window.SKD_DRILL_HARD) ? window.SKD_DRILL_HARD : [];
+    var v347 = Array.isArray(window.SKD_DRILL_HOTS_V347) ? window.SKD_DRILL_HOTS_V347 : [];
+    return hard.concat(v347);
+  }
+  function shuffleOpts(q) {
+    if (!q || !Array.isArray(q.o) || q.o.length !== 5 || q.fig) return q;
+    var pairs = q.o.map(function (txt, i) { return { txt: txt, ok: i === q.a }; });
+    for (var i = pairs.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+    }
+    var na = 0;
+    pairs.forEach(function (p, i) { if (p.ok) na = i; });
+    return Object.assign({}, q, { o: pairs.map(function (p) { return p.txt; }), a: na });
+  }
 
   function frac(n, d) {
     return '<span class="skd-frac" aria-label="' + esc(String(n)) + ' per ' + esc(String(d)) + '"><span class="fn">' + n + '</span><span class="fd">' + d + '</span></span>';
@@ -547,6 +563,7 @@
       document.body.appendChild(ov);
     }
     var box = ov.querySelector("#skdDrillBox");
+    questions = (questions || []).map(shuffleOpts);
     var idx = 0, score = 0;
     var picks = [];
     var timerSec = opts.timerSec || 50;
@@ -962,8 +979,8 @@
             '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
               '<span class="skd-db-ic">' + IC_CASE + '</span>' +
               '<b>Kasus Super-HOTS</b>' +
-              '<small>TWK &amp; TKP 674<br>jebakan maksimal</small>' +
-              '<span class="skd-db-pill">' + getAllHotsBank().length + ' kasus</span>' +
+              '<small>TWK &amp; TKP 674<br>opsi mirip &amp; ketat</small>' +
+              '<span class="skd-db-pill">' + getSuperHotsBank().length + ' kasus</span>' +
             '</button>' +
           '</div>' +
         '</div>';
@@ -988,7 +1005,7 @@
       };
       card.querySelector("#drBtnHots").onclick = function () {
         var runH = function () {
-          var shuf = getAllHotsBank().slice().sort(function () { return Math.random() - 0.5; }).slice(0, 20);
+          var shuf = getSuperHotsBank().slice().sort(function () { return Math.random() - 0.5; }).slice(0, 20);
           openDrillModal("Drilling Kasus Super-HOTS TWK & TKP", shuf, runH);
         };
         runH();
