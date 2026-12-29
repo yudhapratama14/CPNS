@@ -229,7 +229,7 @@
       wrap.innerHTML =
         '<div class="skd-pj-card">' +
           '<div class="skd-pj-hd"><h3>Paket Lengkap Progres Saya (Rp5.000 Permanen)</h3><span class="skd-pro-tag">Eksklusif</span></div>' +
-          '<p class="skd-pj-sub">Aktifkan sekali untuk membuka 10 fitur pro yang tersinkron antar HP dan Laptop: Profil Pejuang NIP, Generator Jadwal Belajar Otomatis, Perbandingan 2 Tryout, Backup Rollback 3 Versi, Ujian Khusus Soal Salah, Cheat-Sheet A4 per Bab, PDF Pembahasan Tryout, Rapor Mingguan, Auto-Sync Cloud, &amp; Akses Awal Paket TO baru.</p>' +
+          '<p class="skd-pj-sub">Aktifkan sekali untuk membuka 11 fitur pro yang tersinkron antar HP dan Laptop: Ringkasan Audio Tutor 25 Bab (TWK, TIU, TKP), Profil Pejuang NIP, Generator Jadwal Belajar Otomatis, Perbandingan 2 Tryout, Backup Rollback 3 Versi, Ujian Khusus Soal Salah, Cheat-Sheet A4 per Bab, PDF Pembahasan Tryout, Rapor Mingguan, Auto-Sync Cloud, &amp; Akses Awal Paket TO baru.</p>' +
           '<button type="button" class="skd-pj-btn pri" id="skdPjUnlock">Aktifkan Progres Saya (Rp5.000)</button>' +
         '</div>';
       wrap.querySelector("#skdPjUnlock").onclick = openActivate;

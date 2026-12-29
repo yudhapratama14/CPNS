@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v358 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v361 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
@@ -311,14 +311,15 @@
 
   /* ---- Pop-up Update 1x per versi baru ---- */
   var UPD_KEY = "skd-upd-seen";
-  var UPD_VER = "v358";
+  var UPD_VER = "v361";
   function showUpdatePopup(force) {
     try {
       if (!force && localStorage.getItem(UPD_KEY) === UPD_VER) return;
       if (!force) {
-        var ob = document.querySelector("#obOv:not([hidden]), .ob-ov:not([hidden])");
-        var to = document.querySelector("#view-tryout:not([hidden])");
-        if (ob || to) return;
+        var ob = document.querySelector("#obOv, .ob-ov");
+        var obOpen = !!(ob && !ob.hidden && window.getComputedStyle(ob).display !== "none");
+        var toOpen = !!document.querySelector("#view-tryout.is-active");
+        if (obOpen || toOpen) return;
       }
       var ov = document.getElementById("skdUpdOv");
       if (!ov) {

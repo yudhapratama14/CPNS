@@ -329,9 +329,9 @@
 
     function syncTime() {
       if (!audEl) return;
-      var dur = audEl.duration || 0;
+      var dur = audEl.duration;
       var cur = audEl.currentTime || 0;
-      if (dur > 0) {
+      if (isFinite(dur) && dur > 0) {
         seek.value = String((cur / dur) * 100);
         tm.textContent = fmtTime(cur) + " / " + fmtTime(dur);
       } else {
@@ -340,6 +340,7 @@
     }
 
     audEl.onloadedmetadata = syncTime;
+    audEl.ondurationchange = syncTime;
     audEl.ontimeupdate = syncTime;
     audEl.onplay = syncUI;
     audEl.onpause = syncUI;
@@ -360,7 +361,7 @@
     };
 
     seek.oninput = function () {
-      if (!audEl || !audEl.duration) return;
+      if (!audEl || !isFinite(audEl.duration) || !audEl.duration) return;
       audEl.currentTime = (Number(seek.value) / 100) * audEl.duration;
       syncTime();
     };
@@ -374,7 +375,87 @@
     matBox.insertAdjacentElement("beforebegin", bar);
   }
 
+  /* Hydrate custom audio preview player inside locked Progres Saya (.skd-aud-prev-slot) */
+  var prevAudEl = null;
+  function mountPreviewAudio() {
+    var vp = document.getElementById("view-progres");
+    if (!vp || !vp.classList.contains("is-active")) {
+      if (prevAudEl) { try { prevAudEl.pause(); } catch (e) {} }
+      return;
+    }
+    var slot = vp.querySelector(".skd-aud-prev-slot");
+    if (!slot || slot.dataset.wired === "1") return;
+    slot.dataset.wired = "1";
+    var id = slot.getAttribute("data-aud-id") || "nas";
+    var cfg = AUDIO_MAP[id] || AUDIO_MAP.nas;
+    if (!prevAudEl) {
+      prevAudEl = new Audio();
+      prevAudEl.preload = "metadata";
+    }
+    prevAudEl.src = cfg.src + "?v=360";
+    var pRate = 0;
+    slot.innerHTML =
+      '<div class="skd-aud-bar" style="margin:8px 0">' +
+        '<button type="button" class="skd-aud-play" aria-label="Putar sampel audio">' + PLAY_ICO + "</button>" +
+        '<div class="skd-aud-mid">' +
+          '<div class="skd-aud-top"><span class="skd-aud-ttl">Nasionalisme (1:55)</span></div>' +
+          '<div class="skd-aud-ctrl">' +
+            '<input type="range" class="skd-aud-seek" min="0" max="100" value="0" step="0.1" aria-label="Posisi sampel audio">' +
+            '<span class="skd-aud-tm">0:00 / --:--</span>' +
+          "</div>" +
+        "</div>" +
+        '<button type="button" class="skd-aud-spd" aria-label="Kecepatan putar">1x</button>' +
+      "</div>";
+    var bar = slot.querySelector(".skd-aud-bar");
+    var btnPlay = slot.querySelector(".skd-aud-play");
+    var seek = slot.querySelector(".skd-aud-seek");
+    var tm = slot.querySelector(".skd-aud-tm");
+    var btnSpd = slot.querySelector(".skd-aud-spd");
+    function pSyncUI() {
+      var on = prevAudEl && !prevAudEl.paused && !prevAudEl.ended;
+      btnPlay.innerHTML = on ? PAUSE_ICO : PLAY_ICO;
+      bar.classList.toggle("is-playing", !!on);
+    }
+    function pSyncTime() {
+      if (!prevAudEl) return;
+      var d = prevAudEl.duration, c = prevAudEl.currentTime || 0;
+      if (isFinite(d) && d > 0) {
+        seek.value = String((c / d) * 100);
+        tm.textContent = fmtTime(c) + " / " + fmtTime(d);
+      } else {
+        tm.textContent = fmtTime(c) + " / --:--";
+      }
+    }
+    prevAudEl.onloadedmetadata = pSyncTime;
+    prevAudEl.ondurationchange = pSyncTime;
+    prevAudEl.ontimeupdate = pSyncTime;
+    prevAudEl.onplay = pSyncUI;
+    prevAudEl.onpause = pSyncUI;
+    prevAudEl.onended = function () { pSyncUI(); if (prevAudEl) prevAudEl.currentTime = 0; pSyncTime(); };
+    btnPlay.onclick = function () {
+      if (!prevAudEl) return;
+      if (prevAudEl.paused) {
+        stopAudio();
+        var p = prevAudEl.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } else {
+        prevAudEl.pause();
+      }
+    };
+    seek.oninput = function () {
+      if (!prevAudEl || !isFinite(prevAudEl.duration) || !prevAudEl.duration) return;
+      prevAudEl.currentTime = (Number(seek.value) / 100) * prevAudEl.duration;
+      pSyncTime();
+    };
+    btnSpd.onclick = function () {
+      pRate = (pRate + 1) % SPEEDS.length;
+      if (prevAudEl) prevAudEl.playbackRate = SPEEDS[pRate];
+      btnSpd.textContent = SPEEDS[pRate] + "x";
+    };
+  }
+
   function mountHl() {
+    mountPreviewAudio();
     var ls = document.getElementById("lesson");
     if (!ls || ls.hidden) { hideHlPop(); stopAudio(); return; }
     var bab = curBabKey();
