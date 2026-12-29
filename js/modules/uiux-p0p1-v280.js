@@ -210,10 +210,11 @@
               var ok = x.v >= x.min;
               var diff = x.v - x.min;
               var pct = Math.min(100, Math.round((x.v / x.max) * 100));
+              var minPct = Math.min(96, Math.max(4, Math.round((x.min / x.max) * 100)));
               return '<div class="skd-pg-item">' +
-                '<div class="skd-pg-top"><b>' + x.l + '</b><span>' + x.v + ' / min ' + x.min + '</span></div>' +
-                '<div class="skd-pg-bar"><i class="' + (ok ? "ok" : "no") + '" style="width:' + pct + '%"></i></div>' +
-                '<div class="skd-pg-diff">' + (diff >= 0 ? "+" + diff + " di atas ambang" : diff + " dari ambang") + '</div>' +
+                '<div class="skd-pg-top"><b>' + x.l + '</b><span>' + x.v + ' / PG ' + x.min + '</span></div>' +
+                '<div class="skd-pg-bar"><i class="' + (ok ? "ok" : "no") + '" style="width:' + pct + '%"></i><span class="skd-pg-mark" style="left:' + minPct + '%" title="Ambang batas PG ' + x.min + '"></span></div>' +
+                '<div class="skd-pg-diff">' + (diff >= 0 ? "+" + diff + " di atas PG" : diff + " dari PG") + '</div>' +
               '</div>';
             }).join("") + '</div>';
           resHost.insertAdjacentElement("afterbegin", card);

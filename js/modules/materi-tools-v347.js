@@ -216,10 +216,13 @@
   var PLAY_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
   var PAUSE_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
   var LOCK_ICO = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
-  var SPEEDS = [1, 1.25, 1.5];
+  var SPEEDS = [1, 1.25, 1.5, 1.75];
   var audEl = null;
   var prevAudEl = null;
   var audBab = "";
+  var audBarObs = null;
+  var audMiniEl = null;
+  var audBarInView = true;
   var audRateIdx = Math.max(0, Math.min(SPEEDS.length - 1, parseInt(lsGet("skd-aud-rate", "0"), 10) || 0));
 
   function isPro() {
@@ -264,9 +267,17 @@
     return m + ":" + (s < 10 ? "0" : "") + s;
   }
 
+  function hideMiniAud() {
+    if (audMiniEl) audMiniEl.classList.remove("is-show");
+  }
+  function removeMiniAud() {
+    if (audBarObs) { try { audBarObs.disconnect(); } catch (e) {} audBarObs = null; }
+    if (audMiniEl) { audMiniEl.remove(); audMiniEl = null; }
+  }
   function stopAudio() {
     if (audEl) { try { audEl.pause(); } catch (e) {} }
     if (prevAudEl) { try { prevAudEl.pause(); } catch (e) {} }
+    hideMiniAud();
   }
 
   function anyOverlayOpen() {
@@ -280,6 +291,7 @@
     var cfg = id ? AUDIO_MAP[id] : null;
     if (!cfg) {
       if (old) old.remove();
+      removeMiniAud();
       if (audBab && audBab !== id) { stopAudio(); audBab = ""; }
       return;
     }
@@ -289,6 +301,7 @@
     var stateKey = id + ":" + (pro ? "pro" : (unlocked ? "free" : "lock")) + ":" + (done ? "1" : "0");
     if (old && old.dataset.state === stateKey) return;
     if (old) old.remove();
+    removeMiniAud();
     stopAudio();
     audBab = id;
 
@@ -348,11 +361,56 @@
     var btnSpd = bar.querySelector(".skd-aud-spd");
     var lastSaveT = 0;
 
+    /* ---- v413 #32: Mini floating sticky audio bar when main bar scrolls out of view ---- */
+    audMiniEl = document.createElement("div");
+    audMiniEl.id = "skdAudMini";
+    audMiniEl.className = "skd-aud-mini";
+    audMiniEl.setAttribute("role", "region");
+    audMiniEl.setAttribute("aria-label", "Pemutar audio mini");
+    var shortTitle = cfg.title.replace(/^Ringkasan Audio\s*·\s*/i, "");
+    audMiniEl.innerHTML =
+      '<div class="skd-am-prog"><i></i></div>' +
+      '<button type="button" class="skd-am-play" aria-label="Putar atau jeda">' + PLAY_ICO + "</button>" +
+      '<div class="skd-am-info"><b class="skd-am-ttl">' + shortTitle + '</b><span class="skd-am-tm">0:00 / ' + cfg.dur + "</span></div>" +
+      '<button type="button" class="skd-am-skp" data-d="-10" aria-label="Mundur 10 detik">-10d</button>' +
+      '<button type="button" class="skd-am-skp" data-d="10" aria-label="Maju 10 detik">+10d</button>' +
+      '<button type="button" class="skd-am-spd" aria-label="Kecepatan putar">' + SPEEDS[audRateIdx] + "x</button>" +
+      '<button type="button" class="skd-am-close" aria-label="Tutup pemutar mini">&times;</button>';
+    document.body.appendChild(audMiniEl);
+    var mPlay = audMiniEl.querySelector(".skd-am-play");
+    var mTm = audMiniEl.querySelector(".skd-am-tm");
+    var mProg = audMiniEl.querySelector(".skd-am-prog > i");
+    var mSpd = audMiniEl.querySelector(".skd-am-spd");
+    var mDismissed = false;
+    audBarInView = true;
+
+    function syncMiniVis() {
+      if (!audMiniEl || !audEl) return;
+      var active = (!audEl.paused && !audEl.ended) || (audEl.currentTime > 1 && !audEl.ended && !mDismissed);
+      var show = !audBarInView && active && !anyOverlayOpen() && !ls.hidden;
+      audMiniEl.classList.toggle("is-show", !!show);
+    }
+
+    if ("IntersectionObserver" in window) {
+      audBarObs = new IntersectionObserver(function (entries) {
+        if (!entries || !entries.length) return;
+        audBarInView = entries[0].isIntersecting;
+        syncMiniVis();
+      }, { threshold: 0.1 });
+      audBarObs.observe(bar);
+    }
+
     function syncUI() {
       var playing = audEl && !audEl.paused && !audEl.ended;
       btnPlay.innerHTML = playing ? PAUSE_ICO : PLAY_ICO;
       btnPlay.setAttribute("aria-label", playing ? "Jeda ringkasan audio" : "Putar ringkasan audio");
       bar.classList.toggle("is-playing", !!playing);
+      if (mPlay) {
+        mPlay.innerHTML = playing ? PAUSE_ICO : PLAY_ICO;
+        audMiniEl.classList.toggle("is-playing", !!playing);
+      }
+      if (playing) mDismissed = false;
+      syncMiniVis();
     }
 
     function markBarDone() {
@@ -374,14 +432,23 @@
       if (!audEl) return;
       var dur = audEl.duration;
       var cur = audEl.currentTime || 0;
+      var pct = 0;
       if (isFinite(dur) && dur > 0) {
-        seek.value = String((cur / dur) * 100);
-        tm.textContent = fmtTime(cur) + " / " + fmtTime(dur);
+        pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+        seek.value = String(pct);
+        seek.style.setProperty("--p", pct.toFixed(2) + "%");
+        var txt = fmtTime(cur) + " / " + fmtTime(dur);
+        tm.textContent = txt;
+        if (mTm) mTm.textContent = txt;
+        if (mProg) mProg.style.width = pct.toFixed(2) + "%";
         if (cur / dur >= 0.85 && !bar.classList.contains("is-done")) {
           markBarDone();
         }
       } else {
-        tm.textContent = fmtTime(cur) + " / " + cfg.dur;
+        seek.style.setProperty("--p", "0%");
+        var txt0 = fmtTime(cur) + " / " + cfg.dur;
+        tm.textContent = txt0;
+        if (mTm) mTm.textContent = txt0;
       }
       var now = Date.now();
       if (now - lastSaveT > 3000 && cur > 2) {
@@ -407,9 +474,10 @@
       syncUI();
       if (audEl) audEl.currentTime = 0;
       syncTime();
+      hideMiniAud();
     };
 
-    btnPlay.onclick = function () {
+    function togglePlay() {
       if (!audEl) return;
       if (audEl.paused) {
         if (prevAudEl) { try { prevAudEl.pause(); } catch (e) {} }
@@ -419,17 +487,35 @@
       } else {
         audEl.pause();
       }
-    };
+    }
+    function doSkip(delta) {
+      if (!audEl) return;
+      var dur = isFinite(audEl.duration) ? audEl.duration : 999;
+      audEl.currentTime = Math.max(0, Math.min(dur, (audEl.currentTime || 0) + delta));
+      syncTime();
+    }
+    function cycleSpd() {
+      audRateIdx = (audRateIdx + 1) % SPEEDS.length;
+      lsSet("skd-aud-rate", String(audRateIdx));
+      if (audEl) audEl.playbackRate = SPEEDS[audRateIdx];
+      var lbl = SPEEDS[audRateIdx] + "x";
+      btnSpd.textContent = lbl;
+      if (mSpd) mSpd.textContent = lbl;
+    }
 
+    btnPlay.onclick = togglePlay;
+    if (mPlay) mPlay.onclick = togglePlay;
     bar.querySelectorAll(".skd-aud-skp").forEach(function (sb) {
-      sb.onclick = function () {
-        if (!audEl) return;
-        var delta = Number(sb.getAttribute("data-d")) || 0;
-        var dur = isFinite(audEl.duration) ? audEl.duration : 999;
-        audEl.currentTime = Math.max(0, Math.min(dur, (audEl.currentTime || 0) + delta));
-        syncTime();
-      };
+      sb.onclick = function () { doSkip(Number(sb.getAttribute("data-d")) || 0); };
     });
+    audMiniEl.querySelectorAll(".skd-am-skp").forEach(function (sb) {
+      sb.onclick = function () { doSkip(Number(sb.getAttribute("data-d")) || 0); };
+    });
+    audMiniEl.querySelector(".skd-am-close").onclick = function () {
+      mDismissed = true;
+      if (audEl && !audEl.paused) audEl.pause();
+      hideMiniAud();
+    };
 
     seek.oninput = function () {
       if (!audEl || !isFinite(audEl.duration) || !audEl.duration) return;
@@ -437,12 +523,8 @@
       syncTime();
     };
 
-    btnSpd.onclick = function () {
-      audRateIdx = (audRateIdx + 1) % SPEEDS.length;
-      lsSet("skd-aud-rate", String(audRateIdx));
-      if (audEl) audEl.playbackRate = SPEEDS[audRateIdx];
-      btnSpd.textContent = SPEEDS[audRateIdx] + "x";
-    };
+    btnSpd.onclick = cycleSpd;
+    if (mSpd) mSpd.onclick = cycleSpd;
 
     matBox.insertAdjacentElement("beforebegin", bar);
   }
@@ -491,9 +573,12 @@
       if (!prevAudEl) return;
       var d = prevAudEl.duration, c = prevAudEl.currentTime || 0;
       if (isFinite(d) && d > 0) {
-        seek.value = String((c / d) * 100);
+        var pct = Math.max(0, Math.min(100, (c / d) * 100));
+        seek.value = String(pct);
+        seek.style.setProperty("--p", pct.toFixed(2) + "%");
         tm.textContent = fmtTime(c) + " / " + fmtTime(d);
       } else {
+        seek.style.setProperty("--p", "0%");
         tm.textContent = fmtTime(c) + " / " + cfg.dur;
       }
     }
@@ -531,7 +616,7 @@
     if (anyOverlayOpen()) stopAudio();
     mountPreviewAudio();
     var ls = document.getElementById("lesson");
-    if (!ls || ls.hidden) { hideHlPop(); if (audEl) { try { audEl.pause(); } catch (e) {} } return; }
+    if (!ls || ls.hidden) { hideHlPop(); removeMiniAud(); if (audEl) { try { audEl.pause(); } catch (e) {} } return; }
     var bab = curBabKey();
     if (!bab) return;
     if (ls.dataset.hlBab !== bab) {
