@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v361 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v362 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
@@ -309,17 +309,17 @@
   var t = 0;
   function sched() { clearTimeout(t); t = setTimeout(mountAll, 90); }
 
-  /* ---- Pop-up Update 1x per versi baru ---- */
+  /* ---- Pop-up Update 1x khusus saat buka halaman Progres Saya (tidak pernah spam di Beranda) ---- */
   var UPD_KEY = "skd-upd-seen";
-  var UPD_VER = "v361";
+  var UPD_VER = "v362";
   function showUpdatePopup(force) {
     try {
       if (!force && localStorage.getItem(UPD_KEY) === UPD_VER) return;
       if (!force) {
-        var ob = document.querySelector("#obOv, .ob-ov");
-        var obOpen = !!(ob && !ob.hidden && window.getComputedStyle(ob).display !== "none");
-        var toOpen = !!document.querySelector("#view-tryout.is-active");
-        if (obOpen || toOpen) return;
+        var vp = document.getElementById("view-progres");
+        if (!vp || !vp.classList.contains("is-active")) return;
+        var ob = document.querySelector("#obOv, .ob-ov, #pdOv:not([hidden])");
+        if (ob && !ob.hidden && window.getComputedStyle(ob).display !== "none") return;
       }
       var ov = document.getElementById("skdUpdOv");
       if (!ov) {
@@ -364,6 +364,14 @@
     handleDeepLinkSoal();
     var les = document.getElementById("lesson");
     if (les) new MutationObserver(sched).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
+    var vp = document.getElementById("view-progres");
+    if (vp) {
+      new MutationObserver(function () {
+        if (vp.classList.contains("is-active")) {
+          setTimeout(function () { showUpdatePopup(false); }, 350);
+        }
+      }).observe(vp, { attributes: true, attributeFilter: ["class"] });
+    }
     window.addEventListener("skd-lesson-change", sched);
     document.addEventListener("click", function (ev) {
       if (ev.target && ev.target.closest && ev.target.closest(".sr-cta, [data-saran], #lesson .tabs2 button")) {
@@ -372,7 +380,6 @@
     }, true);
     window.__skdInfo = openInfoModal;
     window.__skdShowUpdatePopup = showUpdatePopup;
-    setTimeout(function () { showUpdatePopup(false); }, 1400);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
