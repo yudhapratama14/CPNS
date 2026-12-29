@@ -4362,6 +4362,38 @@ html body .sg-ov mark {
   border-radius: 4px !important;
   font-weight: 700 !important;
 }
+html body .sg-an {
+  margin-top: 8px !important;
+  padding: 8px 11px !important;
+  border-radius: 10px !important;
+  background: #FFFBEB !important;
+  border: 1px solid rgba(217, 119, 6, 0.22) !important;
+  color: #78350F !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+}
+html body .sg-an span {
+  display: inline-block !important;
+  margin-right: 7px !important;
+  padding: 1px 7px !important;
+  border-radius: 5px !important;
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  vertical-align: 1px !important;
+}
+html[data-theme="dark"] body .sg-an {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(251, 191, 36, 0.24) !important;
+  color: #FDE68A !important;
+}
+html[data-theme="dark"] body .sg-an span {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #FCD34D !important;
+}
 html[data-theme="dark"] body .sg-box,
 html[data-theme="dark"] body .sg-top,
 html[data-theme="dark"] body .sg-chips {
