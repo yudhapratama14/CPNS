@@ -242,6 +242,7 @@
         state.sarList = j.saran;
         state.sarStat = j.saranStat || null;
         if (Array.isArray(j.traktir)) {
+          state.donLoading = false;
           state.donLoaded = true;
           state.donFromAdmin = true;
           state.donList = j.traktir.map(function (x) {
@@ -297,8 +298,12 @@
 
     if (key) {
       loadAdminBundle(ov, force).then(function (ok) {
-        state.donLoading = false;
-        if (!ok) runPublic();
+        if (!ok) {
+          runPublic();
+        } else if (state.donLoading) {
+          state.donLoading = false;
+          renderPanel(ov);
+        }
       });
     } else {
       runPublic();
@@ -308,7 +313,8 @@
   function closeModal() {
     var ov = document.getElementById("skdAdmOv");
     if (ov) ov.hidden = true;
-    document.documentElement.classList.remove("skd-modal-lock");
+    if (typeof window.__skdSyncModalLock === "function") window.__skdSyncModalLock();
+    else document.documentElement.classList.remove("skd-modal-lock");
   }
 
   function renderSystemTab(st) {
@@ -419,7 +425,7 @@
         '</div>';
 
     var rowsHtml = "";
-    if (state.donLoading && !list.length) {
+    if ((state.donLoading || !state.donLoaded) && !list.length) {
       rowsHtml = '<div class="adm-empty">Mengambil daftar donatur terbaru...</div>';
     } else if (state.donErr && !list.length) {
       rowsHtml = '<div class="adm-err">' + esc(state.donErr) + '</div>';
@@ -452,7 +458,7 @@
         '<input type="search" id="admDonSearch" placeholder="Cari nama atau pesan donatur..." value="' + esc(donQuery) + '">' +
         '<button type="button" class="adm-btn sm" id="admRefDon"' + (state.donLoading ? " disabled" : "") + '>' + (state.donLoading ? "Memuat..." : "Refresh") + '</button>' +
       '</div>' +
-      rowsHtml +
+      '<div id="admDonListWrap">' + rowsHtml + '</div>' +
       (!state.donFromAdmin ? '<p class="adm-note">Menampilkan maks 100 donatur approved terbaru. Isi Admin Key di tab Saran untuk melihat nominal asli &amp; status pending.</p>' : '')
     );
   }
@@ -485,7 +491,7 @@
       );
     }
 
-    if (state.sarLoading && !state.sarList.length) {
+    if ((state.sarLoading || !state.sarLoaded) && !state.sarList.length) {
       return '<div class="adm-empty">Mengambil rangkuman saran terbaru...</div>';
     }
 
@@ -537,7 +543,10 @@
         '<div class="adm-chips">' + filters.map(function (f) {
           return '<button type="button" class="adm-chip' + (sarFilter === f[0] ? " is-on" : "") + '" data-sf="' + f[0] + '">' + esc(f[1]) + '</button>';
         }).join("") + '</div>' +
-        '<button type="button" class="adm-btn sm" id="admRefSar"' + (state.sarLoading ? " disabled" : "") + '>' + (state.sarLoading ? "Memuat..." : "Refresh") + '</button>' +
+        '<div class="adm-acts">' +
+          '<button type="button" class="adm-btn sm" id="admRefSar"' + (state.sarLoading ? " disabled" : "") + '>' + (state.sarLoading ? "Memuat..." : "Refresh") + '</button>' +
+          '<button type="button" class="adm-btn sm" id="admDelKey">Putuskan Key</button>' +
+        '</div>' +
       '</div>' +
       rowsHtml
     );
@@ -679,22 +688,37 @@
       var ds = box.querySelector("#admDonSearch");
       if (ds) ds.oninput = function () {
         donQuery = ds.value;
-        var pos = ds.selectionStart;
-        renderPanel(ov);
-        var ds2 = box.querySelector("#admDonSearch");
-        if (ds2) { ds2.focus(); try { ds2.setSelectionRange(pos, pos); } catch (e) {} }
+        var wrap = box.querySelector("#admDonListWrap");
+        if (!wrap) { renderPanel(ov); return; }
+        var list = state.donList || [];
+        var q = donQuery.trim().toLowerCase();
+        var filtered = q ? list.filter(function (x) {
+          return String(x.n || "").toLowerCase().indexOf(q) > -1 || String(x.p || "").toLowerCase().indexOf(q) > -1;
+        }) : list;
+        wrap.innerHTML = filtered.length ? ('<div class="adm-list">' + filtered.slice(0, 60).map(function (x) {
+          var ti = tierInfo(x.v);
+          var badge = (state.donFromAdmin && x.nominal)
+            ? '<span class="adm-badge ' + ti.cls + '">' + esc(fmtRp(x.nominal)) + '</span>'
+            : '<span class="adm-badge ' + ti.cls + '">' + esc(ti.label) + '</span>';
+          var stBadge = (state.donFromAdmin && x.status && x.status !== "approved")
+            ? '<span class="adm-badge pend">' + esc(x.status) + '</span>'
+            : "";
+          return '<div class="adm-row"><div class="adm-row-top"><div class="adm-row-name"><b>' + esc(x.n || "Anonim") + '</b>' + badge + stBadge + '</div><span class="adm-row-time" title="' + esc(fmtDate(x.t)) + '">' + esc(relTime(x.t)) + '</span></div>' + (x.p ? '<p class="adm-row-msg">' + esc(x.p) + '</p>' : '') + '</div>';
+        }).join("") + '</div>') : '<div class="adm-empty">Tidak ada donatur yang cocok.</div>';
       };
     } else if (tab === "sar") {
       var saveKeyBtn = box.querySelector("#admSaveKey");
-      if (saveKeyBtn) {
-        saveKeyBtn.onclick = function () {
-          var v = (box.querySelector("#admKeyIn").value || "").trim();
-          if (!v) { notify("Masukkan ADMIN_KEY terlebih dahulu."); return; }
-          lsSet(ADM_KEY_LS, v);
-          state.sarErr = "";
-          loadAdminBundle(ov, true);
-        };
-      }
+      var keyIn = box.querySelector("#admKeyIn");
+      var doSaveKey = function () {
+        var v = (keyIn && keyIn.value || "").trim();
+        if (!v) { notify("Masukkan ADMIN_KEY terlebih dahulu."); return; }
+        lsSet(ADM_KEY_LS, v);
+        state.sarErr = "";
+        state.sarLoaded = false;
+        loadAdminBundle(ov, true);
+      };
+      if (saveKeyBtn) saveKeyBtn.onclick = doSaveKey;
+      if (keyIn) keyIn.onkeydown = function (ev) { if (ev.key === "Enter") { ev.preventDefault(); doSaveKey(); } };
       var delKeyBtn = box.querySelector("#admDelKey");
       if (delKeyBtn) {
         delKeyBtn.onclick = function () {
@@ -702,6 +726,10 @@
           state.sarErr = "";
           state.sarLoaded = false;
           state.sarList = [];
+          state.sarStat = null;
+          state.donFromAdmin = false;
+          state.donStat = null;
+          notify("Admin Key lokal dihapus.");
           renderPanel(ov);
         };
       }
@@ -809,7 +837,8 @@
       document.body.appendChild(ov);
     }
     ov.hidden = false;
-    document.documentElement.classList.add("skd-modal-lock");
+    if (typeof window.__skdSyncModalLock === "function") window.__skdSyncModalLock();
+    else document.documentElement.classList.add("skd-modal-lock");
     renderPanel(ov);
     if (isAuthed()) {
       if (tab === "sys" && !state.sysLoaded) loadSystemData(ov, false);

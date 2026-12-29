@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v386 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v387 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -23,7 +23,7 @@
 
   /* #38: Body scroll lock helper saat modal terbuka */
   function syncModalLock() {
-    var anyOpen = !!document.querySelector("#skdInfoOv:not([hidden]), #skdUpdOv:not([hidden]), #skdCfmOv:not([hidden]), #skdLogOv:not([hidden])");
+    var anyOpen = !!document.querySelector("#skdInfoOv:not([hidden]), #skdUpdOv:not([hidden]), #skdCfmOv:not([hidden]), #skdLogOv:not([hidden]), #skdAdmOv:not([hidden])");
     document.documentElement.classList.toggle("skd-modal-lock", anyOpen);
   }
   window.__skdSyncModalLock = syncModalLock;
