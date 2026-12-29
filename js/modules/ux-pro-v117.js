@@ -19,7 +19,7 @@
     });
   }
 
-  /* ---- 1. Dashboard Hasil Tryout Bento 4 Kartu ---- */
+  /* ---- 1. Ringkasan Skor Tryout (1 kartu editorial bersih, tanpa 4 kotak garis pelangi) ---- */
   function mountResultBento() {
     var ar = document.getElementById("ar");
     if (!ar || document.getElementById("skdResBento")) return;
@@ -32,19 +32,30 @@
     var tiu = +(h.tiu || sc.tiu || 0);
     var tkp = +(h.tkp || sc.tkp || 0);
     var tot = +(typeof h.total === "number" ? h.total : (twk + tiu + tkp));
-    var mk = function (cls, label, val, pg) {
+    var allPass = twk >= 65 && tiu >= 80 && tkp >= 166;
+    var mkSub = function (label, val, maxVal, pg) {
       var d = val - pg;
       var ok = d >= 0;
-      return '<div class="srb-card ' + cls + '"><small>' + label + '</small><strong>' + val + '</strong>' +
-        '<span class="srb-diff ' + (ok ? "ok" : "no") + '">' + (ok ? "+" : "") + d + ' dari PG ' + pg + '</span></div>';
+      var pct = Math.max(0, Math.min(100, Math.round((val / maxVal) * 100)));
+      return '<div class="srb-sub">' +
+        '<div class="srb-sub-hd"><span>' + label + '</span><em class="' + (ok ? "ok" : "no") + '">' + (ok ? "+" + d : d) + ' · PG ' + pg + '</em></div>' +
+        '<div class="srb-sub-val"><b>' + val + '</b><span>/ ' + maxVal + '</span></div>' +
+        '<div class="srb-bar"><i class="' + (ok ? "ok" : "no") + '" style="width:' + pct + '%"></i></div>' +
+      '</div>';
     };
     var wrap = document.createElement("div");
     wrap.id = "skdResBento";
     wrap.innerHTML =
-      mk("", "Total Skor", tot, 311) +
-      mk("twk", "TWK", twk, 65) +
-      mk("tiu", "TIU", tiu, 80) +
-      mk("tkp", "TKP", tkp, 166);
+      '<div class="srb-main">' +
+        '<span class="srb-k">Total Skor SKD</span>' +
+        '<div class="srb-tot"><b>' + tot + '</b><span>/ 550</span></div>' +
+        '<span class="srb-st ' + (allPass ? "ok" : "no") + '">' + (allPass ? "Memenuhi semua PG" : "Belum memenuhi PG") + '</span>' +
+      '</div>' +
+      '<div class="srb-subs">' +
+        mkSub("TWK", twk, 150, 65) +
+        mkSub("TIU", tiu, 175, 80) +
+        mkSub("TKP", tkp, 225, 166) +
+      '</div>';
     var anchor = ar.querySelector(".skd-rev-flt") || ar.querySelector(".ar-rev, .ar-revcard");
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor);
   }
