@@ -4398,12 +4398,11 @@ html body .sg-ov mark {
 }
 html body .sg-an {
   margin-top: 9px !important;
-  padding: 8px 0 0 !important;
-  border: 0 !important;
-  border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: #475569 !important;
+  padding: 9px 12px !important;
+  border: 1.5px dotted rgba(217, 119, 6, 0.58) !important;
+  border-radius: 11px !important;
+  background: #FFFBEB !important;
+  color: #78350F !important;
   font-size: 12.5px !important;
   line-height: 1.55 !important;
 }
@@ -4413,9 +4412,9 @@ html body .sg-an span {
   padding: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  color: #0F172A !important;
+  color: #92400E !important;
   font-size: 12.5px !important;
-  font-weight: 700 !important;
+  font-weight: 800 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
   vertical-align: baseline !important;
@@ -4464,13 +4463,13 @@ html body .sg-r.sg-g:hover {
   border-color: rgba(16, 44, 82, 0.26) !important;
 }
 html[data-theme="dark"] body .sg-an {
-  background: transparent !important;
-  border-top-color: rgba(148, 163, 184, 0.14) !important;
-  color: #94A3B8 !important;
+  background: rgba(245, 158, 11, 0.1) !important;
+  border: 1.5px dotted rgba(251, 191, 36, 0.42) !important;
+  color: #FDE68A !important;
 }
 html[data-theme="dark"] body .sg-an span {
   background: transparent !important;
-  color: #E2E8F0 !important;
+  color: #FCD34D !important;
 }
 html[data-theme="dark"] body .sg-r.sg-g,
 html[data-theme="dark"] body .sg-r.sg-g[data-g="TWK"],
