@@ -128,14 +128,14 @@
         mkQ(
           "Laila lebih tinggi dari Wulan, namun lebih pendek dari Nadia. Tari lebih tinggi dari Nadia. Urutan dari yang PALING PENDEK adalah...",
           [
-            "Sinta, Melati, Sari, Tari",
-            "Kartika, Ayu, Citra, Tari",
-            "Tari, Rina, Ratna, Lestari",
-            "Wulan, Nadia, Dina, Tari",
-            "Melati, Sari, Nisa, Tari"
+            "Wulan, Laila, Nadia, Tari",
+            "Laila, Wulan, Nadia, Tari",
+            "Tari, Nadia, Laila, Wulan",
+            "Wulan, Nadia, Laila, Tari",
+            "Nadia, Laila, Wulan, Tari"
           ],
           0,
-          "Kunci A. Rangkai pertidaksamaan: Sinta < Kartika < Citra < Tari. Urutan dari paling pendek: Sinta, Kartika, Citra, Tari."
+          "Kunci A. Rangkai pertidaksamaan dari yang paling pendek: Wulan < Laila < Nadia < Tari. Jadi urutan dari paling pendek adalah Wulan, Laila, Nadia, Tari."
         )
       ]
     };
