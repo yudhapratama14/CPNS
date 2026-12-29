@@ -187,14 +187,14 @@
      skip -10d/+10d, persist speed & status sudah didengar, debounced observer)
      ========================================================================== */
   var AUDIO_MAP = {
-    nas: { src: "audio/materi/nas.mp3?v=411", dur: "7:54", title: "Ringkasan Audio · Nasionalisme", sub: "Inti konsep, beda tipis, studi kasus HOTS & jebakan BKN" },
-    int: { src: "audio/materi/int.mp3?v=411", dur: "7:34", title: "Ringkasan Audio · Integritas", sub: "9 nilai KPK, gratifikasi, benturan kepentingan & dilema jabatan" },
-    bela: { src: "audio/materi/bela.mp3?v=411", dur: "7:43", title: "Ringkasan Audio · Bela Negara", sub: "5 nilai dasar, Sishankamrata & aksi nyata non-militer" },
-    pancasila: { src: "audio/materi/pancasila.mp3?v=411", dur: "6:57", title: "Ringkasan Audio · Pancasila", sub: "Sejarah, 45 butir & beda tipis pengamalan Sila 1 sampai 5" },
-    uud: { src: "audio/materi/uud.mp3?v=411", dur: "7:15", title: "Ringkasan Audio · UUD 1945", sub: "Sistem presidensial, wewenang lembaga & pasal kunci" },
-    nkri: { src: "audio/materi/nkri.mp3?v=411", dur: "7:45", title: "Ringkasan Audio · NKRI", sub: "6 urusan absolut pusat, otonomi daerah & wawasan nusantara" },
-    bti: { src: "audio/materi/bti.mp3?v=411", dur: "6:47", title: "Ringkasan Audio · Bhinneka Tunggal Ika", sub: "Solusi inklusif konflik keberagaman & anti SARA" },
-    bhs: { src: "audio/materi/bhs.mp3?v=411", dur: "7:42", title: "Ringkasan Audio · Bahasa Negara", sub: "Kalimat efektif, ide pokok, EYD V & jebakan kata baku" },
+    nas: { src: "audio/materi/nas.mp3", dur: "7:53", title: "Ringkasan Audio · Nasionalisme", sub: "Inti konsep, beda tipis, studi kasus HOTS & jebakan BKN" },
+    int: { src: "audio/materi/int.mp3", dur: "7:33", title: "Ringkasan Audio · Integritas", sub: "9 nilai KPK, gratifikasi, benturan kepentingan & dilema jabatan" },
+    bela: { src: "audio/materi/bela.mp3", dur: "7:42", title: "Ringkasan Audio · Bela Negara", sub: "5 nilai dasar, Sishankamrata & aksi nyata non-militer" },
+    pancasila: { src: "audio/materi/pancasila.mp3", dur: "6:56", title: "Ringkasan Audio · Pancasila", sub: "Sejarah, 45 butir & beda tipis pengamalan Sila 1 sampai 5" },
+    uud: { src: "audio/materi/uud.mp3", dur: "7:14", title: "Ringkasan Audio · UUD 1945", sub: "Sistem presidensial, wewenang lembaga & pasal kunci" },
+    nkri: { src: "audio/materi/nkri.mp3", dur: "7:45", title: "Ringkasan Audio · NKRI", sub: "6 urusan absolut pusat, otonomi daerah & wawasan nusantara" },
+    bti: { src: "audio/materi/bti.mp3", dur: "6:46", title: "Ringkasan Audio · Bhinneka Tunggal Ika", sub: "Solusi inklusif konflik keberagaman & anti SARA" },
+    bhs: { src: "audio/materi/bhs.mp3", dur: "7:42", title: "Ringkasan Audio · Bahasa Negara", sub: "Kalimat efektif, ide pokok, EYD V & jebakan kata baku" },
     silo: { src: "audio/materi/silo.mp3", dur: "2:18", title: "Ringkasan Audio · Silogisme", sub: "Modus ponens, tollens, rantai & jebakan kuantor" },
     induktif: { src: "audio/materi/induktif.mp3", dur: "1:53", title: "Ringkasan Audio · Penalaran Induktif", sub: "Anti over-generalisasi & cek kata ekstrem" },
     analitis: { src: "audio/materi/analitis.mp3", dur: "2:02", title: "Ringkasan Audio · Analitis", sub: "Trik jangkar, blok nempel & eliminasi cepat" },
@@ -318,7 +318,7 @@
       audEl = new Audio();
       audEl.preload = "none";
     }
-    audEl.src = cfg.src + "?v=374";
+    audEl.src = cfg.src + "?v=412";
     audEl.playbackRate = SPEEDS[audRateIdx];
     var savedPos = getAudPos(id);
     var posRestored = false;
@@ -355,6 +355,21 @@
       bar.classList.toggle("is-playing", !!playing);
     }
 
+    function markBarDone() {
+      markAudDone(id);
+      bar.classList.add("is-done");
+      if (bar.dataset.state) bar.dataset.state = bar.dataset.state.replace(/:0$/, ":1");
+      var top = bar.querySelector(".skd-aud-top");
+      if (top && !top.querySelector(".skd-aud-done")) {
+        var sp = document.createElement("span");
+        sp.className = "skd-aud-done";
+        sp.textContent = "✓ Sudah didengar";
+        var sub = top.querySelector(".skd-aud-sub");
+        if (sub) top.insertBefore(sp, sub);
+        else top.appendChild(sp);
+      }
+    }
+
     function syncTime() {
       if (!audEl) return;
       var dur = audEl.duration;
@@ -363,8 +378,7 @@
         seek.value = String((cur / dur) * 100);
         tm.textContent = fmtTime(cur) + " / " + fmtTime(dur);
         if (cur / dur >= 0.85 && !bar.classList.contains("is-done")) {
-          markAudDone(id);
-          bar.classList.add("is-done");
+          markBarDone();
         }
       } else {
         tm.textContent = fmtTime(cur) + " / " + cfg.dur;
@@ -388,9 +402,8 @@
     audEl.onplay = syncUI;
     audEl.onpause = syncUI;
     audEl.onended = function () {
-      markAudDone(id);
+      markBarDone();
       saveAudPos(id, 0);
-      bar.classList.add("is-done");
       syncUI();
       if (audEl) audEl.currentTime = 0;
       syncTime();
@@ -450,7 +463,7 @@
       prevAudEl = new Audio();
       prevAudEl.preload = "none";
     }
-    prevAudEl.src = cfg.src + "?v=374";
+    prevAudEl.src = cfg.src + "?v=412";
     prevAudEl.playbackRate = SPEEDS[audRateIdx];
     slot.innerHTML =
       '<div class="skd-aud-bar" style="margin:8px 0">' +
