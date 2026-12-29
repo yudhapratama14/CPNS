@@ -3612,3 +3612,152 @@ html[data-theme="dark"] body #ar.ar-home .ar-bf > .ar-row .btn.ghost {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ==========================================================================
+   v383: Clean 2-Zone Download PDF Card (.card.ar-pdf)
+   ========================================================================== */
+#ar .card.ar-pdf {
+  padding: 18px 20px !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(16, 44, 82, 0.13) !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 6px 20px -14px rgba(16, 44, 82, 0.16) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.arp-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.arp-ic {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  display: grid;
+  place-items: center;
+}
+.arp-tx {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#ar .card.ar-pdf .nm-t {
+  display: block;
+  margin: 0 0 3px !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #0F172A !important;
+}
+#ar .card.ar-pdf .nm-d {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: #475569 !important;
+}
+#ar .card.ar-pdf .arp-cta {
+  flex: none;
+  width: auto !important;
+  min-height: 44px !important;
+  padding: 0 18px !important;
+  border-radius: 12px !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  white-space: nowrap;
+}
+.arp-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: #F8FAFC;
+  border: 1px solid rgba(16, 44, 82, 0.09);
+}
+.arp-clbl {
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.45;
+}
+.arp-clbl b {
+  color: #102C52;
+}
+.arp-cform {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#ar .card.ar-pdf .arp-cform .nm-in {
+  width: 156px !important;
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(16, 44, 82, 0.16) !important;
+  font-family: ui-monospace, Menlo, Consolas, monospace !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+#ar .card.ar-pdf .arp-cform .btn.ghost {
+  width: auto !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(16, 44, 82, 0.18) !important;
+  color: #102C52 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+#ar .card.ar-pdf .arp-cform .btn.ghost:hover {
+  border-color: #102C52 !important;
+  background: #EFF6FF !important;
+}
+.arp-msg:empty {
+  display: none;
+}
+html[data-theme="dark"] #ar .card.ar-pdf {
+  background: #162030 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .arp-ic {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93C5FD;
+}
+html[data-theme="dark"] #ar .card.ar-pdf .nm-t { color: #F1F5F9 !important; }
+html[data-theme="dark"] #ar .card.ar-pdf .nm-d,
+html[data-theme="dark"] .arp-clbl { color: #94A3B8 !important; }
+html[data-theme="dark"] .arp-clbl b { color: #E2E8F0; }
+html[data-theme="dark"] .arp-code {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+html[data-theme="dark"] #ar .card.ar-pdf .arp-cform .nm-in,
+html[data-theme="dark"] #ar .card.ar-pdf .arp-cform .btn.ghost {
+  background: #162235 !important;
+  border-color: rgba(148, 163, 184, 0.26) !important;
+  color: #F1F5F9 !important;
+}
+@media (max-width: 680px) {
+  .arp-top {
+    flex-wrap: wrap;
+  }
+  #ar .card.ar-pdf .arp-cta {
+    width: 100% !important;
+  }
+  .arp-cform {
+    width: 100%;
+  }
+  #ar .card.ar-pdf .arp-cform .nm-in {
+    flex: 1 1 auto;
+    width: auto !important;
+  }
+}
