@@ -869,10 +869,10 @@ html[data-theme="dark"] .skd-drill-wave {
   box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease, opacity 0.25s ease;
 }
-.skd-drill-btn:nth-child(1) { transform: rotate(-2.4deg) translateY(3px); }
-.skd-drill-btn:nth-child(2) { transform: rotate(2deg) translateY(-4px); }
-.skd-drill-btn:nth-child(3) { transform: rotate(-1.8deg) translateY(2px); }
-.skd-drill-btn:nth-child(4) { transform: rotate(2.4deg) translateY(-2px); }
+.skd-drill-btn:nth-child(4n+1) { transform: rotate(-2.2deg) translateY(3px); }
+.skd-drill-btn:nth-child(4n+2) { transform: rotate(1.9deg) translateY(-3px); }
+.skd-drill-btn:nth-child(4n+3) { transform: rotate(-1.7deg) translateY(2px); }
+.skd-drill-btn:nth-child(4n+4) { transform: rotate(2.2deg) translateY(-2px); }
 
 @media (any-hover: hover) {
   .skd-drill-grid:hover .skd-drill-btn:not(:hover) {
@@ -899,6 +899,10 @@ html[data-theme="dark"] .skd-drill-wave {
   .skd-drill-btn.is-case:hover {
     border-color: rgba(13, 148, 136, 0.36);
     box-shadow: 0 22px 42px -16px rgba(13, 148, 136, 0.26), 0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+  .skd-drill-btn.is-speed:hover {
+    border-color: rgba(225, 29, 72, 0.36);
+    box-shadow: 0 22px 42px -16px rgba(225, 29, 72, 0.24), 0 4px 12px rgba(15, 23, 42, 0.05);
   }
   html:not(.skd-lite) body .skd-drill-grid .skd-drill-btn:hover .skd-db-ic {
     transform: translateY(-4px) scale(1.15) rotate(-7deg) !important;
@@ -971,6 +975,22 @@ html[data-theme="dark"] .skd-drill-btn {
 .skd-drill-btn.is-case .skd-db-ic {
   background: #CCFBF1;
   color: #0F766E;
+}
+.skd-drill-btn.is-speed .skd-db-ic {
+  background: #FFE4E6;
+  color: #BE123C;
+}
+html[data-theme="dark"] .skd-drill-btn.is-speed .skd-db-ic {
+  background: rgba(244, 63, 94, 0.18);
+  color: #FDA4AF;
+}
+.skd-drill-btn.is-speed .skd-db-pill {
+  background: #FFE4E6;
+  color: #9F1239;
+}
+html[data-theme="dark"] .skd-drill-btn.is-speed .skd-db-pill {
+  background: rgba(244, 63, 94, 0.2);
+  color: #FDA4AF;
 }
 
 html[data-theme="dark"] .skd-drill-btn.is-hero .skd-db-ic {

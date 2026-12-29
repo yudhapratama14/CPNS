@@ -919,14 +919,32 @@
           '<div class="skd-drill-grid">' +
             '<button type="button" class="skd-drill-btn is-hero" id="drBtnWeek">' +
               '<span class="skd-db-ic">' + IC_CAL + '</span>' +
-              '<b>Drilling Harian</b>' +
+              '<b>Gabungan Harian</b>' +
               '<small>25 soal campur<br>ganti tiap hari</small>' +
               '<span class="skd-db-pill">Mulai →</span>' +
             '</button>' +
+            '<button type="button" class="skd-drill-btn is-case" id="drSubTwk">' +
+              '<span class="skd-db-ic">' + IC_CASE + '</span>' +
+              '<b>Drilling TWK</b>' +
+              '<small>15 soal penalaran<br>&amp; teks panjang</small>' +
+              '<span class="skd-db-pill">TWK HOTS</span>' +
+            '</button>' +
+            '<button type="button" class="skd-drill-btn is-num" id="drSubTiu">' +
+              '<span class="skd-db-ic">' + IC_NUM + '</span>' +
+              '<b>Drilling TIU</b>' +
+              '<small>15 soal numerik,<br>logika &amp; figural</small>' +
+              '<span class="skd-db-pill">TIU HOTS</span>' +
+            '</button>' +
+            '<button type="button" class="skd-drill-btn is-fig" id="drSubTkp54">' +
+              '<span class="skd-db-ic">' + IC_CASE + '</span>' +
+              '<b>Drilling TKP</b>' +
+              '<small>20 soal jebakan<br>skor 5 vs 4</small>' +
+              '<span class="skd-db-pill">TKP 5 vs 4</span>' +
+            '</button>' +
             '<button type="button" class="skd-drill-btn is-num" id="drBtnNum">' +
               '<span class="skd-db-ic">' + IC_NUM + '</span>' +
-              '<b>TIU HOTS Fresh</b>' +
-              '<small>15 pola numerik<br>&amp; logika sulit</small>' +
+              '<b>TIU Numerik Fresh</b>' +
+              '<small>15 pola hitungan<br>&amp; deret baru</small>' +
               '<span class="skd-db-pill">Tak terbatas</span>' +
             '</button>' +
             '<button type="button" class="skd-drill-btn is-fig" id="drBtnFig">' +
@@ -935,6 +953,12 @@
               '<small>Matriks, rotasi &amp;<br>pola figural sulit</small>' +
               '<span class="skd-db-pill">20 soal baru</span>' +
             '</button>' +
+            '<button type="button" class="skd-drill-btn is-speed" id="drSpeed30">' +
+              '<span class="skd-db-ic">' + IC_BOLT + '</span>' +
+              '<b>Berhitung 30 Detik</b>' +
+              '<small>15 soal kilat<br>timer 30 dtk/soal</small>' +
+              '<span class="skd-db-pill">Speed Drill</span>' +
+            '</button>' +
             '<button type="button" class="skd-drill-btn is-case" id="drBtnHots">' +
               '<span class="skd-db-ic">' + IC_CASE + '</span>' +
               '<b>Kasus Super-HOTS</b>' +
@@ -942,12 +966,6 @@
               '<span class="skd-db-pill">' + getAllHotsBank().length + ' kasus</span>' +
             '</button>' +
           '</div>' +
-        '</div>' +
-        '<div class="skd-drill-quick" aria-label="Filter dan mode cepat drilling">' +
-          '<button type="button" class="skd-dq-pill" id="drSubTwk">Khusus TWK (15)</button>' +
-          '<button type="button" class="skd-dq-pill" id="drSubTiu">Khusus TIU (15)</button>' +
-          '<button type="button" class="skd-dq-pill" id="drSubTkp54">TKP Skor 5 vs 4 (20)</button>' +
-          '<button type="button" class="skd-dq-pill is-speed" id="drSpeed30">⚡ Berhitung Cepat 30 Detik</button>' +
         '</div>';
       var grp = peta.querySelector("#groups");
       if (grp) grp.insertAdjacentElement("beforebegin", card);
