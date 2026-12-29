@@ -99,7 +99,7 @@
        #90 CHANGELOG "APA YANG BARU?" DRAWER
        ====================================================================== */
     var CHANGELOG = [
-      { v: "v354", d: "Baru!", items: ["Ringkasan Audio Tutor suara natural gaya ngobrol di seluruh 25 bab (TWK, TIU, TKP) + kontrol kecepatan 1x-1,5x", "8 kartu Drilling Harian & per-subtes (TWK, TIU, TKP, Figural HOTS hitam-putih CAT BKN)", "Stabilo highlight materi otomatis tersimpan per bab & Stability Engine ringan untuk semua HP/laptop", "Perbaikan opsi & pembahasan Latihan Soal Analitis nomor 30"] },
+      { v: "v354", d: "Baru!", items: ["Ringkasan Audio Materi di seluruh 25 bab (TWK, TIU, TKP) + kontrol kecepatan 1x-1,5x", "8 kartu Drilling Harian & per-subtes (TWK, TIU, TKP, Figural HOTS hitam-putih CAT BKN)", "Stabilo highlight materi otomatis tersimpan per bab & Stability Engine ringan untuk semua HP/laptop", "Perbaikan opsi & pembahasan Latihan Soal Analitis nomor 30"] },
       { v: "v179", d: "Fitur", items: ["Command Palette (Ctrl+K) lompat instan ke bab, pasal, TO, & tema", "Mode Sembunyikan Kata Kunci (Cloze Active Recall) & Bionic Reading", "Tooltip definisi otomatis istilah CPNS di dalam materi", "Heatmap belajar 90 hari di Progres Saya & Export Semua Catatan (.md)", "5 Tema Tenang (Paper, Sepia, Slate, Nordic Forest, AMOLED) & Jembatan Keledai Terpadu"] },
       { v: "v176–v178", d: "Stabil", items: ["Proteksi anti-campur progres saat sinkronisasi kode + tombol Timpa Server", "Reading hairline bar & tombol kembali ke atas otomatis di materi", "Perluasan 6 aspek TKP lengkap dengan 36 dilema HOTS & stikman adegan"] }
     ];

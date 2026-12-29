@@ -331,7 +331,7 @@
       teaser.className = "skd-pro-lockbox";
       teaser.innerHTML =
         '<b>Termasuk otomatis di Progres Saya (Rp5.000):</b><br>' +
-        '• <b>Ringkasan Audio Tutor 25 Bab</b> (TWK, TIU, TKP) suara natural gaya ngobrol<br>' +
+        '• <b>Ringkasan Audio Materi 25 Bab</b> (TWK, TIU, TKP) + kontrol kecepatan 1x-1,5x<br>' +
         '• <b>Cheat-Sheet 1 Halaman Siap Cetak A4</b> (TWK, TIU, TKP)<br>' +
         '• <b>Peta Jalan Belajar 30 Hari</b> dengan checklist otomatis tersinkron ke cloud';
       lockCard.appendChild(teaser);

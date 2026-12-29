@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v364 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v365 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
@@ -116,7 +116,7 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v354 (Terbaru):</b> Fitur <b>Ringkasan Audio Tutor</b> suara natural gaya ngobrol di seluruh 25 bab (TWK, TIU, TKP) lengkap dengan kontrol kecepatan 1x-1,5x &amp; seek bar, plus perbaikan soal Analitis #30.</li>' +
+            '<li><b>v354 (Terbaru):</b> Fitur <b>Ringkasan Audio Materi</b> di seluruh 25 bab (TWK, TIU, TKP) lengkap dengan kontrol kecepatan 1x-1,5x &amp; seek bar, plus perbaikan soal Analitis #30.</li>' +
             '<li><b>v347-v351:</b> 8 kartu Drilling Harian &amp; per-subtes (TWK, TIU, TKP, Figural HOTS hitam-putih CAT BKN), Stabilo highlight materi, dan Stability Engine super ringan untuk HP kentang &amp; laptop.</li>' +
             '<li><b>v333-v346:</b> Upgrade Progres Saya (Bandingkan 2 Tryout, Rencana Belajar, FAQ lengkap), desain baru kotak Traktir Kopi + tier The Leader Rp50.000+, dan perbaikan hapus riwayat Tryout.</li>' +
             '<li><b>v295:</b> Modal Info &amp; FAQ, Deep-Link bagikan 1 soal, Mode Presentasi, fallback offline Leaderboard/Donatur, dan validator bank soal CI.</li>' +
@@ -359,7 +359,7 @@
           '<div class="skd-upd-card">' +
             '<span class="skd-upd-pill">UPDATE BARU · ' + UPD_VER.toUpperCase() + '</span>' +
             '<h3>Ringkasan Audio Tutor hadir di semua 25 bab!</h3>' +
-            '<p class="skd-upd-lead">Sekarang lu bisa dengerin rangkuman inti materi TWK, TIU, dan TKP pakai suara natural gaya ngobrol. Gratis dicoba di bab Nasionalisme, dan otomatis terbuka semua 25 bab buat pengguna Progres Saya (Rp5.000 sekali bayar).</p>' +
+            '<p class="skd-upd-lead">Sekarang lu bisa dengerin rangkuman inti materi TWK, TIU, dan TKP langsung dari tiap bab. Gratis dicoba di bab Nasionalisme, dan otomatis terbuka semua 25 bab buat pengguna Progres Saya (Rp5.000 sekali bayar).</p>' +
             '<ul class="skd-upd-list">' +
               '<li><span class="skd-upd-dot"></span><span><b>Manfaat baru Progres Saya:</b> buka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP) tanpa biaya tambahan.</span></li>' +
               '<li><span class="skd-upd-dot"></span><span><b>Ringan &amp; praktis:</b> ada kontrol kecepatan 1x sampai 1,5x, seek bar, dan aman buat HP kentang.</span></li>' +
