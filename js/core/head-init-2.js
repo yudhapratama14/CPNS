@@ -2,6 +2,53 @@
 if(window.ResizeObserver){window.ResizeObserver=class extends ResizeObserver{constructor(f){super(function(e,o){requestAnimationFrame(function(){f(e,o)})})}}}
 (function(){
   "use strict";
+  /* #8: Safe Browser API Shims (iOS Safari / Android WebView / Old Chrome) */
+  if (typeof window.requestIdleCallback !== "function") {
+    window.requestIdleCallback = function (cb) {
+      var start = Date.now();
+      return setTimeout(function () {
+        cb({ didTimeout: false, timeRemaining: function () { return Math.max(0, 50 - (Date.now() - start)); } });
+      }, 1);
+    };
+    window.cancelIdleCallback = function (id) { clearTimeout(id); };
+  }
+
+  /* #5: Default { passive: true } untuk scroll/touchstart/touchmove/wheel agar 120Hz iOS & Android mulus tanpa jank */
+  try {
+    var passiveSupported = false;
+    var testOpts = Object.defineProperty({}, "passive", { get: function () { passiveSupported = true; } });
+    window.addEventListener("skd-p-test", null, testOpts);
+    window.removeEventListener("skd-p-test", null, testOpts);
+    if (passiveSupported && !EventTarget.prototype.__skdPassivePatched) {
+      EventTarget.prototype.__skdPassivePatched = true;
+      var origAEL = EventTarget.prototype.addEventListener;
+      var PASSIVE_EVS = { scroll: 1, wheel: 1, touchstart: 1, touchmove: 1 };
+      EventTarget.prototype.addEventListener = function (type, listener, options) {
+        if (PASSIVE_EVS[type]) {
+          if (options === undefined || options === false) options = { passive: true, capture: false };
+          else if (options === true) options = { passive: true, capture: true };
+          else if (typeof options === "object" && options !== null && options.passive === undefined) {
+            options = Object.assign({ passive: true }, options);
+          }
+        }
+        return origAEL.call(this, type, listener, options);
+      };
+    }
+  } catch (e) {}
+
+  /* #3: Adaptive Performance Tier (low / mid / high) berdasarkan RAM, CPU core & koneksi */
+  try {
+    var mem = navigator.deviceMemory || 0;
+    var cores = navigator.hardwareConcurrency || 0;
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var saveData = !!(conn && conn.saveData);
+    var redMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var tier = "mid";
+    if (saveData || redMotion || (mem > 0 && mem <= 2) || (cores > 0 && cores <= 2)) tier = "low";
+    else if ((mem >= 6 || !mem) && (cores >= 6 || !cores)) tier = "high";
+    document.documentElement.setAttribute("data-perf-tier", tier);
+  } catch (e) {}
+
   /* #11: Konsolidasi seluruh MutationObserver(document.body, {childList:true, subtree:true}) ke 1 dispatcher pusat */
   var OrigMO = window.MutationObserver;
   if (OrigMO && !window.__skdMoShared) {
