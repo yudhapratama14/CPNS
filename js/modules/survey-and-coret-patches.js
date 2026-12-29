@@ -2544,12 +2544,12 @@ function ins(k,h,d){var s=MATERI[k],a="<h4>"+h+"</h4>",i=s.indexOf(a);if(i<0){co
 var d1,d2,d4,d5;
 /* 1: tonggak sejarah = tiga anak tangga */
 (function(){var g=C.ul(15)+box('M10 170h100v40H10z',Y)+box('M110 130h100v80H110z',Y)+box('M210 90h100v120H210z',G)+man(60,170,[-13,10],[22,-14])+p('M285 90V56')+box('M285 56h28v18h-28z',R),
-t=C.ttl('Tonggak sejarah'),Cs=[[60,'1908','Reza Utomo','Kebangkitan Nasional, pergerakan terorganisasi'],[160,'1928','Sumpah Pemuda','satu tanah air, satu bangsa, satu bahasa'],[260,'1945','Proklamasi','BPUPKI, 17 Agustus, PPKI sahkan UUD 1945']];
+t=C.ttl('Tonggak sejarah'),Cs=[[60,'1908','Budi Utomo','Kebangkitan Nasional, pergerakan terorganisasi'],[160,'1928','Sumpah Pemuda','satu tanah air, satu bangsa, satu bahasa'],[260,'1945','Proklamasi','BPUPKI, 17 Agustus, PPKI sahkan UUD 1945']];
 Cs.forEach(function(c){t+=tx(c[0],198,18,c[1],'',1)+tx(c[0],240,16,c[2],'gr',1);wr(c[3],15,4).forEach(function(s,k){t+=tx(c[0],260+k*15,13,s)})});
 t+=tx(170,338,17,'tiga anak tangga menuju kemerdekaan','rd',1);
-d1=C.wrapd('twk10-nas1',352,'Tiga anak tangga: 1908 Yoga Utomo Kebangkitan Nasional, 1928 Sumpah Pemuda, 1945 Proklamasi dan UUD 1945, menuju bendera kemerdekaan',g,t)})();
+d1=C.wrapd('twk10-nas1',352,'Tiga anak tangga: 1908 Budi Utomo Kebangkitan Nasional, 1928 Sumpah Pemuda, 1945 Proklamasi dan UUD 1945, menuju bendera kemerdekaan',g,t)})();
 /* 2: hari nasional */
-(function(){var H=[['2 Mei','Hari Pendidikan Nasional','lahir Ki Hajar Dewantara'],['20 Mei','Hari Kebangkitan Nasional','berdirinya Ilham Utomo (1908)'],['1 Juni','Hari Lahir Pancasila','pidato Soekarno di BPUPKI (1945)'],['17 Agustus','Hari Kemerdekaan','Proklamasi (1945)'],['1 Oktober','Hari Kesaktian Pancasila','peringatan peristiwa 1965'],['28 Oktober','Hari Sumpah Pemuda','Kongres Pemuda II (1928)'],['10 November','Hari Pahlawan','Pertempuran Surabaya (1945)'],['22 Desember','Hari Ibu','Kongres Perempuan Indonesia (1928)']],g=C.ul(21),t=C.ttl('Hari nasional');
+(function(){var H=[['2 Mei','Hari Pendidikan Nasional','lahir Ki Hajar Dewantara'],['20 Mei','Hari Kebangkitan Nasional','berdirinya Budi Utomo (1908)'],['1 Juni','Hari Lahir Pancasila','pidato Soekarno di BPUPKI (1945)'],['17 Agustus','Hari Kemerdekaan','Proklamasi (1945)'],['1 Oktober','Hari Kesaktian Pancasila','peringatan peristiwa 1965'],['28 Oktober','Hari Sumpah Pemuda','Kongres Pemuda II (1928)'],['10 November','Hari Pahlawan','Pertempuran Surabaya (1945)'],['22 Desember','Hari Ibu','Kongres Perempuan Indonesia (1928)']],g=C.ul(21),t=C.ttl('Hari nasional');
 H.forEach(function(h,i){var y=62+i*44,e=(i==2||i==4);t+=tx(10,y,16,h[0],e?'rd':'gr',1,'start')+tx(104,y,15,h[1],'',1,'start')+tx(104,y+17,13,h[2],'sm',0,'start')});
 t+=tx(170,424,17,'1 Juni lahir, 1 Oktober kesaktian: jangan tertukar','rd',1);
 d2=C.wrapd('twk10-nas2',438,'Delapan hari nasional: 2 Mei pendidikan, 20 Mei kebangkitan nasional, 1 Juni lahir Pancasila, 17 Agustus kemerdekaan, 1 Oktober kesaktian Pancasila, 28 Oktober Sumpah Pemuda, 10 November pahlawan, 22 Desember ibu',g,t)})();
