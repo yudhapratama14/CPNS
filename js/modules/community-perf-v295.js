@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v354 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v355 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* ---- #90: Lightweight Local Diagnostic Ring Buffer ---- */
@@ -116,11 +116,11 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
+            '<li><b>v354 (Terbaru):</b> Fitur <b>Ringkasan Audio Tutor</b> suara natural gaya ngobrol di seluruh 25 bab (TWK, TIU, TKP) lengkap dengan kontrol kecepatan 1x-1,5x &amp; seek bar, plus perbaikan soal Analitis #30.</li>' +
+            '<li><b>v347-v351:</b> 8 kartu Drilling Harian &amp; per-subtes (TWK, TIU, TKP, Figural HOTS hitam-putih CAT BKN), Stabilo highlight materi, dan Stability Engine super ringan untuk HP kentang &amp; laptop.</li>' +
+            '<li><b>v333-v346:</b> Upgrade Progres Saya (Bandingkan 2 Tryout, Rencana Belajar, FAQ lengkap), desain baru kotak Traktir Kopi + tier The Leader Rp50.000+, dan perbaikan hapus riwayat Tryout.</li>' +
             '<li><b>v295:</b> Modal Info &amp; FAQ, Deep-Link bagikan 1 soal, Mode Presentasi, fallback offline Leaderboard/Donatur, dan validator bank soal CI.</li>' +
             '<li><b>v292-v294:</b> Pengurutan otomatis seluruh 25 sub-bab materi (Konsep → Isi → Cara → Jebakan → Pendalaman) + sinkronisasi penuh ke Progres Saya.</li>' +
-            '<li><b>v285-v287:</b> 70 upgrade materi Kepmen PANRB 674/2026 (100 Kata Baku BKN, Tabel Pecahan, Beda Skor 5 vs 4, Inti 60 Detik, Cross-Link).</li>' +
-            '<li><b>v280-v284:</b> 50 upgrade UI/UX Desktop &amp; Mobile (Peta Soal, Dark/Sepia Mode, Aksesibilitas WCAG AA, Print A4).</li>' +
-            '<li><b>v270:</b> Mode CAT BKN Asli, Drill TKP 4 vs 5, 50+ soal per sub-bab, Cheat-Sheet A4 &amp; Roadmap 30 Hari.</li>' +
           '</ul>';
       } else if (tab === "faq") {
         var faqs = [
@@ -309,6 +309,55 @@
   var t = 0;
   function sched() { clearTimeout(t); t = setTimeout(mountAll, 90); }
 
+  /* ---- Pop-up Update 1x per versi baru ---- */
+  var UPD_KEY = "skd-upd-seen";
+  var UPD_VER = "v355";
+  function showUpdatePopup(force) {
+    try {
+      if (!force && localStorage.getItem(UPD_KEY) === UPD_VER) return;
+      if (!force) {
+        var ob = document.querySelector("#obOv:not([hidden]), .ob-ov:not([hidden])");
+        var to = document.querySelector("#view-tryout:not([hidden])");
+        if (ob || to) return;
+      }
+      var ov = document.getElementById("skdUpdOv");
+      if (!ov) {
+        ov = document.createElement("div");
+        ov.id = "skdUpdOv";
+        ov.setAttribute("role", "dialog");
+        ov.setAttribute("aria-modal", "true");
+        ov.setAttribute("aria-label", "Update Terbaru Saku CPNS");
+        ov.innerHTML =
+          '<div class="skd-upd-card">' +
+            '<span class="skd-upd-pill">UPDATE BARU · ' + UPD_VER.toUpperCase() + '</span>' +
+            '<h3>Ringkasan Audio Tutor hadir di semua 25 bab!</h3>' +
+            '<p class="skd-upd-lead">Sekarang lu bisa dengerin rangkuman inti materi TWK, TIU, dan TKP pakai suara natural gaya ngobrol, pas banget buat belajar sambil santai.</p>' +
+            '<ul class="skd-upd-list">' +
+              '<li><span class="skd-upd-dot"></span><span><b>Lengkap 25 bab:</b> fokus ke inti konsep, trik cepat, dan jebakan klasik BKN.</span></li>' +
+              '<li><span class="skd-upd-dot"></span><span><b>Ringan &amp; praktis:</b> ada kontrol kecepatan 1x sampai 1,5x, seek bar, dan aman buat HP kentang.</span></li>' +
+              '<li><span class="skd-upd-dot"></span><span><b>Perbaikan soal:</b> opsi &amp; pembahasan Analitis #30 sudah dibetulkan.</span></li>' +
+            '</ul>' +
+            '<div class="skd-upd-act">' +
+              '<button type="button" class="skd-upd-btn" id="skdUpdTry">Coba di Nasionalisme</button>' +
+              '<button type="button" class="skd-upd-btn sec" id="skdUpdClose">Tutup</button>' +
+            '</div>' +
+          '</div>';
+        document.body.appendChild(ov);
+        var closePop = function () {
+          try { localStorage.setItem(UPD_KEY, UPD_VER); } catch (e) {}
+          ov.hidden = true;
+        };
+        ov.addEventListener("click", function (ev) { if (ev.target === ov) closePop(); });
+        ov.querySelector("#skdUpdClose").onclick = closePop;
+        ov.querySelector("#skdUpdTry").onclick = function () {
+          closePop();
+          if (typeof window.__openLesson === "function") window.__openLesson("nas");
+        };
+      }
+      ov.hidden = false;
+    } catch (e) {}
+  }
+
   function init() {
     sched();
     handleDeepLinkSoal();
@@ -321,6 +370,8 @@
       }
     }, true);
     window.__skdInfo = openInfoModal;
+    window.__skdShowUpdatePopup = showUpdatePopup;
+    setTimeout(function () { showUpdatePopup(false); }, 1400);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
