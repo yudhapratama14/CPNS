@@ -33,12 +33,12 @@
     { id: "figanalogi", t: "Figural Analogi", g: "TIU", parent: "figural", dur: "1:39" },
     { id: "figmatriks", t: "Penalaran Matriks", g: "TIU", parent: "figural", dur: "1:36" },
     { id: "figserial", t: "Figural Serial", g: "TIU", parent: "figural", dur: "1:25" },
-    { id: "pel", t: "Pelayanan Publik", g: "TKP", dur: "1:42" },
-    { id: "jej", t: "Jejaring Kerja", g: "TKP", dur: "1:23" },
-    { id: "sos", t: "Sosial Budaya", g: "TKP", dur: "1:27" },
-    { id: "tik", t: "Adaptasi TIK", g: "TKP", dur: "1:35" },
-    { id: "prof", t: "Profesionalisme", g: "TKP", dur: "1:36" },
-    { id: "anti", t: "Anti Radikalisme", g: "TKP", dur: "1:27" }
+    { id: "pel", t: "Pelayanan Publik", g: "TKP", dur: "7:07" },
+    { id: "jej", t: "Jejaring Kerja", g: "TKP", dur: "6:17" },
+    { id: "sos", t: "Sosial Budaya", g: "TKP", dur: "6:16" },
+    { id: "tik", t: "Adaptasi TIK", g: "TKP", dur: "6:26" },
+    { id: "prof", t: "Profesionalisme", g: "TKP", dur: "6:21" },
+    { id: "anti", t: "Anti Radikalisme", g: "TKP", dur: "6:30" }
   ];
 
   function fmtTime(sec) {

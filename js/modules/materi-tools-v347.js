@@ -206,12 +206,12 @@
     figanalogi: { src: "audio/materi/figanalogi.mp3", dur: "1:39", title: "Ringkasan Audio · Figural Analogi", sub: "Bedah 1 elemen mencolok untuk gugurkan opsi" },
     figmatriks: { src: "audio/materi/figmatriks.mp3", dur: "1:36", title: "Ringkasan Audio · Penalaran Matriks", sub: "4 pola matriks 3x3 & trik pindah cek kolom" },
     figserial: { src: "audio/materi/figserial.mp3", dur: "1:25", title: "Ringkasan Audio · Figural Serial", sub: "Teknik pecah objek ganda & langkah bertingkat" },
-    pel: { src: "audio/materi/pel.mp3", dur: "1:42", title: "Ringkasan Audio · Pelayanan Publik", sub: "Skor 5 ramah, solutif & tetap taat SOP" },
-    jej: { src: "audio/materi/jej.mp3", dur: "1:23", title: "Ringkasan Audio · Jejaring Kerja", sub: "Kolaborasi sinergis & hindari hero syndrome" },
-    sos: { src: "audio/materi/sos.mp3", dur: "1:27", title: "Ringkasan Audio · Sosial Budaya", sub: "Adaptif kearifan lokal & pendekatan persuasif" },
-    tik: { src: "audio/materi/tik.mp3", dur: "1:35", title: "Ringkasan Audio · Adaptasi TIK", sub: "Pro-inovasi, bantu rekan & jaga keamanan data" },
-    prof: { src: "audio/materi/prof.mp3", dur: "1:36", title: "Ringkasan Audio · Profesionalisme", sub: "Prioritas tugas, kelola kritik & anti baper" },
-    anti: { src: "audio/materi/anti.mp3", dur: "1:27", title: "Ringkasan Audio · Anti Radikalisme", sub: "Tegas moderat, edukasi bijak & lapor jalur resmi" }
+    pel: { src: "audio/materi/pel.mp3", dur: "7:07", title: "Ringkasan Audio · Pelayanan Publik", sub: "Tangga skor 5-1, jalur prioritas, studi kasus & taat SOP" },
+    jej: { src: "audio/materi/jej.mp3", dur: "6:17", title: "Ringkasan Audio · Jejaring Kerja", sub: "Kolaborasi sinergis, mediasi konflik & anti hero syndrome" },
+    sos: { src: "audio/materi/sos.mp3", dur: "6:16", title: "Ringkasan Audio · Sosial Budaya", sub: "Adaptif kearifan lokal, inklusif & pendekatan persuasif" },
+    tik: { src: "audio/materi/tik.mp3", dur: "6:26", title: "Ringkasan Audio · Adaptasi TIK", sub: "Pro-inovasi, dampingi rekan, anti phishing & keamanan data" },
+    prof: { src: "audio/materi/prof.mp3", dur: "6:21", title: "Ringkasan Audio · Profesionalisme", sub: "Skala prioritas, akui salah + solusi, anti baper & netralitas" },
+    anti: { src: "audio/materi/anti.mp3", dur: "6:30", title: "Ringkasan Audio · Anti Radikalisme", sub: "Moderasi beragama, edukasi bijak, anti main hakim & jalur resmi" }
   };
   var PLAY_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
   var PAUSE_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
@@ -331,7 +331,7 @@
       audEl = new Audio();
       audEl.preload = "none";
     }
-    audEl.src = cfg.src + "?v=412";
+    audEl.src = cfg.src + "?v=420";
     audEl.playbackRate = SPEEDS[audRateIdx];
     var savedPos = getAudPos(id);
     var posRestored = false;
@@ -569,7 +569,7 @@
       prevAudEl = new Audio();
       prevAudEl.preload = "none";
     }
-    prevAudEl.src = cfg.src + "?v=412";
+    prevAudEl.src = cfg.src + "?v=420";
     prevAudEl.playbackRate = SPEEDS[audRateIdx];
     slot.innerHTML =
       '<div class="skd-aud-bar" style="margin:8px 0">' +
