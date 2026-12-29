@@ -186,11 +186,32 @@
      Ringkasan Audio Tutor (Pre-generated Neural Voice MP3 per bab)
      ========================================================================== */
   var AUDIO_MAP = {
-    nasionalisme: {
-      src: "audio/materi/nas.mp3",
-      title: "Ringkasan Audio · Nasionalisme",
-      sub: "Inti konsep, beda tipis & jebakan BKN"
-    }
+    nasionalisme: { src: "audio/materi/nas.mp3", title: "Ringkasan Audio · Nasionalisme", sub: "Inti konsep, beda tipis & jebakan BKN" },
+    integritas: { src: "audio/materi/int.mp3", title: "Ringkasan Audio · Integritas", sub: "9 nilai KPK, gratifikasi & dilema jabatan" },
+    "bela-negara": { src: "audio/materi/bela.mp3", title: "Ringkasan Audio · Bela Negara", sub: "5 nilai dasar & aksi nyata non-militer" },
+    pancasila: { src: "audio/materi/pancasila.mp3", title: "Ringkasan Audio · Pancasila", sub: "Beda tipis pengamalan Sila 1 sampai 5" },
+    "uud-1945": { src: "audio/materi/uud.mp3", title: "Ringkasan Audio · UUD 1945", sub: "Sistem presidensial, lembaga & pasal kunci" },
+    nkri: { src: "audio/materi/nkri.mp3", title: "Ringkasan Audio · NKRI", sub: "6 urusan absolut pusat & wawasan nusantara" },
+    "bhinneka-tunggal-ika": { src: "audio/materi/bti.mp3", title: "Ringkasan Audio · Bhinneka Tunggal Ika", sub: "Solusi inklusif konflik keberagaman" },
+    "bahasa-indonesia": { src: "audio/materi/bhs.mp3", title: "Ringkasan Audio · Bahasa Negara", sub: "Kalimat efektif, ide pokok, EYD V & kata baku" },
+    "bahasa-negara": { src: "audio/materi/bhs.mp3", title: "Ringkasan Audio · Bahasa Negara", sub: "Kalimat efektif, ide pokok, EYD V & kata baku" },
+    silogisme: { src: "audio/materi/silo.mp3", title: "Ringkasan Audio · Silogisme", sub: "Modus ponens, tollens, rantai & jebakan kuantor" },
+    "penalaran-induktif": { src: "audio/materi/induktif.mp3", title: "Ringkasan Audio · Penalaran Induktif", sub: "Anti over-generalisasi & cek kata ekstrem" },
+    analitis: { src: "audio/materi/analitis.mp3", title: "Ringkasan Audio · Analitis", sub: "Trik jangkar, blok nempel & eliminasi cepat" },
+    berhitung: { src: "audio/materi/hitung.mp3", title: "Ringkasan Audio · Berhitung", sub: "Pecahan istimewa, selisih kuadrat & taksiran" },
+    "deret-angka": { src: "audio/materi/deret.mp3", title: "Ringkasan Audio · Deret Angka", sub: "Urutan scan 5 pola utama dalam 30 detik" },
+    "perbandingan-kuantitatif": { src: "audio/materi/banding.mp3", title: "Ringkasan Audio · Perbandingan P vs Q", sub: "Trik 3 angka uji & jebakan akar kuadrat" },
+    "soal-cerita": { src: "audio/materi/cerita.mp3", title: "Ringkasan Audio · Soal Cerita", sub: "Berbalik nilai, susul-papasan & diskon bertingkat" },
+    "soal-cerita-tabel": { src: "audio/materi/ctabel.mp3", title: "Ringkasan Audio · Soal Cerita Tabel", sub: "Baca pertanyaan dulu, cek satuan & rasio cepat" },
+    analogi: { src: "audio/materi/figanalogi.mp3", title: "Ringkasan Audio · Figural Analogi", sub: "Bedah 1 elemen mencolok untuk gugurkan opsi" },
+    "penalaran-matriks": { src: "audio/materi/figmatriks.mp3", title: "Ringkasan Audio · Penalaran Matriks", sub: "4 pola matriks 3x3 & trik pindah cek kolom" },
+    serial: { src: "audio/materi/figserial.mp3", title: "Ringkasan Audio · Figural Serial", sub: "Teknik pecah objek ganda & langkah bertingkat" },
+    "pelayanan-publik": { src: "audio/materi/pel.mp3", title: "Ringkasan Audio · Pelayanan Publik", sub: "Skor 5 ramah, solutif & tetap taat SOP" },
+    "jejaring-kerja": { src: "audio/materi/jej.mp3", title: "Ringkasan Audio · Jejaring Kerja", sub: "Kolaborasi sinergis & hindari hero syndrome" },
+    "sosial-budaya": { src: "audio/materi/sos.mp3", title: "Ringkasan Audio · Sosial Budaya", sub: "Adaptif kearifan lokal & pendekatan persuasif" },
+    "adaptasi-terhadap-perkembangan-tik": { src: "audio/materi/tik.mp3", title: "Ringkasan Audio · Adaptasi TIK", sub: "Pro-inovasi, bantu rekan & jaga keamanan data" },
+    profesionalisme: { src: "audio/materi/prof.mp3", title: "Ringkasan Audio · Profesionalisme", sub: "Prioritas tugas, kelola kritik & anti baper" },
+    "anti-radikalisme": { src: "audio/materi/anti.mp3", title: "Ringkasan Audio · Anti Radikalisme", sub: "Tegas moderat, edukasi bijak & lapor jalur resmi" }
   };
   var PLAY_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>';
   var PAUSE_ICO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
@@ -229,7 +250,7 @@
       audEl = new Audio();
       audEl.preload = "metadata";
     }
-    audEl.src = cfg.src + "?v=353";
+    audEl.src = cfg.src + "?v=354";
     audEl.playbackRate = SPEEDS[audRateIdx];
 
     var bar = document.createElement("div");
