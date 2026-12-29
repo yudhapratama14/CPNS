@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Saku CPNS v347 — Materi Tools: Audio Ringkasan TTS (#7) & Stabilo (#8)
-   Zero-lag, auto-cleanup on view switch, persisted per bab in localStorage
+   Saku CPNS v350 — Stabilo / Highlight Teks Materi (#8)
+   Bersih tanpa toolbar TTS robotik; munculkan pill "🖍 Stabilo" saat user blok teks
+   dan tombol hapus hanya jika bab memiliki stabilo tersimpan.
    ========================================================================== */
 (function () {
   "use strict";
@@ -17,81 +18,6 @@
     return (h && h.textContent ? h.textContent.trim().toLowerCase().replace(/\s+/g, "-").slice(0, 48) : "");
   }
 
-  /* ---- #7: Audio Ringkasan Materi (SpeechSynthesis id-ID, chunked anti-cutoff) ---- */
-  var synth = window.speechSynthesis || null;
-  var ttsActive = false, ttsPaused = false, ttsChunks = [], ttsIdx = 0;
-  var ttsRate = +(lsGet("skd-tts-rate", "1") || 1);
-  if ([1, 1.25, 1.5].indexOf(ttsRate) < 0) ttsRate = 1;
-
-  function pickIdVoice() {
-    if (!synth || !synth.getVoices) return null;
-    var vs = synth.getVoices() || [];
-    return vs.find(function (v) { return /^id[-_]/i.test(v.lang || ""); }) ||
-      vs.find(function (v) { return /indonesia/i.test(v.name || ""); }) || null;
-  }
-
-  function stopTts() {
-    ttsActive = false;
-    ttsPaused = false;
-    ttsChunks = [];
-    ttsIdx = 0;
-    try { if (synth) synth.cancel(); } catch (e) {}
-    syncTtsBtns();
-  }
-
-  function speakNext() {
-    if (!ttsActive || !synth) return;
-    if (ttsIdx >= ttsChunks.length) { stopTts(); return; }
-    var u = new SpeechSynthesisUtterance(ttsChunks[ttsIdx]);
-    var v = pickIdVoice();
-    if (v) u.voice = v;
-    u.lang = "id-ID";
-    u.rate = ttsRate;
-    u.onend = function () {
-      if (!ttsActive) return;
-      ttsIdx++;
-      speakNext();
-    };
-    u.onerror = function () { stopTts(); };
-    try { synth.speak(u); } catch (e) { stopTts(); }
-  }
-
-  function extractLessonText() {
-    var ls = document.getElementById("lesson");
-    if (!ls) return [];
-    var parts = [];
-    ls.querySelectorAll(".lc.materi h3, .lc.materi h4, .lc.materi p, .lc.materi li").forEach(function (el) {
-      if (el.closest("details:not([open])") || el.closest(".qbox, .qz")) return;
-      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (t.length >= 8) parts.push(t);
-    });
-    if (!parts.length) {
-      var fallback = (ls.textContent || "").replace(/\s+/g, " ").trim();
-      if (fallback) parts.push(fallback.slice(0, 1200));
-    }
-    var chunks = [];
-    parts.forEach(function (p) {
-      if (p.length <= 180) { chunks.push(p); return; }
-      p.split(/(?<=[.!?])\s+/).forEach(function (s) {
-        if (s.trim()) chunks.push(s.trim().slice(0, 220));
-      });
-    });
-    return chunks.slice(0, 80);
-  }
-
-  function syncTtsBtns() {
-    var pb = document.getElementById("skdTtsPlay");
-    var sb = document.getElementById("skdTtsStop");
-    var rb = document.getElementById("skdTtsRate");
-    if (pb) {
-      pb.classList.toggle("is-on", ttsActive);
-      pb.textContent = !ttsActive ? "🔊 Dengar Materi" : (ttsPaused ? "▶ Lanjut" : "⏸ Jeda");
-    }
-    if (sb) sb.hidden = !ttsActive;
-    if (rb) rb.textContent = ttsRate + "×";
-  }
-
-  /* ---- #8: Stabilo / Highlight Teks Materi (Persistent per Bab) ---- */
   function getAllHl() {
     var o = lsJson(HL_KEY, {});
     return (o && typeof o === "object" && !Array.isArray(o)) ? o : {};
@@ -140,16 +66,42 @@
         if (found) break;
       }
     });
-    syncHlCount(bab);
+    syncHlChip(bab);
   }
 
-  function syncHlCount(bab) {
-    var clr = document.getElementById("skdHlClr");
-    if (!clr) return;
+  function syncHlChip(bab) {
+    var ls = document.getElementById("lesson");
+    if (!ls || ls.hidden) return;
     var map = getAllHl();
     var n = (bab && Array.isArray(map[bab])) ? map[bab].length : 0;
-    clr.hidden = n === 0;
-    clr.textContent = "🖍 Stabilo (" + n + ") ×";
+    var clr = ls.querySelector("#skdHlClr");
+    if (n === 0) {
+      if (clr) clr.remove();
+      return;
+    }
+    if (!clr) {
+      var h = ls.querySelector("h2");
+      if (!h) return;
+      clr = document.createElement("button");
+      clr.type = "button";
+      clr.id = "skdHlClr";
+      clr.className = "skd-mt-btn is-hl";
+      clr.style.margin = "8px 0 6px";
+      clr.onclick = function () {
+        var bNow = curBabKey();
+        if (!bNow) return;
+        ls.querySelectorAll("mark.skd-hl").forEach(function (mk) {
+          var p = mk.parentNode;
+          if (p) { p.replaceChild(document.createTextNode(mk.textContent || ""), mk); p.normalize(); }
+        });
+        var m2 = getAllHl();
+        delete m2[bNow];
+        saveAllHl(m2);
+        syncHlChip(bNow);
+      };
+      h.insertAdjacentElement("afterend", clr);
+    }
+    clr.textContent = "🖍 Stabilo (" + n + ") · Hapus semua";
   }
 
   var popEl = null;
@@ -182,7 +134,7 @@
         if (map[bab].length > 40) map[bab] = map[bab].slice(-40);
         saveAllHl(map);
       }
-      syncHlCount(bab);
+      syncHlChip(bab);
       try { window.getSelection().removeAllRanges(); } catch (e) {}
       hideHlPop();
       if (typeof window.__skdToast === "function") window.__skdToast("🖍 Teks distabilo & tersimpan.");
@@ -226,95 +178,25 @@
         if (!map[bab].length) delete map[bab];
         saveAllHl(map);
       }
-      syncHlCount(bab);
+      syncHlChip(bab);
     }
   });
 
-  function mountBar() {
+  function mountHl() {
     var ls = document.getElementById("lesson");
-    if (!ls || ls.hidden) {
-      if (ttsActive) stopTts();
-      hideHlPop();
-      return;
-    }
+    if (!ls || ls.hidden) { hideHlPop(); return; }
     var bab = curBabKey();
     if (!bab) return;
-    if (!ls.querySelector("#skdMatTools")) {
-      var h = ls.querySelector("h2");
-      if (!h) return;
-      var bar = document.createElement("div");
-      bar.id = "skdMatTools";
-      bar.className = "skd-mat-tools";
-      bar.innerHTML =
-        (synth
-          ? '<button type="button" class="skd-mt-btn" id="skdTtsPlay">🔊 Dengar Materi</button>' +
-            '<button type="button" class="skd-mt-btn" id="skdTtsRate" title="Kecepatan suara">' + ttsRate + '×</button>' +
-            '<button type="button" class="skd-mt-btn is-stop" id="skdTtsStop" hidden>⏹ Stop</button>'
-          : '') +
-        '<span class="skd-mt-tip">Blok teks di materi untuk stabilo 🖍</span>' +
-        '<button type="button" class="skd-mt-btn is-hl" id="skdHlClr" hidden></button>';
-      h.insertAdjacentElement("afterend", bar);
-
-      if (synth) {
-        bar.querySelector("#skdTtsPlay").onclick = function () {
-          if (!ttsActive) {
-            ttsChunks = extractLessonText();
-            if (!ttsChunks.length) return;
-            ttsActive = true;
-            ttsPaused = false;
-            ttsIdx = 0;
-            try { synth.cancel(); } catch (e) {}
-            speakNext();
-            syncTtsBtns();
-          } else if (ttsPaused) {
-            ttsPaused = false;
-            try { synth.resume(); } catch (e) {}
-            syncTtsBtns();
-          } else {
-            ttsPaused = true;
-            try { synth.pause(); } catch (e) {}
-            syncTtsBtns();
-          }
-        };
-        bar.querySelector("#skdTtsStop").onclick = stopTts;
-        bar.querySelector("#skdTtsRate").onclick = function () {
-          var steps = [1, 1.25, 1.5];
-          ttsRate = steps[(steps.indexOf(ttsRate) + 1) % steps.length];
-          lsSet("skd-tts-rate", String(ttsRate));
-          syncTtsBtns();
-          if (ttsActive && !ttsPaused) {
-            try { synth.cancel(); } catch (e) {}
-            speakNext();
-          }
-        };
-      }
-      bar.querySelector("#skdHlClr").onclick = function () {
-        var bNow = curBabKey();
-        if (!bNow) return;
-        ls.querySelectorAll("mark.skd-hl").forEach(function (mk) {
-          var p = mk.parentNode;
-          if (p) { p.replaceChild(document.createTextNode(mk.textContent || ""), mk); p.normalize(); }
-        });
-        var map = getAllHl();
-        delete map[bNow];
-        saveAllHl(map);
-        syncHlCount(bNow);
-      };
-    }
     if (ls.dataset.hlBab !== bab) {
       ls.dataset.hlBab = bab;
       applyHighlightsForBab(bab);
     }
-    syncHlCount(bab);
-    syncTtsBtns();
+    syncHlChip(bab);
   }
 
-  document.addEventListener("visibilitychange", function () { if (document.hidden && ttsActive) stopTts(); });
-  window.addEventListener("beforeunload", stopTts);
-
   function init() {
-    mountBar();
-    var obs = new MutationObserver(mountBar);
+    mountHl();
+    var obs = new MutationObserver(mountHl);
     obs.observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
