@@ -573,10 +573,76 @@
       });
     })();
 
-    /* ==================== 1. TAMBAH MATERI KE MATERI.figmatriks ==================== */
+    /* ==================== 1. TAMBAH MATERI + CORETAN SVG KE MATERI.figmatriks ==================== */
     if (typeof MATERI !== "undefined" && typeof MATERI.figmatriks === "string" && MATERI.figmatriks.indexOf("fg2026-guide") < 0) {
+      var miniSvg =
+        '<div class="dwg drz" id="fg2026-coret">' +
+        '<svg class="dw" viewBox="0 0 340 278" role="img" aria-label="Peta 7 pola baru Matriks 3 kali 3 SKD 2026">' +
+          '<text x="10" y="24" font-size="18" font-weight="700" text-anchor="start">7 Pola Matriks 3×3 SKD 2026</text>' +
+          '<path d="M10 31 Q130 28 242 32" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round"/>' +
+          /* Baris 1: 4 kotak mini (Model 1-4) */
+          '<g transform="translate(10,44)">' +
+            '<rect x="0" y="0" width="74" height="74" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>' +
+            '<g transform="translate(19,19) scale(.65)">' + orgShape("hook", 1, 0, 1, 0) + '</g>' +
+            '<g transform="translate(55,19) scale(.65)">' + orgShape("ribbon", 0, 0, 1, 0) + '</g>' +
+            '<g transform="translate(19,55) scale(.65)">' + orgShape("leaf4", 0, 0, 1, 0) + '</g>' +
+            '<g transform="translate(55,55) scale(.65)">' + orgShape("wing", 1, 0, 1, 0) + '</g>' +
+            '<text x="37" y="90" font-size="11.5" font-weight="700" text-anchor="middle">1. 4 Kuadran</text>' +
+          '</g>' +
+          '<g transform="translate(92,44)">' +
+            '<rect x="0" y="0" width="74" height="74" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>' +
+            '<rect x="8" y="19" width="58" height="9" fill="#111827"/>' +
+            '<rect x="8" y="46" width="58" height="9" fill="#111827"/>' +
+            '<rect x="19" y="8" width="9" height="58" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>' +
+            '<rect x="46" y="8" width="9" height="58" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>' +
+            '<circle cx="13" cy="50.5" r="3" fill="#FFFFFF"/>' +
+            '<text x="37" y="90" font-size="11.5" font-weight="700" text-anchor="middle">2. Anyaman #</text>' +
+          '</g>' +
+          '<g transform="translate(174,44)">' +
+            '<rect x="0" y="0" width="74" height="74" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>' +
+            '<circle cx="37" cy="37" r="13" fill="#111827"/><circle cx="42" cy="37" r="3.2" fill="#FFFFFF"/>' +
+            '<circle cx="14" cy="14" r="5" fill="#111827"/><circle cx="60" cy="14" r="5" fill="#111827"/>' +
+            '<circle cx="14" cy="60" r="5" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/><circle cx="60" cy="60" r="5" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>' +
+            '<text x="37" y="90" font-size="11.5" font-weight="700" text-anchor="middle">3. Pusat +4</text>' +
+          '</g>' +
+          '<g transform="translate(256,44)">' +
+            '<rect x="0" y="0" width="74" height="74" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>' +
+            '<path d="M18,10 V32 M18,26 L28,21 M18,20 L28,15 M18,14 L28,9" stroke="#111827" stroke-width="2" stroke-linecap="round"/>' +
+            '<path d="M46,28 V14 C52,10 58,18 64,14 C62,21 58,24 52,22 Z" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>' +
+            '<circle cx="20" cy="54" r="9" fill="none" stroke="#111827" stroke-width="1.6"/><circle cx="20" cy="54" r="4" fill="none" stroke="#111827" stroke-width="1.5"/>' +
+            '<g transform="translate(54,54) scale(.6)">' + orgShape("ribbon", 1, 0, 1, 0) + '</g>' +
+            '<text x="37" y="90" font-size="11.5" font-weight="700" text-anchor="middle">4. 4 Bebas</text>' +
+          '</g>' +
+          /* Baris 2: 3 kotak mini (Model 5-7) */
+          '<g transform="translate(46,148)">' +
+            '<rect x="0" y="0" width="74" height="74" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>' +
+            '<rect x="31" y="7" width="12" height="12" fill="#111827"/><rect x="31" y="19" width="12" height="10" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>' +
+            '<rect x="31" y="55" width="12" height="12" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/><rect x="31" y="45" width="12" height="10" fill="#111827"/>' +
+            '<rect x="7" y="31" width="22" height="12" fill="#111827"/><rect x="45" y="31" width="22" height="12" fill="#111827"/>' +
+            '<text x="37" y="90" font-size="11.5" font-weight="700" text-anchor="middle">5. Kelopak +</text>' +
+          '</g>' +
+          '<g transform="translate(133,148)">' +
+            '<rect x="0" y="0" width="74" height="74" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>' +
+            '<path d="M58,16 L16,16 L58,58 L16,58" fill="none" stroke="#111827" stroke-width="2"/>' +
+            '<circle cx="16" cy="16" r="5" fill="#111827"/><circle cx="58" cy="16" r="5" fill="#111827"/>' +
+            '<circle cx="16" cy="58" r="5" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/><circle cx="58" cy="58" r="5" fill="#FFFFFF" stroke="#111827" stroke-width="1.5"/>' +
+            '<g transform="translate(37,37) scale(.65)">' + orgShape("star5", 1, 0, 1, 0) + '</g>' +
+            '<text x="37" y="90" font-size="11.5" font-weight="700" text-anchor="middle">6. Garis Z / N</text>' +
+          '</g>' +
+          '<g transform="translate(220,148)">' +
+            '<rect x="0" y="0" width="74" height="74" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.6"/>' +
+            '<g transform="translate(37,37)"><ellipse cx="0" cy="-9" rx="3" ry="7" fill="#111827"/><ellipse cx="0" cy="-9" rx="3" ry="7" fill="#111827" transform="rotate(90)"/><ellipse cx="0" cy="-9" rx="3" ry="7" fill="#111827" transform="rotate(180)"/><ellipse cx="0" cy="-9" rx="3" ry="7" fill="#111827" transform="rotate(270)"/><circle cx="0" cy="0" r="2.5" fill="#FFFFFF"/></g>' +
+            '<circle cx="14" cy="14" r="4.5" fill="#111827"/><circle cx="60" cy="60" r="4.5" fill="#FFFFFF" stroke="#111827" stroke-width="1.4"/>' +
+            '<text x="37" y="90" font-size="11.5" font-weight="700" text-anchor="middle">7. Daun 3-4-5</text>' +
+          '</g>' +
+          '<text x="170" y="264" font-size="14" font-weight="700" class="rd" text-anchor="middle">Kunci 1 elemen dulu → coret 3 opsi dalam 10 detik!</text>' +
+        '</svg>' +
+        '<div class="dwc">Tujuh pola Matriks 3×3 hitam-putih SKD 2026. Cek posisi <b>(?)</b> terlebih dulu karena tidak selalu di kanan bawah.</div>' +
+        '</div>';
+
       var guideHtml =
         "<h4>Model Baru Matriks 3×3 SKD 2026 (7 Pola Multi-Elemen)</h4>" +
+        miniSvg +
         '<div id="fg2026-guide" class="mc-cx" style="margin:12px 0;padding:15px 16px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(15,23,42,.1);color:#0F172A">' +
         '<p style="margin:0 0 10px;font-size:13.8px;line-height:1.6;color:#334155">Soal Matriks 3×3 terbaru SKD 2026 memakai gaya <b>hitam-putih penuh dengan 3 sampai 5 elemen independen</b> dalam satu kotak, dan tanda tanya <b>(?) tidak selalu di pojok kanan bawah</b> (bisa di tengah, kiri bawah, kanan atas, atau kiri tengah).</p>' +
         '<ol style="margin:0 0 12px;padding-left:20px;font-size:13.5px;line-height:1.65;color:#1E293B">' +
