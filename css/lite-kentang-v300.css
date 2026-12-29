@@ -3227,3 +3227,59 @@ html[data-theme="dark"] .qz .opt:disabled {
 .skd-lite-btn > b {
   font-size: 11px;
 }
+
+/* v373: TKP Drilling per-option score pills (Skor 1-4) & picked-option why box */
+.skd-dr-tkp-sc {
+  flex: none;
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.skd-dr-tkp-sc.is-s4 {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+.skd-dr-tkp-sc.is-s3 {
+  background: #FFFBEB;
+  color: #B45309;
+}
+.skd-dr-tkp-sc.is-s2,
+.skd-dr-tkp-sc.is-s1 {
+  background: #F1F5F9;
+  color: #64748B;
+}
+.skd-dr-opt.is-no .skd-dr-tkp-sc {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .skd-dr-tkp-sc.is-s4 {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93C5FD;
+}
+html[data-theme="dark"] .skd-dr-tkp-sc.is-s3 {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FCD34D;
+}
+html[data-theme="dark"] .skd-dr-tkp-sc.is-s2,
+html[data-theme="dark"] .skd-dr-tkp-sc.is-s1 {
+  background: rgba(148, 163, 184, 0.16);
+  color: #94A3B8;
+}
+.skd-dr-why {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, 0.07);
+  border: 1px solid rgba(220, 38, 38, 0.18);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #7F1D1D;
+}
+html[data-theme="dark"] .skd-dr-why {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: #FECACA;
+}

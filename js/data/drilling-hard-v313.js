@@ -201,7 +201,7 @@ window.SKD_DRILL_HARD = [
     e: "Simpulan valid harus setia pada dua fakta teks (efektif memangkas waktu tempuh + kendala tarif integrasi membuat sebagian penumpang bertahan di motor) tanpa menggeneralisasi ('gagal total', 'pasti', 'tidak pernah')."
   },
 
-  /* ---- 15 TKP SUPER-HOTS (STRUKTUR 5 OPSI SIMETRIS - TANPA POLA 3-AKSI YANG MUDAH DITEBAK) ---- */
+  /* ---- 15 TKP SUPER-HOTS (STRUKTUR 5 OPSI SIMETRIS + SKOR 1-5 & ALASAN PER OPSI) ---- */
   {
     g: "TKP · Pelayanan Publik (HOTS)",
     q: "Loket Anda menerapkan antrean daring penuh, tetapi seorang warga lansia datang dari desa jauh tanpa ponsel pintar untuk mengurus surat keterangan berobat hari ini juga. Sikap terbaik Anda adalah...",
@@ -213,7 +213,15 @@ window.SKD_DRILL_HARD = [
       "Membantu membuatkan akun antrean memakai perangkat pribadi Anda agar beliau masuk urutan layanan reguler"
     ],
     a: 1,
-    e: "Skor 5: Inklusif untuk kelompok rentan tanpa menunda kebutuhan darurat berobat sekaligus tetap tertib audit trail sejak awal lewat perangkat loket resmi. Memproses manual dulu berisiko celah administrasi, sedangkan menunggu akhir shift atau besok menunda layanan mendesak."
+    s: [2, 5, 3, 4, 1],
+    r: [
+      "Sopan dan membantu mengantar, tetapi menunda hingga besok pagi padahal surat keterangan berobat dibutuhkan hari ini juga.",
+      "Inklusif bagi lansia, tuntas hari ini juga, sekaligus tetap tertib audit trail lewat perangkat resmi loket.",
+      "Cepat menolong warga, tetapi memproses manual di luar sistem lebih dulu berisiko celah administrasi & audit.",
+      "Prosedural dan peduli lewat koordinasi atasan, tetapi membuat warga lansia menunggu sangat lama sampai seluruh antrean habis.",
+      "Memakai ponsel pribadi untuk membuat akun warga berisiko kebocoran data pribadi dan tidak memberi prioritas kelompok rentan."
+    ],
+    e: "Inklusif untuk kelompok rentan tanpa menunda kebutuhan darurat berobat sekaligus tetap tertib audit trail sejak awal lewat perangkat loket resmi."
   },
   {
     g: "TKP · Pelayanan Publik (HOTS)",
@@ -226,7 +234,15 @@ window.SKD_DRILL_HARD = [
       "Menyampaikan ulang tata tertib antrean lewat pengeras suara sambil mengajak seluruh warga tetap tertib menunggu"
     ],
     a: 1,
-    e: "Skor 5: Menyelesaikan inti sengketa secara objektif berbasis bukti sistem (nomor antrean resmi) tanpa memihak atau memindahkan masalah. Membagi ke dua loket justru tidak adil bagi pemegang nomor antrean berikutnya."
+    s: [3, 5, 4, 2, 1],
+    r: [
+      "Ramah dan persuasif, tetapi tanpa mengecek bukti nomor antrean resmi di sistem, sengketa siapa lebih dulu tetap rawan diperdebatkan.",
+      "Menyelesaikan inti sengketa secara objektif berbasis bukti sistem (nomor antrean resmi) tanpa memihak.",
+      "Efektif menjaga ketertiban ruang tunggu, namun langsung melibatkan keamanan sebelum verifikasi nomor antrean terasa kurang solutif di awal.",
+      "Bisa meredakan kegaduhan sesaat, tetapi mendahulukan keduanya ke dua loket tidak adil bagi pemegang nomor antrean sah lainnya.",
+      "Hanya mengimbau secara umum lewat pengeras suara tanpa menyentuh dan menyelesaikan konflik dua warga tersebut secara langsung."
+    ],
+    e: "Menyelesaikan inti sengketa secara objektif berbasis bukti sistem (nomor antrean resmi) tanpa memihak atau memindahkan masalah."
   },
   {
     g: "TKP · Pelayanan Publik (HOTS)",
@@ -239,7 +255,15 @@ window.SKD_DRILL_HARD = [
       "Mengumpulkan sampel kendala teknis dari beberapa pemohon terlebih dahulu sebelum merancang pembaruan laman web"
     ],
     a: 1,
-    e: "Skor 5: Langsung menyasar akar keluhan (situs web) dengan inisiatif solusi siap pakai (draf infografis & checklist) ke tim terkait. Opsi lain sama-sama positif, namun bersifat tidak langsung atau masih menunda perbaikan kanal utama."
+    s: [4, 5, 2, 3, 1],
+    r: [
+      "Sudah menyasar perbaikan situs web lewat jalur resmi pimpinan, namun belum disertai draf solusi konkret sehingga eksekusinya lebih lambat.",
+      "Langsung menyasar akar keluhan (situs web) dengan inisiatif draf solusi siap pakai ke tim terkait.",
+      "Bagus untuk layanan tatap muka, tetapi tidak menyelesaikan sumber keluhan utama warga yaitu kejelasan informasi di situs web.",
+      "Membantu warga yang sudah datang ke kantor, namun warga yang mengecek syarat dari rumah lewat situs web tetap kebingungan.",
+      "Menunda tindak lanjut padahal data survei triwulan sudah cukup jelas menunjukkan titik masalahnya di kejelasan syarat situs web."
+    ],
+    e: "Langsung menyasar akar keluhan (situs web) dengan inisiatif solusi siap pakai (draf infografis & checklist) ke tim terkait."
   },
   {
     g: "TKP · Jejaring Kerja (HOTS)",
@@ -252,7 +276,15 @@ window.SKD_DRILL_HARD = [
       "Berkoordinasi dengan rekan satu instansi beliau untuk menanyakan perkembangan data tanpa mengganggu kesibukannya"
     ],
     a: 1,
-    e: "Skor 5: Pendekatan personal yang menghormati senioritas mitra sekaligus solutif menawarkan bantuan konkret sebelum eskalasi formal. Melapor ke ketua atau lewat perantara kurang efektif sebagai langkah pertama."
+    s: [3, 5, 4, 1, 2],
+    r: [
+      "Sopan dan transparan, tetapi karena beliau memang jarang merespons pesan grup, cara ini berisiko kembali terlewat.",
+      "Pendekatan personal yang menghormati senioritas mitra sekaligus solutif menawarkan bantuan konkret.",
+      "Tepat secara struktur organisasi, namun sebaiknya didahului komunikasi personal yang hangat sebelum eskalasi formal ke ketua tim.",
+      "Memakai data periode lalu untuk laporan finalisasi berisiko menurunkan akurasi laporan tanpa ada upaya proaktif menghubungi beliau.",
+      "Menghubungi lewat perantara rekan lain kurang efektif dan bisa terkesan membicarakan beliau di belakang sebelum mengontak langsung."
+    ],
+    e: "Pendekatan personal yang menghormati senioritas mitra sekaligus solutif menawarkan bantuan konkret sebelum eskalasi formal."
   },
   {
     g: "TKP · Jejaring Kerja (HOTS)",
@@ -265,7 +297,15 @@ window.SKD_DRILL_HARD = [
       "Meminta bagian perencanaan meninjau ulang kedua proposal agar alokasi anggaran antarunit dapat diseimbangkan"
     ],
     a: 1,
-    e: "Skor 5: Menghilangkan ego sektoral lewat sinergi langsung yang menyatukan sasaran dan indikator kinerja. Menggeser lokasi sepihak atau membiarkan pos anggaran terpisah belum mengoptimalkan kolaborasi."
+    s: [3, 5, 2, 4, 1],
+    r: [
+      "Menghormati kewenangan pimpinan, tetapi belum menunjukkan inisiatif koordinasi langsung antarunit terlebih dahulu.",
+      "Menghilangkan ego sektoral lewat sinergi langsung yang menyatukan sasaran dan indikator kinerja.",
+      "Menghindari tumpang tindih secara sepihak, tetapi belum membangun kolaborasi dan tidak mengoptimalkan efisiensi program bersama.",
+      "Sudah mengarah pada kolaborasi kegiatan, tetapi pemisahan pos anggaran tetap menyisakan potensi duplikasi belanja.",
+      "Melempar penyelesaian ke bagian perencanaan tanpa inisiatif dialog langsung dengan unit mitra."
+    ],
+    e: "Menghilangkan ego sektoral lewat sinergi langsung yang menyatukan sasaran dan indikator kinerja."
   },
   {
     g: "TKP · Sosial Budaya (HOTS)",
@@ -278,7 +318,15 @@ window.SKD_DRILL_HARD = [
       "Meminta bantuan tokoh pemuda setempat mengambil dokumentasi lingkungan umum agar warga merasa lebih tenang"
     ],
     a: 1,
-    e: "Skor 5: Memenuhi standar akuntabilitas tugas sekaligus menghormati penuh batas aturan adat tanpa meminta pelonggaran larangan maupun menunda pendataan."
+    s: [3, 5, 2, 1, 4],
+    r: [
+      "Menghormati adat, tetapi menghilangkan seluruh dokumentasi foto padahal masih ada zona umum yang sebenarnya diizinkan.",
+      "Memenuhi akuntabilitas tugas sekaligus menghormati penuh batas aturan adat lewat dialog tokoh setempat.",
+      "Meminta pengecualian atas larangan adat tetap kurang peka terhadap kearifan lokal yang sakral bagi masyarakat.",
+      "Menunda pekerjaan lapangan tanpa mencoba solusi dialogis di lokasi membuat jadwal pendataan terhambat.",
+      "Sudah melibatkan warga lokal dengan baik, namun dialog resmi dengan tokoh adat tetap penting agar batas area izin jelas dan sah."
+    ],
+    e: "Memenuhi standar akuntabilitas tugas sekaligus menghormati penuh batas aturan adat tanpa meminta pelonggaran larangan maupun menunda pendataan."
   },
   {
     g: "TKP · Sosial Budaya (HOTS)",
@@ -291,7 +339,15 @@ window.SKD_DRILL_HARD = [
       "Membiarkan pemilihan meja bebas lalu menambahkan sesi permainan kelompok acak lintas bidang di pertengahan acara"
     ],
     a: 1,
-    e: "Skor 5: Intervensi desain acara yang inklusif sejak awal untuk seluruh peserta tanpa memisahkan pegawai baru dan tanpa terkesan menggurui. Sesi permainan di tengah acara (Skor 4) bagus, tapi belum mengatasi rasa canggung di awal."
+    s: [3, 5, 2, 1, 4],
+    r: [
+      "Hangat dan peduli pada pegawai baru, tetapi hanya mencairkan sebagian kecil orang tanpa mengubah pola pengelompokan meja.",
+      "Solusi sistemik dan inklusif sejak awal acara untuk seluruh peserta tanpa memisahkan kelompok mana pun.",
+      "Hanya sebatas imbauan lisan di grup yang sering kurang efektif mencairkan kecanggungan nyata di ruangan.",
+      "Memisahkan pegawai baru di meja khusus justru memperkuat batas antara pegawai baru dan lama.",
+      "Sudah sangat inklusif lewat permainan lintas bidang, namun membiarkan meja mengelompok di awal tetap membuat pegawai baru canggung dulu."
+    ],
+    e: "Intervensi desain acara yang inklusif sejak awal untuk seluruh peserta tanpa memisahkan pegawai baru dan tanpa terkesan menggurui."
   },
   {
     g: "TKP · TIK (HOTS)",
@@ -304,7 +360,15 @@ window.SKD_DRILL_HARD = [
       "Mengusulkan kepada atasan penerbitan panduan keamanan data bagi seluruh tim tanpa perlu menyinggung nama rekan"
     ],
     a: 1,
-    e: "Skor 5: Kepatuhan penuh pada UU PDP (data warga dilarang keluar ke layanan pribadi) disertai pendampingan teknis ke kanal resmi. Enkripsi atau hapus berkala di cloud pribadi tetap melanggar tata kelola data instansi."
+    s: [2, 5, 4, 1, 3],
+    r: [
+      "Meski memakai enkripsi, menyimpan data kependudukan warga di layanan cloud pribadi gratis tetap melanggar tata kelola data & UU PDP.",
+      "Kepatuhan penuh pada UU PDP disertai pendampingan kolaboratif memindahkan alur kerja ke sistem resmi kantor.",
+      "Tegas melindungi sistem data, tetapi langsung membatasi akses tanpa mengingatkan dan membimbing rekan secara personal dulu kurang kolaboratif.",
+      "Menghapus tiap akhir pekan tetap membuat data warga rentan bocor selama tersimpan di server pribadi pihak ketiga.",
+      "Baik untuk pencegahan jangka panjang, tetapi tidak segera menghentikan risiko kebocoran data warga yang sedang terjadi."
+    ],
+    e: "Kepatuhan penuh pada UU PDP (data warga dilarang keluar ke layanan pribadi) disertai pendampingan teknis ke kanal resmi."
   },
   {
     g: "TKP · TIK (HOTS)",
@@ -317,7 +381,15 @@ window.SKD_DRILL_HARD = [
       "Menandai seluruh pasal yang meragukan lalu meneruskan draf ke bagian hukum untuk penelaahan regulasi menyeluruh"
     ],
     a: 1,
-    e: "Skor 5: Menggabungkan akurasi sumber primer (JDIH), penyelesaian tenggat, dan transfer literasi digital ke rekan agar tidak berulang. Memperbaiki sendiri tanpa memberi tahu rekan (Skor 4) tidak mencegah kesalahan serupa."
+    s: [3, 5, 4, 1, 2],
+    r: [
+      "Sudah teliti menemukan kesalahan, tetapi hanya mengembalikan tanpa ikut membantu verifikasi JDIH bisa memperlambat tenggat surat.",
+      "Menggabungkan akurasi sumber primer (JDIH), ketepatan waktu, dan peningkatan literasi digital rekan agar tidak berulang.",
+      "Cepat menuntaskan naskah sesuai tenggat, tetapi memperbaiki diam-diam tanpa memberi tahu rekan berisiko kesalahan serupa terulang lagi.",
+      "Terlalu reaktif melarang/membatasi AI, padahal masalah utamanya adalah verifikasi fakta, bukan teknologinya.",
+      "Melempar verifikasi dasar hukum sederhana ke bagian hukum memperlambat proses padahal bisa dicek langsung lewat JDIH resmi."
+    ],
+    e: "Menggabungkan akurasi sumber primer (JDIH), penyelesaian tenggat, dan transfer literasi digital ke rekan agar tidak berulang."
   },
   {
     g: "TKP · TIK (HOTS)",
@@ -330,7 +402,15 @@ window.SKD_DRILL_HARD = [
       "Mengajak koordinator staf menyepakati penyederhanaan format spreadsheet dua pekan sekali guna mengurangi beban ganda"
     ],
     a: 1,
-    e: "Skor 5: Mendorong adopsi teknologi secara persuasif dengan membuktikan kemudahan praktis (ekspor otomatis dari single source of truth), lebih efektif daripada menunggu surat edaran atau tetap memelihara kerja ganda."
+    s: [3, 5, 4, 2, 1],
+    r: [
+      "Sopan dan bertahap, namun masih memelihara pekerjaan ganda tanpa langsung menunjukkan jalan pintas ekspor otomatis.",
+      "Mendorong adopsi teknologi secara persuasif dengan membuktikan kemudahan praktis (ekspor otomatis 1 sumber data).",
+      "Langkah sistemik yang baik, tetapi pendekatan edaran top-down tanpa demo praktis sering memicu resistensi pengguna.",
+      "Menaruh tautan di spreadsheet belum menghapus beban kerja ganda staf yang tetap harus mengisi dua tempat.",
+      "Mengurangi frekuensi saja tidak menyelesaikan akar masalah yaitu duplikasi sumber data di luar dasbor resmi."
+    ],
+    e: "Mendorong adopsi teknologi secara persuasif dengan membuktikan kemudahan praktis (ekspor otomatis dari single source of truth)."
   },
   {
     g: "TKP · Profesionalisme (HOTS)",
@@ -343,7 +423,15 @@ window.SKD_DRILL_HARD = [
       "Menyarankan atasan membagi pencairan menjadi termin uang muka sesuai kontrak tanpa mengubah berita acara serah terima"
     ],
     a: 1,
-    e: "Skor 5: Tegas menjaga integritas & akuntabilitas keuangan negara (dilarang menandatangani BAST fiktif) dengan komunikasi santun dan solusi percepatan sah saat fisik barang tiba. Surat jaminan vendor tidak melegalkan BAST fiktif."
+    s: [1, 5, 4, 2, 3],
+    r: [
+      "Surat jaminan vendor tetap tidak membenarkan penandatanganan BAST fiktif sebelum barang diterima secara fisik.",
+      "Tegas menjaga integritas & akuntabilitas keuangan negara dengan komunikasi santun dan solusi percepatan sah saat barang tiba.",
+      "Sudah menjaga integritas dengan menunda tanda tangan sampai barang tiba, namun kurang menegaskan dasar aturan akuntabilitasnya secara lugas.",
+      "Mencari celah percepatan padahal syarat fisik BAST sudah mutlak diatur dalam ketentuan pengadaan barang/jasa.",
+      "Cukup kreatif memakai termin uang muka jika kontrak mengizinkan, tetapi belum menjawab tegas penolakan atas BAST fiktif."
+    ],
+    e: "Tegas menjaga integritas & akuntabilitas keuangan negara (dilarang menandatangani BAST fiktif) dengan komunikasi santun dan solusi percepatan sah saat fisik barang tiba."
   },
   {
     g: "TKP · Profesionalisme (HOTS)",
@@ -356,7 +444,15 @@ window.SKD_DRILL_HARD = [
       "Berkoordinasi dengan atasan langsung untuk meminta arahan sekaligus mengingatkan rekan menarik statusnya malam ini"
     ],
     a: 1,
-    e: "Skor 5: Respons cepat mengamankan kebocoran data malam itu juga secara personal, bermartabat, dan edukatif tanpa eskalasi berlebihan untuk pelanggaran pertama yang belum tersebar luas."
+    s: [2, 5, 3, 4, 1],
+    r: [
+      "Cepat meminta hapus, tetapi langsung mencatatnya ke evaluasi pekanan tim terasa kurang proporsional sebelum ada pembinaan personal.",
+      "Respons cepat mengamankan kebocoran data malam itu juga secara personal, bermartabat, dan edukatif.",
+      "Cepat mencegah kebocoran, namun langsung melapor ke ketua tim untuk kesalahan ketidaksengajaan pertama kurang menjaga etika kolegial.",
+      "Sangat baik karena cepat meminta hapus sekaligus mencegah terulang lewat panduan tim, hanya sedikit kalah fokus edukasi langsung ke rekan yang bersangkutan.",
+      "Menunggu arahan atasan dulu untuk pelanggaran yang bisa langsung diselesaikan secara personal terlalu birokratis."
+    ],
+    e: "Respons cepat mengamankan kebocoran data malam itu juga secara personal, bermartabat, dan edukatif tanpa eskalasi berlebihan."
   },
   {
     g: "TKP · Profesionalisme (HOTS)",
@@ -369,7 +465,15 @@ window.SKD_DRILL_HARD = [
       "Menghubungi teman yang menandai secara pribadi untuk menjelaskan posisi netral Anda tanpa membalas di grup besar"
     ],
     a: 1,
-    e: "Skor 5: Menegaskan netralitas ASN secara terbuka, ramah, dan tegas di tempat pertanyaan diajukan sambil tetap menjaga silaturahmi. Membahas keunggulan paslon tetap rawan ditafsirkan melanggar kode etik netralitas."
+    s: [2, 5, 1, 3, 4],
+    r: [
+      "Aman dari pelanggaran, tetapi diam total tanpa penjelasan saat ditandai bisa membuat teman salah paham atau terus mendesak.",
+      "Menegaskan netralitas ASN secara terbuka, ramah, dan tegas di tempat pertanyaan diajukan sambil menjaga silaturahmi.",
+      "Membahas keunggulan paslon di ruang publik/grup tetap rawan ditafsirkan melanggar kode etik netralitas ASN.",
+      "Menjaga suasana grup tetap cair, tetapi belum menegaskan sikap netralitas ASN secara jelas.",
+      "Sudah santun dan jelas menyampaikan netralitas, namun menjawab terbuka di grup sekaligus mengedukasi teman lain agar tidak menandai lagi."
+    ],
+    e: "Menegaskan netralitas ASN secara terbuka, ramah, dan tegas di tempat pertanyaan diajukan sambil tetap menjaga silaturahmi."
   },
   {
     g: "TKP · Anti Radikalisme (HOTS)",
@@ -382,7 +486,15 @@ window.SKD_DRILL_HARD = [
       "Berkoordinasi cepat dengan moderator agar sesi pemaparan segera ditutup lalu menyiapkan rangkuman klarifikasi"
     ],
     a: 1,
-    e: "Skor 5: Penanganan menyeluruh dan terukur: mendokumentasikan bukti untuk laporan resmi pimpinan (tindak lanjut sistemik) sekaligus meluruskan pemahaman wawasan kebangsaan peserta agar tidak tertanam benih paham ekstrem."
+    s: [2, 5, 3, 1, 4],
+    r: [
+      "Membantu meluruskan sebagian peserta, tetapi tidak ada pelaporan resmi sehingga kejadian serupa berisiko terulang di acara lain.",
+      "Penanganan menyeluruh dan terukur: dokumentasi bukti untuk laporan pimpinan sekaligus meluruskan wawasan kebangsaan peserta.",
+      "Penting untuk perbaikan seleksi ke depan, tetapi belum segera meluruskan paparan keliru yang baru saja diterima peserta muda.",
+      "Berdebat langsung dengan pembicara di tanya jawab berisiko memicu kericuhan forum tanpa menjamin laporan resmi ke pimpinan.",
+      "Sigap menghentikan paparan menyimpang dan menyiapkan klarifikasi, hanya masih perlu dilengkapi pelaporan resmi ke pimpinan."
+    ],
+    e: "Penanganan menyeluruh dan terukur: mendokumentasikan bukti untuk laporan resmi pimpinan sekaligus meluruskan pemahaman wawasan kebangsaan peserta."
   },
   {
     g: "TKP · Anti Radikalisme (HOTS)",
@@ -395,6 +507,14 @@ window.SKD_DRILL_HARD = [
       "Mengajak warga berdialog di ruang konsultasi agar emosinya mereda sebelum memutuskan petugas yang melayaninya"
     ],
     a: 1,
-    e: "Skor 5: Menegakkan prinsip layanan publik anti-diskriminasi secara santun dan tegas sambil melindungi martabat rekan petugas. Menuruti permintaan ganti petugas (meski ramah) justru membenarkan praktik intoleransi di layanan negara."
+    s: [1, 5, 3, 2, 4],
+    r: [
+      "Meski ramah dan cepat, langsung mengambil alih justru membenarkan permintaan diskriminatif dan melukai martabat rekan petugas.",
+      "Menegakkan prinsip layanan publik anti-diskriminasi secara santun dan tegas sambil melindungi martabat rekan petugas.",
+      "Memakai jalur prosedur resmi, tetapi membuka peluang penyesuaian petugas atas dasar agama tetap bertentangan dengan nilai inklusivitas.",
+      "Menanyakan kesediaan bertukar loket tetap mengakomodasi sikap intoleran terhadap petugas negara.",
+      "Sangat baik dalam meredakan emosi di ruang konsultasi, namun tetap tidak boleh membuka opsi mengganti petugas karena alasan keyakinan."
+    ],
+    e: "Menegakkan prinsip layanan publik anti-diskriminasi secara santun dan tegas sambil melindungi martabat rekan petugas."
   }
 ];

@@ -135,14 +135,25 @@
   }
   function shuffleOpts(q) {
     if (!q || !Array.isArray(q.o) || q.o.length !== 5 || q.fig) return q;
-    var pairs = q.o.map(function (txt, i) { return { txt: txt, ok: i === q.a }; });
+    var hasS = Array.isArray(q.s) && q.s.length === 5;
+    var hasR = Array.isArray(q.r) && q.r.length === 5;
+    var isTkp = /TKP/i.test(q.g || "");
+    var fbScores = [4, 3, 2, 1], fbIdx = 0;
+    var pairs = q.o.map(function (txt, i) {
+      var sc = hasS ? q.s[i] : (isTkp ? (i === q.a ? 5 : fbScores[fbIdx++]) : null);
+      var rs = hasR ? q.r[i] : "";
+      return { txt: txt, ok: i === q.a, sc: sc, rs: rs };
+    });
     for (var i = pairs.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
     }
     var na = 0;
     pairs.forEach(function (p, i) { if (p.ok) na = i; });
-    return Object.assign({}, q, { o: pairs.map(function (p) { return p.txt; }), a: na });
+    var out = Object.assign({}, q, { o: pairs.map(function (p) { return p.txt; }), a: na });
+    if (isTkp) out.s = pairs.map(function (p) { return p.sc; });
+    if (hasR) out.r = pairs.map(function (p) { return p.rs; });
+    return out;
   }
 
   function frac(n, d) {
@@ -764,29 +775,45 @@
             dtMap[gKey] = curG;
             lsSet("skd-drill-types", JSON.stringify(dtMap));
           } catch (e) {}
+          var pickScore = (isTkp && Array.isArray(it.s) && typeof it.s[pick] === "number") ? it.s[pick] : (ok ? 5 : 0);
           box.querySelectorAll(".skd-dr-opt").forEach(function (x, j) {
             x.disabled = true;
             x.classList.remove("is-struck");
-            if (j === it.a) {
-              x.classList.add("is-ok");
-              if (isTkp) {
-                var pTag = document.createElement("span");
-                pTag.className = "skd-dr-tkp5";
-                pTag.textContent = "Skor 5";
-                x.appendChild(pTag);
-              }
-            } else if (j === pick) x.classList.add("is-no");
+            if (j === it.a) x.classList.add("is-ok");
+            else if (j === pick) x.classList.add("is-no");
             else x.classList.add("is-dim");
+            if (isTkp && Array.isArray(it.s) && typeof it.s[j] === "number") {
+              var scVal = it.s[j];
+              var pTag = document.createElement("span");
+              pTag.className = scVal === 5 ? "skd-dr-tkp5" : ("skd-dr-tkp-sc is-s" + scVal);
+              pTag.textContent = "Skor " + scVal;
+              x.appendChild(pTag);
+            }
           });
           var scEl = box.querySelector(".skd-dr-score");
           if (scEl) scEl.textContent = "✓ " + score;
           var fb = box.querySelector("#drFb");
           fb.hidden = false;
           fb.className = "skd-dr-fb " + (ok ? "is-ok" : "is-no");
+          var hdTxt = ok
+            ? (isTkp ? "✓ Tepat! Pilihan lu (" + L[pick] + ") = Skor 5" : "✓ Jawaban Tepat!")
+            : (isTkp
+                ? (pickScore === 4 ? "Hampir pas! " : "") + "Pilihan lu (" + L[pick] + ") = Skor " + pickScore + " · Skor 5 di " + L[it.a]
+                : "Belum Pas · Kunci " + L[it.a]);
+          var pickWhy = "";
+          if (isTkp && !ok) {
+            var rTxt = (Array.isArray(it.r) && it.r[pick])
+              ? it.r[pick]
+              : (pickScore === 4
+                  ? "Sudah menunjukkan niat baik & sikap sopan, namun belum seefektif atau selengkap opsi Skor 5 dalam menuntaskan akar masalah."
+                  : "Kurang tepat dibanding Skor 5 karena masih menunda solusi inti, kurang proaktif, atau berisiko menggeser prosedur resmi.");
+            pickWhy = '<div class="skd-dr-why"><b>Kenapa pilihan lu (' + L[pick] + ' · Skor ' + pickScore + '):</b> ' + esc(rTxt) + '</div>';
+          }
           fb.innerHTML =
-            '<div class="skd-dr-fb-hd"><span>' + (ok ? "✓ Jawaban Tepat!" : "Belum Pas · Kunci " + L[it.a]) + '</span>' +
+            '<div class="skd-dr-fb-hd"><span>' + hdTxt + '</span>' +
             '<button type="button" class="skd-dr-wb" id="drSaveWb">+ Buku Salah</button></div>' +
-            '<p>' + it.e + '</p>';
+            pickWhy +
+            '<p>' + (isTkp ? '<b>Kenapa ' + L[it.a] + ' = Skor 5:</b> ' : '') + it.e + '</p>';
           var wbBtn = fb.querySelector("#drSaveWb");
           if (wbBtn) {
             wbBtn.onclick = function () {
