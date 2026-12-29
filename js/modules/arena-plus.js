@@ -640,7 +640,7 @@
     return !!(ar && ar.querySelector("#arT, .ar-o"));
   }
   function fireNudge(msg, allowOsNotif) {
-    if (isTryoutActive()) return;
+    if (isTryoutActive() || document.documentElement.classList.contains("skd-drill-open")) return;
     var now = Date.now();
     if (now - lastNudgeAt < 12000) return;
     lastNudgeAt = now;
