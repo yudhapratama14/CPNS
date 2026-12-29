@@ -3409,3 +3409,206 @@ html[data-theme="dark"] .ar-hm-sc.is-hi {
 html[data-theme="dark"] .ar-hm-sc.is-hi b {
   color: #A7F3D0;
 }
+
+/* ==========================================================================
+   v382: Battlefield Card UI Upgrade (Tactile Arena Podium + Dense Package Grid)
+   ========================================================================== */
+html body #ar.ar-home .card.ar-bf {
+  padding: 20px 22px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(16, 44, 82, 0.14) !important;
+  background: linear-gradient(180deg, #FFFBF0 0%, #FFFFFF 118px) !important;
+  box-shadow: 0 8px 24px -16px rgba(16, 44, 82, 0.2) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+html body #ar.ar-home .ar-bf-ic {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 14px !important;
+  background: #102C52 !important;
+  border: 0 !important;
+  color: #FBBF24 !important;
+  box-shadow: 0 6px 14px -6px rgba(16, 44, 82, 0.45);
+}
+html body #ar.ar-home .ar-bf-l {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  color: #64748B !important;
+  margin: 0 !important;
+}
+html body #ar.ar-home .ar-bf-pk {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)) !important;
+  gap: 7px !important;
+  margin: 0 !important;
+}
+html body #ar.ar-home .ar-bf-pk button {
+  min-height: 36px !important;
+  padding: 0 8px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(16, 44, 82, 0.12) !important;
+  background: #F8FAFC !important;
+  color: #334155 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+html body #ar.ar-home .ar-bf-pk button:hover {
+  background: #EFF6FF !important;
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  color: #102C52 !important;
+}
+html body #ar.ar-home .ar-bf-pk button[data-bp="acak"] {
+  background: #FFFBEB !important;
+  border-color: rgba(217, 119, 6, 0.32) !important;
+  color: #92400E !important;
+}
+html body #ar.ar-home .ar-bf-pk button.on {
+  background: #102C52 !important;
+  border-color: #102C52 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px -4px rgba(16, 44, 82, 0.45);
+}
+html body #ar.ar-home .ar-bf-pk button:active {
+  transform: scale(0.96);
+}
+html body #ar.ar-home .ar-bf-board {
+  padding: 14px !important;
+  border-radius: 16px !important;
+  background: #F8FAFC !important;
+  border: 1px solid rgba(16, 44, 82, 0.09) !important;
+  margin: 0 !important;
+}
+html body #ar.ar-home .ar-bf-board ol {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 0 0 11px !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+html body #ar.ar-home .ar-bf-board li {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  border: 1px solid rgba(16, 44, 82, 0.08) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #0F172A !important;
+  min-width: 0;
+}
+html body #ar.ar-home .ar-bf-board li:first-child {
+  background: linear-gradient(135deg, #FFFDF5 0%, #FEF3C7 100%) !important;
+  border-color: rgba(217, 119, 6, 0.34) !important;
+}
+html body #ar.ar-home .ar-bf-board li b,
+html body #ar.ar-home .ar-bf-board li strong {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+html body #ar.ar-home .ar-bf-board li:first-child b,
+html body #ar.ar-home .ar-bf-board li:first-child strong {
+  background: #B45309;
+  color: #FFFBEB;
+}
+html body #ar.ar-home .ar-bf-board p {
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  color: #475569 !important;
+}
+html body #ar.ar-home .ar-bf-board p + p {
+  margin-top: 3px !important;
+  font-size: 12px !important;
+  color: #64748B !important;
+}
+html body #ar.ar-home .ar-bf > .ar-row {
+  grid-template-columns: 1.7fr 1fr !important;
+  gap: 10px !important;
+}
+html body #ar.ar-home .ar-bf > .ar-row .btn {
+  min-height: 46px !important;
+  border-radius: 13px !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+}
+html body #ar.ar-home .ar-bf > .ar-row .btn.ghost {
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(16, 44, 82, 0.16) !important;
+  color: #102C52 !important;
+}
+html body #ar.ar-home .ar-bf > .ar-row .btn.ghost:hover {
+  background: #F8FAFC !important;
+  border-color: #102C52 !important;
+}
+html[data-theme="dark"] body #ar.ar-home .card.ar-bf {
+  background: linear-gradient(180deg, #1E1C14 0%, #162030 118px) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] body #ar.ar-home .ar-bf-pk button {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  color: #CBD5E1 !important;
+}
+html[data-theme="dark"] body #ar.ar-home .ar-bf-pk button[data-bp="acak"] {
+  background: rgba(217, 119, 6, 0.16) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  color: #FCD34D !important;
+}
+html[data-theme="dark"] body #ar.ar-home .ar-bf-pk button.on {
+  background: #2563EB !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] body #ar.ar-home .ar-bf-board {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+html[data-theme="dark"] body #ar.ar-home .ar-bf-board li {
+  background: #162235 !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] body #ar.ar-home .ar-bf-board li:first-child {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.22) 0%, rgba(180, 83, 9, 0.12) 100%) !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+html[data-theme="dark"] body #ar.ar-home .ar-bf-board p {
+  color: #CBD5E1 !important;
+}
+html[data-theme="dark"] body #ar.ar-home .ar-bf > .ar-row .btn.ghost {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.26) !important;
+  color: #E2E8F0 !important;
+}
+@media (max-width: 640px) {
+  html body #ar.ar-home .card.ar-bf {
+    padding: 15px !important;
+    border-radius: 16px !important;
+  }
+  html body #ar.ar-home .ar-bf-pk {
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)) !important;
+    gap: 6px !important;
+  }
+  html body #ar.ar-home .ar-bf-board ol {
+    grid-template-columns: 1fr !important;
+  }
+  html body #ar.ar-home .ar-bf > .ar-row {
+    grid-template-columns: 1fr !important;
+  }
+}
