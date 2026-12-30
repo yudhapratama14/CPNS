@@ -215,7 +215,10 @@
         if (navigator.onLine === false) {
           setPill("Mode Offline Aktif", true);
         } else {
-          setTimeout(startAutoWarm, 2600);
+          setTimeout(function () {
+            if (typeof requestIdleCallback === "function") requestIdleCallback(startAutoWarm, { timeout: 4000 });
+            else startAutoWarm();
+          }, 5500);
         }
       } else {
         setPill("Mode Online", false);

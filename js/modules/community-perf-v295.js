@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v467 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v468 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v463 (Terbaru):</b> Tambah <b>24 soal HOTS 2026 tingkat lanjut</b> (TWK Konsensus 4 Pilar, TIU Perbandingan Senilai/Tak Senilai, Kecukupan Data, &amp; Soal Cerita) lengkap dengan <b>Trik Cepat</b> di setiap pembahasan, serta perbaikan <b>auto-recovery UI saat keluar dari mode split-screen</b>.</li>' +
+            '<li><b>v468 (Terbaru):</b> <b>Perbaikan Cloud Sync Progres Saya</b> (auto-retry 2x, <code>sendBeacon</code>/<code>keepalive</code> saat tutup tab di HP/iPad, auto-sync saat online kembali, dan ikut menyimpan Bookmark, To-Do, Checklist 25 Bab &amp; Screen Time) + <b>Scroll 60fps di HP Android</b> (hapus blur berat pada navigasi bawah &amp; hilangkan unduhan ganda).</li>' +
+            '<li><b>v463-v467:</b> Tambah 24 soal HOTS 2026 + Trik Cepat, pemulihan UI otomatis setelah split-screen, desain ulang kartu Rank 1, dan teks duel ranking baru di 22 paket Tryout.</li>' +
             '<li><b>v462:</b> <b>Akses Offline 100% Aktif Kembali!</b> Seluruh materi 25 bab, coret-coretan, latihan soal, drilling, glosarium, dan 22 paket Tryout CAT kini otomatis tersimpan ke memori offline di latar belakang (bisa dicek progresnya di tombol <i>Siap Offline</i> sidebar).</li>' +
             '<li><b>v461:</b> Perbaikan stabilitas total: hapus pemicu refresh otomatis saat update di latar belakang, hentikan loncatan scroll tiba-tiba ke atas, serta ringankan 11 observer DOM agar tidak lemot atau force-close di HP &amp; tablet.</li>' +
             '<li><b>v459-v460:</b> Percepatan buka halaman (preload <code>app-core.js</code> + cache persisten lintas update), tombol Bagikan di layar survei, dan total <b>80 soal HOTS 2026 baru</b>.</li>' +
