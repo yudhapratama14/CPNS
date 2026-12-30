@@ -1441,8 +1441,8 @@ document.addEventListener('click',function(e){
   if(b){b.click();var gi=m.querySelector('.sgrp[data-sgi="'+n.dataset.sgnext+'"]');var go=function(){try{if(gi)gi.scrollIntoView({block:'start',behavior:'instant'})}catch(x){if(gi)gi.scrollIntoView(true)}};go();requestAnimationFrame(go);setTimeout(go,120);setTimeout(function(){go();b.scrollIntoView({block:'nearest',inline:'center',behavior:'auto'})},400)}
   return}
  if(e.target.closest&&e.target.closest('.sbt button[data-sgi]'))setTimeout(all,0)});
-var l=document.getElementById('lesson');
-if(l){__LB.MO(function(){all()}).observe(l,{childList:true,subtree:false});all()}
+var l=document.getElementById('lesson'),sgT=0;
+if(l){__LB.MO(function(){if(!sgT)sgT=setTimeout(function(){sgT=0;all()},80)}).observe(l,{childList:true,subtree:true});all()}
 })();
 ;
 

@@ -608,7 +608,7 @@
       var ar = document.getElementById("ar");
       if (ar) new MutationObserver(function () { if (!ar._u179T) ar._u179T = setTimeout(function () { ar._u179T = 0; highlightTrapWords(); animateScores(); }, 180); }).observe(ar, { childList: true });
       window.__skdHighlightTraps = highlightTrapWords;
-      window.__skdCmdAdd = function (it) { if (it && it.l && typeof it.fn === "function") CMD_ITEMS.push(it); };
+      window.__skdCmdAdd = function () {};
       window.__skdChangelogOpen = openChangelog;
       window.__skdExportNotes = exportAllNotes;
       window.__skdApplyTheme = applyThemePreset;
