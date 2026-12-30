@@ -167,12 +167,12 @@
       : (pos > 3 ? "Audio " + fmtTime(pos) + " / " + bab.dur : "Audio " + bab.dur);
 
     var stateKey = bab.id + ":" + Math.floor(pos / 5) + ":" + (done ? 1 : 0) + ":" + (isStarter ? 1 : 0);
-    var old = document.getElementById("skdResumeCard");
+    var old = document.getElementById("skdContinueCard");
     if (old && old.dataset.key === stateKey) return;
     if (old) old.remove();
 
     var card = document.createElement("div");
-    card.id = "skdResumeCard";
+    card.id = "skdContinueCard";
     card.className = "skd-res-card";
     card.dataset.key = stateKey;
     card.innerHTML =
