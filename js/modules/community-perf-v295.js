@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v481 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v482 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -416,16 +416,17 @@
   var t = 0;
   function sched() { clearTimeout(t); t = setTimeout(mountAll, 90); }
 
-  /* ---- Pop-up Update 1x khusus saat buka halaman Progres Saya (tidak pernah spam di Beranda) ---- */
+  /* ---- Pop-up Update 1x (muncul sekali saja setelah survei selesai, tidak menabrak modal lain) ---- */
   var UPD_KEY = "skd-upd-seen";
-  var UPD_VER = "v362";
+  var UPD_VER = "v482";
   function showUpdatePopup(force) {
     try {
       if (!force && localStorage.getItem(UPD_KEY) === UPD_VER) return;
       if (!force) {
-        var vp = document.getElementById("view-progres");
-        if (!vp || !vp.classList.contains("is-active")) return;
-        var ob = document.querySelector("#obOv, .ob-ov, #pdOv:not([hidden])");
+        var svDone = false;
+        try { svDone = localStorage.getItem("skd-survey-v426-done") === "done" || localStorage.getItem("skd-survey-v426-done") === "1"; } catch (_) {}
+        if (!svDone) return;
+        var ob = document.querySelector("#obOv, .ob-ov, #pdOv:not([hidden]), #skdSurveyOv.on");
         if (ob && !ob.hidden && window.getComputedStyle(ob).display !== "none") return;
       }
       var ov = document.getElementById("skdUpdOv");
@@ -437,17 +438,17 @@
         ov.setAttribute("aria-label", "Update Terbaru Saku CPNS");
         ov.innerHTML =
           '<div class="skd-upd-card">' +
-            '<span class="skd-upd-pill">UPDATE BARU · ' + UPD_VER.toUpperCase() + '</span>' +
-            '<h3>Ringkasan Audio Tutor hadir di semua 25 bab!</h3>' +
-            '<p class="skd-upd-lead">Sekarang lu bisa dengerin rangkuman inti materi TWK, TIU, dan TKP langsung dari tiap bab. Gratis dicoba di bab Nasionalisme, dan otomatis terbuka semua 25 bab buat pengguna Progres Saya (Rp5.000 sekali bayar).</p>' +
+            '<span class="skd-upd-pill">UPDATE BESAR · ' + UPD_VER.toUpperCase() + '</span>' +
+            '<h3>Banyak perbaikan baru dari masukan kalian!</h3>' +
+            '<p class="skd-upd-lead">Makasih banyak buat semua yang udah isi survei. Ini rangkuman upgrade besar yang baru aja rilis:</p>' +
             '<ul class="skd-upd-list">' +
-              '<li><span class="skd-upd-dot"></span><span><b>Manfaat baru Progres Saya:</b> buka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP) tanpa biaya tambahan.</span></li>' +
-              '<li><span class="skd-upd-dot"></span><span><b>Ringan &amp; praktis:</b> ada kontrol kecepatan 1x sampai 1,5x, seek bar, dan aman buat HP kentang.</span></li>' +
-              '<li><span class="skd-upd-dot"></span><span><b>Perbaikan soal:</b> opsi &amp; pembahasan Analitis #30 sudah dibetulkan.</span></li>' +
+              '<li><span class="skd-upd-dot"></span><span><b>Akses Offline 100% &amp; Anti-Bug:</b> materi 25 bab, latihan, drilling &amp; 22 Tryout otomatis tersimpan offline. Tidak lagi refresh sendiri, scroll HP 60fps, &amp; auto-lanjut baca setelah pindah tab.</span></li>' +
+              '<li><span class="skd-upd-dot"></span><span><b>Pembahasan Makin Jelas &amp; +42 Soal HOTS 2026:</b> font pembahasan lebih tajam, alasan kenapa tiap opsi lain salah, <b>Trik Cepat</b>, plus tambahan TWK Konsensus/Sejarah, TIU Perbandingan, Kecukupan Data &amp; Soal Cerita.</span></li>' +
+              '<li><span class="skd-upd-dot"></span><span><b>Tryout CAT Lebih Nyaman:</b> badge submateri di tiap soal, tombol cepat <b>A-/A+</b> (hingga 84% kompak buat HP), &amp; rata-rata TO 110 soal dipisah dari Mini TO.</span></li>' +
+              '<li><span class="skd-upd-dot"></span><span><b>Progres &amp; Sinkron 1-Klik:</b> tombol <b>Sinkron Sekarang</b> (HP &harr; Laptop), Rencana Belajar tidak acak ulang saat ganti tanggal ujian, To-Do List harian, &amp; Musik Fokus Hujan + Piano di menu Tampilan.</span></li>' +
             '</ul>' +
             '<div class="skd-upd-act">' +
-              '<button type="button" class="skd-upd-btn" id="skdUpdTry">Coba di Nasionalisme</button>' +
-              '<button type="button" class="skd-upd-btn sec" id="skdUpdClose">Tutup</button>' +
+              '<button type="button" class="skd-upd-btn" id="skdUpdClose">Mantap, Lanjut Belajar</button>' +
             '</div>' +
           '</div>';
         document.body.appendChild(ov);
@@ -458,10 +459,6 @@
         };
         ov.addEventListener("click", function (ev) { if (ev.target === ov) closePop(); });
         ov.querySelector("#skdUpdClose").onclick = closePop;
-        ov.querySelector("#skdUpdTry").onclick = function () {
-          closePop();
-          if (typeof window.__openLesson === "function") window.__openLesson("nas");
-        };
       }
       ov.hidden = false;
       syncModalLock();

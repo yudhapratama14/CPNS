@@ -153,37 +153,98 @@
     }, 500);
   }
 
-  /* ---- Musik Fokus Lo-Fi (0 KB Web Audio API Synthesizer, tombol di menu Tampilan) ---- */
-  var bgmCtx = null, bgmOn = false, bgmTmr = 0, bgmStep = 0;
+  /* ---- Musik Fokus: Warm Rhodes Electric Piano Arpeggio + Hujan Lembut (0 KB Web Audio API) ---- */
+  var bgmCtx = null, bgmOn = false, bgmTmr = 0, bgmStep = 0, rainSrc = null, rainGain = null;
+  /* Progresi Lo-Fi Jazz adem: Fmaj9 -> Em7 -> Dm9 -> Cmaj9 (oktaf hangat) */
   var BGM_CHORDS = [
-    [261.63, 329.63, 392.00, 493.88],
-    [220.00, 261.63, 329.63, 392.00],
-    [174.61, 220.00, 261.63, 329.63],
-    [196.00, 246.94, 293.66, 349.23]
+    [174.61, 220.00, 261.63, 329.63, 392.00],
+    [164.81, 196.00, 246.94, 293.66, 392.00],
+    [146.83, 174.61, 220.00, 261.63, 329.63],
+    [130.81, 196.00, 246.94, 293.66, 329.63]
   ];
+  function startRain() {
+    if (!bgmCtx || rainSrc) return;
+    try {
+      var sr = bgmCtx.sampleRate, len = sr * 3;
+      var buf = bgmCtx.createBuffer(1, len, sr);
+      var out = buf.getChannelData(0);
+      var b0 = 0, b1 = 0, b2 = 0;
+      for (var i = 0; i < len; i++) {
+        var w = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        out[i] = (b0 + b1 + b2 + w * 0.015) * 0.55;
+      }
+      var src = bgmCtx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      var lp = bgmCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 720;
+      var g = bgmCtx.createGain();
+      g.gain.setValueAtTime(0.0001, bgmCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.032, bgmCtx.currentTime + 1.4);
+      src.connect(lp);
+      lp.connect(g);
+      g.connect(bgmCtx.destination);
+      src.start();
+      rainSrc = src;
+      rainGain = g;
+    } catch (e) {}
+  }
+  function stopRain() {
+    try {
+      if (rainGain && bgmCtx) {
+        rainGain.gain.exponentialRampToValueAtTime(0.0001, bgmCtx.currentTime + 0.3);
+      }
+      var s = rainSrc;
+      rainSrc = null;
+      rainGain = null;
+      if (s) setTimeout(function () { try { s.stop(); } catch (_) {} }, 350);
+    } catch (e) {}
+  }
+  function playRhodesNote(freq, startAt, dur, vol) {
+    try {
+      var o1 = bgmCtx.createOscillator();
+      var o2 = bgmCtx.createOscillator();
+      var g = bgmCtx.createGain();
+      var lp = bgmCtx.createBiquadFilter();
+      o1.type = "sine";
+      o2.type = "sine";
+      o1.frequency.setValueAtTime(freq, startAt);
+      o2.frequency.setValueAtTime(freq * 2, startAt);
+      var g2 = bgmCtx.createGain();
+      g2.gain.setValueAtTime(0.12, startAt);
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(1100, startAt);
+      lp.frequency.exponentialRampToValueAtTime(420, startAt + dur);
+      g.gain.setValueAtTime(0.0001, startAt);
+      g.gain.linearRampToValueAtTime(vol, startAt + 0.06);
+      g.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
+      o1.connect(lp);
+      o2.connect(g2);
+      g2.connect(lp);
+      lp.connect(g);
+      g.connect(bgmCtx.destination);
+      o1.start(startAt);
+      o2.start(startAt);
+      o1.stop(startAt + dur + 0.05);
+      o2.stop(startAt + dur + 0.05);
+    } catch (e) {}
+  }
   function playBgmChord() {
     if (!bgmOn || !bgmCtx || document.hidden) return;
     try {
-      var now = bgmCtx.currentTime;
+      var now = bgmCtx.currentTime + 0.05;
       var notes = BGM_CHORDS[bgmStep % BGM_CHORDS.length];
       bgmStep++;
-      var filt = bgmCtx.createBiquadFilter();
-      filt.type = "lowpass";
-      filt.frequency.setValueAtTime(680, now);
-      var master = bgmCtx.createGain();
-      master.gain.setValueAtTime(0.0001, now);
-      master.gain.exponentialRampToValueAtTime(0.045, now + 0.6);
-      master.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
-      filt.connect(master);
-      master.connect(bgmCtx.destination);
-      notes.forEach(function (freq) {
-        var osc = bgmCtx.createOscillator();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-        osc.connect(filt);
-        osc.start(now);
-        osc.stop(now + 3.5);
+      notes.forEach(function (freq, idx) {
+        playRhodesNote(freq, now + idx * 0.16, 3.8, idx === 0 ? 0.042 : 0.026);
       });
+      /* Sentuhan melodi atas lembut di ketukan ke-3 */
+      var topNote = notes[notes.length - 1] * (bgmStep % 2 === 0 ? 1.5 : 1.0);
+      playRhodesNote(topNote, now + 2.1, 2.2, 0.018);
     } catch (e) {}
   }
   function setBgm(on) {
@@ -194,19 +255,26 @@
       if (!AC) { bgmOn = false; return false; }
       if (!bgmCtx) bgmCtx = new AC();
       if (bgmCtx.state === "suspended") bgmCtx.resume().catch(function () {});
+      startRain();
       playBgmChord();
-      bgmTmr = setInterval(playBgmChord, 3400);
+      bgmTmr = setInterval(playBgmChord, 4200);
+    } else {
+      stopRain();
     }
     var btn = document.getElementById("skdBgmBtn");
-    if (btn) btn.textContent = bgmOn ? "🎵 Musik Fokus (Lo-Fi): ON" : "🎵 Musik Fokus (Lo-Fi): OFF";
+    if (btn) btn.textContent = bgmOn ? "🌧️ Musik Fokus (Hujan & Piano): ON" : "🌧️ Musik Fokus (Hujan & Piano): OFF";
     return bgmOn;
   }
   window.__skdToggleBgm = function () {
     var st = setBgm(!bgmOn);
     if (typeof window.__skdToast === "function") {
-      window.__skdToast(st ? "Musik fokus Lo-Fi dinyalakan (otomatis jeda saat audio materi diputar)" : "Musik fokus dimatikan", 2400);
+      window.__skdToast(st ? "Musik fokus Hujan & Piano dinyalakan (jeda otomatis saat audio materi diputar)" : "Musik fokus dimatikan", 2600);
     }
   };
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && bgmOn) stopRain();
+    else if (!document.hidden && bgmOn) startRain();
+  });
   document.addEventListener("play", function (ev) {
     if (bgmOn && ev.target && ev.target.tagName === "AUDIO") setBgm(false);
   }, true);
@@ -218,7 +286,7 @@
     btn.id = "skdBgmBtn";
     btn.className = "skd-cache-rst";
     btn.style.marginTop = "8px";
-    btn.textContent = bgmOn ? "🎵 Musik Fokus (Lo-Fi): ON" : "🎵 Musik Fokus (Lo-Fi): OFF";
+    btn.textContent = bgmOn ? "🌧️ Musik Fokus (Hujan & Piano): ON" : "🌧️ Musik Fokus (Hujan & Piano): OFF";
     btn.onclick = window.__skdToggleBgm;
     box.appendChild(btn);
   }
