@@ -321,6 +321,11 @@
                   '<button type="button" class="skd-sv-sh-cp" id="skdSvCopy">Salin Link</button>' +
                 '</div>' +
               '</div>' +
+              '<div class="skd-sv-kopi" id="skdSvKopi" hidden>' +
+                '<div class="skd-sv-kopi-hd">☕ Boleh traktir kopi? <small>(Opsional banget kok)</small></div>' +
+                '<p class="skd-sv-kopi-tx">Saku CPNS tetap 100% gratis buat semua pejuang. Kalau kebetulan ada rezeki lebih &amp; merasa terbantu, boleh banget support nominal bebas. Kalau belum, santai aja langsung lanjut belajar!</p>' +
+                '<button type="button" class="skd-sv-kopi-btn" id="skdSvKopiBtn">Traktir Kopi ☕</button>' +
+              '</div>' +
               '<button type="button" class="skd-sv-done-btn" id="skdSvDoneBtn" disabled style="opacity:.52;cursor:not-allowed">Bagikan dulu ke 1 teman untuk lanjut</button>' +
               '<button type="button" id="skdSvSkipShare" hidden style="margin-top:8px;background:none;border:0;color:var(--mut,#64748B);font-size:12px;text-decoration:underline;cursor:pointer">Sudah pernah bagikan sebelumnya, lanjut</button>' +
             "</div>";
@@ -330,11 +335,14 @@
           var cpBtn = body.querySelector("#skdSvCopy");
           var dnBtn = body.querySelector("#skdSvDoneBtn");
           var skBtn = body.querySelector("#skdSvSkipShare");
+          var kpBox = body.querySelector("#skdSvKopi");
+          var kpBtn = body.querySelector("#skdSvKopiBtn");
           var shared = false;
           var unlockDone = function (fromShare) {
             if (shared) return;
             shared = true;
             curPreview = true;
+            if (kpBox) kpBox.hidden = false;
             if (dnBtn) {
               dnBtn.disabled = false;
               dnBtn.style.opacity = "1";
@@ -346,6 +354,16 @@
               window.__skdToast("Makasih banyak udah bantu sebarin! Semangat lolos CPNS 2026!", 3200);
             }
           };
+          if (kpBtn) {
+            kpBtn.onclick = function () {
+              closePreview();
+              setTimeout(function () {
+                var navKopi = document.querySelector('#nav [data-kopi], .nav-kopi, #kopiHome .kopi-btn, a[href="#traktir"]');
+                if (navKopi) navKopi.click();
+                else location.hash = "#traktir";
+              }, 220);
+            };
+          }
           if (shBtn) {
             shBtn.onclick = function () {
               if (navigator.share) {
