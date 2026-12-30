@@ -630,6 +630,45 @@
         ],
         a: 0,
         e: "Kunci A. Badan Konstituante hasil Pemilu 1955 gagal mencapai kuorum 2/3 suara untuk menetapkan UUD baru sehingga situasi politik genting. Presiden Soekarno mengeluarkan Dekrit 5 Juli 1959 berisi 3 poin: (1) Pembubaran Konstituante, (2) Berlakunya kembali UUD 1945 & tidak berlakunya UUDS 1950, (3) Pembentukan MPRS dan DPAS. Trik Cepat: Dekrit 5 Juli 1959 = Bubarkan Konstituante + Kembali ke UUD 1945 + Bentuk MPRS & DPAS."
+      },
+      {
+        id: "nas",
+        q: "Di tengah serbuan produk impor murah di lokapasar digital, banyak perajin tekstil lokal kehilangan pembeli. Wujud nasionalisme ekonomi yang paling rasional dan konstruktif bagi generasi muda adalah...",
+        o: [
+          "Memboikot seluruh aplikasi perdagangan internasional agar pasar domestik tertutup total",
+          "Membeli produk lokal berkualitas sekaligus membantu promosi digital agar UMKM naik kelas",
+          "Menunggu kebijakan subsidi penuh dari pemerintah pusat sebelum membeli produk dalam negeri",
+          "Mengutamakan produk impor karena harganya lebih murah tanpa peduli dampak bagi perajin",
+          "Menuntut pelarangan teknologi digital di daerah agar perdagangan kembali ke pasar tradisional"
+        ],
+        a: 1,
+        e: "Kunci B. Nasionalisme modern bersifat terbuka, adaptif, dan solutif: mendukung produk dalam negeri sambil mendorong daya saing UMKM lewat inovasi digital. Opsi A dan E terlalu ekstrem (chauvinis/anti-kemajuan), opsi C pasif, dan opsi D abai terhadap kemandirian ekonomi bangsa. Trik Cepat: Nasionalisme HOTS = pilih aksi nyata yang memajukan daya saing bangsa, bukan isolasi ekstrem."
+      },
+      {
+        id: "int",
+        q: "Seorang Pejabat Pembuat Komitmen (PPK) mengetahui bahwa perusahaan milik adik kandungnya ikut mendaftar sebagai peserta tender pengadaan alat kesehatan di dinasnya. Tindakan berintegritas yang paling tepat sesuai pencegahan benturan kepentingan adalah...",
+        o: [
+          "Tetap memimpin proses tender sambil berjanji menilai seluruh peserta secara objektif",
+          "Melaporkan adanya benturan kepentingan secara tertulis dan mengundurkan diri dari panitia tender tersebut",
+          "Meminta adiknya mengganti nama direktur perusahaan agar tidak terdeteksi oleh panitia lelang",
+          "Membatalkan seluruh proyek pengadaan alat kesehatan meskipun sangat dibutuhkan masyarakat",
+          "Memberikan skor tinggi kepada perusahaan lain agar tidak dituduh memihak keluarga sendiri"
+        ],
+        a: 1,
+        e: "Kunci B. Prinsip penanganan konflik kepentingan (UU Administrasi Pemerintahan & kode etik ASN) mewajibkan pejabat mendeklarasikan hubungan afiliasi dan menarik diri (recusal) dari pengambilan keputusan terkait. Opsi A rawan bias, C rekayasa curang, D merugikan publik, dan E tetap tidak objektif. Trik Cepat: Ada keluarga di tender/seleksi = wajib lapor tertulis + tarik diri dari tim penilai."
+      },
+      {
+        id: "uud",
+        q: "Sebuah Peraturan Daerah (Perda) tentang retribusi dinilai bertentangan dengan Undang-Undang di atasnya oleh sekelompok pelaku usaha. Berdasarkan UUD 1945 hasil amandemen, lembaga yang berwenang menguji Perda tersebut terhadap Undang-Undang adalah...",
+        o: [
+          "Mahkamah Konstitusi sesuai ketentuan Pasal 24C ayat (1) UUD 1945",
+          "Mahkamah Agung sesuai ketentuan Pasal 24A ayat (1) UUD 1945",
+          "Dewan Perwakilan Rakyat bersama Presiden melalui rapat paripurna",
+          "Komisi Yudisial sebagai lembaga pengawas perilaku hakim nasional",
+          "Majelis Permusyawaratan Rakyat melalui sidang istimewa tahunan"
+        ],
+        a: 1,
+        e: "Kunci B. Pasal 24A ayat (1) UUD 1945 menegaskan Mahkamah Agung (MA) berwenang menguji peraturan perundang-undangan di bawah UU (seperti PP, Perpres, Perda) terhadap UU. Sementara Mahkamah Konstitusi (Pasal 24C) menguji UU terhadap UUD 1945. Opsi C, D, dan E tidak memiliki kewenangan judicial review. Trik Cepat: UU vs UUD = MK (Pasal 24C); di bawah UU vs UU = MA (Pasal 24A)."
       }
     ];
 
@@ -1037,6 +1076,40 @@
         o: ["64", "70", "74", "84", "109"],
         a: 2,
         e: "Kunci C. Pakai identitas kuadrat: (a + b)^2 = a^2 + 2ab + b^2. Pindahkan 2ab ke kiri sehingga a^2 + b^2 = (a + b)^2 - 2ab. Masukkan angkanya: 12^2 - 2(35) = 144 - 70 = 74. Trik Cepat: Hafalkan rumus sakti a^2 + b^2 = (a + b)^2 - 2ab, tidak perlu repot cari nilai a dan b satu per satu!"
+      },
+      {
+        id: "cerita",
+        q: "Sebuah instansi akan membentuk tim verifikasi beranggotakan 3 orang yang dipilih dari 5 pegawai laki-laki dan 3 pegawai perempuan. Banyaknya cara menyusun tim jika minimal harus terdapat 2 pegawai perempuan adalah...",
+        o: ["12 cara", "15 cara", "16 cara", "18 cara", "24 cara"],
+        a: 2,
+        e: "Kunci C. Syarat minimal 2 perempuan dari 3 anggota berarti ada 2 kemungkinan: (1) 2 perempuan + 1 laki-laki = C(3,2) x C(5,1) = 3 x 5 = 15 cara; (2) 3 perempuan + 0 laki-laki = C(3,3) x C(5,0) = 1 x 1 = 1 cara. Total = 15 + 1 = 16 cara. Opsi B (15) jebakan lupa menghitung kasus 3 perempuan semua. Trik Cepat: Kata 'minimal 2 dari 3' = hitung kasus 'tepat 2' lalu tambah kasus 'tepat 3'."
+      },
+      {
+        id: "cerita",
+        q: "Rata-rata skor Tryout SKD dari 18 peserta kelas A adalah 410, sedangkan rata-rata skor dari 12 peserta kelas B adalah 435. Berapakah rata-rata skor gabungan seluruh peserta kedua kelas tersebut?",
+        o: ["418", "420", "422,5", "425", "428"],
+        a: 1,
+        e: "Kunci B. Gunakan perbandingan jumlah peserta A : B = 18 : 12 = 3 : 2 (total 5 bagian). Selisih rata-rata = 435 - 410 = 25. Rata-rata gabungan = 410 + (2/5) x 25 = 410 + 10 = 420. Opsi C (422,5) jebakan merata-rata langsung tanpa bobot jumlah peserta. Trik Cepat: Sederhanakan jumlah peserta jadi rasio (3:2), lalu geser dari nilai kecil sebesar (porsi besar / total rasio) x selisih."
+      },
+      {
+        id: "silo",
+        q: "Jika seorang pelamar memenuhi nilai ambang batas TWK, TIU, dan TKP sekaligus, maka ia masuk daftar pemeringkatan SKB. Diketahui Raka tidak masuk daftar pemeringkatan SKB. Kesimpulan yang paling tepat adalah...",
+        o: [
+          "Raka tidak memenuhi nilai ambang batas TWK, TIU, dan TKP secara bersamaan",
+          "Raka tidak memenuhi nilai ambang batas pada minimal salah satu subtes TWK, TIU, atau TKP",
+          "Raka pasti gagal pada subtes TIU karena bobot soalnya paling sulit",
+          "Raka memenuhi ambang batas TWK dan TIU tetapi pasti gagal pada subtes TKP",
+          "Tidak dapat ditarik kesimpulan karena nilai masing-masing subtes Raka tidak diketahui"
+        ],
+        a: 1,
+        e: "Kunci B. Misalkan P = (TWK dan TIU dan TKP lolos) dan Q = masuk pemeringkatan SKB. Premis: P -> Q dan ~Q. Dengan Modus Tollens didapat ~P. Menurut Hukum De Morgan, ingkaran dari (A dan B dan C) adalah (~A atau ~B atau ~C), artinya minimal salah satu subtes tidak memenuhi ambang batas. Opsi A salah karena tidak harus gagal di ketiganya sekaligus. Trik Cepat: Ingkaran syarat 'A dan B dan C' selalu berarti 'gagal di minimal satu di antaranya'."
+      },
+      {
+        id: "analitis",
+        q: "Enam agenda rapat (A, B, C, D, E, F) dijadwalkan dari Senin sampai Sabtu, masing-masing 1 agenda per hari. Agenda C tepat sehari setelah A. Agenda D dijadwalkan pada hari Kamis. Agenda B bukan di hari Senin atau Sabtu, dan harus sebelum D. Agenda E dilaksanakan setelah F. Jika agenda A jatuh pada hari Senin, maka agenda pada hari Jumat dan Sabtu berturut-turut adalah...",
+        o: ["B dan E", "F dan E", "E dan F", "C dan E", "F dan B"],
+        a: 1,
+        e: "Kunci B. Isi slot Senin-Sabtu langkah demi langkah: Senin = A (diketahui); Selasa = C (tepat setelah A); Kamis = D (diketahui). Sisa slot sebelum D tinggal Rabu, maka Rabu = B (memenuhi syarat bukan Senin/Sabtu dan sebelum D). Sisa slot Jumat dan Sabtu untuk E dan F. Karena E setelah F, maka Jumat = F dan Sabtu = E. Trik Cepat: Kunci dulu hari pasti (Senin=A, Kamis=D), lalu ikat pasangan wajib (A-C) sebelum mengisi sisanya."
       }
     ];
 
@@ -1460,6 +1533,48 @@
         a: 0,
         s: [5, 3, 1, 2, 4],
         e: "Skor 5 (A): Anti radikalisme menuntut sikap tegas menolak paham anti-NKRI lewat counter-narasi santun dan pelaporan melalui jalur resmi, bukan main hakim sendiri atau diam membiarkan. Trik Cepat TKP Anti Radikalisme: Tegas tolak + edukasi santun + lapor jalur resmi."
+      },
+      {
+        id: "pel",
+        q: "Menjelang jam istirahat siang, antrean loket perizinan masih cukup panjang. Seorang warga lansia tiba di loket Anda dengan berkas kurang satu lembar fotokopi KTP dan tampak kebingungan mencari tempat fotokopi. Sikap paling tepat Anda adalah...",
+        o: [
+          "Meminta beliau kembali lagi besok pagi setelah seluruh berkas persyaratan lengkap dibawa dari rumah",
+          "Membantu memfotokopi KTP di mesin kantor jika tersedia atau mengarahkan dengan sabar lalu memprioritaskan saat kembali",
+          "Menjelaskan secara singkat bahwa berkas kurang lalu segera memanggil nomor antrean berikutnya agar tidak macet",
+          "Meminta satpam di pintu depan untuk mengurus kekurangan berkas warga lansia tersebut sampai selesai",
+          "Menerima berkas apa adanya tanpa fotokopi KTP agar warga tersebut tidak perlu repot melengkapi syarat"
+        ],
+        a: 1,
+        s: [2, 5, 3, 4, 1],
+        e: "Skor 5 (B): Pelayanan publik yang inklusif mengutamakan empati bagi kelompok rentan (lansia) tanpa melanggar prosedur kelengkapan berkas. Skor 4 (D) membantu tapi melimpahkan tugas, Skor 3 (C) sesuai aturan tapi minim empati, Skor 2 (A) menolak kaku, Skor 1 (E) melanggar SOP. Trik Cepat TKP Pelayanan Publik: Solutif + ramah pada lansia/disabilitas + tetap taat SOP."
+      },
+      {
+        id: "prof",
+        q: "Dua jam sebelum tenggat pengiriman laporan anggaran bulanan ke kantor pusat, Anda baru menyadari ada salah ketik satu angka nol pada dokumen yang sudah ditandatangani atasan. Langkah paling profesional yang Anda ambil adalah...",
+        o: [
+          "Tetap mengirim laporan tersebut tepat waktu lalu meralatnya pada laporan bulan depan agar tidak ditegur",
+          "Segera melapor ke atasan dengan membawa draf revisi yang benar untuk ditandatangani ulang sebelum dikirim",
+          "Mengubah angka pada berkas PDF secara diam-diam tanpa melapor karena tanda tangan atasan sudah terpasang",
+          "Menunda pengiriman laporan sampai besok pagi sambil menunggu atasan menanyakan perkembangan berkasnya",
+          "Menyampaikan kesalahan tersebut kepada rekan satu tim agar ikut membantu memikirkan alasan kepada atasan"
+        ],
+        a: 1,
+        s: [2, 5, 1, 3, 4],
+        e: "Skor 5 (B): Profesionalisme dan akuntabilitas menuntut keberanian mengakui kesalahan dengan cepat sekaligus membawa solusi siap eksekusi (draf revisi) sebelum data keliru terkirim. Opsi C melanggar etika/pemalsuan dokumen, opsi A membiarkan data salah. Trik Cepat TKP Profesionalisme: Jujur lapor cepat + bawa draf solusi, jangan tutupi atau edit sepihak."
+      },
+      {
+        id: "anti",
+        q: "Saat makan siang di ruang istirahat kantor, seorang pegawai baru melontarkan candaan yang merendahkan suku dan adat daerah rekan kerja lain hingga suasana menjadi canggung dan tegang. Sikap Anda yang paling tepat adalah...",
+        o: [
+          "Ikut tertawa pelan agar pegawai baru tersebut tidak merasa dikucilkan pada minggu pertama kerjanya",
+          "Mengalihkan topik pembicaraan secara halus di forum lalu mengingatkan pegawai baru itu secara personal dan santun",
+          "Memarahi pegawai baru tersebut di depan semua orang agar jera dan tidak mengulangi ucapan serupa",
+          "Diam saja sambil langsung meninggalkan ruang istirahat karena enggan ikut campur urusan pribadi rekan",
+          "Menceritakan sikap pegawai baru tersebut di grup obrolan pegawai lain agar semua orang berhati-hati"
+        ],
+        a: 1,
+        s: [1, 5, 4, 3, 2],
+        e: "Skor 5 (B): Mencegah intoleransi di lingkungan kerja membutuhkan ketegasan menjaga kebinekaan secara elegan: meredakan ketegangan di tempat umum lalu menegur/mengedukasi secara personal tanpa mempermalukan. Opsi C memperkeruh suasana, D pasif, E bergosip, A menormalisasi diskriminasi. Trik Cepat TKP Anti Radikalisme & Sosial Budaya: Redam suasana + edukasi personal yang tegas namun santun."
       }
     ];
 

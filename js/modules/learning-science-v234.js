@@ -34,27 +34,33 @@
       var blocks = parts.slice(1);
       if (blocks.length < 2) return;
 
-      // 1a. Dedup judul <h4> yang persis sama dalam 1 bab
-      var seenCount = {};
-      var titles = blocks.map(function (b) {
+      // 1a. True Dedup & Merge judul <h4> yang sama dalam 1 bab (hapus pengulangan materi)
+      var seenIdx = {};
+      var merged = [];
+      blocks.forEach(function (b) {
         var i = b.indexOf("</h4>");
-        return i >= 0 ? b.slice(0, i).trim() : "";
-      });
-      var totals = {};
-      titles.forEach(function (t) {
-        var k = t.replace(/<[^>]+>/g, "").trim().toLowerCase();
-        if (k) totals[k] = (totals[k] || 0) + 1;
-      });
-      blocks = blocks.map(function (b, idx) {
-        var t = titles[idx];
-        var k = t.replace(/<[^>]+>/g, "").trim().toLowerCase();
-        if (k && totals[k] > 1) {
-          seenCount[k] = (seenCount[k] || 0) + 1;
-          var i = b.indexOf("</h4>");
-          return t + " (" + seenCount[k] + ")" + b.slice(i);
+        if (i < 0) { merged.push(b); return; }
+        var titleHtml = b.slice(0, i).trim();
+        var bodyHtml = b.slice(i + 5).trim();
+        var norm = titleHtml.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+        if (/strategi\s+(cepat:\s*)?5\s+langkah.*twk/.test(norm)) {
+          norm = "__strat5_twk__";
         }
-        return b;
+        if (norm && Object.prototype.hasOwnProperty.call(seenIdx, norm)) {
+          var prevIdx = seenIdx[norm];
+          var prevBlock = merged[prevIdx];
+          var prevTxt = prevBlock.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+          var bodyTxt = bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+          if (!bodyTxt || bodyTxt.length < 25) return;
+          var probe = bodyTxt.slice(0, Math.min(80, bodyTxt.length));
+          if (prevTxt.indexOf(probe) !== -1) return;
+          merged[prevIdx] = prevBlock + '<hr class="skd-m-sep">' + bodyHtml;
+        } else {
+          if (norm) seenIdx[norm] = merged.length;
+          merged.push(b);
+        }
       });
+      blocks = merged;
 
       // 1b. Advance Organizer: naikkan blok "5 Strategi Wajib" / "Model Baru SKD 2026" / "Cheat-Sheet"
       //     ke posisi tepat setelah blok pembuka (index 1), jika sebelumnya tertaruh di bawah.
@@ -85,6 +91,8 @@
     s.id = "skdLsStyle";
     s.textContent =
       ".skd-ls-wrap{margin:10px 0 14px;display:flex;flex-direction:column;gap:10px}" +
+      ".skd-m-sep{border:0;border-top:1px dashed rgba(15,41,74,.14);margin:14px 0}" +
+      "html[data-theme='dark'] .skd-m-sep{border-top-color:rgba(255,255,255,.14)}" +
       ".skd-ls-stages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-radius:14px;background:rgba(16,44,82,.04);border:1px solid rgba(16,44,82,.1)}" +
       "html[data-theme='dark'] .skd-ls-stages{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}" +
       "html[data-theme='sepia'] .skd-ls-stages{background:rgba(92,70,40,.06);border-color:rgba(92,70,40,.14)}" +
