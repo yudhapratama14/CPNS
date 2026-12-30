@@ -262,7 +262,12 @@
       stopRain();
     }
     var btn = document.getElementById("skdBgmBtn");
-    if (btn) btn.textContent = bgmOn ? "🌧️ Musik Fokus (Hujan & Piano): ON" : "🌧️ Musik Fokus (Hujan & Piano): OFF";
+    if (btn) {
+      btn.classList.toggle("is-on", bgmOn);
+      btn.setAttribute("aria-pressed", bgmOn ? "true" : "false");
+      var sp = btn.querySelector("span");
+      if (sp) sp.textContent = bgmOn ? "Musik ON" : "Musik";
+    }
     return bgmOn;
   }
   window.__skdToggleBgm = function () {
@@ -279,16 +284,21 @@
     if (bgmOn && ev.target && ev.target.tagName === "AUDIO") setBgm(false);
   }, true);
   function mountBgmBtn() {
-    var box = document.querySelector("#skdSetOv .skd-set-box, #skdSetOv > div");
-    if (!box || box.querySelector("#skdBgmBtn")) return;
+    var ls = document.getElementById("lesson");
+    if (!ls || ls.hidden) return;
+    var tb = ls.querySelector(".skd-ltool .ltool-grp") || ls.querySelector(".skd-ltool");
+    if (!tb || tb.querySelector("#skdBgmBtn")) return;
     var btn = document.createElement("button");
     btn.type = "button";
     btn.id = "skdBgmBtn";
-    btn.className = "skd-cache-rst";
-    btn.style.marginTop = "8px";
-    btn.textContent = bgmOn ? "🌧️ Musik Fokus (Hujan & Piano): ON" : "🌧️ Musik Fokus (Hujan & Piano): OFF";
+    btn.className = bgmOn ? "is-on" : "";
+    btn.setAttribute("aria-pressed", bgmOn ? "true" : "false");
+    btn.setAttribute("title", "Musik Fokus (Hujan Lembut & Piano)");
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>' +
+      "<span>" + (bgmOn ? "Musik ON" : "Musik") + "</span>";
     btn.onclick = window.__skdToggleBgm;
-    box.appendChild(btn);
+    tb.appendChild(btn);
   }
 
   /* ---- #10: Banner Status Offline PWA + Indikator "Siap Offline" ---- */

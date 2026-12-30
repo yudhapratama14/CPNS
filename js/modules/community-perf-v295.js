@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v482 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v483 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -418,7 +418,7 @@
 
   /* ---- Pop-up Update 1x (muncul sekali saja setelah survei selesai, tidak menabrak modal lain) ---- */
   var UPD_KEY = "skd-upd-seen";
-  var UPD_VER = "v482";
+  var UPD_VER = "v483";
   function showUpdatePopup(force) {
     try {
       if (!force && localStorage.getItem(UPD_KEY) === UPD_VER) return;
@@ -445,7 +445,7 @@
               '<li><span class="skd-upd-dot"></span><span><b>Akses Offline 100% &amp; Anti-Bug:</b> materi 25 bab, latihan, drilling &amp; 22 Tryout otomatis tersimpan offline. Tidak lagi refresh sendiri, scroll HP 60fps, &amp; auto-lanjut baca setelah pindah tab.</span></li>' +
               '<li><span class="skd-upd-dot"></span><span><b>Pembahasan Makin Jelas &amp; +42 Soal HOTS 2026:</b> font pembahasan lebih tajam, alasan kenapa tiap opsi lain salah, <b>Trik Cepat</b>, plus tambahan TWK Konsensus/Sejarah, TIU Perbandingan, Kecukupan Data &amp; Soal Cerita.</span></li>' +
               '<li><span class="skd-upd-dot"></span><span><b>Tryout CAT Lebih Nyaman:</b> badge submateri di tiap soal, tombol cepat <b>A-/A+</b> (hingga 84% kompak buat HP), &amp; rata-rata TO 110 soal dipisah dari Mini TO.</span></li>' +
-              '<li><span class="skd-upd-dot"></span><span><b>Progres &amp; Sinkron 1-Klik:</b> tombol <b>Sinkron Sekarang</b> (HP &harr; Laptop), Rencana Belajar tidak acak ulang saat ganti tanggal ujian, To-Do List harian, &amp; Musik Fokus Hujan + Piano di menu Tampilan.</span></li>' +
+              '<li><span class="skd-upd-dot"></span><span><b>Progres &amp; Sinkron 1-Klik:</b> tombol <b>Sinkron Sekarang</b> (HP &harr; Laptop), Rencana Belajar tidak acak ulang saat ganti tanggal ujian, To-Do List harian, &amp; <b>Musik Fokus (Hujan &amp; Piano)</b> langsung di toolbar tiap bab materi.</span></li>' +
             '</ul>' +
             '<div class="skd-upd-act">' +
               '<button type="button" class="skd-upd-btn" id="skdUpdClose">Mantap, Lanjut Belajar</button>' +
