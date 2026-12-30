@@ -308,32 +308,84 @@
 
 <script src="js/modules/figural-and-fixes.js"></script><script src="js/data/deret2.js"></script>
 <script>
-/* Lazy-load bundle Arena Tryout (1.9 MB) agar Beranda & Belajar terbuka jauh lebih cepat */
+/* Lazy-load bundle Arena Tryout: unduh PARALEL + eksekusi berurutan + auto-retry + status loading */
 (function(){
-  var loaded=false, loading=false, cbs=[];
-  var FILES=["js/data/arena-soal.js","js/data/paket-19-20.js?v=403","js/data/paket-21.js?v=3","js/data/paket-22.js?v=2","js/core/arena.js?v=403"];
+  var loaded=false, loading=false, cbs=[], doneMap={};
+  var DATA_FILES=["js/data/arena-soal.js","js/data/paket-19-20.js?v=403","js/data/paket-21.js?v=3","js/data/paket-22.js?v=2"];
+  var ENGINE="js/core/arena.js?v=403";
+  var ALL_FILES=DATA_FILES.concat([ENGINE]);
+  function showState(mode, msg){
+    var root=document.querySelector("#view-tryout .view-inner");
+    if(!root)return;
+    if(root.querySelector("#ar, .ar-top, .ar-pk, .ar-grid, .ar-hero"))return;
+    if(mode==="loading"){
+      if(root.querySelector("#skdToLoad"))return;
+      root.innerHTML='<div id="skdToLoad" style="max-width:460px;margin:32px auto;padding:22px 20px;border-radius:16px;border:1px solid var(--line,#E2E8F0);background:var(--card,#FFFFFF);text-align:center"><div style="width:28px;height:28px;margin:0 auto 12px;border:3px solid rgba(37,99,235,.2);border-top-color:#2563EB;border-radius:50%;animation:skdSpin .7s linear infinite"></div><b style="display:block;font-size:15px;margin-bottom:4px">Menyiapkan Tryout CAT 110 Soal...</b><small style="color:var(--mut,#64748B)">'+(msg||"Memuat 22 paket soal & timer CAT BKN (hanya 1x di awal).")+'</small></div>';
+    }else if(mode==="error"){
+      root.innerHTML='<div id="skdToErr" style="max-width:460px;margin:32px auto;padding:22px 20px;border-radius:16px;border:1px solid var(--line,#E2E8F0);background:var(--card,#FFFFFF);text-align:center"><b style="display:block;font-size:15px;margin-bottom:6px">Paket Tryout belum termuat sempurna</b><p style="margin:0 0 14px;font-size:13.5px;color:var(--mut,#64748B)">Koneksi sempat terputus saat mengunduh bank soal. Klik tombol di bawah tanpa perlu refresh seluruh halaman.</p><button type="button" id="skdToRetry" class="btn" style="padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer">Muat Ulang Tryout</button></div>';
+      var rb=root.querySelector("#skdToRetry");
+      if(rb)rb.onclick=function(){window.__skdLoadArena();};
+    }
+  }
+  function loadBatch(list, attempt, onDone){
+    var pending=list.length, failed=[];
+    if(!pending){onDone();return;}
+    list.forEach(function(src){
+      var s=document.createElement("script");
+      s.src=attempt>0?(src+(src.indexOf("?")>-1?"&":"?")+"r="+attempt):src;
+      s.async=false;
+      var settled=false;
+      var timer=setTimeout(function(){
+        if(settled)return; settled=true;
+        failed.push(src);
+        try{s.remove();}catch(_){}
+        check();
+      },18000);
+      s.onload=function(){
+        if(settled)return; settled=true; clearTimeout(timer);
+        doneMap[src]=true;
+        check();
+      };
+      s.onerror=function(){
+        if(settled)return; settled=true; clearTimeout(timer);
+        failed.push(src);
+        try{s.remove();}catch(_){}
+        check();
+      };
+      document.body.appendChild(s);
+    });
+    function check(){
+      if(--pending>0)return;
+      if(failed.length){
+        if(attempt<2){
+          showState("loading","Mencoba ulang mengunduh ("+(attempt+1)+"/2)...");
+          setTimeout(function(){loadBatch(failed,attempt+1,onDone);},900*(attempt+1));
+        }else{
+          loading=false; loaded=false;
+          showState("error");
+        }
+        return;
+      }
+      onDone();
+    }
+  }
+  function finish(){
+    loaded=true; loading=false;
+    window.dispatchEvent(new Event("skd-arena-ready"));
+    var q=cbs.slice(); cbs=[];
+    q.forEach(function(fn){try{fn();}catch(e){}});
+  }
   window.__skdLoadArena=function(cb){
     if(loaded){cb&&cb();return;}
     if(cb)cbs.push(cb);
+    showState("loading");
     if(loading)return;
     loading=true;
-    var i=0;
-    function next(){
-      if(i>=FILES.length){
-        loaded=true; loading=false;
-        window.dispatchEvent(new Event("skd-arena-ready"));
-        var q=cbs.slice(); cbs=[];
-        q.forEach(function(fn){try{fn();}catch(e){}});
-        return;
-      }
-      var s=document.createElement("script");
-      s.src=FILES[i++];
-      s.async=false;
-      s.onload=next;
-      s.onerror=next;
-      document.body.appendChild(s);
-    }
-    next();
+    var remData=DATA_FILES.filter(function(f){return !doneMap[f];});
+    loadBatch(remData,0,function(){
+      if(doneMap[ENGINE]){finish();return;}
+      loadBatch([ENGINE],0,finish);
+    });
   };
   document.addEventListener("pointerdown",function(e){
     if(e.target&&e.target.closest('[data-view="tryout"]'))window.__skdLoadArena();
@@ -344,7 +396,23 @@
   if(/[?&]battle=\d+/.test(location.search)||location.hash==="#tryout"){
     window.__skdLoadArena();
   }
-  /* Arena Tryout (~2.5MB) dimuat on-demand saat user klik menu Arena Tryout agar RAM HP kentang tetap ringan & anti force-close */
+  /* Idle prefetch ringan di WiFi/Laptop: hangatkan cache HTTP/SW tanpa membebani RAM */
+  window.addEventListener("load",function(){
+    var c=navigator.connection;
+    if(c&&(c.saveData||/^(slow-2g|2g)$/.test(c.effectiveType||"")))return;
+    var run=function(){
+      if(loaded||loading)return;
+      ALL_FILES.forEach(function(u){
+        var l=document.createElement("link");
+        l.rel="prefetch"; l.as="script"; l.href=u;
+        document.head.appendChild(l);
+      });
+    };
+    setTimeout(function(){
+      if(typeof requestIdleCallback==="function")requestIdleCallback(run,{timeout:4000});
+      else run();
+    },3200);
+  });
 })();
 </script>
 
@@ -401,7 +469,7 @@
 <script defer src="js/modules/progres-and-extras.js?v=358"></script>
 <script defer src="js/modules/arena-plus.js?v=370"></script>
 <script defer src="js/modules/scratchpad-battle-sm2.js?v=366"></script>
-<script defer src="js/modules/kisah-cinema.js?v=4"></script><script defer src="js/modules/ux-pro-v116.js?v=328"></script><script defer src="js/modules/ux-pro-v117.js?v=437"></script><script defer src="js/modules/perf-hub-v122.js?v=300"></script><script defer src="js/modules/sidebar-shortcuts-v124.js?v=3"></script><script defer src="js/modules/onboarding-v128.js?v=3"></script><script defer src="js/modules/ux-pro-v118.js?v=366"></script><script defer src="js/modules/battle-realtime-v118.js?v=4"></script><script defer src="js/modules/user-feedback-v167.js?v=4"></script><script defer src="js/modules/ux-polish-v178.js?v=3"></script><script defer src="js/modules/ux-unbelievable-v179.js?v=366"></script><script defer src="js/modules/ux-beyond-v181.js?v=403"></script><script defer src="js/modules/ux-labs-v182.js?v=279"></script><script defer src="js/modules/ux-tiu-twk-labs-v189.js?v=403"></script><script defer src="js/modules/ux-tkp-mindmap-v189.js?v=279"></script><script defer src="js/modules/doa-belajar-v210.js?v=9"></script><script defer src="js/modules/math-frac-v221.js?v=303"></script><script defer src="js/modules/learning-science-v234.js?v=293"></script><script defer src="js/modules/announce-v236.js?v=366"></script><script defer src="js/modules/lab-tab-v238.js?v=279"></script><script defer src="js/modules/features-v270.js?v=366"></script><script defer src="js/modules/share-qr-v271.js?v=2"></script><script defer src="js/modules/uiux-p0p1-v280.js?v=414"></script><script defer src="js/modules/uiux-p2-v282.js?v=343"></script><script defer src="js/modules/uiux-p3-v283.js?v=366"></script><script defer src="js/modules/community-perf-v295.js?v=438"></script><script defer src="js/modules/progres-pro-v296.js?v=366"></script><script defer src="js/data/drilling-bank-v307.js?v=372"></script><script defer src="js/data/drilling-hard-v313.js?v=410"></script><script defer src="js/data/bank-hots-v347.js?v=347"></script>
+<script defer src="js/modules/kisah-cinema.js?v=4"></script><script defer src="js/modules/ux-pro-v116.js?v=328"></script><script defer src="js/modules/ux-pro-v117.js?v=437"></script><script defer src="js/modules/perf-hub-v122.js?v=300"></script><script defer src="js/modules/sidebar-shortcuts-v124.js?v=3"></script><script defer src="js/modules/onboarding-v128.js?v=3"></script><script defer src="js/modules/ux-pro-v118.js?v=366"></script><script defer src="js/modules/battle-realtime-v118.js?v=4"></script><script defer src="js/modules/user-feedback-v167.js?v=4"></script><script defer src="js/modules/ux-polish-v178.js?v=3"></script><script defer src="js/modules/ux-unbelievable-v179.js?v=366"></script><script defer src="js/modules/ux-beyond-v181.js?v=403"></script><script defer src="js/modules/ux-labs-v182.js?v=279"></script><script defer src="js/modules/ux-tiu-twk-labs-v189.js?v=403"></script><script defer src="js/modules/ux-tkp-mindmap-v189.js?v=279"></script><script defer src="js/modules/doa-belajar-v210.js?v=9"></script><script defer src="js/modules/math-frac-v221.js?v=303"></script><script defer src="js/modules/learning-science-v234.js?v=293"></script><script defer src="js/modules/announce-v236.js?v=366"></script><script defer src="js/modules/lab-tab-v238.js?v=279"></script><script defer src="js/modules/features-v270.js?v=366"></script><script defer src="js/modules/share-qr-v271.js?v=2"></script><script defer src="js/modules/uiux-p0p1-v280.js?v=414"></script><script defer src="js/modules/uiux-p2-v282.js?v=343"></script><script defer src="js/modules/uiux-p3-v283.js?v=366"></script><script defer src="js/modules/community-perf-v295.js?v=440"></script><script defer src="js/modules/progres-pro-v296.js?v=366"></script><script defer src="js/data/drilling-bank-v307.js?v=372"></script><script defer src="js/data/drilling-hard-v313.js?v=410"></script><script defer src="js/data/bank-hots-v347.js?v=347"></script>
   <script defer src="js/modules/materi-tools-v347.js?v=420"></script>
   <script defer src="js/modules/stability-v348.js?v=348"></script>
   <script defer src="js/modules/pwa-perf-v347.js?v=433"></script>
