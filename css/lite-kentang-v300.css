@@ -8309,10 +8309,60 @@ html[data-theme="dark"] #lesson .saran-strip::before {
   border-top-color: rgba(148, 163, 184, 0.22);
 }
 
-/* v515: Samakan lebar kolom materi (.lc.materi) dengan kartu atas (Audio/Toolbar) & footer bawah */
-html body #lesson .lc.materi {
+/* v515/v518: Lebar penuh mode desktop untuk Materi + rapikan seluruh proporsi isi */
+html body #lesson .lc.materi,
+html body #lesson .subm {
   max-width: 100% !important;
   width: 100% !important;
+}
+@media (min-width: 900px) {
+  html body {
+    --dk-w: 1240px;
+  }
+  html body #main {
+    padding: 28px clamp(24px, 3vw, 48px) 84px !important;
+  }
+  html body .view-inner {
+    max-width: var(--dk-w) !important;
+  }
+  html body #lesson {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  html body #lesson > .goal,
+  html body #lesson > .tabs2,
+  html body #lesson .lc.materi > p,
+  html body #lesson .lc.materi li,
+  html body #lesson .lc.materi .analogi p,
+  html body #lesson .mc p,
+  html body #lesson .mc li,
+  html body #lesson .subm p,
+  html body #lesson .subm li {
+    max-width: none !important;
+  }
+  html body #lesson .lc.materi details.mc > summary {
+    padding: 14px 20px !important;
+    font-size: calc(15px * var(--skd-fz, 1)) !important;
+  }
+  html body #lesson .lc.materi details.mc .mb {
+    padding: 14px 22px 18px !important;
+    font-size: calc(14.8px * var(--skd-fz, 1)) !important;
+    line-height: 1.72 !important;
+  }
+  html body #lesson .lc.materi .tbw,
+  html body #lesson .lc.materi table.tb {
+    width: 100% !important;
+  }
+  html body #lesson .lc.materi .skd-inti60 ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 6px 24px;
+  }
+}
+@media (min-width: 1440px) {
+  html body {
+    --dk-w: 1360px;
+  }
 }
 
 /* v516: Rapikan ritme, kepadatan & hierarki visual halaman Materi agar tenang & langsung fokus ke isi */
