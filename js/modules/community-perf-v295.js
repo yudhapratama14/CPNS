@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v489 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v490 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,9 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v481 (Terbaru):</b> <b>Auto-Resume Bab &amp; Posisi Scroll</b> setelah lama pindah tab browser, <b>Musik Fokus Lo-Fi</b> (0 KB di menu Tampilan), <b>swipe lebih mulus di iPad/Tablet</b>, &amp; tambah <b>6 soal HOTS Sejarah Pergerakan &amp; Konstitusi</b> dengan kronologi spesifik.</li>' +
+            '<li><b>v490 (Terbaru):</b> Tambah <b>Contoh Soal Narasi</b> di kotak <i>Inti 60 Detik</i> seluruh 25 bab (klik untuk langsung lihat kasus nyata &amp; kunci), serta <b>optimasi performa Laptop/PC</b> (matikan animasi idle 60fps &amp; kurangi frekuensi timer latar belakang biar tidak lag).</li>' +
+            '<li><b>v486-v489:</b> Tambah amalan baik lintas 6 agama di Doa Belajar (tampilan &amp; animasi premium), perbaikan scroll ke atas saat pindah bab, dan mini-game <b>Stikman Animasi Interaktif</b> di Lab Tipikor.</li>' +
+            '<li><b>v482-v485:</b> Beranda makin ringkas + tombol <b>Tampilan Ringkas</b> 1-klik, progres harian gratis, musik fokus Rhodes Piano di tiap bab, &amp; perbaikan auto-resume bab.</li>' +
             '<li><b>v480:</b> Rata-rata Tryout 110 Soal &amp; Mini TO dipisah, badge submateri di tiap soal Tryout CAT, serta tombol cepat A-/A+ hingga 84% kompak untuk HP Android.</li>' +
             '<li><b>v477-v479:</b> Tipografi pembahasan sans-serif super jelas 14,5px, rincian kenapa tiap opsi lain salah, timeout fallback 2 detik, &amp; perbaikan scroll modal admin.</li>' +
             '<li><b>v472-v476:</b> Basmi 6 bug mobile Android (Tryout CAT, Glosarium, toast update, tombol Coret-coret) &amp; rapikan sidebar desktop.</li>' +

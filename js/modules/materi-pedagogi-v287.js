@@ -188,6 +188,66 @@
     });
   }
 
+  function stripClean(s) {
+    return String(s || "")
+      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function escHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buildNarrativeExampleHtml(sid) {
+    var qzMap = typeof QZ !== "undefined" ? QZ : window.QZ;
+    var arr = qzMap && Array.isArray(qzMap[sid]) ? qzMap[sid] : null;
+    if (!arr || !arr.length) return "";
+    var pick = null;
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (!it || !it.q || !Array.isArray(it.o) || !it.o.length) continue;
+      if (/<table|<svg/i.test(it.q)) continue;
+      var qTxt = stripClean(it.q);
+      if (qTxt.length >= 70 && qTxt.length <= 260) { pick = it; break; }
+      if (!pick && qTxt.length >= 45) pick = it;
+    }
+    if (!pick) return "";
+    var bestIdx = -1;
+    if (Array.isArray(pick.s) && pick.s.length === pick.o.length) {
+      var maxS = -1;
+      for (var k = 0; k < pick.s.length; k++) {
+        if (pick.s[k] > maxS) { maxS = pick.s[k]; bestIdx = k; }
+      }
+    } else if (typeof pick.a === "number") {
+      bestIdx = pick.a;
+    }
+    if (bestIdx < 0 || !pick.o[bestIdx]) bestIdx = 0;
+    var qClean = stripClean(pick.q);
+    if (qClean.length > 260) qClean = qClean.slice(0, 257).replace(/\s+\S*$/, "") + "...";
+    var ansClean = stripClean(pick.o[bestIdx]);
+    var whyClean = stripClean(pick.e || "");
+    if (whyClean.length > 210) {
+      var dot = whyClean.indexOf(". ", 90);
+      whyClean = (dot > 0 && dot <= 210) ? whyClean.slice(0, dot + 1) : (whyClean.slice(0, 207).replace(/\s+\S*$/, "") + "...");
+    }
+    return (
+      '<details class="skd-i60-ex">' +
+        '<summary><span>Contoh Soal Narasi (Biar Langsung Kebayang)</span><span class="skd-i60-ex-hint">Lihat</span></summary>' +
+        '<div class="skd-i60-ex-body">' +
+          '<p class="skd-i60-ex-q">' + escHtml(qClean) + '</p>' +
+          '<div class="skd-i60-ex-ans"><b>Jawaban tepat:</b> ' + escHtml(ansClean) + '</div>' +
+          (whyClean ? '<p class="skd-i60-ex-why">' + escHtml(whyClean) + '</p>' : '') +
+        '</div>' +
+      '</details>'
+    );
+  }
+
   function mountPedagogi() {
     var les = document.getElementById("lesson");
     if (!les || les.hidden) return;
@@ -217,7 +277,7 @@
       h2.insertAdjacentElement("afterend", mb);
     }
 
-    // #56 & #62: Kartu "Inti 60 Detik" + tag Wajib Hafal / Paham Pola
+    // #56 & #62: Kartu "Inti 60 Detik" + tag Wajib Hafal / Paham Pola + Contoh Soal Narasi (v490)
     if (!mat.querySelector(".skd-inti60[data-sid='" + sid + "']")) {
       var oldI = mat.querySelector(".skd-inti60");
       if (oldI) oldI.remove();
@@ -226,12 +286,14 @@
       card.setAttribute("data-sid", sid);
       var tagCls = info.mode === "hafal" ? "is-hafal" : "is-pola";
       var tagLbl = info.mode === "hafal" ? "Wajib Hafal Poin Kunci" : "Cukup Paham Pola";
+      var exHtml = buildNarrativeExampleHtml(sid);
       card.innerHTML =
         '<div class="skd-inti60-hd">' +
           '<b>Inti 60 Detik (Ringkasan Cepat Bab Ini)</b>' +
           '<span class="skd-inti60-tags"><span class="skd-i60-tag ' + tagCls + '">' + tagLbl + '</span></span>' +
         '</div>' +
-        '<ul>' + info.pts.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>';
+        '<ul>' + info.pts.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>' +
+        exHtml;
       var anchor = mat.querySelector(":scope > .sbt, :scope > .mctl, :scope > .skd-ls-wrap");
       if (anchor) anchor.insertAdjacentElement("beforebegin", card);
       else mat.insertAdjacentElement("afterbegin", card);

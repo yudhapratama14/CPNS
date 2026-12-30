@@ -184,18 +184,18 @@
     if (bab) {
       if (!paused) {
         var tk = todayKey(0);
-        data.days[tk] = (data.days[tk] || 0) + 1;
-        data.babs[bab] = (data.babs[bab] || 0) + 1;
+        data.days[tk] = (data.days[tk] || 0) + 5;
+        data.babs[bab] = (data.babs[bab] || 0) + 5;
         dirty = true;
       }
       syncLessonPill(bab);
       tickCount++;
-      if (tickCount % 10 === 0) saveData();
+      if (tickCount % 3 === 0) saveData();
     }
   }
 
   function init() {
-    setInterval(tick, 1000);
+    setInterval(tick, 5000);
     window.addEventListener("pagehide", saveData);
     document.addEventListener("visibilitychange", function () { if (document.hidden) saveData(); });
     var ls = document.getElementById("lesson");

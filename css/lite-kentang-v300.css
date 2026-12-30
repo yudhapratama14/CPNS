@@ -871,8 +871,9 @@ html[data-theme="dark"] .skd-drill-wave {
   from { stroke-dashoffset: 0; }
   to { stroke-dashoffset: -40; }
 }
+/* Matikan animasi SVG stroke-dashoffset 60fps terus-menerus agar Laptop/PC tidak lag (v490) */
 html:not(.skd-lite) .skd-drill-wave path {
-  animation: skdWaveFlow 2.4s linear infinite;
+  animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .skd-drill-wave path { animation: none !important; }
@@ -7396,3 +7397,90 @@ html[data-theme="dark"] .stk-stage {
 @keyframes stkJump { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-11px)} }
 @keyframes stkFloat { 0%,100%{transform:translateX(-4px)} 50%{transform:translateX(4px)} }
 @keyframes stkShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+/* ---- v490: Contoh Soal Narasi di Inti 60 Detik + Redam Animasi Idle CPU ---- */
+.skd-i60-ex {
+  margin-top: 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(37, 99, 235, 0.28);
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+html[data-theme="dark"] .skd-i60-ex {
+  border-color: rgba(96, 165, 250, 0.3);
+  background: rgba(15, 23, 42, 0.45);
+}
+.skd-i60-ex > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1D4ED8;
+  user-select: none;
+}
+.skd-i60-ex > summary::-webkit-details-marker { display: none; }
+html[data-theme="dark"] .skd-i60-ex > summary { color: #93C5FD; }
+.skd-i60-ex-hint {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  color: #1D4ED8;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .skd-i60-ex-hint {
+  background: rgba(96, 165, 250, 0.16);
+  color: #BFDBFE;
+}
+.skd-i60-ex[open] .skd-i60-ex-hint { opacity: .65; }
+.skd-i60-ex-body {
+  padding: 0 12px 11px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ink, #1E293B);
+}
+html[data-theme="dark"] .skd-i60-ex-body { color: #E2E8F0; }
+.skd-i60-ex-q { margin: 9px 0 8px; }
+.skd-i60-ex-ans {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #ECFDF5;
+  color: #065F46;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+html[data-theme="dark"] .skd-i60-ex-ans {
+  background: rgba(16, 185, 129, 0.14);
+  color: #A7F3D0;
+}
+.skd-i60-ex-why {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-soft, #475569);
+}
+html[data-theme="dark"] .skd-i60-ex-why { color: #94A3B8; }
+
+/* Hentikan animasi idle tak perlu di Desktop/PC agar CPU & GPU tetap dingin saat baca */
+html body .nav-kopi svg,
+html body #nav .nav-btn[data-view="tryout"]:not(.is-active) svg,
+html body #kopiHome:not(.kopi-ok)::after,
+html body .kopi-wall::after,
+html body #kopiHome .kopi-cute .kc-cup,
+html body #kopiHome .kopi-cute .kc-eyes,
+html body #kopiHome .kopi-cute .kc-s1,
+html body #kopiHome .kopi-cute .kc-s2 {
+  animation: none !important;
+}
+html body .ks-sv .bbf,
+html body .ks-sv .sm:not(.cheer):not(.walk):not(.march),
+html body .ks-sv .cheer {
+  animation: none !important;
+}
