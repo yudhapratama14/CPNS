@@ -421,13 +421,19 @@
   }
   function sched() {
     if (rafT) return;
-    rafT = setTimeout(runAll, 120);
+    rafT = setTimeout(runAll, 200);
   }
 
   function init() {
     runAll();
     var obs = new MutationObserver(sched);
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    ["lesson", "view-tryout", "peta"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) obs.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+    });
+    setInterval(function () {
+      if (!document.hidden && document.getElementById("arT")) checkCatTimer();
+    }, 1000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

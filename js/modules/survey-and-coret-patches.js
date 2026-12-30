@@ -524,7 +524,8 @@ var it=OUTLINE.tik[0].i,n=0;it.forEach(function(x,i){if(/^Tujuan/.test(x.t||""))
   }
   var pend=0;
   function later(){if(pend)return;pend=requestAnimationFrame(function(){pend=0;scan()})}
-  new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+  var _cTarget=document.getElementById('lesson')||document.body;
+  new MutationObserver(later).observe(_cTarget,{childList:true,subtree:true});
   window.addEventListener('resize',later);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){document.querySelectorAll('.coret[data-sn]').forEach(snap)});
   scan();
@@ -964,7 +965,7 @@ let busy=0;function run(){busy=0;const root=document.querySelector('#lesson');if
   const sk=SCN(id,t,h===me);if(sk){if(root.querySelector('figure.dd[data-k="'+sk.k+'"]'))return;const g=document.createElement('figure');g.className='dd sk';g.dataset.k=sk.k;g.innerHTML=sk.svg;mb.prepend(g);return}
   /* gambar bubble analogi generik dimatikan: isinya cuma ngulang analogi, nggak njelasin materi */ return;
   const f=document.createElement('figure');f.className='dd';f.dataset.k=h[0];f.innerHTML=draw(h[0],h[1]);mb.prepend(f)})}
-new MutationObserver(()=>{if(!busy){busy=1;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true});run();
+new MutationObserver(()=>{if(!busy){busy=1;requestAnimationFrame(run)}}).observe(document.getElementById('lesson')||document.body,{childList:true,subtree:true});run();
 })();
 ;
 

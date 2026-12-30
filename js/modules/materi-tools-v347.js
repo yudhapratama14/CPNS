@@ -805,7 +805,11 @@
     mountHl();
     window.addEventListener("skd-pd-change", schedMount);
     var obs = new MutationObserver(schedMount);
-    obs.observe(document.body, { childList: true, subtree: true });
+    var ls = document.getElementById("lesson");
+    if (ls) obs.observe(ls, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    else obs.observe(document.body, { childList: true, subtree: true });
+    var vt = document.getElementById("view-tryout");
+    if (vt) obs.observe(vt, { attributes: true, attributeFilter: ["class"] });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
