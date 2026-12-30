@@ -425,23 +425,25 @@
     var data = pickUret(lid);
     if (!data) return;
 
-    var ex = materi.querySelector("#skdUretCard");
+    var ex = materi.querySelector("#skdUretFold, #skdUretCard");
     if (ex && ex.dataset.lid === lid) return;
     if (ex) ex.remove();
 
-    var card = document.createElement("section");
-    card.id = "skdUretCard";
-    card.dataset.lid = lid;
-    card.className = "card skd-uret-card";
-    card.innerHTML =
-      '<div class="uret-hd"><span class="uret-pill">✏️ URET-URETAN HAFALAN</span><h4>' + data.title + '</h4></div>' +
-      '<p class="uret-sub">' + data.sub + '</p>' +
-      '<div class="uret-svg">' + data.svg + '</div>';
+    var fold = document.createElement("details");
+    fold.id = "skdUretFold";
+    fold.dataset.lid = lid;
+    fold.className = "skd-uret-fold";
+    fold.innerHTML =
+      '<summary><span>✏️ ' + data.title + '</span><span class="skd-uret-fold-tag">Buka Peta Visual</span></summary>' +
+      '<section id="skdUretCard" class="card skd-uret-card">' +
+        '<p class="uret-sub">' + data.sub + '</p>' +
+        '<div class="uret-svg">' + data.svg + '</div>' +
+      '</section>';
 
-    // Pasang tepat setelah kartu Tujuan materi pertama (atau di awal materi) agar langsung terbaca & lengket!
+    // Pasang terlipat rapi setelah kartu pertama agar tidak menumpuk dengan Inti 60 Detik
     var firstMc = materi.querySelector("details.mc");
-    if (firstMc && firstMc.parentNode) firstMc.parentNode.insertBefore(card, firstMc.nextSibling);
-    else materi.appendChild(card);
+    if (firstMc && firstMc.parentNode) firstMc.parentNode.insertBefore(fold, firstMc.nextSibling);
+    else materi.appendChild(fold);
   }
 
   function init() {

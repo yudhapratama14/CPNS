@@ -317,14 +317,11 @@
   }
 
   function isSessionDone() {
-    var v = sget(SS_SESS, "");
-    if (!v) return false;
-    // Reset otomatis kalau ganti hari atau sudah lewat 4 jam (penting untuk tab PWA di HP yang tidak pernah ditutup)
+    /* v493: Default maksimal 1x per hari (bukan tiap 4 jam) agar tidak terasa kebanyakan popup */
     var today = new Date().toISOString().slice(0, 10);
-    if (lget("skd-doa-lastday", "") !== today) return false;
-    var ts = parseInt(v, 10);
-    if (!isNaN(ts) && ts > 1000000000000 && (Date.now() - ts) > 4 * 60 * 60 * 1000) return false;
-    return true;
+    if (lget("skd-doa-lastday", "") === today) return true;
+    var v = sget(SS_SESS, "");
+    return !!v;
   }
 
   var _doaTimer = 0;
@@ -337,7 +334,8 @@
       _doaTimer = setTimeout(function () {
         var les = document.getElementById("lesson");
         var ov = document.getElementById("skdDoaOv");
-        if (les && !les.hidden && (!ov || !ov.classList.contains("is-open"))) {
+        var otherModal = document.querySelector("#skdSurveyOv.on, .ob-ov, #pdOv:not([hidden]), #skdUpdOv:not([hidden]), #skdInfoOv:not([hidden])");
+        if (les && !les.hidden && !otherModal && (!ov || !ov.classList.contains("is-open"))) {
           openDoaModal();
         }
       }, 240);

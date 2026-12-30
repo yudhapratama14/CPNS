@@ -7489,3 +7489,109 @@ html body .ks-sv .cheer {
 #lesson .simhold[hidden] {
   display: none !important;
 }
+
+/* ---- v493: Stopwatch Per Soal Latihan Bab & Lipat Uret-uretan ---- */
+.skd-qtimer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.16);
+  background: #F8FAFC;
+  color: #334155;
+  font: 700 12px/1.2 inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.skd-qtimer.is-on {
+  background: #EFF6FF;
+  border-color: rgba(37, 99, 235, 0.3);
+  color: #1D4ED8;
+}
+.skd-qtimer.is-fast {
+  background: #ECFDF5;
+  border-color: rgba(22, 163, 74, 0.35);
+  color: #15803D;
+}
+.skd-qtimer.is-mid {
+  background: #FFFBEB;
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #B45309;
+}
+.skd-qtimer.is-slow {
+  background: #FEF2F2;
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #B91C1C;
+}
+html[data-theme="dark"] .skd-qtimer {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .skd-qtimer.is-on {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: rgba(96, 165, 250, 0.4);
+  color: #93C5FD;
+}
+html[data-theme="dark"] .skd-qtimer.is-fast {
+  background: rgba(22, 163, 74, 0.2);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #86EFAC;
+}
+html[data-theme="dark"] .skd-qtimer.is-mid {
+  background: rgba(217, 119, 6, 0.2);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #FDE68A;
+}
+html[data-theme="dark"] .skd-qtimer.is-slow {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #FCA5A5;
+}
+.skd-uret-fold {
+  margin: 12px 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(16, 44, 82, 0.12);
+  background: var(--card, #FFFFFF);
+  overflow: hidden;
+}
+html[data-theme="dark"] .skd-uret-fold {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+.skd-uret-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink, #0F294A);
+  user-select: none;
+}
+.skd-uret-fold > summary::-webkit-details-marker { display: none; }
+html[data-theme="dark"] .skd-uret-fold > summary { color: #E2E8F0; }
+.skd-uret-fold-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .skd-uret-fold-tag {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93C5FD;
+}
+.skd-uret-fold .skd-uret-card {
+  margin: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.16) !important;
+  border-radius: 0 !important;
+}

@@ -720,6 +720,7 @@
       box.querySelector("#drRe").onclick = function () { if (onRefresh) onRefresh(); };
 
       var locked = false;
+      var qStartMs = Date.now();
       var tBtn = box.querySelector("#drTimerBtn");
       var leftSec = timerSec;
       function startQTimer() {
@@ -810,11 +811,15 @@
           var fb = box.querySelector("#drFb");
           fb.hidden = false;
           fb.className = "skd-dr-fb " + (ok ? "is-ok" : "is-no");
-          var hdTxt = ok
+          var elapsedSec = Math.max(1, Math.round((Date.now() - qStartMs) / 1000));
+          var elFmt = elapsedSec >= 60 ? (Math.floor(elapsedSec / 60) + "m " + (elapsedSec % 60) + "d") : (elapsedSec + " dtk");
+          var paceLbl = elapsedSec <= 50 ? "Cepat" : (elapsedSec <= 75 ? "Pas" : "Agak lama");
+          if (tBtn) tBtn.textContent = "⏱ " + elFmt;
+          var hdTxt = (ok
             ? (isTkp ? "✓ Tepat! Pilihan lu (" + L[pick] + ") = Skor 5" : "✓ Jawaban Tepat!")
             : (isTkp
                 ? (pickScore === 4 ? "Hampir pas! " : "") + "Pilihan lu (" + L[pick] + ") = Skor " + pickScore + " · Skor 5 di " + L[it.a]
-                : "Belum Pas · Kunci " + L[it.a]);
+                : "Belum Pas · Kunci " + L[it.a])) + " · ⏱ " + elFmt + " (" + paceLbl + ")";
           var pickWhy = "";
           if (isTkp && !ok) {
             var rTxt = (Array.isArray(it.r) && it.r[pick])

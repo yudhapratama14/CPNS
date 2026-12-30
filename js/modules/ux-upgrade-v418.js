@@ -533,6 +533,91 @@
     }
   }
 
+  /* ---- v493: Stopwatch Per Soal di Latihan Bab (#lesson .qz) ---- */
+  var QTM_KEY = "skd-qtimer-on";
+  var qtmOn = lsGet(QTM_KEY, "1") !== "0";
+  var qtmSig = "", qtmStart = 0, qtmFrozen = -1, qtmIv = 0;
+  function fmtQSec(sec) {
+    if (sec < 60) return "00:" + String(sec).padStart(2, "0");
+    return String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+  }
+  function fmtQShort(sec) {
+    return sec >= 60 ? (Math.floor(sec / 60) + "m " + (sec % 60) + "d") : (sec + " dtk");
+  }
+  function renderQTimerPill(btn) {
+    if (!btn) return;
+    btn.classList.remove("is-fast", "is-mid", "is-slow");
+    if (!qtmOn) {
+      btn.textContent = "⏱ Timer OFF";
+      btn.classList.remove("is-on");
+      btn.setAttribute("aria-pressed", "false");
+      return;
+    }
+    btn.classList.add("is-on");
+    btn.setAttribute("aria-pressed", "true");
+    if (qtmFrozen >= 0) {
+      var pace = qtmFrozen <= 50 ? "Cepat!" : (qtmFrozen <= 75 ? "Pas" : "Agak lama");
+      btn.classList.add(qtmFrozen <= 50 ? "is-fast" : (qtmFrozen <= 75 ? "is-mid" : "is-slow"));
+      btn.textContent = "⏱ " + fmtQShort(qtmFrozen) + " · " + pace;
+    } else {
+      var el = Math.max(0, Math.floor((Date.now() - qtmStart) / 1000));
+      btn.textContent = "⏱ " + fmtQSec(el);
+    }
+  }
+  function stopQTimerIv() {
+    if (qtmIv) { clearInterval(qtmIv); qtmIv = 0; }
+  }
+  function mountQuizStopwatch() {
+    var les = document.getElementById("lesson");
+    var qz = les && !les.hidden ? les.querySelector(".qz") : null;
+    if (!qz) { stopQTimerIv(); qtmSig = ""; return; }
+    var qhd = qz.querySelector(".qhd");
+    if (!qhd) return;
+    var qt = qz.querySelector(".qt");
+    var sig = (qt ? (qt.textContent || "").trim().slice(0, 70) : "") + "|" + (qhd.firstChild ? (qhd.firstChild.textContent || "").trim().slice(0, 24) : "");
+    var answered = !!qz.querySelector(".opt.ok, .opt.no, .qfb:not(.pick):not([hidden])");
+    if (sig && sig !== qtmSig) {
+      qtmSig = sig;
+      qtmStart = Date.now();
+      qtmFrozen = answered ? 1 : -1;
+    } else if (answered && qtmFrozen < 0) {
+      qtmFrozen = Math.max(1, Math.round((Date.now() - qtmStart) / 1000));
+    }
+    var btn = qhd.querySelector("#skdQTimer");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "skdQTimer";
+      btn.className = "skd-qtimer";
+      btn.setAttribute("title", "Stopwatch per soal (klik untuk aktifkan/matikan)");
+      btn.onclick = function () {
+        qtmOn = !qtmOn;
+        lsSet(QTM_KEY, qtmOn ? "1" : "0");
+        if (qtmOn && qtmFrozen < 0) qtmStart = Date.now();
+        renderQTimerPill(btn);
+      };
+      qhd.appendChild(btn);
+    }
+    renderQTimerPill(btn);
+    if (qtmOn && qtmFrozen < 0 && !qtmIv) {
+      qtmIv = setInterval(function () {
+        if (document.hidden) return;
+        var b = document.getElementById("skdQTimer");
+        if (!b || !b.isConnected) { stopQTimerIv(); return; }
+        var curQz = b.closest(".qz");
+        if (curQz && curQz.querySelector(".opt.ok, .opt.no, .qfb:not(.pick):not([hidden])")) {
+          if (qtmFrozen < 0) qtmFrozen = Math.max(1, Math.round((Date.now() - qtmStart) / 1000));
+          renderQTimerPill(b);
+          stopQTimerIv();
+          return;
+        }
+        renderQTimerPill(b);
+      }, 1000);
+    } else if (!qtmOn || qtmFrozen >= 0) {
+      stopQTimerIv();
+    }
+  }
+
   function runAll() {
     tmr = 0;
     trackCurrentBab();
@@ -541,6 +626,7 @@
     mountReady25();
     mountBgmBtn();
     mountCleanUiBtn();
+    mountQuizStopwatch();
   }
   function sched() {
     if (tmr) return;

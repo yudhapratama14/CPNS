@@ -217,7 +217,8 @@
       }
     };
 
-    Object.keys(PACK).forEach(function (id) {
+    /* v493: Ringkasan '3 hal wajib ingat' (m98-card) dilebur ke kartu Inti 60 Detik agar tidak dobel ringkasan di tiap bab. */
+    if (false) Object.keys(PACK).forEach(function (id) {
       if (typeof MATERI[id] !== "string") return;
       if (MATERI[id].indexOf("m98-card") >= 0) return;
       var p = PACK[id];

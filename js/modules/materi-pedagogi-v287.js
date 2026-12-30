@@ -47,6 +47,58 @@
         '<li><b>Lupa mengecek aspek soal yang sedang diuji:</b> Identifikasi dulu apakah soal menguji Pelayanan, Jejaring, Sosbud, TIK, Profesionalisme, atau Anti Radikalisme.</li>' +
       '</ol>'
     );
+
+    /* ---- 1a. Bekal Khusus Materi Soal Tryout HOTS (TIU & TWK) v493 ---- */
+    add("cerita",
+      '<h4>Bekal Tryout HOTS: Peluang, Permutasi &amp; Kombinasi</h4>' +
+      '<p>Di Tryout CAT 110 soal, materi ini sering muncul dalam bentuk pemilihan tim, jabat tangan, dadu, atau kartu.</p>' +
+      '<ul>' +
+        '<li><b>Permutasi (urutan PENTING, misal Ketua-Sekretaris-Bendahara):</b> <code>P(n,r) = n! / (n-r)!</code>. Contoh: pilih 2 pengurus dari 5 orang = <code>5 × 4 = 20</code> cara.</li>' +
+        '<li><b>Kombinasi (urutan BEBAS, misal pilih 3 anggota tim / jabat tangan):</b> <code>C(n,r) = n! / (r! × (n-r)!)</code>. Rumus kilat jabat tangan <code>n</code> orang = <code>n(n-1) / 2</code>.</li>' +
+        '<li><b>Peluang dasar &amp; komplemen:</b> <code>P(A) = n(A) / n(S)</code>. Jika soal tanya "minimal 1 berhasil", pakai jalan pintas: <code>1 − P(semua gagal)</code>.</li>' +
+      '</ul>'
+    );
+
+    add("cerita",
+      '<h4>Bekal Tryout HOTS: Statistika &amp; Rata-rata Gabungan</h4>' +
+      '<ul>' +
+        '<li><b>Rata-rata gabungan:</b> <code>x̄_gab = (n₁·x̄₁ + n₂·x̄₂) / (n₁ + n₂)</code>.</li>' +
+        '<li><b>Trik Jungkat-Jungkit (cari perbandingan jumlah orang tanpa aljabar panjang):</b> <code>n₁ : n₂ = |x̄_gab − x̄₂| : |x̄_gab − x̄₁|</code> (silangkan selisihnya!).</li>' +
+        '<li><b>Contoh cepat:</b> Rata-rata pria 72, wanita 80, gabungan 75. Selisih pria = <code>|75−72| = 3</code>, wanita = <code>|80−75| = 5</code> → perbandingan <code>Pria : Wanita = 5 : 3</code>!</li>' +
+      '</ul>'
+    );
+
+    add("cerita",
+      '<h4>Bekal Tryout HOTS: Berpapasan, Menyusul, Proyek Berhenti &amp; Aritmetika Sosial</h4>' +
+      '<ul>' +
+        '<li><b>Berpapasan (berangkat sama):</b> <code>t = Jarak / (v₁ + v₂)</code>. Jika A berangkat lebih dulu <code>Δt</code> jam, kurangi dulu jarak dengan <code>v₁ × Δt</code>.</li>' +
+        '<li><b>Menyusul:</b> <code>t = Selisih Jarak / (v_cepat − v_lambat)</code>.</li>' +
+        '<li><b>Proyek berhenti tengah jalan:</b> Pekerja tambahan agar tepat waktu = <code>(P_awal × Hari_henti) / Sisa_hari_efektif</code>.</li>' +
+        '<li><b>Aritmetika Sosial:</b> Diskon ganda <code>a% + b% = a + b − (a×b)/100</code>. Bunga tunggal <code>B = Modal × %bunga × (bulan/12)</code>. <code>Neto = Bruto − Tara</code>.</li>' +
+      '</ul>'
+    );
+
+    add("nas",
+      '<h4>Bekal Tryout HOTS: 4 Perjanjian Diplomasi Mempertahankan Kemerdekaan</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Perjanjian</th><th>Tahun &amp; Tokoh RI</th><th>Isi Kunci yang Sering Keluar di TO</th></tr></thead><tbody>' +
+        '<tr><td><b>Linggarjati</b></td><td>Nov 1946 / Mar 1947 · Sutan Sjahrir</td><td>Belanda akui de facto RI hanya <b>Jawa, Madura, Sumatra</b>; rencana bentuk RIS.</td></tr>' +
+        '<tr><td><b>Renville</b></td><td>Jan 1948 · Amir Sjarifuddin</td><td>Wilayah RI makin sempit di balik <b>Garis Van Mook</b>; TNI harus hijrah ke Yogyakarta.</td></tr>' +
+        '<tr><td><b>Roem-Royen</b></td><td>Mei 1949 · Moh. Roem</td><td>Pengembalian pemerintahan RI ke <b>Yogyakarta</b>, pembebasan pemimpin RI, persiapan KMB.</td></tr>' +
+        '<tr><td><b>KMB (Den Haag)</b></td><td>Nov–Des 1949 · Moh. Hatta</td><td>Belanda mengakui kedaulatan <b>RIS</b> (27 Des 1949); masalah <b>Irian Barat</b> ditunda 1 tahun.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("uud",
+      '<h4>Bekal Tryout HOTS: Pasal-Pasal Spesifik Langganan Tryout CAT</h4>' +
+      '<ul>' +
+        '<li><b>Pasal 7A &amp; 7B (Pemakzulan Presiden):</b> Usul DPR (hadir min 2/3, setuju min 2/3) → <b>MK wajib periksa &amp; putus maks 90 hari</b> → MPR sidang (hadir min 3/4, setuju min 2/3).</li>' +
+        '<li><b>Pasal 7C:</b> Presiden <b>tidak dapat</b> membekukan dan/atau membubarkan DPR.</li>' +
+        '<li><b>Pasal 11:</b> Presiden dengan persetujuan DPR menyatakan perang, membuat perdamaian, dan <b>perjanjian internasional</b> yang berdampak luas.</li>' +
+        '<li><b>Pasal 12:</b> Presiden menyatakan <b>keadaan bahaya</b> (syarat diatur UU).</li>' +
+        '<li><b>Pasal 22 vs 22E:</b> Pasal 22 = Presiden berhak tetapkan <b>Perppu</b> (hal ihwal kegentingan memaksa, wajib disetujui DPR di sidang berikut). Pasal 22E = Asas <b>Pemilu Luber Jurdil</b> setiap 5 tahun oleh KPU.</li>' +
+        '<li><b>Pasal 24A, 24B, 24C:</b> 24A = <b>MA</b> (kasasi &amp; uji bawah UU), 24B = <b>KY</b> (usul hakim agung &amp; jaga kehormatan hakim), 24C = <b>MK</b> (uji UU terhadap UUD, sengketa lembaga, bubar parpol, hasil pemilu).</li>' +
+      '</ul>'
+    );
   }
 
   /* ---- 1b. Urutkan seluruh section <h4> ke grup topik OUTLINE yang paling cocok (tuntas per topik, anti menclo-menclo) ---- */

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v492 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v493 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v491 (Terbaru):</b> Basmi tuntas 4 bug di halaman Materi hasil audit seluruh 25 bab: hapus badge <code>SIMULASI</code> yatim yang mengambang di bawah kartu materi, bersihkan teks <code>undefined</code> di bab Integritas &amp; Bela Negara, rapikan spasi &amp; lengkapi <b>Contoh Soal Narasi</b> di seluruh 25/25 bab (termasuk Figural Serial &amp; Matriks), serta perbaiki teks SVG Verbal yang terpotong di tepi kanan.</li>' +
+            '<li><b>v493 (Terbaru):</b> <b>Kurangi Popup Drastis</b> (matikan auto-popup Update &amp; Kopi melayang, Doa Belajar maks 1x/hari tanpa bertumpuk), tambah <b>Stopwatch Per Soal</b> di Latihan Bab &amp; Drilling (otomatis catat kecepatan jawab), <b>Auto-Pull Sinkron Antar-Device</b> (Laptop &harr; HP &harr; iPad otomatis gabung), hapus ringkasan duplikat di materi, &amp; tambah <b>Bekal Khusus Materi Tryout HOTS</b> (Peluang/Kombinasi, Rata-rata Gabungan, Berpapasan/Proyek, 4 Perjanjian Sejarah, &amp; Pasal UUD spesifik).</li>' +
+            '<li><b>v491-v492:</b> Basmi 4 bug Materi hasil audit 25 bab (badge SIMULASI yatim, teks undefined Integritas/Bela Negara, spasi Inti 60 Detik, clipping SVG Verbal) &amp; upgrade Musik Fokus jadi <b>Upbeat Study Groove 110 BPM</b>.</li>' +
             '<li><b>v490:</b> Tambah <b>Contoh Soal Narasi</b> di kotak <i>Inti 60 Detik</i> seluruh 25 bab (klik untuk langsung lihat kasus nyata &amp; kunci), serta <b>optimasi performa Laptop/PC</b> (matikan animasi idle 60fps &amp; kurangi frekuensi timer latar belakang biar tidak lag).</li>' +
             '<li><b>v486-v489:</b> Tambah amalan baik lintas 6 agama di Doa Belajar (tampilan &amp; animasi premium), perbaikan scroll ke atas saat pindah bab, dan mini-game <b>Stikman Animasi Interaktif</b> di Lab Tipikor.</li>' +
             '<li><b>v482-v485:</b> Beranda makin ringkas + tombol <b>Tampilan Ringkas</b> 1-klik, progres harian gratis, musik fokus Rhodes Piano di tiap bab, &amp; perbaikan auto-resume bab.</li>' +
@@ -473,14 +474,8 @@
     handleDeepLinkSoal();
     var les = document.getElementById("lesson");
     if (les) new MutationObserver(sched).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
-    var vp = document.getElementById("view-progres");
-    if (vp) {
-      new MutationObserver(function () {
-        if (vp.classList.contains("is-active")) {
-          setTimeout(function () { showUpdatePopup(false); }, 350);
-        }
-      }).observe(vp, { attributes: true, attributeFilter: ["class"] });
-    }
+    /* v493: Matikan auto-popup Update Besar agar pengguna tidak terganggu popup bertumpuk.
+       Catatan rilis tetap bisa dibaca kapan saja lewat menu Info & FAQ -> Apa yang Baru. */
     window.addEventListener("skd-lesson-change", sched);
     window.addEventListener("skd-pwa-ready", sched);
     document.addEventListener("click", function (ev) {
