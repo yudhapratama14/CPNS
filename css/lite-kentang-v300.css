@@ -8356,6 +8356,28 @@ html body #lesson .subm {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 6px 20px;
   }
+  /* v521: Batasi ukuran SVG coret-coretan di desktop agar proporsional & muat 1 layar */
+  html body #lesson .lc.materi .dwg,
+  html body #lesson .lc.materi .dd,
+  html body #lesson .lc.materi .cr-b,
+  html body #lesson .lc.materi .cz.yc,
+  html body #lesson .lc.materi .skd-buku-card {
+    max-width: 520px !important;
+    margin-inline: auto !important;
+  }
+  html body #lesson .lc.materi .dwg svg,
+  html body #lesson .lc.materi .dd svg,
+  html body #lesson .lc.materi .cr-b svg,
+  html body #lesson .lc.materi .cz.yc svg,
+  html body #lesson .lc.materi .skd-buku-card svg,
+  html body #lesson .lc.materi .skd-uret-fold svg {
+    max-width: 100% !important;
+    max-height: 460px !important;
+    width: auto !important;
+    height: auto !important;
+    margin-inline: auto !important;
+    display: block !important;
+  }
 }
 
 /* v516: Rapikan ritme, kepadatan & hierarki visual halaman Materi agar tenang & langsung fokus ke isi */
