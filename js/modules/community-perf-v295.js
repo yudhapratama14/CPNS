@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v515 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v516 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v512 (Terbaru):</b> <b>Pangkas Pengulangan Materi Non-Numerik (TWK &amp; TKP)</b>: gabung variasi judul serupa (<i>Kata Kunci</i>, <i>Jebakan</i>), hapus blok narasi analogi berulang, &amp; otomatis buang poin <code>&lt;li&gt;</code> duplikat lintas blok agar bacaan jauh lebih ringkas dan tidak bikin pusing + <b>Tambah 8 Soal HOTS 2026 Baru</b> (4 TWK + 2 TIU + 2 TKP).</li>' +
+            '<li><b>v513-v516 (Terbaru):</b> <b>Perapihan Total UI/UX Halaman Materi</b>: hapus bar <code>A-/A+</code> duplikat di bawah Audio, samakan lebar kolom materi dengan kartu atas &amp; footer bawah, sejajarkan tombol bintang <code>☆</code> rata kanan, tambah garis pemisah antara materi &amp; navigasi bawah, otomatis sembunyikan petunjuk <i>Cara pakai</i> jika sudah paham, dan rampingkan ritme kartu agar lebih tenang dibaca.</li>' +
+            '<li><b>v512:</b> <b>Pangkas Pengulangan Materi Non-Numerik (TWK &amp; TKP)</b>: gabung variasi judul serupa (<i>Kata Kunci</i>, <i>Jebakan</i>), hapus blok narasi analogi berulang, &amp; otomatis buang poin <code>&lt;li&gt;</code> duplikat lintas blok agar bacaan jauh lebih ringkas dan tidak bikin pusing + <b>Tambah 8 Soal HOTS 2026 Baru</b> (4 TWK + 2 TIU + 2 TKP).</li>' +
             '<li><b>v511:</b> <b>Fitur Tanya AI 1-Klik</b> di tiap pembahasan soal (ChatGPT, Gemini, atau Salin Prompt tutor pelan-pelan), <b>Format Langkah 1/2/3 TIU</b> agar penjabaran rumus makin mudah dicerna + <b>8 Soal TIU HOTS Step-by-Step Baru</b>, serta <b>Riwayat &amp; Pembahasan Tryout Lebih Awet</b> (kapasitas naik 2x jadi 12 riwayat + auto-kompres hemat memori HP &amp; langsung terbuka untuk tryout 24 jam terakhir).</li>' +
             '<li><b>v510:</b> <b>Markah Materi Penting (★)</b> di tiap kartu materi + filter lihat kartu ditandai, <b>Fix Tabel Soal di HP Android/iOS</b> (anti-terpotong, bisa geser halus), <b>Tombol ↺ Ulang Terpisah</b> di Latihan Bab (bisa review jawaban tanpa kerjakan ulang paksa), <b>Basmi 6 Typo Budi Utomo</b> (Ardi/Hendra/Teguh/Bagas Utomo), <b>Anti-Auto-Scroll Android</b>, &amp; <b>Tambah 12 Soal HOTS 2026 Baru</b> (8 TWK opsi semua tampak benar cari paling tepat + 2 TIU + 2 TKP).</li>' +
             '<li><b>v505-v509:</b> Simpan &amp; lanjutkan posisi baca per-bab, fix tombol A-/A+ di Latihan Bab, pertajam analisis opsi salah TWK, basmi 3 console error, &amp; perkuat tombol Lanjut sub-materi di seluruh 25 bab.</li>' +

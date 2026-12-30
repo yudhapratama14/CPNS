@@ -31,83 +31,10 @@
   window.addEventListener("skd-fs", applyReadScale);
   applyReadScale();
 
-  /* ---- #25: Sticky Jump Pills + #22 Font Controls Bar ---- */
+  /* ---- #25: Bar #skdReadTools duplikat dihapus di v516 (A-/A+ sudah ada di toolbar utama .skd-ltool) ---- */
   function buildReadTools(ls) {
-    var mat = ls.querySelector(".lc.materi");
-    var oldBar = ls.querySelector("#skdReadTools");
-    if (!mat) { if (oldBar) oldBar.remove(); return; }
-
-    var babKey = (window.__les && window.__les.id ? window.__les.id : "") + ":" +
-      (ls.querySelector(".sbx-b.is-active[data-sb]") ? ls.querySelector(".sbx-b.is-active[data-sb]").getAttribute("data-sb") : "") +
-      ":" + (mat.querySelectorAll("h2,h3,.cr-b,.anx").length);
-
-    if (oldBar && oldBar.dataset.key === babKey) return;
+    var oldBar = ls && ls.querySelector("#skdReadTools");
     if (oldBar) oldBar.remove();
-
-    var targets = [];
-    var seen = {};
-    var nodes = mat.querySelectorAll("h2, h3, .cr-b, .anx, #fg2026-coret");
-    for (var i = 0; i < nodes.length && targets.length < 6; i++) {
-      var n = nodes[i];
-      if (!n || n.offsetParent === null) continue;
-      var label = "";
-      if (n.classList.contains("cr-b") || n.id === "fg2026-coret") {
-        label = "Coret-coretan";
-      } else if (n.classList.contains("anx")) {
-        label = "Contoh Soal";
-      } else {
-        label = (n.textContent || "").replace(/^\s*[\d.)•·-]+\s*/, "").trim();
-        if (label.length > 22) label = label.slice(0, 20).trim() + "..";
-      }
-      if (!label || seen[label]) continue;
-      seen[label] = 1;
-      targets.push({ el: n, label: label });
-    }
-
-    var bar = document.createElement("div");
-    bar.id = "skdReadTools";
-    bar.className = "skd-rtools";
-    bar.dataset.key = babKey;
-
-    var pillsHtml = targets.map(function (t, idx) {
-      return '<button type="button" class="skd-jp-btn" data-jp="' + idx + '">' + t.label.replace(/</g, "&lt;") + "</button>";
-    }).join("");
-
-    bar.innerHTML =
-      '<div class="skd-jp-wrap" role="navigation" aria-label="Lompat bagian materi">' + pillsHtml + "</div>" +
-      '<div class="skd-font-ctl" aria-label="Ukuran huruf baca">' +
-        '<button type="button" class="skd-fbtn" data-fd="-1" aria-label="Perkecil huruf" title="Perkecil huruf">A-</button>' +
-        '<span id="skdFontInd" class="skd-find">' + Math.round(getCurReadScale() * 100) + '%</span>' +
-        '<button type="button" class="skd-fbtn" data-fd="1" aria-label="Perbesar huruf" title="Perbesar huruf">A+</button>' +
-      "</div>";
-
-    bar.addEventListener("click", function (ev) {
-      var jp = ev.target && ev.target.closest && ev.target.closest("[data-jp]");
-      if (jp) {
-        var t = targets[Number(jp.getAttribute("data-jp"))];
-        if (t && t.el) {
-          t.el.scrollIntoView({ behavior: document.documentElement.classList.contains("skd-lite") ? "auto" : "smooth", block: "start" });
-          bar.querySelectorAll(".skd-jp-btn").forEach(function (b) { b.classList.remove("is-on"); });
-          jp.classList.add("is-on");
-        }
-        return;
-      }
-      var fb = ev.target && ev.target.closest && ev.target.closest("[data-fd]");
-      if (fb) {
-        var d = Number(fb.getAttribute("data-fd")) || 0;
-        if (window.__skdFs && typeof window.__skdFs.step === "function") {
-          window.__skdFs.step(d);
-        } else {
-          var cur = getCurReadScale();
-          var ci = SCALES.indexOf(cur); if (ci < 0) ci = 3;
-          var ni = Math.max(0, Math.min(SCALES.length - 1, ci + d));
-          lsSet("skd-read-scale-idx", String(ni));
-        }
-        applyReadScale();
-      }
-    });
-
-    mat.insertAdjacentElement("beforebegin", bar);
   }
 
   /* ---- #30: Navigasi Bab Sebelumnya / Bab Berikutnya ---- */

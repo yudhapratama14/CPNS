@@ -405,9 +405,12 @@
       else mat.insertAdjacentElement("afterbegin", card);
     }
 
-    // v494: Petunjuk 1 baris cara pakai halaman Materi (bisa ditutup permanen)
+    // v494/v516: Petunjuk 1 baris cara pakai hanya untuk pemula (otomatis hilang bila sudah ada kartu selesai)
     try {
-      if (localStorage.getItem("skd-how-off") !== "1" && !mat.querySelector(".skd-how-bar")) {
+      var hasDoneCard = !!mat.querySelector("details.mc.done");
+      var oldHb = mat.querySelector(".skd-how-bar");
+      if (hasDoneCard && oldHb) oldHb.remove();
+      if (!hasDoneCard && localStorage.getItem("skd-how-off") !== "1" && !mat.querySelector(".skd-how-bar")) {
         var howAnchor = mat.querySelector(":scope > .mctl, :scope > details.mc, :scope > .sgrp");
         if (howAnchor) {
           var hb = document.createElement("div");
