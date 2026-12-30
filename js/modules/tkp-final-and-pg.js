@@ -91,7 +91,7 @@ var FIL=/,?\s*(dalam waktu yang wajar pada hari itu juga|untuk sementara waktu|p
 TK.forEach(function(k){var list=QZ[k];if(!Array.isArray(list))return;
 var old=list.filter(function(x){return x&&!x._k4&&Array.isArray(x.o)&&x.o.length===5}),tg=targets(old.length,hs("tkp-"+k));
 old.forEach(function(it,i){it.o=it.o.map(function(o){return typeof o==="string"?o.replace(FIL,""):o});
-var t=tg[i];if(it.a!==t){var tmp=it.o[t];it.o[t]=it.o[it.a];it.o[it.a]=tmp;it.a=t}it._sh=1;
+var t=tg[i];if(it.a!==t){var oa=it.a,tmp=it.o[t];it.o[t]=it.o[oa];it.o[oa]=tmp;if(Array.isArray(it.s)&&it.s.length===5){var ts=it.s[t];it.s[t]=it.s[oa];it.s[oa]=ts}if(Array.isArray(it.r)&&it.r.length===5){var tr=it.r[t];it.r[t]=it.r[oa];it.r[oa]=tr}if(typeof it.e==="string"&&!/^\s*</.test(it.e)){var oL=L[oa],nL=L[t];it.e=it.e.replace(new RegExp("(\\b(?:Kunci|Jebakan|Opsi|Pilihan)\\s+)("+oL+"|"+nL+")\\b","g"),function(_,p,c){return p+(c===oL?nL:oL)}).replace(new RegExp("(Skor\\s*5\\s*\\()("+oL+"|"+nL+")(\\))","gi"),function(_,p,c,q){return p+(c===oL?nL:oL)+q}).replace(new RegExp("\\b("+oL+"|"+nL+")\\/([A-E])\\b","g"),function(_,c1,c2){return (c1===oL?nL:oL)+"/"+(c2===oL?nL:(c2===nL?oL:c2))}).replace(new RegExp("\\b([A-E])\\/("+oL+"|"+nL+")\\b","g"),function(_,c1,c2){return (c1===oL?nL:(c1===nL?oL:c1))+"/"+(c2===oL?nL:oL)})}it.a=t}it._sh=1;
 var e=it.e;if(typeof e!=="string"||/^\s*</.test(e))return;
 var s=e.replace(/^Jawaban terbaik \(nilai 5\):\s*/i,"Nilai 5: "),best="",why="",ld=[];
 s.split(/\s*(?=Nilai\s+\d)/).forEach(function(p){var m=p.trim().match(/^Nilai\s+([\d\-–]+):\s*([\s\S]*)$/);if(!m)return;

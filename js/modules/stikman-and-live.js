@@ -823,7 +823,7 @@ W='style="fill:var(--dwp)" ',K='style="fill:currentColor" ',Y='style="fill:curre
 function tx(x,y,z,t,c,b,a){return'<text x="'+x+'" y="'+y+'" font-size="'+z+'"'+(b?' font-weight="700"':"")+' text-anchor="'+(a||"middle")+'"'+(c?' class="'+c+'"':"")+">"+t+"</text>"}
 function G(x){return'<g filter="url(#bdwob)">'+x+"</g>"}
 function ttl(t,w){return tx(6,26,23,t,"",1,"start")+G('<path d="M8 33q80 5 '+w+' -1" '+RED+"/>")}
-function wrap(id,h,l,b,c){return'<div class="dwg drz" id="fgs-'+id+'"><svg class="dw" viewBox="0 0 340 '+h+'" role="img" aria-label="'+l+'">'+b+'</svg><div class="dwc">'+c+"</div></div>"}
+function wrap(id,h,l,b,c){return'<div class="dwg drz" id="fgs-'+id+'"><svg class="dw" viewBox="-10 0 370 '+h+'" role="img" aria-label="'+l+'">'+b+'</svg><div class="dwc">'+c+"</div></div>"}
 function bx(x,y,w,h,m){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" '+(m===1?W:m===2?Y:m===3?K:'fill="none" ')+S+(m===4?' stroke-dasharray="5 5" stroke-opacity=".7"':"")+"/>"}
 function ar(x1,y1,x2,y2,c){var a=Math.atan2(y2-y1,x2-x1),p=function(d){return(x2-9*Math.cos(a+d)).toFixed(1)+" "+(y2-9*Math.sin(a+d)).toFixed(1)};return'<path d="M'+x1+" "+y1+"L"+x2+" "+y2+"M"+p(.5)+"L"+x2+" "+y2+"L"+p(-.5)+'" '+((c||S).indexOf("fill")<0?'fill="none" ':"")+(c||S)+"/>"}
 function cl(x,y,c,d){return'<rect x="'+x+'" y="'+y+'" width="'+c+'" height="'+c+'" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-opacity=".6"'+(d?' stroke-dasharray="4 4"':"")+"/>"}
@@ -900,7 +900,7 @@ var a3=function(){var g="",t="",y,X;
 for(r=0;r<2;r++){y=50+r*96;for(i=0;i<5;i++)g+=bx(20+60*i,y,52,40,r===1&&i===2?4:0);t+=tx(106,y+27,22,"X","",1)+tx(r?226:166,y+27,22,"Y","",1);
 if(r){t+=tx(166,y+26,20,"?","rd",1)+tx(170,y+70,16,"selisih 2 kursi, bukan sebelah ✗","rd",1);g+='<path d="M106 '+(y+46)+'q60 16 120 0" '+RED+' stroke-dasharray="6 6"/>'}else{t+=tx(136,y+70,17,"tepat di sebelah ✓","gr",1)+tx(250,y+70,14,"selisih 1","sm");g+='<path d="M106 '+(y+46)+'q30 10 60 0" '+GRN+"/>"}}
 return wrap("a3",236,"Tepat di sebelah berarti menempel tanpa jarak: X di kursi dua dan Y di kursi tiga; jika ada satu kursi di antaranya itu bukan tepat di sebelah",ttl("Tepat di sebelah = menempel",260)+G(g)+t,"Ada kursi kosong atau orang lain di antaranya berarti sudah bukan tepat di sebelah.")}();
-var a4=function(){var g="",t="",B=[["Andi",66],["Fajar",52],["Citra",38],["Dedi",24]],x,y;
+var a4=function(){var g="",t="",B=[["Andi",66],["Bayu",52],["Citra",38],["Dedi",24]],x,y;
 t+=tx(6,62,17,"1. urutan tinggi","rd",1,"start");
 B.forEach(function(b,j){x=40+j*62;g+='<rect x="'+x+'" y="'+(146-b[1])+'" width="34" height="'+b[1]+'" rx="4" '+Y+S+"/>";t+=tx(x+17,164,14,b[0],"")});
 t+=tx(170,188,17,"Andi > Bayu > Citra > Dedi","bl",1)+tx(170,208,15,"jadi Bayu pasti lebih tinggi dari Dedi ✓","gr")+sp(222);
@@ -909,10 +909,10 @@ for(i=0;i<4;i++){g+=bx(30+60*i,256,48,38,0);t+=tx(54+60*i,282,20,"ABCD".charAt(i
 g+='<path d="M54 298Q144 336 234 298" '+RED+' stroke-dasharray="6 6"/>'+xx(144,318,8);
 t+=tx(170,346,15,"D tidak di sebelah A, jadi D di kursi 4","rd")+sp(358);
 t+=tx(6,382,17,"3. siapa yang bohong","rd",1,"start");
-[["Rani",56],["Ayu",170],["Tika",284]].forEach(function(p){g+='<circle cx="'+p[1]+'" cy="424" r="26" '+W+S+"/>";t+=tx(p[1],430,15,p[0],"",1)});
+[["Rani",56],["Sinta",170],["Tika",284]].forEach(function(p){g+='<circle cx="'+p[1]+'" cy="424" r="26" '+W+S+"/>";t+=tx(p[1],430,15,p[0],"",1)});
 g+=ar(84,418,142,418,RED)+ar(142,430,84,430,RED)+ar(256,424,198,424,RED)+ov(170,424,31,31,RED);
 t+=tx(113,452,12,"saling","sm")+tx(113,465,12,"bantah","sm")+tx(227,452,12,"bilang","sm")+tx(227,465,12,"bohong","sm")+tx(56,484,15,"jujur","gr",1)+tx(170,484,15,"bohong","rd",1)+tx(284,484,15,"jujur","gr",1)+tx(170,510,16,"hanya 1 bohong, jadi Sinta ✓","gr",1);
-return wrap("a4",520,"Tiga contoh klasik: urutan tinggi badan Andi, Ilham, Citra, Dedi; empat kursi dengan D di kursi empat; dan Lestari sebagai satu-satunya yang berbohong",ttl("3 contoh klasik",150)+G(g)+t,"Urutan pakai garis atau batang, posisi pakai kotak kursi, bohong pakai uji pengandaian.")}();
+return wrap("a4",520,"Tiga contoh klasik: urutan tinggi badan Andi, Bayu, Citra, Dedi; empat kursi dengan D di kursi empat; dan Sinta sebagai satu-satunya yang berbohong",ttl("3 contoh klasik",150)+G(g)+t,"Urutan pakai garis atau batang, posisi pakai kotak kursi, bohong pakai uji pengandaian.")}();
 var a5=function(){var g="",t="",R=[["QTPRS",1,"TP di kursi 2-3","R, S sebelahan ✗"],["QRSTP",3,"TP di kursi 4-5","R, S sebelahan ✗"],["QRTPS",2,"TP di kursi 3-4","R, S terpisah ✓"]],y,x;
 R.forEach(function(q,j){y=52+j*60;for(i=0;i<5;i++){x=14+i*40;g+=bx(x,y,36,36,0);t+=tx(x+18,y+25,18,q[0].charAt(i),"",1)}
 x=14+q[1]*40;g+='<path d="M'+(x+4)+" "+(y+42)+"q32 10 68 0"+'" '+BLU+"/>";t+=tx(224,y+15,14,q[2],"sm",0,"start")+tx(224,y+34,14,q[3],j<2?"rd":"gr",1,"start")});
