@@ -113,26 +113,7 @@
       "html[data-theme='dark'] .skd-pre-fb{background:rgba(255,255,255,.06)}" +
       ".skd-pre-nx{margin-top:8px;padding:6px 11px;border-radius:9px;border:1px solid rgba(15,118,110,.35);background:transparent;color:#0f766e;font-size:12px;font-weight:700;cursor:pointer}" +
       "html[data-theme='dark'] .skd-pre-nx{color:#5eead4;border-color:rgba(94,234,212,.35)}" +
-      ".skd-mid{margin:16px 0;border-radius:14px;border:1px solid rgba(16,44,82,.14);background:#F5F8FD;padding:0;transition:border-color .16s ease,box-shadow .16s ease}" +
-      "html[data-theme='dark'] .skd-mid{background:#131E31;border-color:rgba(148,163,184,.22)}" +
-      ".skd-mid-h{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;text-transform:none;letter-spacing:0;margin:0}" +
-      ".skd-mid-h::-webkit-details-marker{display:none}" +
-      ".skd-feyn{margin:16px 0 10px;border-radius:15px;border:1.5px solid rgba(217,119,6,.26);background:rgba(245,158,11,.06);padding:14px 15px}" +
-      "html[data-theme='dark'] .skd-feyn{background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.24)}" +
-      ".skd-feyn-h{margin:0 0 4px;font-size:14px;font-weight:800;color:#b45309}" +
-      "html[data-theme='dark'] .skd-feyn-h{color:#fcd34d}" +
-      ".skd-feyn-sub{margin:0 0 8px;font-size:12.5px;opacity:.82;line-height:1.45}" +
-      ".skd-feyn-ta{width:100%;box-sizing:border-box;min-height:66px;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(16,44,82,.18);background:var(--card,#fff);color:inherit;font:500 13.5px/1.5 inherit;resize:vertical}" +
-      "html[data-theme='dark'] .skd-feyn-ta{background:#18202c;border-color:rgba(255,255,255,.14)}" +
-      ".skd-feyn-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}" +
-      ".skd-feyn-st{font-size:12px;opacity:.75}" +
-      ".skd-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 12px;border-radius:13px;background:linear-gradient(90deg,rgba(16,44,82,.05),rgba(15,118,110,.06));border:1px solid rgba(16,44,82,.1);font-size:12px}" +
-      "html[data-theme='dark'] .skd-flow{background:linear-gradient(90deg,rgba(56,189,248,.08),rgba(45,212,191,.07));border-color:rgba(255,255,255,.1)}" +
-      ".skd-fl-step{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1px solid rgba(16,44,82,.16);background:var(--card,#fff);color:inherit;font-size:11.8px;font-weight:700;cursor:pointer;transition:all .15s}" +
-      "html[data-theme='dark'] .skd-fl-step{background:#18202c;border-color:rgba(255,255,255,.14)}" +
-      ".skd-fl-step.done{background:#15803d;border-color:#15803d;color:#fff}" +
-      ".skd-fl-arr{opacity:.45;font-weight:800;font-size:11px}" +
-      "@media print{.skd-ls-wrap,.skd-mid,.skd-feyn,.skd-flow{display:none!important}.skd-ls-hide{display:block!important}}";
+      "@media print{.skd-ls-wrap{display:none!important}.skd-ls-hide{display:block!important}}";
     document.head.appendChild(s);
   }
 
@@ -194,9 +175,6 @@
     var wrap = document.createElement("div");
     wrap.className = "skd-ls-wrap";
 
-    /* 0. Placeholder ringan (stepper 4-kotak dihapus agar bacaan tidak ramai) */
-    var flow = document.createElement("div");
-
     /* A. Filter 3 Tahap Belajar — HANYA tampil jika bab panjang (>= 7 kartu) & punya pembeda nyata (tidak pernah 0!) */
     var showCore = coreN > 0 && coreN < cardNodes.length;
     var showTrap = trapN > 0 && trapN < cardNodes.length;
@@ -257,8 +235,6 @@
           btn.addEventListener("click", function () {
             if (pre.dataset.done === "1") return;
             pre.dataset.done = "1";
-            var fPre = flow.querySelector('[data-fl="pre"]');
-            if (fPre) fPre.classList.add("done");
             var pick = parseInt(btn.dataset.j, 10);
             var ok = pick === item.a;
             pre.querySelectorAll(".skd-pre-opt").forEach(function (o, j) {
@@ -291,98 +267,6 @@
     }
 
     mat.insertBefore(wrap, mat.firstChild);
-
-    /* C. Interpolated Micro-Check (dilipat rapi agar tidak memotong fokus bacaan) */
-    if (pool.length >= 2 && cardNodes.length >= 3 && !mat.querySelector(":scope > .skd-mid")) {
-      var midItem = pool[(Math.floor(Math.random() * pool.length) + 1) % pool.length];
-      var L2 = ["A", "B", "C", "D", "E"];
-      var mid = document.createElement("details");
-      mid.className = "skd-mid";
-      mid.innerHTML =
-        '<summary class="skd-mid-h skd-chal-hd">' +
-          '<span class="skd-chal-l">' +
-            '<span class="skd-chal-ic is-mid" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>' +
-            '<span class="skd-chal-tx"><b>Tantangan 1 Soal Tengah Bab</b><small>Cek cepat apakah bacaan tadi udah beneran nempel atau masih gampang kejebak.</small></span>' +
-          '</span>' +
-          '<span class="skd-chal-cta">Tes sekarang →</span>' +
-        '</summary>' +
-        '<div class="skd-chal-body">' +
-        '<div class="skd-pre-q">' + midItem.q + '</div>' +
-        '<div class="skd-pre-opts">' +
-        midItem.o.map(function (opt, j) {
-          return '<button type="button" class="skd-pre-opt" data-j="' + j + '"><b>' + L2[j] + '.</b> <span>' + opt + '</span></button>';
-        }).join("") +
-        '</div>' +
-        '<div class="skd-pre-fb" hidden></div>' +
-        '</div>';
-      mid.querySelectorAll(".skd-pre-opt").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          if (mid.dataset.done === "1") return;
-          mid.dataset.done = "1";
-          var fBaca = flow.querySelector('[data-fl="baca"]');
-          if (fBaca) fBaca.classList.add("done");
-          var pk = parseInt(btn.dataset.j, 10);
-          var ok = pk === midItem.a;
-          mid.querySelectorAll(".skd-pre-opt").forEach(function (o, j) {
-            o.disabled = true;
-            if (j === midItem.a) o.classList.add("ok");
-            else if (j === pk) o.classList.add("no");
-          });
-          var fb = mid.querySelector(".skd-pre-fb");
-          fb.hidden = false;
-          fb.innerHTML = (ok
-            ? '<b>✓ Fokus terjaga!</b> Pemahaman lu sudah pas, lanjut baca sisanya.'
-            : '<b>Bagus dicek sekarang.</b> Kunci: ' + L2[midItem.a] + '. ' + (midItem.e || ''));
-        });
-      });
-      var anchor = cardNodes[Math.min(1, cardNodes.length - 1)];
-      if (anchor && anchor.parentNode === mat) anchor.insertAdjacentElement("afterend", mid);
-    }
-
-    /* D. Uji Feynman — Self-Explanation 1 Kalimat di Akhir Bab (Chi et al.; Fiorella & Mayer) */
-    if (!mat.querySelector(":scope > .skd-feyn")) {
-      var lid = (window.__les && window.__les.id) || "umum";
-      var fKey = "skd-feyn-" + lid;
-      var savedF = "";
-      try {
-        savedF = localStorage.getItem(fKey) || "";
-        if (!savedF) {
-          var legacyNotes = JSON.parse(localStorage.getItem("skd-notes") || "{}");
-          if (legacyNotes && legacyNotes[lid]) savedF = String(legacyNotes[lid]).slice(0, 400);
-        }
-      } catch (e) {}
-      var feyn = document.createElement("div");
-      feyn.className = "skd-feyn";
-      feyn.innerHTML =
-        '<h4 class="skd-feyn-h">Uji Feynman (30 Detik)</h4>' +
-        '<p class="skd-feyn-sub">Tulis inti bab ini dalam <b>1–2 kalimat versi bahasa lu sendiri</b> seolah lagi ngajarin teman. Kalau lu bisa jelasin sederhana, berarti udah 100% nempel!</p>' +
-        '<textarea class="skd-feyn-ta" maxlength="400" placeholder="Contoh: Inti bab ini adalah... Jebakan paling sering adalah..."></textarea>' +
-        '<div class="skd-feyn-row"><span class="skd-feyn-st">' + (savedF ? '✓ Catatan Feynman tersimpan di HP ini' : 'Otomatis tersimpan saat lu mengetik') + '</span></div>';
-      var ta = feyn.querySelector(".skd-feyn-ta");
-      ta.value = savedF;
-      if (savedF.trim()) {
-        var fFeyn = flow.querySelector('[data-fl="feyn"]');
-        if (fFeyn) fFeyn.classList.add("done");
-      }
-      var feynSyncT = 0;
-      ta.addEventListener("input", function () {
-        try {
-          localStorage.setItem(fKey, ta.value);
-          var notes = JSON.parse(localStorage.getItem("skd-notes") || "{}") || {};
-          notes[lid] = ta.value;
-          localStorage.setItem("skd-notes", JSON.stringify(notes));
-        } catch (e) {}
-        clearTimeout(feynSyncT);
-        feynSyncT = setTimeout(function () {
-          try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
-        }, 800);
-        var st = feyn.querySelector(".skd-feyn-st");
-        var fFeyn2 = flow.querySelector('[data-fl="feyn"]');
-        if (fFeyn2) fFeyn2.classList.toggle("done", ta.value.trim().length > 5);
-        if (st) st.textContent = ta.value.trim() ? "✓ Tersimpan (" + ta.value.trim().length + " karakter)" : "Otomatis tersimpan saat lu mengetik";
-      });
-      mat.appendChild(feyn);
-    }
     if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 50);
   }
 

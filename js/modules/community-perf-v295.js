@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v502 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v503 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v501 (Terbaru):</b> <b>Upgrade Pengatur Ukuran Font (75% sampai 135%)</b> yang kini sinkron &amp; skalanya merata ke seluruh elemen (judul bab, sub-judul, kartu materi, tabel, soal, opsi A-E, hingga pembahasan di Materi, Latihan, Drilling, &amp; Tryout CAT).</li>' +
+            '<li><b>v503 (Terbaru):</b> <b>Pembersihan Besar UI &amp; Performa</b>: hapus 5 progress bar &amp; 4 tombol kembali-ke-atas duplikat, hapus tombol Pomodoro melayang yang menabrak soal HP, hapus Mode Presentasi/Command Palette/Mnemonik duplikat/Feynman/Tantangan Tengah Bab/EcoBtn mati, hapus 2 lightbox zoom &amp; banner offline ganda, serta fix update real-time status <i>Drilling hari ini beres</i>.</li>' +
+            '<li><b>v501-v502:</b> Upgrade adjust font merata 75% sampai 135% (judul &amp; isi proporsional), hapus 69 titik <code>.lt-dots</code> di Latihan Bab, seimbangkan ukuran soal vs opsi A-E, &amp; rapikan lencana huruf Pre-Test.</li>' +
             '<li><b>v500:</b> Tambah <b>Pengingat Harian Drilling</b> (pilih jam belajar + status selesai harian tanpa popup ganggu), <b>Filter per Bintang &amp; Nomor Referensi Unik (#SV-xxxx)</b> + penanda <i>Sudah Dikerjakan</i> di Panel Admin, serta pilihan <b>Pengguna Lama vs Baru Buka</b> di Survei.</li>' +
             '<li><b>v495-v499:</b> Basmi LocalStorage penuh (auto-diet snapshot &amp; cache), kartu opsional Traktir Kopi setelah share survei, &amp; survei wajib setelah 1 materi + 1 latihan soal untuk pengguna baru.</li>' +
             '<li><b>v494:</b> <b>Anti-Crash iPhone/iOS &amp; HP Ringan</b> (hapus filter GPU SVG <code>feTurbulence</code> yang memicu keluar sendiri, aktifkan <code>content-visibility: auto</code>, &amp; rapikan tampilan HP), tambah <b>Trik Hafal 5 Detik (Jembatan Keledai)</b> di seluruh 25 bab, serta petunjuk 1 baris cara pakai halaman materi.</li>' +
@@ -346,22 +347,6 @@
         vp.className = "skd-ver-pill";
         vp.textContent = "✓ Kepmen PANRB 674/2026";
         mb.appendChild(vp);
-      }
-
-      // #79: Mode Presentasi button inside .skd-ltool (inline without wrapping to full-width row)
-      var ltool = les.querySelector(".skd-ltool");
-      if (ltool && !ltool.querySelector("#skdPresBtn")) {
-        var pb = document.createElement("button");
-        pb.id = "skdPresBtn";
-        pb.type = "button";
-        pb.className = "skd-u-pill";
-        pb.style.flex = "none";
-        pb.style.width = "auto";
-        pb.textContent = "Presentasi";
-        pb.title = "Perbesar teks & sembunyikan sidebar untuk belajar bareng / Zoom";
-        pb.onclick = function () { togglePresent(); };
-        var grp = ltool.querySelector(".ltool-more") || ltool.querySelector(".ltool-grp") || ltool;
-        grp.appendChild(pb);
       }
 
       // #74: Bagikan 1 Soal button inside .skd-qz-tools

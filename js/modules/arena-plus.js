@@ -82,13 +82,9 @@
     });
   }
   function updateOnlineBar() {
-    var bar = document.getElementById("skdOfflineBar");
-    if (!bar) { bar = document.createElement("div"); bar.id = "skdOfflineBar"; bar.textContent = "Mode offline aktif, tryout tetap bisa jalan & sync otomatis nanti"; document.body.appendChild(bar); }
-    bar.hidden = navigator.onLine !== false;
     if (navigator.onLine) flushOffline();
   }
   window.addEventListener("online", updateOnlineBar);
-  window.addEventListener("offline", updateOnlineBar);
 
   /* ---- #42 & #12: Peringatan waktu halus saat Tryout (skip saat tab tersembunyi / tidak di Tryout) ---- */
   var warned = {};

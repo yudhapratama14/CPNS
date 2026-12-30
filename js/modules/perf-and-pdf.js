@@ -124,48 +124,6 @@
     return run();
   };
 
-  /* ---- #2: Mode Hemat CPU toggle (respects prefers-reduced-motion) ---- */
-  var ECO_KEY = "skd-eco-cpu";
-  var ECO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>';
-  function applyEco(on) {
-    document.documentElement.classList.toggle("eco-cpu", !!on);
-    var btn = document.getElementById("skdEcoBtn");
-    if (btn) {
-      btn.setAttribute("aria-pressed", String(!!on));
-      var lbl = btn.querySelector(".eco-lbl");
-      if (lbl) lbl.textContent = on ? "Hemat: ON" : "Hemat CPU";
-      else btn.innerHTML = ECO_SVG + '<span class="eco-lbl">' + (on ? "Hemat: ON" : "Hemat CPU") + '</span>';
-    }
-  }
-  try {
-    var saved = localStorage.getItem(ECO_KEY);
-    var prefReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var lowMem = typeof navigator.deviceMemory === "number" && navigator.deviceMemory > 0 && navigator.deviceMemory <= 2;
-    var saveData = !!(navigator.connection && navigator.connection.saveData);
-    if (saved === "1" || (saved === null && (prefReduce || lowMem || saveData))) applyEco(true);
-  } catch (e) {}
-
-  function mountEcoBtn() {
-    var nav = document.getElementById("nav");
-    if (!nav || document.getElementById("skdEcoBtn")) return;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "skdEcoBtn";
-    btn.className = "skd-eco-btn";
-    btn.title = "Matikan semua animasi & efek berat biar ringan di perangkat lama";
-    var on = document.documentElement.classList.contains("eco-cpu");
-    btn.setAttribute("aria-pressed", String(on));
-    btn.innerHTML = ECO_SVG + '<span class="eco-lbl">' + (on ? "Hemat: ON" : "Hemat CPU") + '</span>';
-    btn.addEventListener("click", function () {
-      var next = !document.documentElement.classList.contains("eco-cpu");
-      applyEco(next);
-      try { localStorage.setItem(ECO_KEY, next ? "1" : "0"); } catch (e) {}
-    });
-    var me = nav.querySelector(".nav-me");
-    if (me && me.parentNode === nav) nav.insertBefore(btn, me);
-    else nav.appendChild(btn);
-  }
-
   /* ---- #72: In-App Browser detector (X / Twitter / IG / TikTok / FB / LINE / WA / Threads) ---- */
   var ua = navigator.userAgent || "";
   var isInApp = /Instagram|FBAN|FBAV|TikTok|BytedanceWebview|musical_ly|Line\/|MicroMessenger|Twitter|X-App|Threads/i.test(ua);
@@ -326,7 +284,6 @@
   };
 
   function init() {
-    mountEcoBtn();
     enhancePdfUI();
     mountInAppGlobalWarn();
     hookLastLesson();

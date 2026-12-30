@@ -636,6 +636,7 @@
           logDrillActivity(questions.length);
           window.dispatchEvent(new Event("skd-pd-change"));
           window.dispatchEvent(new Event("skd-radar"));
+          window.dispatchEvent(new Event("skd-drill-done"));
           refreshDrillStatBadge();
           mountProgresDrillCard();
         } catch (e) {}

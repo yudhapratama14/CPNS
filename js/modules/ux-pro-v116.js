@@ -15,53 +15,6 @@
     });
   }
 
-  /* ---- #41: Reading Progress Bar ---- */
-  function initReadProg() {
-    if (document.getElementById("skdReadProg")) return;
-    var bar = document.createElement("div");
-    bar.id = "skdReadProg";
-    bar.hidden = true;
-    document.body.appendChild(bar);
-    var mainEl = document.getElementById("main");
-    var update = function () {
-      var lesson = document.getElementById("lesson");
-      if (!lesson || lesson.hidden) { bar.hidden = true; return; }
-      var st = (mainEl && mainEl.scrollTop > 0) ? mainEl.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
-      var sh = (mainEl && mainEl.scrollHeight > mainEl.clientHeight + 40) ? (mainEl.scrollHeight - mainEl.clientHeight) : (document.documentElement.scrollHeight - window.innerHeight);
-      if (sh <= 20) { bar.hidden = true; return; }
-      bar.hidden = false;
-      bar.style.width = Math.max(0, Math.min(100, Math.round((st / sh) * 100))) + "%";
-    };
-    window.addEventListener("scroll", update, { passive: true });
-    if (mainEl) mainEl.addEventListener("scroll", update, { passive: true });
-  }
-
-  /* ---- #42: Lightbox Zoom untuk Gambar / Garuda / SVG ---- */
-  function initZoom() {
-    if (document.getElementById("skdZoomOv")) return;
-    var ov = document.createElement("div");
-    ov.id = "skdZoomOv";
-    ov.hidden = true;
-    ov.innerHTML = '<button type="button" id="skdZoomX" aria-label="Tutup zoom">×</button><div id="skdZoomBox"></div>';
-    document.body.appendChild(ov);
-    var box = ov.querySelector("#skdZoomBox");
-    var close = function () { ov.hidden = true; box.innerHTML = ""; };
-    ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
-    ov.querySelector("#skdZoomX").addEventListener("click", close);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ov.hidden) close(); });
-
-    document.addEventListener("click", function (e) {
-      var img = e.target.closest("#lesson img, #lesson .mc-cx svg, #lesson .skd-buku-card svg, #lesson .skd-uret-card svg, #lesson .twk-up-card svg, #lesson .int-peta-stik svg, #ar .ar-q svg");
-      if (!img) return;
-      if (img.closest("button, a")) return;
-      var w = img.getBoundingClientRect().width || 0;
-      if (w < 60) return;
-      box.innerHTML = "";
-      box.appendChild(img.cloneNode(true));
-      ov.hidden = false;
-    });
-  }
-
   /* ---- #51: Coret Opsi Jawaban (Klik Kanan untuk Eliminasi) ---- */
   function initOptStrike() {
     document.addEventListener("contextmenu", function (e) {
@@ -367,8 +320,6 @@
   function init() {
     applyFont(lsGet("skd-font") || "default");
     if (lsGet("skd-sepia") === "1") applySepia(true);
-    initReadProg();
-    initZoom();
     initOptStrike();
     initEndModal();
     tick();

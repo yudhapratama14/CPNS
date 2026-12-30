@@ -1864,34 +1864,6 @@ addEventListener("focus",bar);addEventListener("skd-radar",bar);addEventListener
   document.addEventListener("visibilitychange",lock);
   document.addEventListener("click",function(){setTimeout(lock,500)},true);
   setTimeout(lock,1500);
-  /* 3. timer fokus 25/5 */
-  var b=document.createElement("button");b.id="pmo";b.type="button";b.setAttribute("aria-label","Timer fokus belajar");
-  var toast=document.createElement("div");toast.id="pmoT";toast.setAttribute("role","status");
-  document.body.appendChild(b);document.body.appendChild(toast);
-  var mode="idle",end=0,left=25*60,iv=0,press=0,justReset=false;
-  function fmt(s){s=Math.max(0,s);return ("0"+Math.floor(s/60)).slice(-2)+":"+("0"+(s%60)).slice(-2)}
-  function say(t){toast.textContent=t;toast.style.display="block";clearTimeout(toast._t);toast._t=setTimeout(function(){toast.style.display="none"},2600)}
-  function draw(){var isP=mode.indexOf("paused-")===0;b.className=mode==="focus"?"run":mode==="rest"?"rest":isP?"paused":"";b.textContent=(mode==="rest"?"☕ ":isP?"▶ ":"⏱ ")+fmt(left);b.title=mode==="idle"?"Tap untuk mulai timer fokus 25 menit":isP?"Timer dijeda · Tap untuk lanjut, tahan untuk reset":"Timer berjalan · Tap untuk jeda, tahan untuk reset"}
-  function tick(){
-    left=Math.round((end-Date.now())/1000);
-    if(left<=0){
-      if(mode==="focus"){mode="rest";left=5*60;end=Date.now()+left*1000;vib([200,100,200]);say("25 menit selesai. Istirahat 5 menit dulu.")}
-      else{mode="idle";left=25*60;clearInterval(iv);vib([200]);say("Istirahat selesai. Lanjut sesi berikutnya?")}
-    }
-    draw();
-  }
-  function start(){mode="focus";end=Date.now()+left*1000;clearInterval(iv);iv=setInterval(tick,1000);draw()}
-  function stop(){clearInterval(iv);mode="idle";left=25*60;draw()}
-  b.addEventListener("pointerdown",function(){justReset=false;clearTimeout(press);press=setTimeout(function(){press=0;justReset=true;stop();say("Timer direset");vib(15)},900)});
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,function(){clearTimeout(press)})});
-  b.onclick=function(ev){
-    if(ev)ev.stopPropagation();
-    if(justReset){justReset=false;return}
-    if(mode==="idle"){start();say("Timer fokus dimulai");return}
-    if(mode.indexOf("paused-")===0){mode=b.dataset.m||"focus";end=Date.now()+left*1000;clearInterval(iv);iv=setInterval(tick,1000);draw();say("Timer dilanjutkan");return}
-    clearInterval(iv);left=Math.max(1,Math.round((end-Date.now())/1000));b.dataset.m=mode;mode="paused-"+mode;draw();say("Timer dijeda");
-  };
-  draw();
 })();
 ;
 
