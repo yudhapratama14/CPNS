@@ -312,7 +312,7 @@
     if (!qClean) return "";
     return (
       '<details class="skd-i60-ex">' +
-        '<summary><span>Contoh Soal Narasi (Biar Langsung Kebayang)</span><span class="skd-i60-ex-hint">Lihat</span></summary>' +
+        '<summary><span>Lihat contoh kasus singkat</span><span class="skd-i60-ex-hint">Buka</span></summary>' +
         '<div class="skd-i60-ex-body">' +
           '<p class="skd-i60-ex-q">' + escHtml(qClean) + '</p>' +
           '<div class="skd-i60-ex-ans"><b>Jawaban tepat:</b> ' + escHtml(ansClean) + '</div>' +
@@ -387,14 +387,14 @@
       card.className = "skd-inti60";
       card.setAttribute("data-sid", sid);
       var tagCls = info.mode === "hafal" ? "is-hafal" : "is-pola";
-      var tagLbl = info.mode === "hafal" ? "Wajib Hafal Poin Kunci" : "Cukup Paham Pola";
+      var tagLbl = info.mode === "hafal" ? "Perlu Hafalan" : "Paham Pola";
       var isTiuBab = /^(silo|induktif|analitis|hitung|deret|banding|cerita|ctabel|figanalogi|figserial|figmatriks)$/.test(sid);
-      var trickLabel = isTiuBab ? "⚡ Tips Cepat TIU (10 Detik):" : "⚡ Trik Hafal 5 Detik:";
+      var trickLabel = isTiuBab ? "Tips cepat:" : "Cara cepat ingat:";
       var trickHtml = TRICK[sid] ? '<div class="skd-i60-trick"><b>' + trickLabel + '</b> ' + TRICK[sid] + '</div>' : '';
       var exHtml = buildNarrativeExampleHtml(sid);
       card.innerHTML =
         '<div class="skd-inti60-hd">' +
-          '<b>Inti 60 Detik (Ringkasan Cepat Bab Ini)</b>' +
+          '<b>Inti Bab (Baca 1 Menit)</b>' +
           '<span class="skd-inti60-tags"><span class="skd-i60-tag ' + tagCls + '">' + tagLbl + '</span></span>' +
         '</div>' +
         '<ul>' + info.pts.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>' +

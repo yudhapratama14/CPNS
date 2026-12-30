@@ -694,7 +694,7 @@
           "Sila ke-5 karena mewujudkan pemerataan kesejahteraan sosial dan menghindari pemborosan"
         ],
         a: 4,
-        e: "Kunci E. Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia) menitikberatkan pemerataan hasil pembangunan, kepentingan publik luas, serta menghindari gaya hidup mewah/pemborosan. Bedakan dengan Sila ke-2 yang fokus pada harkat/martabat kemanusiaan personal. Trik Cepat: Ada kata kunci 'pemerataan pembangunan / tidak boros / akses publik luas' = langsung kunci Sila ke-5."
+        e: "Kunci E. Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia) fokus pada pemerataan hasil pembangunan, kepentingan publik luas, serta menghindari gaya hidup mewah/pemborosan. Bedakan dengan Sila ke-2 yang fokus pada harkat/martabat kemanusiaan personal. Trik Cepat: Ada kata kunci 'pemerataan pembangunan / tidak boros / akses publik luas' = langsung kunci Sila ke-5."
       },
       {
         id: "nas",
@@ -902,7 +902,7 @@
           "Masa jabatan Presiden merupakan urusan internal lembaga eksekutif yang cukup diatur melalui Peraturan Presiden"
         ],
         a: 1,
-        e: "Kunci B. Pegang hierarki hukum: Pasal 7 UUD 1945 tegas menyebut Presiden dan Wapres menjabat 5 tahun dan sesudahnya dapat dipilih kembali hanya untuk 1 kali masa jabatan. Peraturan di bawah UUD (Perppu, UU, Perpres) TIDAK BOLEH menabrak UUD 1945 — perubahan pasal UUD cuma bisa lewat amandemen MPR (Pasal 37). Opsi A, C, D, E semua keliru soal kewenangan lembaga. Trik Cepat: Aturan sudah dikunci di UUD 1945 = tidak bisa diutak-atik pakai Perppu/UU!"
+        e: "Kunci B. Pegang hierarki hukum: Pasal 7 UUD 1945 tegas menyebut Presiden dan Wapres menjabat 5 tahun dan sesudahnya dapat dipilih kembali hanya untuk 1 kali masa jabatan. Peraturan di bawah UUD (Perppu, UU, Perpres) TIDAK BOLEH menabrak UUD 1945, perubahan pasal UUD cuma bisa lewat amandemen MPR (Pasal 37). Opsi A, C, D, E semua keliru soal kewenangan lembaga. Trik Cepat: Aturan sudah dikunci di UUD 1945 = tidak bisa diutak-atik pakai Perppu/UU!"
       },
       {
         id: "pancasila",
@@ -2054,7 +2054,7 @@
         ],
         a: 1,
         s: [3, 5, 2, 1, 4],
-        e: "Skor 5 (B): Jejaring kerja efektif mengedepankan komunikasi asertif, empati, dan solusi kolaboratif (memprioritaskan data inti bersama) tanpa memotong wewenang atau menyudutkan rekan. Opsi D memalsukan data, A/E merusak sinergi, C pasif. Trik Cepat TKP Jejaring Kerja: Dialog santun dulu + cari jalan tengah kolaboratif + jaga integritas data."
+        e: "Skor 5 (B): Jejaring kerja efektif mengutamakan komunikasi asertif, empati, dan solusi kolaboratif (memprioritaskan data inti bersama) tanpa memotong wewenang atau menyudutkan rekan. Opsi D memalsukan data, A/E merusak sinergi, C pasif. Trik Cepat TKP Jejaring Kerja: Dialog santun dulu + cari jalan tengah kolaboratif + jaga integritas data."
       },
       {
         id: "pel",
@@ -2180,7 +2180,7 @@
         ],
         a: 1,
         s: [2, 5, 3, 1, 4],
-        e: "Skor 5 (B): Profesionalisme berarti tetap bertanggung jawab menuntaskan celah serah terima dari sisi kita secara proporsional: kirim berkasnya sebentar lewat kanal resmi (cuma 5 menit), rapat pimpinan aman, lalu lanjut cuti dengan tenang. Opsi D (skor 1) fatal karena nyuruh bikin data perkiraan di kontrak! Opsi A/E terlalu kaku saat kesalahan kecil berasal dari berkas yang lupa tersalin. Trik Cepat: Ada kendala darurat kecil saat cuti & solusinya di tangan kita = bantu cepat via kanal resmi, lalu lanjut istirahat!"
+        e: "Skor 5 (B): Profesionalisme berarti tetap bertanggung jawab menuntaskan celah serah terima dari sisi kita seimbang: kirim berkasnya sebentar lewat kanal resmi (cuma 5 menit), rapat pimpinan aman, lalu lanjut cuti dengan tenang. Opsi D (skor 1) fatal karena nyuruh bikin data perkiraan di kontrak! Opsi A/E terlalu kaku saat kesalahan kecil berasal dari berkas yang lupa tersalin. Trik Cepat: Ada kendala darurat kecil saat cuti & solusinya di tangan kita = bantu cepat via kanal resmi, lalu lanjut istirahat!"
       },
       {
         id: "pel",
@@ -2250,7 +2250,7 @@
         ],
         a: 0,
         s: [5, 4, 3, 2, 1],
-        e: "Skor 5 (A): Profesionalisme ASN modern menuntut fleksibilitas saat ada situasi darurat organisasi TANPA mengorbankan target utama — caranya lewat manajemen waktu & koordinasi tim. Opsi B (skor 4) komunikatif dan jujur tapi langsung minta undur tenggat; C (skor 3) kerja sendiri tanpa koordinasi; D (skor 2) terkesan menghindar; E (skor 1) bikin pendampingan tamu setengah-setengah."
+        e: "Skor 5 (A): Profesionalisme ASN modern menuntut fleksibilitas saat ada situasi darurat organisasi TANPA mengorbankan target utama, caranya lewat manajemen waktu & koordinasi tim. Opsi B (skor 4) komunikatif dan jujur tapi langsung minta undur tenggat; C (skor 3) kerja sendiri tanpa koordinasi; D (skor 2) terkesan menghindar; E (skor 1) bikin pendampingan tamu setengah-setengah."
       },
       {
         id: "anti",

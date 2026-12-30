@@ -245,7 +245,7 @@
           '<summary class="skd-chal-hd">' +
             '<span class="skd-chal-l">' +
               '<span class="skd-chal-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>' +
-              '<span class="skd-chal-tx"><b>Tes Insting 15 Detik (Pre-Test)</b><small>Coba 1 soal kilat sebelum baca biar langsung tau bagian mana yang wajib lu fokusin.</small></span>' +
+              '<span class="skd-chal-tx"><b>Cek cepat 1 soal dulu</b><small>Jawab 1 soal sebelum baca materi biar langsung ketahuan bagian mana yang perlu difokusin.</small></span>' +
             '</span>' +
             '<span class="skd-chal-cta">Coba 1 soal →</span>' +
           '</summary>' +
