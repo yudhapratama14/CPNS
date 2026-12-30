@@ -7806,3 +7806,113 @@ html[data-theme="dark"] .skd-sv-newbox > p { color: #CBD5E1; }
 .adm-srv-br-click { cursor: pointer; padding: 3px 5px; margin: 0 -5px; border-radius: 8px; transition: background .14s ease; }
 .adm-srv-br-click:hover { background: rgba(245, 158, 11, 0.1); }
 .adm-srv-br-click.is-on { background: rgba(245, 158, 11, 0.18); }
+
+/* ---- v500: Pengingat Drilling Harian & Nomor Referensi Admin ---- */
+.skd-drill-rem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.24);
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font: 700 11.5px/1.2 inherit;
+  cursor: pointer;
+}
+.skd-drill-rem.is-on { background: #FEF3C7; border-color: rgba(217, 119, 6, 0.35); color: #92400E; }
+.skd-drill-rem.is-done { background: #ECFDF5; border-color: rgba(22, 163, 74, 0.3); color: #15803D; }
+html[data-theme="dark"] .skd-drill-rem { background: rgba(37, 99, 235, 0.18); border-color: rgba(96, 165, 250, 0.35); color: #93C5FD; }
+html[data-theme="dark"] .skd-drill-rem.is-on { background: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.35); color: #FDE68A; }
+html[data-theme="dark"] .skd-drill-rem.is-done { background: rgba(22, 163, 74, 0.18); border-color: rgba(74, 222, 128, 0.35); color: #86EFAC; }
+.skd-drill-rem-pop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -8px 0 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  font-size: 12px;
+}
+html[data-theme="dark"] .skd-drill-rem-pop { background: rgba(30, 41, 59, 0.8); border-color: rgba(148, 163, 184, 0.2); }
+.skd-dr-rp-lbl { font-weight: 700; color: #475569; margin-right: 4px; }
+html[data-theme="dark"] .skd-dr-rp-lbl { color: #CBD5E1; }
+.skd-dr-rp-b {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #FFFFFF;
+  color: #0F294A;
+  font: 700 12px/1.2 inherit;
+  cursor: pointer;
+}
+.skd-dr-rp-b.is-on { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+.skd-dr-rp-b.is-off { color: #DC2626; border-color: rgba(220, 38, 38, 0.3); }
+html[data-theme="dark"] .skd-dr-rp-b { background: #1E293B; color: #E2E8F0; border-color: rgba(148, 163, 184, 0.24); }
+html[data-theme="dark"] .skd-dr-rp-b.is-on { background: #2563EB; color: #FFFFFF; border-color: #2563EB; }
+.skd-drill-rem-ban {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -4px 0 12px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1px solid rgba(217, 119, 6, 0.32);
+  color: #78350F;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+html[data-theme="dark"] .skd-drill-rem-ban { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.3); color: #FDE68A; }
+.skd-dr-rb-acts { display: flex; align-items: center; gap: 6px; }
+.skd-dr-rb-go {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: #D97706;
+  color: #FFFFFF;
+  font: 700 12px/1.2 inherit;
+  cursor: pointer;
+}
+.skd-dr-rb-x {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(120, 53, 15, 0.12);
+  color: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.adm-ref-tag {
+  font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+html[data-theme="dark"] .adm-ref-tag { background: rgba(148, 163, 184, 0.16); color: #CBD5E1; border-color: rgba(148, 163, 184, 0.25); }
+.adm-done-tog {
+  margin-left: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: transparent;
+  color: #475569;
+  font: 700 11px/1.2 inherit;
+  cursor: pointer;
+}
+.adm-done-tog.is-on {
+  background: #ECFDF5;
+  border-color: rgba(22, 163, 74, 0.35);
+  color: #15803D;
+}
+.adm-srv-row.is-done { opacity: .68; }
+html[data-theme="dark"] .adm-done-tog { color: #94A3B8; border-color: rgba(148, 163, 184, 0.25); }
+html[data-theme="dark"] .adm-done-tog.is-on { background: rgba(22, 163, 74, 0.2); color: #86EFAC; }

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v499 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v500 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v495 (Terbaru):</b> <b>Basmi LocalStorage Bengkak / Storage Penuh</b> (auto-bersihkan cache offline &amp; pangkas duplikasi <code>skd-pro-snapshots</code> yang sempat membengkak ke MB agar iPhone/Android bebas error kuota &amp; progres selalu tersimpan) + tombol 1-klik <b>Bersihkan Cache</b> di Panel Admin.</li>' +
+            '<li><b>v500 (Terbaru):</b> Tambah <b>Pengingat Harian Drilling</b> (pilih jam belajar + status selesai harian tanpa popup ganggu), <b>Filter per Bintang &amp; Nomor Referensi Unik (#SV-xxxx)</b> + penanda <i>Sudah Dikerjakan</i> di Panel Admin, serta pilihan <b>Pengguna Lama vs Baru Buka</b> di Survei.</li>' +
+            '<li><b>v495-v499:</b> Basmi LocalStorage penuh (auto-diet snapshot &amp; cache), kartu opsional Traktir Kopi setelah share survei, &amp; survei wajib setelah 1 materi + 1 latihan soal untuk pengguna baru.</li>' +
             '<li><b>v494:</b> <b>Anti-Crash iPhone/iOS &amp; HP Ringan</b> (hapus filter GPU SVG <code>feTurbulence</code> yang memicu keluar sendiri, aktifkan <code>content-visibility: auto</code>, &amp; rapikan tampilan HP), tambah <b>Trik Hafal 5 Detik (Jembatan Keledai)</b> di seluruh 25 bab, serta petunjuk 1 baris cara pakai halaman materi.</li>' +
             '<li><b>v493:</b> <b>Kurangi Popup Drastis</b> (matikan auto-popup Update &amp; Kopi melayang, Doa Belajar maks 1x/hari tanpa bertumpuk), tambah <b>Stopwatch Per Soal</b> di Latihan Bab &amp; Drilling (otomatis catat kecepatan jawab), <b>Auto-Pull Sinkron Antar-Device</b> (Laptop &harr; HP &harr; iPad otomatis gabung), hapus ringkasan duplikat di materi, &amp; tambah <b>Bekal Khusus Materi Tryout HOTS</b> (Peluang/Kombinasi, Rata-rata Gabungan, Berpapasan/Proyek, 4 Perjanjian Sejarah, &amp; Pasal UUD spesifik).</li>' +
             '<li><b>v491-v492:</b> Basmi 4 bug Materi hasil audit 25 bab (badge SIMULASI yatim, teks undefined Integritas/Bela Negara, spasi Inti 60 Detik, clipping SVG Verbal) &amp; upgrade Musik Fokus jadi <b>Upbeat Study Groove 110 BPM</b>.</li>' +

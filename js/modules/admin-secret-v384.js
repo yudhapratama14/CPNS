@@ -706,6 +706,30 @@
   var srvSel = {};
   var srvShowPrev = false;
   var srvStar = 0;
+  var srvHideDone = false;
+  var DONE_REFS_KEY = "skd-adm-done-refs";
+
+  function getDoneRefs() {
+    try {
+      var o = JSON.parse(lsGet(DONE_REFS_KEY, "{}"));
+      return (o && typeof o === "object") ? o : {};
+    } catch (e) { return {}; }
+  }
+  function setDoneRef(ref, on) {
+    var m = getDoneRefs();
+    if (on) m[ref] = Date.now();
+    else delete m[ref];
+    lsSet(DONE_REFS_KEY, JSON.stringify(m));
+  }
+  function makeRefCode(prefix, t, txt) {
+    var s = String(t || "") + "|" + String(txt || "").trim().slice(0, 120);
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return "#" + prefix + "-" + ((h >>> 0).toString(36).toUpperCase().padStart(4, "0").slice(-4));
+  }
 
   function isSurveyRow(x) {
     if (!x) return false;
@@ -722,13 +746,15 @@
     var mD = /Perangkat:\s*([^|]+)/i.exec(p);
     var mS = /Saran:\s*([\s\S]+)$/i.exec(p);
     var fitur = mF ? mF[1].split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s && s !== "-"; }) : [];
+    var saranTxt = mS ? mS[1].trim() : "";
     return {
       key: "sv_" + String(x.t || idx) + "_" + idx,
+      ref: makeRefCode("SV", x.t, saranTxt || p),
       rating: mR ? Number(mR[1]) : 0,
       fitur: fitur,
       prio: mP ? mP[1].trim() : "-",
       dev: mD ? mD[1].trim() : "-",
-      saran: mS ? mS[1].trim() : "",
+      saran: saranTxt,
       nama: x.nama || "Anonim",
       t: x.t || ""
     };
@@ -777,7 +803,7 @@
     var notes = rows.filter(function (r) { return !!r.saran; });
     if (notes.length) {
       notes.forEach(function (r, idx) {
-        lines.push((idx + 1) + '. "' + r.saran.replace(/\s+/g, " ") + '" [Rating ' + r.rating + '/5 · Prioritas: ' + r.prio + ' · ' + r.dev + (r.t ? ' · ' + fmtDate(r.t) : '') + ']');
+        lines.push((idx + 1) + '. "' + r.saran.replace(/\s+/g, " ") + '" [Ref: ' + r.ref + ' · Rating ' + r.rating + '/5 · Prioritas: ' + r.prio + ' · ' + r.dev + (r.t ? ' · ' + fmtDate(r.t) : '') + ']');
       });
     } else {
       lines.push("- (belum ada komentar tertulis, fokuskan pada ranking Prioritas Perbaikan di atas)");
@@ -842,7 +868,13 @@
       '</div>';
     }
 
-    var visRows = srvStar ? rows.filter(function (r) { return r.rating === srvStar; }) : rows;
+    var doneMap = getDoneRefs();
+    var visRows = rows.filter(function (r) {
+      if (srvStar && r.rating !== srvStar) return false;
+      if (srvHideDone && doneMap[r.ref]) return false;
+      return true;
+    });
+    var doneCount = rows.filter(function (r) { return !!doneMap[r.ref]; }).length;
     var selRows = rows.filter(function (r) { return !!srvSel[r.key]; });
     var activeRows = selRows.length ? selRows : visRows;
     var allOn = visRows.length > 0 && visRows.every(function (r) { return !!srvSel[r.key]; });
@@ -853,6 +885,7 @@
         [5, 4, 3, 2, 1].map(function (st) {
           return '<button type="button" class="adm-chip' + (srvStar === st ? ' is-on' : '') + '" data-srv-f="' + st + '">★ ' + st + ' (' + (rDist[st] || 0) + ')</button>';
         }).join("") +
+        '<button type="button" class="adm-chip' + (srvHideDone ? ' is-on' : '') + '" id="admSrvHideDone">Belum Selesai (' + (total - doneCount) + ')</button>' +
       '</div>';
 
     var promptBar =
@@ -860,8 +893,9 @@
         '<div class="adm-pbar-l">' +
           '<button type="button" class="adm-btn sm" id="admSrvSelAll">' + (allOn ? "Batal Pilih" : "Pilih Semua") + '</button>' +
           (selRows.length
-            ? '<button type="button" class="adm-btn sm" id="admSrvSelClr">Reset (' + selRows.length + ')</button>'
-            : '<span class="adm-pbar-hint">Prompt mencakup ' + (srvStar ? ('★ ' + srvStar + ' (' + visRows.length + ')') : ('semua (' + total + ')')) + ' atau centang sebagian</span>') +
+            ? '<button type="button" class="adm-btn sm" id="admSrvMarkDone">✓ Tandai Selesai (' + selRows.length + ')</button>' +
+              '<button type="button" class="adm-btn sm" id="admSrvSelClr">Reset (' + selRows.length + ')</button>'
+            : '<span class="adm-pbar-hint">Prompt mencakup ' + (srvStar ? ('★ ' + srvStar + ' (' + visRows.length + ')') : ('semua (' + visRows.length + ')')) + ' atau centang sebagian</span>') +
         '</div>' +
         '<div class="adm-acts">' +
           '<button type="button" class="adm-btn sm pri" id="admSrvCopyPrompt">Salin Prompt</button>' +
@@ -874,13 +908,16 @@
 
     var listHtml = visRows.length ? visRows.slice(0, 500).map(function (r) {
       var on = !!srvSel[r.key];
-      return '<div class="adm-row adm-pick adm-srv-row' + (r.saran ? " adm-srv-com" : "") + (on ? " is-sel" : "") + '" data-svk="' + esc(r.key) + '">' +
+      var isDone = !!doneMap[r.ref];
+      return '<div class="adm-row adm-pick adm-srv-row' + (r.saran ? " adm-srv-com" : "") + (on ? " is-sel" : "") + (isDone ? " is-done" : "") + '" data-svk="' + esc(r.key) + '">' +
         '<div class="adm-row-top">' +
           '<div class="adm-row-name">' +
             '<input type="checkbox" class="adm-chk adm-srv-chk" data-svk="' + esc(r.key) + '"' + (on ? " checked" : "") + ' aria-label="Pilih responden">' +
+            '<span class="adm-ref-tag" title="Nomor Referensi Unik">' + esc(r.ref) + '</span>' +
             '<b>' + esc(r.nama) + '</b>' +
             '<span class="adm-badge adm-srv-st">★ ' + r.rating + '/5</span>' +
             '<span class="adm-badge adm-srv-dv">' + esc(r.dev) + '</span>' +
+            '<button type="button" class="adm-done-tog' + (isDone ? ' is-on' : '') + '" data-done-ref="' + esc(r.ref) + '" title="Tandai sudah/belum dikerjakan">' + (isDone ? '✓ Selesai' : 'Tandai Selesai') + '</button>' +
           '</div>' +
           '<span class="adm-row-time" title="' + esc(fmtDate(r.t)) + '">' + esc(relTime(r.t)) + '</span>' +
         '</div>' +
@@ -1058,13 +1095,37 @@
       };
       var getVisSrv = function () {
         var allR = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow);
-        return srvStar ? allR.filter(function (r) { return r.rating === srvStar; }) : allR;
+        var dm = getDoneRefs();
+        return allR.filter(function (r) {
+          if (srvStar && r.rating !== srvStar) return false;
+          if (srvHideDone && dm[r.ref]) return false;
+          return true;
+        });
       };
       var getActiveSrv = function () {
         var allR = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow);
         var selR = allR.filter(function (r) { return !!srvSel[r.key]; });
-        return selR.length ? selR : (srvStar ? allR.filter(function (r) { return r.rating === srvStar; }) : allR);
+        return selR.length ? selR : getVisSrv();
       };
+      var hideDoneBtn = box.querySelector("#admSrvHideDone");
+      if (hideDoneBtn) hideDoneBtn.onclick = function () { srvHideDone = !srvHideDone; renderPanel(ov); };
+      var markDoneBtn = box.querySelector("#admSrvMarkDone");
+      if (markDoneBtn) markDoneBtn.onclick = function () {
+        var allR = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow);
+        var n = 0;
+        allR.forEach(function (r) { if (srvSel[r.key]) { setDoneRef(r.ref, true); delete srvSel[r.key]; n++; } });
+        if (n) notify(n + " item ditandai Selesai.");
+        renderPanel(ov);
+      };
+      box.querySelectorAll("[data-done-ref]").forEach(function (b) {
+        b.onclick = function (ev) {
+          ev.stopPropagation();
+          var ref = b.getAttribute("data-done-ref");
+          var dm = getDoneRefs();
+          setDoneRef(ref, !dm[ref]);
+          renderPanel(ov);
+        };
+      });
       box.querySelectorAll("[data-srv-f]").forEach(function (c) {
         c.onclick = function () {
           srvStar = parseInt(c.getAttribute("data-srv-f"), 10) || 0;

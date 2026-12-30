@@ -973,9 +973,12 @@
           '</div>' +
           '<div class="skd-drill-badges">' +
             '<span class="skd-drill-week">Edisi ' + esc(dy.label) + ' · Ganti ' + dy.hrsLeft + ' jam lagi</span>' +
+            '<button type="button" class="skd-drill-rem" id="skdDrillRemBtn" title="Atur pengingat harian untuk menyelesaikan drilling"></button>' +
             '<span class="skd-drill-stat" id="skdDrillStat"' + (st ? '' : ' hidden') + '>' + (st ? (st.count + ' sesi · Rata-rata ' + st.avg + '%') : '') + '</span>' +
           '</div>' +
         '</div>' +
+        '<div class="skd-drill-rem-pop" id="skdDrillRemPop" hidden></div>' +
+        '<div class="skd-drill-rem-ban" id="skdDrillRemBan" hidden></div>' +
         '<div class="skd-drill-stage">' +
           '<svg class="skd-drill-wave" viewBox="0 0 900 120" preserveAspectRatio="none" aria-hidden="true">' +
             '<path d="M-20,92 C140,18 290,18 450,62 C610,106 760,102 920,30" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round"/>' +
@@ -1039,6 +1042,91 @@
         var runD = function (s) { openDrillModal("Drilling Harian · " + dy.label, buildDailySet(s), function () { runD(Date.now()); }); };
         runD(dy.seed);
       };
+
+      /* ---- v500: Pengingat Harian Drilling (Non-Popup, Ringan) ---- */
+      var REM_KEY = "skd-drill-rem-hh";
+      var REM_NOTIF_KEY = "skd-drill-rem-notified";
+      var remBtn = card.querySelector("#skdDrillRemBtn");
+      var remPop = card.querySelector("#skdDrillRemPop");
+      var remBan = card.querySelector("#skdDrillRemBan");
+      function todayIso() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function didDrillToday() {
+        try {
+          var arr = lsJson("skd-drill-hist", []);
+          if (!Array.isArray(arr) || !arr.length) return false;
+          var tk = todayIso();
+          return arr.some(function (r) {
+            if (!r || !r.t) return false;
+            var rd = new Date(r.t);
+            var rk = rd.getFullYear() + "-" + String(rd.getMonth() + 1).padStart(2, "0") + "-" + String(rd.getDate()).padStart(2, "0");
+            return rk === tk;
+          });
+        } catch (_) { return false; }
+      }
+      function renderReminderUI() {
+        var hh = lsGet(REM_KEY, "");
+        var done = didDrillToday();
+        if (remBtn) {
+          remBtn.classList.toggle("is-done", done);
+          remBtn.classList.toggle("is-on", !done && !!hh);
+          remBtn.textContent = done
+            ? "✓ Drilling hari ini beres"
+            : (hh ? ("🔔 Pengingat " + hh + ":00") : "🔔 Pengingat Harian");
+        }
+        if (remBan) {
+          var nowH = new Date().getHours();
+          var targetH = hh ? parseInt(hh, 10) : -1;
+          var showDue = !done && targetH >= 0 && nowH >= targetH && lsGet("skd-drill-rem-dismiss", "") !== todayIso();
+          remBan.hidden = !showDue;
+          if (showDue) {
+            remBan.innerHTML =
+              '<span>⏰ <b>Waktunya Drilling Harian!</b> Selesaikan 1 sesi kilat hari ini biar ritme SKD tetap terjaga.</span>' +
+              '<div class="skd-dr-rb-acts">' +
+                '<button type="button" class="skd-dr-rb-go" id="drRemGo">Mulai Sekarang →</button>' +
+                '<button type="button" class="skd-dr-rb-x" id="drRemX" aria-label="Tutup pengingat hari ini">×</button>' +
+              '</div>';
+            remBan.querySelector("#drRemGo").onclick = function () { card.querySelector("#drBtnWeek").click(); };
+            remBan.querySelector("#drRemX").onclick = function () { lsSet("skd-drill-rem-dismiss", todayIso()); remBan.hidden = true; };
+            if (lsGet(REM_NOTIF_KEY, "") !== todayIso() && typeof Notification !== "undefined" && Notification.permission === "granted") {
+              lsSet(REM_NOTIF_KEY, todayIso());
+              try { new Notification("Saku CPNS · Pengingat Drilling Harian", { body: "Yuk selesaikan 1 sesi Drilling Harian hari ini! Cuma 10 menit." }); } catch (_) {}
+            }
+          }
+        }
+      }
+      if (remBtn && remPop) {
+        remBtn.onclick = function () {
+          var open = remPop.hidden;
+          remPop.hidden = !open;
+          if (!open) return;
+          var cur = lsGet(REM_KEY, "");
+          remPop.innerHTML =
+            '<span class="skd-dr-rp-lbl">Ingatkan saya tiap jam:</span>' +
+            ["07", "12", "18", "19", "20", "21"].map(function (h) {
+              return '<button type="button" class="skd-dr-rp-b' + (cur === h ? ' is-on' : '') + '" data-rh="' + h + '">' + h + ':00</button>';
+            }).join("") +
+            (cur ? '<button type="button" class="skd-dr-rp-b is-off" data-rh="">Matikan</button>' : '');
+          remPop.querySelectorAll("[data-rh]").forEach(function (b) {
+            b.onclick = function () {
+              var v = b.getAttribute("data-rh") || "";
+              lsSet(REM_KEY, v);
+              remPop.hidden = true;
+              if (v && typeof Notification !== "undefined" && Notification.permission === "default") {
+                try { Notification.requestPermission(); } catch (_) {}
+              }
+              renderReminderUI();
+              if (typeof window.__skdToast === "function") {
+                window.__skdToast(v ? ("Pengingat Drilling Harian aktif tiap pukul " + v + ":00 WIB") : "Pengingat Drilling Harian dimatikan", 2600);
+              }
+            };
+          });
+        };
+      }
+      renderReminderUI();
+      window.addEventListener("skd-drill-done", renderReminderUI);
       card.querySelector("#drBtnNum").onclick = function () {
         var runN = function () { openDrillModal("Drilling Numerik & Deret Fresh", genFreshNumericSet(Date.now(), 15), runN); };
         runN();
