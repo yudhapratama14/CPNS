@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v530 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v531 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v530 (Terbaru):</b> <b>Coret-coret (Scratchpad) Aktif di Semua Section</b> (Materi, Latihan Bab, Lab Interaktif, Drilling, Tryout CAT, &amp; Simpan + 10x lebih ringan di HP/iPad), <b>Fix Refresh &amp; Tombol Back</b> (tetap ingat bab terakhir saat refresh &amp; otomatis sorot/gulir ke kartu bab terakhir saat kembali ke Beranda), <b>Sinkron Cloud Lintas Perangkat</b> ikut bawa posisi baca &amp; markah bintang materi, <b>Optimasi HP Lebih Ringan</b> (matikan animasi idle berat di HP), &amp; <b>Tambah 8 Soal HOTS 2026 Baru</b> (4 TWK + 4 TIU).</li>' +
+            '<li><b>v531 (Terbaru):</b> <b>Upgrade Total Bab Pancasila (Materi + 14 Soal HOTS 6 Model BKN)</b>: lengkapi tabel 6 Kedudukan Pancasila (Dasar Negara, Ideologi, Pandangan Hidup, Kepribadian, Perjanjian Luhur, Ideologi Terbuka), aturan Hierarki Sila 1 vs Sila 4, batas tajam Sila 2 vs Sila 5, trik bedah narasi panjang <i>berturut-turut</i>, + <b>14 Soal HOTS Pancasila Baru</b> (pilihan nomor 1-5, narasi panjang multi-sila, dilema Sila 1 vs Sila 4, &amp; analisis dasar negara).</li>' +
+            '<li><b>v530:</b> <b>Coret-coret (Scratchpad) Aktif di Semua Section</b> (Materi, Latihan Bab, Lab Interaktif, Drilling, Tryout CAT, &amp; Simpan + 10x lebih ringan di HP/iPad), <b>Fix Refresh &amp; Tombol Back</b> (tetap ingat bab terakhir saat refresh &amp; otomatis sorot/gulir ke kartu bab terakhir saat kembali ke Beranda), <b>Sinkron Cloud Lintas Perangkat</b> ikut bawa posisi baca &amp; markah bintang materi, <b>Optimasi HP Lebih Ringan</b> (matikan animasi idle berat di HP), &amp; <b>Tambah 8 Soal HOTS 2026 Baru</b> (4 TWK + 4 TIU).</li>' +
             '<li><b>v529:</b> <b>Tambah 24 Soal TKP HOTS Baru Standar Kepmen PANRB 674/2026 &amp; Isu Aktual 2025-2026</b> (4 soal baru di tiap 6 aspek TKP: antrean viral medsos, Satu Data NIK, cuti bersama lintas agama, modus deepfake AI, efisiensi anggaran perjalanan dinas, polarisasi pasca-pilkada, layanan disabilitas tuli, UU PDP, dll.) dengan 5 opsi setara &amp; realistis (0% panjang = benar, 0 kata <i>"saja"</i>, acak merata A-E).</li>' +
             '<li><b>v527-v528:</b> Pembersihan menyeluruh AI-slop di seluruh 133 file JS (0 em-dash &amp; 0 klise AI) + label materi lebih natural.</li>' +
             '<li><b>v523:</b> <b>15 Soal Studi Kasus Panjang Ala CAT BKN 2026</b> (5 TWK narasi 4-5 kalimat + 5 TIU HOTS multi-syarat + 5 TKP dilema panjang skor 5 vs 4 tipis), tombol <b>Acak</b> &amp; <b>HOTS terbaru</b> di Latihan Bab biar nggak hafal urutan lama, Drilling HOTS diprioritaskan dari soal terbaru, serta <b>humanisasi bahasa pembahasan</b> biar lebih luwes &amp; nggak kaku seperti AI.</li>' +

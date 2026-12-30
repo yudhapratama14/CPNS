@@ -968,6 +968,158 @@
         ],
         a: 0,
         e: "Kunci A. Menurut EYD V & KBBI, bentuk baku konjungsi antarkalimat adalah 'Namun,' atau 'Akan tetapi,' (wajib diikuti koma). Bentuk 'Namun demikian' keliru secara kaidah (campuran 'namun' + 'meskipun demikian'), sedangkan 'Sedangkan' dan 'Tetapi' adalah konjungsi intrakalimat (bukan di awal kalimat baru). Trik Cepat EYD V: Awal kalimat = 'Namun,' atau 'Akan tetapi,' (jangan 'Tetapi' atau 'Sedangkan'!)."
+      },
+      {
+        id: "pancasila",
+        q: "Pada setiap penyusunan peraturan perundang-undangan, DPR bersama pemerintah melakukan pembahasan rancangan undang-undang dengan berpedoman pada Pancasila sebagai landasan filosofis. Hal tersebut merupakan wujud Pancasila sebagai dasar negara. Berdasarkan ilustrasi tersebut, arti penting Pancasila sebagai dasar negara yaitu...",
+        o: [
+          "Menjadi pedoman pengambilan keputusan khusus bagi para tokoh penting pemerintahan pusat",
+          "Merupakan cita-cita hukum yang mengikat dan harus ditaati oleh seluruh bangsa Indonesia",
+          "Mengakui Pancasila sebagai ideologi resmi yang telah dirumuskan para pendiri bangsa",
+          "Manifestasi dari kesepakatan politik yang pernah disusun sebelum proklamasi kemerdekaan",
+          "Menunjukkan kepada dunia internasional bahwa ideologi Pancasila dihormati seluruh rakyat"
+        ],
+        a: 1,
+        e: "Kunci B. Dalam konteks penyusunan UU/Perda, kedudukan Pancasila sebagai Dasar Negara berarti Pancasila adalah cita-cita hukum (Rechtsidee) dan sumber dari segala sumber hukum yang mengikat seluruh penyelenggara negara dan warga. Opsi A terlalu sempit (hanya tokoh penting), C/E lebih ke pengakuan ideologi/citra luar, dan D lebih ke perjanjian luhur historis. Trik Cepat: Ada kata 'penyusunan UU / landasan filosofis / dasar negara' = cita-cita hukum & sumber hukum!"
+      },
+      {
+        id: "pancasila",
+        q: "Ketika DPRD dan pemerintah provinsi merancang Peraturan Daerah tentang pengelolaan ruang publik, seluruh pasal yang disusun diuji terlebih dahulu agar tidak bertentangan dengan nilai ketuhanan, kemanusiaan, persatuan, demokrasi, dan keadilan sosial. Makna utama kedudukan Pancasila sebagai dasar negara dalam ilustrasi tersebut adalah...",
+        o: [
+          "Menjadi ciri khas budaya daerah yang membedakan provinsi tersebut dengan negara tetangga",
+          "Menjadi pedoman pergaulan sehari-hari warga dalam menjaga sopan santun bermasyarakat",
+          "Menjadi sumber dari segala sumber hukum yang menjiwai seluruh peraturan di bawahnya",
+          "Menjadi sarana promosi pariwisata dan diplomasi budaya pemerintah daerah di luar negeri",
+          "Menjadi pengingat sejarah perdebatan panitia perumus konstitusi pada masa awal merdeka"
+        ],
+        a: 2,
+        e: "Kunci C. Pasal 2 UU No. 12/2011 menegaskan Pancasila adalah sumber dari segala sumber hukum negara, sehingga setiap Perda wajib selaras dengan nilai Pancasila. Opsi A = kepribadian bangsa, Opsi B = pandangan hidup, Opsi D tidak relevan secara hukum, Opsi E = aspek historis. Trik Cepat: Menguji pasal Perda/UU terhadap Pancasila = Sumber dari segala sumber hukum."
+      },
+      {
+        id: "pancasila",
+        q: "Perhatikan kedudukan Pancasila berikut!\n1) Sebagai filter budaya asing yang masuk ke Indonesia\n2) Sebagai sumber dari segala sumber hukum\n3) Sebagai landasan dalam penyelenggaraan negara\n4) Sebagai pedoman dan arah pembangunan nasional\n5) Sebagai ciri khas yang membedakan dengan bangsa lain\nPancasila sebagai ideologi negara ditunjukkan oleh nomor...",
+        o: ["1 dan 3", "1 dan 4", "2 dan 4", "2 dan 5", "3 dan 5"],
+        a: 1,
+        e: "Kunci B (1 dan 4). Petakan satu per satu kedudukannya: (1) filter budaya asing = Ideologi Negara; (2) sumber dari segala sumber hukum = Dasar Negara; (3) landasan penyelenggaraan negara = Dasar Negara; (4) pedoman & arah pembangunan nasional = Ideologi Negara; (5) ciri khas pembeda bangsa = Kepribadian Bangsa. Jadi Ideologi Negara = 1 dan 4. Trik Cepat: Ideologi = Filter budaya asing + Arah pembangunan nasional."
+      },
+      {
+        id: "pancasila",
+        q: "Perhatikan beberapa peran Pancasila berikut!\n1) Menjadi landasan filosofis pembentukan undang-undang\n2) Menjadi pedoman bersikap warga dalam pergaulan sehari-hari\n3) Menjadi dasar penyelenggaraan pemerintahan negara\n4) Menjadi identitas khas yang membedakan Indonesia dengan bangsa lain\n5) Menjadi penyaring pengaruh globalisasi yang merusak moral bangsa\nKedudukan Pancasila sebagai dasar negara ditunjukkan oleh nomor...",
+        o: ["1 dan 2", "1 dan 3", "2 dan 4", "3 dan 5", "4 dan 5"],
+        a: 1,
+        e: "Kunci B (1 dan 3). Petakan tiap nomor: (1) landasan filosofis UU = Dasar Negara; (2) pedoman sikap warga sehari-hari = Pandangan Hidup; (3) dasar penyelenggaraan pemerintahan negara = Dasar Negara; (4) identitas pembeda dengan bangsa lain = Kepribadian Bangsa; (5) penyaring globalisasi = Ideologi Negara. Jadi Dasar Negara = 1 dan 3. Trik Cepat: Dasar Negara selalu terkait HUKUM/UU dan PENYELENGGARAAN NEGARA."
+      },
+      {
+        id: "pancasila",
+        q: "Perhatikan fungsi Pancasila dalam kehidupan berbangsa berikut!\n1) Menjadi petunjuk arah bagi warga dalam bersikap dan bertingkah laku sehari-hari\n2) Menjadi sumber hukum tertinggi yang menjiwai seluruh aturan perundang-undangan\n3) Menjadi jati diri yang membedakan karakter bangsa Indonesia dari bangsa lain\n4) Menjadi dasar pembentukan lembaga-lembaga tinggi dalam konstitusi negara\n5) Menjadi cita-cita pembangunan jangka panjang bagi pemerintah pusat dan daerah\nFungsi Pancasila sebagai pandangan hidup sekaligus kepribadian bangsa secara berturut-turut ditunjukkan oleh nomor...",
+        o: ["1 dan 2", "2 dan 4", "1 dan 3", "3 dan 5", "4 dan 5"],
+        a: 2,
+        e: "Kunci C (1 dan 3). Pandangan hidup (Weltanschauung) = petunjuk sikap warga sehari-hari (nomor 1). Kepribadian bangsa = jati diri/ciri khas pembeda Indonesia dari bangsa lain (nomor 3). Nomor 2 & 4 = Dasar Negara, nomor 5 = Ideologi Negara. Trik Cepat: Pandangan hidup = sikap harian warga; Kepribadian = ciri khas pembeda."
+      },
+      {
+        id: "pancasila",
+        q: "Pada awal kemerdekaan Indonesia, muncul perdebatan tajam mengenai dasar negara karena perbedaan pandangan antara golongan yang menginginkan negara berbasis agama tertentu, paham sekuler, dan sosialisme. Namun pada akhirnya, Pancasila diterima sebagai dasar dan ideologi negara. Alasan utama Pancasila diterima di tengah keberagaman ideologis tersebut karena Pancasila...",
+        o: [
+          "Menghapuskan seluruh paham agama, sekuler, dan sosialis dari kehidupan masyarakat Indonesia",
+          "Mampu mengakomodasi kepentingan seluruh golongan politik agar masing-masing mendapat kursi kekuasaan",
+          "Menjadi dokumen resmi pertama yang tercantum secara tertulis dalam Pembukaan UUD 1945",
+          "Digali langsung dari kepribadian, adat, dan nilai luhur yang sudah hidup di bangsa Indonesia",
+          "Merupakan gagasan impor yang nilainya paling praktis diterapkan di masa revolusi fisik"
+        ],
+        a: 3,
+        e: "Kunci D. Seperti ditegaskan Bung Karno (1 Juni 1945), Pancasila bukan ciptaan satu golongan dan bukan menghapus agama, melainkan digali dari nilai luhur dan kepribadian bangsa Indonesia sendiri (kausa materialis) sehingga bisa diterima seluruh komponen bangsa. Opsi A salah (Pancasila tidak menghapus agama), B terlalu transaksional, C hanya fakta administratif, E salah karena bukan gagasan impor. Trik Cepat: Alasan Pancasila diterima semua golongan = digali dari nilai luhur & kepribadian bangsa sendiri!"
+      },
+      {
+        id: "pancasila",
+        q: "Perkembangan teknologi kecerdasan buatan dan ekonomi digital menuntut pemerintah menerbitkan aturan perlindungan data pribadi dan etika ruang siber tanpa harus mengubah lima sila Pancasila. Hal tersebut menunjukkan keunggulan Pancasila sebagai ideologi terbuka, yaitu...",
+        o: [
+          "Nilai dasarnya dapat diganti sewaktu-waktu mengikuti tren politik internasional terkini",
+          "Nilai dasarnya tetap, sedangkan nilai instrumentalnya berkembang menjawab tantangan zaman",
+          "Seluruh aturan hukum dari negara maju dapat langsung diterapkan tanpa penyaringan nilai",
+          "Setiap daerah bebas menafsirkan ulang rumusan lima sila sesuai kebutuhan ekonomi lokal",
+          "Pancasila tidak memerlukan peraturan turunan karena lima silanya sudah mengatur hal teknis"
+        ],
+        a: 1,
+        e: "Kunci B. Ideologi terbuka memiliki 3 lapis nilai: Nilai Dasar (5 sila tetap dan tidak berubah), Nilai Instrumental (UU/PP/kebijakan seperti UU PDP yang dinamis mengikuti zaman), dan Nilai Praksis (perilaku nyata). Opsi A dan D salah karena nilai dasar tidak boleh diubah/ditafsir bebas; C salah karena tetap ada filter nilai; E salah karena justru perlu UU turunan. Trik Cepat: Ideologi Terbuka = Nilai Dasar TETAP, Nilai Instrumental (UU) BERKEMBANG."
+      },
+      {
+        id: "pancasila",
+        q: "Kelurahan Sukamaju mengalami bencana banjir yang merendam permukiman RW 08 yang dihuni warga dengan latar belakang beragam. Pak Darmawan selaku Ketua RW segera mengumpulkan para ketua RT untuk bermusyawarah menentukan lokasi posko pengungsian. Di lapangan, ia meminta relawan memprioritaskan evakuasi lansia, anak-anak, dan ibu hamil serta memastikan semua korban mendapat layanan kesehatan tanpa membedakan status ekonomi. Ketika muncul desas-desus yang menyudutkan warga pendatang sebagai penyebab saluran air tersumbat, Pak Darmawan segera meluruskan informasi itu dan menggerakkan kerja bakti lintas RT demi menjaga kerukunan lingkungan. Setelah banjir surut, ia menyalurkan sisa kas RW untuk membantu pemulihan modal pedagang kecil terdampak. Tindakan Pak Darmawan yang mencerminkan pengamalan Sila Kedua dan Sila Ketiga secara berturut-turut adalah...",
+        o: [
+          "Membuat posko pengungsian bersama ketua RT dan meredam isu pemecah belah warga",
+          "Mengutamakan evakuasi kelompok rentan dan mengumpulkan ketua RT untuk bermusyawarah",
+          "Menyalurkan bantuan modal pedagang kecil dan menggerakkan kerja bakti lintas RT",
+          "Mengutamakan evakuasi kelompok rentan dan menggerakkan kerja bakti lintas RT",
+          "Menyalurkan bantuan modal pedagang kecil dan meluruskan desas-desus di lingkungan"
+        ],
+        a: 3,
+        e: "Kunci D. Beri label angka sila pada 4 aksi Pak Darmawan: (1) kumpulkan ketua RT musyawarah = Sila 4; (2) prioritas evakuasi lansia/anak/ibu hamil & layanan kesehatan non-diskriminatif = Sila 2 (Kemanusiaan); (3) luruskan isu & kerja bakti lintas RT demi kerukunan = Sila 3 (Persatuan); (4) bantuan modal pedagang kecil = Sila 5 (Keadilan Sosial). Karena soal minta Sila 2 lalu Sila 3 secara berturut-turut, yang tepat adalah D! Opsi B terbalik/masuk Sila 4, Opsi C/E diawali Sila 5. Trik Cepat: Tandai angka (4-2-3-5) langsung di tiap kalimat narasi!"
+      },
+      {
+        id: "pancasila",
+        q: "Di Desa Harapan yang terdiri atas beragam suku dan agama, Puskesmas setempat menghadapi lonjakan kasus demam berdarah. Kepala Desa bersama tokoh masyarakat menggelar rembuk desa untuk menyepakati jadwal fogging dan pembagian tugas tiap dusun. Ia juga menginstruksikan tenaga kesehatan melayani pasien kurang mampu dengan empati penuh tanpa menanyakan asal-usul atau kemampuan bayar terlebih dahulu. Agar tidak terjadi saling menyalahkan antar-dusun, Kepala Desa mengajak pemuda lintas dusun bergotong royong membersihkan selokan perbatasan secara serentak. Di akhir bulan, desa menyisihkan dana alokasi khusus untuk memberi bantuan bibit tanaman obat bagi keluarga prasejahtera agar kemandirian ekonomi warga meningkat. Tindakan Kepala Desa yang mencerminkan pengamalan Sila Keempat dan Sila Kelima secara berturut-turut adalah...",
+        o: [
+          "Melayani pasien kurang mampu dengan penuh empati dan menggelar rembuk desa bersama warga",
+          "Menggelar rembuk desa menentukan jadwal fogging dan memberi bantuan bibit untuk ekonomi warga",
+          "Mengajak pemuda lintas dusun membersihkan selokan dan memberi bantuan bibit keluarga prasejahtera",
+          "Menggelar rembuk desa menentukan jadwal fogging dan melayani pasien tanpa membedakan asal-usul",
+          "Mengajak pemuda lintas dusun membersihkan selokan dan melayani pasien kurang mampu dengan empati"
+        ],
+        a: 1,
+        e: "Kunci B. Petakan 4 aksi dalam narasi: rembuk desa sepakati jadwal = Sila 4; layani pasien penuh empati tanpa beda asal-usul = Sila 2; pemuda lintas dusun bersih-bersih cegah saling salahkan = Sila 3; bantuan bibit tingkatkan kemandirian ekonomi keluarga prasejahtera = Sila 5. Soal meminta Sila 4 lalu Sila 5 secara berturut-turut, maka jawabannya B! Trik Cepat: Cek kata 'berturut-turut' lalu cocokkan label (4 -> 5)."
+      },
+      {
+        id: "pancasila",
+        q: "Saat revitalisasi pasar tradisional di sebuah kecamatan, sempat muncul kekhawatiran pedagang lama akan tergusur oleh pedagang baru dari luar daerah. Camat segera mempertemukan perwakilan pedagang lama dan baru untuk bermusyawarah menyusun tata letak kios bersama. Camat juga menengahi ketegangan dengan menegaskan bahwa seluruh pedagang adalah bagian dari warga bangsa yang harus hidup rukun memajukan ekonomi kecamatan. Untuk lapak sementara, Camat memastikan pedagang lansia dan penyandang disabilitas mendapat posisi lantai dasar yang aman dan mudah diakses. Selain itu, retribusi kebersihan ditetapkan secara adil sesuai luas kios agar tidak memberatkan pedagang kecil. Tindakan Camat yang mencerminkan pengamalan Sila Ketiga dan Sila Kedua secara berturut-turut adalah...",
+        o: [
+          "Mempertemukan perwakilan pedagang bermusyawarah dan menetapkan retribusi sesuai luas kios",
+          "Menempatkan pedagang lansia di lantai dasar dan menegaskan persatuan seluruh pedagang pasar",
+          "Menegaskan persatuan pedagang agar rukun dan menempatkan pedagang lansia di lantai dasar",
+          "Menegaskan persatuan seluruh pedagang agar hidup rukun dan menetapkan retribusi sesuai luas kios",
+          "Mempertemukan perwakilan pedagang bermusyawarah dan menempatkan pedagang lansia di lantai dasar"
+        ],
+        a: 2,
+        e: "Kunci C. Petakan 4 aksi Camat: musyawarah tata letak kios = Sila 4; menegaskan persatuan & kerukunan antarpedagang = Sila 3; memberi akses aman lantai dasar untuk lansia/disabilitas = Sila 2 (Kemanusiaan); menetapkan retribusi adil sesuai luas kios = Sila 5. Hati-hati jebakan Opsi B yang isinya benar tapi urutannya terbalik (Sila 2 lalu Sila 3)! Soal minta Sila 3 lalu Sila 2 secara berturut-turut -> C. Trik Cepat: Jangan tertukar urutan di opsi yang hampir kembar (B vs C)!"
+      },
+      {
+        id: "pancasila",
+        q: "Perhatikan beberapa sikap dalam kehidupan bermasyarakat sehari-hari berikut!\n1) Membagi tugas kerja kelompok secara adil sesuai kemampuan\n2) Tidak membedakan pertemanan berdasarkan suku, agama, dan ras\n3) Memberikan santunan kepada anak yatim dan korban musibah\n4) Melaksanakan hak dan kewajiban dengan penuh tanggung jawab\n5) Menghargai hasil karya dan jerih payah orang lain\nBerdasarkan pernyataan tersebut, sikap yang mencerminkan pengamalan Sila Kedua Pancasila ditunjukkan oleh nomor...",
+        o: ["1 dan 2", "1 dan 4", "2 dan 3", "3 dan 5", "4 dan 5"],
+        a: 2,
+        e: "Kunci C (2 dan 3). Bedakan tajam Sila 2 vs Sila 5: (1) bagi tugas adil = Sila 5; (2) tidak membedakan pertemanan berdasar suku/ras (persamaan derajat manusia) = Sila 2; (3) santunan anak yatim/korban musibah (kegiatan kemanusiaan) = Sila 2; (4) seimbangkan hak-kewajiban = Sila 5; (5) hargai hasil karya orang lain = Sila 5. Jadi Sila Kedua = 2 dan 3! Trik Cepat: Empati personal & non-diskriminasi derajat = Sila 2; adil bagi tugas/kewajiban/hasil karya = Sila 5."
+      },
+      {
+        id: "pancasila",
+        q: "Perhatikan beberapa perilaku warga berikut!\n1) Menggunakan produk buatan perajin lokal untuk kebutuhan sehari-hari\n2) Tidak memaksakan pendapat pribadi saat diskusi penentuan program RT\n3) Mengutamakan kepentingan umum di atas kepentingan kelompok sendiri\n4) Menerima dan menjalankan keputusan rapat warga dengan penuh tanggung jawab\n5) Menggalang dana kemanusiaan bagi korban gempa bumi di provinsi lain\nPerilaku yang mencerminkan pengamalan Sila Ketiga Pancasila ditunjukkan oleh nomor...",
+        o: ["1 dan 3", "1 dan 5", "2 dan 4", "2 dan 3", "4 dan 5"],
+        a: 0,
+        e: "Kunci A (1 dan 3). Petakan tiap nomor: (1) memakai produk lokal/cinta tanah air = Sila 3; (2) tidak memaksakan pendapat dalam diskusi = Sila 4; (3) mengutamakan kepentingan umum/bangsa di atas kelompok = Sila 3; (4) jalankan hasil rapat dengan tanggung jawab = Sila 4; (5) galang dana korban bencana = Sila 2. Jadi Sila Ketiga = 1 dan 3. Trik Cepat: Cinta produk lokal + dahulukan kepentingan bangsa/umum = Sila 3."
+      },
+      {
+        id: "pancasila",
+        q: "Pada perayaan hari raya suatu umat beragama di lingkungan warga, pengurus RT berencana mengadakan acara ramah tamah lintas warga tepat setelah ibadah selesai. Sebagian panitia mengusulkan agar durasi ibadah dipersingkat supaya seluruh tamu undangan dapat hadir tepat waktu. Sikap yang paling sesuai dengan pengamalan Sila Pertama Pancasila adalah...",
+        o: [
+          "Membicarakan durasi ibadah dan ramah tamah dalam rapat warga agar kedua acara mendapat porsi waktu seimbang",
+          "Mengusulkan agar ibadah dimulai jauh lebih awal sehingga jadwal ramah tamah yang disepakati tetap terjaga",
+          "Menyesuaikan waktu pelaksanaan ramah tamah dengan jadwal ibadah yang ditentukan oleh umat yang merayakan",
+          "Meminta perwakilan tiap agama ikut menyepakati susunan ibadah agar acara mencerminkan toleransi bersama",
+          "Mengumpulkan masukan dari tamu undangan untuk memilih jadwal yang dapat dihadiri oleh paling banyak warga"
+        ],
+        a: 2,
+        e: "Kunci C. Ini jebakan hierarki Sila 1 vs Sila 4 favorit BKN! Semua opsi terdengar sopan dan demokratis, tetapi urusan durasi, waktu, dan tata cara ibadah adalah hak penuh (otonomi) umat yang merayakan (Sila Pertama). Musyawarah (Opsi A/D/E) atau menggeser jam ibadah (Opsi B) tetap merupakan bentuk campur tangan terhadap kebebasan beribadah. Acara ramah tamah yang wajib menyesuaikan jadwal ibadah! Trik Cepat: Sila 1 > Sila 4 dalam urusan ibadah, acara sosial selalu mengalah ke jadwal ibadah."
+      },
+      {
+        id: "pancasila",
+        q: "Sebuah instansi pemerintah daerah hendak mengadakan rapat koordinasi besar pada hari Jumat siang yang jadwalnya beririsan dengan waktu pelaksanaan ibadah wajib sebagian pegawai. Beberapa anggota panitia menyarankan agar rapat tetap dimulai tepat pukul 12.00 dan pegawai yang beribadah menyusul di tengah sesi supaya jadwal narasumber tidak mundur. Sikap yang paling mencerminkan pengamalan Sila Pertama Pancasila adalah...",
+        o: [
+          "Mengadakan pemungutan suara cepat di grup kantor untuk menentukan apakah rapat dimulai sebelum atau sesudah ibadah",
+          "Menjadwalkan rapat koordinasi di luar waktu ibadah wajib sehingga seluruh pegawai dapat beribadah dengan tenang",
+          "Meminta pegawai yang beribadah mengirim satu perwakilan dari tiap bidang agar seluruh kursi rapat tetap terisi",
+          "Menyediakan rekaman siaran ulang rapat bagi pegawai yang terlambat datang karena menjalankan ibadah wajib",
+          "Mempersingkat waktu jeda istirahat ibadah menjadi dua puluh menit agar seluruh agenda rapat selesai tepat waktu"
+        ],
+        a: 1,
+        e: "Kunci B. Sila Pertama menjamin kebebasan dan ketenangan menjalankan ibadah sesuai keyakinan tanpa tekanan jadwal kerja atau suara mayoritas. Opsi A (voting soal waktu ibadah), C (minta diwakilkan), D (biarkan tertinggal sesi), dan E (memotong waktu ibadah) semuanya tetap mengorbankan hak ibadah pegawai. Opsi B memberi ruang utuh bagi ibadah lalu menjalankan rapat dengan tenang. Trik Cepat: Hak ibadah tidak boleh divoting atau dipotong, jadwalkan agenda di luar jam ibadah!"
       }
     ];
 

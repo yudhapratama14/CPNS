@@ -96,14 +96,31 @@
     '<p class="fn"><b>6 Urusan Absolut Pemerintah Pusat (Jembatan Keledai: PO-HAN-KAM-YUS-MON-AG):</b> (1) <b>Po</b>litik Luar Negeri, (2) Perta<b>han</b>an, (3) Kea<b>kam</b>anan, (4) <b>Yus</b>tisi (hukum/peradilan), (5) <b>Mon</b>eter &amp; Fiskal Nasional (mata uang, pajak pusat, bea masuk), (6) <b>Ag</b>ama. Daerah dilarang membuat Perda yang menabrak 6 urusan ini.</p>'
   );
 
-  /* ---- #7: Peta Kritis 45 Butir Pancasila & Pasangan Rawan Ketuker (pancasila) ---- */
+  /* ---- #7: Peta Kritis Pancasila: 6 Kedudukan, Pasangan Rawan Ketuker & 6 Model Soal HOTS (pancasila) ---- */
   add("pancasila",
-    '<h4>Peta Kritis Pasangan Sila Rawan Ketuker &amp; 3 Tingkat Nilai Pancasila</h4>' +
+    '<h4>Peta 6 Kedudukan &amp; Fungsi Pancasila (Kunci Soal Pilihan Nomor 1-5)</h4>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Kedudukan Pancasila</th><th>Ciri Khas di Soal BKN (Kata Kunci)</th></tr></thead><tbody>' +
+    '<tr><td><b>1. Dasar Negara</b><br><i>(Staatsfundamentalnorm)</i></td><td><b>Cita-cita hukum</b> (<i>Rechtsidee</i>) yang wajib ditaati seluruh bangsa, <b>sumber dari segala sumber hukum</b> (Pasal 2 UU 12/2011), serta <b>landasan penyelenggaraan negara</b> dan penyusunan RUU/Perda oleh DPR &amp; pemerintah.</td></tr>' +
+    '<tr><td><b>2. Ideologi Negara</b></td><td><b>Filter/penyaring budaya asing</b> yang masuk, <b>pedoman dan arah pembangunan nasional</b>, serta sistem nilai pemersatu cita-cita bangsa.</td></tr>' +
+    '<tr><td><b>3. Pandangan Hidup</b><br><i>(Weltanschauung)</i></td><td>Pedoman <b>sikap dan perilaku warga sehari-hari</b> dalam bermasyarakat, berinteraksi, dan menyelesaikan masalah hidup.</td></tr>' +
+    '<tr><td><b>4. Kepribadian / Jiwa Bangsa</b></td><td><b>Ciri khas yang membedakan Indonesia dengan bangsa lain</b>; digali langsung dari nilai luhur nusantara (inilah alasan utama Pancasila diterima di tengah perdebatan paham agama, sekuler, dan sosialis saat awal kemerdekaan).</td></tr>' +
+    '<tr><td><b>5. Perjanjian Luhur Bangsa</b></td><td>Kesepakatan final para pendiri bangsa (PPKI, 18 Agustus 1945) yang mengikat seluruh rakyat lintas golongan.</td></tr>' +
+    '<tr><td><b>6. Ideologi Terbuka</b></td><td><b>Nilai Dasar</b> tetap (5 sila), <b>Nilai Instrumental</b> berkembang lewat UU/PP/Perda, <b>Nilai Praksis</b> hidup dalam perilaku harian; adaptif zaman tanpa mengubah jati diri.</td></tr>' +
+    '</tbody></table></div>' +
+
+    '<h4>Peta Kritis Pasangan Sila Rawan Ketuker &amp; Aturan Hierarki Sila (HOTS)</h4>' +
     '<div class="tbw"><table class="tb"><thead><tr><th>Pasangan Rawan Ketuker</th><th>Cara Bedakan dalam 3 Detik</th></tr></thead><tbody>' +
-    '<tr><td><b>Sila 2 vs Sila 5</b></td><td><b>Sila 2 (Kemanusiaan):</b> fokus ke <b>martabat &amp; hak asasi personal</b> (empati, bantu korban bencana, anti-perundungan, kesetaraan derajat manusia).<br><b>Sila 5 (Keadilan Sosial):</b> fokus ke <b>keseimbangan hak-kewajiban, hasil karya, pemerataan ekonomi, gotong royong, tidak boros/hidup mewah</b>.</td></tr>' +
-    '<tr><td><b>Sila 3 vs Sila 4</b></td><td><b>Sila 3 (Persatuan):</b> fokus ke <b>keutuhan bangsa, cinta produk dalam negeri, menempatkan kepentingan bangsa di atas golongan</b>.<br><b>Sila 4 (Kerakyatan):</b> fokus ke <b>musyawarah mufakat, tidak memaksakan kehendak, menjalankan hasil rapat dengan iktikad baik</b>.</td></tr>' +
-    '<tr><td><b>Nilai Dasar vs Instrumental vs Praksis</b></td><td><b>Dasar:</b> tetap/fundamental (5 sila di Pembukaan UUD).<br><b>Instrumental:</b> aturan tertulis (UUD, UU, PP, Perda, kebijakan).<br><b>Praksis:</b> perilaku nyata sehari-hari (antre tertib, layani warga tanpa diskriminasi).</td></tr>' +
-    '</tbody></table></div>'
+    '<tr><td><b>Sila 1 vs Sila 4 (Hierarki Sila!)</b></td><td><b>Sila 1 (Ketuhanan)</b> menjamin otonomi &amp; kebebasan beribadah. <b>Musyawarah/rapat (Sila 4) TIDAK BOLEH</b> dipakai untuk memotong durasi, menggeser, atau mengatur tata ibadah suatu umat beragama. Acara sosial/ramah tamah yang wajib menyesuaikan jadwal ibadah umat tersebut!</td></tr>' +
+    '<tr><td><b>Sila 2 vs Sila 5 (Favorit Nomor 1-5)</b></td><td><b>Sila 2 (Kemanusiaan):</b> martabat &amp; empati personal: <i>tidak membedakan pertemanan berdasar suku/ras, santunan anak yatim, prioritas evakuasi lansia/anak/ibu hamil, layanan kesehatan tanpa beda status, bela kebenaran</i>.<br><b>Sila 5 (Keadilan Sosial):</b> hak-kewajiban &amp; pemerataan ekonomi: <i>membagi tugas secara adil, laksanakan kewajiban penuh tanggung jawab, menghargai hasil karya orang lain, bantuan modal usaha/ekonomi, tidak boros/hidup mewah</i>.</td></tr>' +
+    '<tr><td><b>Sila 3 vs Sila 4</b></td><td><b>Sila 3 (Persatuan):</b> keutuhan &amp; kerukunan lintas golongan: <i>meluruskan isu pemecah belah, kerja bakti lintas RT/suku, cinta produk dalam negeri, dahulukan kepentingan bangsa</i>.<br><b>Sila 4 (Kerakyatan):</b> proses ambil keputusan: <i>kumpulkan ketua RT untuk musyawarah, tidak paksakan kehendak, jalankan hasil rapat dengan tanggung jawab</i>.</td></tr>' +
+    '</tbody></table></div>' +
+
+    '<h4>Trik Bedah Soal Narasi Panjang Multi-Sila ("Secara Berturut-turut")</h4>' +
+    '<ul>' +
+      '<li><b>Beri angka sila langsung saat membaca:</b> Di narasi 6-7 kalimat (misal kasus banjir atau pelayanan desa), satu tokoh biasanya melakukan 4 aksi sekaligus. Tandai cepat: <i>musyawarah = 4</i>, <i>evakuasi rentan = 2</i>, <i>redam isu &amp; kerja bakti lintas RT = 3</i>, <i>bantuan modal usaha = 5</i>.</li>' +
+      '<li><b>Cek urutan kata "secara berturut-turut":</b> Kalau soal minta <b>Sila ke-2 dan Sila ke-3</b>, aksi pertama di opsi WAJIB Sila 2 dan aksi kedua WAJIB Sila 3. Opsi yang terbalik urutannya atau menyelipkan aksi Sila 4/5 langsung coret!</li>' +
+      '<li><b>Waspada jebakan "semua opsi tampak toleran":</b> Pada soal Sila 1, opsi yang mengajak <i>rapat menyepakati durasi ibadah</i> atau <i>minta perwakilan agama lain mengatur acara ibadah</i> adalah jebakan halus: urusan ibadah adalah hak penuh umat yang menjalankan.</li>' +
+    '</ul>'
   );
 
   /* ---- #8, #9, #10: EYD V, 100 Kata Baku BKN, Kalimat Efektif & Paragraf (bhs) ---- */
