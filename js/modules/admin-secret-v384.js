@@ -695,6 +695,106 @@
     );
   }
 
+  function isSurveyRow(x) {
+    if (!x) return false;
+    var p = String(x.pesan || "");
+    var h = String(x.hal || "");
+    return /^\[SURVEI\]/i.test(p) || /survei/i.test(h);
+  }
+
+  function parseSurveyRow(x) {
+    var p = String(x.pesan || "");
+    var mR = /Rating:\s*(\d)\s*\/\s*5/i.exec(p);
+    var mF = /Fitur:\s*([^|]+)/i.exec(p);
+    var mP = /Prioritas:\s*([^|]+)/i.exec(p);
+    var mD = /Perangkat:\s*([^|]+)/i.exec(p);
+    var mS = /Saran:\s*([\s\S]+)$/i.exec(p);
+    var fitur = mF ? mF[1].split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s && s !== "-"; }) : [];
+    return {
+      rating: mR ? Number(mR[1]) : 0,
+      fitur: fitur,
+      prio: mP ? mP[1].trim() : "-",
+      dev: mD ? mD[1].trim() : "-",
+      saran: mS ? mS[1].trim() : "",
+      nama: x.nama || "Anonim",
+      t: x.t || ""
+    };
+  }
+
+  function renderSurveyTab() {
+    var key = lsGet(ADM_KEY_LS, "").trim();
+    if (!key) {
+      return '<div class="adm-key-box"><b>Hubungkan Admin Key dulu</b><p>Masuk ke tab <b>Saran</b> lalu simpan ADMIN_KEY untuk memuat hasil Survei live dari Google Sheet.</p></div>';
+    }
+    if (state.sarLoading && !state.sarLoaded) {
+      return '<div class="adm-empty">Memuat rekap survei dari server...</div>';
+    }
+    var rows = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow);
+    var total = rows.length;
+    var sumR = 0, rCnt = 0;
+    var rDist = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    var fMap = {}, pMap = {}, dMap = {};
+    rows.forEach(function (r) {
+      if (r.rating >= 1 && r.rating <= 5) { sumR += r.rating; rCnt++; rDist[r.rating]++; }
+      r.fitur.forEach(function (f) { fMap[f] = (fMap[f] || 0) + 1; });
+      if (r.prio && r.prio !== "-") pMap[r.prio] = (pMap[r.prio] || 0) + 1;
+      if (r.dev && r.dev !== "-") dMap[r.dev] = (dMap[r.dev] || 0) + 1;
+    });
+    var avg = rCnt ? (sumR / rCnt).toFixed(1) : "0.0";
+    function topOf(map) {
+      var ks = Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
+      return ks.length ? ks[0] : "-";
+    }
+    function renderBars(title, map, denom) {
+      var ks = Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
+      if (!ks.length) return "";
+      var base = Math.max(1, denom || total);
+      return '<div class="adm-sec">' + esc(title) + '</div><div class="adm-list" style="margin-bottom:12px">' +
+        ks.map(function (k) {
+          var v = map[k], pct = Math.round((v / base) * 100);
+          return '<div class="adm-row" style="padding:8px 12px">' +
+            '<div class="adm-row-top"><b>' + esc(k) + '</b><span class="adm-row-time">' + v + ' (' + pct + '%)</span></div>' +
+            '<div style="height:6px;border-radius:999px;background:rgba(15,23,42,.08);overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:' + pct + '%;background:#2563EB;border-radius:999px"></i></div>' +
+          '</div>';
+        }).join("") + '</div>';
+    }
+
+    var toolbar =
+      '<div class="adm-toolbar" style="margin-bottom:12px">' +
+        '<button type="button" class="adm-btn sm" id="admRefSrv">Refresh</button>' +
+        '<button type="button" class="adm-btn sm" id="admPrevSrv">Preview Modal Survei</button>' +
+      '</div>';
+
+    if (!total) {
+      return toolbar +
+        '<div class="adm-empty"><b>Belum ada responden survei yang masuk.</b><br><small>Survei baru aktif di v426+ (muncul 1x setelah user aktif 90 detik). Klik <b>Preview Modal Survei</b> di atas untuk langsung tes kirim.</small></div>';
+    }
+
+    var listHtml = rows.slice(0, 50).map(function (r) {
+      return '<div class="adm-row">' +
+        '<div class="adm-row-top">' +
+          '<div class="adm-row-name"><b>' + esc(r.nama) + '</b><span class="adm-badge" style="background:#FEF3C7;color:#92400E">★ ' + r.rating + '/5</span><span class="adm-badge">' + esc(r.dev) + '</span></div>' +
+          '<span class="adm-row-time" title="' + esc(fmtDate(r.t)) + '">' + esc(relTime(r.t)) + '</span>' +
+        '</div>' +
+        '<p class="adm-row-msg" style="font-size:12.5px"><b>Prioritas:</b> ' + esc(r.prio) + (r.fitur.length ? ' · <b>Fitur:</b> ' + esc(r.fitur.join(", ")) : '') + '</p>' +
+        (r.saran ? '<p class="adm-row-msg" style="margin-top:4px;color:#0F172A">"' + esc(r.saran) + '"</p>' : '') +
+      '</div>';
+    }).join("");
+
+    return toolbar +
+      '<div class="adm-grid">' +
+        '<div class="adm-stat"><small>Total Responden</small><b>' + total + '</b></div>' +
+        '<div class="adm-stat"><small>Rata-rata Rating</small><b>★ ' + avg + ' / 5</b></div>' +
+        '<div class="adm-stat"><small>Prioritas Utama</small><b style="font-size:13px">' + esc(topOf(pMap)) + '</b></div>' +
+        '<div class="adm-stat"><small>Perangkat Dominan</small><b style="font-size:13px">' + esc(topOf(dMap)) + '</b></div>' +
+      '</div>' +
+      renderBars("Prioritas Perbaikan Terbanyak", pMap, total) +
+      renderBars("Fitur Paling Sering Dipakai", fMap, total) +
+      renderBars("Perangkat Pengguna", dMap, total) +
+      '<div class="adm-sec">Responden Terbaru (' + total + ')</div>' +
+      '<div class="adm-list">' + listHtml + '</div>';
+  }
+
   function renderPanel(ov) {
     if (!ov || ov.hidden) return;
     var box = ov.querySelector("#skdAdmBox");
@@ -741,9 +841,12 @@
     if (tab === "sys") body = renderSystemTab(st);
     else if (tab === "don") body = renderDonateTab();
     else if (tab === "sar") body = renderSaranTab();
+    else if (tab === "srv") body = renderSurveyTab();
     else body = renderQaTab(st);
 
+    var srvCount = (state.sarList || []).filter(isSurveyRow).length;
     var baruBadge = (state.sarStat && state.sarStat.baru > 0) ? (' <span class="adm-dot">' + state.sarStat.baru + '</span>') : "";
+    var srvBadge = srvCount > 0 ? (' <span class="adm-dot" style="background:#2563EB">' + srvCount + '</span>') : "";
 
     box.innerHTML =
       '<div class="adm-hd"><h3>Panel Admin Saku CPNS</h3><div class="adm-hd-r"><button type="button" class="adm-btn sm" id="admLock">Kunci</button><button type="button" class="adm-x" id="admX" aria-label="Tutup">×</button></div></div>' +
@@ -751,6 +854,7 @@
         '<button type="button" class="' + (tab === "sys" ? "is-on" : "") + '" data-at="sys">Sistem</button>' +
         '<button type="button" class="' + (tab === "don" ? "is-on" : "") + '" data-at="don">Donate</button>' +
         '<button type="button" class="' + (tab === "sar" ? "is-on" : "") + '" data-at="sar">Saran' + baruBadge + '</button>' +
+        '<button type="button" class="' + (tab === "srv" ? "is-on" : "") + '" data-at="srv">Survei' + srvBadge + '</button>' +
         '<button type="button" class="' + (tab === "qa" ? "is-on" : "") + '" data-at="qa">QA &amp; Data</button>' +
       '</div>' +
       '<div class="adm-body">' + body + '</div>';
@@ -763,7 +867,7 @@
         renderPanel(ov);
         if (tab === "sys" && !state.sysLoaded) loadSystemData(ov, false);
         if (tab === "don" && !state.donLoaded) loadDonors(ov, false);
-        if (tab === "sar" && !state.sarLoaded && lsGet(ADM_KEY_LS, "").trim()) loadAdminBundle(ov, false);
+        if ((tab === "sar" || tab === "srv") && !state.sarLoaded && lsGet(ADM_KEY_LS, "").trim()) loadAdminBundle(ov, false);
       };
     });
 
@@ -802,6 +906,14 @@
             : "";
           return '<div class="adm-row"><div class="adm-row-top"><div class="adm-row-name"><b>' + esc(x.n || "Anonim") + '</b>' + badge + stBadge + '</div><span class="adm-row-time" title="' + esc(fmtDate(x.t)) + '">' + esc(relTime(x.t)) + '</span></div>' + (x.p ? '<p class="adm-row-msg">' + esc(x.p) + '</p>' : '') + '</div>';
         }).join("") + '</div>') : '<div class="adm-empty">Tidak ada donatur yang cocok.</div>';
+      };
+    } else if (tab === "srv") {
+      var refSrv = box.querySelector("#admRefSrv");
+      if (refSrv) refSrv.onclick = function () { loadAdminBundle(ov, true); };
+      var prevSrv = box.querySelector("#admPrevSrv");
+      if (prevSrv) prevSrv.onclick = function () {
+        closeModal();
+        if (typeof window.__openSurveyOnce === "function") window.__openSurveyOnce();
       };
     } else if (tab === "sar") {
       var saveKeyBtn = box.querySelector("#admSaveKey");

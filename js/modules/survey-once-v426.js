@@ -31,11 +31,10 @@
   }
 
   function getDevId() {
-    var d = lsGet("skd-dev-id", "");
-    if (!d) {
-      d = "sv_" + Math.random().toString(36).slice(2, 10);
-      lsSet("skd-dev-id", d);
-    }
+    var existing = lsGet("rk-dev", "") || lsGet("skd-dev-id", "");
+    if (/^[a-z0-9]{8,40}$/i.test(existing)) return existing;
+    var d = "sv" + (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/gi, "").slice(0, 14);
+    lsSet("skd-dev-id", d);
     return d;
   }
 
@@ -322,7 +321,7 @@
           signal: ac ? ac.signal : undefined,
           body: JSON.stringify({
             a: "saran",
-            kat: "Survei",
+            kat: "saran",
             pesan: pesan,
             nama: lsGet("ar-nick", "") || "",
             hal: "survei-v426",
