@@ -318,6 +318,58 @@
         ],
         a: 0,
         e: "Kunci A. Whistleblowing System (WBS) resmi di inspektorat/instansi dirancang untuk menindak pelanggaran integritas secara objektif berbasis bukti sambil melindungi kerahasiaan identitas pelapor."
+      },
+      {
+        id: "uud",
+        q: "Menurut Pasal 14 UUD NRI 1945, Presiden berwenang memberikan grasi, rehabilitasi, amnesti, dan abolisi. Pasangan hak prerogatif Presiden yang pemberiannya wajib memperhatikan pertimbangan DPR adalah...",
+        o: [
+          "Amnesti dan abolisi",
+          "Grasi dan rehabilitasi",
+          "Grasi dan amnesti",
+          "Rehabilitasi dan abolisi",
+          "Grasi, amnesti, dan abolisi"
+        ],
+        a: 0,
+        e: "Kunci A. Rumus hafal cepat Pasal 14 UUD 1945: G-R (Grasi & Rehabilitasi) dengan pertimbangan Mahkamah Agung (MA); A-A (Amnesti & Abolisi) dengan pertimbangan DPR."
+      },
+      {
+        id: "pancasila",
+        q: "Pancasila sebagai ideologi terbuka memiliki tiga dimensi utama menurut Alfian, yaitu dimensi idealisme, dimensi normatif, dan dimensi realitas. Makna dimensi realitas adalah...",
+        o: [
+          "Nilai-nilai dasar Pancasila benar-benar hidup dan berakar dalam kenyataan sehari-hari bangsa",
+          "Pancasila wajib dituangkan dalam pasal-pasal undang-undang dan peraturan pemerintah",
+          "Pancasila mengandung cita-cita luhur masa depan yang memberi harapan bagi seluruh rakyat",
+          "Nilai Pancasila dapat diubah sewaktu-waktu mengikuti tren politik negara lain",
+          "Pancasila hanya berlaku bagi penyelenggara negara di lingkungan pemerintahan pusat"
+        ],
+        a: 0,
+        e: "Kunci A. Dimensi realitas = nilai Pancasila nyata hidup di masyarakat; dimensi idealisme = memberi cita-cita/harapan; dimensi normatif = dijabarkan dalam norma hukum (UUD/UU)."
+      },
+      {
+        id: "bti",
+        q: "Anak dari pasangan orang tua berkewarganegaraan negara penganut asas Ius Soli (berdasarkan tempat lahir) yang lahir di negara penganut asas Ius Sanguinis (berdasarkan keturunan) berpotensi mengalami status...",
+        o: [
+          "Apatride (tidak memiliki kewarganegaraan)",
+          "Bipatride (memiliki kewarganegaraan ganda)",
+          "Naturalisasi otomatis dari negara tempat lahir",
+          "Kewarganegaraan tunggal mengikuti negara ibu",
+          "Status penduduk tetap tanpa hak suara selamanya"
+        ],
+        a: 0,
+        e: "Kunci A. Negara asal orang tua (Ius Soli) tidak mengakuinya karena lahir di luar negeri, sedangkan negara tempat lahir (Ius Sanguinis) tidak mengakuinya karena bukan keturunan warganya -> Apatride."
+      },
+      {
+        id: "bhs",
+        q: "Penggunaan tanda koma (,) yang TEPAT menurut kaidah EYD V terdapat pada kalimat...",
+        o: [
+          "Peserta membawa kartu ujian, sedangkan pengawas memeriksa daftar hadir.",
+          "Peserta membawa kartu ujian sedangkan, pengawas memeriksa daftar hadir.",
+          "Peserta membawa, kartu ujian sedangkan pengawas memeriksa daftar hadir.",
+          "Peserta membawa kartu ujian sedangkan pengawas, memeriksa daftar hadir.",
+          "Peserta, membawa kartu ujian sedangkan pengawas memeriksa daftar hadir."
+        ],
+        a: 0,
+        e: "Kunci A. Menurut EYD V, tanda koma wajib dipakai sebelum kata penghubung pertentangan seperti 'tetapi', 'melainkan', dan 'sedangkan'."
       }
     ];
 
@@ -536,6 +588,33 @@
         o: ["20%", "25%", "30%", "35%", "40%"],
         a: 1,
         e: "Langkah 1: Jumlah Triwulan I-III = 1.200 + 1.500 + 1.800 = 4.500 dokumen. Langkah 2: Sisa target Triwulan IV = 6.000 - 4.500 = 1.500 dokumen. Langkah 3: Persentase terhadap total target = (1.500 / 6.000) x 100% = 1/4 = 25%. Kunci B."
+      },
+      {
+        id: "hitung",
+        q: "Nilai dari (2026^2 - 2025^2) - (2024^2 - 2023^2) adalah...",
+        o: ["2", "4", "6", "8", "10"],
+        a: 1,
+        e: "Langkah 1: Pakai selisih kuadrat a^2 - b^2 = (a - b)(a + b). Langkah 2: 2026^2 - 2025^2 = 1 x 4.051 = 4.051; dan 2024^2 - 2023^2 = 1 x 4.047 = 4.047. Langkah 3: 4.051 - 4.047 = 4. Kunci B."
+      },
+      {
+        id: "silo",
+        q: "Ingkaran (negasi) yang tepat dari pernyataan 'Jika semua berkas valid, maka peserta lulus administrasi' adalah...",
+        o: [
+          "Semua berkas valid dan peserta tidak lulus administrasi",
+          "Jika tidak semua berkas valid, maka peserta tidak lulus administrasi",
+          "Ada berkas tidak valid dan peserta tetap lulus administrasi",
+          "Semua berkas tidak valid dan peserta tidak lulus administrasi",
+          "Jika peserta tidak lulus administrasi, maka ada berkas tidak valid"
+        ],
+        a: 0,
+        e: "Langkah 1: Ingat rumus negasi implikasi ~(P -> Q) = P dan ~Q. Langkah 2: P = 'Semua berkas valid', ~Q = 'peserta tidak lulus administrasi'. Langkah 3: Gabungkan menjadi 'Semua berkas valid dan peserta tidak lulus administrasi'. Kunci A."
+      },
+      {
+        id: "cerita",
+        q: "Sebuah mesin fotokopi A mencetak 300 lembar dalam 10 menit, sedangkan mesin B mencetak 300 lembar dalam 15 menit. Jika kedua mesin dijalankan bersama-sama, berapa menit waktu yang dibutuhkan untuk mencetak 300 lembar?",
+        o: ["5 menit", "6 menit", "7 menit", "7,5 menit", "8 menit"],
+        a: 1,
+        e: "Langkah 1: Laju A = 30 lembar/menit, laju B = 20 lembar/menit. Langkah 2: Laju gabungan = 30 + 20 = 50 lembar/menit. Langkah 3: Waktu = 300 / 50 = 6 menit (atau rumus cepat (10 x 15)/(10 + 15) = 150/25 = 6 menit). Kunci B."
       }
     ];
 
@@ -861,6 +940,48 @@
         a: 0,
         s: [5, 4, 3, 2, 1],
         e: "Skor 5 (A): Menjadi agen moderasi & perekat bangsa di ruang digital dengan klarifikasi tenang berbasis fakta serta mengingatkan etika ASN tanpa memicu provokasi."
+      },
+      {
+        id: "pel",
+        q: "Seorang ibu hamil tua datang ke loket layanan kependudukan saat antrean masih panjang dan ruang tunggu penuh. Loket prioritas khusus sedang kosong sementara petugasnya izin sebentar. Tindakan paling tepat Anda adalah...",
+        o: [
+          "Mempersilakannya duduk nyaman lalu memfasilitasi layanan prioritas sesuai prosedur tanpa mengganggu antrean reguler",
+          "Memintanya menunggu di kursi biasa sampai petugas loket prioritas kembali dari izinnya",
+          "Menyarankannya datang kembali esok pagi lebih awal agar mendapat nomor antrean pertama",
+          "Meminta warga lain yang sedang berdiri di depan untuk memberikan gilirannya tanpa penjelasan",
+          "Tetap melayani sesuai nomor urut antrean reguler agar tidak ada warga lain yang merasa iri"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Responsif terhadap kelompok rentan (ibu hamil/lansia/disabilitas) dengan solusi cepat, ramah, dan tetap tertib menjaga keadilan antrean."
+      },
+      {
+        id: "prof",
+        q: "Saat sedang cuti tahunan bersama keluarga, rekan satu tim menelepon karena mendadak kesulitan menemukan letak arsip digital penting untuk rapat pimpinan siang itu. Sikap paling profesional Anda adalah...",
+        o: [
+          "Menjelaskan secara singkat dan jelas lokasi folder arsip di sistem resmi agar tim segera terbantu tanpa mengganggu waktu cuti terlalu lama",
+          "Menolak mengangkat telepon sama sekali karena merasa cuti adalah hak penuh yang tidak boleh diganggu",
+          "Memintanya menunda rapat pimpinan sampai Anda masuk kerja kembali minggu depan",
+          "Memberikan kata sandi akun pribadi kantor Anda melalui pesan singkat agar ia bisa mencarinya sendiri",
+          "Mengirimkan pesan singkat bahwa Anda sedang cuti lalu mematikan ponsel sepanjang hari"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Tetap kolaboratif dan peduli kelancaran tugas organisasi dengan panduan singkat-aman tanpa membocorkan kredensial akun pribadi."
+      },
+      {
+        id: "tik",
+        q: "Tim Anda masih merekap data kunjungan warga secara manual di buku tulis lalu mengetik ulang ke komputer tiap akhir bulan, sehingga sering terjadi salah ketik. Langkah inovatif paling tepat Anda adalah...",
+        o: [
+          "Merancang formulir input digital sederhana, mengujicobakannya, dan mengusulkan penggunaannya ke pimpinan agar rekap otomatis",
+          "Mengetik ulang buku kunjungan tersebut seorang diri setiap hari agar tidak menumpuk di akhir bulan",
+          "Tetap mengikuti cara manual yang sudah berjalan bertahun-tahun agar tidak merepotkan rekan senior",
+          "Langsung mengganti buku tulis dengan aplikasi buatan sendiri tanpa meminta persetujuan pimpinan",
+          "Mengeluhkan ketidakefisienan cara kerja manual tersebut di grup chat internal pegawai"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Inisiatif transformasi digital yang terukur (buat purwarupa sederhana, uji coba, dan ajukan secara resmi ke pimpinan) agar efisien sekaligus sesuai prosedur."
       }
     ];
 
