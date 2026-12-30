@@ -8282,3 +8282,28 @@ html[data-theme="dark"] .skd-ai-btn.is-pri {
   border-color: #2563EB;
   color: #FFFFFF;
 }
+
+/* v514: Garis pemisah bersih antara konten materi utama dengan navigasi/footer bawah */
+#lesson .lc.materi > .skd-xlink {
+  position: relative;
+  margin-top: 32px !important;
+}
+#lesson .lc.materi > .skd-xlink::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed rgba(15, 41, 74, 0.16);
+}
+html[data-theme="dark"] #lesson .lc.materi > .skd-xlink::before {
+  border-top-color: rgba(148, 163, 184, 0.22);
+}
+#lesson .skd-bab-nav {
+  margin-top: 22px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(15, 41, 74, 0.1);
+}
+html[data-theme="dark"] #lesson .skd-bab-nav {
+  border-top-color: rgba(148, 163, 184, 0.16);
+}
