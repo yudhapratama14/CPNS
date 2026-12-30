@@ -7232,3 +7232,21 @@ html[data-theme="dark"] #ar .ar-fz-b {
     font-size: calc(13.8px * var(--skd-fz, 1)) !important;
   }
 }
+
+/* ---- v481: Tablet & iPad Native Smooth Swipe/Slide (tanpa scroll-behavior smooth yang bikin karet) ---- */
+@media (pointer: coarse), (max-width: 1180px) {
+  html body:not(.ex-focus) #main {
+    scroll-behavior: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #lesson .sbt,
+  .tabs,
+  #lesson .skd-ltool,
+  .sg-quick,
+  .tbw {
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+    touch-action: pan-x pan-y !important;
+    scroll-behavior: auto !important;
+  }
+}

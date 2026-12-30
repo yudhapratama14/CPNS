@@ -76,21 +76,151 @@
     }, 60);
   }
 
-  /* ---- Track last visited bab & read babs ---- */
+  /* ---- Track last visited bab, read babs & active reading session (anti-reset saat tab browser di-discard) ---- */
+  function getCurScrollY() {
+    var m = document.getElementById("main");
+    return (m && m.scrollTop > 0) ? m.scrollTop : (window.scrollY || window.pageYOffset || 0);
+  }
+  function saveActiveSession(bab) {
+    if (!bab) return;
+    var payload = JSON.stringify({ id: bab.id, parent: bab.parent || "", t: bab.t, y: Math.round(getCurScrollY()), ts: Date.now() });
+    try { sessionStorage.setItem("skd-active-session", payload); } catch (e) {}
+    lsSet("skd-active-session", payload);
+  }
+  function clearActiveSession() {
+    try { sessionStorage.removeItem("skd-active-session"); } catch (e) {}
+    try { localStorage.removeItem("skd-active-session"); } catch (e) {}
+  }
   function trackCurrentBab() {
     var ls = document.getElementById("lesson");
-    if (!ls || ls.hidden) return;
+    if (!ls || ls.hidden) {
+      if (window.__skdWasInLesson) {
+        window.__skdWasInLesson = false;
+        clearActiveSession();
+      }
+      return;
+    }
     var activeSub = ls.querySelector(".sbx-b.is-active[data-sb]");
     var id = activeSub ? (activeSub.getAttribute("data-sb") || "") : (window.__les && window.__les.id ? String(window.__les.id) : "");
     var bab = findBab(id);
     if (!bab) return;
+    window.__skdWasInLesson = true;
     lsSet("skd-last-bab", JSON.stringify({ id: bab.id, t: bab.t, g: bab.g, ts: Date.now() }));
+    saveActiveSession(bab);
     var readMap = lsJson("skd-read-babs", {});
     if (!readMap || typeof readMap !== "object") readMap = {};
     if (!readMap[bab.id]) {
       readMap[bab.id] = 1;
       lsSet("skd-read-babs", JSON.stringify(readMap));
     }
+  }
+  function flushLessonScroll() {
+    var ls = document.getElementById("lesson");
+    if (!ls || ls.hidden) return;
+    var activeSub = ls.querySelector(".sbx-b.is-active[data-sb]");
+    var id = activeSub ? (activeSub.getAttribute("data-sb") || "") : (window.__les && window.__les.id ? String(window.__les.id) : "");
+    var bab = findBab(id);
+    if (bab) saveActiveSession(bab);
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) flushLessonScroll(); });
+  window.addEventListener("pagehide", flushLessonScroll);
+
+  function tryAutoResumeSession() {
+    if (location.hash || /[?&](battle|soal|bab|tur)=/i.test(location.search)) return;
+    var raw = "";
+    try { raw = sessionStorage.getItem("skd-active-session") || ""; } catch (e) {}
+    if (!raw) raw = lsGet("skd-active-session", "");
+    if (!raw) return;
+    var sess = null;
+    try { sess = JSON.parse(raw); } catch (e) { return; }
+    if (!sess || !sess.id || !sess.ts || (Date.now() - sess.ts) > 6 * 3600000) return;
+    var bab = findBab(sess.id);
+    if (!bab) return;
+    setTimeout(function () {
+      var ls = document.getElementById("lesson");
+      if (ls && !ls.hidden) return;
+      jumpToBab(bab);
+      if (sess.y && sess.y > 40) {
+        setTimeout(function () {
+          var m = document.getElementById("main");
+          if (m && getComputedStyle(m).overflowY === "auto") m.scrollTop = sess.y;
+          else window.scrollTo(0, sess.y);
+        }, 380);
+      }
+      if (typeof window.__skdToast === "function") {
+        window.__skdToast("Melanjutkan materi terakhir: " + bab.t, 2800);
+      }
+    }, 500);
+  }
+
+  /* ---- Musik Fokus Lo-Fi (0 KB Web Audio API Synthesizer, tombol di menu Tampilan) ---- */
+  var bgmCtx = null, bgmOn = false, bgmTmr = 0, bgmStep = 0;
+  var BGM_CHORDS = [
+    [261.63, 329.63, 392.00, 493.88],
+    [220.00, 261.63, 329.63, 392.00],
+    [174.61, 220.00, 261.63, 329.63],
+    [196.00, 246.94, 293.66, 349.23]
+  ];
+  function playBgmChord() {
+    if (!bgmOn || !bgmCtx || document.hidden) return;
+    try {
+      var now = bgmCtx.currentTime;
+      var notes = BGM_CHORDS[bgmStep % BGM_CHORDS.length];
+      bgmStep++;
+      var filt = bgmCtx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.setValueAtTime(680, now);
+      var master = bgmCtx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.exponentialRampToValueAtTime(0.045, now + 0.6);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+      filt.connect(master);
+      master.connect(bgmCtx.destination);
+      notes.forEach(function (freq) {
+        var osc = bgmCtx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.connect(filt);
+        osc.start(now);
+        osc.stop(now + 3.5);
+      });
+    } catch (e) {}
+  }
+  function setBgm(on) {
+    bgmOn = !!on;
+    clearInterval(bgmTmr);
+    if (bgmOn) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { bgmOn = false; return false; }
+      if (!bgmCtx) bgmCtx = new AC();
+      if (bgmCtx.state === "suspended") bgmCtx.resume().catch(function () {});
+      playBgmChord();
+      bgmTmr = setInterval(playBgmChord, 3400);
+    }
+    var btn = document.getElementById("skdBgmBtn");
+    if (btn) btn.textContent = bgmOn ? "🎵 Musik Fokus (Lo-Fi): ON" : "🎵 Musik Fokus (Lo-Fi): OFF";
+    return bgmOn;
+  }
+  window.__skdToggleBgm = function () {
+    var st = setBgm(!bgmOn);
+    if (typeof window.__skdToast === "function") {
+      window.__skdToast(st ? "Musik fokus Lo-Fi dinyalakan (otomatis jeda saat audio materi diputar)" : "Musik fokus dimatikan", 2400);
+    }
+  };
+  document.addEventListener("play", function (ev) {
+    if (bgmOn && ev.target && ev.target.tagName === "AUDIO") setBgm(false);
+  }, true);
+  function mountBgmBtn() {
+    var box = document.querySelector("#skdSetOv .skd-set-box, #skdSetOv > div");
+    if (!box || box.querySelector("#skdBgmBtn")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "skdBgmBtn";
+    btn.className = "skd-cache-rst";
+    btn.style.marginTop = "8px";
+    btn.textContent = bgmOn ? "🎵 Musik Fokus (Lo-Fi): ON" : "🎵 Musik Fokus (Lo-Fi): OFF";
+    btn.onclick = window.__skdToggleBgm;
+    box.appendChild(btn);
   }
 
   /* ---- #10: Banner Status Offline PWA + Indikator "Siap Offline" ---- */
@@ -283,6 +413,7 @@
     mountOfflineBanner();
     removeResumeCard();
     mountReady25();
+    mountBgmBtn();
   }
   function sched() {
     if (tmr) return;
@@ -291,6 +422,10 @@
 
   function init() {
     runAll();
+    tryAutoResumeSession();
+    document.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest("#skdSetBtn")) setTimeout(mountBgmBtn, 80);
+    }, true);
     var obs = new MutationObserver(sched);
     var les = document.getElementById("lesson");
     var vp = document.getElementById("view-progres");

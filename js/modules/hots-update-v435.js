@@ -552,6 +552,84 @@
         ],
         a: 1,
         e: "Kunci B. Pasal 24C ayat (1) UUD NRI 1945 menetapkan 4 wewenang MK yang bersifat final: uji UU terhadap UUD, sengketa kewenangan lembaga negara yang kewenangannya dari UUD, pembubaran parpol, dan sengketa hasil pemilu. Trik Cepat: Hafalkan 4 wewenang MK = 'UU, Lembaga, Parpol, Pemilu'."
+      },
+      {
+        id: "nas",
+        q: "Perbedaan mendasar antara perjuangan Budi Utomo (20 Mei 1908) dengan Indische Partij (25 Desember 1912) yang didirikan Tiga Serangkai (Douwes Dekker, Tjipto Mangunkusumo, Suwardi Suryaningrat) adalah...",
+        o: [
+          "Budi Utomo fokus pada pendidikan & budaya Jawa-Madura, sedangkan Indische Partij tegas menuntut kemerdekaan politik Hindia bagi seluruh golongan",
+          "Budi Utomo menempuh jalur perlawanan bersenjata, sedangkan Indische Partij khusus bergerak di bidang perdagangan batik",
+          "Indische Partij hanya beranggotakan priayi Jawa, sedangkan Budi Utomo merupakan partai politik pertama yang menuntut kemerdekaan",
+          "Budi Utomo didirikan di Bandung oleh Tiga Serangkai, sedangkan Indische Partij didirikan oleh mahasiswa STOVIA di Batavia",
+          "Keduanya sama-sama melarang keterlibatan golongan non-pribumi dalam perjuangan pergerakan nasional"
+        ],
+        a: 0,
+        e: "Kunci A. Kronologi spesifik: (1) Budi Utomo (20 Mei 1908, Dr. Sutomo & mahasiswa STOVIA) adalah organisasi modern pertama yang awalnya bergerak di bidang pendidikan & kebudayaan Jawa-Madura; (2) Indische Partij (25 Des 1912, Tiga Serangkai) adalah partai politik pertama yang secara terbuka menuntut kemerdekaan Hindia-Belanda tanpa membedakan suku/ras. Trik Cepat: 1908 Budi Utomo = pendidikan/STOVIA; 1912 Indische Partij = parpol pertama + tuntut merdeka."
+      },
+      {
+        id: "nas",
+        q: "Dalam Kongres Pemuda II tanggal 27-28 Oktober 1928 di Batavia yang diketuai Sugondo Djojopuspito, peristiwa sejarah penting yang mengiringi pembacaan ikrar Sumpah Pemuda pada rapat ketiga di Gedung Indonesische Clubgebouw adalah...",
+        o: [
+          "Lagu Indonesia Raya ciptaan W.R. Supratman diperdengarkan pertama kali lewat gesekan biola",
+          "Teks Proklamasi Kemerdekaan dibacakan pertama kali oleh Soekarno dan Mohammad Hatta",
+          "Piagam Jakarta dirumuskan oleh Panitia Sembilan sebagai rancangan pembukaan undang-undang dasar",
+          "Bendera Merah Putih hasil jahitan Ibu Fatmawati dikibarkan pertama kali di Pegangsaan Timur",
+          "Pembentukan tentara keamanan rakyat untuk menghadapi kedatangan pasukan Sekutu"
+        ],
+        a: 0,
+        e: "Kunci A. Pada 28 Oktober 1928 (rapat penutup Kongres Pemuda II di Jl. Kramat Raya 106), W.R. Supratman memperdengarkan lagu 'Indonesia Raya' secara instrumental dengan biola (tanpa syair 'Merdeka' agar tidak dibubarkan polisi Hindia-Belanda), lalu dibacakan ikrar Sumpah Pemuda yang dirumuskan Mohammad Yamin. Trik Cepat: 28 Okt 1928 = Sugondo (ketua), M. Yamin (perumus), W.R. Supratman (biola Indonesia Raya)."
+      },
+      {
+        id: "pancasila",
+        q: "Pada Sidang BPUPKI I (29 Mei-1 Juni 1945), tiga tokoh menyampaikan gagasan dasar negara secara berurutan, lalu ditindaklanjuti Panitia Sembilan yang menghasilkan Piagam Jakarta pada 22 Juni 1945. Perubahan penting pada sila pertama Piagam Jakarta saat pengesahan oleh PPKI tanggal 18 Agustus 1945 adalah...",
+        o: [
+          "Menghapus tujuh kata 'dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya' menjadi 'Ketuhanan Yang Maha Esa' demi persatuan Indonesia timur",
+          "Mengubah urutan sila Persatuan Indonesia dari sila ketiga menjadi sila pertama dalam Pembukaan UUD 1945",
+          "Menambahkan asas demokrasi parlementer sebagai pengganti prinsip musyawarah mufakat pada sila keempat",
+          "Menghapus seluruh alinea keempat Pembukaan UUD 1945 agar tidak menimbulkan perdebatan hukum",
+          "Mengganti nama Pancasila menjadi Trisila sesuai usulan lobi utusan daerah Sumatra"
+        ],
+        a: 0,
+        e: "Kunci A. Kronologi spesifik: 29 Mei (M. Yamin), 31 Mei (Soepomo), 1 Juni 1945 (Soekarno usul Pancasila) -> 22 Juni 1945 (Piagam Jakarta oleh Panitia Sembilan) -> 18 Agustus 1945 pagi, Moh. Hatta berunding dengan tokoh Islam (Ki Bagus Hadikusumo, Wahid Hasyim, Kasman Singodimedjo, Teuku M. Hasan) menyepakati perubahan 7 kata menjadi 'Ketuhanan Yang Maha Esa' demi menjaga keutuhan bangsa. Trik Cepat: 22 Juni = Piagam Jakarta; 18 Agustus = 7 kata diubah jadi 'Ketuhanan Yang Maha Esa' lewat lobi Moh. Hatta."
+      },
+      {
+        id: "nkri",
+        q: "Latar belakang utama terjadinya Peristiwa Rengasdengklok pada 16 Agustus 1945 dini hari yang dipelopori golongan muda (Wikana, Chaerul Saleh, Sukarni) adalah...",
+        o: [
+          "Mendesak Soekarno-Hatta segera memproklamasikan kemerdekaan tanpa menunggu persetujuan PPKI bentukan Jepang",
+          "Menyusun kabinet pertama Republik Indonesia sebelum tentara Sekutu mendarat di Surabaya",
+          "Memindahkan ibu kota negara sementara dari Jakarta ke Yogyakarta karena situasi keamanan",
+          "Menyelamatkan naskah Piagam Jakarta dari penyitaan tentara Belanda di gedung BPUPKI",
+          "Membentuk Dewan Perwakilan Rakyat Sementara bersama seluruh perwakilan partai politik"
+        ],
+        a: 0,
+        e: "Kunci A. Setelah Jepang menyerah tanpa syarat kepada Sekutu (14-15 Agt 1945), golongan muda mendesak proklamasi segera dilakukan oleh bangsa Indonesia sendiri agar tidak dianggap hadiah Jepang melalui PPKI. Achmad Soebardjo kemudian menengahi di Rengasdengklok dengan jaminan proklamasi dilaksanakan selambat-lambatnya 17 Agustus 1945. Trik Cepat: Rengasdengklok 16 Agt 1945 = Golongan muda vs tua soal waktu proklamasi (hindari cap 'hadiah Jepang'), penengah = Achmad Soebardjo."
+      },
+      {
+        id: "uud",
+        q: "Tiga keputusan strategis yang ditetapkan dalam Sidang Pertama PPKI pada tanggal 18 Agustus 1945 adalah...",
+        o: [
+          "Mengesahkan UUD 1945, memilih Soekarno-Hatta sebagai Presiden dan Wapres, serta membentuk KNIP untuk membantu Presiden",
+          "Membentuk 12 kementerian, membagi Indonesia menjadi 8 provinsi, dan membentuk Tentara Keamanan Rakyat",
+          "Menetapkan pembubaran Konstituante, kembali ke UUD 1945, dan membentuk MPRS serta DPAS",
+          "Mengesahkan Konstitusi RIS 1949, membentuk kabinet parlementer, dan memindahkan ibu kota ke Bukittinggi",
+          "Menetapkan sistem pemilu multi-partai, membentuk Mahkamah Konstitusi, dan mengamandemen Pasal 7 UUD 1945"
+        ],
+        a: 0,
+        e: "Kunci A. Bedakan kronologi sidang PPKI: (1) 18 Agt 1945 = Sahkan UUD 1945 + pilih Soekarno-Hatta + bentuk KNIP; (2) 19 Agt 1945 = bentuk 12 kementerian & 8 provinsi; (3) 22 Agt 1945 = bentuk KNIP daerah, PNI, dan BKR. Trik Cepat: 18 Agt = UUD + Presiden/Wapres + KNIP; 19 Agt = 12 Menteri & 8 Provinsi."
+      },
+      {
+        id: "uud",
+        q: "Latar belakang dikeluarkannya Dekrit Presiden 5 Juli 1959 oleh Presiden Soekarno beserta salah satu isi pokoknya adalah...",
+        o: [
+          "Kegagalan Badan Konstituante menyusun UUD baru sehingga Indonesia kembali memberlakukan UUD 1945",
+          "Penolakan hasil Konferensi Meja Bundar sehingga Indonesia berubah menjadi negara serikat",
+          "Desakan reformasi 1998 yang menuntut pembatasan masa jabatan presiden maksimal dua periode",
+          "Pembentukan DPR hasil pemilu pertama 1955 yang sepakat memberlakukan UUDS 1950 secara permanen",
+          "Pembubaran PPKI setelah seluruh kementerian dan pemerintahan daerah selesai dibentuk"
+        ],
+        a: 0,
+        e: "Kunci A. Badan Konstituante hasil Pemilu 1955 gagal mencapai kuorum 2/3 suara untuk menetapkan UUD baru sehingga situasi politik genting. Presiden Soekarno mengeluarkan Dekrit 5 Juli 1959 berisi 3 poin: (1) Pembubaran Konstituante, (2) Berlakunya kembali UUD 1945 & tidak berlakunya UUDS 1950, (3) Pembentukan MPRS dan DPAS. Trik Cepat: Dekrit 5 Juli 1959 = Bubarkan Konstituante + Kembali ke UUD 1945 + Bentuk MPRS & DPAS."
       }
     ];
 

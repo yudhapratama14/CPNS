@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v480 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v481 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v480 (Terbaru):</b> <b>Rata-rata Tryout 110 Soal &amp; Mini TO dipisah</b> di Progres Saya, <b>badge submateri di tiap soal Tryout CAT</b> (mis. TWK &middot; Integritas), serta <b>tombol cepat A-/A+</b> (hingga 84% kompak) langsung di atas soal agar nyaman tanpa banyak scroll di HP Android!</li>' +
+            '<li><b>v481 (Terbaru):</b> <b>Auto-Resume Bab &amp; Posisi Scroll</b> setelah lama pindah tab browser, <b>Musik Fokus Lo-Fi</b> (0 KB di menu Tampilan), <b>swipe lebih mulus di iPad/Tablet</b>, &amp; tambah <b>6 soal HOTS Sejarah Pergerakan &amp; Konstitusi</b> dengan kronologi spesifik.</li>' +
+            '<li><b>v480:</b> Rata-rata Tryout 110 Soal &amp; Mini TO dipisah, badge submateri di tiap soal Tryout CAT, serta tombol cepat A-/A+ hingga 84% kompak untuk HP Android.</li>' +
             '<li><b>v477-v479:</b> Tipografi pembahasan sans-serif super jelas 14,5px, rincian kenapa tiap opsi lain salah, timeout fallback 2 detik, &amp; perbaikan scroll modal admin.</li>' +
             '<li><b>v472-v476:</b> Basmi 6 bug mobile Android (Tryout CAT, Glosarium, toast update, tombol Coret-coret) &amp; rapikan sidebar desktop.</li>' +
             '<li><b>v470-v471:</b> Sinkron 1-Klik HP &harr; Laptop, Rencana Belajar tidak acak ulang saat tanggal ujian diubah, pembahasan TIU step-by-step, dan sidebar laptop 1 layar tanpa scroll.</li>' +
