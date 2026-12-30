@@ -88,6 +88,42 @@
     oldBtn.textContent = "Tampilkan 30 istilah lagi (" + lim + "/" + items.length + ")";
   }
 
+  /* Fix v429: A-Z index jump auto-expands paginated glosarium so C-Z always scroll cleanly */
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest(".sg-ov .sg-az [data-az]");
+    if (!b) return;
+    var host = b.closest(".sg-ov");
+    var list = host && host.querySelector(".sg-res, .sg-list, #glList, .gl-list");
+    if (!list) return;
+    var ch = b.getAttribute("data-az") || "";
+    if (!ch) return;
+    var items = Array.prototype.slice.call(list.children).filter(function (el) {
+      return !el.classList.contains("skd-gl-more");
+    });
+    var targetIdx = -1;
+    var targetEl = null;
+    for (var i = 0; i < items.length; i++) {
+      var dl = items[i].getAttribute("data-l") || items[i].getAttribute("data-L");
+      if (dl && dl.toUpperCase() === ch.toUpperCase()) {
+        targetIdx = i;
+        targetEl = items[i];
+        break;
+      }
+    }
+    if (!targetEl) return;
+    var curLim = +(list.dataset.glLim || 30);
+    if (targetIdx + 35 > curLim) {
+      list.dataset.glLim = String(Math.min(items.length, targetIdx + 35));
+      paginateGlosarium();
+    }
+    host.querySelectorAll(".sg-az [data-az]").forEach(function (x) {
+      x.classList.toggle("is-on", x === b);
+    });
+    requestAnimationFrame(function () {
+      targetEl.scrollIntoView({ behavior: document.documentElement.classList.contains("skd-lite") ? "auto" : "smooth", block: "start" });
+    });
+  }, true);
+
   /* ---- #72: Informative Offline Bar ---- */
   function syncOfflineBar() {
     var bar = document.getElementById("skdOfflineBar");
