@@ -2265,6 +2265,342 @@
         a: 0,
         s: [5, 4, 3, 2, 1],
         e: "Skor 5 (A): Dalam Kepmen PANRB 674/2026 (Anti Radikalisme), respons terbaik menggabungkan ketenangan menjaga ruang publik (counter-narasi santun), menolak ajakan jaringan tertutup, DAN melapor lewat jalur resmi penyelenggara/PPK agar terdeteksi dini. Opsi B (skor 4) bagus tapi belum meredam forum saat itu; C (skor 3) belum ada langkah pelaporan dini; D (skor 2) berisiko tanpa kanal resmi; E (skor 1) membiarkan paham anti-Pancasila berkembang di forum ASN."
+      },
+      {
+        id: "pel",
+        q: "Di loket pencatatan sipil yang sedang ramai, datang seorang warga penyandang tuli yang hendak mengurus pembaruan Kartu Keluarga karena ada anggota keluarga baru. Ia tampak kesulitan menangkap penjelasan lisan Anda, sementara warga di belakang mulai gelisah melihat antrean melambat. Tindakan pelayanan yang paling tepat Anda lakukan adalah...",
+        o: [
+          "Menyiapkan papan tulis kecil atau catatan teks di layar untuk memandu syaratnya dengan sabar sampai berkas selesai diproses",
+          "Meminta bantuan rekan petugas yang lebih senior di ruang belakang untuk menemui warga tersebut sambil memanggil nomor antrean selanjutnya",
+          "Menyerahkan brosur persyaratan lengkap beserta nomor layanan pesan singkat resmi kantor agar ia dapat membacanya perlahan di kursi tunggu",
+          "Berbicara lebih pelan dengan gerakan bibir yang diperjelas agar warga tersebut dapat menangkap maksud penjelasan tanpa perlu menulis ulang",
+          "Menyarankan warga tersebut datang kembali bersama pendamping keluarga yang bisa menerjemahkan agar proses pengisian formulir berjalan lebih cepat"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Pelayanan inklusif langsung menyesuaikan cara komunikasi (tulisan/visual) supaya warga tuli terlayani tuntas saat itu juga tanpa disuruh pulang. Opsi B (skor 4) membantu tapi memindahkan tanggung jawab; C (skor 3) kurang langsung; D (skor 2) berisiko salah paham; E (skor 1) membebani warga bolak-balik."
+      },
+      {
+        id: "pel",
+        q: "Sebuah layanan perizinan daring instansi Anda mendapat ulasan bintang satu dan keluhan panjang di kanal pengaduan publik karena warga merasa balasan pesan otomatis tidak menjawab pertanyaannya soal syarat teknis. Anda ditugaskan sebagai admin layanan hari itu. Langkah paling tepat yang Anda ambil adalah...",
+        o: [
+          "Menghubungi pemohon lewat kanal resmi untuk menjawab detail teknisnya lalu memperbarui daftar jawaban umum di sistem",
+          "Membalas komentarnya di kanal pengaduan publik dengan permohonan maaf resmi sekaligus menautkan dokumen peraturan teknis perizinan yang berlaku",
+          "Meneruskan tangkapan layar ulasan tersebut kepada kepala seksi pelayanan agar dibahas pada rapat evaluasi bulanan bersama tim pengembang",
+          "Menjelaskan secara sopan bahwa pesan otomatis memang dipakai untuk menyaring antrean awal sebelum pemohon memilih menu konsultasi petugas",
+          "Menyimpan data pengaduan tersebut dalam rekap mingguan terlebih dahulu untuk melihat apakah pemohon lain juga mengalami kendala yang sama"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Bereskan masalah pemohonnya langsung lewat jawaban spesifik DAN perbaiki FAQ sistemnya biar nggak kejadian lagi ke warga lain. Opsi B (skor 4) ramah tapi belum tentu menjawab detail kasusnya; C (skor 3) nunggu rapat bulanan terlalu lama; D (skor 2) terkesan membela sistem; E (skor 1) pasif menunda."
+      },
+      {
+        id: "pel",
+        q: "Menjelang batas akhir pelaporan pajak daerah, antrean di aula pelayanan membeludak hingga keluar ruangan karena banyak wajib pajak baru datang di hari terakhir. Sebagai koordinator lapangan, Anda melihat sebagian warga berdiri kebingungan mencari loket yang sesuai jenis layanannya. Langkah paling tepat Anda adalah...",
+        o: [
+          "Menempatkan petugas pemandu di pintu masuk untuk memilah berkas lebih awal, memasang penunjuk loket jelas, dan mengatur kursi prioritas",
+          "Membuka satu meja informasi tambahan di bagian depan aula agar warga yang kebingungan dapat bertanya langsung sebelum mengambil nomor antrean",
+          "Mengumumkan alur pelayanan secara berkala melalui pengeras suara aula supaya seluruh wajib pajak mengetahui urutan loket yang harus dituju",
+          "Meminta petugas loket mempercepat waktu verifikasi tiap berkas agar panjang antrean di luar ruangan dapat segera berkurang secara bertahap",
+          "Membagikan nomor antrean khusus untuk hari berikutnya bagi warga yang baru tiba menjelang sore agar kepadatan ruangan tetap terkendali"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Mengurai antrean efektif dimulai dari hulu: pilah berkas di pintu masuk, pasang penunjuk jelas, dan sediakan tempat duduk prioritas. Opsi B (skor 4) bagus tapi belum memilah berkas di awal; C (skor 3) pengumuman suara sering kurang jelas di ruang ramai; D (skor 2) berisiko verifikasi kurang teliti; E (skor 1) mengecewakan warga di hari tenggat."
+      },
+      {
+        id: "jej",
+        q: "Anda bergabung dalam tim satuan tugas lintas generasi untuk merancang kampanye layanan publik digital. Anggota muda mengusulkan konten video pendek yang dinamis, sedangkan anggota senior menilai format surat edaran dan sosialisasi tatap muka jauh lebih formal dan terukur. Diskusi mulai memanas. Peran terbaik Anda adalah...",
+        o: [
+          "Mengusulkan strategi gabungan: video pendek bagi warga muda dan sosialisasi tatap muka bagi kelompok yang nyaman luring",
+          "Mengajak kedua pihak memaparkan data jangkauan dari masing-masing metode lalu meminta ketua tim menentukan satu jalur yang paling efisien",
+          "Mencatat kelebihan dan kekurangan kedua usulan tersebut dalam matriks perbandingan untuk dibahas kembali pada pertemuan tim pekan depan",
+          "Menyarankan agar tim mencoba format video pendek lebih dahulu sebagai uji coba terbatas di satu kecamatan sebelum diputuskan secara penuh",
+          "Mendukung format surat edaran resmi terlebih dahulu karena sesuai kebiasaan instansi, sambil menyiapkan rencana konten digital di tahap akhir"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Kolaborasi lintas generasi paling kuat ketika menggabungkan keunggulan kedua cara sesuai segmen warga, bukan mempertentangkannya. Opsi B (skor 4) objektif tapi masih mengarah ke memilih salah satu; C (skor 3) menunda keputusan; D dan E condong memihak satu sisi."
+      },
+      {
+        id: "jej",
+        q: "Dalam rapat penyusunan anggaran kegiatan bersama tiga bidang lain, usulan program bidang Anda dipangkas cukup besar karena prioritas pimpinan bergeser ke penanganan banjir darurat di wilayah selatan. Beberapa rekan di bidang Anda tampak kecewa dan ingin mempertahankan seluruh pos kegiatan awal. Sikap jejaring kerja paling tepat Anda adalah...",
+        o: [
+          "Menerima penyesuaian prioritas organisasi, menyaring ulang kegiatan bidang yang paling berdampak, dan menawarkan dukungan data untuk tim banjir",
+          "Menyampaikan secara terbuka kegiatan inti bidang yang tetap perlu berjalan lalu berdiskusi dengan bagian keuangan mencari skema penyesuaian",
+          "Meminta waktu tambahan dua hari kepada pimpinan rapat untuk menyusun ulang rincian anggaran bidang bersama seluruh anggota tim internal",
+          "Menyetujui pemangkasan tersebut dalam rapat sambil mengusulkan agar kekurangan anggaran bidang diprioritaskan kembali pada perubahan anggaran mendatang",
+          "Mengusulkan pemangkasan dilakukan merata dengan persentase yang sama di seluruh bidang agar tidak ada unit yang merasa dirugikan sendiri"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Menaruh kepentingan publik dan tujuan organisasi di atas ego bidang, tetap cerdas memprioritaskan kegiatan inti, sekaligus ikut bantu tim darurat. Opsi B (skor 4) konstruktif tapi masih fokus ke bidang sendiri; C (skor 3) minta tunda; D (skor 2) pasif menunggu; E (skor 1) mengabaikan urgensi bencana."
+      },
+      {
+        id: "jej",
+        q: "Pemerintah kabupaten sedang mengintegrasikan data penerima beasiswa dari seluruh desa ke portal dinas pendidikan. Namun, beberapa operator desa mengeluh kesulitan menyamakan format kolom karena perangkat komputer mereka berbeda versi. Sebagai penanggung jawab integrasi di dinas, tindakan paling efektif Anda adalah...",
+        o: [
+          "Menyiapkan templat sederhana yang kompatibel di semua versi, membuka grup bantuan cepat, dan memandu operator desa yang masih terkendala",
+          "Mengadakan sesi bimbingan teknis daring selama satu jam bagi seluruh operator desa untuk menjelaskan langkah pengisian kolom satu per satu",
+          "Mengirimkan berkas contoh yang sudah terisi benar beserta catatan kesalahan umum agar operator desa dapat menyesuaikan datanya secara mandiri",
+          "Meminta staf di dinas membantu merapikan format berkas mentah yang dikirim dari desa tertentu agar jadwal integrasi data tetap tepat waktu",
+          "Memperpanjang batas waktu pengumpulan data desa selama lima hari kerja agar para operator memiliki waktu cukup menyesuaikan perangkatnya"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Beresin akar kendalanya (templat kompatibel lintas versi) + buka saluran bantu cepat biar operator desa makin mandiri dan data masuk rapi. Opsi B (skor 4) bagus tapi belum mengatasi beda versi perangkat; C (skor 3) satu arah; D (skor 2) bikin ketergantungan; E (skor 1) cuma mundurin tenggat tanpa solusi teknis."
+      },
+      {
+        id: "sos",
+        q: "Tim Anda yang beranggotakan pegawai lintas agama sedang mengerjakan target audit lapangan di luar kota bertepatan dengan bulan puasa. Sebagian rekan menjalankan ibadah puasa, sementara sebagian lainnya tidak berpuasa dan membutuhkan makan siang tepat waktu agar tetap bugar. Sikap sosial budaya paling tepat Anda adalah...",
+        o: [
+          "Mengatur jadwal istirahat yang nyaman bagi semua, saling menghormati kebutuhan ibadah maupun makan siang, dan menjaga kekompakan target tim",
+          "Menanyakan langsung preferensi rekan yang berpuasa agar anggota lain mengetahui apakah mereka nyaman bila tetap makan bersama di ruang istirahat",
+          "Mengusulkan agar seluruh rapat lapangan dipadatkan pada pagi hari sehingga sore hari seluruh anggota tim bisa lebih cepat beristirahat di penginapan",
+          "Menyarankan rekan yang tidak berpuasa mencari tempat makan agak jauh dari lokasi kerja agar tidak mengganggu kekhusyukan rekan lainnya",
+          "Menjalankan jadwal kerja seperti bulan biasa tanpa perubahan khusus karena seluruh anggota tim dianggap sudah memahami rutinitas kerja lapangan"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Toleransi aktif = sama-sama nyaman, menghargai yang berpuasa sekaligus menjaga hak makan rekan lain tanpa bikin canggung, target tim tetap aman. Opsi B (skor 4) sopan dan komunikatif; C (skor 3) cukup membantu ritme; D (skor 2) malah memisahkan tim; E (skor 1) kurang peka situasi."
+      },
+      {
+        id: "sos",
+        q: "Anda menerima kunjungan studi banding dari perwakilan pemerintah daerah luar pulau di kantor pusat. Saat jamuan penyambutan, Anda melihat seorang tamu tampak ragu menyentuh hidangan karena belum yakin apakah menu tersebut sesuai pantangan makanan keyakinannya. Sikap paling tepat yang Anda lakukan adalah...",
+        o: [
+          "Menghampiri tamu tersebut dengan ramah, menjelaskan bahan tiap hidangan secara jujur, dan segera menyiapkan alternatif menu yang aman baginya",
+          "Meminta panitia konsumsi memasang label keterangan bahan dan status halal di depan setiap meja saji agar seluruh tamu merasa lebih tenang",
+          "Menanyakan langsung kepada tamu tersebut jenis makanan yang biasa ia konsumsi lalu menunjukkan beberapa pilihan buah atau minuman yang tersedia",
+          "Menyampaikan permohonan maaf kepada tamu tersebut atas kurang lengkapnya informasi menu lalu mencatatnya sebagai bahan evaluasi acara berikutnya",
+          "Mempersilakan tamu tersebut memilih hidangan lain yang terlihat aman sambil meyakinkannya bahwa katering kantor sudah biasa melayani tamu resmi"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Peka, ramah, jujur soal komposisi makanan, dan langsung kasih alternatif aman saat itu juga. Opsi B (skor 4) bagus untuk seluruh tamu tapi butuh waktu pasang; C (skor 3) membantu sebagian; D (skor 2) cuma minta maaf; E (skor 1) kurang memastikan keamanan keyakinan tamu."
+      },
+      {
+        id: "sos",
+        q: "Di lingkungan kerja baru Anda, terdapat kebiasaan warga sekitar kantor menggelar kerja bakti rutin setiap hari Minggu pagi yang kadang berdekatan dengan akses parkir instansi. Sebagai pegawai baru yang ditugaskan membina hubungan masyarakat, sikap terbaik Anda adalah...",
+        o: [
+          "Ikut berpartisipasi dalam kerja bakti warga sambil berkoordinasi santun soal akses parkir bila ada kegiatan dinas",
+          "Menyampaikan salam perkenalan kepada ketua lingkungan setempat dan menyediakan minuman ringan bagi warga yang sedang bekerja bakti",
+          "Memasang papan informasi jadwal kegiatan dinas akhir pekan di gerbang kantor agar warga mengetahui waktu penggunaan area parkir instansi",
+          "Berkoordinasi dengan petugas keamanan kantor untuk membantu mengatur lalu lintas kendaraan warga selama kegiatan kerja bakti berlangsung",
+          "Menyerahkan sepenuhnya pengaturan hubungan dengan lingkungan sekitar kepada bagian rumah tangga kantor yang lebih lama mengenal warga"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Membaur aktif dengan warga sekitar sambil tetap menjaga koordinasi operasional kantor secara santun. Opsi B (skor 4) ramah dan membangun kedekatan; C (skor 3) informatif tapi agak kaku; D (skor 2) belum terlibat langsung; E (skor 1) melempar peran."
+      },
+      {
+        id: "tik",
+        q: "Instansi Anda mewajibkan pengisian laporan kinerja harian melalui aplikasi e-Kinerja versi terbaru mulai bulan ini. Pada minggu pertama, sistem sempat melambat di jam pulang kerja sehingga beberapa rekan memilih menunda pengisian sampai akhir bulan. Sikap adaptif TIK yang paling tepat Anda lakukan adalah...",
+        o: [
+          "Membiasakan mengisi catatan kinerja di jam longgar sebelum pulang, mencatat kendala waktu sistem melambat, dan melaporkannya ke tim TI",
+          "Tetap mengisi laporan harian pada malam hari dari rumah saat beban server sudah lebih ringan agar catatan kinerja harian tidak terlewat",
+          "Membuat catatan harian sementara di berkas komputer pribadi lalu memindahkannya ke aplikasi e-Kinerja setiap akhir pekan saat sistem lancar",
+          "Mengusulkan kepada pimpinan unit agar kewajiban pengisian harian ditunda sementara sampai tim TI memastikan kapasitas server benar-benar stabil",
+          "Menunggu pengumuman pembaruan aplikasi dari bagian kepegawaian agar tidak mengalami kegagalan simpan data saat jam sibuk kantor"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Tetap disiplin isi harian dengan cari jam sepi di waktu kerja PLUS kasih umpan balik konkret ke tim TI supaya server bisa dioptimalkan. Opsi B (skor 4) disiplin tapi belum bantu perbaikan sistem; C (skor 3) jadi kerja dua kali; D (skor 2) minta tunda kebijakan; E (skor 1) pasif menunda."
+      },
+      {
+        id: "tik",
+        q: "Saat Anda sedang dinas luar kota, seorang rekan satu tim menelepon meminta nama pengguna dan kata sandi akun portal verifikasi Anda karena ada satu berkas mendesak yang perlu disetujui sore itu juga. Ia berjanji akan langsung keluar dari akun setelah selesai. Tindakan keamanan informasi paling tepat Anda adalah...",
+        o: [
+          "Menolak membagikan kata sandi dengan santun, lalu masuk sendiri lewat perangkat aman atau mengarahkan pengalihan persetujuan resmi ke atasan",
+          "Menjelaskan bahwa aturan keamanan melarang berbagi akun, lalu meminta rekan tersebut menunggu hingga Anda kembali ke kantor keesokan pagi",
+          "Meminta rekan tersebut mengirimkan seluruh rincian berkas lewat pesan dinas agar Anda dapat memverifikasinya lebih dulu sebelum memberi arahan",
+          "Menyarankan rekan tersebut menghubungi admin sistem untuk meminta izin akses sementara atas nama akunnya sendiri sesuai prosedur instansi",
+          "Memberikan akses sementara dengan syarat Anda langsung mengganti kata sandi akun begitu rekan tersebut selesai menyetujui berkas mendesak"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Prinsip keamanan akun ASN: kata sandi TIDAK BOLEH dibagi ke siapa pun (Opsi E = skor 1, fatal!). Opsi A tegas jaga kredensial sekaligus tetap kasih solusi cepat lewat akses sendiri yang aman atau delegasi resmi atasan. Opsi D (skor 4) sesuai prosedur tapi bisa lebih lambat; C (skor 3) membantu sebagian; B (skor 2) menunda berkas mendesak."
+      },
+      {
+        id: "tik",
+        q: "Bidang Anda diminta memublikasikan data statistik penerima bantuan pendidikan di portal data terbuka daerah agar publik bisa memantau transparansi anggaran. Saat memeriksa tabel draf sebelum diunggah, Anda melihat kolom alamat lengkap rumah dan nomor telepon pribadi siswa masih tercantum. Langkah paling tepat Anda adalah...",
+        o: [
+          "Menyaring dan menyamarkan data pribadi sensitif menjadi rekap agregat per wilayah sesuai UU PDP sebelum mengunggahnya ke portal publik",
+          "Menunda pengunggahan berkas tersebut dan mengembalikannya ke tim penyusun data untuk dibersihkan sesuai standar keterbukaan informasi",
+          "Mengonsultasikan daftar kolom yang boleh dibuka kepada pejabat pengelola informasi dan dokumentasi (PPID) sebelum mengambil keputusan unggah",
+          "Menghapus kolom nomor telepon siswa terlebih dahulu lalu tetap menampilkan nama sekolah dan alamat kecamatan agar data tetap transparan",
+          "Mengunggah tabel sesuai draf yang diterima karena publikasi daftar penerima bantuan memang bertujuan untuk keterbukaan pengawasan masyarakat"
+        ],
+        a: 0,
+        s: [5, 3, 4, 2, 1],
+        e: "Skor 5 (A): Transparansi publik harus tetap tunduk pada perlindungan data pribadi (UU PDP). Opsi A langsung merapikan ke data agregat/teranonimisasi yang aman sebelum tayang. Opsi C (skor 4) hati-hati dengan konsultasi PPID; B (skor 3) membalikkan ke tim tanpa bantu selesaikan; D (skor 2) belum aman penuh; E (skor 1) membocorkan data pribadi anak."
+      },
+      {
+        id: "prof",
+        q: "Anda baru menyadari telah salah mencantumkan satu lampiran tabel anggaran pada surat dinas elektronik yang sudah terlanjur terkirim ke instansi mitra sepuluh menit lalu. Kesalahan tersebut belum disadari oleh penerima maupun atasan Anda. Langkah paling profesional yang Anda lakukan adalah...",
+        o: [
+          "Segera melapor ke atasan, menyiapkan surat ralat resmi beserta lampiran benar, dan menghubungi narahubung mitra agar memakai berkas revisi",
+          "Langsung mengirim ulang lampiran yang benar kepada narahubung instansi mitra lewat surel resmi baru kemudian melapor ke atasan di sore hari",
+          "Mengecek lebih dulu apakah instansi mitra sudah membuka surat tersebut sebelum memutuskan perlu tidaknya menerbitkan surat ralat resmi",
+          "Menyiapkan berkas lampiran yang benar untuk dibawa saat rapat pembahasan bersama mitra besok pagi agar dapat dijelaskan langsung di tempat",
+          "Menunggu konfirmasi atau pertanyaan dari pihak instansi mitra terlebih dahulu supaya tidak menimbulkan kesan kurang teliti pada awal koordinasi"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Akuntabilitas ASN = cepat akui, lapor atasan, kirim ralat resmi, dan konfirmasi langsung ke mitra biar nggak keburu dipakai data yang keliru. Opsi B (skor 4) cepat tapi melapor ke atasan belakangan; C (skor 3) buang waktu; D (skor 2) keburu dibaca data salah; E (skor 1) pasif menutupi."
+      },
+      {
+        id: "prof",
+        q: "Pada sesi evaluasi kinerja triwulanan, atasan menilai laporan analisis kebijakan yang Anda susun masih kurang tajam pada bagian rekomendasi lapangan, padahal Anda merasa sudah bekerja lembur menyelesaikan data statistiknya. Sikap profesional paling tepat yang Anda tunjukkan adalah...",
+        o: [
+          "Menerima masukan dengan terbuka, menanyakan contoh indikator rekomendasi yang diharapkan, dan menyusun perbaikan berbasis kondisi lapangan",
+          "Menjelaskan secara sopan proses pengolahan data yang sudah dilakukan lalu berjanji memperbaiki bagian rekomendasi pada laporan triwulan berikutnya",
+          "Mencatat seluruh catatan evaluasi dari atasan lalu meminta rekan senior meninjau ulang draf laporan Anda untuk mencari bagian yang kurang",
+          "Meminta izin kepada atasan untuk menambahkan lampiran hasil wawancara singkat petugas lapangan tanpa mengubah struktur analisis awal",
+          "Menyampaikan bahwa keterbatasan waktu pengumpulan data di lapangan membuat analisis memang lebih difokuskan pada data statistik yang tersedia"
+        ],
+        a: 0,
+        s: [5, 3, 4, 2, 1],
+        e: "Skor 5 (A): Growth mindset ASN: tidak defensif saat dikritik, langsung klarifikasi standar kualitas yang diharapkan, dan segera perbaiki laporannya. Opsi C (skor 4) mau belajar lewat rekan senior; B (skor 3) baru diperbaiki triwulan depan; D (skor 2) tambal sulam; E (skor 1) defensif mencari pembenaran."
+      },
+      {
+        id: "prof",
+        q: "Seorang teman lama menawarkan kerja sama konsultasi swasta dengan honor cukup besar yang jadwal rapat kliennya beberapa kali berbenturan dengan jam kerja kantor Anda, namun ia meyakinkan Anda bisa hadir singkat lewat panggilan video dari meja kerja. Sikap profesional paling tepat Anda adalah...",
+        o: [
+          "Menolak tawaran yang berbenturan dengan jam dinas dan potensi konflik kepentingan agar fokus penuh menjalankan amanah tugas ASN",
+          "Mempertimbangkan tawaran tersebut apabila seluruh jadwal rapat klien dapat dipindahkan sepenuhnya ke akhir pekan tanpa memakai fasilitas kantor",
+          "Menanyakan terlebih dahulu kepada bagian kepegawaian apakah pekerjaan sampingan tersebut diperbolehkan secara aturan sebelum memberi jawaban",
+          "Menyarankan teman lama tersebut untuk mencari konsultan lain dari kalangan non-ASN yang memiliki waktu fleksibel pada jam kerja harian",
+          "Menerima kerja sama tersebut secara terbatas pada hari ketika beban tugas di kantor sedang lenggang agar target pekerjaan tetap tercapai"
+        ],
+        a: 0,
+        s: [5, 3, 4, 2, 1],
+        e: "Skor 5 (A): Integritas dan disiplin ASN melarang tegas mengambil pekerjaan swasta di jam kerja kantor atau memakai fasilitas negara. Opsi C (skor 4) hati-hati cek aturan dulu; B (skor 3) masih membuka peluang tanpa cek potensi konflik kepentingan; D (skor 2) kurang tegas soal prinsip; E (skor 1) melanggar disiplin jam kerja."
+      },
+      {
+        id: "anti",
+        q: "Di ruang kerja bersama, seorang rekan baru sering melontarkan komentar sinis yang menyebut sistem demokrasi dan hukum Indonesia tidak sah serta mengajak diskusi soal penggantian ideologi negara setiap kali ada berita kebijakan publik. Rekan lain memilih menghindar agar tidak berdebat. Tindakan paling tepat Anda adalah...",
+        o: [
+          "Mengingatkan secara tenang soal sumpah setia ASN pada Pancasila dan UUD 1945 lalu melaporkannya ke atasan secara resmi",
+          "Mengalihkan topik pembicaraan kembali ke urusan pekerjaan setiap kali ia mulai membahas isu tersebut agar suasana ruangan tetap kondusif",
+          "Mengajak rekan tersebut berdiskusi empat mata di luar jam kerja untuk meluruskan pandangannya mengenai peran ASN dalam menjaga NKRI",
+          "Mencatat waktu dan isi komentar yang sering ia ucapkan sebagai bahan dokumentasi pribadi apabila suatu saat diminta oleh tim pengawas",
+          "Menyarankan rekan-rekan lain untuk tidak menanggapi ucapannya agar ia berhenti sendiri karena merasa tidak mendapat perhatian di ruangan"
+        ],
+        a: 0,
+        s: [5, 3, 4, 2, 1],
+        e: "Skor 5 (A): Paparan paham yang menolak Pancasila dan hukum negara di lingkungan ASN tidak cukup didiamkan; harus diingatkan tegas soal sumpah ASN dan dilaporkan resmi ke atasan/PPK agar ditangani pembinaan. Opsi C (skor 4) baik lewat dialog personal tapi belum ada pelaporan resmi; B (skor 3) cuma mengalihkan; D (skor 2) pasif; E (skor 1) pembiaran."
+      },
+      {
+        id: "anti",
+        q: "Anda menerima pesan berantai di grup alumni kampus yang berisi ajakan memboikot peringatan hari kemerdekaan dan menyebut penghormatan bendera bertentangan dengan nilai tertentu, disertai ajakan menyebarkannya ke grup kantor. Sebagai ASN, langkah paling tepat yang Anda lakukan adalah...",
+        o: [
+          "Tidak ikut menyebarkan, meluruskan secara santun makna penghormatan bendera, dan melaporkan akun provokatif bila berulang",
+          "Langsung menghapus pesan tersebut dari perangkat pribadi dan mengingatkan admin grup alumni agar menertibkan konten bermuatan provokasi",
+          "Membagikan tautan penjelasan resmi dari tokoh kebangsaan dan kementerian terkait di grup alumni agar anggota lain memperoleh informasi berimbang",
+          "Memilih tidak berkomentar di grup alumni tersebut karena khawatir memicu perdebatan panjang, sambil memastikan pesan tidak masuk ke grup kantor",
+          "Meninggalkan grup alumni tersebut secara diam-diam tanpa memberi tanggapan apa pun agar terhindar dari paparan konten serupa di kemudian hari"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Putus rantai penyebaran + beri edukasi santun berbasis fakta kebangsaan + siap lapor jalur resmi bila provokasi berlanjut. Opsi B (skor 4) aktif minta admin tertibkan; C (skor 3) informatif tapi kurang tegas menolak; D dan E terlalu pasif."
+      },
+      {
+        id: "anti",
+        q: "Saat tim Anda menyiapkan konten publikasi Hari Lahir Pancasila untuk media sosial resmi instansi, seseorang di kolom komentar menuliskan ujaran kebencian yang memprovokasi perpecahan antarumat beragama dan menandai akun resmi kantor. Sebagai pengelola media sosial instansi, tindakan paling tepat Anda adalah...",
+        o: [
+          "Menyembunyikan komentar provokatif sesuai pedoman moderasi, menyimpan bukti laporan, dan tetap menjaga narasi persatuan",
+          "Membalas komentar tersebut secara sopan dengan kutipan pesan persatuan Pancasila lalu membiarkannya tetap tampil sebagai bentuk keterbukaan",
+          "Langsung memblokir akun tersebut tanpa menyimpan bukti tangkapan layar agar kolom komentar media sosial instansi segera bersih kembali",
+          "Menonaktifkan seluruh kolom komentar pada semua unggahan media sosial instansi selama sepekan untuk mencegah munculnya komentar serupa",
+          "Membiarkan komentar tersebut tetap terbuka agar warganet lain yang memberikan tanggapan balik terhadap ujaran kebencian tersebut"
+        ],
+        a: 0,
+        s: [5, 3, 4, 2, 1],
+        e: "Skor 5 (A): Moderasi konten resmi sesuai SOP: redam dampak ujaran kebencian (sembunyikan/hapus), simpan bukti untuk eskalasi bila perlu, dan jaga pesan persatuan tetap kuat. Opsi C (skor 4) cepat tapi kehilangan jejak bukti; B (skor 3) membiarkan provokasi tetap terpampang; D (skor 2) menutup ruang partisipasi publik; E (skor 1) membiarkan keributan SARA."
+      },
+      {
+        id: "pel",
+        q: "Saat sistem antrean daring di loket pelayanan publik mengalami gangguan selama lima belas menit, seorang pemohon mulai merekam suasana ruang tunggu dengan ponselnya sambil mengeluh keras bahwa ia akan mengunggah video tersebut ke media sosial agar viral. Beberapa petugas lain tampak tegang dan ingin meminta warga tersebut berhenti merekam. Sikap pelayanan publik paling tepat Anda adalah...",
+        o: [
+          "Menyapa warga dengan tenang, menjelaskan kendala sistem dan estimasi pulih, lalu membantu cek berkasnya secara manual",
+          "Meminta petugas keamanan mendampingi warga tersebut ke ruang pengaduan tertutup agar proses perekaman tidak mengganggu kenyamanan pemohon lain",
+          "Menjelaskan secara sopan bahwa ruang pelayanan memiliki aturan perlindungan privasi pemohon lain sehingga ia dimohon tidak merekam wajah warga sekitar",
+          "Memprioritaskan pemeriksaan berkas warga yang sedang merekam tersebut lebih awal agar keluhannya segera mereda dan video tidak jadi diunggah",
+          "Tetap duduk di belakang meja loket fokus memantau pemulihan sistem komputer tanpa menanggapi perekaman agar tidak memicu perdebatan di depan umum"
+        ],
+        a: 0,
+        s: [5, 3, 4, 2, 1],
+        e: "Skor 5 (A): Menghadapi keluhan yang berpotensi viral di medsos butuh ketenangan, transparansi estimasi, dan solusi nyata (cek berkas manual dulu) tanpa melanggar antrean. Opsi C (skor 4) sopan menjaga privasi warga lain tapi belum jawab kendala antreannya; B (skor 3) bisa terasa defensif; D (skor 2) tidak adil ke antrean depan; E (skor 1) cuek."
+      },
+      {
+        id: "jej",
+        q: "Pemerintah pusat dan daerah sedang menyinkronkan data penerima subsidi tepat sasaran berbasis NIK agar tidak ada warga mampu yang tercatat menerima bantuan. Dalam rapat lintas instansi, dinas kependudukan dan dinas sosial saling melempar tanggung jawab soal ribuan data ganda yang belum terverifikasi di tingkat kelurahan. Peran jejaring kerja paling konstruktif Anda adalah...",
+        o: [
+          "Mengusulkan tim verifikasi gabungan lintas dinas untuk membagi klaster kelurahan prioritas dan menyepakati jadwal pemutakhiran data bersama",
+          "Mengusulkan agar masing-masing dinas menyampaikan laporan resmi mengenai kendala teknis validasi data kepada sekretaris daerah sebagai penengah",
+          "Menawarkan bantuan staf dari bidang Anda untuk memeriksa ulang sebagian berkas data ganda yang paling mendesak sebelum batas waktu laporan pekan depan",
+          "Meminta ketua rapat menetapkan tenggat pembersihan data secara terpisah bagi kedua dinas agar tanggung jawab administrasinya tercatat lebih jelas",
+          "Menyarankan penggunaan data hasil verifikasi tahun sebelumnya terlebih dahulu sambil menunggu kedua dinas menyelesaikan pemutakhiran data NIK"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Integrasi Satu Data Indonesia macet kalau tiap dinas jalan sendiri. Opsi A langsung bentuk kerja bareng lintas dinas dengan pembagian klaster dan jadwal jelas. Opsi B (skor 4) rapi jalur eskalasi tapi butuh waktu; C (skor 3) bantu parsial; D (skor 2) tetap terpisah; E (skor 1) pakai data lama yang nggak akurat."
+      },
+      {
+        id: "sos",
+        q: "Menjelang rangkaian cuti bersama panjang yang berdekatan dengan dua hari besar keagamaan berbeda, unit pelayanan Anda tetap wajib menyiagakan petugas piket bergilir setiap hari. Beberapa pegawai ingin mengambil cuti penuh di minggu yang sama sehingga penyusunan jadwal piket mulai memicu perdebatan kecil di ruangan. Sikap sosial budaya paling tepat Anda adalah...",
+        o: [
+          "Mengusulkan jadwal piket bergilir yang memprioritaskan cuti pegawai yang sedang merayakan hari besarnya dan membagi sisa jadwal secara adil",
+          "Mengajak seluruh anggota tim berdiskusi terbuka untuk menukar jadwal piket secara sukarela sesuai kebutuhan perjalanan mudik masing-masing pegawai",
+          "Menyarankan pimpinan unit menggunakan sistem undian acak untuk menentukan petugas piket harian agar seluruh pegawai merasa diperlakukan sama rata",
+          "Menawarkan diri mengambil sebagian jadwal piket pada hari biasa di awal cuti bersama agar rekan yang merayakan hari besar mendapat ruang lebih lega",
+          "Meminta bagian kepegawaian menerbitkan surat penugasan piket langsung dari atas tanpa diskusi ruangan supaya tidak menimbulkan perdebatan baru"
+        ],
+        a: 0,
+        s: [5, 4, 2, 3, 1],
+        e: "Skor 5 (A): Keadilan sosial budaya di tempat kerja = peka pada kebutuhan ibadah hari besar tiap agama, lalu membagi sisanya secara adil & transparan. Opsi B (skor 4) bagus tapi tukar sukarela belum tentu rata; D (skor 3) baik secara pribadi tapi belum beresin sistem tim; C (skor 2) undian acak bisa merugikan yang sedang hari raya; E (skor 1) kaku."
+      },
+      {
+        id: "tik",
+        q: "Di tengah maraknya penipuan menggunakan rekaman suara dan video tiruan berbasis AI (deepfake), Anda menerima pesan singkat disertai rekaman suara yang sangat mirip dengan kepala dinas Anda. Pesan tersebut meminta Anda segera mengirim rekap data rekening pegawai dan mentransfer dana operasional darurat dalam waktu lima belas menit. Langkah keamanan digital paling tepat Anda adalah...",
+        o: [
+          "Menahan pengiriman data dan dana, memverifikasi langsung ke nomor resmi pimpinan atau sekretaris, lalu memperingatkan grup kantor soal modus itu",
+          "Menghubungi staf tata usaha di ruangan pimpinan untuk memastikan apakah kepala dinas benar-benar sedang mengeluarkan instruksi darurat tersebut",
+          "Membalas pesan tersebut dengan menanyakan nomor surat tugas resmi serta dasar pencairan dana operasional sebelum memproses permintaan lebih lanjut",
+          "Mengabaikan pesan mencurigakan tersebut dan langsung memblokir nomor pengirim tanpa perlu meneruskannya ke rekan kerja lain di lingkungan kantor",
+          "Menyiapkan draf rekap data pegawai terlebih dahulu sambil menunggu konfirmasi lanjutan dari kepala dinas melalui panggilan telepon pada sore hari"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Modus deepfake suara/video pimpinan sedang marak! Jangan pernah percaya pesan mendadak: tahan data/dana, cek silang lewat kanal resmi (out-of-band verification), dan segera ingatkan grup kantor biar rekan lain nggak kena tipu. Opsi B (skor 4) sudah cek silang tapi belum ingatkan tim; C (skor 3) malah meladeni penipu; D (skor 2) rekan lain tetap berisiko; E (skor 1) bahaya menyiapkan data."
+      },
+      {
+        id: "prof",
+        q: "Menindaklanjuti kebijakan efisiensi anggaran perjalanan dinas tahun ini, instansi Anda mengalihkan sebagian besar rapat koordinasi dengan pemerintah daerah menjadi pertemuan daring dan hybrid. Beberapa rekan tim mengeluh kualitas koordinasi akan menurun karena sudah terbiasa melakukan kunjungan lapangan langsung setiap bulan. Sikap profesional paling tepat Anda adalah...",
+        o: [
+          "Mendukung kebijakan efisiensi, menyusun agenda rapat daring yang padat serta terukur, dan memfokuskan kunjungan fisik pada lokasi paling prioritas",
+          "Mengusulkan pelatihan singkat penggunaan alat kolaborasi daring bagi seluruh anggota tim agar efektivitas rapat jarak jauh tetap terjaga dengan baik",
+          "Mencoba menjalankan rapat koordinasi daring terlebih dahulu selama satu triwulan lalu menyusun laporan evaluasi perbandingan hasilnya bagi pimpinan",
+          "Meminta izin pimpinan agar jadwal kunjungan lapangan tetap dipertahankan minimal dua bulan sekali dengan mengurangi jumlah personel yang berangkat",
+          "Menyesuaikan diri mengikuti jadwal rapat daring yang ditetapkan pimpinan sambil tetap berharap alokasi perjalanan dinas kembali normal tahun depan"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Adaptif terhadap kebijakan efisiensi anggaran negara: bukan mengeluh, tapi langsung ubah cara kerja jadi rapat daring yang terukur & fokuskan kunjungan fisik hanya ke titik paling krusial. Opsi B (skor 4) proaktif bantu skill tim; C (skor 3) cukup objektif; D (skor 2) masih bertahan di pola lama; E (skor 1) pasif."
+      },
+      {
+        id: "anti",
+        q: "Usai masa pemilihan kepala daerah, polarisasi pilihan politik masih terasa di grup obrolan informal beberapa pegawai kantor. Anda melihat seorang rekan mulai melabeli pegawai lain dengan sebutan bermuatan politik dan enggan melibatkannya dalam pembagian tugas panitia kegiatan kantor karena beda pilihan saat pilkada. Sikap menjaga netralitas dan keutuhan ASN paling tepat Anda adalah...",
+        o: [
+          "Mengingatkan secara santun soal netralitas ASN dan profesionalisme kerja, lalu mengajak seluruh tim kembali kompak tanpa membawa sentimen politik",
+          "Berbicara secara pribadi dengan rekan tersebut di luar jam rapat untuk menjelaskan bahwa perbedaan pilihan politik tidak boleh memengaruhi pembagian tugas",
+          "Mengusulkan kepada ketua panitia agar pembagian tugas kegiatan ditetapkan langsung berdasarkan kompetensi jabatan tanpa mempertimbangkan kedekatan pribadi",
+          "Menjaga sikap netral di ruangan dengan tetap bekerja sama secara baik bersama semua rekan tanpa ikut mengomentari percakapan bernuansa politik tersebut",
+          "Melaporkan langsung isi percakapan grup informal tersebut kepada atasan unit agar rekan yang bersangkutan segera mendapatkan pembinaan netralitas"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Netralitas dan perekat bangsa ASN diuji pasca-pilkada/pemilu: jangan biarkan polarisasi merusak tim kerja. Opsi A langsung ingatkan santun soal asas netralitas dan merajut kekompakan tim. Opsi B (skor 4) bagus lewat dialog personal; C (skor 3) merapikan sistem panitia; D (skor 2) pasif membiarkan rekan disisihkan; E (skor 1) langsung eskalasi tanpa tegur santun dulu."
       }
     ];
 

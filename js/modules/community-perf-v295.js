@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v528 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v529 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v524-v526 (Terbaru):</b> <b>Standar Kepmen PANRB 674/2026 untuk Seluruh Latihan TKP</b>: samakan pola acak opsi A-E &amp; rumus skor 5..1 Drilling ke seluruh 6 bab Latihan TKP, bersihkan opsi jebakan kentara berakhiran <i>"saja"</i>, tambah <b>6 Soal TKP HOTS Nuansa Tipis (Semua Opsi Tampak Baik &amp; Profesional)</b>, serta upgrade 13 soal TWK lama jadi studi kasus panjang.</li>' +
+            '<li><b>v529 (Terbaru):</b> <b>Tambah 24 Soal TKP HOTS Baru Standar Kepmen PANRB 674/2026 &amp; Isu Aktual 2025-2026</b> (4 soal baru di tiap 6 aspek TKP: antrean viral medsos, Satu Data NIK, cuti bersama lintas agama, modus deepfake AI, efisiensi anggaran perjalanan dinas, polarisasi pasca-pilkada, layanan disabilitas tuli, UU PDP, dll.) dengan 5 opsi setara &amp; realistis (0% panjang = benar, 0 kata <i>"saja"</i>, acak merata A-E).</li>' +
+            '<li><b>v527-v528:</b> Pembersihan menyeluruh AI-slop di seluruh 133 file JS (0 em-dash &amp; 0 klise AI) + label materi lebih natural.</li>' +
             '<li><b>v523:</b> <b>15 Soal Studi Kasus Panjang Ala CAT BKN 2026</b> (5 TWK narasi 4-5 kalimat + 5 TIU HOTS multi-syarat + 5 TKP dilema panjang skor 5 vs 4 tipis), tombol <b>Acak</b> &amp; <b>HOTS terbaru</b> di Latihan Bab biar nggak hafal urutan lama, Drilling HOTS diprioritaskan dari soal terbaru, serta <b>humanisasi bahasa pembahasan</b> biar lebih luwes &amp; nggak kaku seperti AI.</li>' +
             '<li><b>v513-v522:</b> Perapihan total UI/UX Materi (lebar ideal 880px rata tengah, hapus bar duplikat, sejajarkan bintang markah, garis pemisah Saran &amp; Biodata, batasi ukuran SVG desktop &amp; fix zoom modal <i>Perbesar coretan</i>).</li>' +
             '<li><b>v512:</b> <b>Pangkas Pengulangan Materi Non-Numerik (TWK &amp; TKP)</b>: gabung variasi judul serupa (<i>Kata Kunci</i>, <i>Jebakan</i>), hapus blok narasi analogi berulang, &amp; otomatis buang poin <code>&lt;li&gt;</code> duplikat lintas blok agar bacaan jauh lebih ringkas dan tidak bikin pusing + <b>Tambah 8 Soal HOTS 2026 Baru</b> (4 TWK + 2 TIU + 2 TKP).</li>' +
