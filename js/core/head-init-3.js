@@ -2,8 +2,8 @@
 (function(){try{var m=localStorage.getItem("saku-theme");if(m!=="dark"&&m!=="auto")m="light";var d=m==="dark"||m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");r.setAttribute("data-theme-pref",m);var tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content",d?"#060914":"#102C52")}catch(e){}})();
 ;
 
-/* === script#7 #fs-init === */
-(function(){var K="skd-fs",L=[.9,1,1.1,1.2,1.3,1.4],R=document.documentElement;function get(){try{var v=parseFloat(localStorage.getItem(K));return L.indexOf(v)>-1?v:1}catch(e){return 1}}function apply(v){R.style.setProperty("--fs",String(v));R.setAttribute("data-fs",String(v))}window.__skdFs={levels:L,get,set:function(v){try{localStorage.setItem(K,String(v))}catch(e){}apply(v);window.__fsT=Date.now();try{window.dispatchEvent(new CustomEvent("skd-fs",{detail:v}))}catch(e){}},step:function(d){var i=Math.max(0,Math.min(L.length-1,L.indexOf(get())+d));this.set(L[i]);return L[i]}};apply(get())})();
+/* === script#7 #fs-init (v501: skala merata 75%-135% sinkron --fs, --skd-fz, --qfs) === */
+(function(){var K="skd-fs",L=[.75,.82,.9,1,1.1,1.22,1.35],R=document.documentElement;function nearest(v){if(isNaN(v))return 1;var b=1,bd=9;L.forEach(function(x){var d=Math.abs(x-v);if(d<bd){bd=d;b=x}});return b}function get(){try{var v=parseFloat(localStorage.getItem(K)||localStorage.getItem("skd-fz"));return isNaN(v)?1:nearest(v)}catch(e){return 1}}function apply(v){var s=String(v);R.style.setProperty("--fs",s);R.style.setProperty("--skd-fz",s);R.style.setProperty("--qfs",s);R.setAttribute("data-fs",s);R.setAttribute("data-fz-scaled",v===1?"0":"1")}window.__skdFs={levels:L,get:get,set:function(v){var nv=nearest(parseFloat(v));try{localStorage.setItem(K,String(nv));localStorage.setItem("skd-fz",String(nv))}catch(e){}apply(nv);window.__fsT=Date.now();try{window.dispatchEvent(new CustomEvent("skd-fs",{detail:nv}))}catch(e){}},step:function(d){var i=Math.max(0,Math.min(L.length-1,L.indexOf(get())+d));this.set(L[i]);return L[i]}};apply(get())})();
 ;
 
 /* === script#8 #rm-init === */

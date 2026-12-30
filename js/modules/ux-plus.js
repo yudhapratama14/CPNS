@@ -61,15 +61,26 @@
     });
   }
 
-  /* ---- #16: Font size global (A- / A / A+, termasuk mode ekstra kompak 84% untuk HP Android) ---- */
-  var FZ_STEPS = [0.84, 0.92, 1, 1.1];
+  /* ---- #16: Font size global merata 75%-135% (sinkron dengan __skdFs, --fs, --qfs, --skd-fz) ---- */
+  var FZ_STEPS = [0.75, 0.82, 0.9, 1, 1.1, 1.22, 1.35];
   function applyFz(v) {
-    document.documentElement.style.setProperty("--skd-fz", String(v));
-    lsSet("skd-fz", String(v));
+    if (window.__skdFs && typeof window.__skdFs.set === "function") {
+      window.__skdFs.set(v);
+    } else {
+      var s = String(v);
+      document.documentElement.style.setProperty("--skd-fz", s);
+      document.documentElement.style.setProperty("--fs", s);
+      document.documentElement.style.setProperty("--qfs", s);
+      document.documentElement.setAttribute("data-fz-scaled", v === 1 ? "0" : "1");
+      lsSet("skd-fz", s);
+    }
+    document.querySelectorAll(".fz-val, .fs-val").forEach(function (el) {
+      el.textContent = Math.round(v * 100) + "%";
+    });
   }
   window.__skdStepFz = function (dir) {
-    var cur = parseFloat(lsGet("skd-fz")) || 1;
-    var bestIdx = 2, bestD = 9;
+    var cur = (window.__skdFs && typeof window.__skdFs.get === "function") ? window.__skdFs.get() : (parseFloat(lsGet("skd-fz")) || 1);
+    var bestIdx = 3, bestD = 9;
     FZ_STEPS.forEach(function (v, i) { var d = Math.abs(v - cur); if (d < bestD) { bestD = d; bestIdx = i; } });
     var nextIdx = Math.max(0, Math.min(FZ_STEPS.length - 1, bestIdx + (dir > 0 ? 1 : -1)));
     var nv = FZ_STEPS[nextIdx];
@@ -77,8 +88,8 @@
     if (typeof window.__skdToast === "function") window.__skdToast("Ukuran teks: " + Math.round(nv * 100) + "%", 1600);
     return nv;
   };
-  var savedFz = parseFloat(lsGet("skd-fz"));
-  if (!isNaN(savedFz)) document.documentElement.style.setProperty("--skd-fz", String(savedFz));
+  var savedFz = (window.__skdFs && typeof window.__skdFs.get === "function") ? window.__skdFs.get() : parseFloat(lsGet("skd-fz"));
+  if (!isNaN(savedFz)) applyFz(savedFz);
 
   /* ---- #25: Mode Sepia (sinkron dengan Pengaturan Tampilan) ---- */
   if (lsGet("skd-sepia") === "1") {
