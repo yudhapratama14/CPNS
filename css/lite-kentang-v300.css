@@ -6870,11 +6870,12 @@ html[data-theme="dark"] .adm-srv-qt {
 [data-theme="dark"] .tiu-sbs-ol li::marker,html.dark .tiu-sbs-ol li::marker{color:#60A5FA}
 [data-theme="dark"] .tiu-sbs-ex,html.dark .tiu-sbs-ex{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45);color:#FDE68A}
 
-/* ---- v439: Material Page UI Polish (Clean Topic Tabs + Scannable Accordion Cards) ---- */
-#lesson .lc.materi .sbt{display:flex;flex-wrap:wrap;gap:6px;padding:6px;margin:14px 0 14px;border-radius:14px;background:#F1F5F9;border:1px solid #E2E8F0}
-#lesson .lc.materi .sbt button[data-sgi]{flex:0 1 auto;padding:8px 13px;border-radius:10px;border:1px solid transparent;background:transparent;color:#334155;font-size:13px;font-weight:600;line-height:1.25;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
-#lesson .lc.materi .sbt button[data-sgi]:hover{background:rgba(15,41,74,.06);color:#0F172A}
-#lesson .lc.materi .sbt button[data-sgi].is-active{background:#0F294A;color:#FFFFFF;box-shadow:0 2px 6px rgba(15,41,74,.18)}
+/* ---- v444: Sticky Balanced Topic Tab Bar (.sbt) + Scannable Accordion Cards ---- */
+#lesson,#lesson .lc.materi{overflow:visible!important}
+html body #lesson .lc.materi .sbt{position:sticky!important;top:8px!important;z-index:32!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;padding:6px!important;margin:14px 0 16px!important;border-radius:14px!important;background:rgba(241,245,249,.94)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;border:1px solid #CBD5E1!important;box-shadow:0 6px 18px rgba(15,23,42,.08)!important}
+html body #lesson .lc.materi .sbt button[data-sgi]{flex:1 1 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:38px!important;padding:8px 14px!important;border-radius:10px!important;border:1px solid rgba(203,213,225,.75)!important;background:rgba(255,255,255,.78)!important;color:#334155!important;font-size:13px!important;font-weight:700!important;line-height:1.25!important;white-space:nowrap!important;cursor:pointer!important;transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease!important}
+html body #lesson .lc.materi .sbt button[data-sgi]:hover{background:#FFFFFF!important;color:#0F172A!important;border-color:#94A3B8!important}
+html body #lesson .lc.materi .sbt button[data-sgi].is-active{background:#0F294A!important;color:#FFFFFF!important;border-color:#0F294A!important;box-shadow:0 3px 10px rgba(15,41,74,.24)!important}
 #lesson .lc.materi details.mc{margin:0 0 10px;border-radius:14px;border:1px solid #E2E8F0;background:#FFFFFF;box-shadow:0 1px 2px rgba(15,23,42,.03);overflow:hidden}
 #lesson .lc.materi details.mc[open]{border-color:#CBD5E1;box-shadow:0 4px 12px rgba(15,23,42,.05)}
 #lesson .lc.materi details.mc > summary{display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:14.5px;font-weight:700;line-height:1.4;color:#0F172A}
@@ -6884,10 +6885,10 @@ html[data-theme="dark"] .adm-srv-qt {
 #lesson .lc.materi details.mc .mb > *:first-child{margin-top:0}
 #lesson .lc.materi details.mc .mb > *:last-child{margin-bottom:0}
 #lesson .lc.materi details.mc .tbw{border-radius:10px;border:1px solid #E2E8F0;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
-[data-theme="dark"] #lesson .lc.materi .sbt,html.dark #lesson .lc.materi .sbt{background:#0F172A;border-color:#1E293B}
-[data-theme="dark"] #lesson .lc.materi .sbt button[data-sgi],html.dark #lesson .lc.materi .sbt button[data-sgi]{color:#CBD5E1}
-[data-theme="dark"] #lesson .lc.materi .sbt button[data-sgi]:hover,html.dark #lesson .lc.materi .sbt button[data-sgi]:hover{background:rgba(148,163,184,.12);color:#F8FAFC}
-[data-theme="dark"] #lesson .lc.materi .sbt button[data-sgi].is-active,html.dark #lesson .lc.materi .sbt button[data-sgi].is-active{background:#2563EB;color:#FFFFFF;box-shadow:0 2px 8px rgba(37,99,235,.32)}
+html[data-theme="dark"] body #lesson .lc.materi .sbt,html.dark body #lesson .lc.materi .sbt{background:rgba(15,23,42,.94)!important;border-color:#334155!important;box-shadow:0 6px 20px rgba(0,0,0,.35)!important}
+html[data-theme="dark"] body #lesson .lc.materi .sbt button[data-sgi],html.dark body #lesson .lc.materi .sbt button[data-sgi]{background:rgba(30,41,59,.78)!important;border-color:rgba(71,85,105,.6)!important;color:#CBD5E1!important}
+html[data-theme="dark"] body #lesson .lc.materi .sbt button[data-sgi]:hover,html.dark body #lesson .lc.materi .sbt button[data-sgi]:hover{background:#1E293B!important;color:#F8FAFC!important;border-color:#64748B!important}
+html[data-theme="dark"] body #lesson .lc.materi .sbt button[data-sgi].is-active,html.dark body #lesson .lc.materi .sbt button[data-sgi].is-active{background:#2563EB!important;border-color:#2563EB!important;color:#FFFFFF!important;box-shadow:0 3px 12px rgba(37,99,235,.38)!important}
 [data-theme="dark"] #lesson .lc.materi details.mc,html.dark #lesson .lc.materi details.mc{background:#111827;border-color:#1E293B;box-shadow:none}
 [data-theme="dark"] #lesson .lc.materi details.mc[open],html.dark #lesson .lc.materi details.mc[open]{border-color:#334155}
 [data-theme="dark"] #lesson .lc.materi details.mc > summary,html.dark #lesson .lc.materi details.mc > summary{color:#F1F5F9}
@@ -6896,8 +6897,9 @@ html[data-theme="dark"] .adm-srv-qt {
 [data-theme="dark"] #lesson .lc.materi details.mc .mb,html.dark #lesson .lc.materi details.mc .mb{color:#CBD5E1}
 [data-theme="dark"] #lesson .lc.materi details.mc .tbw,html.dark #lesson .lc.materi details.mc .tbw{border-color:#1E293B}
 @media (max-width:640px){
-  #lesson .lc.materi .sbt{padding:5px;gap:5px;border-radius:12px}
-  #lesson .lc.materi .sbt button[data-sgi]{padding:7px 10px;font-size:12.5px}
+  html body #lesson .lc.materi .sbt{top:calc(env(safe-area-inset-top,0px) + 6px)!important;flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;padding:5px!important;gap:5px!important;border-radius:12px!important}
+  html body #lesson .lc.materi .sbt::-webkit-scrollbar{display:none!important}
+  html body #lesson .lc.materi .sbt button[data-sgi]{flex:0 0 auto!important;min-height:34px!important;padding:6px 12px!important;font-size:12.5px!important}
   #lesson .lc.materi details.mc > summary{padding:12px 13px;font-size:14px}
   #lesson .lc.materi details.mc .mb{padding:2px 13px 14px;font-size:13.5px}
 }
