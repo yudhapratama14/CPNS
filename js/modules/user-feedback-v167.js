@@ -339,7 +339,83 @@
       if (/Trik Cepat:/i.test(html)) {
         html = html.replace(/(Trik Cepat:)/gi, '<b class="skd-trik-lbl" style="display:inline-block;margin-top:4px;padding:1px 7px;border-radius:6px;background:rgba(245,158,11,.16);color:inherit">$1</b>');
       }
+      // v511 (#SV-A4D2): Format Langkah 1/2/3/4 agar penjabaran rumus TIU mudah dibaca per baris
+      html = html.replace(/(Langkah\s+\d+\s*:)/gi, '<span class="skd-step-ln"><b>$1</b></span> ');
+      // v511 (#SV-2LQR): Tombol 1-klik "Tanya AI (Jelaskan lebih pelan)"
+      if (!/class="skd-ai-ask"/.test(html)) {
+        var aiId = "ai" + (++aiSeq);
+        aiCache[aiId] = {
+          q: stripTags(x.q || ""),
+          o: (x.o || []).map(function (it, idx) {
+            return L[idx] + ". " + (/<svg/i.test(String(it || "")) ? "[Gambar " + L[idx] + "]" : stripTags(it || ""));
+          }),
+          ans: (typeof x.a === "number" && L[x.a]) ? L[x.a] : "",
+          exp: stripTags(x.e || "")
+        };
+        var aiHtml =
+          '<details class="skd-ai-ask" data-ai-id="' + aiId + '">' +
+            '<summary>Masih bingung? Tanya AI (jelaskan lebih pelan)</summary>' +
+            '<div class="skd-ai-row">' +
+              '<button type="button" class="skd-ai-btn is-pri" data-ai-go="chatgpt" data-ai-id="' + aiId + '">Tanya ChatGPT ↗</button>' +
+              '<button type="button" class="skd-ai-btn" data-ai-go="gemini" data-ai-id="' + aiId + '">Tanya Gemini ↗</button>' +
+              '<button type="button" class="skd-ai-btn" data-ai-go="copy" data-ai-id="' + aiId + '">Salin Prompt</button>' +
+            '</div>' +
+          '</details>';
+        html += aiHtml;
+      }
       return html;
+    }
+
+    var aiSeq = 0;
+    var aiCache = {};
+    function buildAiPrompt(item) {
+      if (!item) return "";
+      return [
+        "Saya sedang belajar CPNS SKD 2026 dan kurang paham pembahasan soal ini. Tolong jelaskan pelan-pelan langkah demi langkah dengan bahasa sangat sederhana (tanpa melompati hitungan angka), lalu berikan 1 trik cepatnya:",
+        "",
+        "SOAL:",
+        item.q,
+        "",
+        "PILIHAN:",
+        item.o.join("\n"),
+        "",
+        item.ans ? ("KUNCI: " + item.ans) : "",
+        item.exp ? ("PEMBAHASAN SINGKAT: " + item.exp) : ""
+      ].filter(Boolean).join("\n");
+    }
+    if (!window.__skdAiAskBound) {
+      window.__skdAiAskBound = true;
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest && ev.target.closest("[data-ai-go]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-ai-id");
+        var mode = btn.getAttribute("data-ai-go");
+        var prompt = buildAiPrompt(aiCache[id]);
+        if (!prompt) return;
+        function copyTxt(str) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(str).catch(function () {});
+          } else {
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = str; ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta); ta.select(); document.execCommand("copy");
+              document.body.removeChild(ta);
+            } catch (_) {}
+          }
+        }
+        if (mode === "chatgpt") {
+          copyTxt(prompt);
+          window.open("https://chatgpt.com/?q=" + encodeURIComponent(prompt), "_blank", "noopener");
+        } else if (mode === "gemini") {
+          copyTxt(prompt);
+          if (typeof window.__skdToast === "function") window.__skdToast("Prompt soal sudah disalin! Tinggal tempel (Ctrl+V) di Gemini.", 3800);
+          window.open("https://gemini.google.com/app", "_blank", "noopener");
+        } else {
+          copyTxt(prompt);
+          if (typeof window.__skdToast === "function") window.__skdToast("Prompt soal disalin! Tempel di ChatGPT, Gemini, atau AI favoritmu.", 3200);
+        }
+      });
     }
 
     enhancedPbh.__v167 = true;

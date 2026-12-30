@@ -8196,3 +8196,70 @@ html[data-theme="dark"] .skd-mk-flt.is-on {
 html[data-theme="dark"] .qfb-redo {
   border-color: rgba(148, 163, 184, 0.3);
 }
+
+/* v511: Format langkah TIU (#SV-A4D2) + tombol Tanya AI 1-klik (#SV-2LQR) */
+.skd-step-ln {
+  display: block;
+  margin-top: 6px;
+}
+.skd-step-ln b {
+  color: #0F294A;
+}
+html[data-theme="dark"] .skd-step-ln b {
+  color: #93C5FD;
+}
+.skd-ai-ask {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(15, 41, 74, 0.14);
+}
+.skd-ai-ask > summary {
+  cursor: pointer;
+  font-size: calc(12.5px * var(--skd-fz, 1));
+  font-weight: 600;
+  color: #1D4ED8;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.skd-ai-ask > summary::-webkit-details-marker {
+  display: none;
+}
+.skd-ai-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.skd-ai-btn {
+  border: 1px solid rgba(15, 41, 74, 0.18);
+  background: #FFFFFF;
+  color: #0F294A;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: calc(12px * var(--skd-fz, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+.skd-ai-btn.is-pri {
+  background: #0F294A;
+  border-color: #0F294A;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .skd-ai-ask {
+  border-top-color: rgba(148, 163, 184, 0.22);
+}
+html[data-theme="dark"] .skd-ai-ask > summary {
+  color: #93C5FD;
+}
+html[data-theme="dark"] .skd-ai-btn {
+  background: #1E293B;
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #E2E8F0;
+}
+html[data-theme="dark"] .skd-ai-btn.is-pri {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}

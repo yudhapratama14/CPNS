@@ -1322,6 +1322,68 @@
         o: ["08.15", "08.30", "08.45", "09.00", "09.30"],
         a: 1,
         e: "Kunci B. Karena berangkat di waktu yang sama (07.00), pakai rumus berpapasan: t = Jarak / (v1 + v2) = 210 / (60 + 80) = 210 / 140 = 1,5 jam = 1 jam 30 menit. Jadi mereka berpapasan pukul 07.00 + 1 jam 30 menit = 08.30. Trik Cepat: Berpapasan = kecepatan DITAMBAH (60+80=140), lalu 210/140 = 1,5 jam!"
+      },
+      {
+        id: "hitung",
+        q: "Nilai dari (3/4 + 0,25) x 36 - (62,5% x 32) adalah...",
+        o: ["12", "14", "16", "18", "20"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Hitung kurung pertama. Ingat 3/4 = 0,75, jadi 0,75 + 0,25 = 1. Lalu 1 x 36 = 36. Langkah 2: Hitung kurung kedua. Ingat pecahan istimewa 62,5% = 5/8, maka (5/8) x 32 = 5 x (32 / 8) = 5 x 4 = 20. Langkah 3: Kurangkan kedua hasil: 36 - 20 = 16. Trik Cepat: Ubah 3/4 jadi 0,75 dan 62,5% jadi 5/8 supaya semua langsung habis dibagi tanpa desimal!"
+      },
+      {
+        id: "hitung",
+        q: "Jika x = 1/16 dan y = 6,25%, maka nilai dari (x + y) x 80 adalah...",
+        o: ["5", "8", "10", "12", "16"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Ubah y ke pecahan biasa. Ingat 12,5% = 1/8, maka separuhnya 6,25% = 1/16. Langkah 2: Jumlahkan x + y = 1/16 + 1/16 = 2/16 = 1/8. Langkah 3: Kalikan dengan 80 -> (1/8) x 80 = 10. Trik Cepat: Hafalkan 1/16 = 6,25%, jadi x dan y nilainya kembar, tinggal 2 x (1/16) x 80 = 10!"
+      },
+      {
+        id: "deret",
+        q: "Tentukan bilangan berikutnya dari deret: 2, 5, 11, 23, 47, ...",
+        o: ["71", "85", "93", "95", "96"],
+        a: 3,
+        e: "Kunci D. Langkah 1: Cek pola lompatan antar angka: dari 2 ke 5 (+3), dari 5 ke 11 (+6), dari 11 ke 23 (+12), dari 23 ke 47 (+24). Langkah 2: Terlihat setiap selisih selalu dikali 2 (3, 6, 12, 24). Langkah 3: Maka selisih berikutnya adalah 24 x 2 = +48, sehingga angka berikutnya = 47 + 48 = 95. Trik Cepat: Bisa juga pakai rumus 'kali 2 tambah 1' -> (47 x 2) + 1 = 94 + 1 = 95!"
+      },
+      {
+        id: "banding",
+        q: "Sebuah konveksi mampu menjahit 120 seragam dalam 6 hari dengan 5 mesin. Jika mesin ditambah menjadi 10 mesin dan waktu pengerjaan 9 hari, banyak seragam yang dapat dijahit adalah...",
+        o: ["240 seragam", "300 seragam", "360 seragam", "400 seragam", "420 seragam"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Cari kemampuan 1 mesin dalam 1 hari. Total hasil 120 seragam dibagi (5 mesin x 6 hari) = 120 / 30 = 4 seragam per mesin per hari. Langkah 2: Kalikan dengan kondisi baru: 4 seragam x 10 mesin x 9 hari = 360 seragam. Trik Cepat: Pakai rasio langsung: mesin naik 2x (5->10), hari naik 1,5x (6->9), maka hasil = 120 x 2 x 1,5 = 360!"
+      },
+      {
+        id: "banding",
+        q: "Diketahui bilangan bulat a dan b memenuhi a > 2 dan b < -3. Jika P = a - b dan Q = 5, maka hubungan yang tepat antara P dan Q adalah...",
+        o: ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+        a: 0,
+        e: "Kunci A. Langkah 1: Ambil nilai paling kecil untuk a > 2 (misal a = 3) dan nilai paling besar untuk b < -3 (misal b = -4). Langkah 2: Ingat mengurang dengan bilangan negatif sama dengan menambah: P = a - b = 3 - (-4) = 3 + 4 = 7. Langkah 3: Karena bahkan nilai terkecilnya saja sudah lebih dari 5 (a > 2 dan -b > 3 -> a - b > 5), maka P pasti selalu lebih besar dari Q (5). Trik Cepat: Ubah b < -3 menjadi -b > 3, lalu jumlahkan dengan a > 2 -> a - b > 5!"
+      },
+      {
+        id: "cerita",
+        q: "Seorang pedagang membeli 1 lusin buku seharga Rp72.000. Jika ia ingin memperoleh keuntungan sebesar 25%, berapakah harga jual per 1 buah buku?",
+        o: ["Rp6.500", "Rp7.000", "Rp7.500", "Rp8.000", "Rp8.500"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Cari harga beli 1 buku. 1 lusin = 12 buah, maka harga beli 1 buku = Rp72.000 / 12 = Rp6.000. Langkah 2: Hitung keuntungan 25% (= 1/4) dari Rp6.000 = (1/4) x Rp6.000 = Rp1.500. Langkah 3: Harga jual = Harga beli + Untung = Rp6.000 + Rp1.500 = Rp7.500. Trik Cepat: Untung 25% = kalikan 5/4 -> (5/4) x Rp6.000 = Rp7.500!"
+      },
+      {
+        id: "cerita",
+        q: "Perbandingan uang Dika dan Rani adalah 3 : 5. Jika selisih uang mereka adalah Rp40.000, berapakah jumlah uang mereka berdua?",
+        o: ["Rp120.000", "Rp140.000", "Rp160.000", "Rp180.000", "Rp200.000"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Cari selisih angka perbandingan: 5 - 3 = 2 bagian. Langkah 2: Karena 2 bagian bernilai Rp40.000, maka 1 bagian = Rp40.000 / 2 = Rp20.000. Langkah 3: Jumlah angka perbandingan = 3 + 5 = 8 bagian, jadi jumlah uang mereka = 8 x Rp20.000 = Rp160.000. Trik Cepat: Yang ditanya / Yang diketahui x Nilai = (8 / 2) x Rp40.000 = 4 x Rp40.000 = Rp160.000!"
+      },
+      {
+        id: "silo",
+        q: "Jika hari ini hujan deras, maka apel pagi dilaksanakan di aula. Apel pagi hari ini tidak dilaksanakan di aula. Kesimpulan yang sah adalah...",
+        o: [
+          "Hari ini hujan deras namun aula sedang diperbaiki",
+          "Hari ini tidak hujan deras",
+          "Sebagian pegawai tidak mengikuti apel pagi",
+          "Apel pagi dibatalkan karena cuaca cerah",
+          "Hari ini pasti hujan gerimis"
+        ],
+        a: 1,
+        e: "Kunci B. Langkah 1: Tulis premis 1 sebagai panah: Hujan deras (P) -> Apel di aula (Q). Langkah 2: Premis 2 menyatakan apel TIDAK di aula (~Q). Langkah 3: Menurut aturan Modus Tollens (belakang salah -> depan pasti salah), maka kesimpulannya adalah ~P: Hari ini tidak hujan deras. Opsi E salah karena 'tidak hujan deras' belum tentu gerimis (bisa saja cerah). Trik Cepat: Rumus Modus Tollens: P -> Q dan ~Q selalu menghasilkan ~P!"
       }
     ];
 
