@@ -1,5 +1,5 @@
 /* ==========================================================================
-   survey-once-v426.js - Survei Singkat 1x Muncul Saku CPNS (v426)
+   survey-once-v426.js - Survei Singkat 1x Muncul Saku CPNS (v428 Interactive)
    Muncul 1 kali per perangkat setelah user aktif ~90 detik (tidak mengganggu
    Tryout/Drilling/modal lain). Hasil terkirim ke SAKU_ENDPOINT (kat: Survei).
    ========================================================================== */
@@ -9,7 +9,7 @@
   window.__skdSurveyOnce426 = true;
 
   var LS_STATE = "skd-survey-v426";
-  var DELAY_MS = 90000; // 90 detik setelah buka web agar tidak spam di awal
+  var DELAY_MS = 90000;
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -25,7 +25,7 @@
   }
 
   function isBusyNow() {
-    if (document.querySelector("#arT")) return true; // sedang Tryout CAT
+    if (document.querySelector("#arT")) return true;
     if (document.querySelector("#skdDrillOv:not([hidden]), #pdOv:not([hidden]), #skdBmOv:not([hidden]), #skdUpdOv:not([hidden]), #skdInfoOv:not([hidden]), .kp-ov.is-open, .sg-ov.is-open, #skdAdmOv:not([hidden])")) return true;
     return false;
   }
@@ -55,6 +55,14 @@
     "Lainnya"
   ];
   var Q4_OPTS = ["HP Android", "iPhone (iOS)", "Laptop / PC"];
+  var MOODS = {
+    0: { ic: "✨", tx: "Pilih 1 sampai 5 bintang di atas" },
+    1: { ic: "🙏", tx: "Waduh, kasih tahu apa yang kurang ya!" },
+    2: { ic: "🛠️", tx: "Siap, masih banyak yang perlu kami benahi" },
+    3: { ic: "🙂", tx: "Lumayan! Bantu kami bikin jadi makin mantap" },
+    4: { ic: "😄", tx: "Mantap! Semoga makin siap tembus SKD" },
+    5: { ic: "🔥", tx: "Gokil! Gas terus sampai NIP di tangan!" }
+  };
 
   var ov = null;
 
@@ -79,45 +87,50 @@
 
     ov.innerHTML =
       '<div class="skd-sv-card">' +
+        '<div class="skd-sv-prog" aria-hidden="true"><i id="skdSvProg"></i></div>' +
         '<div class="skd-sv-hd">' +
-          '<div><b>Survei Singkat (20 detik)</b><small>Bantu kami bikin Saku CPNS makin enak dipakai</small></div>' +
+          '<div class="skd-sv-hd-l">' +
+            '<span class="skd-sv-badge" id="skdSvMoodIc" aria-hidden="true">✨</span>' +
+            '<div><b>Survei Singkat <span class="skd-sv-pill">20 detik</span></b><small>Sekali muncul saja · bantu kami bikin Saku CPNS makin enak</small></div>' +
+          "</div>" +
           '<button type="button" class="skd-sv-x" aria-label="Tutup">&times;</button>' +
         "</div>" +
         '<div class="skd-sv-body">' +
-          '<div class="skd-sv-q">' +
+          '<div class="skd-sv-q" style="--d:0">' +
             '<label class="skd-sv-lbl">1. Seberapa membantu Saku CPNS buat persiapan SKD 2026? <em>*</em></label>' +
             '<div class="skd-sv-stars" role="radiogroup" aria-label="Penilaian 1 sampai 5">' +
               [1, 2, 3, 4, 5].map(function (n) {
-                return '<button type="button" class="skd-sv-star" data-r="' + n + '" aria-label="Nilai ' + n + ' dari 5"><span>★</span><small>' + n + "</small></button>";
+                return '<button type="button" class="skd-sv-star" data-r="' + n + '" aria-label="Nilai ' + n + ' dari 5"><span class="skd-sv-si">★</span><small>' + n + "</small></button>";
               }).join("") +
             "</div>" +
+            '<div class="skd-sv-mood" id="skdSvMoodTx">' + MOODS[0].tx + "</div>" +
           "</div>" +
-          '<div class="skd-sv-q">' +
+          '<div class="skd-sv-q" style="--d:1">' +
             '<label class="skd-sv-lbl">2. Fitur apa yang paling sering kamu pakai? <small>(boleh lebih dari satu)</small></label>' +
             '<div class="skd-sv-chips">' +
               Q2_OPTS.map(function (t) {
-                return '<button type="button" class="skd-sv-chip" data-q2="' + t + '">' + t + "</button>";
+                return '<button type="button" class="skd-sv-chip" data-q2="' + t + '"><i class="skd-sv-ck" aria-hidden="true">✓</i><span>' + t + "</span></button>";
               }).join("") +
             "</div>" +
           "</div>" +
-          '<div class="skd-sv-q">' +
+          '<div class="skd-sv-q" style="--d:2">' +
             '<label class="skd-sv-lbl">3. Bagian mana yang paling perlu ditingkatkan sekarang?</label>' +
             '<div class="skd-sv-chips">' +
               Q3_OPTS.map(function (t) {
-                return '<button type="button" class="skd-sv-chip" data-q3="' + t + '">' + t + "</button>";
+                return '<button type="button" class="skd-sv-chip" data-q3="' + t + '"><i class="skd-sv-ck" aria-hidden="true">✓</i><span>' + t + "</span></button>";
               }).join("") +
             "</div>" +
           "</div>" +
-          '<div class="skd-sv-q">' +
+          '<div class="skd-sv-q" style="--d:3">' +
             '<label class="skd-sv-lbl">4. Paling sering buka Saku CPNS lewat perangkat apa?</label>' +
             '<div class="skd-sv-chips">' +
               Q4_OPTS.map(function (t) {
-                return '<button type="button" class="skd-sv-chip' + (q4Sel === t ? " is-on" : "") + '" data-q4="' + t + '">' + t + "</button>";
+                return '<button type="button" class="skd-sv-chip' + (q4Sel === t ? " is-on" : "") + '" data-q4="' + t + '"><i class="skd-sv-ck" aria-hidden="true">✓</i><span>' + t + "</span></button>";
               }).join("") +
             "</div>" +
           "</div>" +
-          '<div class="skd-sv-q">' +
-            '<label class="skd-sv-lbl" for="skdSvTxt">5. Satu saran jujur buat Saku CPNS? <small>(opsional)</small></label>' +
+          '<div class="skd-sv-q" style="--d:4">' +
+            '<div class="skd-sv-lrow"><label class="skd-sv-lbl" for="skdSvTxt">5. Satu saran jujur buat Saku CPNS? <small>(opsional)</small></label><span class="skd-sv-cnt" id="skdSvCnt">0/320</span></div>' +
             '<textarea id="skdSvTxt" class="skd-sv-ta" rows="2" maxlength="320" placeholder="Tulis singkat aja, misal soal/fitur yang kamu butuhin..."></textarea>' +
           "</div>" +
           '<div id="skdSvErr" class="skd-sv-err" role="alert" hidden></div>' +
@@ -127,34 +140,73 @@
             '<button type="button" class="skd-sv-later">Nanti</button>' +
             '<button type="button" class="skd-sv-never">Jangan tampilkan lagi</button>' +
           "</div>" +
-          '<button type="button" id="skdSvSend" class="skd-sv-send">Kirim Survei</button>' +
+          '<button type="button" id="skdSvSend" class="skd-sv-send"><span>Kirim Survei</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></button>' +
         "</div>" +
       "</div>";
 
     ov.hidden = false;
+    requestAnimationFrame(function () { ov.classList.add("is-in"); });
 
-    function closeLater() {
-      lsSet(LS_STATE, "later:" + Date.now());
-      ov.hidden = true;
+    var progEl = ov.querySelector("#skdSvProg");
+    var moodIc = ov.querySelector("#skdSvMoodIc");
+    var moodTx = ov.querySelector("#skdSvMoodTx");
+    var ta = ov.querySelector("#skdSvTxt");
+    var cntEl = ov.querySelector("#skdSvCnt");
+
+    function updateProgress() {
+      var done = 0;
+      if (rating > 0) done += 35;
+      if (Object.keys(q2Sel).length > 0) done += 25;
+      if (q3Sel) done += 25;
+      if (q4Sel) done += 10;
+      if (ta && ta.value.trim().length > 0) done += 5;
+      if (progEl) progEl.style.width = Math.min(100, done) + "%";
     }
-    function closeNever() {
-      lsSet(LS_STATE, "skip");
-      ov.hidden = true;
+    updateProgress();
+
+    function closeWith(stateVal) {
+      lsSet(LS_STATE, stateVal);
+      ov.classList.remove("is-in");
+      setTimeout(function () { if (ov) ov.hidden = true; }, 180);
     }
 
-    ov.querySelector(".skd-sv-x").onclick = closeLater;
-    ov.querySelector(".skd-sv-later").onclick = closeLater;
-    ov.querySelector(".skd-sv-never").onclick = closeNever;
-    ov.onclick = function (ev) { if (ev.target === ov) closeLater(); };
+    ov.querySelector(".skd-sv-x").onclick = function () { closeWith("later:" + Date.now()); };
+    ov.querySelector(".skd-sv-later").onclick = function () { closeWith("later:" + Date.now()); };
+    ov.querySelector(".skd-sv-never").onclick = function () { closeWith("skip"); };
+    ov.onclick = function (ev) { if (ev.target === ov) closeWith("later:" + Date.now()); };
 
-    ov.querySelectorAll("[data-r]").forEach(function (b) {
+    var stars = ov.querySelectorAll("[data-r]");
+    function paintStars(val, isHover) {
+      stars.forEach(function (x) {
+        var n = Number(x.getAttribute("data-r"));
+        x.classList.toggle("is-on", !isHover && n <= rating);
+        x.classList.toggle("is-hov", isHover && n <= val);
+      });
+    }
+    stars.forEach(function (b) {
+      var n = Number(b.getAttribute("data-r")) || 0;
+      b.onmouseenter = function () { paintStars(n, true); };
+      b.onmouseleave = function () { paintStars(0, false); };
       b.onclick = function () {
-        rating = Number(b.getAttribute("data-r")) || 0;
-        ov.querySelectorAll("[data-r]").forEach(function (x) {
-          x.classList.toggle("is-on", Number(x.getAttribute("data-r")) <= rating);
-        });
+        rating = n;
+        paintStars(0, false);
+        b.classList.remove("is-pop");
+        void b.offsetWidth;
+        b.classList.add("is-pop");
+        var m = MOODS[rating] || MOODS[0];
+        if (moodIc) {
+          moodIc.textContent = m.ic;
+          moodIc.classList.remove("is-pop");
+          void moodIc.offsetWidth;
+          moodIc.classList.add("is-pop");
+        }
+        if (moodTx) {
+          moodTx.textContent = m.tx;
+          moodTx.classList.add("is-lit");
+        }
         var err = ov.querySelector("#skdSvErr");
         if (err) err.hidden = true;
+        updateProgress();
       };
     });
 
@@ -164,6 +216,7 @@
         if (q2Sel[v]) delete q2Sel[v];
         else q2Sel[v] = 1;
         b.classList.toggle("is-on", !!q2Sel[v]);
+        updateProgress();
       };
     });
 
@@ -173,6 +226,7 @@
         ov.querySelectorAll("[data-q3]").forEach(function (x) {
           x.classList.toggle("is-on", x.getAttribute("data-q3") === q3Sel);
         });
+        updateProgress();
       };
     });
 
@@ -182,8 +236,16 @@
         ov.querySelectorAll("[data-q4]").forEach(function (x) {
           x.classList.toggle("is-on", x.getAttribute("data-q4") === q4Sel);
         });
+        updateProgress();
       };
     });
+
+    if (ta) {
+      ta.oninput = function () {
+        if (cntEl) cntEl.textContent = ta.value.length + "/320";
+        updateProgress();
+      };
+    }
 
     var sendBtn = ov.querySelector("#skdSvSend");
     sendBtn.onclick = function () {
@@ -191,14 +253,20 @@
       if (!rating) {
         err.textContent = "Pilih dulu penilaian bintang 1-5 di nomor 1 ya.";
         err.hidden = false;
+        var stWrap = ov.querySelector(".skd-sv-stars");
+        if (stWrap) {
+          stWrap.classList.remove("is-shake");
+          void stWrap.offsetWidth;
+          stWrap.classList.add("is-shake");
+        }
         return;
       }
       err.hidden = true;
       sendBtn.disabled = true;
-      sendBtn.textContent = "Mengirim...";
+      sendBtn.querySelector("span").textContent = "Mengirim...";
 
       var fitur = Object.keys(q2Sel);
-      var note = (ov.querySelector("#skdSvTxt").value || "").trim();
+      var note = (ta ? ta.value : "").trim();
       var pesan =
         "[SURVEI] Rating: " + rating + "/5" +
         " | Fitur: " + (fitur.length ? fitur.join(", ") : "-") +
@@ -209,11 +277,38 @@
       var ep = window.SAKU_ENDPOINT || "";
       var doneUI = function () {
         lsSet(LS_STATE, "done");
+        if (progEl) progEl.style.width = "100%";
         var body = ov.querySelector(".skd-sv-body");
         var ft = ov.querySelector(".skd-sv-ft");
-        if (body) body.innerHTML = '<div class="skd-sv-ok"><b>Makasih banyak!</b><p>Masukan kamu sudah masuk dan sangat membantu pengembangan Saku CPNS.</p></div>';
+        var cols = ["#2563EB", "#F59E0B", "#10B981", "#8B5CF6", "#EC4899", "#06B6D4"];
+        var conf = "";
+        for (var i = 0; i < 16; i++) {
+          var ang = (i / 16) * Math.PI * 2;
+          var dist = 42 + (i % 3) * 20;
+          var dx = Math.round(Math.cos(ang) * dist);
+          var dy = Math.round(Math.sin(ang) * dist) - 10;
+          conf += '<i class="skd-sv-cf" style="--dx:' + dx + "px;--dy:" + dy + "px;--c:" + cols[i % cols.length] + ";--dl:" + (i % 4) * 35 + 'ms"></i>';
+        }
+        if (body) {
+          body.innerHTML =
+            '<div class="skd-sv-ok">' +
+              '<div class="skd-sv-ok-ic">' + conf +
+                '<svg viewBox="0 0 52 52" width="56" height="56" aria-hidden="true">' +
+                  '<circle class="skd-sv-ok-c" cx="26" cy="26" r="23" fill="none" stroke-width="3.2"/>' +
+                  '<path class="skd-sv-ok-p" fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" d="M15 27l7 7 15-15"/>' +
+                "</svg>" +
+              "</div>" +
+              '<b>Makasih banyak!</b>' +
+              '<p>Masukan kamu sudah masuk. Semangat lolos CPNS 2026!</p>' +
+            "</div>";
+        }
         if (ft) ft.style.display = "none";
-        setTimeout(function () { if (ov) ov.hidden = true; }, 2100);
+        setTimeout(function () {
+          if (ov) {
+            ov.classList.remove("is-in");
+            setTimeout(function () { if (ov) ov.hidden = true; }, 180);
+          }
+        }, 2400);
       };
 
       if (!ep) { doneUI(); return; }
@@ -239,7 +334,6 @@
           doneUI();
         }).catch(function () {
           if (to) clearTimeout(to);
-          // Even if offline, mark done so we don't annoy user again
           doneUI();
         });
       } catch (e) {
@@ -253,7 +347,8 @@
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && ov && !ov.hidden) {
       lsSet(LS_STATE, "later:" + Date.now());
-      ov.hidden = true;
+      ov.classList.remove("is-in");
+      setTimeout(function () { if (ov) ov.hidden = true; }, 180);
     }
   });
 
