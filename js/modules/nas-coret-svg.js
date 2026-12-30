@@ -48,7 +48,7 @@ function run(){
   var pic=function(list,ans){var w=list.length*42-4;return '<svg viewBox="-2 -2 '+(w+4)+' 42" width="'+(w+4)+'" aria-hidden="true" style="display:block;max-width:100%;height:auto;margin-bottom:5px">'+list.map(function(f,i){return box(i*42,0,38,ans)+f(i*42+19,19)}).join("")+'</svg>'};
   Array.prototype.forEach.call(tb.rows,function(r){var c=r.cells,d=c[0]&&R[c[0].textContent.trim()];if(!d||c.length<3)return;c[1].insertAdjacentHTML("afterbegin",pic(d[0]));c[2].insertAdjacentHTML("afterbegin",pic([d[1]],1))})});
 }
-var q=0;new MutationObserver(function(){if(!q)q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});run();
+var q=0;new MutationObserver(function(){if(!q)q=requestAnimationFrame(function(){q=0;run()})}).observe(document.getElementById("lesson")||document.body,{childList:true,subtree:true});run();
 }catch(e){console.error(e)}})();
 ;
 

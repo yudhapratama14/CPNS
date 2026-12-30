@@ -488,7 +488,7 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enhanceTujuanDom);
     else enhanceTujuanDom();
     new MutationObserver(window.__debounce ? window.__debounce(enhanceTujuanDom, 240) : enhanceTujuanDom)
-      .observe(document.body, { childList: true, subtree: true });
+      .observe(document.getElementById("lesson") || document.body, { childList: true, subtree: true });
   } catch (e) {
     try { console.error("mastery-98", e); } catch (_) {}
   }

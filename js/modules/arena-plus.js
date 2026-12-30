@@ -741,7 +741,7 @@
     updateOnlineBar();
     tick();
     var obs = new MutationObserver(window.__debounce ? window.__debounce(tick, 260) : tick);
-    obs.observe(document.body, { childList: true, subtree: true });
+    obs.observe(document.getElementById("main") || document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

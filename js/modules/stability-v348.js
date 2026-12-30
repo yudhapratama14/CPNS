@@ -130,13 +130,20 @@
     });
   }
 
+  var stabTmr = 0;
   function tick() {
+    stabTmr = 0;
+    if (document.hidden) return;
     guardImages();
     mountCacheRecoveryBtn();
   }
+  function schedTick() {
+    if (stabTmr) return;
+    stabTmr = setTimeout(tick, 280);
+  }
   function init() {
     tick();
-    var obs = new MutationObserver(tick);
+    var obs = new MutationObserver(schedTick);
     obs.observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

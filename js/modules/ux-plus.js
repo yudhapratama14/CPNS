@@ -46,14 +46,17 @@
     document.querySelectorAll("#nav .nav-btn[data-view]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var next = btn.getAttribute("data-view");
+        if (!next || next === curView) return;
         var sc = getScroller();
         scrollMem[curView] = sc === window ? window.scrollY : sc.scrollTop;
         curView = next;
-        setTimeout(function () {
-          var y = scrollMem[next] || 0;
-          if (sc === window) window.scrollTo(0, y);
-          else sc.scrollTop = y;
-        }, 40);
+        var y = scrollMem[next] || 0;
+        if (y > 0) {
+          requestAnimationFrame(function () {
+            if (sc === window) window.scrollTo(0, y);
+            else sc.scrollTop = y;
+          });
+        }
       });
     });
   }

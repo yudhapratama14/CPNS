@@ -298,19 +298,26 @@
     }
   }
 
+  var pwaTmr = 0;
   function tick() {
+    pwaTmr = 0;
+    if (document.hidden) return;
     lazyImages();
     paginateGlosarium();
     syncOfflineBar();
     guardSwBanner();
     mountCalendarBtn();
   }
+  function schedTick() {
+    if (pwaTmr) return;
+    pwaTmr = setTimeout(tick, 280);
+  }
 
   function init() {
     tick();
     setTimeout(handleHash, 220);
     if (navigator.onLine) scheduleRetry();
-    var obs = new MutationObserver(tick);
+    var obs = new MutationObserver(schedTick);
     obs.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("skd-pgplus-ready", mountCalendarBtn);
   }

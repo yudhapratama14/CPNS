@@ -265,7 +265,11 @@
   function init() {
     runAll();
     var obs = new MutationObserver(sched);
-    obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    var les = document.getElementById("lesson");
+    var vp = document.getElementById("view-progres");
+    if (les) obs.observe(les, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    if (vp) obs.observe(vp, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    if (!les && !vp) obs.observe(document.getElementById("main") || document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

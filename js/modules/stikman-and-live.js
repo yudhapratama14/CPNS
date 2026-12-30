@@ -1408,7 +1408,7 @@ if(!t){el.removeAttribute("data-s");el.removeAttribute("data-hint");return}
 var k=kls(t);
 el.setAttribute("data-s",ST[k]);
 if(HINT[k])el.setAttribute("data-hint",HINT[k]);else el.removeAttribute("data-hint");
-if(k!=="load"){try{el.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})}catch(_){}}
+if(k!=="load"){try{var r=el.getBoundingClientRect();if(r.top<0||r.bottom>(window.innerHeight||800))el.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"})}catch(_){}}
 if(k==="ok"&&last)last.setAttribute("data-done","1");
 if(k==="pending"&&last)tunggu(last,15)}
 document.addEventListener("click",function(e){
@@ -1477,10 +1477,10 @@ var lesWas=null;
 function lessonWatch(){
 var les=$("#lesson");if(!les)return;
 var open=!les.hidden;
-if(lesWas===true&&!open&&listY>0){var y=listY;requestAnimationFrame(function(){W.scrollTo(0,y)})}
+if(lesWas===true&&!open&&view()==="belajar"&&listY>0){var y=listY;requestAnimationFrame(function(){W.scrollTo(0,y)})}
 lesWas=open}
 /* ---------- sync ---------- */
-function sync(){
+var syncTmr=0;function schedSync(ms){clearTimeout(syncTmr);syncTmr=setTimeout(sync,ms||120)}function sync(){syncTmr=0;
 lessonWatch();
 var o=ovOpen().length>0;
 if(o&&!ovPushed){ovPushed=true;push({bkOv:1,view:view()})}
@@ -1491,7 +1491,7 @@ if(!o){
  else if(!s&&arPushed){
   arPushed=false;
   if(history.state&&history.state.bkAr){try{history.replaceState({view:"tryout"},"")}catch(e){}}
-  var y=arY;if(y>0)requestAnimationFrame(function(){W.scrollTo(0,y)})}
+  var y=arY;if(y>0&&view()==="tryout")requestAnimationFrame(function(){W.scrollTo(0,y)})}
 }}
 /* ---------- popstate (capture) ---------- */
 W.addEventListener("popstate",function(e){
@@ -1503,9 +1503,9 @@ if(s&&!(e.state&&e.state.bkAr)){
  if(s==="loading"){arPushed=true;push({view:"tryout",bkAr:1});return}
  s.click();tick(sync);return}
 },true);
-try{new MutationObserver(function(){sync()}).observe($("#view-tryout")||D.body,{childList:true,subtree:true})}catch(e){}
+try{new MutationObserver(function(){schedSync(120)}).observe($("#view-tryout")||D.body,{childList:true,subtree:true})}catch(e){}
 setTimeout(sync,600);
-D.addEventListener("click",function(){setTimeout(sync,60);setTimeout(sync,400)},true);
+D.addEventListener("click",function(){schedSync(120)},true);
 sync();
 })();
 ;

@@ -448,7 +448,7 @@
     mountUretCard();
     if (typeof window.__skdWatch === "function") window.__skdWatch(mountUretCard);
     new MutationObserver(window.__debounce ? window.__debounce(mountUretCard, 300) : mountUretCard)
-      .observe(document.body, { childList: true, subtree: true });
+      .observe(document.getElementById("lesson") || document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

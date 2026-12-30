@@ -316,7 +316,7 @@
   function init() {
     tick();
     new MutationObserver(window.__debounce ? window.__debounce(tick, 300) : tick)
-      .observe(document.body, { childList: true, subtree: true });
+      .observe(document.getElementById("main") || document.body, { childList: true, subtree: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

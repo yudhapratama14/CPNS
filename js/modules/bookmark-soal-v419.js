@@ -453,14 +453,17 @@
   var tmr = 0;
   function runAll() {
     tmr = 0;
+    if (document.hidden) return;
     mountNavButton();
-    mountLatihanBm();
-    mountDrillingBm();
-    mountArenaBm();
+    var les = document.getElementById("lesson");
+    if (les && !les.hidden) mountLatihanBm();
+    if (document.getElementById("skdDrillOv")) mountDrillingBm();
+    var vt = document.getElementById("view-tryout");
+    if (vt && vt.classList.contains("is-active")) mountArenaBm();
   }
   function sched() {
     if (tmr) return;
-    tmr = setTimeout(runAll, 140);
+    tmr = setTimeout(runAll, 220);
   }
 
   function init() {

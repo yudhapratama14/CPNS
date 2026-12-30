@@ -351,7 +351,7 @@
       tickMateri();
     }
     new MutationObserver(window.__debounce ? window.__debounce(tickMateri, 220) : tickMateri)
-      .observe(document.body, { childList: true, subtree: true });
+      .observe(document.getElementById("lesson") || document.body, { childList: true, subtree: true });
   } catch (e) {
     try { console.error("materi-coret-expand", e); } catch (_) {}
   }
