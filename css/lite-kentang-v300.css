@@ -6871,7 +6871,8 @@ html[data-theme="dark"] .adm-srv-qt {
 [data-theme="dark"] .tiu-sbs-ex,html.dark .tiu-sbs-ex{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45);color:#FDE68A}
 
 /* ---- v444: Sticky Balanced Topic Tab Bar (.sbt) + Scannable Accordion Cards ---- */
-#lesson,#lesson .lc.materi{overflow:visible!important}
+#lesson{overflow:clip!important}
+#lesson .lc.materi{overflow:visible!important}
 html body #lesson .lc.materi .sbt{position:sticky!important;top:8px!important;z-index:32!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;padding:6px!important;margin:14px 0 16px!important;border-radius:14px!important;background:rgba(241,245,249,.94)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;border:1px solid #CBD5E1!important;box-shadow:0 6px 18px rgba(15,23,42,.08)!important}
 html body #lesson .lc.materi .sbt button[data-sgi]{flex:1 1 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:38px!important;padding:8px 14px!important;border-radius:10px!important;border:1px solid rgba(203,213,225,.75)!important;background:rgba(255,255,255,.78)!important;color:#334155!important;font-size:13px!important;font-weight:700!important;line-height:1.25!important;white-space:nowrap!important;cursor:pointer!important;transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease!important}
 html body #lesson .lc.materi .sbt button[data-sgi]:hover{background:#FFFFFF!important;color:#0F172A!important;border-color:#94A3B8!important}
