@@ -253,6 +253,71 @@
         ],
         a: 0,
         e: "Kunci A. Mengutamakan musyawarah untuk mufakat, menghargai suara setiap peserta secara setara, dan menerima serta melaksanakan hasil keputusan bersama dengan iktikad baik adalah inti Sila ke-4."
+      },
+      {
+        id: "uud",
+        q: "Apabila DPR menolak rancangan APBN yang diajukan Presiden pada tahun anggaran berikutnya, langkah konstitusional yang wajib dilakukan pemerintah menurut Pasal 23 ayat (3) UUD NRI 1945 adalah...",
+        o: [
+          "Menjalankan APBN tahun yang lalu sebagai dasar belanja negara",
+          "Mengeluarkan Perppu APBN baru tanpa perlu persetujuan DPR lagi",
+          "Membubarkan parlemen sementara hingga anggaran baru disepakati",
+          "Menyerahkan penyusunan APBN sepenuhnya kepada Mahkamah Agung",
+          "Menghentikan seluruh belanja operasional kementerian selama 30 hari"
+        ],
+        a: 0,
+        e: "Kunci A. Pasal 23 ayat (3) UUD NRI 1945 menegaskan bahwa apabila DPR tidak menyetujui rancangan APBN yang diusulkan Presiden, Pemerintah menjalankan APBN tahun yang lalu."
+      },
+      {
+        id: "nkri",
+        q: "Deklarasi Djuanda 13 Desember 1957 merupakan tonggak bersejarah bagi keutuhan wilayah NKRI yang kemudian diakui dalam UNCLOS 1982. Makna utama deklarasi tersebut adalah...",
+        o: [
+          "Laut di antara pulau-pulau Indonesia menjadi penghubung utuh, bukan pemisah wilayah",
+          "Seluruh selat internasional di Asia Tenggara ditutup total bagi kapal dagang asing",
+          "Setiap provinsi kepulauan berhak menentukan batas laut teritorialnya sendiri",
+          "Wilayah laut Indonesia hanya diukur sejauh 3 mil dari garis pantai tiap pulau",
+          "Pengawasan perairan perbatasan diserahkan sepenuhnya kepada pemerintah kabupaten"
+        ],
+        a: 0,
+        e: "Kunci A. Deklarasi Djuanda menyatukan wilayah darat dan perairan antarpulau Indonesia sebagai satu kesatuan negara kepulauan (Wawasan Nusantara), menggantikan ordonansi kolonial 3 mil yang sebelumnya memisahkan pulau-pulau."
+      },
+      {
+        id: "bela",
+        q: "Dalam UU Nomor 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional (PSDN), warga negara sipil yang mendaftar secara sukarela, lolos seleksi, dan mengikuti pelatihan dasar kemiliteran untuk memperbesar kekuatan TNI disebut...",
+        o: [
+          "Komponen Cadangan (Komcad)",
+          "Komponen Utama pertahanan",
+          "Komponen Pendukung logistik",
+          "Pasukan Pengamanan Swakarsa",
+          "Gugus Tugas Keamanan Daerah"
+        ],
+        a: 0,
+        e: "Kunci A. Dalam Sishankamrata (UU 23/2019): TNI = Komponen Utama; warga sipil terlatih sukarela yang siap dikerahkan saat darurat = Komponen Cadangan (Komcad); sumber daya nasional lain = Komponen Pendukung."
+      },
+      {
+        id: "bhs",
+        q: "Perhatikan kalimat berikut: 'Rapat koordinasi hari ini membahas mengenai peningkatan kualitas layanan publik.' Kalimat tersebut tidak efektif karena...",
+        o: [
+          "Terdapat pemborosan kata depan 'mengenai' setelah kata kerja transitif 'membahas'",
+          "Subjek kalimat terlalu pendek sehingga harus ditambah kata 'Bagi' di awal",
+          "Kata 'koordinasi' tidak baku dan seharusnya ditulis 'kordinasi'",
+          "Tidak menggunakan tanda koma tepat sebelum kata 'hari ini'",
+          "Kata 'peningkatan' seharusnya diganti dengan 'dinaikkan'"
+        ],
+        a: 0,
+        e: "Kunci A. Kata kerja transitif 'membahas' harus langsung diikuti objek tanpa kata depan 'mengenai/tentang'. Bentuk efektifnya: 'Rapat koordinasi hari ini membahas peningkatan kualitas layanan publik.'"
+      },
+      {
+        id: "int",
+        q: "Seorang ASN mengetahui adanya praktik pungutan liar di loket unitnya, namun pelaku adalah senior yang sangat dihormati. Jalur berintegritas yang paling tepat sekaligus melindungi pelapor adalah...",
+        o: [
+          "Melaporkan disertai bukti awal melalui Whistleblowing System (WBS) resmi instansi/inspektorat",
+          "Menyebarkan video rekaman secara anonim di media sosial agar cepat viral dan ditindak",
+          "Menegur senior tersebut di depan para warga yang sedang antre agar menimbulkan efek jera",
+          "Membiarkannya saja selama Anda sendiri tidak ikut menerima uang pungutan tersebut",
+          "Meminta mutasi diam-diam ke unit lain tanpa pernah melaporkan pelanggaran yang terjadi"
+        ],
+        a: 0,
+        e: "Kunci A. Whistleblowing System (WBS) resmi di inspektorat/instansi dirancang untuk menindak pelanggaran integritas secara objektif berbasis bukti sambil melindungi kerahasiaan identitas pelapor."
       }
     ];
 
@@ -430,6 +495,47 @@
         o: ["420", "430", "440", "448", "452"],
         a: 2,
         e: "Langkah 1: Jumlah nilai 4 orang = 4 x 380 = 1.520. Langkah 2: Jumlah nilai 5 orang = 5 x 392 = 1.960. Langkah 3: Nilai peserta ke-5 = 1.960 - 1.520 = 440 (cara cepat: 392 + 4 x 12 = 440). Kunci C."
+      },
+      {
+        id: "hitung",
+        q: "Nilai dari (87,5% x 72) + (1/9 x 81) - (14,29% x 49) adalah...",
+        o: ["63", "65", "67", "69", "71"],
+        a: 1,
+        e: "Langkah 1: Ubah ke pecahan istimewa -> 87,5% = 7/8, 14,29% = 1/7. Langkah 2: Hitung -> (7/8)x72 = 63; (1/9)x81 = 9; (1/7)x49 = 7. Langkah 3: 63 + 9 - 7 = 65. Kunci B."
+      },
+      {
+        id: "deret",
+        q: "Tentukan angka berikutnya pada deret: 1, 2, 6, 24, 120, ...",
+        o: ["360", "480", "600", "720", "840"],
+        a: 3,
+        e: "Langkah 1: Angka melonjak sangat cepat -> curigai pola perkalian/faktorial. Langkah 2: Cek rasio berurutan: x2, x3, x4, x5. Langkah 3: Berikutnya x6 -> 120 x 6 = 720 (6!). Kunci D."
+      },
+      {
+        id: "induktif",
+        q: "Hasil survei terhadap 400 pengguna transportasi umum di Kota X menunjukkan 78% responden merasa waktu tunggu bus lebih singkat setelah jalur khusus dibuka. Kesimpulan yang PALING BERPELUANG BENAR adalah...",
+        o: [
+          "Mayoritas pengguna transportasi umum yang disurvei di Kota X merasakan waktu tunggu lebih singkat",
+          "Seluruh warga Kota X kini pasti beralih menggunakan transportasi umum setiap hari",
+          "Jalur khusus adalah satu-satunya penyebab kelancaran lalu lintas di seluruh Indonesia",
+          "Sebanyak 22% responden menolak keras keberadaan jalur khusus bus di Kota X",
+          "Pemerintah pusat wajib menerapkan sistem jalur khusus yang sama di semua kabupaten"
+        ],
+        a: 0,
+        e: "Langkah 1: Coret opsi mutlak ('seluruh', 'pasti', 'satu-satunya') dan saran ('wajib'). Langkah 2: 78% melaporkan lebih singkat tidak otomatis berarti 22% menolak (bisa saja biasa saja/netral). Langkah 3: Opsi A tepat karena terbatas pada sampel responden Kota X. Kunci A."
+      },
+      {
+        id: "analitis",
+        q: "Empat berkas (P, Q, R, S) harus diverifikasi berurutan dari urutan 1 sampai 4. Berkas Q harus diverifikasi tepat setelah P. Berkas S tidak boleh di urutan terakhir. Jika R berada di urutan 4, berkas manakah yang berada di urutan 1?",
+        o: ["Berkas S", "Berkas P", "Berkas Q", "Berkas R", "Berkas P atau S sama-sama mungkin"],
+        a: 4,
+        e: "Langkah 1: Masukkan yang pasti -> R = 4. Sisa slot: 1, 2, 3. Langkah 2: Blok [PQ] harus berdampingan (bisa di 1-2 atau 2-3). Jika [PQ] di 1-2 maka S di 3; jika [PQ] di 2-3 maka S di 1. Kedua susunan memenuhi semua syarat (S tidak di 4). Jadi Berkas P atau S sama-sama mungkin di urutan 1. Kunci E."
+      },
+      {
+        id: "ctabel",
+        q: "Dalam sebuah instansi, jumlah arsip yang didigitalisasi pada Triwulan I adalah 1.200 dokumen, Triwulan II sebanyak 1.500 dokumen, dan Triwulan III sebanyak 1.800 dokumen. Jika target tahunan adalah 6.000 dokumen, persentase dokumen yang MASIH HARUS diselesaikan pada Triwulan IV dari total target tahunan adalah...",
+        o: ["20%", "25%", "30%", "35%", "40%"],
+        a: 1,
+        e: "Langkah 1: Jumlah Triwulan I-III = 1.200 + 1.500 + 1.800 = 4.500 dokumen. Langkah 2: Sisa target Triwulan IV = 6.000 - 4.500 = 1.500 dokumen. Langkah 3: Persentase terhadap total target = (1.500 / 6.000) x 100% = 1/4 = 25%. Kunci B."
       }
     ];
 
@@ -685,6 +791,76 @@
         a: 0,
         s: [5, 4, 3, 2, 1],
         e: "Skor 5 (A): Kompeten, adaptif belajar cepat dari regulasi dan kolaborasi, serta disiplin mengelola waktu untuk menuntaskan tugas baru secara berkualitas."
+      },
+      {
+        id: "pel",
+        q: "Seorang warga datang menanyakan status permohonan izinnya dengan nada tinggi karena sudah menunggu dua minggu tanpa kabar. Setelah dicek, berkasnya tertahan karena masih kurang satu dokumen pendukung yang belum diunggah warga. Sikap terbaik Anda adalah...",
+        o: [
+          "Mendengarkan keluhannya dengan tenang, menunjukkan kekurangan dokumen secara ramah, dan membantunya mengunggah di tempat",
+          "Menjelaskan secara tegas bahwa keterlambatan murni akibat kelalaian warga sendiri yang belum melengkapi syarat",
+          "Memintanya membaca ulang panduan persyaratan di situs resmi lalu mengajukan permohonan baru dari awal",
+          "Meneruskan berkas tersebut ke atasan agar diputuskan apakah bisa diloloskan tanpa dokumen pendukung",
+          "Memintanya menurunkan nada suara terlebih dahulu sebelum Anda bersedia mengecek status berkasnya"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Sabar menghadapi emosi warga, tidak menyalahkan, transparan soal kendala dokumen, dan langsung memberi bantuan nyata agar berkas tuntas sesuai prosedur."
+      },
+      {
+        id: "jej",
+        q: "Anda ditunjuk mewakili unit kerja dalam forum kolaborasi dengan komunitas masyarakat sipil. Beberapa peserta forum tampak skeptis terhadap kinerja pemerintah. Pendekatan terbaik Anda adalah...",
+        o: [
+          "Membuka ruang dialog yang setara, mendengarkan masukan mereka secara terbuka, dan menyepakati langkah tindak lanjut nyata",
+          "Memaparkan daftar penghargaan dan capaian instansi secara lengkap agar mereka mengubah pandangannya",
+          "Menjawab singkat pertanyaan teknis saja agar diskusi tidak melebar ke kritik terhadap kebijakan instansi",
+          "Mencatat semua kritik mereka secara diam-diam untuk dilaporkan ke pimpinan tanpa perlu menanggapi di forum",
+          "Menyarankan agar forum difokuskan pada komunitas yang sudah mendukung program pemerintah saja"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Membangun kepercayaan jejaring eksternal lewat sikap terbuka, empatik, tidak defensif, dan fokus pada aksi kolaborasi nyata."
+      },
+      {
+        id: "sos",
+        q: "Di ruang kerja yang terdiri atas pegawai lintas generasi dan latar belakang daerah, muncul candaan soal logat bicara rekan baru yang membuatnya terlihat tidak nyaman. Sikap paling tepat Anda adalah...",
+        o: [
+          "Mengingatkan rekan-rekan secara santun agar menjaga kenyamanan bersama dan mengajak rekan baru tetap merasa diterima",
+          "Menghibur rekan baru tersebut secara pribadi setelah jam kerja selesai tanpa menegur rekan lainnya",
+          "Ikut tersenyum sekadarnya agar tidak dianggap kaku lalu segera mengalihkan pembicaraan ke pekerjaan",
+          "Menegur keras rekan yang bercanda di depan seluruh ruangan agar tidak ada lagi yang berani mengulanginya",
+          "Membiarkannya karena menganggap hal itu sekadar candaan biasa untuk mencairkan suasana kantor"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Menjaga iklim kerja inklusif dan saling menghormati dengan cara santun namun tegas, sekaligus merangkul rekan baru."
+      },
+      {
+        id: "tik",
+        q: "Instansi Anda meluncurkan fitur layanan berbasis kecerdasan buatan (AI) untuk membantu draf surat rutin. Rekan Anda berencana langsung menyalin data pribadi warga ke layanan AI publik gratis di luar sistem kantor agar lebih cepat. Sikap Anda adalah...",
+        o: [
+          "Mengingatkannya soal risiko kebocoran data pribadi (UU PDP) dan mengarahkan penggunaan kanal AI internal/resmi yang aman",
+          "Membiarkannya selama nama lengkap warga disingkat agar tidak mudah dikenali pihak luar",
+          "Ikut mencobanya terlebih dahulu untuk melihat apakah hasilnya memang jauh lebih cepat dari sistem kantor",
+          "Melaporkannya langsung ke bagian sanksi disiplin tanpa memberi tahu terlebih dahulu soal risikonya",
+          "Menolak seluruh penggunaan teknologi AI di kantor dan mengusulkan kembali ke pengetikan manual"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Adaptif terhadap AI tetapi tetap disiplin melindungi data pribadi warga (UU PDP) dengan mengarahkan rekan ke sarana resmi yang aman."
+      },
+      {
+        id: "anti",
+        q: "Anda mendapati tautan artikel berisi propaganda kebencian dan ajakan menolak aturan negara dibagikan di grup alumni kampus yang di dalamnya terdapat banyak ASN muda. Tindakan paling bijak Anda adalah...",
+        o: [
+          "Menyampaikan klarifikasi tenang berbasis fakta & nilai kebangsaan serta mengingatkan etika bermedia sosial bagi ASN",
+          "Langsung keluar dari grup alumni tersebut tanpa berkomentar agar nama Anda tidak ikut terbawa",
+          "Membalas dengan komentar pedas dan mempermalukan pengirim tautan di hadapan seluruh anggota grup",
+          "Membagikan balik tautan tersebut ke grup kantor lain untuk menanyakan pendapat rekan kerja",
+          "Membiarkan pesan tersebut tenggelam sendiri karena merasa bukan tanggung jawab admin grup"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Menjadi agen moderasi & perekat bangsa di ruang digital dengan klarifikasi tenang berbasis fakta serta mengingatkan etika ASN tanpa memicu provokasi."
       }
     ];
 

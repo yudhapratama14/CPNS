@@ -6883,7 +6883,7 @@ html[data-theme="dark"] .adm-srv-qt {
 /* ---- v444: Sticky Balanced Topic Tab Bar (.sbt) + Scannable Accordion Cards ---- */
 #lesson{overflow:clip!important}
 #lesson .lc.materi{overflow:visible!important}
-html body #lesson .lc.materi .sbt{position:sticky!important;top:8px!important;z-index:32!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;padding:6px!important;margin:14px 0 16px!important;border-radius:14px!important;background:rgba(241,245,249,.94)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;border:1px solid #CBD5E1!important;box-shadow:0 6px 18px rgba(15,23,42,.08)!important}
+html body #lesson .lc.materi .sbt{position:sticky!important;top:8px!important;z-index:32!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;padding:6px!important;margin:14px 0 16px!important;border-radius:14px!important;background:rgba(241,245,249,.98)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid #CBD5E1!important;box-shadow:0 4px 12px rgba(15,23,42,.07)!important}
 html body #lesson .lc.materi .sbt button[data-sgi]{flex:1 1 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:38px!important;padding:8px 14px!important;border-radius:10px!important;border:1px solid rgba(203,213,225,.75)!important;background:rgba(255,255,255,.78)!important;color:#334155!important;font-size:13px!important;font-weight:700!important;line-height:1.25!important;white-space:nowrap!important;cursor:pointer!important;transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease!important}
 html body #lesson .lc.materi .sbt button[data-sgi]:hover{background:#FFFFFF!important;color:#0F172A!important;border-color:#94A3B8!important}
 html body #lesson .lc.materi .sbt button[data-sgi].is-active{background:#0F294A!important;color:#FFFFFF!important;border-color:#0F294A!important;box-shadow:0 3px 10px rgba(15,41,74,.24)!important}
@@ -6985,8 +6985,13 @@ html[data-theme="dark"] body #lesson .lc.materi ol.skd-mc-ol > li.is-no[data-tag
   .adm-tabs button{padding:8px 6px!important;font-size:12.5px!important;white-space:nowrap!important}
 }
 
-/* ---- v452: Content-Visibility Scroll Perf + Screen Time Baca Materi UI ---- */
-#lesson .lc.materi details.mc:not([open]){content-visibility:auto;contain-intrinsic-size:auto 62px}
+/* ---- v458: Anti Scroll-Jump & Ringan di Tablet/iPad/HP (hapus content-visibility loncat + matikan SVG turbulence berat di touch) ---- */
+#lesson .lc.materi{overflow-anchor:auto}
+#lesson .lc.materi details.mc{contain:layout style}
+@media (pointer:coarse),(max-width:1180px){
+  #lesson svg g[filter]{filter:none!important}
+  .skd-sv-ov,.adm-ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
 .skd-st-pill{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:7px 12px;border-radius:11px;border:1px solid #E2E8F0;background:#F8FAFC;font-size:12.5px;color:#334155}
 .skd-st-dot{width:8px;height:8px;border-radius:50%;background:#16A34A;flex:0 0 8px}
 .skd-st-pill.is-paused .skd-st-dot{background:#94A3B8}
