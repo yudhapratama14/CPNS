@@ -6941,3 +6941,30 @@ html[data-theme="dark"] body #lesson .lc.materi .kv > div > span b,html.dark bod
   html body #lesson .lc.materi .kv{grid-template-columns:1fr!important;gap:8px!important}
   html body #lesson .lc.materi .kv > div{padding:11px 13px!important}
 }
+
+/* ---- v450: Pilihan Ganda Inline di Materi (A-E Interaktif, bukan 1-5 statis) ---- */
+#lesson .lc.materi .cs ol:not(.skd-mc-ol){list-style-type:upper-alpha!important}
+html body #lesson .lc.materi ol.skd-mc-ol{list-style:none!important;padding:0!important;margin:10px 0 12px!important;display:grid!important;gap:7px!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li{display:flex!important;align-items:flex-start!important;gap:10px!important;padding:10px 12px!important;margin:0!important;border:1.5px solid #E2E8F0!important;border-radius:11px!important;background:#FFFFFF!important;color:#1E293B!important;cursor:pointer!important;line-height:1.5!important;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li::marker{content:""!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li::before{display:none!important;content:none!important}
+html body #lesson .lc.materi ol.skd-mc-ol:not(.is-done) > li:hover{border-color:#2563EB!important;background:#EFF6FF!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li .skd-mc-let{flex:0 0 26px!important;width:26px!important;height:26px!important;border-radius:8px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#F1F5F9!important;border:1px solid #CBD5E1!important;color:#0F294A!important;font-size:12.5px!important;font-weight:800!important}
+html body #lesson .lc.materi ol.skd-mc-ol:not(.is-done) > li:hover .skd-mc-let{background:#2563EB!important;border-color:#2563EB!important;color:#FFFFFF!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li .skd-mc-tx{flex:1 1 auto!important;min-width:0!important;font-size:13.5px!important}
+html body #lesson .lc.materi ol.skd-mc-ol.is-done > li{cursor:default!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li.is-ok{border-color:#16A34A!important;background:#F0FDF4!important;color:#14532D!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li.is-ok .skd-mc-let{background:#16A34A!important;border-color:#16A34A!important;color:#FFFFFF!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li.is-no{border-color:#DC2626!important;background:#FEF2F2!important;color:#7F1D1D!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li.is-no .skd-mc-let{background:#DC2626!important;border-color:#DC2626!important;color:#FFFFFF!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li.is-pick{border-color:#2563EB!important;background:#EFF6FF!important}
+html body #lesson .lc.materi ol.skd-mc-ol > li[data-tag]::after{content:attr(data-tag);flex:0 0 auto;margin-left:auto;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;align-self:center}
+html body #lesson .lc.materi ol.skd-mc-ol > li.is-ok[data-tag]::after{background:#DCFCE7;color:#166534}
+html body #lesson .lc.materi ol.skd-mc-ol > li.is-no[data-tag]::after{background:#FEE2E2;color:#991B1B}
+html[data-theme="dark"] body #lesson .lc.materi ol.skd-mc-ol > li,html.dark body #lesson .lc.materi ol.skd-mc-ol > li{background:#0F172A!important;border-color:#1E293B!important;color:#E2E8F0!important}
+html[data-theme="dark"] body #lesson .lc.materi ol.skd-mc-ol:not(.is-done) > li:hover,html.dark body #lesson .lc.materi ol.skd-mc-ol:not(.is-done) > li:hover{border-color:#60A5FA!important;background:#1E293B!important}
+html[data-theme="dark"] body #lesson .lc.materi ol.skd-mc-ol > li .skd-mc-let,html.dark body #lesson .lc.materi ol.skd-mc-ol > li .skd-mc-let{background:#1E293B!important;border-color:#334155!important;color:#93C5FD!important}
+html[data-theme="dark"] body #lesson .lc.materi ol.skd-mc-ol > li.is-ok,html.dark body #lesson .lc.materi ol.skd-mc-ol > li.is-ok{background:rgba(22,163,74,.16)!important;border-color:#22C55E!important;color:#DCFCE7!important}
+html[data-theme="dark"] body #lesson .lc.materi ol.skd-mc-ol > li.is-no,html.dark body #lesson .lc.materi ol.skd-mc-ol > li.is-no{background:rgba(220,38,38,.16)!important;border-color:#F87171!important;color:#FEE2E2!important}
+html[data-theme="dark"] body #lesson .lc.materi ol.skd-mc-ol > li.is-ok[data-tag]::after,html.dark body #lesson .lc.materi ol.skd-mc-ol > li.is-ok[data-tag]::after{background:rgba(34,197,94,.25);color:#86EFAC}
+html[data-theme="dark"] body #lesson .lc.materi ol.skd-mc-ol > li.is-no[data-tag]::after,html.dark body #lesson .lc.materi ol.skd-mc-ol > li.is-no[data-tag]::after{background:rgba(248,113,113,.25);color:#FCA5A5}

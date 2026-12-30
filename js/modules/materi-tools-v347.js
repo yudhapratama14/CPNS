@@ -649,6 +649,7 @@
     }
     syncHlChip(bab);
     mountAudio(ls);
+    upgradeInlineMcLists(ls);
   }
 
   var moTimer = 0;
@@ -671,9 +672,9 @@
 
   function parseCorrectKey(det) {
     if (!det) return "";
-    var aEl = det.querySelector(".anx-a") || det;
+    var aEl = det.querySelector(".anx-a, .jw") || det;
     var txt = (aEl.textContent || "").trim();
-    var m = /(?:Jawaban|Kunci|Skor\s*5)[^A-E]{0,20}\b([A-E])\b/i.exec(txt);
+    var m = /(?:Jawaban|Kunci|Opsi|Pilihan|Skor\s*5)[^A-E]{0,20}\b([A-E])\b/i.exec(txt);
     if (m) return m[1].toUpperCase();
     var st = aEl.querySelector("strong, b");
     if (st) {
@@ -681,6 +682,79 @@
       if (m2) return m2[1].toUpperCase();
     }
     return "";
+  }
+
+  /* ---- v450: Upgrade seluruh <ol> pilihan ganda inline di 25 bab jadi opsi A-E interaktif ---- */
+  function findMcDetails(ol) {
+    var el = ol && ol.nextElementSibling;
+    while (el) {
+      if (el.tagName === "DETAILS") {
+        var sm = el.querySelector("summary");
+        if (sm && /jawaban|pembahasan|kunci|cek|coret/i.test(sm.textContent || "")) return el;
+      }
+      if (el.tagName === "OL" || /^H[1-6]$/.test(el.tagName)) break;
+      el = el.nextElementSibling;
+    }
+    var card = ol && ol.closest(".cs, .mq, .vn-c, .venn, .card, article");
+    if (card) {
+      var d = card.querySelector("details");
+      if (d) {
+        var sm2 = d.querySelector("summary");
+        if (sm2 && /jawaban|pembahasan|kunci|cek|coret/i.test(sm2.textContent || "")) return d;
+      }
+    }
+    return null;
+  }
+
+  function upgradeInlineMcLists(ls) {
+    if (!ls) return;
+    var LETS = "ABCDE";
+    var lists = ls.querySelectorAll(".lc.materi ol:not([data-skd-mc]):not(.tiu-sbs-ol):not(.ex-o)");
+    lists.forEach(function (ol) {
+      var lis = [];
+      for (var i = 0; i < ol.children.length; i++) {
+        if (ol.children[i].tagName === "LI") lis.push(ol.children[i]);
+      }
+      if (lis.length < 4 || lis.length > 5) return;
+      var det = findMcDetails(ol);
+      if (!det && !ol.closest(".cs")) return;
+      ol.setAttribute("data-skd-mc", "1");
+      ol.classList.add("skd-mc-ol");
+      lis.forEach(function (li, idx) {
+        var k = LETS[idx];
+        var raw = li.innerHTML.trim().replace(/^(?:<b>\s*)?[A-Ea-e][.)]\s*(?:<\/b>\s*)?/, "");
+        li.innerHTML = '<span class="skd-mc-let" aria-hidden="true">' + k + '</span><span class="skd-mc-tx">' + raw + '</span>';
+        li.setAttribute("data-k", k);
+        li.setAttribute("role", "button");
+        li.setAttribute("tabindex", "0");
+      });
+    });
+  }
+
+  function handleMcPick(liEl) {
+    var ol = liEl && liEl.closest(".skd-mc-ol");
+    if (!ol || ol.classList.contains("is-done")) return;
+    var picked = (liEl.getAttribute("data-k") || "").toUpperCase();
+    if (!picked) return;
+    var det = findMcDetails(ol);
+    var ans = parseCorrectKey(det);
+    ol.classList.add("is-done");
+    ol.querySelectorAll(":scope > li").forEach(function (it) {
+      var k = (it.getAttribute("data-k") || "").toUpperCase();
+      it.classList.remove("is-ok", "is-no", "is-pick");
+      if (ans) {
+        if (k === ans) {
+          it.classList.add("is-ok");
+          it.setAttribute("data-tag", k === picked ? "Tepat" : "Kunci");
+        } else if (k === picked) {
+          it.classList.add("is-no");
+          it.setAttribute("data-tag", "Pilihan lu");
+        }
+      } else if (k === picked) {
+        it.classList.add("is-pick");
+      }
+    });
+    if (det) det.open = true;
   }
 
   function handleAnxPick(optEl) {
@@ -717,9 +791,14 @@
 
   document.addEventListener("click", function (ev) {
     var opt = ev.target && ev.target.closest && ev.target.closest("#lesson .anx .anx-o > i");
-    if (!opt) return;
-    ev.preventDefault();
-    handleAnxPick(opt);
+    if (opt) { ev.preventDefault(); handleAnxPick(opt); return; }
+    var mcOpt = ev.target && ev.target.closest && ev.target.closest("#lesson .skd-mc-ol > li");
+    if (mcOpt) { ev.preventDefault(); handleMcPick(mcOpt); }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    var mcOpt = ev.target && ev.target.closest && ev.target.closest("#lesson .skd-mc-ol > li");
+    if (mcOpt) { ev.preventDefault(); handleMcPick(mcOpt); }
   });
 
   function init() {
