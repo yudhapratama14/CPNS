@@ -946,6 +946,13 @@
     var baruBadge = (state.sarStat && state.sarStat.baru > 0) ? (' <span class="adm-dot">' + state.sarStat.baru + '</span>') : "";
     var srvBadge = srvCount > 0 ? (' <span class="adm-dot" style="background:#2563EB">' + srvCount + '</span>') : "";
 
+    var sameTab = box.dataset.lastTab === tab;
+    var prevBoxY = sameTab ? box.scrollTop : 0;
+    var prevBodyEl = sameTab ? box.querySelector(".adm-body") : null;
+    var prevBodyY = prevBodyEl ? prevBodyEl.scrollTop : 0;
+    var prevListYs = sameTab ? Array.prototype.map.call(box.querySelectorAll(".adm-list"), function (el) { return el.scrollTop; }) : [];
+    box.dataset.lastTab = tab;
+
     box.innerHTML =
       '<div class="adm-hd"><h3>Panel Admin Saku CPNS</h3><div class="adm-hd-r"><button type="button" class="adm-btn sm" id="admLock">Kunci</button><button type="button" class="adm-x" id="admX" aria-label="Tutup">×</button></div></div>' +
       '<div class="adm-tabs">' +
@@ -956,6 +963,15 @@
         '<button type="button" class="' + (tab === "qa" ? "is-on" : "") + '" data-at="qa">QA &amp; Data</button>' +
       '</div>' +
       '<div class="adm-body">' + body + '</div>';
+
+    if (sameTab) {
+      box.scrollTop = prevBoxY;
+      var newBodyEl = box.querySelector(".adm-body");
+      if (newBodyEl) newBodyEl.scrollTop = prevBodyY;
+      box.querySelectorAll(".adm-list").forEach(function (el, idx) {
+        if (prevListYs[idx]) el.scrollTop = prevListYs[idx];
+      });
+    }
 
     box.querySelector("#admX").onclick = closeModal;
     box.querySelector("#admLock").onclick = function () { setAuthed(false); renderPanel(ov); };
