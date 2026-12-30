@@ -511,9 +511,18 @@
   }, true);
 
   function scheduleAutoTrigger() {
-    if (lsGet(LS_STATE, "") === "new_wait") {
+    var st = lsGet(LS_STATE, "");
+    if (st === "new_wait") {
       var p = lsJson(LS_NEW_PROG, { m: 0, q: 0 });
       if (p && p.m && p.q) checkNewUserMilestone("");
+      return;
+    }
+    if (st === "new_ready") {
+      setTimeout(function waitForced() {
+        if (lsGet(LS_STATE, "") !== "new_ready") return;
+        if (isBusyNow()) { setTimeout(waitForced, 10000); return; }
+        openSurveyModal(false);
+      }, 1800);
       return;
     }
     if (!shouldShowAuto()) return;
@@ -523,7 +532,7 @@
         setTimeout(check, 20000);
         return;
       }
-      openSurveyModal();
+      openSurveyModal(false);
     }, DELAY_MS);
   }
 
