@@ -332,6 +332,74 @@
       '<div>Ingat trik <b>ingkar janji</b>: ingkaran <b>Jika P maka Q</b> bukan pakai "jika... maka..." lagi, tapi <b>P terjadi DAN Q tidak terjadi (P ∧ ¬Q)</b>!</div>' +
     '</div>';
 
+  /* ---- v432: Coret-coretan SVG Langkah-per-Langkah P -> Q === ~P v Q -> ~(~P v Q) === P ^ ~Q ---- */
+  var IMPLI_CORET_HTML =
+    '<div class="cr-b skd-impli-coret" style="margin:12px 0;padding:12px 14px;border-radius:14px;border:1.5px dashed rgba(16,44,82,.22);background:#FFFDF7">' +
+      '<div style="font:800 13px/1.35 Figtree,system-ui,sans-serif;color:#102C52;margin-bottom:8px">Coret-coretan Langkah-per-Langkah: Dari P → Q sampai jadi P ∧ ~Q</div>' +
+      '<svg viewBox="0 0 600 356" width="100%" role="img" aria-label="Coret-coretan langkah per langkah ekuivalensi P ke Q menjadi tidak P atau Q lalu ingkarannya menjadi P dan tidak Q" style="display:block;max-width:100%;height:auto">' +
+        '<g font-family="Coret,Figtree,system-ui,sans-serif">' +
+          /* Kamus simbol mini */
+          '<rect x="10" y="6" width="580" height="30" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.4"/>' +
+          '<text x="300" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Kamus:   → = maka    ·    ~ / ¬ = tidak/bukan    ·    ∨ = atau    ·    ∧ = dan/tapi</text>' +
+
+          /* Langkah 1: P -> Q */
+          '<rect x="20" y="48" width="560" height="54" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>' +
+          '<text x="36" y="70" font-size="12.5" font-weight="800" fill="#1D4ED8">LANGKAH 1 · BENTUK ASLI (JANJI)</text>' +
+          '<text x="36" y="92" font-size="16" font-weight="800" fill="#0F172A">P → Q</text>' +
+          '<text x="112" y="92" font-size="14" font-weight="700" fill="#334155">= "Jika hujan (P), maka bawa payung (Q)"</text>' +
+
+          /* Panah 1 -> 2 */
+          '<path d="M300 104 V128 M293 121 L300 129 L307 121" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="314" y="121" font-size="12" font-weight="800" fill="#0F766E">ubah bentuk (ekuivalen / sama artinya)</text>' +
+
+          /* Langkah 2: ~P v Q */
+          '<rect x="20" y="134" width="560" height="58" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>' +
+          '<text x="36" y="156" font-size="12.5" font-weight="800" fill="#047857">LANGKAH 2 · UBAH JADI "BUKAN - ATAU"</text>' +
+          '<text x="36" y="180" font-size="16" font-weight="800" fill="#0F172A">~P ∨ Q</text>' +
+          '<text x="116" y="180" font-size="14" font-weight="700" fill="#334155">= "Tidak hujan (~P) ATAU (∨) bawa payung (Q)"</text>' +
+
+          /* Panah 2 -> 3 */
+          '<path d="M300 194 V218 M293 211 L300 219 L307 211" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="314" y="211" font-size="12" font-weight="800" fill="#DC2626">sekarang kita BANTAH / INGKARI dengan ~ (...)</text>' +
+
+          /* Langkah 3: Bongkar ~(~P v Q) dengan 3 panah warna */
+          '<rect x="20" y="224" width="560" height="122" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
+          '<text x="36" y="246" font-size="12.5" font-weight="800" fill="#B45309">LANGKAH 3 · BONGKAR  ~(~P ∨ Q)  SATU PER SATU (DE MORGAN)</text>' +
+
+          /* 3 kolom transformasi */
+          '<rect x="38" y="256" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>' +
+          '<text x="116" y="274" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1D4ED8">~(~P)  →  P</text>' +
+          '<text x="116" y="292" text-anchor="middle" font-size="11.5" fill="#475569">dobel "tidak" = hilang!</text>' +
+
+          '<rect x="222" y="256" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>' +
+          '<text x="300" y="274" text-anchor="middle" font-size="13.5" font-weight="800" fill="#B45309">∨ (atau)  →  ∧ (dan)</text>' +
+          '<text x="300" y="292" text-anchor="middle" font-size="11.5" fill="#475569">tukar jadi "dan / tapi"</text>' +
+
+          '<rect x="406" y="256" width="156" height="44" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>' +
+          '<text x="484" y="274" text-anchor="middle" font-size="13.5" font-weight="800" fill="#DC2626">~(Q)  →  ~Q</text>' +
+          '<text x="484" y="292" text-anchor="middle" font-size="11.5" fill="#475569">Q dibalik jadi tidak Q</text>' +
+
+          /* Hasil akhir */
+          '<rect x="38" y="308" width="524" height="30" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>' +
+          '<text x="300" y="328" text-anchor="middle" font-size="14" font-weight="800" fill="#991B1B">HASIL:  P ∧ ~Q  =  "Hujan terjadi (P), TAPI tidak bawa payung (~Q)" ✓</text>' +
+        '</g>' +
+      '</svg>' +
+    '</div>';
+
+  function mountImpliCoret(materi) {
+    materi.querySelectorAll("details.mc").forEach(function (d) {
+      var sum = d.querySelector("summary");
+      if (!sum || !/Rumus\s+ubah\s+bentuk\s+dan\s+ingkaran/i.test(sum.textContent || "")) return;
+      if (d.querySelector(".skd-impli-coret")) return;
+      var mb = d.querySelector(".mb") || d;
+      var tmp = document.createElement("div");
+      tmp.innerHTML = IMPLI_CORET_HTML;
+      var node = tmp.firstChild;
+      if (mb.firstChild) mb.insertBefore(node, mb.firstChild);
+      else mb.appendChild(node);
+    });
+  }
+
   function mountLogikaDasarCoret(materi) {
     materi.querySelectorAll("details.mc").forEach(function (d) {
       var sum = d.querySelector("summary");
@@ -352,6 +420,7 @@
     var materi = lesson.querySelector(".lc.materi");
     if (!materi) return;
     mountLogikaDasarCoret(materi);
+    mountImpliCoret(materi);
     var lid = (window.__les && window.__les.id) || "";
     var data = pickUret(lid);
     if (!data) return;
