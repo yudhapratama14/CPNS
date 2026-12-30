@@ -146,48 +146,10 @@
     }
   }
 
-  /* ---- #11: Kartu "Lanjutkan Belajar" Pinned di Beranda (#skdResumeCard) ---- */
-  function mountResumeCard() {
-    var peta = document.getElementById("peta");
-    var tiles = document.getElementById("tiles");
-    if (!peta || peta.hidden || !tiles) return;
-
-    var last = lsJson("skd-last-bab", null);
-    var bab = (last && last.id) ? findBab(last.id) : null;
-    var isStarter = !bab;
-    if (!bab) bab = BABS[0]; // default: Nasionalisme (Audio 7:53 gratis)
-
-    var audPos = lsJson("skd-aud-pos", {}) || {};
-    var audDone = lsJson("skd-aud-done", {}) || {};
-    var pos = typeof audPos[bab.id] === "number" ? audPos[bab.id] : 0;
-    var done = !!audDone[bab.id];
-
-    var audLabel = done
-      ? "Audio selesai ✓"
-      : (pos > 3 ? "Audio " + fmtTime(pos) + " / " + bab.dur : "Audio " + bab.dur);
-
-    var stateKey = bab.id + ":" + Math.floor(pos / 5) + ":" + (done ? 1 : 0) + ":" + (isStarter ? 1 : 0);
-    var old = document.getElementById("skdContinueCard");
-    if (old && old.dataset.key === stateKey) return;
+  /* ---- #11: Kartu Lanjutkan Belajar di Beranda dihapus atas permintaan user agar Subtes lebih bersih ---- */
+  function removeResumeCard() {
+    var old = document.getElementById("skdContinueCard") || document.getElementById("skdResumeCard");
     if (old) old.remove();
-
-    var card = document.createElement("div");
-    card.id = "skdContinueCard";
-    card.className = "skd-res-card";
-    card.dataset.key = stateKey;
-    card.innerHTML =
-      '<div class="skd-res-left">' +
-        '<div class="skd-res-top">' +
-          '<span class="skd-res-lbl">' + (isStarter ? "Mulai dari sini" : "Lanjutkan belajar") + "</span>" +
-          '<span class="skd-res-g">' + bab.g + "</span>" +
-        "</div>" +
-        '<b class="skd-res-ttl">' + bab.t + "</b>" +
-        '<span class="skd-res-meta">' + audLabel + "</span>" +
-      "</div>" +
-      '<button type="button" class="skd-res-go">' + (isStarter ? "Mulai" : "Lanjut") + " &rarr;</button>";
-
-    card.querySelector(".skd-res-go").onclick = function () { jumpToBab(bab); };
-    tiles.insertAdjacentElement("beforebegin", card);
   }
 
   /* ---- #12: Ringkasan Kesiapan 25 Bab di Progres Saya (#skdReady25) ---- */
@@ -292,7 +254,7 @@
     tmr = 0;
     trackCurrentBab();
     mountOfflineBanner();
-    mountResumeCard();
+    removeResumeCard();
     mountReady25();
   }
   function sched() {
