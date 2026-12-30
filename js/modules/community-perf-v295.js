@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v455 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v456 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -164,9 +164,11 @@
           ["Kenapa progres suka reset kalau dibuka dari IG / X / TikTok?", "Browser bawaan aplikasi sosmed menghapus data lokal saat tab ditutup. Selalu buka Saku CPNS langsung di Chrome atau Safari agar progres awet."],
           ["Gimana cara instal Saku CPNS jadi aplikasi di HP?", "Di Android (Chrome): ketuk titik tiga kanan atas &rarr; Tambahkan ke layar utama. Di iPhone (Safari): ketuk ikon Share (kotak panah atas) &rarr; Add to Home Screen."]
         ];
-        body = faqs.map(function (f) {
-          return '<details class="skd-faq-item"><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>';
-        }).join("") +
+        body =
+          '<div style="margin:0 0 12px"><button type="button" class="skd-cache-rst" id="skdFaqTourBtn" style="width:100%;background:#0F294A;color:#fff;border-color:#0F294A">Mulai Tur Panduan Navigasi (Interaktif)</button></div>' +
+          faqs.map(function (f) {
+            return '<details class="skd-faq-item"><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>';
+          }).join("") +
         (!((window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone || window.__skdPwaDone)
           ? '<button type="button" class="skd-cache-rst" id="skdFaqInstallBtn" style="margin-top:12px">Pasang Saku CPNS ke Layar Utama (Offline)</button>'
           : "");
@@ -189,6 +191,14 @@
         '</div>' +
         body;
       box.querySelector("#skdInfoX").onclick = function () { ov.hidden = true; syncModalLock(); };
+      var faqTour = box.querySelector("#skdFaqTourBtn");
+      if (faqTour) {
+        faqTour.onclick = function () {
+          ov.hidden = true;
+          syncModalLock();
+          if (typeof window.__skdOpenOnboarding === "function") window.__skdOpenOnboarding();
+        };
+      }
       var faqInst = box.querySelector("#skdFaqInstallBtn");
       if (faqInst) {
         faqInst.onclick = function () {

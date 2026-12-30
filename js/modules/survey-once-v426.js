@@ -26,7 +26,7 @@
 
   function isBusyNow() {
     if (document.querySelector("#arT")) return true;
-    if (document.querySelector("#skdDrillOv:not([hidden]), #pdOv:not([hidden]), #skdBmOv:not([hidden]), #skdUpdOv:not([hidden]), #skdInfoOv:not([hidden]), .kp-ov.is-open, .sg-ov.is-open, #skdAdmOv:not([hidden])")) return true;
+    if (document.querySelector(".ob-ov, #skdDrillOv:not([hidden]), #pdOv:not([hidden]), #skdBmOv:not([hidden]), #skdUpdOv:not([hidden]), #skdInfoOv:not([hidden]), .kp-ov.is-open, .sg-ov.is-open, #skdAdmOv:not([hidden])")) return true;
     return false;
   }
 

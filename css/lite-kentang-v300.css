@@ -7054,3 +7054,19 @@ html[data-theme="dark"] body header.home .hero #liveCard.live-card .lv-chip,html
 [data-theme="dark"] .skd-td-row.is-done,html.dark .skd-td-row.is-done{background:rgba(22,163,74,.12);border-color:rgba(74,222,128,.3)}
 [data-theme="dark"] .skd-td-lbl,html.dark .skd-td-lbl{color:#E2E8F0}
 [data-theme="dark"] .skd-td-sm,html.dark .skd-td-sm{background:#1E293B;border-color:#334155;color:#CBD5E1}
+
+/* ---- v456: Polish Interactive Spotlight Onboarding Tour (Desktop & Mobile 390px) ---- */
+.ob-ov .ob-ring.on{box-shadow:0 0 0 9999px rgba(15,23,42,.58),0 0 0 3px #3B82F6,0 0 22px rgba(59,130,246,.42)!important}
+.ob-ov .ob-box{border-radius:16px!important;border:1px solid #E2E8F0!important;box-shadow:0 18px 42px rgba(15,23,42,.22)!important;padding:18px 18px 16px!important}
+.ob-ov .ob-box h2{font-size:16px!important;line-height:1.35!important;margin:6px 0 8px!important;color:#0F172A!important}
+.ob-ov .ob-box p{font-size:13.5px!important;line-height:1.58!important;color:#334155!important;margin:0 0 12px!important}
+.ob-ov .ob-act{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:wrap!important;margin-top:12px!important}
+.ob-ov .ob-act .btn{min-height:36px!important;padding:7px 14px!important;border-radius:10px!important;font-size:13px!important;font-weight:700!important}
+[data-theme="dark"] .ob-ov .ob-box,html.dark .ob-ov .ob-box{background:#0F172A!important;border-color:#334155!important}
+[data-theme="dark"] .ob-ov .ob-box h2,html.dark .ob-ov .ob-box h2{color:#F8FAFC!important}
+[data-theme="dark"] .ob-ov .ob-box p,html.dark .ob-ov .ob-box p{color:#CBD5E1!important}
+@media (max-width:600px){
+  .ob-ov .ob-box{max-width:calc(100vw - 24px)!important;padding:15px 15px 14px!important}
+  .ob-ov .ob-box h2{font-size:15px!important}
+  .ob-ov .ob-box p{font-size:13px!important}
+}

@@ -7,6 +7,7 @@
   "use strict";
   try { localStorage.setItem("skd-onb-v2", "1"); } catch (e) {}
   window.__skdOpenOnboarding = function () {
+    if (typeof window.__skdStartTour === "function") { window.__skdStartTour(); return; }
     var btn = document.querySelector("[data-ob]");
     if (btn) btn.click();
   };
