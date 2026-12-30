@@ -7102,3 +7102,58 @@ html[data-theme="dark"] body header.home .hero #liveCard.live-card .lv-chip,html
 [data-theme="dark"] .skd-sv-sh-cp,html.dark .skd-sv-sh-cp{background:#1E293B;border-color:#334155;color:#F8FAFC}
 [data-theme="dark"] .skd-sv-done-btn,html.dark .skd-sv-done-btn{background:#2563EB}
 #skdOffReady{display:none!important}
+
+/* ---- v477: Tipografi Pembahasan Soal Tajam & Super Jelas (bukan font tulisan tangan Coret) ---- */
+#lesson .qz .coret,
+#lesson .qz .coret .ln,
+.q-exp,
+.q-exp .coret,
+.q-exp .coret .ln,
+#ar .rev .coret,
+#ar .rev .coret .ln,
+#ar .rev .rv-exp,
+#view-tryout .rev .rv-exp,
+.tl-exp,
+.tl-exp .coret,
+.tl-exp .coret .ln,
+.dr-exp,
+.pk-detail,
+.mq .jw,
+.anx-b,
+.pt-w-auto,
+.pt-w-auto .ln {
+  font-family: var(--font, "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif) !important;
+  font-size: 14.5px !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0 !important;
+  color: #0F172A !important;
+  -webkit-font-smoothing: antialiased;
+}
+.pt-w-auto .ln[style*="opacity"] {
+  opacity: 1 !important;
+  color: #334155 !important;
+  font-size: 13.5px !important;
+}
+html[data-theme="dark"] #lesson .qz .coret,
+html[data-theme="dark"] #lesson .qz .coret .ln,
+html[data-theme="dark"] .q-exp,
+html[data-theme="dark"] .q-exp .coret,
+html[data-theme="dark"] .q-exp .coret .ln,
+html[data-theme="dark"] #ar .rev .coret,
+html[data-theme="dark"] #ar .rev .coret .ln,
+html[data-theme="dark"] #ar .rev .rv-exp,
+html[data-theme="dark"] #view-tryout .rev .rv-exp,
+html[data-theme="dark"] .tl-exp,
+html[data-theme="dark"] .tl-exp .coret,
+html[data-theme="dark"] .tl-exp .coret .ln,
+html[data-theme="dark"] .dr-exp,
+html[data-theme="dark"] .pk-detail,
+html[data-theme="dark"] .mq .jw,
+html[data-theme="dark"] .anx-b,
+html[data-theme="dark"] .pt-w-auto,
+html[data-theme="dark"] .pt-w-auto .ln {
+  color: #E2E8F0 !important;
+}
+html[data-theme="dark"] .pt-w-auto .ln[style*="opacity"] {
+  color: #CBD5E1 !important;
+}

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v476 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v477 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v472 (Terbaru):</b> <b>Basmi 6 Bug Mobile Android:</b> toast update kini rapi 1 baris + tombol tutup (tidak menutupi tombol/opsi), ujian Tryout CAT &amp; Hasil Tryout selalu mulai di atas (tidak loncat ke bawah), tombol Coret-coret tidak menimpa tombol Lanjut, tutup Glosarium tidak memicu popup keluar, hapus duplikat estimasi waktu baca, &amp; koreksi typo Paket 22.</li>' +
+            '<li><b>v477 (Terbaru):</b> <b>Tipografi Pembahasan Super Jelas</b> (ganti font tulisan tangan di kotak pembahasan jadi sans-serif tajam 14,5px), <b>rincian kenapa setiap opsi lain salah</b> tampil di seluruh soal TWK/TIU/Figural, &amp; respon buka awal lebih cepat (timeout fallback 2 detik).</li>' +
+            '<li><b>v472-v476:</b> Basmi 6 bug mobile Android (Tryout CAT, Glosarium, toast update, tombol Coret-coret) &amp; rapikan sidebar desktop.</li>' +
             '<li><b>v470-v471:</b> Sinkron 1-Klik HP &harr; Laptop, Rencana Belajar tidak acak ulang saat tanggal ujian diubah, pembahasan TIU step-by-step, dan sidebar laptop 1 layar tanpa scroll.</li>' +
             '<li><b>v469:</b> Pembahasan soal makin detail (selalu jelaskan alasan kenapa pilihanmu keliru + analisis opsi lain untuk pembahasan singkat + sorotan <b>Trik Cepat</b>) &amp; fitur wajib bagikan ke teman di akhir survei.</li>' +
             '<li><b>v468:</b> <b>Perbaikan Cloud Sync Progres Saya</b> (auto-retry 2x, <code>sendBeacon</code>/<code>keepalive</code> saat tutup tab di HP/iPad, auto-sync saat online kembali, dan ikut menyimpan Bookmark, To-Do, Checklist 25 Bab &amp; Screen Time) + <b>Scroll 60fps di HP Android</b>.</li>' +

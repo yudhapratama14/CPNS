@@ -293,29 +293,23 @@
         return html;
       }
 
-      // KASUS C: Pembahasan lebih detail — selalu jelaskan kenapa pilihan user keliru jika salah,
-      // dan lengkapi analisis opsi lain bila pembahasan asli masih singkat (<95 huruf).
-      var isTiuSub = /^(silo|induktif|analitis|hitung|deret|banding|cerita|ctabel|fig)/.test(sd);
-      var expLen = stripTags(x.e || "").trim().length;
-      var hasDetailedExp = expLen >= 95;
+      // KASUS C: Pembahasan lebih rinci — selalu tampilkan alasan kenapa tiap opsi lain salah
+      // untuk seluruh soal (TWK, TIU, Figural) agar user paham betul kenapa pengecoh gugur.
       var hasAnyWrongSection = /Kenapa (?:opsi|pilihan) lain|Pengecoh lainnya|Cek opsi lain|class="pt-s pt-w"|class="ln tk-wr"/.test(html);
       if (!hasAnyWrongSection) {
         var rowsHtml = x.o.map(function (o, j) {
           if (j === x.a) return "";
           var isUserWrong = (typeof pick === "number" && pick === j);
-          var rsn = embedded[j] || ((isTiuSub && hasDetailedExp && !isUserWrong) ? "" : diagnoseWrongOption(x, j, sd));
+          var rsn = embedded[j] || diagnoseWrongOption(x, j, sd);
           if (!rsn) return "";
           var lbl = /<svg/i.test(String(o || "")) ? ("Gambar " + L[j]) : escHtml(stripTags(o));
           return '<div class="ln"><b>' + L[j] + '.</b> <span class="x">' + lbl + '</span>' +
             (isUserWrong ? ' <span class="nt rd">pilihan lu</span>' : '') +
-            '</div><div class="ln" style="font-size:.9em;opacity:.9;margin-bottom:4px">↳ ' + escHtml(rsn) + '</div>';
+            '</div><div class="ln" style="font-size:.93em;opacity:1;margin-bottom:5px">↳ ' + escHtml(rsn) + '</div>';
         }).join("");
         if (rowsHtml) {
-          var hdr = (isTiuSub && hasDetailedExp && typeof pick === "number" && pick !== x.a)
-            ? "Kenapa pilihanmu keliru:"
-            : "Kenapa opsi lain salah:";
           var addBlock = '<div class="pt-w-auto" style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(16,44,82,.16)">' +
-            '<div class="ln"><b>' + hdr + '</b></div>' + rowsHtml + '</div>';
+            '<div class="ln"><b>Kenapa opsi lain salah:</b></div>' + rowsHtml + '</div>';
           var lastClose = html.lastIndexOf("</div>");
           if (lastClose > 0) {
             html = html.slice(0, lastClose) + addBlock + html.slice(lastClose);
