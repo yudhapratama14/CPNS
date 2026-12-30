@@ -368,7 +368,7 @@
             "Mendukung penuh pergantian nama asing karena lebih mudah dipasarkan kepada generasi muda dan investor",
             "Menolak usulan tersebut secara emosional sambil menuduh pengusul tidak memiliki rasa cinta terhadap budaya daerah",
             "Mempertahankan nama tokoh lokal sebagai identitas sambil meningkatkan mutu layanan",
-            "Mengusulkan penghapusan seluruh nama tokoh dari gedung pemerintah agar diganti dengan nomor blok saja",
+            "Mengusulkan penggunaan penomoran blok gedung secara netral tanpa mencantumkan nama tokoh tertentu",
             "Menyerahkan keputusan nama gedung kepada konsultan pemasaran swasta yang berpengalaman menangani citra publik"
           ],
           a: 2,

@@ -78,7 +78,7 @@
         o: [
           "Patriotisme modern yang wajar di tengah persaingan dagang global",
           "Chauvinisme yang merendahkan bangsa lain dan melanggar kemanusiaan",
-          "Primordialisme kedaerahan yang hanya mementingkan satu suku saja",
+          "Primordialisme kedaerahan yang mengutamakan kepentingan satu kelompok tertentu",
           "Kosmopolitanisme yang menolak peran negara dalam perdagangan",
           "Liberalisme ekonomi yang membuka pasar seluas-luasnya tanpa batas"
         ],
@@ -388,7 +388,7 @@
         id: "pancasila",
         q: "Dalam sebuah diskusi kebijakan publik, terdapat usulan peraturan daerah yang hanya mengakomodasi kepentingan kelompok pemodal besar dengan mengabaikan hak masyarakat adat sekitar hutan. Sebagai ideologi terbuka, Pancasila menolak usulan tersebut terutama karena bertentangan dengan dimensi...",
         o: [
-          "Realitas dan fleksibilitas yang mengutamakan pertumbuhan investasi saja",
+          "Realitas dan fleksibilitas yang berfokus pada pertumbuhan investasi ekonomi",
           "Idealisme Pancasila yang menjunjung keadilan dan martabat manusia",
           "Keterbukaan pasar bebas yang menuntut efisiensi tanpa batas sosial",
           "Sentralisasi kekuasaan yang melarang daerah menyusun peraturan sendiri",
@@ -1700,7 +1700,7 @@
           "Mempertahankan usulan Anda secara rinci dengan data lengkap agar forum melihat bahwa usulan Anda sudah matang",
           "Meminta pimpinan rapat menengahi diskusi agar pembicaraan tidak berlarut-larut dan cepat selesai",
           "Menyetujui saja semua koreksi rekan tersebut agar suasana rapat segera kembali cair tanpa perdebatan",
-          "Menghentikan paparan dan mengusulkan agar pembahasan teknis dilanjutkan lewat surat resmi saja"
+          "Menghentikan paparan sementara dan mengusulkan pembahasan teknis dilanjutkan melalui surat resmi"
         ],
         a: 0,
         s: [5, 4, 3, 2, 1],
@@ -1840,7 +1840,7 @@
           "Memaparkan daftar penghargaan dan capaian instansi secara lengkap agar mereka mengubah pandangannya",
           "Menjawab singkat pertanyaan teknis saja agar diskusi tidak melebar ke kritik terhadap kebijakan instansi",
           "Mencatat semua kritik mereka secara diam-diam untuk dilaporkan ke pimpinan tanpa perlu menanggapi di forum",
-          "Menyarankan agar forum difokuskan pada komunitas yang sudah mendukung program pemerintah saja"
+          "Menyarankan agar forum diprioritaskan bagi komunitas yang telah selaras dengan program instansi"
         ],
         a: 0,
         s: [5, 4, 3, 2, 1],
@@ -2021,7 +2021,7 @@
           "Ikut tertawa pelan agar pegawai baru tersebut tidak merasa dikucilkan pada minggu pertama kerjanya",
           "Mengalihkan topik pembicaraan secara halus di forum lalu mengingatkan pegawai baru itu secara personal dan santun",
           "Memarahi pegawai baru tersebut di depan semua orang agar jera dan tidak mengulangi ucapan serupa",
-          "Diam saja sambil langsung meninggalkan ruang istirahat karena enggan ikut campur urusan pribadi rekan",
+          "Memilih tetap tenang dan meninggalkan ruang istirahat lebih awal agar tidak terlibat perdebatan pribadi",
           "Menceritakan sikap pegawai baru tersebut di grup obrolan pegawai lain agar semua orang berhati-hati"
         ],
         a: 1,
@@ -2181,6 +2181,90 @@
         a: 1,
         s: [2, 5, 3, 1, 4],
         e: "Skor 5 (B): Profesionalisme berarti tetap bertanggung jawab menuntaskan celah serah terima dari sisi kita secara proporsional: kirim berkasnya sebentar lewat kanal resmi (cuma 5 menit), rapat pimpinan aman, lalu lanjut cuti dengan tenang. Opsi D (skor 1) fatal karena nyuruh bikin data perkiraan di kontrak! Opsi A/E terlalu kaku saat kesalahan kecil berasal dari berkas yang lupa tersalin. Trik Cepat: Ada kendala darurat kecil saat cuti & solusinya di tangan kita = bantu cepat via kanal resmi, lalu lanjut istirahat!"
+      },
+      {
+        id: "pel",
+        q: "Di mal pelayanan publik, seorang pelaku UMKM datang menanyakan mengapa pengajuan izin usahanya berstatus revisi di sistem OSS, padahal menurutnya seluruh dokumen sudah diunggah lengkap pekan lalu. Setelah Anda telusuri, ternyata ada satu lampiran denah lokasi yang format berkasnya tidak terbaca sistem. Di saat bersamaan, beberapa pemohon lain juga sedang menunggu giliran konsultasi di ruang tunggu. Langkah pelayanan publik paling tepat sesuai Kepmen PANRB 674/2026 adalah...",
+        o: [
+          "Menjelaskan letak kendala format berkas secara runtut, membantunya mengonversi dan mengunggah ulang di loket pendampingan, lalu memastikan statusnya berubah terverifikasi",
+          "Menjelaskan secara ramah bagian lampiran yang belum terbaca sistem dan menyerahkan lembar panduan tertulis agar ia dapat mengunggah ulang dari rumah",
+          "Mencatat nomor tiket pengajuannya lalu menjadwalkan sesi konsultasi teknis lanjutan keesokan pagi supaya antrean pemohon lain tetap bergerak cepat",
+          "Mengarahkan pemohon menghubungi pusat bantuan daring sistem OSS melalui saluran telepon resmi agar mendapatkan penanganan dari tim teknis pusat",
+          "Meminta pemohon mencetak seluruh dokumen fisiknya terlebih dahulu untuk diverifikasi ulang secara manual oleh petugas verifikator di ruang belakang"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Kelima opsi terdengar sopan, tapi cek ketuntasannya! Opsi A langsung beresin akar kendalanya di tempat (first-contact resolution) tanpa nyuruh warga bolak-balik. Opsi B (skor 4) ramah dan informatif tapi masih membebani warga ulang di rumah; C (skor 3) menunda ke besok; D (skor 2) lempar ke pusat; E (skor 1) bikin birokrasi manual berbelit."
+      },
+      {
+        id: "jej",
+        q: "Anda mewakili bidang perencanaan dalam rapat sinkronisasi program lintas instansi daerah untuk menurunkan angka stunting. Di tengah rapat, perwakilan dinas kesehatan dan dinas sosial berbeda pendapat mengenai indikator penerima manfaat yang harus dijadikan acuan utama sehingga diskusi mulai berjalan buntu, padahal berita acara kesepakatan harus ditandatangani hari itu juga. Peran jejaring kerja paling konstruktif yang dapat Anda lakukan adalah...",
+        o: [
+          "Mengusulkan pemetaan irisan indikator yang sama-sama disepakati kedua dinas sebagai dasar awal lalu menyusun mekanisme verifikasi lapangan bersama untuk poin yang berbeda",
+          "Mendengarkan seluruh argumen kedua dinas secara saksama lalu mengusulkan pemungutan suara terbuka di antara peserta rapat agar keputusan segera diperoleh",
+          "Mencatat seluruh poin perbedaan kedua dinas secara objektif dalam notula rapat lalu menyerahkan keputusan finalnya kepada pimpinan daerah setelah rapat selesai",
+          "Mengajak kedua perwakilan beristirahat sejenak selama lima belas menit sambil berharap suasana mereda sehingga masing-masing pihak bersedia melunakkan sikapnya",
+          "Mengusulkan agar masing-masing dinas tetap menjalankan program dengan indikator sendiri terlebih dahulu sambil dievaluasi kembali pada triwulan berikutnya"
+        ],
+        a: 0,
+        s: [5, 3, 4, 2, 1],
+        e: "Skor 5 (A): Semua opsi tampak diplomatis, bedakan dampaknya! Opsi A nyatuin titik temu nyata + bikin langkah verifikasi bersama biar berita acara kelar hari ini. Opsi C (skor 4) rapi secara administrasi tapi nunda keputusan; B (skor 3) voting bisa bikin satu pihak merasa kalah; D (skor 2) cuma jeda tanpa solusi; E (skor 1) malah jalan sendiri-sendiri (ego sektoral)."
+      },
+      {
+        id: "sos",
+        q: "Instansi Anda membuka layanan kesehatan keliling di wilayah kepulauan yang masyarakatnya memiliki beragam keyakinan dan kebiasaan lokal. Saat sosialisasi jadwal imunisasi anak, beberapa tokoh adat menyampaikan kekhawatiran sebagian warga terhadap prosedur medis modern karena kurangnya informasi yang mereka pahami. Sebagai ASN yang bertugas sebagai perekat bangsa di lapangan, pendekatan sosial budaya yang paling tepat adalah...",
+        o: [
+          "Berdialog hangat bersama tokoh adat dan tokoh agama setempat untuk mendengarkan kekhawatiran warga, lalu menjelaskan manfaat medisnya dengan bahasa sederhana yang mudah diterima",
+          "Membagikan brosur resmi dari kementerian kesehatan yang memuat data ilmiah lengkap agar warga dapat membaca sendiri jaminan keamanan program imunisasi tersebut",
+          "Menjelaskan secara tegas bahwa program imunisasi merupakan kebijakan nasional yang telah melalui uji klinis sehingga seluruh warga diimbau mengikutinya sesuai jadwal",
+          "Memfokuskan layanan imunisasi kepada keluarga yang sudah bersedia terlebih dahulu sambil menunggu warga lainnya tertarik setelah melihat hasilnya secara langsung",
+          "Melaporkan adanya resistensi warga tersebut kepada pemerintah kecamatan agar penjadwalan ulang kegiatan dikoordinasikan melalui aparat keamanan wilayah"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Kunci Sosial Budaya Kepmen 674/2026 = dialog partisipatif + hormati tokoh lokal + edukasi yang membumi. Opsi B (skor 4) bagus tapi komunikasi satu arah (brosur kurang menjawab keresahan); C (skor 3) terlalu normatif/kaku; D (skor 2) kurang menjangkau semua kelompok; E (skor 1) pendekatan keamanan untuk isu edukasi malah bikin jarak."
+      },
+      {
+        id: "tik",
+        q: "Bidang Anda baru saja beralih menggunakan platform kolaborasi awan resmi pemerintah untuk menyusun laporan anggaran triwulanan secara bersamaan. Menjelang tenggat pengiriman, Anda melihat salah satu rekan masih mengedit versi berkas lama di komputernya sendiri lalu mengirimkannya lewat aplikasi pesan singkat karena khawatir format tabel berubah di platform awan. Sikap adaptasi TIK paling tepat yang Anda ambil adalah...",
+        o: [
+          "Menghubunginya dengan ramah untuk menyinkronkan revisinya ke dokumen awan resmi, lalu menunjukkan cara menjaga format tabel agar tidak bergeser saat diedit bersama",
+          "Memasukkan hasil revisi dari berkas yang ia kirim ke dokumen awan resmi terlebih dahulu supaya laporan segera rampung sesuai tenggat yang ditetapkan",
+          "Mengingatkannya melalui pesan pribadi mengenai surat edaran kantor yang mewajibkan seluruh penyuntingan dilakukan langsung pada platform awan resmi",
+          "Menyimpan kedua versi berkas tersebut dalam folder terpisah sementara waktu untuk dibandingkan kembali bersama ketua tim setelah jam rapat selesai",
+          "Mengirimkan tautan dokumen panduan penggunaan platform kolaborasi awan resmi agar ia dapat mempelajarinya secara mandiri sebelum periode laporan berikutnya"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Opsi A menggabungkan 2 hal penting: beresin sinkronisasi data sekarang DAN ajarin triknya biar next time rekan nggak takut format berantakan lagi. Opsi B (skor 4) cepat selesai tapi rekan tetap nggak belajar; C (skor 3) cuma ingetin aturan tanpa bantu teknis; D (skor 2) malah bikin duplikasi versi; E (skor 1) nunda solusi padahal tenggat sudah mepet."
+      },
+      {
+        id: "prof",
+        q: "Anda sedang menyusun kajian kebijakan strategis yang menjadi indikator kinerja utama unit kerja dengan tenggat akhir pekan ini. Pada Rabu siang, pimpinan meminta bantuan Anda mendampingi tim tamu dari instansi pusat selama satu hari penuh pada hari Kamis karena petugas protokol utama sedang sakit mendadak. Sikap profesionalisme paling tepat yang Anda tunjukkan adalah...",
+        o: [
+          "Menyanggupi penugasan pendampingan tamu dengan baik sambil memetakan ulang jadwal penyelesaian kajian serta berkoordinasi dengan tim agar kedua agenda tuntas tepat waktu",
+          "Menyampaikan kondisi tenggat kajian secara terbuka kepada pimpinan lalu meminta penyesuaian batas waktu pengumpulan kajian selama satu hari kerja",
+          "Menerima tugas pendampingan tamu pada hari Kamis lalu merencanakan penyelesaian sisa kajian secara mandiri di akhir pekan tanpa merepotkan rekan tim",
+          "Menyarankan kepada pimpinan agar menunjuk pegawai lain yang beban tugas mingguannya lebih ringan supaya fokus penyelesaian kajian strategis tetap terjaga",
+          "Meminta izin membagi waktu pada hari Kamis dengan mendampingi tamu setengah hari pertama lalu kembali mengerjakan kajian strategis pada setengah hari berikutnya"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Profesionalisme ASN modern menuntut fleksibilitas saat ada situasi darurat organisasi TANPA mengorbankan target utama — caranya lewat manajemen waktu & koordinasi tim. Opsi B (skor 4) komunikatif dan jujur tapi langsung minta undur tenggat; C (skor 3) kerja sendiri tanpa koordinasi; D (skor 2) terkesan menghindar; E (skor 1) bikin pendampingan tamu setengah-setengah."
+      },
+      {
+        id: "anti",
+        q: "Dalam sebuah forum pelatihan lintas unit kerja, salah satu peserta dari luar unit Anda berulang kali menyelipkan narasi yang mempertanyakan relevansi Pancasila sebagai dasar negara dan mengajak peserta lain bergabung ke kelompok kajian tertutup di luar instansi. Suasana diskusi mulai canggung karena beberapa peserta merasa tidak nyaman namun ragu menyela. Langkah pencegahan radikalisme paling tepat yang Anda lakukan adalah...",
+        o: [
+          "Mengembalikan arah diskusi ke tujuan pelatihan secara tenang berbasis nilai kebangsaan, tidak mengikuti ajakan tersebut, dan melaporkan temuan itu melalui kanal resmi penyelenggara/PPK",
+          "Mengajak peserta yang merasa tidak nyaman untuk tetap fokus pada materi pelatihan sambil mencatat isi pernyataan tersebut sebagai bahan diskusi pribadi dengan atasan setelah acara",
+          "Menyampaikan sanggahan singkat bahwa forum pelatihan bukan tempat membahas pandangan ideologis di luar materi lalu menyerahkan pengaturan jalannya diskusi kepada moderator",
+          "Mendekati peserta tersebut secara personal saat jam istirahat untuk menanyakan latar belakang pemikirannya tanpa perlu melibatkan pihak penyelenggara pelatihan",
+          "Memilih menjaga ketenangan forum dengan tidak menanggapi pernyataannya agar pelatihan tetap selesai tepat waktu sesuai susunan acara yang telah ditetapkan"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Dalam Kepmen PANRB 674/2026 (Anti Radikalisme), respons terbaik menggabungkan ketenangan menjaga ruang publik (counter-narasi santun), menolak ajakan jaringan tertutup, DAN melapor lewat jalur resmi penyelenggara/PPK agar terdeteksi dini. Opsi B (skor 4) bagus tapi belum meredam forum saat itu; C (skor 3) belum ada langkah pelaporan dini; D (skor 2) berisiko tanpa kanal resmi; E (skor 1) membiarkan paham anti-Pancasila berkembang di forum ASN."
       }
     ];
 

@@ -267,7 +267,7 @@
           [
             "Menghormati penolakan demi menjaga ketenangan warga mayoritas",
             "Melindungi hak hukum lewat dialog",
-            "Meminta kelompok minoritas beribadah diam-diam saja",
+            "Mengimbau kelompok minoritas melaksanakan ibadah secara tertutup untuk meredam gejolak",
             "Menyerahkan keputusan akhir pada voting RT semata",
             "Menutup seluruh fasilitas ibadah lain di perumahan"
           ],
