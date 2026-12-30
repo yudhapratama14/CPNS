@@ -125,7 +125,7 @@ html.skd-drill-open #pmo {
     color: #334155 !important;
     font-family: inherit !important;
     font-size: 13.5px !important;
-    font-weight: 700 !important;
+    font-weight: 650 !important;
     line-height: 1.2 !important;
     white-space: nowrap !important;
     cursor: pointer !important;
@@ -7101,3 +7101,4 @@ html[data-theme="dark"] body header.home .hero #liveCard.live-card .lv-chip,html
 [data-theme="dark"] .skd-sv-sh small,html.dark .skd-sv-sh small{color:#CBD5E1}
 [data-theme="dark"] .skd-sv-sh-cp,html.dark .skd-sv-sh-cp{background:#1E293B;border-color:#334155;color:#F8FAFC}
 [data-theme="dark"] .skd-sv-done-btn,html.dark .skd-sv-done-btn{background:#2563EB}
+#skdOffReady{display:none!important}

@@ -156,73 +156,20 @@
     }
     window.__skdWarmOffline = triggerWarmOffline;
 
-    // Real "Siap Offline" pill in sidebar connected to actual CacheStorage progress
-    var moti = document.getElementById("navMotiBox");
-    if (moti && !document.getElementById("skdOffReady")) {
-      var pill = document.createElement("button");
-      pill.type = "button";
-      pill.id = "skdOffReady";
-      pill.className = "skd-off-pill";
-      pill.style.cssText = "cursor:pointer;text-align:left;width:100%;font:inherit;";
-      pill.setAttribute("title", "Klik untuk menyimpan seluruh materi, soal & Tryout agar bisa diakses 100% offline");
-      pill.innerHTML = '<i aria-hidden="true"></i><span>Menyiapkan Offline...</span>';
-      moti.insertAdjacentElement("afterend", pill);
-
-      var lastDone = false;
-      var setPill = function (txt, ready) {
-        pill.classList.toggle("is-ready", !!ready);
-        var sp = pill.querySelector("span");
-        if (sp) sp.textContent = txt;
+    // Background offline caching jalan otomatis tanpa menampilkan pill #skdOffReady di sidebar
+    var oldPill = document.getElementById("skdOffReady");
+    if (oldPill) oldPill.remove();
+    if ("serviceWorker" in navigator && navigator.onLine !== false && !window.__skdOffWarmInit) {
+      window.__skdOffWarmInit = true;
+      var startAutoWarm = function () {
+        var c = navigator.connection;
+        if (c && c.saveData) return;
+        triggerWarmOffline(false);
       };
-
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.addEventListener("message", function (ev) {
-          var d = ev && ev.data;
-          if (!d || d.type !== "OFFLINE_PROGRESS") return;
-          var pct = d.total > 0 ? Math.min(100, Math.round((d.cached / d.total) * 100)) : 100;
-          if (d.done && pct >= 95) {
-            lastDone = true;
-            setPill("Siap Offline (100%)", true);
-          } else if (d.done) {
-            lastDone = pct >= 80;
-            setPill("Siap Offline (" + pct + "%)", lastDone);
-          } else {
-            setPill("Simpan Offline " + pct + "%...", false);
-          }
-        });
-
-        pill.onclick = function () {
-          if (navigator.onLine === false) {
-            if (typeof window.__skdToast === "function") window.__skdToast("Mode Offline aktif. Semua data tersimpan siap dipakai!", 2800);
-            return;
-          }
-          if (lastDone && typeof window.__skdToast === "function") {
-            window.__skdToast("Seluruh materi, latihan, drilling & 22 paket Tryout sudah siap offline 100%!", 3000);
-          } else if (typeof window.__skdToast === "function") {
-            window.__skdToast("Menyimpan seluruh materi & 22 paket Tryout ke memori offline...", 2600);
-          }
-          triggerWarmOffline(true);
-        };
-
-        var startAutoWarm = function () {
-          var c = navigator.connection;
-          if (c && c.saveData) {
-            setPill("Simpan untuk Offline", false);
-            return;
-          }
-          triggerWarmOffline(false);
-        };
-        if (navigator.onLine === false) {
-          setPill("Mode Offline Aktif", true);
-        } else {
-          setTimeout(function () {
-            if (typeof requestIdleCallback === "function") requestIdleCallback(startAutoWarm, { timeout: 4000 });
-            else startAutoWarm();
-          }, 5500);
-        }
-      } else {
-        setPill("Mode Online", false);
-      }
+      setTimeout(function () {
+        if (typeof requestIdleCallback === "function") requestIdleCallback(startAutoWarm, { timeout: 4000 });
+        else startAutoWarm();
+      }, 5500);
     }
   }
 
