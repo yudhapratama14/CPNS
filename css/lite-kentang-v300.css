@@ -7742,3 +7742,64 @@ html[data-theme="dark"] .skd-sv-kopi-btn {
   color: #FEF3C7;
   border-color: rgba(251, 191, 36, 0.42);
 }
+
+/* ---- v497: Pilihan Pengguna Lama vs Baru Pertama Kali Buka di Survei ---- */
+.skd-sv-who {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #F1F5F9;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+html[data-theme="dark"] .skd-sv-who {
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+.skd-sv-who-b {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #475569;
+  font: 700 12.5px/1.25 inherit;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.skd-sv-who-b.is-on {
+  background: #FFFFFF;
+  color: #102C52;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+html[data-theme="dark"] .skd-sv-who-b { color: #94A3B8; }
+html[data-theme="dark"] .skd-sv-who-b.is-on {
+  background: #1D4ED8;
+  color: #FFFFFF;
+  box-shadow: none;
+}
+.skd-sv-newbox {
+  padding: 18px 14px 10px;
+  text-align: center;
+  animation: skdSvKopiIn .26s cubic-bezier(.22,1,.36,1) both;
+}
+.skd-sv-newic {
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.skd-sv-newbox > b {
+  display: block;
+  font-size: 16px;
+  color: var(--ink, #0F294A);
+  margin-bottom: 6px;
+}
+html[data-theme="dark"] .skd-sv-newbox > b { color: #F8FAFC; }
+.skd-sv-newbox > p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mut, #475569);
+}
+html[data-theme="dark"] .skd-sv-newbox > p { color: #CBD5E1; }

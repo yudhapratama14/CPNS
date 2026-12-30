@@ -9,14 +9,16 @@
   window.__skdSurveyOnce426 = true;
 
   var LS_STATE = "skd-survey-v426";
+  var LS_NEW_PROG = "skd-survey-v426-new";
   var DELAY_MS = 90000;
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsJson(k, fb) { try { var v = lsGet(k, ""); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
 
   function shouldShowAuto() {
     var st = lsGet(LS_STATE, "");
-    if (st === "done" || st === "skip") return false;
+    if (st === "done" || st === "skip" || st === "new_wait") return false;
     if (st.indexOf("later:") === 0) {
       var ts = parseInt(st.slice(6), 10) || 0;
       if (Date.now() - ts < 24 * 3600 * 1000) return false;
@@ -100,6 +102,18 @@
           (curPreview ? '<button type="button" class="skd-sv-x" aria-label="Tutup">&times;</button>' : "") +
         "</div>" +
         '<div class="skd-sv-body">' +
+          (lsGet(LS_STATE, "") === "new_ready" ? "" :
+            '<div class="skd-sv-who" role="tablist" aria-label="Status pengguna">' +
+              '<button type="button" class="skd-sv-who-b is-on" data-who="old" aria-selected="true">Sudah pernah pakai</button>' +
+              '<button type="button" class="skd-sv-who-b" data-who="new" aria-selected="false">Baru pertama kali buka</button>' +
+            '</div>') +
+          '<div class="skd-sv-newbox" id="skdSvNewBox" hidden>' +
+            '<div class="skd-sv-newic" aria-hidden="true">👋</div>' +
+            '<b>Selamat datang di Saku CPNS!</b>' +
+            '<p>Biar nggak bingung mau isi survei apa, cobain dulu aja belajarnya. Nanti setelah kamu <b>selesai baca 1 bab materi</b> dan <b>ngerjain 1 latihan soal</b>, survei ini bakal muncul lagi otomatis ya.</p>' +
+            '<button type="button" class="skd-sv-done-btn" id="skdSvNewGo">Oke, Mulai Belajar Dulu →</button>' +
+          '</div>' +
+          '<div id="skdSvFormWrap">' +
           '<div class="skd-sv-q" style="--d:0">' +
             '<label class="skd-sv-lbl">1. Seberapa membantu Saku CPNS buat persiapan SKD 2026? <em>*</em></label>' +
             '<div class="skd-sv-stars" role="radiogroup" aria-label="Penilaian 1 sampai 5">' +
@@ -138,6 +152,7 @@
             '<textarea id="skdSvTxt" class="skd-sv-ta" rows="2" maxlength="320" required placeholder="Tulis singkat aja, misal soal/fitur yang kamu butuhin..."></textarea>' +
           "</div>" +
           '<div id="skdSvErr" class="skd-sv-err" role="alert" hidden></div>' +
+          '</div>' +
         "</div>" +
         '<div class="skd-sv-ft">' +
           '<span style="font-size:12px;color:var(--mut,#64748B)">Sekali isi saja · tidak muncul lagi setelah dikirim</span>' +
@@ -173,6 +188,34 @@
     var xBtn = ov.querySelector(".skd-sv-x");
     if (xBtn) xBtn.onclick = closePreview;
     ov.onclick = function (ev) { if (curPreview && ev.target === ov) closePreview(); };
+
+    var formWrap = ov.querySelector("#skdSvFormWrap");
+    var newBox = ov.querySelector("#skdSvNewBox");
+    var ftEl = ov.querySelector(".skd-sv-ft");
+    ov.querySelectorAll(".skd-sv-who-b").forEach(function (wb) {
+      wb.onclick = function () {
+        var isNew = wb.getAttribute("data-who") === "new";
+        ov.querySelectorAll(".skd-sv-who-b").forEach(function (x) {
+          var on = x === wb;
+          x.classList.toggle("is-on", on);
+          x.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (formWrap) formWrap.hidden = isNew;
+        if (newBox) newBox.hidden = !isNew;
+        if (ftEl) ftEl.style.display = isNew ? "none" : "";
+      };
+    });
+    var newGoBtn = ov.querySelector("#skdSvNewGo");
+    if (newGoBtn) {
+      newGoBtn.onclick = function () {
+        lsSet(LS_STATE, "new_wait");
+        lsSet(LS_NEW_PROG, JSON.stringify({ m: 0, q: 0, at: Date.now() }));
+        closePreview();
+        if (typeof window.__skdToast === "function") {
+          window.__skdToast("Sip! Cobain 1 materi + 1 latihan soal dulu ya, semangat belajar!", 3200);
+        }
+      };
+    }
 
     var stars = ov.querySelectorAll("[data-r]");
     function paintStars(val, isHover) {
@@ -436,7 +479,43 @@
     }
   });
 
+  /* ---- Detektor pengguna baru: munculkan survei setelah selesai 1 materi + 1 latihan soal ---- */
+  var newTriggered = false;
+  function checkNewUserMilestone(kind) {
+    if (newTriggered || lsGet(LS_STATE, "") !== "new_wait") return;
+    var p = lsJson(LS_NEW_PROG, { m: 0, q: 0 });
+    if (!p || typeof p !== "object") p = { m: 0, q: 0 };
+    if (kind === "m" && !p.m) { p.m = 1; lsSet(LS_NEW_PROG, JSON.stringify(p)); }
+    if (kind === "q" && !p.q) { p.q = 1; lsSet(LS_NEW_PROG, JSON.stringify(p)); }
+    if (p.m && p.q) {
+      newTriggered = true;
+      setTimeout(function waitReady() {
+        if (lsGet(LS_STATE, "") !== "new_wait") return;
+        if (isBusyNow()) { setTimeout(waitReady, 15000); return; }
+        lsSet(LS_STATE, "new_ready");
+        openSurveyModal(false);
+      }, 2400);
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    if (lsGet(LS_STATE, "") !== "new_wait") return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#lesson .mp-done, #lesson .mc-done, #lesson .tabs2 button[data-t='latihan'], #lesson button[data-go='latihan'], .skd-end-lat")) {
+      checkNewUserMilestone("m");
+    }
+    if (t.closest("#lesson .qz .opt, #qConfirm, .skd-dr-opt")) {
+      checkNewUserMilestone("q");
+    }
+  }, true);
+
   function scheduleAutoTrigger() {
+    if (lsGet(LS_STATE, "") === "new_wait") {
+      var p = lsJson(LS_NEW_PROG, { m: 0, q: 0 });
+      if (p && p.m && p.q) checkNewUserMilestone("");
+      return;
+    }
     if (!shouldShowAuto()) return;
     setTimeout(function check() {
       if (!shouldShowAuto()) return;
