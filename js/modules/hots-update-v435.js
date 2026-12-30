@@ -799,6 +799,58 @@
         ],
         a: 3,
         e: "Kunci D. Opsi A pleonasme ('para peserta-peserta', 'agar supaya'); Opsi B kurang hemat ('pada hari ini juga'); Opsi C salah subjek ('Kepada...' + pleonasme 'seluruh para'); Opsi E tidak memiliki subjek yang jelas ('Bagi... agar...'). Opsi D memiliki subjek-predikat jelas, baku, dan ringkas. Trik Cepat Bahasa Negara: Coret kalimat yang mulai dengan 'Kepada/Bagi' sebagai subjek atau punya kata dobel ('para + ulang', 'agar supaya')."
+      },
+      {
+        id: "int",
+        q: "Seorang pejabat daerah menerima bingkisan parcel lebaran bernilai Rp3 juta dari rekanan proyek yang sedang berjalan di instansinya. Berdasarkan UU Tipikor dan aturan KPK, tindakan berintegritas yang paling tepat adalah...",
+        o: [
+          "Membagikan isi bingkisan tersebut kepada staf kebersihan kantor agar tidak dinikmati sendiri",
+          "Menolak secara santun atau melaporkan penerimaannya ke KPK paling lambat 30 hari kerja",
+          "Menyimpan bingkisan tersebut di gudang kantor sampai proyek rekanan selesai dikerjakan",
+          "Menerimanya selama tidak ada perjanjian khusus untuk memenangkan tender berikutnya",
+          "Mengganti nilainya dengan uang pribadi yang disumbangkan ke panti asuhan terdekat"
+        ],
+        a: 1,
+        e: "Kunci B. Pemberian rekanan yang berhubungan dengan jabatan termasuk gratifikasi terlarang (Pasal 12B UU Tipikor). Opsi A, C, D, dan E tetap melanggar karena tidak melapor resmi. Aturan emas KPK: tolak sejak awal, atau bila tidak memungkinkan, laporkan ke KPK/UPG maksimal 30 hari kerja. Trik Cepat: Gratifikasi dari rekanan = tolak atau lapor KPK maks 30 hari kerja!"
+      },
+      {
+        id: "uud",
+        q: "Dalam situasi kegentingan yang memaksa, Presiden menerbitkan Peraturan Pemerintah Pengganti Undang-Undang (Perppu). Berdasarkan Pasal 22 UUD NRI 1945, nasib hukum Perppu tersebut pada masa persidangan berikutnya adalah...",
+        o: [
+          "Langsung berlaku permanen tanpa memerlukan persetujuan lembaga legislatif",
+          "Harus mendapat persetujuan DPR; jika ditolak, Perppu tersebut harus dicabut",
+          "Wajib diuji terlebih dahulu oleh Mahkamah Agung sebelum dibahas bersama DPD",
+          "Berlaku otomatis selama satu periode masa jabatan Presiden yang menerbitkannya",
+          "Diajukan kepada MPR untuk disahkan menjadi Ketetapan MPR yang mengikat"
+        ],
+        a: 1,
+        e: "Kunci B. Pasal 22 ayat (2) dan (3) UUD 1945 menyatakan Perppu wajib mendapat persetujuan DPR pada persidangan berikutnya: jika disetujui menjadi UU, jika tidak disetujui harus dicabut. Opsi A, C, D, dan E keliru secara konstitusional. Trik Cepat: Perppu (Pasal 22) = Presiden buat saat genting -> DPR setuju jadi UU / tolak wajib dicabut!"
+      },
+      {
+        id: "nkri",
+        q: "Deklarasi Djuanda pada 13 Desember 1957 merupakan tonggak penting kedaulatan wilayah NKRI karena menegaskan prinsip negara kepulauan (Wawasan Nusantara), yaitu...",
+        o: [
+          "Laut di antara pulau-pulau Indonesia berfungsi sebagai penghubung dan satu kesatuan wilayah yang tak terpisahkan",
+          "Seluruh kapal dagang asing dilarang melintas di perairan Nusantara dalam kondisi apa pun",
+          "Batas laut teritorial Indonesia ditetapkan tetap 3 mil dari garis pantai masing-masing pulau",
+          "Pengelolaan seluruh wilayah perairan Indonesia diserahkan sepenuhnya kepada pemerintah provinsi",
+          "Wilayah udara di atas pulau terluar menjadi kawasan bebas lintas internasional tanpa izin"
+        ],
+        a: 0,
+        e: "Kunci A. Deklarasi Djuanda mengubah laut dari pemisah menjadi pemersatu pulau-pulau Indonesia serta memperluas laut teritorial dari 3 mil (Ordonansi 1939) menjadi 12 mil (diakui UNCLOS 1982). Opsi B salah (ada hak lintas damai), C aturan lama kolonial, D/E melanggar kedaulatan pusat. Trik Cepat: Deklarasi Djuanda 1957 = laut sebagai PEMERSATU + 3 mil jadi 12 mil!"
+      },
+      {
+        id: "bti",
+        q: "Semboyan Bhinneka Tunggal Ika yang terdapat pada lambang negara Garuda Pancasila dikutip dari Kitab Sutasoma karya Mpu Tantular pada masa Majapahit. Makna konstitusional semboyan ini dalam kehidupan bernegara modern adalah...",
+        o: [
+          "Menyeragamkan adat istiadat daerah agar tercipta satu budaya nasional yang identik",
+          "Mengakui dan menghormati keberagaman suku, agama, ras, dan budaya dalam satu kesatuan NKRI",
+          "Memisahkan wilayah permukiman berdasarkan latar belakang daerah demi mencegah konflik",
+          "Menghapus penggunaan bahasa daerah di lingkungan keluarga agar bahasa nasional dominan",
+          "Mengutamakan kepentingan kelompok mayoritas dalam setiap penyusunan kebijakan publik"
+        ],
+        a: 1,
+        e: "Kunci B. Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua: merawat keragaman tanpa menyeragamkan (Opsi A/D salah), tanpa segregasi (Opsi C salah), dan tanpa diskriminasi mayoritas (Opsi E salah). Trik Cepat: Bhinneka = Tunggal (satu tujuan/NKRI), BUKAN seragam!"
       }
     ];
 
@@ -1384,6 +1436,20 @@
         ],
         a: 1,
         e: "Kunci B. Langkah 1: Tulis premis 1 sebagai panah: Hujan deras (P) -> Apel di aula (Q). Langkah 2: Premis 2 menyatakan apel TIDAK di aula (~Q). Langkah 3: Menurut aturan Modus Tollens (belakang salah -> depan pasti salah), maka kesimpulannya adalah ~P: Hari ini tidak hujan deras. Opsi E salah karena 'tidak hujan deras' belum tentu gerimis (bisa saja cerah). Trik Cepat: Rumus Modus Tollens: P -> Q dan ~Q selalu menghasilkan ~P!"
+      },
+      {
+        id: "hitung",
+        q: "Nilai dari (33,33% x 45) + (16,67% x 42) adalah...",
+        o: ["18", "20", "22", "24", "26"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Ubah persen berulang ke pecahan istimewa: 33,33% = 1/3 dan 16,67% = 1/6. Langkah 2: Hitung masing-masing: (1/3) x 45 = 15, dan (1/6) x 42 = 7. Langkah 3: Jumlahkan 15 + 7 = 22. Trik Cepat: Hafalkan 33,33% = 1/3 dan 16,67% = 1/6, langsung bagi 3 dan bagi 6 dalam 5 detik!"
+      },
+      {
+        id: "cerita",
+        q: "Harga sebuah tas setelah mendapat diskon 20% adalah Rp240.000. Berapakah harga awal tas tersebut sebelum diskon?",
+        o: ["Rp280.000", "Rp288.000", "Rp300.000", "Rp310.000", "Rp320.000"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Diskon 20% berarti harga yang dibayar adalah 100% - 20% = 80% (= 4/5) dari harga awal. Langkah 2: Jadi 80% x Harga Awal = Rp240.000. Langkah 3: Harga Awal = Rp240.000 x (100 / 80) = Rp240.000 x (5 / 4) = Rp60.000 x 5 = Rp300.000. Opsi B (Rp288.000) jebakan mengalikan Rp240.000 x 1,2! Trik Cepat: Cari harga SEBELUM diskon = Harga akhir dibagi % bayar (240.000 / 0,8 = 300.000)."
       }
     ];
 
@@ -1905,6 +1971,34 @@
         a: 1,
         s: [2, 5, 3, 1, 4],
         e: "Skor 5 (B): Sosial budaya ASN menuntut kepekaan dan adaptasi terhadap kearifan lokal tanpa mengorbankan tujuan maupun aturan program negara. Opsi A kaku, C lepas kendali aturan, D pasif, E tidak inklusif. Trik Cepat TKP Sosial Budaya: Adaptif adat lokal + tetap jaga target & aturan negara."
+      },
+      {
+        id: "prof",
+        q: "Atasan menugaskan Anda menyusun laporan evaluasi mendadak yang harus selesai sore ini, padahal Anda sedang menyelesaikan berkas pelayanan publik yang juga jatuh tempo hari ini. Sikap paling profesional Anda adalah...",
+        o: [
+          "Langsung meninggalkan berkas pelayanan publik dan hanya mengerjakan tugas mendadak dari atasan",
+          "Mengomunikasikan beban prioritas secara objektif ke atasan dan menyusun jadwal penyelesaian keduanya tepat waktu",
+          "Menolak tugas mendadak tersebut secara langsung karena tidak tercantum dalam rencana kerja pagi tadi",
+          "Mengerjakan kedua tugas seadanya tanpa pemeriksaan ulang agar sama-sama selesai sebelum jam pulang",
+          "Meminta rekan lain mengerjakan seluruh berkas pelayanan Anda tanpa melapor kepada pimpinan"
+        ],
+        a: 1,
+        s: [3, 5, 1, 2, 4],
+        e: "Skor 5 (B): Profesionalisme berarti transparan soal kapasitas/prioritas, menjaga mutu layanan publik, dan mencari solusi jadwal terukur bersama pimpinan. Opsi A mengorbankan warga, C tidak adaptif, D menurunkan kualitas, E melempar tanggung jawab. Trik Cepat TKP Profesionalisme: Komunikasikan prioritas + atur strategi agar keduanya tuntas berkualitas."
+      },
+      {
+        id: "tik",
+        q: "Anda menerima surel resmi yang mengaku dari bagian kepegawaian meminta Anda mengklik tautan dan mengisi NIP serta kata sandi akun ASN untuk pembaruan data cepat. Sikap paling tepat Anda adalah...",
+        o: [
+          "Segera mengisi NIP dan kata sandi agar data kepegawaian Anda tidak terhapus oleh sistem",
+          "Tidak mengklik tautan, memverifikasi keaslian informasi langsung ke bagian kepegawaian, dan melaporkan indikasi phishing",
+          "Meneruskan surel tersebut ke grup kantor agar rekan kerja lain ikut mengecek kebenarannya dengan mengklik",
+          "Menghapus surel tersebut diam-diam tanpa memberi tahu tim TI meskipun rekan lain berisiko tertipu",
+          "Membalas surel tersebut dengan menanyakan identitas pengirim sambil melampirkan tangkapan layar akun Anda"
+        ],
+        a: 1,
+        s: [1, 5, 2, 4, 3],
+        e: "Skor 5 (B): Keamanan informasi ASN melarang keras membagikan kata sandi lewat tautan mencurigakan. Langkah terbaik adalah jangan klik, verifikasi ke kanal resmi, dan lapor tim TI agar rekan lain terlindungi. Opsi D lumayan aman (Skor 4) tapi belum melindungi rekan lain. Trik Cepat TKP TIK: Curiga phishing = JANGAN KLIK + verifikasi resmi + lapor tim TI."
       }
     ];
 

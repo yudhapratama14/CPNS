@@ -34,8 +34,9 @@
       var blocks = parts.slice(1);
       if (blocks.length < 2) return;
 
-      // 1a. True Dedup & Merge judul <h4> yang sama dalam 1 bab (hapus pengulangan materi)
+      // 1a. True Dedup & Merge judul <h4> yang sama / hampir sama + pangkas <li> duplikat dalam 1 bab (#SV-OQ6S)
       var seenIdx = {};
+      var seenLi = {};
       var merged = [];
       blocks.forEach(function (b) {
         var i = b.indexOf("</h4>");
@@ -43,21 +44,41 @@
         var titleHtml = b.slice(0, i).trim();
         var bodyHtml = b.slice(i + 5).trim();
         var norm = titleHtml.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+        // Pangkas blok pengulangan narasi "Pahami dulu: penjelasan runtut dan analogi" jika bab sudah padat
+        if (norm === "pahami dulu: penjelasan runtut dan analogi" && blocks.length >= 6) {
+          return;
+        }
+        // Gabungkan variasi judul yang membahas hal sama agar tidak menclo-menclo
         if (/strategi\s+(cepat:\s*)?5\s+langkah.*twk/.test(norm)) {
           norm = "__strat5_twk__";
+        } else if (/^(pengingat kata kunci|kata kunci|pegangan di soal)$/.test(norm)) {
+          norm = "__katakunci__";
+        } else if (/^(jebakan tambahan|jebakan yang sering muncul|jebakan soal)$/.test(norm)) {
+          norm = "__jebakan__";
         }
+        // Pangkas <li> yang persis/hampir sama lintas blok dalam 1 bab
+        bodyHtml = bodyHtml.replace(/<li\b[^>]*>[\s\S]*?<\/li>/gi, function (liMatch) {
+          var lt = liMatch.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+          if (lt.length < 24) return liMatch;
+          var key = lt.slice(0, 52);
+          if (seenLi[key]) return "";
+          seenLi[key] = 1;
+          return liMatch;
+        }).replace(/<ul\b[^>]*>\s*<\/ul>/gi, "");
+
+        var cleanBodyTxt = bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
+        if (!cleanBodyTxt || cleanBodyTxt.length < 20) return;
+
         if (norm && Object.prototype.hasOwnProperty.call(seenIdx, norm)) {
           var prevIdx = seenIdx[norm];
           var prevBlock = merged[prevIdx];
           var prevTxt = prevBlock.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
-          var bodyTxt = bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
-          if (!bodyTxt || bodyTxt.length < 25) return;
-          var probe = bodyTxt.slice(0, Math.min(80, bodyTxt.length));
+          var probe = cleanBodyTxt.slice(0, Math.min(72, cleanBodyTxt.length));
           if (prevTxt.indexOf(probe) !== -1) return;
           merged[prevIdx] = prevBlock + '<hr class="skd-m-sep">' + bodyHtml;
         } else {
           if (norm) seenIdx[norm] = merged.length;
-          merged.push(b);
+          merged.push(titleHtml + "</h4>" + bodyHtml);
         }
       });
       blocks = merged;
