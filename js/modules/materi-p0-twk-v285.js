@@ -46,7 +46,28 @@
     '<tr><td><b>5. Penggelapan dalam Jabatan</b></td><td>Menggelapkan uang/surat berharga/dokumen yang disimpan karena jabatannya</td><td>Bendahara memakai dana kas dinas untuk keperluan pribadi atau memalsukan buku kas</td></tr>' +
     '<tr><td><b>6. Perbuatan Curang</b></td><td>Kecurangan pemborong/pengawas proyek yang membahayakan keamanan/kualitas</td><td>Mengurangi mutu beton jembatan atau menyerahkan barang di bawah spesifikasi</td></tr>' +
     '<tr><td><b>7. Benturan Kepentingan (Pasal 12i)</b></td><td>Pejabat <b>turut serta</b> dalam pengadaan/pemborongan yang ditugaskan kepadanya untuk diurus/diawasi</td><td>PPK mengarahkan spesifikasi teknis ke perusahaan milik adiknya meski harga sesuai pagu</td></tr>' +
-    '</tbody></table></div>'
+    '</tbody></table></div>' +
+
+    '<h4>Peta Pembeda 9 Nilai Integritas KPK di Soal HOTS (Model "[Nilai], karena ...")</h4>' +
+    '<p>Pada soal TWK Integritas terbaru, semua 5 opsi memakai format <i>"[Nilai], karena ..."</i> dan sama-sama terlihat benar sesuai cerita. Kuncinya ada pada <b>fase tindakan yang ditanyakan kalimat terakhir</b>:</p>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Kelompok &amp; Nilai</th><th>Pembeda Tajam di Soal BKN</th><th>Contoh Frasa Pemicu di Kasus</th></tr></thead><tbody>' +
+    '<tr><td><b>Inti · Jujur</b></td><td>Berterus terang menyampaikan fakta/kesalahan apa adanya, tidak memanipulasi data</td><td>Mengakui kelalaian kepada warga; melapor kelebihan pengembalian dana yang tak diketahui orang lain</td></tr>' +
+    '<tr><td><b>Inti · Tanggung Jawab</b></td><td><b>Menuntaskan amanah/mandat</b> dan memperbaiki kekeliruan sampai selesai (sering muncul <i>setelah</i> jujur!)</td><td>Setelah mengakui salah, langsung menindaklanjuti usulan/mandat yang terlewat hingga tuntas</td></tr>' +
+    '<tr><td><b>Inti · Disiplin</b></td><td>Taat waktu, aturan, dan urutan SOP secara konsisten meski tanpa diawasi</td><td>Tetap datang tepat waktu dan ikuti semua tahap verifikasi SOP walau loket sepi</td></tr>' +
+    '<tr><td><b>Sikap · Berani</b></td><td>Menegakkan kebenaran <b>meski menghadapi tekanan, risiko, ancaman, atau relasi kuasa</b></td><td>Menolak perintah atasan yang melanggar aturan; melapor kecurangan meski ditekan pejabat senior</td></tr>' +
+    '<tr><td><b>Sikap · Peduli</b></td><td>Peka dan tergerak membantu kesulitan orang lain di luar kewajiban minimalnya</td><td>Membantu lansia kebingungan di lobi setelah tugas utamanya selesai</td></tr>' +
+    '<tr><td><b>Sikap · Adil</b></td><td>Objektif, tidak pilih kasih, memberi hak/perlakuan setara sesuai aturan tanpa pandang kedekatan</td><td>Memperlakukan berkas kerabat/pejabat persis sama dengan pelamar umum</td></tr>' +
+    '<tr><td><b>Etos · Mandiri</b></td><td>Berusaha mengerjakan dan mempelajari tugas sendiri tanpa bergantung pada orang lain</td><td>Mempelajari regulasi dan menyusun draf awal sendiri sebelum minta arahan</td></tr>' +
+    '<tr><td><b>Etos · Kerja Keras</b></td><td>Gigih, tekun, dan pantang menyerah menyelesaikan pekerjaan berat hingga akurat</td><td>Teliti memeriksa ribuan data berantakan sampai bersih tanpa mengeluh</td></tr>' +
+    '<tr><td><b>Etos · Sederhana</b></td><td>Hidup bersahaja, tidak pamer/berlebihan, dan hemat memakai fasilitas negara</td><td>Menolak renovasi ruang mewah dan tetap memakai kendaraan dinas lama yang layak</td></tr>' +
+    '</tbody></table></div>' +
+
+    '<h4>Trik 5 Detik Jawab Soal Integritas Model "[Nilai], karena ..."</h4>' +
+    '<ul>' +
+      '<li><b>Kunci 1 - Garis bawahi FASE WAKTU di kalimat tanya:</b> Kalau soal menanyakan <i>"saat mengakui kelalaiannya"</i> = <b>Jujur</b>. Kalau soal menanyakan <i>"setelah mengakui kelalaiannya"</i> lalu ia menindaklanjuti mandat yang tertinggal = <b>Tanggung Jawab</b>!</li>' +
+      '<li><b>Kunci 2 - Cek ada tekanan/risiko atau tidak:</b> Kalau pelaku menyampaikan kebenaran di bawah ancaman sanksi, tekanan atasan, atau risiko dikucilkan = <b>Berani</b> (bukan sekadar Jujur).</li>' +
+      '<li><b>Kunci 3 - Bedakan Peduli vs Adil:</b> <i>Peduli</i> = empati membantu kesulitan orang lain; <i>Adil</i> = tidak pilih kasih meski ada hubungan keluarga/jabatan.</li>' +
+    '</ul>'
   );
 
   /* ---- #3, #4, #5: Hierarki Peraturan, 8 Lembaga Negara, Angka Wajib UUD 1945 (uud) ---- */

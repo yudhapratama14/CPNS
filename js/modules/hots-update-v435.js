@@ -1120,6 +1120,136 @@
         ],
         a: 1,
         e: "Kunci B. Sila Pertama menjamin kebebasan dan ketenangan menjalankan ibadah sesuai keyakinan tanpa tekanan jadwal kerja atau suara mayoritas. Opsi A (voting soal waktu ibadah), C (minta diwakilkan), D (biarkan tertinggal sesi), dan E (memotong waktu ibadah) semuanya tetap mengorbankan hak ibadah pegawai. Opsi B memberi ruang utuh bagi ibadah lalu menjalankan rapat dengan tenang. Trik Cepat: Hak ibadah tidak boleh divoting atau dipotong, jadwalkan agenda di luar jam ibadah!"
+      },
+      {
+        id: "int",
+        q: "Arif mendapat mandat warga untuk menyampaikan dua usulan dalam musyawarah desa. Seusai rapat, ia menyadari satu usulan terlewat. Ia mengakui kelalaiannya kepada warga, lalu meminta agar usulan itu dibahas pada pertemuan berikutnya. Nilai integritas yang paling menonjol dalam tindakan Arif setelah mengakui kelalaiannya adalah...",
+        o: [
+          "Tanggung jawab, karena ia menindaklanjuti bagian dari mandat warga yang belum terlaksana",
+          "Jujur, karena ia menyampaikan secara terbuka kepada warga bahwa satu usulan terlewat",
+          "Peduli, karena ia memperhatikan kepentingan warga desa yang usulannya belum sempat dibahas",
+          "Berani, karena ia bersedia mengungkap kekurangannya di hadapan warga sebagai wakil mereka",
+          "Adil, karena ia mengupayakan agar kedua usulan warga memperoleh kesempatan setara dibahas"
+        ],
+        a: 0,
+        e: "Kunci A. Perhatikan kata kunci fase waktunya: 'setelah mengakui kelalaiannya'! Opsi B (Jujur) dan D (Berani) muncul SAAT Arif berterus terang mengaku salah. Sedangkan tindakan SETELAH pengakuan (meminta usulan yang terlewat dibahas di pertemuan berikutnya) menunjukkan Tanggung Jawab menuntaskan mandat warga yang belum selesai. Opsi C dan E masuk akal secara umum, tetapi petunjuk terkuatnya adalah penyelesaian mandat yang dipercayakan kepadanya. Trik Cepat: Akui salah = Jujur; tindak lanjut mandat setelah mengaku = Tanggung Jawab!"
+      },
+      {
+        id: "int",
+        q: "Dina, seorang staf pengadaan junior, menemukan indikasi penggelembungan harga pada dokumen pembelian alat laboratorium yang disusun oleh pejabat senior di dinasnya. Pejabat tersebut sempat mengingatkan Dina secara halus agar tidak mempersoalkan berkas itu demi kelancaran penilaian kinerjanya. Meski berisiko mendapat tekanan karier, Dina tetap melaporkan temuan disertai bukti dokumen ke Inspektorat. Nilai integritas paling menonjol dari sikap Dina menghadapi tekanan tersebut adalah...",
+        o: [
+          "Jujur, karena Dina menyampaikan data harga pasar sesuai dokumen faktual kepada pemeriksa",
+          "Disiplin, karena Dina menjalankan seluruh prosedur pengecekan dokumen pengadaan tepat waktu",
+          "Berani, karena Dina tetap menegakkan kebenaran meski menghadapi tekanan dari pejabat senior",
+          "Tanggung jawab, karena Dina menuntaskan pemeriksaan dokumen yang menjadi tugas bidangnya",
+          "Mandiri, karena Dina mengumpulkan bukti pembanding harga pasar tanpa bantuan rekan lain"
+        ],
+        a: 2,
+        e: "Kunci C. Semua 5 nilai tampak hadir dalam cerita, tetapi pertanyaan menyoroti sikap Dina 'menghadapi tekanan tersebut'. Tetap membela aturan dan melapor resmi walau ada intimidasi halus serta risiko penilaian kinerja adalah ciri paling tajam dari nilai Berani! Opsi A/B/D/E tidak menangkap unsur menghadapi risiko dan relasi kuasa. Trik Cepat: Ada tekanan atasan/risiko karier tapi tetap tegakkan aturan = Berani!"
+      },
+      {
+        id: "int",
+        q: "Usai membayar sewa ruang pertemuan dinas di sebuah hotel, Pak Hendra selaku bendahara kegiatan menerima kembalian tunai berlebih sebesar Rp850.000 akibat kesalahan hitung kasir, padahal kuitansi sudah dicetak sesuai angka awal dan tidak ada seorang pun yang menyadarinya. Pak Hendra segera kembali ke meja kasir untuk mengembalikan kelebihan uang tersebut dan meminta pencatatan yang akurat. Nilai integritas paling menonjol dalam tindakan Pak Hendra adalah...",
+        o: [
+          "Sederhana, karena Pak Hendra tidak tergiur memanfaatkan kelebihan uang untuk kebutuhan pribadi",
+          "Jujur, karena Pak Hendra mengembalikan uang bukan haknya meski tidak ada yang mengetahui",
+          "Disiplin, karena Pak Hendra memeriksa ulang kelengkapan kuitansi pembayaran sewa ruang rapat",
+          "Adil, karena Pak Hendra menjaga agar pihak hotel tidak mengalami kerugian akibat salah hitung",
+          "Peduli, karena Pak Hendra khawatir kasir hotel akan ditegur atasannya saat penutupan kas"
+        ],
+        a: 1,
+        e: "Kunci B. Inti cerita adalah kesesuaian antara hati, ucapan, dan perbuatan saat tidak ada pengawasan: menerima kelebihan uang yang tidak diketahui siapa pun lalu mengembalikannya apa adanya adalah wujud murni nilai Jujur. Opsi A, C, D, dan E hanya dampak ikutannya. Trik Cepat: Tidak ada yang tahu tapi tetap kembalikan yang bukan hak = Jujur!"
+      },
+      {
+        id: "int",
+        q: "Bu Ratna ditunjuk menjadi ketua tim verifikasi berkas bantuan modal UMKM tingkat kecamatan. Saat memeriksa tumpukan formulir, ia mendapati berkas usaha milik adik iparnya kurang satu syarat keterangan usaha dari kelurahan. Meski adik iparnya berharap dibantu lolos lebih dulu, Bu Ratna tetap mencatat status berkas itu 'perlu dilengkapi' persis seperti perlakuan terhadap seluruh pendaftar lain. Nilai integritas paling menonjol dari keputusan Bu Ratna adalah...",
+        o: [
+          "Adil, karena Bu Ratna menerapkan standar verifikasi setara tanpa pilih kasih pada kerabat",
+          "Mandiri, karena Bu Ratna memeriksa berkas pendaftar tanpa menunggu pertimbangan rekan tim",
+          "Sederhana, karena Bu Ratna bekerja sesuai ketentuan tanpa meminta imbalan dari pendaftar",
+          "Kerja keras, karena Bu Ratna memeriksa tumpukan berkas UMKM hingga tuntas sebelum tenggat",
+          "Peduli, karena Bu Ratna memberi kesempatan adik iparnya melengkapi dokumen yang kurang"
+        ],
+        a: 0,
+        e: "Kunci A. Petunjuk terkuat kasus ini adalah menolak pilih kasih terhadap kerabat dan memperlakukan semua pendaftar dengan standar yang persis sama, itulah esensi nilai Adil! Opsi B, C, D, dan E tidak menyentuh inti objektif tanpa favoritisme. Trik Cepat: Ada hubungan keluarga/kedekatan tapi tetap diperlakukan sama rata sesuai aturan = Adil!"
+      },
+      {
+        id: "int",
+        q: "Setelah dilantik menjadi kepala badan di daerah, Pak Bagas ditawari anggaran renovasi ruang kerja bergaya mewah serta pengadaan mobil dinas baru kelas atas yang sebenarnya sudah masuk pos pagu. Namun, ia menolak pengadaan tersebut, tetap memakai ruang kerja serta kendaraan dinas lama yang masih sangat layak pakai, dan mengusulkan pengalihan anggaran untuk perbaikan ruang tunggu warga. Nilai integritas paling menonjol dari sikap Pak Bagas adalah...",
+        o: [
+          "Tanggung jawab, karena Pak Bagas memastikan ruang tunggu pelayanan warga segera diperbaiki",
+          "Sederhana, karena Pak Bagas memilih hidup bersahaja dan tidak berlebihan memakai fasilitas",
+          "Disiplin, karena Pak Bagas mengikuti aturan batas pagu pengadaan barang di lingkungan dinas",
+          "Mandiri, karena Pak Bagas mengambil keputusan pengelolaan ruang kerjanya tanpa tekanan pihak lain",
+          "Berani, karena Pak Bagas menyampaikan usulan pengalihan anggaran di hadapan tim perencana"
+        ],
+        a: 1,
+        e: "Kunci B. Menolak gaya hidup/fasilitas mewah meski secara pagu diperbolehkan dan memilih tetap memakai sarana layak apa adanya adalah wujud khas nilai Sederhana (seperti keteladanan Bung Hatta dan Hoegeng). Opsi A hanya dampak alokasi dananya, C/D/E meleset dari inti sikap bersahaja. Trik Cepat: Tolak fasilitas mewah / hidup bersahaja meski mampu = Sederhana!"
+      },
+      {
+        id: "int",
+        q: "Pada hari Jumat siang yang hujan deras, kantor layanan perizinan tampak sangat sepi dan kepala seksi sedang dinas luar kota. Meski tidak ada pengawasan langsung, Bima tetap membuka loket tepat pukul 13.00 sesuai jadwal, mengenakan seragam lengkap, dan menjalankan seluruh tahap verifikasi dokumen sesuai urutan SOP bagi dua pemohon yang datang. Nilai integritas paling menonjol dari perilaku Bima adalah...",
+        o: [
+          "Kerja keras, karena Bima tetap berangkat melayani pemohon meski kondisi cuaca hujan deras",
+          "Disiplin, karena Bima konsisten menaati jadwal layanan dan seluruh prosedur SOP tanpa diawasi",
+          "Mandiri, karena Bima melayani dua pemohon perizinan secara langsung tanpa didampingi pimpinan",
+          "Peduli, karena Bima memahami kesulitan warga yang datang mengurus berkas di tengah hujan",
+          "Sederhana, karena Bima mengenakan seragam dinas standar yang telah ditentukan instansi"
+        ],
+        a: 1,
+        e: "Kunci B. Kata kunci utamanya adalah konsisten patuh jam operasional (tepat pukul 13.00), aturan berpakaian, dan urutan SOP meskipun tidak ada atasan yang mengawasi, ini definisi tepat nilai Disiplin. Opsi A/C/D/E hanya menyoroti detail pinggiran. Trik Cepat: Taat jam, aturan, dan SOP secara konsisten = Disiplin!"
+      },
+      {
+        id: "int",
+        q: "Sebagai CPNS yang baru ditempatkan di bagian perencanaan, Nadia mendapat tugas menyusun analisis awal capaian indikator kinerja. Alih-alih langsung meminta staf senior membuatkan kerangkanya, Nadia mempelajari sendiri dokumen renstra, membaca contoh laporan tahun lalu, dan merampungkan draf awal sebelum berkonsultasi untuk penyempurnaan. Nilai integritas paling menonjol dari cara kerja Nadia adalah...",
+        o: [
+          "Berani, karena Nadia siap menanggung risiko kesalahan pada draf awal yang disusunnya",
+          "Adil, karena Nadia tidak membebani staf senior dengan pekerjaan yang menjadi tugas pribadinya",
+          "Mandiri, karena Nadia berinisiatif mempelajari bahan dan menyusun draf awal tanpa bergantung",
+          "Disiplin, karena Nadia membaca dokumen renstra serta arsip laporan sesuai urutan tahunnya",
+          "Sederhana, karena Nadia memanfaatkan dokumen arsip kantor yang sudah tersedia tanpa biaya"
+        ],
+        a: 2,
+        e: "Kunci C. Tidak bergantung pada orang lain dan berupaya menyelesaikan tugas dengan usaha sendiri lebih dulu sebelum berdiskusi adalah inti dari nilai Mandiri. Opsi A, B, D, dan E tidak menangkap inti kemandirian belajar dan bekerja. Trik Cepat: Tidak bergantung/tidak menyuruh orang lain untuk tugas sendiri = Mandiri!"
+      },
+      {
+        id: "int",
+        q: "Setelah menyelesaikan seluruh target verifikasi berkasnya di bagian belakang, Sinta melintas di lobi pelayanan dan melihat seorang kakek berdiri kebingungan membaca papan alur digital di dinding. Meski meja layanan depan bukan bagian tugas Sinta, ia berhenti sejenak, menyapa dengan ramah, dan mengantarkan kakek tersebut hingga mendapat nomor antrean di loket prioritas. Nilai integritas paling menonjol dari tindakan Sinta adalah...",
+        o: [
+          "Tanggung jawab, karena Sinta sudah menyelesaikan seluruh berkas verifikasi sebelum istirahat",
+          "Adil, karena Sinta mengarahkan warga lansia tersebut agar mendapat hak antrean prioritas",
+          "Peduli, karena Sinta peka membantu kesulitan warga di luar kewajiban tugas hariannya",
+          "Kerja keras, karena Sinta tetap aktif bergerak membantu warga meski pekerjaan utamanya usai",
+          "Disiplin, karena Sinta mengikuti prosedur penggunaan loket prioritas bagi pengunjung lansia"
+        ],
+        a: 2,
+        e: "Kunci C. Perhatikan konteksnya: Sinta sudah beres tugasnya, bukan petugas lobi, tetapi ia peka dan tergerak membantu warga sepuh yang kebingungan. Kepekaan terhadap kesulitan orang lain di luar kewajiban minimalnya adalah wujud nyata nilai Peduli! Trik Cepat: Peka & mau turun tangan bantu kesulitan orang lain di luar tugas wajib = Peduli!"
+      },
+      {
+        id: "int",
+        q: "Menjelang pencairan bantuan pendidikan daerah, ribuan data siswa kiriman dari puluhan sekolah ditemukan memiliki format penulisan berantakan dan banyak angka ganda. Di tengah waktu yang terbatas, Fajar tidak menyerah atau memilih jalan pintas; ia tekun menyusun rumus pengecekan, mencocokkan satu per satu data janggal bersama operator sekolah, hingga seluruh daftar valid tanpa kekeliruan. Nilai integritas paling menonjol dari sikap Fajar adalah...",
+        o: [
+          "Kerja keras, karena Fajar tekun dan gigih menuntaskan pembersihan data sulit hingga akurat",
+          "Jujur, karena Fajar tidak memanipulasi daftar siswa yang format datanya masih berantakan",
+          "Sederhana, karena Fajar memakai rumus pengolahan data biasa tanpa membeli aplikasi baru",
+          "Berani, karena Fajar menegur puluhan operator sekolah yang mengirim data kurang rapi",
+          "Adil, karena Fajar memeriksa data kiriman dari seluruh sekolah tanpa membedakan wilayahnya"
+        ],
+        a: 0,
+        e: "Kunci A. Kata kunci terkuatnya adalah 'tidak menyerah', 'tidak memilih jalan pintas', dan 'tekun' menghadapi data berat hingga akurat, itu inti etos Kerja Keras! Opsi B, C, D, dan E tidak menyoroti kegigihan menuntaskan pekerjaan berat. Trik Cepat: Tekun, gigih, pantang menyerah di tugas berat = Kerja Keras!"
+      },
+      {
+        id: "int",
+        q: "Rendra keliru menuliskan tanggal pada surat undangan rapat koordinasi yang sudah terlanjur dikirim ke dua belas kepala bidang. Begitu menyadarinya, ia segera melapor kepada atasan tentang kesalahan ketiknya, lalu langsung menelepon seluruh narahubung dua belas bidang serta mengirimkan surat ralat resmi agar tidak ada peserta yang salah jadwal. Nilai integritas yang paling menonjol pada langkah Rendra setelah melapor kepada atasan adalah...",
+        o: [
+          "Jujur, karena Rendra mengakui kekeliruan penulisan tanggal surat secara terbuka ke atasan",
+          "Berani, karena Rendra siap menerima teguran pimpinan akibat kesalahan ketik surat dinas",
+          "Tanggung jawab, karena Rendra segera membereskan dampak kesalahannya lewat ralat ke peserta",
+          "Disiplin, karena Rendra menjaga agar jadwal rapat koordinasi berlangsung tepat sesuai agenda",
+          "Peduli, karena Rendra memahami kesibukan para kepala bidang yang sudah menerima undangan"
+        ],
+        a: 2,
+        e: "Kunci C. Sama seperti pola soal mandat warga, cek fase yang ditanya: 'pada langkah Rendra SETELAH melapor kepada atasan'! Opsi A (Jujur) dan B (Berani) terjadi SAAT melapor. Tindakan SETELAH melapor (menelepon 12 bidang & kirim surat ralat untuk membereskan dampak salahnya) adalah inti nilai Tanggung Jawab! Trik Cepat: Melapor salah = Jujur; membereskan dampak kesalahan sampai beres = Tanggung Jawab!"
       }
     ];
 
