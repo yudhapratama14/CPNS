@@ -8454,6 +8454,41 @@ html[data-theme="dark"] .skd-lt-tkp-sc.is-s3 { background: rgba(217,119,6,.25); 
 html[data-theme="dark"] .skd-lt-tkp-sc.is-s2 { background: rgba(234,88,12,.25); color: #FDBA74; }
 html[data-theme="dark"] .skd-lt-tkp-sc.is-s1 { background: rgba(220,38,38,.25); color: #FCA5A5; }
 
+/* v530: Coret-coret (Scratchpad) tersedia di semua section termasuk di atas modal Drilling (#SV-WJ80) */
+#skdPadBtn {
+  z-index: 10040 !important;
+}
+#skdPadOv {
+  z-index: 10060 !important;
+}
+
+/* v530: Penanda halus kartu materi terakhir saat kembali ke Beranda (#SV-94D5) */
+.tile.is-last-bab,
+.lcard.is-last-bab {
+  box-shadow: 0 0 0 2.5px #2563EB, 0 8px 20px -10px rgba(37, 99, 235, 0.35) !important;
+}
+html[data-theme="dark"] .tile.is-last-bab,
+html[data-theme="dark"] .lcard.is-last-bab {
+  box-shadow: 0 0 0 2.5px #60A5FA, 0 8px 20px -10px rgba(96, 165, 250, 0.35) !important;
+}
+
+/* v530: Ringankan GPU/CPU di HP & hilangkan glitch animasi dekoratif berulang (#SV-33KQ, #SV-YY3Y) */
+@media (max-width: 768px) {
+  .ab .ab-book::after,
+  .bk-line,
+  .bf-sw .sw-a,
+  .bf-sw .sw-b,
+  .bf-sw .sw-spark,
+  .mkm.has-msg .mkm-body::after {
+    animation: none !important;
+  }
+  .skd-pos-bar,
+  .skd-inti60,
+  #lesson .lc.materi details.mc {
+    contain: layout style;
+  }
+}
+
 /* v516: Rapikan ritme, kepadatan & hierarki visual halaman Materi agar tenang & langsung fokus ke isi */
 #lesson .lc.materi #skdStPill {
   background: transparent !important;

@@ -77,8 +77,19 @@
     });
     cvs.addEventListener("pointermove", function (e) {
       if (!curStroke) return;
-      curStroke.pts.push(pt(e));
-      redraw();
+      var nextPt = pt(e);
+      var prevPt = curStroke.pts[curStroke.pts.length - 1];
+      curStroke.pts.push(nextPt);
+      if (prevPt) {
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = curStroke.c;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(prevPt[0], prevPt[1]);
+        ctx.lineTo(nextPt[0], nextPt[1]);
+        ctx.stroke();
+      }
     });
     var endDraw = function () { curStroke = null; };
     cvs.addEventListener("pointerup", endDraw);
@@ -108,22 +119,30 @@
     function updatePadVis() {
       var vb = document.getElementById("view-belajar");
       var vt = document.getElementById("view-tryout");
+      var vs = document.getElementById("view-simpan");
       var lesson = document.getElementById("lesson");
-      var inQuiz = !!(vb && vb.classList.contains("is-active") && lesson && !lesson.hidden && lesson.querySelector('.tabs2 button[data-t="latihan"].is-active'));
-      var inTryout = !!(vt && vt.classList.contains("is-active") && vt.querySelector("#arT"));
-      btn.hidden = !(inQuiz || inTryout);
+      var drillOv = document.getElementById("skdDrillOv");
+      var inLesson = !!(vb && vb.classList.contains("is-active") && lesson && !lesson.hidden);
+      var inTryout = !!(vt && vt.classList.contains("is-active") && (vt.querySelector("#arT") || vt.querySelector(".ar-rev")));
+      var inDrill = !!(drillOv && !drillOv.hidden);
+      var inSimpan = !!(vs && vs.classList.contains("is-active"));
+      btn.hidden = !(inLesson || inTryout || inDrill || inSimpan);
     }
+    window.__skdOpenPad = function () {
+      ov.hidden = false;
+      requestAnimationFrame(resizeCvs);
+    };
     updatePadVis();
-    var debPad = window.__debounce ? window.__debounce(updatePadVis, 200) : updatePadVis;
-    ["view-belajar", "view-tryout"].forEach(function (id) {
+    var debPad = window.__debounce ? window.__debounce(updatePadVis, 160) : updatePadVis;
+    ["view-belajar", "view-tryout", "view-simpan"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) new MutationObserver(debPad).observe(el, { childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
     });
     var lesEl = document.getElementById("lesson");
     if (lesEl) new MutationObserver(debPad).observe(lesEl, { attributes: true, attributeFilter: ["hidden"] });
     document.addEventListener("click", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest(".nav-btn, .tabs2 button, #peta .lcard, #ar")) {
-        setTimeout(updatePadVis, 80);
+      if (ev.target && ev.target.closest && ev.target.closest(".nav-btn, .tabs2 button, #peta .lcard, .tile, #ar, .skd-drill-btn, #skdDrillOv, #lBack, #ecBack")) {
+        setTimeout(updatePadVis, 90);
       }
     }, true);
   }

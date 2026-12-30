@@ -219,12 +219,30 @@
     if (anchor) anchor.insertBefore(bar, anchor.firstChild);
     else ls.insertBefore(bar, ls.firstChild);
   }
+  var lastReturnedBabId = "";
+  function focusLastBabOnHome(babId) {
+    if (!babId) return;
+    var bab = findBab(babId);
+    var tileId = (bab && bab.parent) ? bab.parent : babId;
+    setTimeout(function () {
+      var ls = document.getElementById("lesson");
+      if (ls && !ls.hidden) return;
+      document.querySelectorAll(".tile.is-last-bab, .lcard.is-last-bab").forEach(function (el) { el.classList.remove("is-last-bab"); });
+      var card = document.querySelector('.tile[data-id="' + tileId + '"], .lcard[data-id="' + tileId + '"]');
+      if (card) {
+        card.classList.add("is-last-bab");
+        try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+      }
+    }, 120);
+  }
   function trackCurrentBab() {
     var ls = document.getElementById("lesson");
     if (!ls || ls.hidden) {
       if (window.__skdWasInLesson) {
         window.__skdWasInLesson = false;
+        var prevId = lastReturnedBabId;
         clearActiveSession();
+        if (prevId) focusLastBabOnHome(prevId);
       }
       var oldBar = document.getElementById("skdPosBar");
       if (oldBar) oldBar.remove();
@@ -235,6 +253,7 @@
     var bab = findBab(id);
     if (!bab) return;
     window.__skdWasInLesson = true;
+    lastReturnedBabId = bab.id;
     lsSet("skd-last-bab", JSON.stringify({ id: bab.id, t: bab.t, g: bab.g, ts: Date.now() }));
     saveActiveSession(bab);
     mountPosResumeBar(bab);
@@ -267,9 +286,12 @@
   window.addEventListener("scroll", onLessonScroll, { passive: true });
   document.addEventListener("visibilitychange", function () { if (document.hidden) flushLessonScroll(); });
   window.addEventListener("pagehide", flushLessonScroll);
+  window.addEventListener("beforeunload", flushLessonScroll);
 
   function tryAutoResumeSession() {
-    if (location.hash || /[?&](battle|soal|bab|tur)=/i.test(location.search)) return;
+    var h = String(location.hash || "").trim();
+    var isExplicitHash = h && h !== "#" && !/^#(belajar|materi|home)$/i.test(h);
+    if (isExplicitHash || /[?&](battle|soal|bab|tur)=/i.test(location.search)) return;
     var raw = "";
     try { raw = sessionStorage.getItem("skd-active-session") || ""; } catch (e) {}
     if (!raw) raw = lsGet("skd-active-session", "");

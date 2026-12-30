@@ -916,6 +916,58 @@
         ],
         a: 1,
         e: "Kunci B. Baca dua aksi utamanya: (1) menyepakati kriteria secara terbuka bersama warga di balai desa = Sila ke-4 (musyawarah mufakat); (2) memilih prioritas bagi yang paling membutuhkan, bukan asal bagi rata sampai nggak berguna = Sila ke-5 (keadilan proporsional). Opsi E salah fakta karena dananya TIDAK dibagi sama rata. Trik Cepat: Musyawarah terbuka = Sila 4; prioritas sesuai kebutuhan (bukan bagi rata) = Sila 5."
+      },
+      {
+        id: "nas",
+        q: "Di sebuah kabupaten kepulauan, generasi muda setempat mulai enggan mempelajari bahasa dan kesenian lokal karena menganggap budaya asing di media sosial jauh lebih modern. Di sisi lain, sebagian tokoh adat justru menolak segala bentuk teknologi digital agar budaya daerah tetap murni. Pendekatan nasionalisme budaya yang paling tepat untuk menjembatani kedua sikap tersebut adalah...",
+        o: [
+          "Memanfaatkan platform digital untuk mendokumentasikan serta mengemas kesenian daerah agar dekat dengan anak muda",
+          "Mewajibkan seluruh sekolah di kabupaten menghapus pelajaran bahasa asing supaya bahasa daerah kembali dipakai sehari-hari",
+          "Membiarkan generasi muda memilih tren budaya global sambil mengarsipkan budaya daerah di museum kabupaten",
+          "Melarang pertunjukan musik modern di acara pemerintah daerah agar seluruh panggung diisi kesenian tradisional",
+          "Mengadakan lomba busana adat setahun sekali saat hari jadi kabupaten tanpa mengubah cara pengenalan budaya"
+        ],
+        a: 0,
+        e: "Kunci A. Nasionalisme budaya yang sehat itu adaptif: pakai teknologi digital buat ngenalin budaya lokal ke anak muda, bukan anti-teknologi (Opsi B/D), bukan pasrah membiarkan punah (Opsi C), dan bukan sekadar seremoni tahunan (Opsi E). Trik Cepat: Pelestarian budaya HOTS = padukan kearifan lokal dengan inovasi modern."
+      },
+      {
+        id: "int",
+        q: "Seorang analis kepegawaian menemukan bahwa data absensi seorang pegawai senior di unitnya rutin diubah secara manual agar tunjangan kinerjanya tidak terpotong, padahal pegawai tersebut sering meninggalkan kantor tanpa keterangan dinas. Ketika ditegur pelan, pegawai senior itu beralasan bahwa dirinya sudah mengabdi lebih dari dua puluh tahun. Prinsip integritas ASN yang paling tepat ditegakkan dalam kasus ini adalah...",
+        o: [
+          "Melaporkan temuan manipulasi absensi disertai bukti log sistem melalui jalur pengawasan internal yang berlaku",
+          "Memberikan kelonggaran khusus bagi pegawai yang masa kerjanya di atas dua puluh tahun sebagai bentuk penghormatan",
+          "Mengubah ulang catatan absensi secara diam-diam tanpa melapor agar tidak memicu perselisihan di ruangan",
+          "Menyebarkan rekaman data absensi pegawai tersebut di grup pesan internal supaya seluruh staf ikut mengawasi",
+          "Menunda pelaporan sampai masa pensiun pegawai tersebut tiba demi menjaga suasana kekeluargaan unit kerja"
+        ],
+        a: 0,
+        e: "Kunci A. Manipulasi data kehadiran untuk menerima tunjangan penuh adalah pelanggaran disiplin dan merugikan keuangan negara. Masa kerja lama tidak memberi kekebalan hukum (Opsi B salah). Jalur integritas yang benar adalah melapor berbasis bukti lewat kanal pengawasan internal/atasan (bukan main diam-diam atau bikin gaduh di grup). Trik Cepat: Ada manipulasi tunjangan/absen = lapor resmi disertai bukti."
+      },
+      {
+        id: "uud",
+        q: "Dalam sebuah kasus, DPR mengajukan usul pemberhentian Presiden karena diduga melakukan pelanggaran hukum berat berupa penyuapan. Sebelum MPR dapat menyelenggarakan sidang paripurna untuk memutus usul tersebut, mekanisme konstitusional wajib menurut Pasal 7B UUD NRI 1945 adalah...",
+        o: [
+          "DPR mengajukan permintaan kepada Mahkamah Konstitusi untuk memeriksa, mengadili, dan memutus pendapat DPR tersebut",
+          "DPR menyerahkan berkas pemeriksaan kepada Mahkamah Agung agar diterbitkan putusan kasasi tingkat akhir",
+          "Presiden langsung diberhentikan sementara oleh MPR begitu lebih dari separuh anggota DPR menandatangani petisi",
+          "Komisi Yudisial membentuk majelis etik gabungan untuk menilai apakah pelanggaran hukum Presiden terbukti",
+          "DPD menggelar rapat paripurna guna mengesahkan mosi tidak percaya sebelum disampaikan kepada Presiden"
+        ],
+        a: 0,
+        e: "Kunci A. Alur pemakzulan (Pasal 7B UUD 1945) wajib lewat 3 pintu berurutan: (1) Usul DPR (didukung minimal 2/3 dari yang hadir, kuorum 2/3) -> (2) Diperiksa & diputus hukumnya oleh Mahkamah Konstitusi (maks 90 hari) -> (3) Sidang paripurna MPR. MA, KY, dan DPD tidak punya wewenang memutus pendapat DPR ini. Trik Cepat: Alur Pasal 7B = DPR -> MK (90 hari) -> MPR."
+      },
+      {
+        id: "bhs",
+        q: "Seorang analis kebijakan menyusun paragraf laporan: 'Peningkatan layanan digital mempermudah akses warga terhadap surat kependudukan. Namun demikian, masih ditemukan antrean panjang di beberapa kecamatan pinggiran karena jaringan internet belum merata.' Perbaikan kata sambung antarkalimat agar baku sesuai EYD V adalah...",
+        o: [
+          "Mengganti 'Namun demikian,' menjadi 'Namun,' atau 'Akan tetapi,' karena 'namun demikian' tidak baku",
+          "Menghapus tanda koma setelah 'Namun demikian' agar kalimat kedua menyatu dengan klausa utama",
+          "Mengganti 'Namun demikian,' menjadi 'Sedangkan,' di awal kalimat kedua supaya lebih ringkas",
+          "Mengubah 'mempermudah' menjadi 'memudahkan sekali' agar makna peningkatan layanan lebih kuat",
+          "Mengganti 'Namun demikian,' menjadi 'Tetapi,' di awal kalimat tanpa tanda koma di belakangnya"
+        ],
+        a: 0,
+        e: "Kunci A. Menurut EYD V & KBBI, bentuk baku konjungsi antarkalimat adalah 'Namun,' atau 'Akan tetapi,' (wajib diikuti koma). Bentuk 'Namun demikian' keliru secara kaidah (campuran 'namun' + 'meskipun demikian'), sedangkan 'Sedangkan' dan 'Tetapi' adalah konjungsi intrakalimat (bukan di awal kalimat baru). Trik Cepat EYD V: Awal kalimat = 'Namun,' atau 'Akan tetapi,' (jangan 'Tetapi' atau 'Sedangkan'!)."
       }
     ];
 
@@ -1562,6 +1614,40 @@
         ],
         a: 2,
         e: "Kunci C. Ini tipe penalaran induktif favorit BKN. Opsi A ('mutlak', 'satu-satunya', 'seluruh instansi'), B ('dipastikan tidak pernah'), D ('tidak berpengaruh sama sekali' padahal tidak diukur), dan E ('seluruh Indonesia wajib') semuanya gugur karena klaim ekstrem melebihi data sampel. Opsi C pas: pakai bahasa peluang/kecenderungan ('berkaitan erat', 'di antara sampel'). Trik Cepat Induktif: Langsung coret semua opsi yang pakai kata mutlak (pasti, satu-satunya, seluruh, tidak pernah)!"
+      },
+      {
+        id: "hitung",
+        q: "Nilai dari (125% x 32) - (0,75 x 24) + (42^2 - 38^2) / 80 adalah...",
+        o: ["22", "24", "26", "28", "30"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Ubah 125% = 5/4, maka (5/4) x 32 = 5 x 8 = 40. Langkah 2: Ubah 0,75 = 3/4, maka (3/4) x 24 = 3 x 6 = 18. Langkah 3: Pakai selisih kuadrat (42 + 38)(42 - 38) / 80 = (80 x 4) / 80 = 4. Langkah 4: Gabungkan 40 - 18 + 4 = 26. Trik Cepat: Pecah semua ke pecahan 1/4 dan coret angka 80 langsung!"
+      },
+      {
+        id: "deret",
+        q: "Tentukan dua bilangan berikutnya dari barisan: 5, 8, 13, 20, 29, ..., ...",
+        o: ["38 dan 49", "40 dan 53", "40 dan 51", "39 dan 51", "41 dan 55"],
+        a: 1,
+        e: "Kunci B. Langkah 1: Hitung beda antar suku: 8-5 = +3, 13-8 = +5, 20-13 = +7, 29-20 = +9. Langkah 2: Terlihat bedanya adalah bilangan ganjil berurutan (naik +2 tiap langkah). Langkah 3: Maka beda selanjutnya adalah +11 dan +13 -> 29 + 11 = 40, lalu 40 + 13 = 53. Trik Cepat: Begitu lihat beda +3, +5, +7, +9, langsung teruskan +11 lalu +13!"
+      },
+      {
+        id: "cerita",
+        q: "Sebuah mobil menempuh jarak 180 km dari Kota P ke Kota Q dengan kecepatan rata-rata 60 km/jam. Saat pulang dari Kota Q ke Kota P lewat jalur yang sama, mobil melaju lebih lambat dengan kecepatan 45 km/jam. Berapakah total waktu tempuh perjalanan pergi dan pulang mobil tersebut?",
+        o: ["5 jam", "6 jam", "7 jam", "7,5 jam", "8 jam"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Hitung waktu berangkat = Jarak / Kecepatan = 180 / 60 = 3 jam. Langkah 2: Hitung waktu pulang = 180 / 45 = 4 jam. Langkah 3: Total waktu pergi-pulang = 3 + 4 = 7 jam. Trik Cepat: Jangan rata-ratakan kecepatan lalu dibagi! Langsung hitung waktu pergi + waktu pulang satu per satu."
+      },
+      {
+        id: "silo",
+        q: "Semua arsip keuangan tahun 2025 telah dipindai ke server cloud instansi. Sebagian berkas di lemari ruang rapat adalah arsip keuangan tahun 2025. Simpulan yang paling sah adalah...",
+        o: [
+          "Semua berkas di lemari ruang rapat telah dipindai ke server cloud instansi",
+          "Sebagian berkas di lemari ruang rapat telah dipindai ke server cloud instansi",
+          "Tidak ada berkas di lemari ruang rapat yang belum dipindai ke server cloud",
+          "Semua arsip di server cloud instansi berasal dari lemari ruang rapat",
+          "Sebagian arsip keuangan tahun 2025 belum dipindai ke server cloud instansi"
+        ],
+        a: 1,
+        e: "Kunci B. Langkah 1: Premis 1 (Semua): Arsip 2025 -> Sudah dipindai cloud. Langkah 2: Premis 2 (Sebagian): Sebagian berkas lemari = Arsip 2025. Langkah 3: Gabungkan: Sebagian berkas lemari ruang rapat telah dipindai ke server cloud. Opsi A dan C salah karena melompat jadi 'semua', Opsi D membalik arah himpunan. Trik Cepat: Premis 'Semua' + 'Sebagian' selalu menghasilkan kesimpulan 'Sebagian'!"
       }
     ];
 
