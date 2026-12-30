@@ -191,7 +191,7 @@
   function stripClean(s) {
     return String(s || "")
       .replace(/<br\s*\/?>/gi, " ")
-      .replace(/<[^>]+>/g, "")
+      .replace(/<[^>]+>/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -204,38 +204,60 @@
       .replace(/"/g, "&quot;");
   }
 
+  var FIG_FALLBACK_EX = {
+    figserial: {
+      q: "Sebuah panah di dalam kotak berputar 90° searah jarum jam tiap langkah (atas → kanan → bawah → kiri), sementara sebuah titik hitam di sudut berpindah berlawanan arah jarum jam. Bagaimana posisi gambar ke-5?",
+      ans: "Panah kembali menghadap ke atas, dan titik hitam kembali ke sudut awal.",
+      why: "Pisahkan aturan tiap elemen: putaran 90° berulang setiap 4 langkah (langkah ke-5 sama dengan langkah ke-1), begitu pula perpindahan 4 sudut kotak."
+    },
+    figmatriks: {
+      q: "Pada matriks 3×3: Baris 1 memuat (lingkaran putih, segitiga abu, persegi hitam), Baris 2 memuat (segitiga hitam, persegi putih, lingkaran abu). Jika Baris 3 sudah berisi (persegi abu, lingkaran hitam), apa isi kotak ke-3?",
+      ans: "Segitiga berwarna putih.",
+      why: "Gunakan aturan Sudoku 2 dimensi: tiap baris harus memuat 3 bentuk (lingkaran, segitiga, persegi) dan 3 warna (putih, abu, hitam) masing-masing tepat satu kali."
+    }
+  };
+
   function buildNarrativeExampleHtml(sid) {
     var qzMap = typeof QZ !== "undefined" ? QZ : window.QZ;
     var arr = qzMap && Array.isArray(qzMap[sid]) ? qzMap[sid] : null;
-    if (!arr || !arr.length) return "";
-    var pick = null;
-    for (var i = 0; i < arr.length; i++) {
-      var it = arr[i];
-      if (!it || !it.q || !Array.isArray(it.o) || !it.o.length) continue;
-      if (/<table|<svg/i.test(it.q)) continue;
-      var qTxt = stripClean(it.q);
-      if (qTxt.length >= 70 && qTxt.length <= 260) { pick = it; break; }
-      if (!pick && qTxt.length >= 45) pick = it;
-    }
-    if (!pick) return "";
-    var bestIdx = -1;
-    if (Array.isArray(pick.s) && pick.s.length === pick.o.length) {
-      var maxS = -1;
-      for (var k = 0; k < pick.s.length; k++) {
-        if (pick.s[k] > maxS) { maxS = pick.s[k]; bestIdx = k; }
+    var qClean = "", ansClean = "", whyClean = "";
+    if (arr && arr.length) {
+      var pick = null;
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        if (!it || !it.q || !Array.isArray(it.o) || !it.o.length) continue;
+        if (/<table|<svg/i.test(it.q)) continue;
+        var qTxt = stripClean(it.q);
+        if (qTxt.length >= 70 && qTxt.length <= 260) { pick = it; break; }
+        if (!pick && qTxt.length >= 45) pick = it;
       }
-    } else if (typeof pick.a === "number") {
-      bestIdx = pick.a;
+      if (pick) {
+        var bestIdx = -1;
+        if (Array.isArray(pick.s) && pick.s.length === pick.o.length) {
+          var maxS = -1;
+          for (var k = 0; k < pick.s.length; k++) {
+            if (pick.s[k] > maxS) { maxS = pick.s[k]; bestIdx = k; }
+          }
+        } else if (typeof pick.a === "number") {
+          bestIdx = pick.a;
+        }
+        if (bestIdx < 0 || !pick.o[bestIdx]) bestIdx = 0;
+        qClean = stripClean(pick.q);
+        if (qClean.length > 260) qClean = qClean.slice(0, 257).replace(/\s+\S*$/, "") + "...";
+        ansClean = stripClean(pick.o[bestIdx]);
+        whyClean = stripClean(pick.e || "");
+        if (whyClean.length > 210) {
+          var dot = whyClean.indexOf(". ", 90);
+          whyClean = (dot > 0 && dot <= 210) ? whyClean.slice(0, dot + 1) : (whyClean.slice(0, 207).replace(/\s+\S*$/, "") + "...");
+        }
+      }
     }
-    if (bestIdx < 0 || !pick.o[bestIdx]) bestIdx = 0;
-    var qClean = stripClean(pick.q);
-    if (qClean.length > 260) qClean = qClean.slice(0, 257).replace(/\s+\S*$/, "") + "...";
-    var ansClean = stripClean(pick.o[bestIdx]);
-    var whyClean = stripClean(pick.e || "");
-    if (whyClean.length > 210) {
-      var dot = whyClean.indexOf(". ", 90);
-      whyClean = (dot > 0 && dot <= 210) ? whyClean.slice(0, dot + 1) : (whyClean.slice(0, 207).replace(/\s+\S*$/, "") + "...");
+    if (!qClean && FIG_FALLBACK_EX[sid]) {
+      qClean = FIG_FALLBACK_EX[sid].q;
+      ansClean = FIG_FALLBACK_EX[sid].ans;
+      whyClean = FIG_FALLBACK_EX[sid].why;
     }
+    if (!qClean) return "";
     return (
       '<details class="skd-i60-ex">' +
         '<summary><span>Contoh Soal Narasi (Biar Langsung Kebayang)</span><span class="skd-i60-ex-hint">Lihat</span></summary>' +

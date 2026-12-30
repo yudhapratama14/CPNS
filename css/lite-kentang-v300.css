@@ -7484,3 +7484,8 @@ html body .ks-sv .sm:not(.cheer):not(.walk):not(.march),
 html body .ks-sv .cheer {
   animation: none !important;
 }
+/* v491: Jangan tampilkan badge SIMULASI yatim jika .simhold kosong / sudah dipindah ke Lab Interaktif */
+#lesson .simhold:empty,
+#lesson .simhold[hidden] {
+  display: none !important;
+}

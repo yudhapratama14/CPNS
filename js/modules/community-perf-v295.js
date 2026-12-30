@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v490 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v491 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v490 (Terbaru):</b> Tambah <b>Contoh Soal Narasi</b> di kotak <i>Inti 60 Detik</i> seluruh 25 bab (klik untuk langsung lihat kasus nyata &amp; kunci), serta <b>optimasi performa Laptop/PC</b> (matikan animasi idle 60fps &amp; kurangi frekuensi timer latar belakang biar tidak lag).</li>' +
+            '<li><b>v491 (Terbaru):</b> Basmi tuntas 4 bug di halaman Materi hasil audit seluruh 25 bab: hapus badge <code>SIMULASI</code> yatim yang mengambang di bawah kartu materi, bersihkan teks <code>undefined</code> di bab Integritas &amp; Bela Negara, rapikan spasi &amp; lengkapi <b>Contoh Soal Narasi</b> di seluruh 25/25 bab (termasuk Figural Serial &amp; Matriks), serta perbaiki teks SVG Verbal yang terpotong di tepi kanan.</li>' +
+            '<li><b>v490:</b> Tambah <b>Contoh Soal Narasi</b> di kotak <i>Inti 60 Detik</i> seluruh 25 bab (klik untuk langsung lihat kasus nyata &amp; kunci), serta <b>optimasi performa Laptop/PC</b> (matikan animasi idle 60fps &amp; kurangi frekuensi timer latar belakang biar tidak lag).</li>' +
             '<li><b>v486-v489:</b> Tambah amalan baik lintas 6 agama di Doa Belajar (tampilan &amp; animasi premium), perbaikan scroll ke atas saat pindah bab, dan mini-game <b>Stikman Animasi Interaktif</b> di Lab Tipikor.</li>' +
             '<li><b>v482-v485:</b> Beranda makin ringkas + tombol <b>Tampilan Ringkas</b> 1-klik, progres harian gratis, musik fokus Rhodes Piano di tiap bab, &amp; perbaikan auto-resume bab.</li>' +
             '<li><b>v480:</b> Rata-rata Tryout 110 Soal &amp; Mini TO dipisah, badge submateri di tiap soal Tryout CAT, serta tombol cepat A-/A+ hingga 84% kompak untuk HP Android.</li>' +

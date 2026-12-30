@@ -218,7 +218,7 @@
         '<text x="522" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">P → Q, ternyata Q ⇒ P (SALAH!)</text>' +
         '<rect x="24" y="128" width="592" height="78" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>' +
         '<text x="38" y="149" font-size="12" font-weight="800" fill="#92400E">DE MORGAN:  ¬(P ∧ Q) = ¬P ∨ ¬Q   ·   ¬(P ∨ Q) = ¬P ∧ ¬Q   ·   ¬(P → Q) = P ∧ ¬Q</text>' +
-        '<text x="38" y="169" font-size="11.5" font-weight="700" fill="#78350F">Biar paham: P → Q sama dengan ¬P ∨ Q ("tidak P atau Q"). Ingkarannya ¬(¬P ∨ Q) = P ∧ ¬Q ("P terjadi TAPI Q tidak")!</text>' +
+        '<text x="38" y="169" font-size="10.8" font-weight="700" fill="#78350F">Paham cepat: P → Q setara ¬P ∨ Q ("tidak P atau Q"), ingkarannya P ∧ ¬Q ("P terjadi, Q tidak")!</text>' +
         '<text x="38" y="191" font-size="11.5" font-weight="700" fill="#1E293B">KUANTOR: "Semua" + "Sebagian" hanya boleh disimpulkan "Sebagian" (jangan pilih "Semua"!)</text>' +
         '</svg>'
     },

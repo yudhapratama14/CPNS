@@ -47,7 +47,7 @@
       ".skd-lp-hd small{display:block;font-size:12px;opacity:.75;margin-top:2px}" +
       ".skd-lp-back{padding:7px 12px;border-radius:10px;border:1.5px solid rgba(16,44,82,.2);background:transparent;color:inherit;font-size:12.5px;font-weight:700;cursor:pointer}" +
       ".skd-lp-hidden-by-lab{display:none!important}" +
-      "#lesson .lc.materi .skd-ix-wrap,#lesson .subm .skd-ix-wrap,#lesson .lc.materi .card.sim,#lesson .subm .card.sim,#lesson .lc.materi .skd-lab,#lesson .subm .skd-lab{display:none!important}" +
+      "#lesson .lc.materi .skd-ix-wrap,#lesson .subm .skd-ix-wrap,#lesson .lc.materi .card.sim,#lesson .subm .card.sim,#lesson .lc.materi .skd-lab,#lesson .subm .skd-lab,#lesson .simhold:empty,#lesson .simhold[hidden]{display:none!important}" +
       "@media print{#skdLabPane,#lesson .tabs2 button[data-skd-labtab]{display:none!important}.skd-lp-hidden-by-lab{display:block!important}}";
     document.head.appendChild(s);
   }
@@ -144,6 +144,15 @@
         return;
       }
       pane.appendChild(el);
+    });
+
+    // Sembunyikan wrapper .simhold yang kosong (atau isinya sudah dipindah ke Lab Interaktif)
+    // agar badge pseudo-element "SIMULASI" tidak melayang yatim di halaman Materi.
+    les.querySelectorAll(".simhold").forEach(function (sh) {
+      var hasVisible = Array.prototype.some.call(sh.children, function (ch) {
+        return !ch.hidden && ch.style.display !== "none" && !ch.matches(LAB_SEL);
+      });
+      sh.hidden = !hasVisible;
     });
 
     var count = pane.children.length - 1; // kurangi header .skd-lp-hd
