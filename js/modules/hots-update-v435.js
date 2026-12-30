@@ -9,7 +9,7 @@
     var TWK_ITEMS = [
       {
         id: "int",
-        q: "Seorang pejabat pembuat komitmen menerima voucer belanja digital senilai Rp750.000 dari vendor yang baru saja menang tender terbuka. Nilai voucer dianggap kecil oleh rekan kerjanya karena proses lelang sudah bersih. Sikap berintegritas sesuai UU Tipikor & aturan KPK adalah...",
+        q: "Seorang Pejabat Pembuat Komitmen (PPK) di sebuah dinas kabupaten menerima voucer belanja digital senilai Rp750.000 lewat pesan pribadi dari perwakilan vendor yang baru saja menang tender terbuka pengadaan jaringan internet. Beberapa rekan kerjanya menyarankan agar voucer dipakai saja untuk beli camilan rapat karena proses lelangnya sudah transparan dan nilainya dianggap kecil. Sikap paling tepat sesuai aturan integritas ASN dan UU Tipikor adalah...",
         o: [
           "Menolak voucer atau melaporkannya ke UPG/KPK maksimal 30 hari kerja",
           "Menggunakan voucer tersebut untuk membeli perlengkapan rapat seluruh tim",
@@ -18,11 +18,11 @@
           "Menyerahkan voucer kepada staf honorer sebagai bentuk kepedulian sosial"
         ],
         a: 0,
-        e: "Kunci A. Berdasarkan Pasal 12B UU Tipikor, pemberian dalam bentuk apa pun (termasuk voucer digital) yang berhubungan dengan jabatan dan berlawanan dengan kewajiban wajib ditolak, atau jika terlanjur diterima wajib dilaporkan ke KPK/UPG maksimal 30 hari kerja agar tidak menjadi pidana suap/gratifikasi."
+        e: "Kunci A. Biar pun lelangnya bersih dan nilainya kelihatan kecil, voucer dari vendor proyek tetap masuk gratifikasi terlarang (Pasal 12B UU Tipikor). Aturan mainnya jelas: tolak dari awal, atau kalau sudah terlanjur masuk ke akun/HP, lapor ke KPK/UPG maksimal 30 hari kerja. Dipakai buat rapat tim (Opsi B) atau dikasih ke honorer (Opsi E) tetap dihitung menerima!"
       },
       {
         id: "uud",
-        q: "Apabila DPR dan Presiden telah menyetujui bersama suatu Rancangan Undang-Undang, namun hingga hari ke-30 Presiden belum menandatanganinya karena perbedaan catatan teknis di akhir sidang, status hukum RUU tersebut menurut Pasal 20 ayat (5) UUD NRI 1945 adalah...",
+        q: "DPR dan Presiden telah menyetujui bersama sebuah Rancangan Undang-Undang tentang pelayanan publik dalam rapat paripurna. Namun, karena masih ada beberapa catatan teknis di kalangan kementerian, hingga hari ke-30 sejak disetujui bersama, Presiden belum juga membubuhkan tanda tangan pengesahan. Status hukum RUU tersebut menurut Pasal 20 ayat (5) UUD NRI 1945 adalah...",
         o: [
           "Batal demi hukum dan tidak boleh diajukan lagi pada masa sidang itu",
           "Sah menjadi undang-undang dan wajib diundangkan pada hari ke-31",
@@ -31,11 +31,11 @@
           "Dibahas ulang dari tingkat pertama oleh DPD bersama komisi terkait"
         ],
         a: 1,
-        e: "Kunci B. Pasal 20 ayat (5) UUD NRI 1945 menegaskan bahwa jika RUU yang telah disetujui bersama tidak disahkan Presiden dalam waktu 30 hari, RUU tersebut sah menjadi undang-undang dan wajib diundangkan."
+        e: "Kunci B. Ingat angka sakti 30 hari di Pasal 20 ayat (5) UUD 1945: kalau RUU sudah disetujui bersama DPR dan Presiden, tapi sampai 30 hari belum ditandatangani Presiden, RUU itu otomatis sah jadi UU dan wajib diundangkan. Tidak batal dan tidak perlu diulang dari nol."
       },
       {
         id: "nkri",
-        q: "Pemerintah kabupaten melarang seluruh kendaraan logistik berpelat luar daerah melintas di jalan nasional wilayahnya dengan alasan menjaga ketertiban lokal, sehingga distribusi pangan antarprovinsi terhambat. Kebijakan ini keliru karena...",
+        q: "Dengan alasan menjaga kelancaran lalu lintas kota dan melindungi produk lokal, sebuah pemerintah kabupaten mengeluarkan surat edaran yang melarang truk logistik berpelat nomor luar provinsi melintas di ruas jalan nasional wilayahnya. Akibatnya, pasokan bahan pangan ke dua provinsi tetangga terlambat dan harga pasar melonjak. Ditinjau dari prinsip NKRI dan UU 23/2014 tentang Pemerintahan Daerah, kebijakan bupati tersebut keliru karena...",
         o: [
           "Pemerintah daerah hanya berwenang mengatur retribusi pasar tradisional",
           "Distribusi pangan sepenuhnya menjadi tugas aparat keamanan perbatasan",
@@ -44,11 +44,11 @@
           "Kendaraan logistik tidak boleh dikenai aturan lalu lintas di daerah"
         ],
         a: 2,
-        e: "Kunci C. Dalam prinsip NKRI dan UU 23/2014 tentang Pemda, otonomi daerah tidak boleh menghambat lalu lintas barang/jasa antardaerah maupun mengambil alih kewenangan jalan nasional yang menjadi urusan pemerintah pusat."
+        e: "Kunci C. Otonomi daerah dalam NKRI bukan berarti daerah bebas menutup akses antarwilayah. Ruas jalan nasional dan kelancaran arus distribusi barang lintas provinsi merupakan kewenangan Pemerintah Pusat, jadi pemda tidak boleh memblokir sepihak."
       },
       {
         id: "pancasila",
-        q: "Dalam musyawarah penentuan lokasi fasilitas kesehatan desa, dua dusun bersikeras ingin lokasi di wilayah masing-masing. Kepala desa memetakan jarak tempuh seluruh warga secara objektif lalu mengajak kedua pihak menyepakati titik tengah yang paling mudah dijangkau. Praktik ini paling mencerminkan perpaduan sila...",
+        q: "Sebuah desa terpencil mendapat bantuan pembangunan satu unit puskesmas pembantu. Dalam rapat warga, Dusun Utara dan Dusun Selatan sama-sama ngotot ingin bangunan didirikan di wilayahnya agar paling dekat. Kepala desa tidak langsung memutus sepihak, melainkan memetakan jarak tempuh seluruh dusun secara terbuka lalu mengajak warga menyepakati titik tengah yang paling adil diakses semua keluarga. Sikap tersebut paling tepat mencerminkan perpaduan sila...",
         o: [
           "Ketuhanan Yang Maha Esa dan Persatuan Indonesia",
           "Kemanusiaan yang Adil dan Beradab serta Persatuan Indonesia",
@@ -57,11 +57,11 @@
           "Kemanusiaan yang Adil dan Beradab serta Ketuhanan Yang Maha Esa"
         ],
         a: 2,
-        e: "Kunci C. Proses musyawarah mufakat tanpa memaksakan kehendak mencerminkan Sila ke-4, sedangkan penentuan lokasi yang merata dan objektif demi akses seluruh warga mencerminkan Sila ke-5 (Keadilan Sosial)."
+        e: "Kunci C. Lihat dua hal yang terjadi: (1) kepala desa mengajak diskusi terbuka tanpa memaksakan suara = Sila ke-4 (musyawarah); (2) memilih titik tengah supaya semua dusun dapat akses layanan kesehatan secara merata = Sila ke-5 (keadilan sosial)."
       },
       {
         id: "bela",
-        q: "Menjelang pengumuman hasil seleksi CPNS, beredar tautan palsu mirip portal resmi yang meminta NIK dan nomor rekening pelamar. Seorang ASN yang sedang libur langsung memverifikasi ke humas instansi, melaporkan domain phishing ke BSSN/Komdigi, lalu membagikan imbauan resmi. Tindakan tersebut wujud bela negara pada aspek...",
+        q: "Menjelang pengumuman hasil seleksi CPNS, beredar tautan palsu yang tampilannya mirip portal resmi SSCASN dan meminta pelamar mengisi NIK serta nomor rekening untuk 'verifikasi kelulusan'. Seorang ASN yang sedang libur akhir pekan langsung mengecek ke humas instansi, melaporkan situs palsu tersebut ke BSSN/Komdigi agar diblokir, lalu ikut menyebarkan pengumuman resmi di grup warga. Tindakan tersebut wujud bela negara pada aspek...",
         o: [
           "Kesadaran berbangsa melalui keamanan siber dan perlindungan publik",
           "Kesiapan wajib militer cadangan untuk operasi pertahanan darat",
@@ -70,7 +70,7 @@
           "Pelestarian budaya daerah melalui konten informasi di media sosial"
         ],
         a: 0,
-        e: "Kunci A. Di era digital, ancaman nonmiliter mencakup serangan siber dan penipuan data publik. Melaporkan phishing ke otoritas resmi dan mengedukasi masyarakat merupakan implementasi nyata bela negara nonfisik."
+        e: "Kunci A. Bela negara hari ini bukan cuma soal senjata; penipuan digital dan pencurian data warga masuk ancaman nonmiliter. Gerak cepat melapor situs phishing ke BSSN/Komdigi dan meluruskan info ke publik adalah aksi bela negara nyata sesuai peran ASN."
       },
       {
         id: "nas",

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v523 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v524 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v523 (Terbaru):</b> <b>15 Soal Studi Kasus Panjang Ala CAT BKN 2026</b> (5 TWK narasi 4-5 kalimat + 5 TIU HOTS multi-syarat + 5 TKP dilema panjang skor 5 vs 4 tipis), tombol <b>Acak</b> &amp; <b>HOTS terbaru</b> di Latihan Bab biar nggak hafal urutan lama, Drilling HOTS diprioritaskan dari soal terbaru, serta <b>humanisasi bahasa pembahasan</b> biar lebih luwes &amp; nggak kaku seperti AI.</li>' +
+            '<li><b>v524 (Terbaru):</b> <b>Samakan Rumus TKP Latihan Bab dengan Drilling</b> (badge warna <code>Skor 5</code>..<code>Skor 1</code> langsung muncul di tiap opsi A-E + penjelasan fokus <i>Kenapa pilihan lu</i> &amp; <i>Kenapa Skor 5</i> + rincian skor bisa dibuka) + <b>Upgrade 13 Soal TWK Lama di Drilling &amp; Latihan</b> jadi studi kasus panjang realistis ala CAT BKN dengan bahasa tutor natural.</li>' +
+            '<li><b>v523:</b> <b>15 Soal Studi Kasus Panjang Ala CAT BKN 2026</b> (5 TWK narasi 4-5 kalimat + 5 TIU HOTS multi-syarat + 5 TKP dilema panjang skor 5 vs 4 tipis), tombol <b>Acak</b> &amp; <b>HOTS terbaru</b> di Latihan Bab biar nggak hafal urutan lama, Drilling HOTS diprioritaskan dari soal terbaru, serta <b>humanisasi bahasa pembahasan</b> biar lebih luwes &amp; nggak kaku seperti AI.</li>' +
             '<li><b>v513-v522:</b> Perapihan total UI/UX Materi (lebar ideal 880px rata tengah, hapus bar duplikat, sejajarkan bintang markah, garis pemisah Saran &amp; Biodata, batasi ukuran SVG desktop &amp; fix zoom modal <i>Perbesar coretan</i>).</li>' +
             '<li><b>v512:</b> <b>Pangkas Pengulangan Materi Non-Numerik (TWK &amp; TKP)</b>: gabung variasi judul serupa (<i>Kata Kunci</i>, <i>Jebakan</i>), hapus blok narasi analogi berulang, &amp; otomatis buang poin <code>&lt;li&gt;</code> duplikat lintas blok agar bacaan jauh lebih ringkas dan tidak bikin pusing + <b>Tambah 8 Soal HOTS 2026 Baru</b> (4 TWK + 2 TIU + 2 TKP).</li>' +
             '<li><b>v511:</b> <b>Fitur Tanya AI 1-Klik</b> di tiap pembahasan soal (ChatGPT, Gemini, atau Salin Prompt tutor pelan-pelan), <b>Format Langkah 1/2/3 TIU</b> agar penjabaran rumus makin mudah dicerna + <b>8 Soal TIU HOTS Step-by-Step Baru</b>, serta <b>Riwayat &amp; Pembahasan Tryout Lebih Awet</b> (kapasitas naik 2x jadi 12 riwayat + auto-kompres hemat memori HP &amp; langsung terbuka untuk tryout 24 jam terakhir).</li>' +

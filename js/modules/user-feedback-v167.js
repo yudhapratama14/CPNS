@@ -262,28 +262,62 @@
       if (!x || !Array.isArray(x.o) || x.o.length < 2) return html;
       var sd = String(sid || x.id || "").toLowerCase();
 
-      // KASUS A: Soal TKP di Latihan Soal yang hanya menampilkan "A. skor 2" tanpa alasan per opsi
-      if (/Skor tiap pilihan:<\/b><\/div>/.test(html) && !/Poin &amp; alasan tiap opsi/.test(html)) {
+      // KASUS A (v524): Soal TKP di Latihan Soal — pakai rumus Drilling TKP (badge Skor 5..1 di tiap opsi + Kenapa pilihan lu + Kenapa Skor 5)
+      var isTkpBab = /^(pel|jej|sos|tik|prof|anti)$/.test(sd) || (Array.isArray(x.s) && x.s.length === 5);
+      if (isTkpBab && !/class="tk-opt\b/.test(html)) {
         var scores = {};
-        html.replace(/<div class="ln"><b>([A-E])\.<\/b>\s*(?:<span class="ok">)?skor\s*([1-5])(?:<\/span>)?<\/div>/g, function (_, letCh, scStr) {
-          scores[L.indexOf(letCh)] = parseInt(scStr, 10);
-        });
-        if (Object.keys(scores).length >= 4) {
-          var tkpCards = '<div class="ln" style="margin-top:8px"><b>Poin &amp; alasan tiap opsi (5 terbaik → 1 terendah):</b></div>' +
-            x.o.map(function (optText, j) {
-              var sc = scores[j] || (j === x.a ? 5 : 2);
-              var isMe = pick === j;
-              return '<div class="tk-opt p' + sc + (isMe ? " me" : "") + '" style="margin:6px 0">' +
-                '<span class="pt" aria-label="nilai ' + sc + '">' + sc + '</span>' +
-                '<b>' + L[j] + '.</b> ' + escHtml(stripTags(optText)) +
-                (isMe ? ' <span class="nt rd">pilihan lu</span>' : '') +
-                '<div class="nt">↳ ' + escHtml(diagnoseTkpOption(optText, sc, sd)) + '</div>' +
-              '</div>';
-            }).join("");
-          html = html
-            .replace(/<div class="ln"><b>Skor tiap pilihan:<\/b><\/div>(?:<div class="ln"><b>[A-E]\.<\/b>[\s\S]*?<\/div>){4,5}/, tkpCards);
-          return html;
+        if (Array.isArray(x.s) && x.s.length === 5) {
+          x.s.forEach(function (sv, idx) { scores[idx] = sv; });
+        } else {
+          html.replace(/<div class="ln"><b>([A-E])\.<\/b>\s*(?:<span class="ok">)?skor\s*([1-5])(?:<\/span>)?<\/div>/g, function (_, letCh, scStr) {
+            scores[L.indexOf(letCh)] = parseInt(scStr, 10);
+          });
         }
+        if (Object.keys(scores).length < 4 && typeof x.a === "number") {
+          var fb = [4, 3, 2, 1], fi = 0;
+          x.o.forEach(function (_, idx) { scores[idx] = idx === x.a ? 5 : (fb[fi++] || 1); });
+        }
+        var bestIdx = typeof x.a === "number" ? x.a : 0;
+        Object.keys(scores).forEach(function (k) { if (scores[k] === 5) bestIdx = +k; });
+        var hasPick = typeof pick === "number" && pick >= 0 && pick < x.o.length;
+        var pickSc = hasPick ? (scores[pick] || 1) : 5;
+        var verdictLine = hasPick
+          ? (pickSc === 5
+              ? '<div class="skd-lt-tkp-hd is-ok">✓ Tepat! Pilihan lu (' + L[pick] + ') = Skor 5</div>'
+              : '<div class="skd-lt-tkp-hd ' + (pickSc === 4 ? "is-near" : "is-no") + '">' + (pickSc === 4 ? "Hampir pas! " : "") + 'Pilihan lu (' + L[pick] + ') = Skor ' + pickSc + ' · Skor 5 di ' + L[bestIdx] + '</div>')
+          : "";
+        var pickWhyHtml = (hasPick && pickSc < 5)
+          ? '<div class="skd-dr-why"><b>Kenapa pilihan lu (' + L[pick] + ' · Skor ' + pickSc + '):</b> ' + escHtml(diagnoseTkpOption(x.o[pick], pickSc, sd)) + '</div>'
+          : "";
+        var expClean = stripTags(x.e || "").replace(/^Skor\s*5\s*\([A-E]\)\s*[:.-]?\s*/i, "");
+        var score5Html = '<div class="skd-lt-tkp-s5"><b>Kenapa ' + L[bestIdx] + ' = Skor 5:</b> ' + escHtml(expClean || diagnoseTkpOption(x.o[bestIdx], 5, sd)) + '</div>';
+        var tkpCards =
+          '<details class="skd-lt-tkp-all"><summary>Lihat rincian skor 5 sampai 1 tiap opsi</summary>' +
+          x.o.map(function (optText, j) {
+            var sc = scores[j] || (j === bestIdx ? 5 : 2);
+            var isMe = pick === j;
+            return '<div class="tk-opt p' + sc + (isMe ? " me" : "") + '" style="margin:6px 0">' +
+              '<span class="pt" aria-label="nilai ' + sc + '">' + sc + '</span>' +
+              '<b>' + L[j] + '.</b> ' + escHtml(stripTags(optText)) +
+              (isMe ? ' <span class="nt rd">pilihan lu</span>' : '') +
+              '<div class="nt">↳ ' + escHtml(diagnoseTkpOption(optText, sc, sd)) + '</div>' +
+            '</div>';
+          }).join("") +
+          '</details>';
+        setTimeout(function () {
+          var qz = document.querySelector("#lesson .qz");
+          if (!qz) return;
+          qz.querySelectorAll(".opt").forEach(function (btn, j) {
+            if (btn.querySelector(".skd-lt-tkp-sc")) return;
+            var sv = scores[j];
+            if (typeof sv !== "number") return;
+            var tag = document.createElement("span");
+            tag.className = "skd-lt-tkp-sc is-s" + sv;
+            tag.textContent = "Skor " + sv;
+            btn.appendChild(tag);
+          });
+        }, 20);
+        return '<div class="skd-lt-tkp-wrap">' + verdictLine + pickWhyHtml + score5Html + tkpCards + '</div>';
       }
 
       // Jika TKP di Arena Tryout sudah punya .tk-opt lengkap, biarkan apa adanya

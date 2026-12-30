@@ -8400,6 +8400,60 @@ html body #lesson .subm {
   margin-inline: auto !important;
 }
 
+/* v524: Rumus tampilan & badge skor TKP bergaya Drilling di Latihan Bab */
+.skd-lt-tkp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skd-lt-tkp-hd {
+  font-weight: 700;
+  font-size: calc(13.8px * var(--skd-fz, 1));
+  padding: 7px 11px;
+  border-radius: 9px;
+}
+.skd-lt-tkp-hd.is-ok { background: #ECFDF5; color: #065F46; }
+.skd-lt-tkp-hd.is-near { background: #FEF3C7; color: #92400E; }
+.skd-lt-tkp-hd.is-no { background: #FEF2F2; color: #991B1B; }
+html[data-theme="dark"] .skd-lt-tkp-hd.is-ok { background: rgba(16,185,129,.18); color: #6EE7B7; }
+html[data-theme="dark"] .skd-lt-tkp-hd.is-near { background: rgba(245,158,11,.18); color: #FCD34D; }
+html[data-theme="dark"] .skd-lt-tkp-hd.is-no { background: rgba(239,68,68,.18); color: #FCA5A5; }
+.skd-lt-tkp-s5 {
+  font-size: calc(14px * var(--skd-fz, 1));
+  line-height: 1.6;
+}
+.skd-lt-tkp-all {
+  margin-top: 2px;
+  border-top: 1px dashed rgba(15, 41, 74, 0.14);
+  padding-top: 8px;
+}
+.skd-lt-tkp-all > summary {
+  cursor: pointer;
+  font-size: calc(12.8px * var(--skd-fz, 1));
+  font-weight: 600;
+  color: #1D4ED8;
+}
+html[data-theme="dark"] .skd-lt-tkp-all > summary { color: #93C5FD; }
+.skd-lt-tkp-sc {
+  margin-left: auto;
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.skd-lt-tkp-sc.is-s5 { background: #DCFCE7; color: #166534; }
+.skd-lt-tkp-sc.is-s4 { background: #DBEAFE; color: #1E40AF; }
+.skd-lt-tkp-sc.is-s3 { background: #FEF3C7; color: #92400E; }
+.skd-lt-tkp-sc.is-s2 { background: #FFEDD5; color: #9A3412; }
+.skd-lt-tkp-sc.is-s1 { background: #FEE2E2; color: #991B1B; }
+html[data-theme="dark"] .skd-lt-tkp-sc.is-s5 { background: rgba(22,163,74,.25); color: #86EFAC; }
+html[data-theme="dark"] .skd-lt-tkp-sc.is-s4 { background: rgba(37,99,235,.25); color: #93C5FD; }
+html[data-theme="dark"] .skd-lt-tkp-sc.is-s3 { background: rgba(217,119,6,.25); color: #FCD34D; }
+html[data-theme="dark"] .skd-lt-tkp-sc.is-s2 { background: rgba(234,88,12,.25); color: #FDBA74; }
+html[data-theme="dark"] .skd-lt-tkp-sc.is-s1 { background: rgba(220,38,38,.25); color: #FCA5A5; }
+
 /* v516: Rapikan ritme, kepadatan & hierarki visual halaman Materi agar tenang & langsung fokus ke isi */
 #lesson .lc.materi #skdStPill {
   background: transparent !important;
