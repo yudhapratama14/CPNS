@@ -6901,3 +6901,13 @@ html[data-theme="dark"] .adm-srv-qt {
   #lesson .lc.materi details.mc > summary{padding:12px 13px;font-size:14px}
   #lesson .lc.materi details.mc .mb{padding:2px 13px 14px;font-size:13.5px}
 }
+
+/* ---- v442: Kartu Inti 60 Detik warna kuning hangat + border titik-titik ---- */
+#lesson .lc.materi .skd-inti60{background:#FFFBEB!important;border:1.5px dotted rgba(217,119,6,.58)!important;border-radius:14px!important;color:#78350F!important;box-shadow:none!important}
+#lesson .lc.materi .skd-inti60 .skd-inti60-hd b{color:#92400E!important}
+#lesson .lc.materi .skd-inti60 ul li{color:#78350F!important}
+#lesson .lc.materi .skd-inti60 ul li::marker{color:#B45309!important}
+[data-theme="dark"] #lesson .lc.materi .skd-inti60,html.dark #lesson .lc.materi .skd-inti60{background:rgba(245,158,11,.1)!important;border:1.5px dotted rgba(251,191,36,.42)!important;color:#FDE68A!important}
+[data-theme="dark"] #lesson .lc.materi .skd-inti60 .skd-inti60-hd b,html.dark #lesson .lc.materi .skd-inti60 .skd-inti60-hd b{color:#FCD34D!important}
+[data-theme="dark"] #lesson .lc.materi .skd-inti60 ul li,html.dark #lesson .lc.materi .skd-inti60 ul li{color:#FDE68A!important}
+[data-theme="dark"] #lesson .lc.materi .skd-inti60 ul li::marker,html.dark #lesson .lc.materi .skd-inti60 ul li::marker{color:#FBBF24!important}
