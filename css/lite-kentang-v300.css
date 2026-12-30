@@ -7595,3 +7595,91 @@ html[data-theme="dark"] .skd-uret-fold-tag {
   border-top: 1px solid rgba(148, 163, 184, 0.16) !important;
   border-radius: 0 !important;
 }
+
+/* ---- v494: Anti-Crash iOS/HP (content-visibility), Trik Hafal 5 Detik & Petunjuk Materi ---- */
+#lesson details.mc:not([open]) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 64px;
+}
+#lesson .dwg {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+.skd-i60-trick {
+  margin-top: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: #FEF3C7;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  color: #78350F;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+html[data-theme="dark"] .skd-i60-trick {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.3);
+  color: #FDE68A;
+}
+.skd-how-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #F1F5F9;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #334155;
+  font-size: 12.2px;
+  line-height: 1.45;
+}
+html[data-theme="dark"] .skd-how-bar {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #CBD5E1;
+}
+.skd-how-x {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-how-x {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Versi lebih ringan & rapi otomatis untuk tampilan HP (<= 780px) */
+@media (max-width: 780px) {
+  #lesson details.mc,
+  #lesson .card,
+  #peta .lcard,
+  .skd-drill-btn {
+    box-shadow: none !important;
+  }
+  #lesson .mctl {
+    gap: 6px !important;
+    padding: 8px 10px !important;
+  }
+  #lesson .mctl button {
+    font-size: 12px !important;
+    padding: 6px 10px !important;
+  }
+  #lesson .sbt {
+    gap: 6px !important;
+    padding-bottom: 6px !important;
+  }
+  #lesson .sbt button {
+    font-size: 12.5px !important;
+    padding: 7px 12px !important;
+  }
+  .skd-inti60 {
+    padding: 12px 13px !important;
+  }
+}

@@ -16,7 +16,7 @@ html[data-theme=dark] .dwg{border-color:var(--n-line,#323B53);background:repeati
 .bnd text{font-family:"Coret Rapat",cursive}
 .bnd .bn .t{font-size:calc(18px * var(--fs,1))}.bnd .bn .f{font-size:calc(14px * var(--fs,1))}.bnd .bn .k{font-size:calc(14px * var(--fs,1))}.bnd .lg-gap{font-size:calc(12px * var(--fs,1))}`;
 document.head.appendChild(st);
-document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="bdwob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>');
+/* v494: feTurbulence/feDisplacementMap #bdwob dihapus agar iPhone/iOS tidak OOM crash & HP tidak lag */
 const S='stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 const rows=[["BAHASA","Bahasa Indonesia"],["BENDERA","Merah Putih"],["LAMBANG","Garuda Pancasila"],["LAGU","Indonesia Raya ♪"],["SEMBOYAN","Bhinneka Tunggal Ika"],["DASAR","Pancasila"]];
 const ID=`<div class="dwg"><svg class="dw" viewBox="0 0 340 300" role="img" aria-label="KTP bangsa Indonesia berisi enam identitas nasional, dan keberagaman yang dipersatukan">

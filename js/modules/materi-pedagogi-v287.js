@@ -322,6 +322,34 @@
     );
   }
 
+  var TRICK = {
+    nas: "CIN-NA-PA-BE (Cinta rasa → Nasionalisme paham → Patriotisme korban → Bela aksi nyata) · 4 Perjanjian: LIN-REN-RO-KMB (46-48-49-49).",
+    int: "9 Nilai KPK: JU-PE-MAN-DI-TANG-KER-SE-BE-AD (Jujur, Peduli, Mandiri, Disiplin, Tanggung jawab, Kerja keras, Sederhana, Berani, Adil).",
+    bela: "5 Nilai: CIN-SA-PA-RE-KE (Cinta, Sadar, Pancasila, Rela, Kemampuan awal) · Ps. 27(3) & 30(1) = Hak + Wajib.",
+    pancasila: "Butir P4: 7-10-7-10-11 (total 45) · Sila 2 = martabat 1 orang, Sila 5 = pemerataan & tidak boros.",
+    uud: "GR-MA (Grasi/Rehab → MA) · AA-DPR (Amnesti/Abolisi → DPR) · Angka sakti: 30 RUU, 60 Wapres, 90 MK.",
+    nkri: "6 Urusan Pusat: PO-HAN-KAM-YUS-MON-AG (Polugri, Hankam, Yustisi, Moneter-Fiskal, Agama) · Laut: 12 mil Teritorial, 200 mil ZEE.",
+    bti: "SU-TAN (Sutasoma = Mpu Tantular) · NE-PRA (Negarakertagama = Mpu Prapanca) · Tunggal = satu, bukan seragam.",
+    bhs: "DI- sambung kalau bisa diganti ME- (dijual/menjual); DI pisah untuk tempat (di kantor) · Baku: izin, risiko, praktik, apotek, analisis.",
+    silo: "Sah cuma 2: Depan benar → Belakang benar (MP), Belakang salah → Depan salah (MT). Jangan pernah balik panah!",
+    induktif: "Induktif = Peluang! Langsung coret kata ekstrem (PASTI, SELALU, SEMUA, HANYA) kalau data cuma sampel.",
+    analitis: "Jangkar dulu (posisi pasti), baru blok nempel. Meja bundar: kunci 1 orang di jam 12 lalu cek kiri-kanan ke pusat.",
+    hitung: "Pecahan wajib lengket: 1/8=12,5% · 3/8=37,5% · 5/8=62,5% · 1/6=16,67% · 1/3=33,33%.",
+    deret: "Cek cepat 3 tahap: Selisih tetap → Bertingkat → Loncat 2/3 larik · Huruf pakai jangkar EJOTY (5-10-15-20-25).",
+    banding: "Uji 4 angka sakti untuk variabel bebas: -2, -1/2, 1/2, 2. Beda hasil = Tidak Dapat Ditentukan!",
+    cerita: "Papas = Jarak/(v1+v2) · Susul = Selisih/(v2-v1) · Naik x% turun x% selalu TURUN (x²/100)%.",
+    ctabel: "Baca pertanyaan paling bawah DULU → saring syarat gugur → baru hitung total yang lolos!",
+    figanalogi: "Beda ROTASI (putar, arah jarum tetap) vs CERMIN (dibalik kiri-kanan) · Lacak 1 elemen kecil untuk coret 3 opsi.",
+    figserial: "Urutan scan 20 detik: RO-CER-JUM-WAR (Rotasi → Cermin → Jumlah → Warna).",
+    figmatriks: "Pastikan aturan Baris 1 = Baris 2 dulu! Cek 2 pola favorit BKN: Sudoku (3 bentuk × 3 warna) & XOR (sama hilang).",
+    pel: "Rumus Skor 5: EMPATI + SOLUSI KONKRET + JAGA ANTREAN + TAAT SOP (minta maaf doang cuma Skor 4).",
+    jej: "Jemput bola + komunikasi asertif 2 arah + buang ego sektoral (mengadu ke atasan sebelum dialog = Skor rendah).",
+    sos: "Inklusif & adaptif adat lokal, TAPI hukum negara & netralitas ASN selalu menang di atas kebiasaan yang melanggar.",
+    tik: "Phishing/.apk → TOLAK + LAPOR TI + INGATKAN GRUP · Rekan gagap TI → AJARI sampai mandiri (bukan dikerjakan terus).",
+    prof: "Konflik keluarga → LAPOR & MUNDUR · Atasan vs Aturan → TAAT ATURAN & sampaikan santun secara tertutup.",
+    anti: "Jangan diam (pasif) & jangan main hakim sendiri → TEGUR TENANG pakai fakta/aturan + LAPOR jalur resmi jika berulang."
+  };
+
   function mountPedagogi() {
     var les = document.getElementById("lesson");
     if (!les || les.hidden) return;
@@ -360,6 +388,7 @@
       card.setAttribute("data-sid", sid);
       var tagCls = info.mode === "hafal" ? "is-hafal" : "is-pola";
       var tagLbl = info.mode === "hafal" ? "Wajib Hafal Poin Kunci" : "Cukup Paham Pola";
+      var trickHtml = TRICK[sid] ? '<div class="skd-i60-trick"><b>⚡ Trik Hafal 5 Detik:</b> ' + TRICK[sid] + '</div>' : '';
       var exHtml = buildNarrativeExampleHtml(sid);
       card.innerHTML =
         '<div class="skd-inti60-hd">' +
@@ -367,11 +396,31 @@
           '<span class="skd-inti60-tags"><span class="skd-i60-tag ' + tagCls + '">' + tagLbl + '</span></span>' +
         '</div>' +
         '<ul>' + info.pts.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>' +
+        trickHtml +
         exHtml;
       var anchor = mat.querySelector(":scope > .sbt, :scope > .mctl, :scope > .skd-ls-wrap");
       if (anchor) anchor.insertAdjacentElement("beforebegin", card);
       else mat.insertAdjacentElement("afterbegin", card);
     }
+
+    // v494: Petunjuk 1 baris cara pakai halaman Materi (bisa ditutup permanen)
+    try {
+      if (localStorage.getItem("skd-how-off") !== "1" && !mat.querySelector(".skd-how-bar")) {
+        var howAnchor = mat.querySelector(":scope > .mctl, :scope > details.mc, :scope > .sgrp");
+        if (howAnchor) {
+          var hb = document.createElement("div");
+          hb.className = "skd-how-bar";
+          hb.innerHTML =
+            '<span><b>Cara pakai:</b> ketuk judul kartu untuk buka materi, klik <i>Sudah paham</i> bila sudah ngerti, lalu pindah tab di atas untuk topik berikutnya.</span>' +
+            '<button type="button" class="skd-how-x" aria-label="Tutup petunjuk">×</button>';
+          hb.querySelector(".skd-how-x").onclick = function () {
+            try { localStorage.setItem("skd-how-off", "1"); } catch (_) {}
+            hb.remove();
+          };
+          howAnchor.insertAdjacentElement("beforebegin", hb);
+        }
+      }
+    } catch (_) {}
 
     // #63: Cross-Link Lintas Bab Terkait
     if (info.links && info.links.length && !mat.querySelector(".skd-xlink[data-sid='" + sid + "']")) {
