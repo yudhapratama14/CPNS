@@ -8307,3 +8307,9 @@ html[data-theme="dark"] #lesson .lc.materi > .skd-xlink::before {
 html[data-theme="dark"] #lesson .skd-bab-nav {
   border-top-color: rgba(148, 163, 184, 0.16);
 }
+
+/* v515: Samakan lebar kolom materi (.lc.materi) dengan kartu atas (Audio/Toolbar) & footer bawah */
+html body #lesson .lc.materi {
+  max-width: 100% !important;
+  width: 100% !important;
+}
