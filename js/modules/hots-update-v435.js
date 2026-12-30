@@ -123,6 +123,71 @@
         ],
         a: 1,
         e: "Kunci B. Berdasarkan Pasal 24A ayat (1) UUD NRI 1945, Mahkamah Agung (MA) berwenang menguji peraturan perundang-undangan di bawah UU terhadap UU. Mahkamah Konstitusi (MK) hanya menguji UU terhadap UUD 1945."
+      },
+      {
+        id: "int",
+        q: "Seorang ketua panitia pengadaan mengetahui bahwa perusahaan milik adik kandungnya ikut mendaftar sebagai salah satu peserta lelang terbuka. Meskipun proses lelang dilakukan secara elektronik, langkah berintegritas sesuai prinsip pencegahan benturan kepentingan adalah...",
+        o: [
+          "Melaporkan hubungan kekeluargaan secara tertulis dan mengundurkan diri dari panitia",
+          "Tetap menjadi ketua panitia asalkan berjanji menilai seluruh peserta secara objektif",
+          "Meminta adiknya mengganti nama direktur perusahaan agar tidak dikenali panitia lain",
+          "Membiarkan proses berjalan karena sistem elektronik dianggap pasti bebas intervensi",
+          "Menyerahkan penilaian teknis kepada anggota lain sambil tetap menandatangani penetapan"
+        ],
+        a: 0,
+        e: "Kunci A. Dalam aturan pencegahan benturan kepentingan (conflict of interest), pejabat yang memiliki hubungan keluarga dengan peserta tender wajib mendeklarasikan secara tertulis dan menarik diri (recusal) dari proses pengambilan keputusan."
+      },
+      {
+        id: "pancasila",
+        q: "Seorang pejabat publik kerap memamerkan koleksi barang mewah di media sosial pribadi saat masyarakat di wilayah kerjanya sedang menghadapi kenaikan harga bahan pokok. Perilaku tersebut bertentangan dengan nilai pengamalan Pancasila khususnya...",
+        o: [
+          "Sila ke-5 tentang tidak bergaya hidup mewah dan menjaga rasa keadilan sosial",
+          "Sila ke-4 tentang kewajiban mengikuti hasil musyawarah perwakilan daerah",
+          "Sila ke-3 tentang penggunaan bahasa persatuan dalam komunikasi resmi",
+          "Sila ke-1 tentang kebebasan menjalankan ibadah sesuai agama masing-masing",
+          "Sila ke-2 tentang kewajiban menjaga hubungan diplomatik antarnegara sahabat"
+        ],
+        a: 0,
+        e: "Kunci A. Salah satu butir pengamalan Sila ke-5 (Keadilan Sosial) adalah tidak menggunakan hak milik untuk hal yang bersifat pemborosan dan gaya hidup mewah, serta peka terhadap kondisi kesejahteraan masyarakat."
+      },
+      {
+        id: "nkri",
+        q: "Sebuah pemerintah provinsi berencana menerbitkan mata uang lokal sendiri yang berlaku wajib di seluruh transaksi wisata daerah untuk meningkatkan pendapatan asli daerah. Kebijakan tersebut melanggar pembagian urusan pemerintahan UU 23/2014 karena...",
+        o: [
+          "Urusan moneter dan fiskal nasional merupakan kewenangan absolut pemerintah pusat",
+          "Penerbitan mata uang daerah wajib disetujui terlebih dahulu oleh DPRD kabupaten",
+          "Transaksi pariwisata hanya boleh menggunakan pembayaran tunai di seluruh wilayah",
+          "Pemerintah provinsi hanya berwenang mengatur sektor pertanian dan kehutanan",
+          "Setiap mata uang lokal harus dicetak di luar negeri agar terjamin keamanannya"
+        ],
+        a: 0,
+        e: "Kunci A. Berdasarkan UU 23/2014 tentang Pemerintahan Daerah, ada 6 urusan pemerintahan absolut yang sepenuhnya menjadi wewenang pusat: politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama."
+      },
+      {
+        id: "bela",
+        q: "Ketika terjadi bencana banjir bandang di daerah lain, seorang ASN menyisihkan sebagian penghasilannya melalui lembaga resmi, memverifikasi berita sebelum dibagikan agar tidak memicu kepanikan, dan tetap menjaga kualitas layanan di kantornya. Perilaku ini mencerminkan nilai bela negara...",
+        o: [
+          "Rela berkorban untuk bangsa dan sadar berbangsa-bernegara secara nonfisik",
+          "Kesiapan mengikuti pelatihan senjata sebagai komponen utama pertahanan",
+          "Pengambilalihan fungsi aparat penanggulangan bencana di lokasi kejadian",
+          "Penerapan politik luar negeri bebas aktif dalam kerja sama internasional",
+          "Kewajiban administratif khusus bagi pegawai yang bekerja di bidang sosial"
+        ],
+        a: 0,
+        e: "Kunci A. Bela negara bagi ASN tidak terbatas pada angkat senjata, melainkan diwujudkan lewat aksi nonfisik: rela berkorban membantu sesama, menangkal hoaks, dan menjalankan tugas pelayanan publik dengan penuh tanggung jawab."
+      },
+      {
+        id: "bhs",
+        q: "Manakah di antara kelompok kata berikut yang SELURUHNYA merupakan kata baku sesuai KBBI dan EYD V?",
+        o: [
+          "analisis, risiko, apotek, kuitansi, sekadar",
+          "analisa, resiko, apotik, kwitansi, sekedar",
+          "analisis, resiko, apotek, kuitansi, sekadar",
+          "analisa, risiko, apotek, kwitansi, sekadar",
+          "analisis, risiko, apotik, kuitansi, sekedar"
+        ],
+        a: 0,
+        e: "Kunci A. Bentuk baku menurut KBBI adalah analisis (bukan analisa), risiko (bukan resiko), apotek (bukan apotik), kuitansi (bukan kwitansi), dan sekadar (bukan sekedar)."
       }
     ];
 
@@ -206,6 +271,53 @@
         ],
         a: 0,
         e: "Langkah 1: Cek Dinas A = (300 - 240) / 240 x 100% = 60 / 240 = 1/4 = 25%. Langkah 2: Cek Dinas B = (480 - 400) / 400 x 100% = 80 / 400 = 1/5 = 20%. Langkah 3: Meski selisih orang Dinas B lebih besar (80 vs 60), persentase kenaikan Dinas A (25%) lebih tinggi dari Dinas B (20%). Kunci A."
+      },
+      {
+        id: "hitung",
+        q: "Hasil dari 62,5% x 160 - 1/6 x 72 + 12,5% x 80 adalah...",
+        o: ["96", "98", "100", "102", "104"],
+        a: 1,
+        e: "Langkah 1: Ubah ke pecahan istimewa -> 62,5% = 5/8, 12,5% = 1/8. Langkah 2: Hitung masing-masing -> (5/8)x160 = 100; (1/6)x72 = 12; (1/8)x80 = 10. Langkah 3: Gabungkan -> 100 - 12 + 10 = 98. Kunci B."
+      },
+      {
+        id: "deret",
+        q: "Tentukan dua angka berikutnya pada deret: 2, 18, 6, 15, 18, 12, ..., ...",
+        o: ["54 dan 9", "36 dan 9", "54 dan 6", "30 dan 9", "48 dan 8"],
+        a: 0,
+        e: "Langkah 1: Angka naik-turun, berarti deret lompat 2 jalur. Langkah 2: Jalur ganjil (suku 1, 3, 5): 2 -> 6 -> 18 (dikali 3) -> berikutnya 18 x 3 = 54. Langkah 3: Jalur genap (suku 2, 4, 6): 18 -> 15 -> 12 (dikurang 3) -> berikutnya 12 - 3 = 9. Kunci A."
+      },
+      {
+        id: "banding",
+        q: "Diketahui x adalah bilangan bulat dengan -3 < x < 3. Bandingkan P = x^2 dan Q = 2x.",
+        o: [
+          "P > Q",
+          "P < Q",
+          "P = Q",
+          "P = Q + 1",
+          "Hubungan P dan Q tidak dapat ditentukan"
+        ],
+        a: 4,
+        e: "Langkah 1: Uji x = -1 -> P = (-1)^2 = 1, Q = 2(-1) = -2 (di sini P > Q). Langkah 2: Uji x = 1 -> P = 1^2 = 1, Q = 2(1) = 2 (di sini P < Q). Langkah 3: Karena hasil berubah tergantung nilai x, hubungan P dan Q tidak dapat ditentukan. Kunci E."
+      },
+      {
+        id: "analitis",
+        q: "Enam peserta (A, B, C, D, E, F) duduk melingkar menghadap pusat meja. A duduk tepat di seberang D. B duduk tepat di sebelah kanan A. E duduk di antara D dan C, dan C tepat di sebelah kiri A. Siapakah yang duduk tepat di sebelah kanan D?",
+        o: ["F", "B", "C", "E", "A"],
+        a: 0,
+        e: "Langkah 1: Kunci A di jam 12 -> D di jam 6 (seberang A). Langkah 2: Menghadap pusat meja, kanan A = jam 10 (B), kiri A = jam 2 (C). Langkah 3: E di antara D (jam 6) dan C (jam 2) -> E di jam 4. Sisa kursi jam 8 = F. Menghadap pusat meja dari jam 6 (D), kanan D adalah jam 8 yaitu F. Kunci A."
+      },
+      {
+        id: "cerita",
+        q: "Sebuah toko menaikkan harga barang sebesar 20%, kemudian pada akhir pekan memberikan diskon 20% dari harga baru tersebut. Dibandingkan harga mula-mula, harga akhir barang menjadi...",
+        o: [
+          "Turun 4% dari harga mula-mula",
+          "Sama persis dengan harga mula-mula",
+          "Naik 4% dari harga mula-mula",
+          "Turun 2% dari harga mula-mula",
+          "Turun 10% dari harga mula-mula"
+        ],
+        a: 0,
+        e: "Langkah 1: Misalkan harga awal = 100. Langkah 2: Naik 20% -> 120. Diskon 20% dari 120 = 24 -> harga akhir = 120 - 24 = 96. Langkah 3: Dari 100 menjadi 96 berarti turun 4% (rumus cepat: naik x% lalu turun x% selalu turun (x^2/100)% = 400/100 = 4%). Kunci A."
       }
     ];
 
@@ -321,6 +433,76 @@
         a: 0,
         s: [5, 4, 3, 2, 1],
         e: "Skor 5 (A): Menjaga kejujuran data dan profesionalisme ASN sekaligus tetap konstruktif membantu pimpinan dengan analisis akar masalah & rencana perbaikan nyata. Skor 4 (B): Jujur tetapi belum memberi nilai tambah solutif."
+      },
+      {
+        id: "pel",
+        q: "Seorang warga mengirim pesan keluhan bernada kecewa di kanal aduan resmi instansi karena pengajuan suratnya belum selesai melewati batas waktu layanan. Setelah dicek, ternyata berkasnya terselip di meja unit lain. Sikap terbaik Anda adalah...",
+        o: [
+          "Meminta maaf dengan tulus, segera mengoordinasikan penuntasan berkasnya, dan memberi kepastian jadwal selesai",
+          "Menjelaskan secara jujur bahwa keterlambatan terjadi di unit lain agar warga memahami posisi unit Anda",
+          "Meminta warga datang langsung ke kantor besok pagi untuk melacak sendiri berkasnya di unit terkait",
+          "Meneruskan pesan keluhan tersebut ke unit terkait tanpa membalas warga agar tidak terjadi salah informasi",
+          "Menyampaikan bahwa antrean berkas bulan ini memang sangat padat sehingga keterlambatan hal yang wajar"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Bertanggung jawab atas nama instansi (tidak lempar kesalahan antarunit), langsung mengurus penyelesaian, dan memberi kepastian waktu kepada warga. Skor 4 (B): Transparan tetapi terkesan melempar tanggung jawab."
+      },
+      {
+        id: "jej",
+        q: "Saat rapat koordinasi lintas bidang, usulan teknis Anda dikritik cukup tajam oleh rekan dari bidang lain di depan forum sehingga suasana menjadi tegang. Respons paling konstruktif yang Anda tunjukkan adalah...",
+        o: [
+          "Menyimak poin kritiknya dengan tenang, mengapresiasi masukan objektif, dan mengajak menyepakati opsi terbaik bersama",
+          "Mempertahankan usulan Anda secara rinci dengan data lengkap agar forum melihat bahwa usulan Anda sudah matang",
+          "Meminta pimpinan rapat menengahi diskusi agar pembicaraan tidak berlarut-larut dan cepat selesai",
+          "Menyetujui saja semua koreksi rekan tersebut agar suasana rapat segera kembali cair tanpa perdebatan",
+          "Menghentikan paparan dan mengusulkan agar pembahasan teknis dilanjutkan lewat surat resmi saja"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Dewasa dalam berjejaring, terbuka terhadap kritik berbasis data, menjaga iklim kolaborasi tetap sehat, dan fokus pada solusi bersama. Skor 4 (B): Berbasis data tetapi kurang merangkul masukan mitra."
+      },
+      {
+        id: "tik",
+        q: "Anda menemukan celah keamanan pada formulir pendaftaran online instansi yang membuat data NIK pelamar lain bisa terlihat jika tautan diubah sedikit. Tindakan paling tepat dan bertanggung jawab adalah...",
+        o: [
+          "Segera mendokumentasikan bukti celah secara terbatas dan melaporkannya langsung ke tim TI serta pimpinan terkait",
+          "Menyarankan di grup besar kantor agar seluruh pegawai berhati-hati saat membagikan tautan pendaftaran tersebut",
+          "Mencoba menguji celah itu pada beberapa data pelamar lain terlebih dahulu untuk memastikan tingkat bahayanya",
+          "Menghentikan sendiri akses formulir dari akun admin Anda tanpa memberi tahu tim pengembang sistem",
+          "Membiarkannya dulu sampai jadwal pemeliharaan sistem bulanan tiba karena pendaftaran masih berlangsung"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Respons cepat, menjaga kerahasiaan data pribadi (UU PDP), dan melapor melalui jalur resmi ke tim TI/pimpinan agar celah segera ditutup tanpa menyebarkan informasi kerentanan ke publik."
+      },
+      {
+        id: "prof",
+        q: "Di hari terakhir batas pengumpulan laporan kinerja triwulan, rekan satu tim Anda jatuh sakit mendadak padahal bagian datanya belum dirangkum. Sementara tugas pribadi Anda sendiri baru selesai 80%. Langkah paling profesional adalah...",
+        o: [
+          "Menyusun skala prioritas, menuntaskan bagian Anda segera, lalu membantu merangkum data rekan agar laporan tim tepat waktu",
+          "Melaporkan kondisi rekan kepada atasan dan meminta perpanjangan waktu pengumpulan laporan bagi seluruh tim",
+          "Mengumpulkan bagian laporan Anda tepat waktu dulu sambil melampirkan catatan bahwa bagian rekan menyusul",
+          "Menghubungi rekan yang sedang sakit agar tetap mengirimkan rangkuman datanya dari rumah sebelum sore",
+          "Menunggu rekan pulih sepenuhnya karena setiap anggota bertanggung jawab penuh atas porsi masing-masing"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Memadukan manajemen prioritas, tanggung jawab hasil tim, dan empati terhadap rekan yang sakit agar target organisasi tetap terpenuhi tepat waktu."
+      },
+      {
+        id: "anti",
+        q: "Dalam sebuah diskusi santai di ruang istirahat kantor, seorang rekan baru melontarkan pernyataan bahwa ideologi Pancasila sudah tidak cocok lagi dan sebaiknya diganti dengan sistem lain. Sikap terbaik Anda adalah...",
+        o: [
+          "Meluruskan secara tenang berbasis konstitusi & sumpah ASN, lalu melaporkan ke pembina kepegawaian jika terus berulang",
+          "Menyampaikan dengan tegas di depan semua orang bahwa pernyataan tersebut melanggar hukum dan harus dihentikan",
+          "Mengalihkan topik pembicaraan ke urusan pekerjaan agar diskusi tidak berkembang menjadi perdebatan panjang",
+          "Mencatat ucapannya diam-diam tanpa menegur lalu memantau sikapnya pada hari-hari kerja berikutnya",
+          "Tidak ikut campur karena menganggap hal itu sekadar pendapat pribadi di luar jam rapat resmi"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Aktif menjaga komitmen ideologi Pancasila & NKRI dengan cara dialogis, edukatif, dan terukur melalui jalur pembinaan resmi jika berlanjut. Skor 4 (B): Tegas namun berisiko memicu konflik terbuka tanpa pembinaan."
       }
     ];
 
@@ -356,6 +538,21 @@
       pushArena("tkp", TKP_ITEMS);
     }
 
+    var DGMAP = {
+      nas: "TWK · Nasionalisme (HOTS 2026)", int: "TWK · Integritas (HOTS 2026)", bela: "TWK · Bela Negara (HOTS 2026)",
+      pancasila: "TWK · Pancasila (HOTS 2026)", uud: "TWK · UUD 1945 (HOTS 2026)", nkri: "TWK · NKRI (HOTS 2026)",
+      bti: "TWK · Bhinneka (HOTS 2026)", bhs: "TWK · Bahasa Indonesia (HOTS 2026)",
+      silo: "TIU · Silogisme (HOTS 2026)", induktif: "TIU · Induktif (HOTS 2026)", analitis: "TIU · Analitis (HOTS 2026)",
+      hitung: "TIU · Berhitung (HOTS 2026)", deret: "TIU · Deret Angka (HOTS 2026)", banding: "TIU · Perbandingan (HOTS 2026)",
+      cerita: "TIU · Soal Cerita (HOTS 2026)", ctabel: "TIU · Tabel & Grafik (HOTS 2026)",
+      pel: "TKP · Pelayanan Publik (HOTS 2026)", jej: "TKP · Jejaring Kerja (HOTS 2026)", sos: "TKP · Sosial Budaya (HOTS 2026)",
+      tik: "TKP · TIK & Digital (HOTS 2026)", prof: "TKP · Profesionalisme (HOTS 2026)", anti: "TKP · Anti Radikalisme (HOTS 2026)"
+    };
+    window.SKD_DRILL_HOTS_435 = TWK_ITEMS.concat(TIU_ITEMS, TKP_ITEMS).map(function (it) {
+      var rec = { g: DGMAP[it.id] || "SKD · HOTS 2026", q: it.q, o: it.o, a: it.a, e: it.e };
+      if (it.s) rec.s = it.s;
+      return rec;
+    });
     window.__HOTS_435_ADDED = TWK_ITEMS.length + TIU_ITEMS.length + TKP_ITEMS.length;
   } catch (e) {
     console.error("hots-update-v435", e);

@@ -128,14 +128,16 @@
     var v347 = Array.isArray(window.SKD_DRILL_HOTS_V347) ? window.SKD_DRILL_HOTS_V347 : [];
     var v405 = Array.isArray(window.SKD_DRILL_TWK_405) ? window.SKD_DRILL_TWK_405 : [];
     var v418 = Array.isArray(window.SKD_DRILL_TIU_418) ? window.SKD_DRILL_TIU_418 : [];
-    return FRESH_HOTS.concat(extra, hard, v347, v405, v418);
+    var v435 = Array.isArray(window.SKD_DRILL_HOTS_435) ? window.SKD_DRILL_HOTS_435 : [];
+    return FRESH_HOTS.concat(extra, hard, v347, v405, v418, v435);
   }
   function getSuperHotsBank() {
     var hard = Array.isArray(window.SKD_DRILL_HARD) ? window.SKD_DRILL_HARD : [];
     var v347 = Array.isArray(window.SKD_DRILL_HOTS_V347) ? window.SKD_DRILL_HOTS_V347 : [];
     var v405 = Array.isArray(window.SKD_DRILL_TWK_405) ? window.SKD_DRILL_TWK_405 : [];
     var v418 = Array.isArray(window.SKD_DRILL_TIU_418) ? window.SKD_DRILL_TIU_418 : [];
-    return hard.concat(v347, v405, v418);
+    var v435 = Array.isArray(window.SKD_DRILL_HOTS_435) ? window.SKD_DRILL_HOTS_435 : [];
+    return hard.concat(v347, v405, v418, v435);
   }
   function shuffleOpts(q) {
     if (!q || !Array.isArray(q.o) || q.o.length !== 5 || q.fig) return q;

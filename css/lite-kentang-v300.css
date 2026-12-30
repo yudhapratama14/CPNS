@@ -6911,3 +6911,13 @@ html[data-theme="dark"] .adm-srv-qt {
 [data-theme="dark"] #lesson .lc.materi .skd-inti60 .skd-inti60-hd b,html.dark #lesson .lc.materi .skd-inti60 .skd-inti60-hd b{color:#FCD34D!important}
 [data-theme="dark"] #lesson .lc.materi .skd-inti60 ul li,html.dark #lesson .lc.materi .skd-inti60 ul li{color:#FDE68A!important}
 [data-theme="dark"] #lesson .lc.materi .skd-inti60 ul li::marker,html.dark #lesson .lc.materi .skd-inti60 ul li::marker{color:#FBBF24!important}
+
+/* ---- v443: Pembahasan Soal Lebih Bersih & Tenang (minim warna/simbol ramai) ---- */
+.pk-detail,.dr-exp,#ar .rev .rv-exp,#view-tryout .rev .rv-exp{background:#F8FAFC!important;border:1px solid #E2E8F0!important;border-left:3px solid #0F294A!important;border-radius:12px!important;color:#1E293B!important;font-size:14px!important;line-height:1.68!important;box-shadow:none!important}
+.pk-detail.good{border-left-color:#15803D!important}
+.pk-detail.bad{border-left-color:#B91C1C!important}
+.pk-detail strong:first-child{color:#0F172A!important;font-weight:700!important}
+[data-theme="dark"] .pk-detail,[data-theme="dark"] .dr-exp,[data-theme="dark"] #ar .rev .rv-exp,[data-theme="dark"] #view-tryout .rev .rv-exp,html.dark .pk-detail,html.dark .dr-exp{background:#111827!important;border-color:#1E293B!important;border-left-color:#60A5FA!important;color:#CBD5E1!important}
+[data-theme="dark"] .pk-detail.good,html.dark .pk-detail.good{border-left-color:#22C55E!important}
+[data-theme="dark"] .pk-detail.bad,html.dark .pk-detail.bad{border-left-color:#F87171!important}
+[data-theme="dark"] .pk-detail strong:first-child,html.dark .pk-detail strong:first-child{color:#F8FAFC!important}

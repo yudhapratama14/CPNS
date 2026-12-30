@@ -53,7 +53,7 @@
     "Fitur latihan / tryout",
     "Lainnya"
   ];
-  var Q4_OPTS = ["HP Android", "iPhone (iOS)", "Laptop / PC"];
+  var Q4_OPTS = ["HP Android", "iPhone (iOS)", "Tablet / iPad", "Laptop / PC"];
   var MOODS = {
     0: { ic: "✨", tx: "Pilih 1 sampai 5 bintang di atas" },
     1: { ic: "🙏", tx: "Waduh, kasih tahu apa yang kurang ya!" },
@@ -80,9 +80,12 @@
     var rating = 0;
     var q2Sel = {};
     var q3Sel = "";
-    var q4Sel = /iphone|ipad|ipod/i.test(navigator.userAgent || "")
-      ? "iPhone (iOS)"
-      : (/android/i.test(navigator.userAgent || "") ? "HP Android" : "Laptop / PC");
+    var ua = navigator.userAgent || "";
+    var isIpad = /ipad/i.test(ua) || (/macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+    var isAndTab = /android/i.test(ua) && !/mobile/i.test(ua);
+    var q4Sel = (isIpad || isAndTab)
+      ? "Tablet / iPad"
+      : (/iphone|ipod/i.test(ua) ? "iPhone (iOS)" : (/android/i.test(ua) ? "HP Android" : "Laptop / PC"));
 
     ov.innerHTML =
       '<div class="skd-sv-card">' +
