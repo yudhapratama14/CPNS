@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v471 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v472 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v470 (Terbaru):</b> <b>Sinkron 1-Klik HP &harr; Laptop</b> langsung di Progres Saya, <b>Rencana Belajar tidak acak ulang</b> saat tanggal ujian diubah, target skor tunggal tersinkron otomatis, dan <b>pembahasan TIU step-by-step</b> yang menjelaskan asal setiap angka &amp; rumus.</li>' +
+            '<li><b>v472 (Terbaru):</b> <b>Basmi 6 Bug Mobile Android:</b> toast update kini rapi 1 baris + tombol tutup (tidak menutupi tombol/opsi), ujian Tryout CAT &amp; Hasil Tryout selalu mulai di atas (tidak loncat ke bawah), tombol Coret-coret tidak menimpa tombol Lanjut, tutup Glosarium tidak memicu popup keluar, hapus duplikat estimasi waktu baca, &amp; koreksi typo Paket 22.</li>' +
+            '<li><b>v470-v471:</b> Sinkron 1-Klik HP &harr; Laptop, Rencana Belajar tidak acak ulang saat tanggal ujian diubah, pembahasan TIU step-by-step, dan sidebar laptop 1 layar tanpa scroll.</li>' +
             '<li><b>v469:</b> Pembahasan soal makin detail (selalu jelaskan alasan kenapa pilihanmu keliru + analisis opsi lain untuk pembahasan singkat + sorotan <b>Trik Cepat</b>) &amp; fitur wajib bagikan ke teman di akhir survei.</li>' +
             '<li><b>v468:</b> <b>Perbaikan Cloud Sync Progres Saya</b> (auto-retry 2x, <code>sendBeacon</code>/<code>keepalive</code> saat tutup tab di HP/iPad, auto-sync saat online kembali, dan ikut menyimpan Bookmark, To-Do, Checklist 25 Bab &amp; Screen Time) + <b>Scroll 60fps di HP Android</b>.</li>' +
             '<li><b>v463-v467:</b> Tambah 24 soal HOTS 2026 + Trik Cepat, pemulihan UI otomatis setelah split-screen, desain ulang kartu Rank 1, dan teks duel ranking baru di 22 paket Tryout.</li>' +

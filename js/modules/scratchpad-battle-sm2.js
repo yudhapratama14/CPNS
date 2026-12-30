@@ -27,7 +27,7 @@
     ov.innerHTML =
       '<div id="skdPadWrap">' +
       '<div id="skdPadBar">' +
-      '<b>✏️ Kertas Coret-Coretan TIU</b>' +
+      '<b>✏️ Kertas Coret-Coretan</b>' +
       '<div class="sp-g">' +
       '<button type="button" class="sp-col on" data-c="#102C52" style="background:#102C52" aria-label="Tinta Navy"></button>' +
       '<button type="button" class="sp-col" data-c="#DC2626" style="background:#DC2626" aria-label="Tinta Merah"></button>' +

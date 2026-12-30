@@ -702,7 +702,12 @@
     e.returnValue = "";
   });
 
-  var allowHomeOnce = false, allowExitBack = false;
+  var allowHomeOnce = false, allowExitBack = false, lastOvActAt = 0;
+  document.addEventListener("click", function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest(".sg-ov, #sgOv, #skdBmOv, #skdSurveyOv, #skdInfoOv, .kp-ov, #pdOv, #skdDrillOv")) {
+      lastOvActAt = Date.now();
+    }
+  }, true);
   function armBackGuard() {
     try {
       var vb = document.getElementById("view-belajar");
@@ -720,10 +725,11 @@
   document.addEventListener("pointerdown", armBackGuard, { once: true, passive: true });
   window.addEventListener("popstate", function () {
     if (allowExitBack || isTryoutActive()) return;
+    if (Date.now() - lastOvActAt < 1000) return;
     /* Hanya tahan kalau user benar-benar di layar Beranda (#view-belajar peta) dan tidak sedang buka Glosarium/Lesson */
     var vb = document.getElementById("view-belajar");
     var inHome = !!(vb && vb.classList.contains("is-active"));
-    var sgOpen = document.querySelector(".sg-ov.is-open");
+    var sgOpen = document.querySelector(".sg-ov.is-open, #sgOv:not([hidden]), #skdBmOv:not([hidden]), #skdDrillOv:not([hidden])");
     if (!inHome || isInStudy() || sgOpen) return;
     try { history.pushState({ view: "belajar", home: 1, skdStayGuard: 1 }, ""); } catch (e) {}
     showStayModal(function () {

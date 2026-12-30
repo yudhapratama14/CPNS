@@ -432,12 +432,15 @@
       var bar = document.createElement("div");
       bar.id = "skdSwUpd";
       bar.setAttribute("role", "status");
-      bar.innerHTML = '<span>Versi baru Saku CPNS tersedia</span><button type="button" id="skdSwGo">Muat ulang</button>';
+      bar.style.cssText = "position:fixed;top:10px;bottom:auto;left:50%;transform:translateX(-50%);z-index:920;display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 10px 8px 14px;border-radius:999px;white-space:nowrap;font-size:12.5px;";
+      bar.innerHTML = '<span style="overflow:hidden;text-overflow:ellipsis">Update baru siap</span><button type="button" id="skdSwGo" style="flex:none;padding:4px 10px;border-radius:999px">Muat ulang</button><button type="button" id="skdSwX" aria-label="Tutup" style="flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.16);color:inherit;border:0;font-size:15px;line-height:1;cursor:pointer">&times;</button>';
       bar.querySelector("#skdSwGo").onclick = function () {
         if (sw && sw.postMessage) { try { sw.postMessage({ type: "SKIP_WAITING" }); } catch (e) {} }
         location.reload();
       };
+      bar.querySelector("#skdSwX").onclick = function () { try { bar.remove(); } catch (e) {} };
       document.body.appendChild(bar);
+      setTimeout(function () { try { if (bar.parentNode) bar.remove(); } catch (e) {} }, 10000);
     }
     navigator.serviceWorker.getRegistration().then(function (reg) {
       if (!reg) return;

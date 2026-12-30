@@ -104,12 +104,12 @@
     display: none !important;
   }
 
-  /* Posisikan FAB Coret-coret & Pomodoro rapi di atas bottom nav tanpa tumpang tindih */
+  /* Posisikan FAB Coret-coret & Pomodoro rapi di atas bottom bar & tombol Lanjut tanpa tumpang tindih */
   #skdPadBtn {
-    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(138px + env(safe-area-inset-bottom, 0px)) !important;
     right: 12px !important;
-    padding: 8px 12px !important;
-    font-size: 12px !important;
+    padding: 7px 11px !important;
+    font-size: 11.5px !important;
     border-radius: 999px !important;
     box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.28) !important;
   }
