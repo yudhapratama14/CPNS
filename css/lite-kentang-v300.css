@@ -7803,3 +7803,6 @@ html[data-theme="dark"] .skd-sv-newbox > b { color: #F8FAFC; }
   color: var(--mut, #475569);
 }
 html[data-theme="dark"] .skd-sv-newbox > p { color: #CBD5E1; }
+.adm-srv-br-click { cursor: pointer; padding: 3px 5px; margin: 0 -5px; border-radius: 8px; transition: background .14s ease; }
+.adm-srv-br-click:hover { background: rgba(245, 158, 11, 0.1); }
+.adm-srv-br-click.is-on { background: rgba(245, 158, 11, 0.18); }
