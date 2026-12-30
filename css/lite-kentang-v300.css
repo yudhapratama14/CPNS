@@ -7157,3 +7157,23 @@ html[data-theme="dark"] .pt-w-auto .ln {
 html[data-theme="dark"] .pt-w-auto .ln[style*="opacity"] {
   color: #CBD5E1 !important;
 }
+
+/* ---- v478: Samakan 100% font-family, font-size & font-weight semua label sidebar ---- */
+@media screen and (min-width: 900px) {
+  html body:not(.nav-collapsed) #nav .nav-btn,
+  html body:not(.nav-collapsed) #nav .nav-btn > span:not(.skd-kbd):not(.skd-bm-cnt),
+  html body:not(.nav-collapsed) #nav #skdInfoBtn,
+  html body:not(.nav-collapsed) #nav #skdInfoBtn > span,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn > span,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn .skd-lite-lbl > span,
+  html body:not(.nav-collapsed) #nav #skdSetBtn,
+  html body:not(.nav-collapsed) #nav #skdSetBtn > span {
+    font-family: var(--font, "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif) !important;
+    font-size: 13.5px !important;
+    font-weight: 650 !important;
+    letter-spacing: 0 !important;
+    line-height: 1.25 !important;
+  }
+}
