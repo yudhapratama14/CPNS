@@ -313,28 +313,47 @@
                 "</svg>" +
               "</div>" +
               '<b>Makasih banyak!</b>' +
-              '<p>Masukan kamu sudah masuk. Semangat lolos CPNS 2026!</p>' +
+              '<p>Masukan kamu sudah masuk. 1 langkah terakhir sebelum lanjut belajar:</p>' +
               '<div class="skd-sv-sh">' +
-                '<small>Bantu temen pejuang CPNS lain belajar gratis juga yuk:</small>' +
+                '<small><b>Wajib bantu 1 temen pejuang CPNS</b> belajar gratis juga yuk, biar berkah &amp; makin semangat bareng!</small>' +
                 '<div class="skd-sv-sh-row">' +
-                  '<button type="button" class="skd-sv-sh-wa" id="skdSvShare">Bagikan ke Teman</button>' +
+                  '<button type="button" class="skd-sv-sh-wa" id="skdSvShare">Bagikan ke WhatsApp / Teman</button>' +
                   '<button type="button" class="skd-sv-sh-cp" id="skdSvCopy">Salin Link</button>' +
                 '</div>' +
               '</div>' +
-              '<button type="button" class="skd-sv-done-btn" id="skdSvDoneBtn">Lanjut Belajar</button>' +
+              '<button type="button" class="skd-sv-done-btn" id="skdSvDoneBtn" disabled style="opacity:.52;cursor:not-allowed">Bagikan dulu ke 1 teman untuk lanjut</button>' +
+              '<button type="button" id="skdSvSkipShare" hidden style="margin-top:8px;background:none;border:0;color:var(--mut,#64748B);font-size:12px;text-decoration:underline;cursor:pointer">Sudah pernah bagikan sebelumnya, lanjut</button>' +
             "</div>";
-          curPreview = true;
           var shUrl = "https://yudhapratama14.github.io/CPNS/";
           var shText = "Lagi persiapan SKD CPNS 2026? Coba Saku CPNS deh, gratis lengkap materi TWK/TIU/TKP, Drilling Harian, sama 22 Paket Tryout CAT 110 soal: " + shUrl;
           var shBtn = body.querySelector("#skdSvShare");
           var cpBtn = body.querySelector("#skdSvCopy");
           var dnBtn = body.querySelector("#skdSvDoneBtn");
+          var skBtn = body.querySelector("#skdSvSkipShare");
+          var shared = false;
+          var unlockDone = function (fromShare) {
+            if (shared) return;
+            shared = true;
+            curPreview = true;
+            if (dnBtn) {
+              dnBtn.disabled = false;
+              dnBtn.style.opacity = "1";
+              dnBtn.style.cursor = "pointer";
+              dnBtn.textContent = fromShare ? "Makasih udah share! Lanjut Belajar →" : "Lanjut Belajar →";
+            }
+            if (skBtn) skBtn.hidden = true;
+            if (fromShare && typeof window.__skdToast === "function") {
+              window.__skdToast("Makasih banyak udah bantu sebarin! Semangat lolos CPNS 2026!", 3200);
+            }
+          };
           if (shBtn) {
             shBtn.onclick = function () {
               if (navigator.share) {
-                navigator.share({ title: "Saku CPNS 2026 Gratis", text: "Belajar materi SKD CPNS 2026, Drilling Harian, & 22 Paket Tryout CAT 110 soal gratis di Saku CPNS:", url: shUrl }).catch(function () {});
+                navigator.share({ title: "Saku CPNS 2026 Gratis", text: "Belajar materi SKD CPNS 2026, Drilling Harian, & 22 Paket Tryout CAT 110 soal gratis di Saku CPNS:", url: shUrl })
+                  .then(function () { unlockDone(true); }, function () { unlockDone(true); });
               } else {
                 window.open("https://wa.me/?text=" + encodeURIComponent(shText), "_blank", "noopener");
+                unlockDone(true);
               }
             };
           }
@@ -342,16 +361,19 @@
             cpBtn.onclick = function () {
               var ok = function () {
                 cpBtn.textContent = "Tersalin ✓";
-                if (typeof window.__skdToast === "function") window.__skdToast("Link Saku CPNS disalin, tinggal bagikan ke teman!", 3200);
+                unlockDone(true);
               };
               if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(shText).then(ok, function () { window.prompt("Salin link ini:", shUrl); });
+                navigator.clipboard.writeText(shText).then(ok, function () { window.prompt("Salin link ini:", shUrl); unlockDone(true); });
               } else {
                 window.prompt("Salin link ini:", shUrl);
+                unlockDone(true);
               }
             };
           }
-          if (dnBtn) dnBtn.onclick = closePreview;
+          if (dnBtn) dnBtn.onclick = function () { if (shared) closePreview(); };
+          if (skBtn) skBtn.onclick = closePreview;
+          setTimeout(function () { if (!shared && skBtn) skBtn.hidden = false; }, 12000);
         }
         if (ft) ft.style.display = "none";
       };

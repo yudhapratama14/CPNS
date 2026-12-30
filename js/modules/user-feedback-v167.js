@@ -293,24 +293,29 @@
         return html;
       }
 
-      // KASUS C: Untuk soal TIU yang sudah punya pembahasan spesifik (x.e), JANGAN tempel kalimat generik berulang!
-      // Hanya tampilkan "Cek opsi lain" jika benar-benar ada alasan spesifik per opsi di embedded[j] (atau soal non-TIU tanpa pembahasan rinci).
+      // KASUS C: Pembahasan lebih detail — selalu jelaskan kenapa pilihan user keliru jika salah,
+      // dan lengkapi analisis opsi lain bila pembahasan asli masih singkat (<95 huruf).
       var isTiuSub = /^(silo|induktif|analitis|hitung|deret|banding|cerita|ctabel|fig)/.test(sd);
-      var hasRealExp = stripTags(x.e || "").trim().length >= 30;
+      var expLen = stripTags(x.e || "").trim().length;
+      var hasDetailedExp = expLen >= 95;
       var hasAnyWrongSection = /Kenapa (?:opsi|pilihan) lain|Pengecoh lainnya|Cek opsi lain|class="pt-s pt-w"|class="ln tk-wr"/.test(html);
       if (!hasAnyWrongSection) {
         var rowsHtml = x.o.map(function (o, j) {
           if (j === x.a) return "";
-          var rsn = embedded[j] || ((isTiuSub && hasRealExp) ? "" : diagnoseWrongOption(x, j, sd));
+          var isUserWrong = (typeof pick === "number" && pick === j);
+          var rsn = embedded[j] || ((isTiuSub && hasDetailedExp && !isUserWrong) ? "" : diagnoseWrongOption(x, j, sd));
           if (!rsn) return "";
           var lbl = /<svg/i.test(String(o || "")) ? ("Gambar " + L[j]) : escHtml(stripTags(o));
           return '<div class="ln"><b>' + L[j] + '.</b> <span class="x">' + lbl + '</span>' +
-            (pick === j ? ' <span class="nt rd">pilihan lu</span>' : '') +
+            (isUserWrong ? ' <span class="nt rd">pilihan lu</span>' : '') +
             '</div><div class="ln" style="font-size:.9em;opacity:.9;margin-bottom:4px">↳ ' + escHtml(rsn) + '</div>';
         }).join("");
         if (rowsHtml) {
+          var hdr = (isTiuSub && hasDetailedExp && typeof pick === "number" && pick !== x.a)
+            ? "Kenapa pilihanmu keliru:"
+            : "Kenapa opsi lain salah:";
           var addBlock = '<div class="pt-w-auto" style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(16,44,82,.16)">' +
-            '<div class="ln"><b>Cek opsi lain:</b></div>' + rowsHtml + '</div>';
+            '<div class="ln"><b>' + hdr + '</b></div>' + rowsHtml + '</div>';
           var lastClose = html.lastIndexOf("</div>");
           if (lastClose > 0) {
             html = html.slice(0, lastClose) + addBlock + html.slice(lastClose);
@@ -318,6 +323,9 @@
             html += addBlock;
           }
         }
+      }
+      if (/Trik Cepat:/i.test(html)) {
+        html = html.replace(/(Trik Cepat:)/gi, '<b class="skd-trik-lbl" style="display:inline-block;margin-top:4px;padding:1px 7px;border-radius:6px;background:rgba(245,158,11,.16);color:inherit">$1</b>');
       }
       return html;
     }
