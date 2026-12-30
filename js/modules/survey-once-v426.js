@@ -64,8 +64,10 @@
   };
 
   var ov = null;
+  var curPreview = false;
 
-  function openSurveyModal() {
+  function openSurveyModal(isPreview) {
+    curPreview = !!isPreview;
     if (!ov) {
       ov = document.createElement("div");
       ov.id = "skdSurvOv";
@@ -93,9 +95,9 @@
         '<div class="skd-sv-hd">' +
           '<div class="skd-sv-hd-l">' +
             '<span class="skd-sv-badge" id="skdSvMoodIc" aria-hidden="true">✨</span>' +
-            '<div><b>Survei Singkat <span class="skd-sv-pill">20 detik</span></b><small>Sekali muncul saja · bantu kami bikin Saku CPNS makin enak</small></div>' +
+            '<div><b>Survei Singkat <span class="skd-sv-pill">20 detik</span></b><small>Sekali isi saja · bantu kami bikin Saku CPNS makin enak</small></div>' +
           "</div>" +
-          '<button type="button" class="skd-sv-x" aria-label="Tutup">&times;</button>' +
+          (curPreview ? '<button type="button" class="skd-sv-x" aria-label="Tutup">&times;</button>' : "") +
         "</div>" +
         '<div class="skd-sv-body">' +
           '<div class="skd-sv-q" style="--d:0">' +
@@ -138,10 +140,7 @@
           '<div id="skdSvErr" class="skd-sv-err" role="alert" hidden></div>' +
         "</div>" +
         '<div class="skd-sv-ft">' +
-          '<div class="skd-sv-skip-grp">' +
-            '<button type="button" class="skd-sv-later">Nanti</button>' +
-            '<button type="button" class="skd-sv-never">Jangan tampilkan lagi</button>' +
-          "</div>" +
+          '<span style="font-size:12px;color:var(--mut,#64748B)">Sekali isi saja · tidak muncul lagi setelah dikirim</span>' +
           '<button type="button" id="skdSvSend" class="skd-sv-send"><span>Kirim Survei</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></button>' +
         "</div>" +
       "</div>";
@@ -166,16 +165,14 @@
     }
     updateProgress();
 
-    function closeWith(stateVal) {
-      lsSet(LS_STATE, stateVal);
+    function closePreview() {
       ov.classList.remove("is-in");
       setTimeout(function () { if (ov) ov.hidden = true; }, 180);
     }
 
-    ov.querySelector(".skd-sv-x").onclick = function () { closeWith("later:" + Date.now()); };
-    ov.querySelector(".skd-sv-later").onclick = function () { closeWith("later:" + Date.now()); };
-    ov.querySelector(".skd-sv-never").onclick = function () { closeWith("skip"); };
-    ov.onclick = function (ev) { if (ev.target === ov) closeWith("later:" + Date.now()); };
+    var xBtn = ov.querySelector(".skd-sv-x");
+    if (xBtn) xBtn.onclick = closePreview;
+    ov.onclick = function (ev) { if (curPreview && ev.target === ov) closePreview(); };
 
     var stars = ov.querySelectorAll("[data-r]");
     function paintStars(val, isHover) {
@@ -359,11 +356,10 @@
     };
   }
 
-  window.__openSurveyOnce = openSurveyModal;
+  window.__openSurveyOnce = function () { openSurveyModal(true); };
 
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && ov && !ov.hidden) {
-      lsSet(LS_STATE, "later:" + Date.now());
+    if (ev.key === "Escape" && curPreview && ov && !ov.hidden) {
       ov.classList.remove("is-in");
       setTimeout(function () { if (ov) ov.hidden = true; }, 180);
     }
