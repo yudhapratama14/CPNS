@@ -240,7 +240,7 @@
             "Menghapus tanda tangan palsu tersebut secara diam-diam saat ruangan sedang kosong"
           ],
           3,
-          "Kunci D. Menegakkan disiplin dan kejujuran secara proporsional serta memberi solusi sesuai prosedur (izin resmi). A/C membiarkan pelanggaran; B terlalu eskalatif untuk langkah awal; E sepihak tanpa edukasi."
+          "Kunci D. Menegakkan disiplin dan kejujuran seimbang serta memberi solusi sesuai prosedur (izin resmi). A/C membiarkan pelanggaran; B terlalu eskalatif untuk langkah awal; E sepihak tanpa edukasi."
         ),
         q(
           "Pimpinan memuji keberhasilan sebuah proyek digital di depan forum rapat dan menyebut nama lu sebagai penggagas utama, padahal ide awalnya lahir dari staf junior yang sedang tidak hadir. Tindakan paling berintegritas yang lu lakukan saat itu adalah...",
@@ -329,7 +329,7 @@
           "Kunci C. Tegas melawan ancaman ideologi melalui jalur hukum/resmi tanpa memperluas sebaran konten radikal (B) dan tanpa main hakim sendiri (A/E)."
         ),
         q(
-          "Seorang teknisi jaringan pemerintah menemukan celah keamanan pada portal layanan publik yang berpotensi membocorkan data kependudukan warga. Hari itu bertepatan dengan hari libur nasional. Sikap paling tepat yang mencerminkan bela negara di era digital adalah...",
+          "Seorang teknisi jaringan pemerintah menemukan celah keamanan pada portal layanan publik yang berpotensi membocorkan data kependudukan warga. Hari itu bertepatan dengan hari libur nasional. Sikap paling tepat yang mencerminkan bela negara saat ini di dunia digital adalah...",
           [
             "Menunggu hari kerja berikutnya agar perbaikan dilakukan sesuai jam operasional resmi",
             "Mencatat temuan di laporan bulanan karena belum ada bukti data yang dicuri",

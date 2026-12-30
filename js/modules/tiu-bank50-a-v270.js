@@ -600,7 +600,7 @@
             "Sebagian warga kota mungkin sedang berada di luar kota saat dihubungi telepon"
           ],
           2,
-          "Kunci C. Coverage bias: kerangka sampel telepon rumah (landline) secara sistematis menyaring generasi muda/pekerja mobile yang justru pengguna utama transportasi berbasis aplikasi."
+          "Kunci C. Coverage bias: kerangka sampel telepon rumah (landline) runtut menyaring generasi muda/pekerja mobile yang justru pengguna utama transportasi berbasis aplikasi."
         ),
         mkQ(
           "Sebuah dinas lingkungan menguji hipotesis bahwa penanaman mangrove mengurangi abrasi pantai. Setelah dua tahun menanam mangrove di Pantai Utara, laju abrasi turun 45%. Temuan manakah yang PALING MEMPERKUAT hipotesis tersebut?",

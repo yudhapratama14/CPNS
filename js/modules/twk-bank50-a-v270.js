@@ -446,7 +446,7 @@
             "Menerapkan pencadangan data, pembaruan keamanan, dan literasi phishing"
           ],
           a: 4,
-          e: "Kunci E. Bela negara di era digital bagi pengelola TIK publik diwujudkan melalui ketahanan siber preventif: backup terisolasi, patching sistem, kontrol akses, dan edukasi anti-phishing untuk melindungi objek vital pelayanan publik."
+          e: "Kunci E. Bela negara saat ini di dunia digital bagi pengelola TIK publik diwujudkan melalui ketahanan siber preventif: backup terisolasi, patching sistem, kontrol akses, dan edukasi anti-phishing untuk melindungi objek vital pelayanan publik."
         },
         {
           q: "Dalam UU Nomor 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, sebuah perusahaan logistik nasional yang memiliki armada kapal angkut dan gudang pangan strategis apabila ditetapkan untuk memperkuat kekuatan pertahanan termasuk ke dalam unsur...",

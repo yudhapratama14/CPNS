@@ -329,7 +329,7 @@
             "Pelestarian kearifan lokal melalui dialog lintas generasi pekerja"
           ],
           a: 0,
-          e: "Kunci A. Bhinneka Tunggal Ika menolak asimilasi paksa (penyeragaman yang menghapus ciri khas lokal) dan mengedepankan integrasi yang tetap merawat keragaman budaya."
+          e: "Kunci A. Bhinneka Tunggal Ika menolak asimilasi paksa (penyeragaman yang menghapus ciri khas lokal) dan mengutamakan integrasi yang tetap merawat keragaman budaya."
         },
         {
           q: "Di sebuah forum daring, seorang warga membanggakan sukunya secara berlebihan sambil meremehkan etos kerja suku lain yang tinggal di daerahnya. Sikap yang berpotensi memecah persatuan bangsa tersebut dikenal sebagai...",
@@ -512,7 +512,7 @@
           e: "Kunci A. UU ASN menetapkan asas non-diskriminatif dan sistem merit; setiap WNI berhak memperoleh kesempatan setara tanpa hambatan asal daerah, suku, atau agama."
         },
         {
-          q: "Sebuah kelompok ekstrem menolak menghormati bendera merah putih dan mengajak warga memutus hubungan sosial dengan tetangga yang berbeda pandangan keagamaan. Ancaman tersebut perlu ditangani secara komprehensif melalui...",
+          q: "Sebuah kelompok ekstrem menolak menghormati bendera merah putih dan mengajak warga memutus hubungan sosial dengan tetangga yang berbeda pandangan keagamaan. Ancaman tersebut perlu ditangani menyeluruh melalui...",
           o: [
             "Pembiaran total atas nama kebebasan berpendapat tanpa batas hukum",
             "Penguatan literasi kebangsaan, dialog moderasi, dan penegakan hukum adil",

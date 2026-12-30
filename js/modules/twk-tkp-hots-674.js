@@ -104,7 +104,7 @@
             "Membentuk kelompok ronda daring tanpa koordinasi aparat"
           ],
           3,
-          "Kunci D. Bela negara nonfisik di era digital menuntut verifikasi fakta, pelaporan ke kanal resmi/aparat, dan klarifikasi terukur. Jebakan C justru memperluas penyebaran hoaks."
+          "Kunci D. Bela negara nonfisik saat ini di dunia digital menuntut verifikasi fakta, pelaporan ke kanal resmi/aparat, dan klarifikasi terukur. Jebakan C justru memperluas penyebaran hoaks."
         ),
         mkQ(
           "Seorang guru honorer mengembangkan aplikasi belajar aksara daerah gratis untuk siswa pelosok dan melatih guru lain memakainya. Aktivitas tersebut paling tepat mencerminkan nilai dasar bela negara...",

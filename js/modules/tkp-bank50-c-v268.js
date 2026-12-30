@@ -160,7 +160,7 @@
         ],
         a: 0,
         s: [5, 2, 1, 3, 4],
-        e: "Skor 5 mengedepankan transparansi, kooperatif terhadap pengawasan internal, dan pencarian terstruktur. Jebakan skor 4 menghambat jadwal audit resmi tanpa pelaporan kondisi riil, sedangkan mencetak ulang tanpa keterangan melanggar integritas bukti."
+        e: "Skor 5 mengutamakan transparansi, kooperatif terhadap pengawasan internal, dan pencarian terstruktur. Jebakan skor 4 menghambat jadwal audit resmi tanpa pelaporan kondisi riil, sedangkan mencetak ulang tanpa keterangan melanggar integritas bukti."
       },
       {
         q: "Atasan memberikan tugas baru yang membutuhkan keterampilan analisis data tingkat lanjut yang belum Anda kuasai, sementara tenggat waktunya dua pekan. Langkah terbaik Anda adalah...",
@@ -303,7 +303,7 @@
         ],
         a: 1,
         s: [4, 5, 1, 3, 2],
-        e: "Skor 5 menjamin kesinambungan layanan publik melalui dokumentasi serah terima yang sistematis dan akuntabel. Jebakan skor 4 hanya memindahkan file mentah tanpa peta prioritas, risiko, dan status tindak lanjut."
+        e: "Skor 5 menjamin kesinambungan layanan publik melalui dokumentasi serah terima yang runtut dan akuntabel. Jebakan skor 4 hanya memindahkan file mentah tanpa peta prioritas, risiko, dan status tindak lanjut."
       },
       {
         q: "Anda menyadari aplikasi layanan publik yang Anda kelola mengalami galat sehingga 40 pemohon menerima notifikasi jadwal yang salah. Langkah pertama paling bertanggung jawab adalah...",
@@ -368,7 +368,7 @@
         ],
         a: 1,
         s: [4, 5, 1, 3, 2],
-        e: "Skor 5 mengedepankan transparansi, akuntabilitas kehadiran, dan kesinambungan agenda kedinasan. Jebakan skor 4 melimpahkan mandat secara informal tanpa sepengetahuan pimpinan yang memberi tugas."
+        e: "Skor 5 mengutamakan transparansi, akuntabilitas kehadiran, dan kesinambungan agenda kedinasan. Jebakan skor 4 melimpahkan mandat secara informal tanpa sepengetahuan pimpinan yang memberi tugas."
       },
       {
         q: "Dalam sebuah proyek lintas kementerian, mitra kerja mengirim draf perjanjian yang mengandung klausul merugikan kepentingan instansi Anda jika terjadi sengketa. Sikap Anda adalah...",
@@ -566,7 +566,7 @@
         ],
         a: 1,
         s: [1, 5, 2, 4, 3],
-        e: "Skor 5 mengedepankan pembinaan sejawat yang santun, proporsional, dan menjaga harmoni keberagaman. Jebakan skor 4 langsung melakukan eskalasi formal untuk pelanggaran awal yang masih dapat diluruskan lewat teguran pribadi."
+        e: "Skor 5 mengutamakan pembinaan sejawat yang santun, proporsional, dan menjaga harmoni keberagaman. Jebakan skor 4 langsung melakukan eskalasi formal untuk pelanggaran awal yang masih dapat diluruskan lewat teguran pribadi."
       },
       {
         q: "Di sekolah mitra binaan dinas, ditemukan buku bacaan sumbangan luar yang berisi ajaran kekerasan terhadap kelompok berbeda pandangan. Langkah pertama paling tepat adalah...",
@@ -722,7 +722,7 @@
         ],
         a: 3,
         s: [3, 1, 4, 5, 2],
-        e: "Skor 5 mengedepankan sinergi multipihak, keadilan dengar pendapat, dan klarifikasi fakta cepat untuk mencegah konflik meluas. Jebakan skor 4 langsung mengambil langkah represif tanpa verifikasi dan dialog tokoh lokal."
+        e: "Skor 5 mengutamakan sinergi multipihak, keadilan dengar pendapat, dan klarifikasi fakta cepat untuk mencegah konflik meluas. Jebakan skor 4 langsung mengambil langkah represif tanpa verifikasi dan dialog tokoh lokal."
       },
       {
         q: "Seorang mahasiswa magang di unit Anda mengunggah tulisan opini di blog pribadinya yang membenarkan aksi kekerasan terhadap kelompok minoritas. Tindakan Anda sebagai pembimbing lapangan adalah...",

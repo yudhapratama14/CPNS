@@ -188,7 +188,7 @@
         return vTop ? (h1 + h2 + v1 + v2) : (v1 + v2 + h1 + h2);
       }
 
-      /* Soal 3: ? di kiri-bawah (2,0). Kolom 0 & 2: horizontal hitam di belakang vertikal putih; Kolom 1: vertikal hitam di belakang horizontal putih. Titik lubang berpindah sistematis */
+      /* Soal 3: ? di kiri-bawah (2,0). Kolom 0 & 2: horizontal hitam di belakang vertikal putih; Kolom 1: vertikal hitam di belakang horizontal putih. Titik lubang berpindah runtut */
       var g3 = [
         [weaveCell(0, 1, 0), weaveCell(1, 0, 4), weaveCell(0, 1, 2)],
         [weaveCell(0, 1, 1), weaveCell(1, 0, 5), weaveCell(0, 1, 3)],

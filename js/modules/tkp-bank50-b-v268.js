@@ -42,7 +42,7 @@
           o: [
             "Menyetujui usulan tersebut karena mayoritas pegawai memang merayakannya dan anggaran sedang ketat",
             "Menghapus seluruh dekorasi hari besar keagamaan sepanjang tahun agar tidak memicu perdebatan di kantor",
-            "Menampilkan ucapan lintas hari besar secara proporsional sesuai kalender nasional",
+            "Menampilkan ucapan lintas hari besar seimbang sesuai kalender nasional",
             "Mengadakan pemungutan suara tertutup di grup kantor agar keputusan dianggap demokratis dan objektif",
             "Menyerahkan pemasangan dekorasi di lobi kepada tiap bidang sesuai keyakinan kepala bidangnya"
           ],
@@ -316,7 +316,7 @@
             "Menolak usulan komunitas seni lokal karena acara kementerian harus selalu tampil serba modern dan ringkas",
             "Menyetujui seluruh permintaan komunitas lokal tanpa menyesuaikan durasi dengan susunan protokol acara resmi",
             "Mengalihkan penampilan seni lokal ke area parkir luar gedung agar tidak mengganggu jalannya acara utama",
-            "Memadukan pertunjukan seni lokal secara proporsional dalam susunan acara resmi",
+            "Memadukan pertunjukan seni lokal seimbang dalam susunan acara resmi",
             "Meminta komunitas seni lokal tampil secara sukarela pada sesi penutupan setelah seluruh pejabat pulang"
           ],
           a: 3,

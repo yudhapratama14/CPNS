@@ -130,7 +130,7 @@
           '</svg>'
       },
       figural: {
-        tag: "Baca pola rotasi, cermin, dan perubahan elemen gambar secara sistematis!",
+        tag: "Baca pola rotasi, cermin, dan perubahan elemen gambar runtut!",
         svg: '<svg viewBox="0 0 116 96" width="106" height="88" fill="none">' +
           '<rect x="14" y="22" width="24" height="24" rx="5" fill="#E0F2FE" stroke="#102C52" stroke-width="2"/>' +
           '<polygon points="26,27 33,41 19,41" fill="#102C52"/>' +

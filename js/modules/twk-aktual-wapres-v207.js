@@ -37,7 +37,7 @@
       },
       {
         id: "uud",
-        q: "Menanggapi putusan hukum terkait pemenuhan persyaratan konstitusional jabatan Wakil Presiden yang diikuti pengunduran diri, Presiden menyatakan menerima keputusan tersebut dengan hormat demi mengedepankan kepentingan bangsa serta kepastian hukum. Sikap Presiden tersebut paling tepat mencerminkan prinsip...",
+        q: "Menanggapi putusan hukum terkait pemenuhan persyaratan konstitusional jabatan Wakil Presiden yang diikuti pengunduran diri, Presiden menyatakan menerima keputusan tersebut dengan hormat demi mengutamakan kepentingan bangsa serta kepastian hukum. Sikap Presiden tersebut paling tepat mencerminkan prinsip...",
         o: [
           "Kedaulatan eksekutif sebagai pemegang kekuasaan tertinggi dalam menafsirkan seluruh putusan peradilan",
           "Kebebasan diskresi kepala negara untuk mengesampingkan syarat administratif demi menjaga soliditas koalisi",

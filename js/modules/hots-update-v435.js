@@ -672,7 +672,7 @@
       },
       {
         id: "bela",
-        q: "Di era transformasi digital, serangan siber terhadap basis data layanan publik menjadi ancaman non-militer yang serius. Bentuk bela negara paling konkret yang dapat dilakukan ASN sesuai profesinya adalah...",
+        q: "Di zaman serba digital, serangan siber terhadap basis data layanan publik menjadi ancaman non-militer yang serius. Bentuk bela negara paling konkret yang dapat dilakukan ASN sesuai profesinya adalah...",
         o: [
           "Menjaga kerahasiaan data negara, menerapkan keamanan akun kerja, dan memverifikasi informasi sebelum disebarkan",
           "Mengikuti pelatihan penggunaan senjata api di markas militer setiap akhir pekan secara mandiri",

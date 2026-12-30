@@ -362,7 +362,7 @@
             "Membiarkan perdebatan berlanjut tanpa jadwal penggunaan batik yang jelas"
           ],
           3,
-          "Kunci D. Menghargai kearifan lokal sekaligus merayakan kekayaan nusantara secara proporsional tanpa membebani pegawai (B) atau menghapus ekspresi budaya (A)."
+          "Kunci D. Menghargai kearifan lokal sekaligus merayakan kekayaan nusantara seimbang tanpa membebani pegawai (B) atau menghapus ekspresi budaya (A)."
         ),
         q(
           "Dalam sebuah proyek sosial desa, warga dari berbagai latar belakang keyakinan bekerja sama membangun jembatan bambu untuk akses sekolah anak-anak. Tindakan ini merupakan contoh nyata dari...",

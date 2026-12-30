@@ -57,7 +57,7 @@
     '<h4>Aturan Emas Sosial Budaya &amp; Beda Tipis Skor 5 vs Skor 4</h4>' +
     '<ul>' +
       '<li><b>Adaptif saat ditempatkan di daerah baru:</b> Pelajari bahasa/sapaan dasar serta adat setempat agar komunikasi layanan lebih hangat dan diterima warga.</li>' +
-      '<li><b>Hormati tradisi tanpa mengorbankan netralitas &amp; SOP:</b> Hadir/menghormati kegiatan warga secara proporsional, namun tetap menolak perlakuan istimewa atau diskriminasi layanan berdasar suku/agama.</li>' +
+      '<li><b>Hormati tradisi tanpa mengorbankan netralitas &amp; SOP:</b> Hadir/menghormati kegiatan warga seimbang, namun tetap menolak perlakuan istimewa atau diskriminasi layanan berdasar suku/agama.</li>' +
       '<li><b>Beda Skor 5 vs Skor 4:</b> <b>Skor 4</b> sebatas <i>"tidak mengganggu dan bersikap sopan dari jauh"</i> (toleransi pasif). <b>Skor 5</b> aktif <b>beradaptasi, membangun jembatan komunikasi lintas budaya, dan memastikan layanan inklusif</b>.</li>' +
     '</ul>'
   );

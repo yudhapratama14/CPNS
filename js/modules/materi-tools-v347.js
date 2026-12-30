@@ -207,7 +207,7 @@
     figmatriks: { src: "audio/materi/figmatriks.mp3", dur: "1:36", title: "Ringkasan Audio · Penalaran Matriks", sub: "4 pola matriks 3x3 & trik pindah cek kolom" },
     figserial: { src: "audio/materi/figserial.mp3", dur: "1:25", title: "Ringkasan Audio · Figural Serial", sub: "Teknik pecah objek ganda & langkah bertingkat" },
     pel: { src: "audio/materi/pel.mp3", dur: "7:07", title: "Ringkasan Audio · Pelayanan Publik", sub: "Tangga skor 5-1, jalur prioritas, studi kasus & taat SOP" },
-    jej: { src: "audio/materi/jej.mp3", dur: "6:17", title: "Ringkasan Audio · Jejaring Kerja", sub: "Kolaborasi sinergis, mediasi konflik & anti hero syndrome" },
+    jej: { src: "audio/materi/jej.mp3", dur: "6:17", title: "Ringkasan Audio · Jejaring Kerja", sub: "Kolaborasi kompak, mediasi konflik & anti hero syndrome" },
     sos: { src: "audio/materi/sos.mp3", dur: "6:16", title: "Ringkasan Audio · Sosial Budaya", sub: "Adaptif kearifan lokal, inklusif & pendekatan persuasif" },
     tik: { src: "audio/materi/tik.mp3", dur: "6:26", title: "Ringkasan Audio · Adaptasi TIK", sub: "Pro-inovasi, dampingi rekan, anti phishing & keamanan data" },
     prof: { src: "audio/materi/prof.mp3", dur: "6:21", title: "Ringkasan Audio · Profesionalisme", sub: "Skala prioritas, akui salah + solusi, anti baper & netralitas" },
