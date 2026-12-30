@@ -28,19 +28,33 @@
     if (b) b.click();
   }
 
-  /* ---- #91: Background Auto-Sync & #96: Auto-Snapshot (Max 3 Versions) ---- */
+  /* ---- #91: Background Auto-Sync & #96: Auto-Snapshot (Max 2 Compact Versions, anti-bengkak) ---- */
+  function compactHistForSnap(histRaw) {
+    if (!histRaw || histRaw.length <= 25000) return histRaw || "[]";
+    try {
+      var arr = JSON.parse(histRaw);
+      if (!Array.isArray(arr)) return "[]";
+      return JSON.stringify(arr.slice(0, 15).map(function (r) {
+        return r && typeof r === "object"
+          ? { t: r.t, p: r.p, twk: r.twk, tiu: r.tiu, tkp: r.tkp, tot: r.tot, l: r.l, m: r.m }
+          : r;
+      }));
+    } catch (e) { return "[]"; }
+  }
   function saveSnapshot(reason) {
     try {
       var pr = lsGet("skd-progress", "{}");
-      var hist = lsGet("arena-hist", "[]");
+      var hist = compactHistForSnap(lsGet("arena-hist", "[]"));
       var drill = lsGet("skd-drill-hist", "[]");
       var snaps = lsJson("skd-pro-snapshots", []);
       if (!Array.isArray(snaps)) snaps = [];
       var sig = pr.length + ":" + hist.length + ":" + drill.length;
       if (snaps[0] && snaps[0].sig === sig) return;
       snaps.unshift({ t: Date.now(), reason: reason || "Auto-backup", sig: sig, pr: pr, hist: hist, drill: drill });
-      if (snaps.length > 3) snaps = snaps.slice(0, 3);
-      lsSet("skd-pro-snapshots", JSON.stringify(snaps));
+      if (snaps.length > 2) snaps = snaps.slice(0, 2);
+      var out = JSON.stringify(snaps);
+      if (out.length > 100000) out = JSON.stringify(snaps.slice(0, 1));
+      lsSet("skd-pro-snapshots", out);
     } catch (e) {}
   }
 

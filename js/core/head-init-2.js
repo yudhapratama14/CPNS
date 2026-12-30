@@ -206,8 +206,9 @@ if(window.ResizeObserver){window.ResizeObserver=class extends ResizeObserver{con
     }
   } catch (e) {}
 
-  /* #19: Pembersihan otomatis cache offline & key legacy usang saat idle */
-  var cleanIdle = function () {
+  /* #19 & v495: Pembersihan otomatis cache offline, snapshot bengkak & key legacy agar localStorage tidak pernah penuh (anti-crash iOS) */
+  function skdCleanStorage() {
+    var freed = 0;
     try {
       var offKeys = [];
       for (var i = 0; i < localStorage.length; i++) {
@@ -215,19 +216,71 @@ if(window.ResizeObserver){window.ResizeObserver=class extends ResizeObserver{con
         if (!k) continue;
         if (k === "skd-ar-hist") {
           var v = localStorage.getItem(k);
-          if (!v || v === "[]") localStorage.removeItem(k);
+          if (!v || v === "[]" || localStorage.getItem("arena-hist")) {
+            freed += (v || "").length * 2;
+            localStorage.removeItem(k);
+          }
         } else if (/^skd-offcache-/.test(k)) {
           offKeys.push(k);
         }
       }
-      if (offKeys.length > 12) {
-        offKeys.slice(0, offKeys.length - 12).forEach(function (k) {
-          try { localStorage.removeItem(k); } catch (e) {}
+      /* Sisakan maksimal 3 cache offline terbaru saja */
+      if (offKeys.length > 3) {
+        offKeys.slice(0, offKeys.length - 3).forEach(function (k) {
+          try {
+            freed += (localStorage.getItem(k) || "").length * 2;
+            localStorage.removeItem(k);
+          } catch (e) {}
+        });
+      }
+      /* Pangkas skd-pro-snapshots jika > 80 KB (sering membengkak jadi 4-6 MB karena duplikat arena-hist 3x!) */
+      var snapsRaw = localStorage.getItem("skd-pro-snapshots");
+      if (snapsRaw && snapsRaw.length > 80000) {
+        try {
+          var arr = JSON.parse(snapsRaw);
+          if (Array.isArray(arr)) {
+            var compact = arr.slice(0, 2).map(function (s) {
+              var hStr = s && s.hist ? String(s.hist) : "[]";
+              if (hStr.length > 25000) {
+                try {
+                  var ha = JSON.parse(hStr);
+                  if (Array.isArray(ha)) {
+                    hStr = JSON.stringify(ha.slice(0, 15).map(function (r) {
+                      return r && typeof r === "object" ? { t: r.t, p: r.p, twk: r.twk, tiu: r.tiu, tkp: r.tkp, tot: r.tot, l: r.l, m: r.m } : r;
+                    }));
+                  }
+                } catch (_) { hStr = "[]"; }
+              }
+              return { t: s.t, reason: s.reason, sig: s.sig, pr: s.pr, hist: hStr, drill: s.drill };
+            });
+            var nextRaw = JSON.stringify(compact);
+            freed += Math.max(0, (snapsRaw.length - nextRaw.length) * 2);
+            localStorage.setItem("skd-pro-snapshots", nextRaw);
+          }
+        } catch (_) {
+          freed += snapsRaw.length * 2;
+          localStorage.removeItem("skd-pro-snapshots");
+        }
+      }
+      /* Jika masih > 1400 KB, hapus seluruh skd-offcache-* */
+      var totB = 0;
+      for (var j = 0; j < localStorage.length; j++) {
+        var jk2 = localStorage.key(j);
+        if (jk2) totB += (jk2.length + (localStorage.getItem(jk2) || "").length) * 2;
+      }
+      if (totB > 1400 * 1024) {
+        offKeys.forEach(function (k) {
+          try {
+            var ov = localStorage.getItem(k);
+            if (ov) { freed += ov.length * 2; localStorage.removeItem(k); }
+          } catch (e) {}
         });
       }
     } catch (e) {}
-  };
-  if (typeof requestIdleCallback === "function") requestIdleCallback(cleanIdle, { timeout: 5000 });
-  else setTimeout(cleanIdle, 4500);
+    return Math.round(freed / 1024);
+  }
+  window.__skdCleanStorage = skdCleanStorage;
+  if (typeof requestIdleCallback === "function") requestIdleCallback(skdCleanStorage, { timeout: 2500 });
+  else setTimeout(skdCleanStorage, 1800);
 })();
 ;

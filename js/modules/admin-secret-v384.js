@@ -186,12 +186,16 @@
     var qN = 0, mN = 0, lsBytes = 0;
     if (qzMap) Object.keys(qzMap).forEach(function (k) { if (Array.isArray(qzMap[k])) qN += qzMap[k].length; });
     if (matMap) mN = Object.keys(matMap).filter(function (k) { return k.indexOf("__") !== 0; }).length;
+    var topKeys = [];
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
         if (!k) continue;
-        lsBytes += (k.length + (localStorage.getItem(k) || "").length) * 2;
+        var b = (k.length + (localStorage.getItem(k) || "").length) * 2;
+        lsBytes += b;
+        topKeys.push({ k: k, kb: b / 1024 });
       }
+      topKeys.sort(function (a, b) { return b.kb - a.kb; });
     } catch (e) {}
     var kb = lsBytes / 1024;
     var pct = Math.min(100, Math.round((kb / 1800) * 100));
@@ -219,7 +223,7 @@
     } catch (e) {}
 
     return {
-      qN: qN, mN: mN, kb: kb.toFixed(1), pct: pct,
+      qN: qN, mN: mN, kb: kb.toFixed(1), pct: pct, topKeys: topKeys.slice(0, 3),
       pro: pro, simOn: simOn, tier: tier, lite: lite,
       swOn: swOn, errs: errs, ver: ver,
       dcl: dcl, loadMs: loadMs, fcp: fcp,
@@ -455,6 +459,10 @@
         '<div class="adm-meter-box">' +
           '<div class="adm-meter-top"><span>LocalStorage: <b>' + st.kb + ' KB</b> / 1.800 KB (' + st.pct + '%)</span><span>SW: <b>' + esc(cacheStr) + '</b></span></div>' +
           '<div class="adm-meter"><i class="is-' + meterCls + '" style="width:' + st.pct + '%"></i></div>' +
+          '<div class="adm-meter-top" style="margin-top:8px;font-size:11.5px;opacity:.85;flex-wrap:wrap;gap:6px">' +
+            '<span>Terbesar: ' + (st.topKeys && st.topKeys.length ? st.topKeys.map(function (x) { return '<code>' + esc(x.k) + '</code> (' + x.kb.toFixed(0) + ' KB)'; }).join(", ") : "-") + '</span>' +
+            '<button type="button" class="adm-btn sm" id="admCleanLs">Bersihkan Cache</button>' +
+          '</div>' +
         '</div>' +
       '</div>' +
 
@@ -996,6 +1004,12 @@
       var clr = box.querySelector("#admClrErr");
       if (clr) clr.onclick = function () {
         if (window.__skdDiag && typeof window.__skdDiag.clearErrors === "function") window.__skdDiag.clearErrors();
+        renderPanel(ov);
+      };
+      var clLs = box.querySelector("#admCleanLs");
+      if (clLs) clLs.onclick = function () {
+        var freed = (typeof window.__skdCleanStorage === "function") ? window.__skdCleanStorage() : 0;
+        notify(freed > 0 ? ("Berhasil bersihkan " + freed + " KB cache sampah (progres tetap aman).") : "Cache sudah bersih.");
         renderPanel(ov);
       };
     } else if (tab === "don") {
