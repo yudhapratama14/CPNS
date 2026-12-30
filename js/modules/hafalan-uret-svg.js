@@ -203,21 +203,23 @@
       title: "Uret-uretan Hafalan: Tabel Sakti Silogisme & Hukum De Morgan",
       sub: "Hafal 3 pola sah & 1 jebakan sesat pikir yang paling sering keluar di TIU!",
       svg:
-        '<svg viewBox="0 0 640 195" width="100%" role="img" aria-label="Uret-uretan hafalan TIU Verbal">' +
-        '<rect x="6" y="6" width="628" height="183" rx="16" fill="#FFFDF5" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 4"/>' +
-        '<text x="24" y="34" font-family="Coret,cursive" font-size="18" font-weight="700" fill="#102C52">RUMUS SAKTI PENALARAN LOGIS (SILOGISME):</text>' +
-        '<rect x="24" y="48" width="188" height="62" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>' +
-        '<text x="118" y="70" text-anchor="middle" font-size="12" font-weight="900" fill="#166534">✓ MODUS TOLLENS</text>' +
-        '<text x="118" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E293B">P → Q, ternyata ¬Q ⇒ ¬P</text>' +
-        '<rect x="226" y="48" width="188" height="62" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>' +
-        '<text x="320" y="70" text-anchor="middle" font-size="12" font-weight="900" fill="#0369A1">✓ SILOGISME RANTAI</text>' +
-        '<text x="320" y="92" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E293B">P → Q dan Q → R ⇒ P → R</text>' +
-        '<rect x="428" y="48" width="188" height="62" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>' +
-        '<text x="522" y="70" text-anchor="middle" font-size="12" font-weight="900" fill="#991B1B">✕ SESAT PIKIR!</text>' +
-        '<text x="522" y="92" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">P → Q, ternyata Q ⇒ P (SALAH!)</text>' +
-        '<rect x="24" y="122" width="592" height="52" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>' +
-        '<text x="38" y="143" font-size="12" font-weight="800" fill="#92400E">DE MORGAN:  ¬(P ∧ Q) = ¬P ∨ ¬Q   ·   ¬(P ∨ Q) = ¬P ∧ ¬Q   ·   ¬(P → Q) = P ∧ ¬Q</text>' +
-        '<text x="38" y="162" font-size="11.5" font-weight="700" fill="#1E293B">KUANTOR: "Semua" + "Sebagian" hanya boleh disimpulkan "Sebagian" (jangan pilih "Semua"!)</text>' +
+        '<svg viewBox="0 0 640 226" width="100%" role="img" aria-label="Uret-uretan hafalan TIU Verbal">' +
+        '<rect x="6" y="6" width="628" height="214" rx="16" fill="#FFFDF5" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 4"/>' +
+        '<text x="24" y="32" font-family="Coret,cursive" font-size="18" font-weight="700" fill="#102C52">RUMUS SAKTI PENALARAN LOGIS (SILOGISME):</text>' +
+        '<text x="24" y="48" font-size="11" font-weight="700" fill="#475569">Kamus simbol:  → = maka   ·   ¬ / ~ = tidak/bukan   ·   ∧ = dan/tapi   ·   ∨ = atau</text>' +
+        '<rect x="24" y="58" width="188" height="60" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>' +
+        '<text x="118" y="79" text-anchor="middle" font-size="12" font-weight="900" fill="#166534">✓ MODUS TOLLENS</text>' +
+        '<text x="118" y="100" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E293B">P → Q, ternyata ¬Q ⇒ ¬P</text>' +
+        '<rect x="226" y="58" width="188" height="60" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>' +
+        '<text x="320" y="79" text-anchor="middle" font-size="12" font-weight="900" fill="#0369A1">✓ SILOGISME RANTAI</text>' +
+        '<text x="320" y="100" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1E293B">P → Q dan Q → R ⇒ P → R</text>' +
+        '<rect x="428" y="58" width="188" height="60" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8"/>' +
+        '<text x="522" y="79" text-anchor="middle" font-size="12" font-weight="900" fill="#991B1B">✕ SESAT PIKIR!</text>' +
+        '<text x="522" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">P → Q, ternyata Q ⇒ P (SALAH!)</text>' +
+        '<rect x="24" y="128" width="592" height="78" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>' +
+        '<text x="38" y="149" font-size="12" font-weight="800" fill="#92400E">DE MORGAN:  ¬(P ∧ Q) = ¬P ∨ ¬Q   ·   ¬(P ∨ Q) = ¬P ∧ ¬Q   ·   ¬(P → Q) = P ∧ ¬Q</text>' +
+        '<text x="38" y="169" font-size="11.5" font-weight="700" fill="#78350F">Biar paham: P → Q sama dengan ¬P ∨ Q ("tidak P atau Q"). Ingkarannya ¬(¬P ∨ Q) = P ∧ ¬Q ("P terjadi TAPI Q tidak")!</text>' +
+        '<text x="38" y="191" font-size="11.5" font-weight="700" fill="#1E293B">KUANTOR: "Semua" + "Sebagian" hanya boleh disimpulkan "Sebagian" (jangan pilih "Semua"!)</text>' +
         '</svg>'
     },
     numerik: {

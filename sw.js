@@ -1,4 +1,4 @@
-const V = 'saku-cpns-v429';
+const V = 'saku-cpns-v430';
 const CORE = [
   "./","index.html","manifest.json","icon-192.png","icon-512.png",
   "css/core.css","css/body.css?v=395","css/ui-upgrade.css?v=288","css/sidebar.css?v=13",
@@ -8,7 +8,7 @@ const CORE = [
   "css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=11","css/craft-polish-v253.css?v=288","css/reading-calm-v259.css?v=8","css/features-v270.css?v=2","css/uiux-p0p1-v280.css?v=298","css/uiux-p2-v282.css?v=343","css/uiux-p3-v283.css?v=300","css/materi-pedagogi-v287.css?v=2","css/community-perf-v295.css?v=300","css/progres-pro-v296.css?v=2","css/lite-kentang-v300.css?v=428",
   "js/core/config.js?v=386","js/core/head-init.js","js/core/head-init-2.js","js/core/head-init-3.js?v=323",
   "js/modules/ui-ux-upgrade.js?v=25","js/modules/perf-and-pdf.js?v=306","js/modules/ux-plus.js?v=366",
-  "js/modules/progres-and-extras.js?v=358","js/modules/hafalan-uret-svg.js?v=4","js/modules/tkp-materi-luas-674.js?v=394",
+  "js/modules/progres-and-extras.js?v=358","js/modules/hafalan-uret-svg.js?v=430","js/modules/tkp-materi-luas-674.js?v=394",
   "js/modules/arena-plus.js?v=370","js/modules/scratchpad-battle-sm2.js?v=366","js/modules/ux-pro-v116.js?v=328",
   "js/modules/ux-pro-v117.js?v=381","js/modules/ux-pro-v118.js?v=366","js/modules/battle-realtime-v118.js?v=4",
   "js/modules/user-feedback-v167.js?v=4","js/modules/ux-polish-v178.js?v=3","js/modules/ux-unbelievable-v179.js?v=366",
