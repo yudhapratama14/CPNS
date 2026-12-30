@@ -669,6 +669,32 @@
         ],
         a: 1,
         e: "Kunci B. Pasal 24A ayat (1) UUD 1945 menegaskan Mahkamah Agung (MA) berwenang menguji peraturan perundang-undangan di bawah UU (seperti PP, Perpres, Perda) terhadap UU. Sementara Mahkamah Konstitusi (Pasal 24C) menguji UU terhadap UUD 1945. Opsi C, D, dan E tidak memiliki kewenangan judicial review. Trik Cepat: UU vs UUD = MK (Pasal 24C); di bawah UU vs UU = MA (Pasal 24A)."
+      },
+      {
+        id: "bela",
+        q: "Di era transformasi digital, serangan siber terhadap basis data layanan publik menjadi ancaman non-militer yang serius. Bentuk bela negara paling konkret yang dapat dilakukan ASN sesuai profesinya adalah...",
+        o: [
+          "Menjaga kerahasiaan data negara, menerapkan keamanan akun kerja, dan memverifikasi informasi sebelum disebarkan",
+          "Mengikuti pelatihan penggunaan senjata api di markas militer setiap akhir pekan secara mandiri",
+          "Menghapus seluruh layanan berbasis internet di instansi agar data kembali dicatat manual di kertas",
+          "Membalas serangan peretas secara pribadi melalui komunitas forum daring tanpa koordinasi pimpinan",
+          "Menyerahkan seluruh tanggung jawab keamanan data sepenuhnya kepada operator komputer tanpa ikut menjaga"
+        ],
+        a: 0,
+        e: "Kunci A. Bela negara modern (UU No. 23/2019 tentang PSDN) mencakup pengabdian sesuai profesi menghadapi ancaman non-militer seperti kejahatan siber dan disinformasi. Opsi B keliru karena ancaman bersifat non-militer, C anti-kemajuan, D melanggar prosedur hukum, dan E abai tanggung jawab. Trik Cepat: Bela Negara ASN = jalankan tugas profesi dengan amanah, disiplin, dan jaga aset/data negara."
+      },
+      {
+        id: "pancasila",
+        q: "Pemerintah daerah mengalihkan sebagian anggaran seremonial dinas untuk membangun fasilitas air bersih dan akses jalan di desa terpencil agar warga merasakan manfaat pembangunan secara merata. Kebijakan ini paling tepat mencerminkan pengamalan Pancasila terutama...",
+        o: [
+          "Sila ke-1 karena mendorong kegiatan keagamaan di wilayah pedesaan",
+          "Sila ke-2 karena menolong satu warga yang sedang terkena musibah mendadak",
+          "Sila ke-3 karena menyeragamkan budaya seluruh desa agar tidak berbeda",
+          "Sila ke-4 karena memaksa warga menerima keputusan pemerintah tanpa dialog",
+          "Sila ke-5 karena mewujudkan pemerataan kesejahteraan sosial dan menghindari pemborosan"
+        ],
+        a: 4,
+        e: "Kunci E. Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia) menitikberatkan pemerataan hasil pembangunan, kepentingan publik luas, serta menghindari gaya hidup mewah/pemborosan. Bedakan dengan Sila ke-2 yang fokus pada harkat/martabat kemanusiaan personal. Trik Cepat: Ada kata kunci 'pemerataan pembangunan / tidak boros / akses publik luas' = langsung kunci Sila ke-5."
       }
     ];
 
@@ -1110,6 +1136,74 @@
         o: ["B dan E", "F dan E", "E dan F", "C dan E", "F dan B"],
         a: 1,
         e: "Kunci B. Isi slot Senin-Sabtu langkah demi langkah: Senin = A (diketahui); Selasa = C (tepat setelah A); Kamis = D (diketahui). Sisa slot sebelum D tinggal Rabu, maka Rabu = B (memenuhi syarat bukan Senin/Sabtu dan sebelum D). Sisa slot Jumat dan Sabtu untuk E dan F. Karena E setelah F, maka Jumat = F dan Sabtu = E. Trik Cepat: Kunci dulu hari pasti (Senin=A, Kamis=D), lalu ikat pasangan wajib (A-C) sebelum mengisi sisanya."
+      },
+      {
+        id: "hitung",
+        q: "Nilai dari (87,5% x 48) + (55^2 - 45^2) / 100 adalah...",
+        o: ["48", "50", "52", "54", "56"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Ingat pecahan istimewa 87,5% = 7/8, maka (7/8) x 48 = 7 x 6 = 42. Langkah 2: Pakai rumus selisih kuadrat a^2 - b^2 = (a + b)(a - b), jadi (55 + 45)(55 - 45) / 100 = (100 x 10) / 100 = 10. Langkah 3: Jumlahkan 42 + 10 = 52. Trik Cepat: Jangan pernah kuadratkan 55 dan 45 manual! Langsung ubah 87,5% = 7/8 dan pakai (a+b)(a-b)."
+      },
+      {
+        id: "deret",
+        q: "Tentukan bilangan berikutnya dari barisan: 3, 7, 14, 24, 37, ...",
+        o: ["50", "51", "52", "53", "55"],
+        a: 3,
+        e: "Kunci D. Hitung selisih antar suku (tingkat 1): 7-3 = +4, 14-7 = +7, 24-14 = +10, 37-24 = +13. Terlihat selisihnya naik tetap +3 setiap langkah (tingkat 2). Maka selisih berikutnya adalah 13 + 3 = +16. Jadi angka berikutnya = 37 + 16 = 53. Trik Cepat: Begitu selisih pertama tidak sama (+4, +7, +10, +13), langsung cek selisih dari selisihnya (+3 tetap)!"
+      },
+      {
+        id: "banding",
+        q: "Suatu proyek renovasi direncanakan selesai dalam 20 hari oleh 18 pekerja. Setelah dikerjakan 8 hari, proyek terhenti selama 4 hari karena hujan lebat. Agar proyek selesai tepat waktu, banyak pekerja tambahan yang dibutuhkan adalah...",
+        o: ["6 orang", "8 orang", "9 orang", "12 orang", "27 orang"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Sisa hari rencana = 20 - 8 = 12 hari (oleh 18 pekerja). Langkah 2: Karena terhenti 4 hari, sisa waktu efektif = 12 - 4 = 8 hari. Langkah 3 (berbalik nilai): Total pekerja = (18 x 12) / 8 = 216 / 8 = 27 orang. Langkah 4: Yang ditanya TAMBAHAN pekerja = 27 - 18 = 9 orang. Opsi E (27) jebakan lupa dikurangi 18. Trik Cepat: Rumus instan tambahan pekerja = (Pekerja awal x Hari libur) / Sisa hari efektif = (18 x 4) / 8 = 9!"
+      },
+      {
+        id: "cerita",
+        q: "Mesin cetak A mampu menyelesaikan 1 paket modul dalam 6 jam, sedangkan Mesin cetak B mampu menyelesaikan paket yang sama dalam 3 jam. Jika kedua mesin dioperasikan bersama-sama, waktu yang dibutuhkan untuk menyelesaikan 1 paket modul adalah...",
+        o: ["1,5 jam", "2 jam", "2,5 jam", "4,5 jam", "9 jam"],
+        a: 1,
+        e: "Kunci B. Gunakan rumus kerja bersama 2 pihak: t = (A x B) / (A + B) = (6 x 3) / (6 + 3) = 18 / 9 = 2 jam. Opsi D (4,5 jam) adalah jebakan rata-rata biasa yang salah kaprah karena kerja bareng pasti lebih cepat dari mesin tercepat (3 jam). Trik Cepat: Kerja bareng 2 mesin/orang = Kali dibagi Tambah -> (6x3)/(6+3) = 2 jam!"
+      },
+      {
+        id: "cerita",
+        q: "Sebuah kemeja kerja berharga Rp200.000 mendapat diskon 20%, lalu di kasir mendapat tambahan diskon 10% dari harga setelah diskon pertama. Berapakah harga akhir yang harus dibayar?",
+        o: ["Rp140.000", "Rp144.000", "Rp148.000", "Rp150.000", "Rp160.000"],
+        a: 1,
+        e: "Kunci B. Diskon 20% artinya bayar 80% (0,8). Diskon tambahan 10% artinya bayar 90% (0,9). Maka harga akhir = Rp200.000 x 0,8 x 0,9 = Rp200.000 x 0,72 = Rp144.000. Opsi A (Rp140.000) adalah jebakan menjumlahkan diskon langsung jadi 30%! Trik Cepat: Diskon bertingkat TIDAK boleh dijumlahkan langsung; langsung kalikan persentase bayarnya (0,8 x 0,9 = 0,72)."
+      },
+      {
+        id: "silo",
+        q: "Semua peserta yang lolos ambang batas SKD memperoleh kartu ujian SKB. Sebagian peserta dari Instansi X tidak memperoleh kartu ujian SKB. Kesimpulan yang sah adalah...",
+        o: [
+          "Semua peserta dari Instansi X tidak lolos ambang batas SKD",
+          "Sebagian peserta dari Instansi X tidak lolos ambang batas SKD",
+          "Sebagian peserta yang lolos SKD berasal dari Instansi X",
+          "Tidak ada peserta dari Instansi X yang memperoleh kartu ujian SKB",
+          "Semua peserta yang memperoleh kartu ujian SKB berasal dari Instansi X"
+        ],
+        a: 1,
+        e: "Kunci B. Premis 1: Lolos SKD -> Dapat Kartu SKB. Kontraposisinya yang setara: Tidak Dapat Kartu SKB -> Tidak Lolos SKD. Premis 2: Sebagian Instansi X tidak dapat kartu SKB. Gabungkan: Sebagian peserta dari Instansi X tidak lolos ambang batas SKD. Opsi A dan D salah karena premis kedua hanya menyebut 'sebagian'. Trik Cepat: Ada premis 'Semua' + 'Sebagian' -> kesimpulan wajib mengandung 'Sebagian'!"
+      },
+      {
+        id: "analitis",
+        q: "Enam orang (A, B, C, D, E, F) duduk melingkar menghadap pusat meja bundar dengan jarak sama. A duduk berhadapan dengan D. B duduk tepat di sebelah kanan A, sedangkan E tepat di sebelah kiri D. Jika C duduk tepat di sebelah kiri A, maka orang yang duduk tepat di sebelah kanan D adalah...",
+        o: ["B", "C", "E", "F", "A"],
+        a: 3,
+        e: "Kunci D. Gambar cepat jam dinding (menghadap pusat meja): taruh A di jam 12, maka D di jam 6 (berhadapan). Duduk di jam 12 menghadap pusat: tangan kanan = jam 10 (B), tangan kiri = jam 2 (C). Duduk di jam 6 menghadap pusat: tangan kiri = jam 8 (E). Sisa 1 kursi kosong hanya jam 4 = F, yang tepat berada di sebelah kanan D! Trik Cepat: Meja bundar 6 orang = pakai posisi jam 12, 2, 4, 6, 8, 10 dan selalu bayangkan menghadap ke tengah."
+      },
+      {
+        id: "ctabel",
+        q: "Berapakah luas persegi panjang ABCD? Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.\n(1) Keliling persegi panjang ABCD adalah 28 cm.\n(2) Selisih panjang dan lebar persegi panjang ABCD adalah 2 cm.",
+        o: [
+          "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) saja tidak cukup",
+          "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) saja tidak cukup",
+          "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan saja tidak cukup",
+          "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup",
+          "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan"
+        ],
+        a: 2,
+        e: "Kunci C. Cek (1) saja: 2(p + l) = 28 -> p + l = 14 (masih banyak kemungkinan pasangan p dan l, belum cukup). Cek (2) saja: p - l = 2 (belum cukup). Gabungkan (1) dan (2): (p + l) + (p - l) = 16 -> p = 8 cm dan l = 6 cm, sehingga Luas = 8 x 6 = 48 cm^2 (nilai tunggal, CUKUP!). Trik Cepat Kecukupan Data: Ada 2 variabel (p dan l) butuh 2 persamaan bebas!"
       }
     ];
 
@@ -1575,6 +1669,34 @@
         a: 1,
         s: [1, 5, 4, 3, 2],
         e: "Skor 5 (B): Mencegah intoleransi di lingkungan kerja membutuhkan ketegasan menjaga kebinekaan secara elegan: meredakan ketegangan di tempat umum lalu menegur/mengedukasi secara personal tanpa mempermalukan. Opsi C memperkeruh suasana, D pasif, E bergosip, A menormalisasi diskriminasi. Trik Cepat TKP Anti Radikalisme & Sosial Budaya: Redam suasana + edukasi personal yang tegas namun santun."
+      },
+      {
+        id: "tik",
+        q: "Saat jam pelayanan ramai, aplikasi antrean dan input data daring di loket Anda mendadak mengalami gangguan jaringan sehingga layanan terhenti sementara. Langkah paling tepat yang Anda lakukan adalah...",
+        o: [
+          "Menutup loket pelayanan sampai siang dan meminta seluruh pemohon pulang menunggu pengumuman lanjutan",
+          "Mengaktifkan pencatatan manual sesuai prosedur cadangan, menginformasikan kondisi ke warga, dan melapor ke tim TI",
+          "Duduk diam menunggu jaringan pulih sendiri sambil memainkan ponsel karena gangguan berasal dari server pusat",
+          "Menyuruh warga mengurus layanan ke kantor cabang lain tanpa membantu mengecek status sistem di sana",
+          "Mencoba mengutak-atik pengaturan server jaringan sendiri meskipun bukan kewenangan maupun keahlian Anda"
+        ],
+        a: 1,
+        s: [2, 5, 1, 3, 4],
+        e: "Skor 5 (B): Adaptasi TIK menuntut kesinambungan layanan saat sistem terkendala: pakai SOP cadangan (fallback manual), komunikasikan transparan ke warga, dan eskalasi ke tim TI. Opsi E berisiko merusak sistem, A/C/D merugikan pemohon. Trik Cepat TKP TIK: Saat sistem down = jalankan SOP cadangan + info transparan + lapor tim TI."
+      },
+      {
+        id: "jej",
+        q: "Tenggat laporan lintas bidang tinggal satu hari lagi, namun rekan dari divisi lain belum mengirim data pendukung karena beban pekerjaannya sedang menumpuk. Sikap paling tepat untuk menjaga jejaring kerja adalah...",
+        o: [
+          "Langsung melaporkan keterlambatan rekan tersebut kepada pimpinan tinggi agar Anda tidak ikut disalahkan",
+          "Menghubungi rekan tersebut dengan santun, menyepakati format data inti yang paling mendesak, dan memantau bersama",
+          "Menunggu secara pasif sampai rekan tersebut mengirim data sendiri meskipun batas waktu laporan terlewati",
+          "Membuat angka perkiraan sendiri tanpa konfirmasi divisi terkait agar laporan bisa langsung dikirim tepat waktu",
+          "Mengirim pesan bernada sindiran di grup kantor supaya rekan tersebut merasa malu dan segera bekerja"
+        ],
+        a: 1,
+        s: [3, 5, 2, 1, 4],
+        e: "Skor 5 (B): Jejaring kerja efektif mengedepankan komunikasi asertif, empati, dan solusi kolaboratif (memprioritaskan data inti bersama) tanpa memotong wewenang atau menyudutkan rekan. Opsi D memalsukan data, A/E merusak sinergi, C pasif. Trik Cepat TKP Jejaring Kerja: Dialog santun dulu + cari jalan tengah kolaboratif + jaga integritas data."
       }
     ];
 

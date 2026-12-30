@@ -80,20 +80,140 @@
     }, 60);
   }
 
-  /* ---- Track last visited bab, read babs & active reading session (anti-reset saat tab browser di-discard) ---- */
+  /* ---- Track last visited bab, read babs & active reading session (anti-reset saat tab browser di-discard / tidak sengaja ditutup) ---- */
+  var POS_KEY = "skd-read-pos-v1";
+  var posDismissed = {};
+  var posScrollTmr = 0;
+
   function getCurScrollY() {
     var m = document.getElementById("main");
     return (m && m.scrollTop > 0) ? m.scrollTop : (window.scrollY || window.pageYOffset || 0);
   }
+  function getCurScrollPct() {
+    var m = document.getElementById("main");
+    if (m && getComputedStyle(m).overflowY === "auto" && m.scrollHeight > m.clientHeight + 40) {
+      return Math.max(0, Math.min(100, Math.round((m.scrollTop / (m.scrollHeight - m.clientHeight)) * 100)));
+    }
+    var doc = document.documentElement;
+    var max = Math.max(1, (doc.scrollHeight || 1) - (window.innerHeight || 1));
+    return Math.max(0, Math.min(100, Math.round(((window.scrollY || window.pageYOffset || 0) / max) * 100)));
+  }
+  function getActiveLessonTab() {
+    var ls = document.getElementById("lesson");
+    if (!ls) return "materi";
+    var on = ls.querySelector(".ltab.is-on, .ltb.is-on, [role='tab'][aria-selected='true']");
+    var txt = on ? (on.textContent || "").toLowerCase() : "";
+    if (/latihan|soal/.test(txt)) return "latihan";
+    if (/lab/.test(txt)) return "lab";
+    return "materi";
+  }
+  function getNearestHeading() {
+    var ls = document.getElementById("lesson");
+    if (!ls || ls.hidden) return "";
+    var hs = ls.querySelectorAll(".subm h4, .lc.materi h4");
+    var best = "";
+    for (var i = 0; i < hs.length; i++) {
+      var r = hs[i].getBoundingClientRect();
+      if (r.top <= 165) best = (hs[i].textContent || "").replace(/\s+/g, " ").trim();
+      else break;
+    }
+    return best.slice(0, 44);
+  }
+  function getPosMap() {
+    var m = lsJson(POS_KEY, {});
+    return (m && typeof m === "object") ? m : {};
+  }
+  function saveBabReadPos(bab) {
+    if (!bab) return;
+    var y = Math.round(getCurScrollY());
+    var tab = getActiveLessonTab();
+    if (y < 140 && tab === "materi") return;
+    var map = getPosMap();
+    map[bab.id] = {
+      y: y,
+      pct: getCurScrollPct(),
+      sec: tab === "latihan" ? "Latihan Soal" : (getNearestHeading() || bab.t),
+      tab: tab,
+      ts: Date.now()
+    };
+    lsSet(POS_KEY, JSON.stringify(map));
+  }
   function saveActiveSession(bab) {
     if (!bab) return;
-    var payload = JSON.stringify({ id: bab.id, parent: bab.parent || "", t: bab.t, y: Math.round(getCurScrollY()), ts: Date.now() });
+    var y = Math.round(getCurScrollY());
+    var tab = getActiveLessonTab();
+    var pct = getCurScrollPct();
+    var payload = JSON.stringify({ id: bab.id, parent: bab.parent || "", t: bab.t, y: y, pct: pct, tab: tab, ts: Date.now() });
     try { sessionStorage.setItem("skd-active-session", payload); } catch (e) {}
     lsSet("skd-active-session", payload);
+    saveBabReadPos(bab);
   }
   function clearActiveSession() {
     try { sessionStorage.removeItem("skd-active-session"); } catch (e) {}
     try { localStorage.removeItem("skd-active-session"); } catch (e) {}
+  }
+  function scrollLessonTo(y) {
+    var m = document.getElementById("main");
+    if (m && getComputedStyle(m).overflowY === "auto") {
+      try { m.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { m.scrollTop = y; }
+    } else {
+      try { window.scrollTo({ top: y, behavior: "smooth" }); } catch (e) { window.scrollTo(0, y); }
+    }
+  }
+  function switchLessonTab(tab) {
+    if (!tab || tab === "materi") return;
+    var ls = document.getElementById("lesson");
+    if (!ls) return;
+    var tabs = ls.querySelectorAll(".ltab, .ltb, [role='tab']");
+    for (var i = 0; i < tabs.length; i++) {
+      var txt = (tabs[i].textContent || "").toLowerCase();
+      if ((tab === "latihan" && /latihan|soal/.test(txt)) || (tab === "lab" && /lab/.test(txt))) {
+        tabs[i].click();
+        return;
+      }
+    }
+  }
+  function mountPosResumeBar(bab) {
+    var ls = document.getElementById("lesson");
+    var old = document.getElementById("skdPosBar");
+    if (!ls || ls.hidden || !bab) { if (old) old.remove(); return; }
+    if (posDismissed[bab.id] || getCurScrollY() > 160) { if (old) old.remove(); return; }
+    var rec = getPosMap()[bab.id];
+    if (!rec || (rec.y < 180 && rec.tab !== "latihan") || (Date.now() - (rec.ts || 0)) > 14 * 86400000) {
+      if (old) old.remove();
+      return;
+    }
+    if (old && old.getAttribute("data-bab") === bab.id) return;
+    if (old) old.remove();
+    var bar = document.createElement("div");
+    bar.id = "skdPosBar";
+    bar.className = "skd-pos-bar";
+    bar.setAttribute("data-bab", bab.id);
+    var lbl = rec.sec ? rec.sec : bab.t;
+    var pctTxt = rec.pct >= 5 ? " (" + rec.pct + "%)" : "";
+    bar.innerHTML =
+      '<div class="skd-pos-txt">Terakhir sampai: <b>' + lbl.replace(/</g, "&lt;") + '</b><span>' + pctTxt + '</span></div>' +
+      '<div class="skd-pos-act">' +
+        '<button type="button" class="skd-pos-go">Lanjutkan ↓</button>' +
+        '<button type="button" class="skd-pos-x" aria-label="Tutup">×</button>' +
+      '</div>';
+    bar.querySelector(".skd-pos-go").onclick = function () {
+      posDismissed[bab.id] = 1;
+      bar.remove();
+      if (rec.tab && rec.tab !== "materi") {
+        switchLessonTab(rec.tab);
+        if (rec.y > 120) setTimeout(function () { scrollLessonTo(rec.y); }, 180);
+      } else {
+        scrollLessonTo(rec.y);
+      }
+    };
+    bar.querySelector(".skd-pos-x").onclick = function () {
+      posDismissed[bab.id] = 1;
+      bar.remove();
+    };
+    var anchor = ls.querySelector(".subm, .lc.materi");
+    if (anchor) anchor.insertBefore(bar, anchor.firstChild);
+    else ls.insertBefore(bar, ls.firstChild);
   }
   function trackCurrentBab() {
     var ls = document.getElementById("lesson");
@@ -102,6 +222,8 @@
         window.__skdWasInLesson = false;
         clearActiveSession();
       }
+      var oldBar = document.getElementById("skdPosBar");
+      if (oldBar) oldBar.remove();
       return;
     }
     var activeSub = ls.querySelector(".sbx-b.is-active[data-sb]");
@@ -111,6 +233,7 @@
     window.__skdWasInLesson = true;
     lsSet("skd-last-bab", JSON.stringify({ id: bab.id, t: bab.t, g: bab.g, ts: Date.now() }));
     saveActiveSession(bab);
+    mountPosResumeBar(bab);
     var readMap = lsJson("skd-read-babs", {});
     if (!readMap || typeof readMap !== "object") readMap = {};
     if (!readMap[bab.id]) {
@@ -125,7 +248,19 @@
     var id = activeSub ? (activeSub.getAttribute("data-sb") || "") : (window.__les && window.__les.id ? String(window.__les.id) : "");
     var bab = findBab(id);
     if (bab) saveActiveSession(bab);
+    if (getCurScrollY() > 220) {
+      var bar = document.getElementById("skdPosBar");
+      if (bar) bar.remove();
+    }
   }
+  function onLessonScroll() {
+    if (posScrollTmr) return;
+    posScrollTmr = setTimeout(function () {
+      posScrollTmr = 0;
+      flushLessonScroll();
+    }, 650);
+  }
+  window.addEventListener("scroll", onLessonScroll, { passive: true });
   document.addEventListener("visibilitychange", function () { if (document.hidden) flushLessonScroll(); });
   window.addEventListener("pagehide", flushLessonScroll);
 
@@ -137,22 +272,30 @@
     if (!raw) return;
     var sess = null;
     try { sess = JSON.parse(raw); } catch (e) { return; }
-    if (!sess || !sess.id || !sess.ts || (Date.now() - sess.ts) > 6 * 3600000) return;
+    if (!sess || !sess.id || !sess.ts || (Date.now() - sess.ts) > 7 * 86400000) return;
     var bab = findBab(sess.id);
     if (!bab) return;
+    var savedRec = getPosMap()[bab.id];
+    var targetY = (sess.y && sess.y > 40) ? sess.y : (savedRec && savedRec.y > 40 ? savedRec.y : 0);
+    var targetTab = sess.tab || (savedRec && savedRec.tab) || "materi";
+    var targetPct = sess.pct || (savedRec && savedRec.pct) || 0;
+    posDismissed[bab.id] = 1;
     setTimeout(function () {
       var ls = document.getElementById("lesson");
       if (ls && !ls.hidden) return;
       jumpToBab(bab);
-      if (sess.y && sess.y > 40) {
-        setTimeout(function () {
-          var m = document.getElementById("main");
-          if (m && getComputedStyle(m).overflowY === "auto") m.scrollTop = sess.y;
-          else window.scrollTo(0, sess.y);
-        }, 380);
-      }
+      setTimeout(function () {
+        if (targetTab && targetTab !== "materi") switchLessonTab(targetTab);
+        if (targetY > 40) {
+          setTimeout(function () {
+            var m = document.getElementById("main");
+            if (m && getComputedStyle(m).overflowY === "auto") m.scrollTop = targetY;
+            else window.scrollTo(0, targetY);
+          }, 220);
+        }
+      }, 340);
       if (typeof window.__skdToast === "function") {
-        window.__skdToast("Melanjutkan materi terakhir: " + bab.t, 2800);
+        window.__skdToast("Melanjutkan terakhir dibaca: " + bab.t + (targetPct >= 5 ? " (" + targetPct + "%)" : ""), 3200);
       }
     }, 500);
   }
@@ -636,6 +779,8 @@
   function init() {
     runAll();
     tryAutoResumeSession();
+    var mnEl = document.getElementById("main");
+    if (mnEl) mnEl.addEventListener("scroll", onLessonScroll, { passive: true });
     document.addEventListener("click", function (ev) {
       if (ev.target && ev.target.closest && ev.target.closest("#skdSetBtn")) setTimeout(mountCleanUiBtn, 80);
     }, true);

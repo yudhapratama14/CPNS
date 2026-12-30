@@ -7999,3 +7999,91 @@ html[data-fz-scaled="1"] #ar .ar-e { font-size: calc(14px * var(--skd-fz, 1)) !i
   line-height: 1.55 !important;
   margin-bottom: 10px !important;
 }
+
+/* v505: Compact 1-line reading position resume bar (#SV-MG14) */
+.skd-pos-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  margin: 0 0 12px;
+  border-radius: 12px;
+  background: #F0F6FF;
+  border: 1px solid #BFDBFE;
+  color: #1E3A5F;
+  font-size: calc(12.8px * var(--skd-fz, 1));
+  line-height: 1.4;
+}
+.skd-pos-txt {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.skd-pos-txt b {
+  color: #0F294A;
+  font-weight: 700;
+}
+.skd-pos-txt span {
+  color: #2563EB;
+  font-weight: 600;
+}
+.skd-pos-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.skd-pos-go {
+  border: 0;
+  background: #0F294A;
+  color: #FFFFFF;
+  font-size: calc(12px * var(--skd-fz, 1));
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.skd-pos-x {
+  border: 1px solid rgba(15, 41, 74, 0.16);
+  background: transparent;
+  color: #475569;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+html[data-theme="dark"] .skd-pos-bar {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(96, 165, 250, 0.3);
+  color: #DBEAFE;
+}
+html[data-theme="dark"] .skd-pos-txt b {
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .skd-pos-txt span {
+  color: #93C5FD;
+}
+html[data-theme="dark"] .skd-pos-go {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .skd-pos-x {
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #CBD5E1;
+}
+@media (max-width: 520px) {
+  .skd-pos-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 11px;
+  }
+  .skd-pos-act {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

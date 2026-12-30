@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v504 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v505 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v504 (Terbaru):</b> <b>Hapus Pengulangan Materi Otomatis</b> (gabungkan sub-judul <code>&lt;h4&gt;</code> kembar jadi 1 blok rapi tanpa duplikat <i>(1)/(2)</i> &amp; pangkas strategi ganda) + <b>Tambah 10 Soal HOTS 2026 Baru</b> (TWK Konstitusi/Integritas/Nasionalisme, TIU Peluang/Rata-rata Gabungan/Silogisme/Analitis, TKP Dilema Skor 5 vs 4) lengkap pembahasan opsi salah &amp; Trik Cepat.</li>' +
+            '<li><b>v505 (Terbaru):</b> <b>Simpan &amp; Lanjutkan Posisi Baca Per-Bab</b> (otomatis ingat sampai sub-bagian &amp; persen berapa di perangkat yang sama meski tab tidak sengaja ditutup + tombol 1-klik <i>Lanjutkan ↓</i> saat buka ulang bab) + <b>Tips Cepat TIU (10 Detik)</b> &amp; <b>12 Soal HOTS 2026 Baru</b> (8 TIU Hitung/Deret/Proyek/Kerja Bareng/Diskon/Silogisme/Meja Bundar/Kecukupan Data + 2 TWK + 2 TKP) lengkap pembahasan step-by-step simple.</li>' +
+            '<li><b>v504:</b> <b>Hapus Pengulangan Materi Otomatis</b> (gabungkan sub-judul <code>&lt;h4&gt;</code> kembar jadi 1 blok rapi tanpa duplikat <i>(1)/(2)</i> &amp; pangkas strategi ganda) + <b>Tambah 10 Soal HOTS 2026 Baru</b> (TWK Konstitusi/Integritas/Nasionalisme, TIU Peluang/Rata-rata Gabungan/Silogisme/Analitis, TKP Dilema Skor 5 vs 4) lengkap pembahasan opsi salah &amp; Trik Cepat.</li>' +
             '<li><b>v503:</b> <b>Pembersihan Besar UI &amp; Performa</b>: hapus 5 progress bar &amp; 4 tombol kembali-ke-atas duplikat, hapus tombol Pomodoro melayang yang menabrak soal HP, hapus Mode Presentasi/Command Palette/Mnemonik duplikat/Feynman/Tantangan Tengah Bab/EcoBtn mati, hapus 2 lightbox zoom &amp; banner offline ganda, serta fix update real-time status <i>Drilling hari ini beres</i>.</li>' +
             '<li><b>v501-v502:</b> Upgrade adjust font merata 75% sampai 135% (judul &amp; isi proporsional), hapus 69 titik <code>.lt-dots</code> di Latihan Bab, seimbangkan ukuran soal vs opsi A-E, &amp; rapikan lencana huruf Pre-Test.</li>' +
             '<li><b>v500:</b> Tambah <b>Pengingat Harian Drilling</b> (pilih jam belajar + status selesai harian tanpa popup ganggu), <b>Filter per Bintang &amp; Nomor Referensi Unik (#SV-xxxx)</b> + penanda <i>Sudah Dikerjakan</i> di Panel Admin, serta pilihan <b>Pengguna Lama vs Baru Buka</b> di Survei.</li>' +

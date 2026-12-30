@@ -334,10 +334,10 @@
     silo: "Sah cuma 2: Depan benar → Belakang benar (MP), Belakang salah → Depan salah (MT). Jangan pernah balik panah!",
     induktif: "Induktif = Peluang! Langsung coret kata ekstrem (PASTI, SELALU, SEMUA, HANYA) kalau data cuma sampel.",
     analitis: "Jangkar dulu (posisi pasti), baru blok nempel. Meja bundar: kunci 1 orang di jam 12 lalu cek kiri-kanan ke pusat.",
-    hitung: "Pecahan wajib lengket: 1/8=12,5% · 3/8=37,5% · 5/8=62,5% · 1/6=16,67% · 1/3=33,33%.",
-    deret: "Cek cepat 3 tahap: Selisih tetap → Bertingkat → Loncat 2/3 larik · Huruf pakai jangkar EJOTY (5-10-15-20-25).",
-    banding: "Uji 4 angka sakti untuk variabel bebas: -2, -1/2, 1/2, 2. Beda hasil = Tidak Dapat Ditentukan!",
-    cerita: "Papas = Jarak/(v1+v2) · Susul = Selisih/(v2-v1) · Naik x% turun x% selalu TURUN (x²/100)%.",
+    hitung: "Pecahan wajib lengket: 1/8=12,5% · 3/8=37,5% · 5/8=62,5% · 7/8=87,5% · 1/6=16,67% · Selisih kuadrat: a²-b²=(a+b)(a-b) & cek digit satuan dulu!",
+    deret: "Cek cepat 3 tahap: Selisih tetap → Bertingkat (beda tingkat 2) → Loncat 2/3 larik · Huruf pakai jangkar EJOTY (5-10-15-20-25).",
+    banding: "Uji 4 angka sakti untuk variabel bebas: -2, -1/2, 1/2, 2. Proyek berhenti: pekerja baru = (pekerja awal × sisa rencana) / sisa hari!",
+    cerita: "Papas = Jarak/(v1+v2) · Susul = Selisih/(v2-v1) · Kerja bareng = (A×B)/(A+B) · Diskon bertingkat d1 & d2: bayar = (1-d1)(1-d2)!",
     ctabel: "Baca pertanyaan paling bawah DULU → saring syarat gugur → baru hitung total yang lolos!",
     figanalogi: "Beda ROTASI (putar, arah jarum tetap) vs CERMIN (dibalik kiri-kanan) · Lacak 1 elemen kecil untuk coret 3 opsi.",
     figserial: "Urutan scan 20 detik: RO-CER-JUM-WAR (Rotasi → Cermin → Jumlah → Warna).",
@@ -388,7 +388,9 @@
       card.setAttribute("data-sid", sid);
       var tagCls = info.mode === "hafal" ? "is-hafal" : "is-pola";
       var tagLbl = info.mode === "hafal" ? "Wajib Hafal Poin Kunci" : "Cukup Paham Pola";
-      var trickHtml = TRICK[sid] ? '<div class="skd-i60-trick"><b>⚡ Trik Hafal 5 Detik:</b> ' + TRICK[sid] + '</div>' : '';
+      var isTiuBab = /^(silo|induktif|analitis|hitung|deret|banding|cerita|ctabel|figanalogi|figserial|figmatriks)$/.test(sid);
+      var trickLabel = isTiuBab ? "⚡ Tips Cepat TIU (10 Detik):" : "⚡ Trik Hafal 5 Detik:";
+      var trickHtml = TRICK[sid] ? '<div class="skd-i60-trick"><b>' + trickLabel + '</b> ' + TRICK[sid] + '</div>' : '';
       var exHtml = buildNarrativeExampleHtml(sid);
       card.innerHTML =
         '<div class="skd-inti60-hd">' +
