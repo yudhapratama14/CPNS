@@ -7339,3 +7339,60 @@ html.skd-clean-ui header.home .hero {
   padding-top: 22px !important;
   padding-bottom: 20px !important;
 }
+
+/* ---- v488: Mini-Game Stikman Animasi Lab Interaktif ---- */
+.stk-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft, #475569);
+}
+.stk-dots { display: inline-flex; gap: 6px; }
+.stk-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.35);
+}
+.stk-dots i.is-now { background: #2563EB; transform: scale(1.25); }
+.stk-dots i.is-done { background: #16A34A; }
+.stk-score {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-size: 12px;
+  font-weight: 800;
+}
+html[data-theme="dark"] .stk-score { background: rgba(37, 99, 235, 0.2); color: #93C5FD; }
+.stk-stage {
+  margin: 0 0 10px;
+  padding: 8px 6px 4px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  color: #0F294A;
+  overflow: hidden;
+}
+html[data-theme="dark"] .stk-stage {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #E2E8F0;
+}
+.stk-svg { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+.stk-man.is-idle { animation: stkBob 2.2s ease-in-out infinite; transform-origin: center bottom; }
+.stk-man.is-win { animation: stkJump .55s ease-in-out infinite; transform-origin: center bottom; color: #16A34A; }
+.stk-man.is-lose { color: #DC2626; }
+.stk-man.is-caught { opacity: .55; }
+.stk-prop { animation: stkFloat 1.8s ease-in-out infinite; }
+.stk-svg.is-shake { animation: stkShake .38s ease; }
+.skd-lab-b.is-ok { background: #16A34A !important; color: #FFFFFF !important; border-color: #16A34A !important; }
+.skd-lab-b.is-no { background: #DC2626 !important; color: #FFFFFF !important; border-color: #DC2626 !important; }
+@keyframes stkBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+@keyframes stkJump { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-11px)} }
+@keyframes stkFloat { 0%,100%{transform:translateX(-4px)} 50%{transform:translateX(4px)} }
+@keyframes stkShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }

@@ -359,29 +359,140 @@
       if (!mat || document.getElementById("skdTipikorLab")) return;
       if (curLesId() && curLesId() !== "int") return;
       var CASES = [
-        { q: "Kontraktor kasih Rp50 juta di awal supaya menang lelang proyek.", ans: "Suap", why: "Ada kesepakatan timbal balik (meeting of minds) di awal = Suap." },
-        { q: "Vendor kirim parsel mahal ke rumah pejabat tanpa janji apa-apa, tidak dilapor 30 hari kerja.", ans: "Gratifikasi", why: "Pemberian terkait jabatan tanpa deal awal + tidak lapor KPK ≤ 30 hari kerja = Gratifikasi." },
-        { q: "Oknum loket memaksa warga bayar Rp200 ribu agar KTP mau diproses.", ans: "Pemerasan", why: "Inisiatif paksaan datang dari pejabat/petugas = Pemerasan." },
-        { q: "Pejabat pengadaan diam-diam ikut jadi pemilik perusahaan pemenang tender.", ans: "Benturan Kepentingan", why: "Turut serta dalam pengadaan yang diurusnya sendiri = Benturan Kepentingan." }
+        {
+          q: "Kontraktor kasih Rp50 juta di awal supaya menang lelang proyek.",
+          ans: "Suap",
+          why: "Ada kesepakatan timbal balik (meeting of minds) di awal = Suap.",
+          leftLbl: "Kontraktor",
+          rightLbl: "Pejabat",
+          bubble: "Menangin lelang ya!",
+          prop: '<g class="stk-prop"><rect x="172" y="58" width="76" height="36" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="210" y="80" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">Rp50 jt ⇄</text></g>'
+        },
+        {
+          q: "Vendor kirim parsel mahal ke rumah pejabat tanpa janji apa-apa, tidak dilapor 30 hari kerja.",
+          ans: "Gratifikasi",
+          why: "Pemberian terkait jabatan tanpa deal awal + tidak lapor KPK ≤ 30 hari kerja = Gratifikasi.",
+          leftLbl: "Vendor",
+          rightLbl: "Pejabat",
+          bubble: "Hadiah aja kok...",
+          prop: '<g class="stk-prop"><rect x="186" y="56" width="48" height="42" rx="7" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/><path d="M210 56v42M186 76h48" stroke="#DC2626" stroke-width="2.5"/><text x="210" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B91C1C">30 hari KPK?</text></g>'
+        },
+        {
+          q: "Oknum loket memaksa warga bayar Rp200 ribu agar KTP mau diproses.",
+          ans: "Pemerasan",
+          why: "Inisiatif paksaan datang dari pejabat/petugas = Pemerasan.",
+          leftLbl: "Oknum",
+          rightLbl: "Warga",
+          bubble: "Bayar 200rb dulu!",
+          prop: '<g class="stk-prop"><rect x="176" y="58" width="68" height="34" rx="7" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/><text x="210" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#1D4ED8">KTP Ditahan</text></g>'
+        },
+        {
+          q: "Pejabat pengadaan diam-diam ikut jadi pemilik perusahaan pemenang tender.",
+          ans: "Benturan Kepentingan",
+          why: "Turut serta dalam pengadaan yang diurusnya sendiri = Benturan Kepentingan.",
+          leftLbl: "Pejabat",
+          rightLbl: "PT Sendiri",
+          bubble: "Menangin PT-ku!",
+          prop: '<g class="stk-prop"><rect x="170" y="58" width="80" height="36" rx="7" fill="#F3E8FF" stroke="#7C3AED" stroke-width="2"/><text x="210" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#5B21B6">Tender Sendiri</text></g>'
+        }
       ];
-      var idx = 0;
-      var c = mkCard("skdTipikorLab", "Mesin Klasifikasi Tindak Pidana Korupsi (UU Tipikor)", "Baca kasus singkat lalu klik keranjang jenis Tipikor yang tepat:");
+      var idx = 0, score = 0, answered = false;
+      var c = mkCard("skdTipikorLab", "Mini-Game Stikman: Klasifikasi UU Tipikor", "Amati adegan stikman & baca kasusnya, lalu klik kategori Tipikor yang tepat!");
       c.innerHTML +=
-        '<div class="skd-ix-box" id="skdTpQ" style="font-weight:700;text-align:center;margin-bottom:8px"></div>' +
-        '<div class="skd-lab-ctrl">' +
+        '<div class="stk-hud"><span id="skdTpStep">Kasus 1/4</span><span class="stk-dots" id="skdTpDots"></span><span class="stk-score" id="skdTpScore">Skor: 0/4</span></div>' +
+        '<div class="stk-stage" id="skdTpStage" aria-hidden="true"></div>' +
+        '<div class="skd-ix-box" id="skdTpQ" style="font-weight:700;text-align:center;margin-bottom:10px"></div>' +
+        '<div class="skd-lab-ctrl" id="skdTpBtns">' +
           ["Suap", "Gratifikasi", "Pemerasan", "Benturan Kepentingan"].map(function (k) { return '<button type="button" class="skd-lab-b" data-tk="' + k + '">' + k + "</button>"; }).join("") +
         '</div>' +
-        '<div class="skd-ix-box" id="skdTpFb" style="text-align:center">Pilih jenis Tipikor di atas!</div>';
+        '<div class="skd-ix-box" id="skdTpFb" style="text-align:center">Pilih jenis Tipikor di atas untuk menggerakkan stikman!</div>';
       mat.appendChild(c);
-      function draw() {
-        c.querySelector("#skdTpQ").textContent = "Kasus " + ((idx % CASES.length) + 1) + "/" + CASES.length + ": " + CASES[idx % CASES.length].q;
+
+      function renderStage(it, state) {
+        var rCls = state === "ok" ? "stk-man is-win" : (state === "no" ? "stk-man is-lose" : "stk-man is-idle");
+        var lCls = state === "ok" ? "stk-man is-caught" : "stk-man is-idle";
+        var badge = state === "ok"
+          ? '<g class="stk-badge"><rect x="148" y="10" width="124" height="24" rx="12" fill="#16A34A"/><text x="210" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">✓ TEPAT! SAH!</text></g>'
+          : state === "no"
+          ? '<g class="stk-badge"><rect x="154" y="10" width="112" height="24" rx="12" fill="#DC2626"/><text x="210" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">✕ KELIRU!</text></g>'
+          : '<g><rect x="132" y="10" width="156" height="24" rx="12" fill="#0F294A"/><text x="210" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">"' + esc(it.bubble) + '"</text></g>';
+        var rArms = state === "ok"
+          ? '<path d="M325 76 L300 52 M325 76 L350 52" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>'
+          : state === "no"
+          ? '<path d="M325 76 L308 62 M325 76 L342 62" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>'
+          : '<path d="M325 76 L296 80 M325 76 L344 92" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>';
+        var rFace = state === "ok"
+          ? '<path d="M319 56 Q325 63 331 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+          : state === "no"
+          ? '<path d="M319 61 Q325 56 331 61" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+          : '<circle cx="321" cy="54" r="1.7" fill="currentColor"/><circle cx="329" cy="54" r="1.7" fill="currentColor"/>';
+        return '<svg viewBox="0 0 420 152" class="stk-svg' + (state === "no" ? " is-shake" : "") + '">' +
+          '<line x1="24" y1="132" x2="396" y2="132" stroke="currentColor" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/>' +
+          badge +
+          '<g class="' + lCls + '">' +
+            '<circle cx="95" cy="54" r="13" fill="none" stroke="currentColor" stroke-width="3"/>' +
+            '<circle cx="91" cy="52" r="1.7" fill="currentColor"/><circle cx="99" cy="52" r="1.7" fill="currentColor"/>' +
+            '<path d="M95 67 V104 M95 76 L128 74 M95 76 L76 92 M95 104 L82 130 M95 104 L108 130" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<text x="95" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" opacity=".75">' + esc(it.leftLbl) + '</text>' +
+          '</g>' +
+          it.prop +
+          '<g class="' + rCls + '">' +
+            '<circle cx="325" cy="54" r="13" fill="none" stroke="currentColor" stroke-width="3"/>' +
+            rFace +
+            '<path d="M325 67 V104 M325 104 L312 130 M325 104 L338 130" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>' +
+            rArms +
+            '<text x="325" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" opacity=".75">' + esc(it.rightLbl) + '</text>' +
+          '</g>' +
+        '</svg>';
       }
+
+      function draw() {
+        answered = false;
+        var it = CASES[idx];
+        c.querySelector("#skdTpStep").textContent = "Kasus " + (idx + 1) + "/" + CASES.length;
+        c.querySelector("#skdTpScore").textContent = "Skor: " + score + "/" + CASES.length;
+        c.querySelector("#skdTpDots").innerHTML = CASES.map(function (_, i) {
+          return '<i class="' + (i < idx ? "is-done" : (i === idx ? "is-now" : "")) + '"></i>';
+        }).join("");
+        c.querySelector("#skdTpStage").innerHTML = renderStage(it, "idle");
+        c.querySelector("#skdTpQ").textContent = it.q;
+        c.querySelectorAll("[data-tk]").forEach(function (b) {
+          b.disabled = false;
+          b.classList.remove("is-on", "is-ok", "is-no");
+        });
+        c.querySelector("#skdTpFb").textContent = "Pilih jenis Tipikor di atas untuk menggerakkan stikman!";
+      }
+
       c.addEventListener("click", function (e) {
         var b = e.target.closest("[data-tk]");
-        if (!b) return;
-        var it = CASES[idx % CASES.length], ok = b.dataset.tk === it.ans;
-        c.querySelector("#skdTpFb").innerHTML = (ok ? '<b style="color:#065F46">✓ Tepat!</b> ' : '<b style="color:#DC2626">✕ Kurang tepat!</b> Jawaban: <b>' + it.ans + "</b>. ") + esc(it.why) + ' <button type="button" class="skd-lab-b is-on" id="skdTpNxt" style="margin-left:6px">Kasus Berikut →</button>';
-        c.querySelector("#skdTpNxt").onclick = function () { idx++; draw(); c.querySelector("#skdTpFb").textContent = "Pilih jenis Tipikor di atas!"; };
+        if (!b || answered) return;
+        answered = true;
+        var it = CASES[idx], ok = b.dataset.tk === it.ans;
+        if (ok) score++;
+        c.querySelector("#skdTpScore").textContent = "Skor: " + score + "/" + CASES.length;
+        c.querySelector("#skdTpStage").innerHTML = renderStage(it, ok ? "ok" : "no");
+        c.querySelectorAll("[data-tk]").forEach(function (x) {
+          x.disabled = true;
+          if (x.dataset.tk === it.ans) x.classList.add("is-ok");
+          else if (x === b && !ok) x.classList.add("is-no");
+        });
+        var isLast = idx >= CASES.length - 1;
+        c.querySelector("#skdTpFb").innerHTML =
+          (ok ? '<b style="color:#065F46">✓ Tepat!</b> ' : '<b style="color:#DC2626">✕ Kurang tepat!</b> Jawaban: <b>' + it.ans + "</b>. ") +
+          esc(it.why) +
+          ' <button type="button" class="skd-lab-b is-on" id="skdTpNxt" style="margin-left:6px">' + (isLast ? "Lihat Skor Akhir" : "Kasus Berikut →") + "</button>";
+        c.querySelector("#skdTpNxt").onclick = function () {
+          if (isLast) {
+            var gelar = score === CASES.length ? "Sempurna! Detektif Anti-Korupsi Pro!" : (score >= 3 ? "Mantap! Tinggal sedikit lagi sempurna!" : "Yuk main lagi biar makin hafal bedanya!");
+            c.querySelector("#skdTpStage").innerHTML = renderStage(it, "ok");
+            c.querySelector("#skdTpQ").innerHTML = "Selesai! Skor akhir kamu: <b>" + score + "/" + CASES.length + "</b> · " + gelar;
+            c.querySelector("#skdTpFb").innerHTML = '<button type="button" class="skd-lab-b is-on" id="skdTpReplay">Main Lagi ↻</button>';
+            c.querySelector("#skdTpReplay").onclick = function () { idx = 0; score = 0; draw(); };
+          } else {
+            idx++;
+            draw();
+          }
+        };
       });
       draw();
     }
