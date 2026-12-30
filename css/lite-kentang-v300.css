@@ -6869,3 +6869,35 @@ html[data-theme="dark"] .adm-srv-qt {
 [data-theme="dark"] .tiu-sbs-ol,html.dark .tiu-sbs-ol{color:#CBD5E1}
 [data-theme="dark"] .tiu-sbs-ol li::marker,html.dark .tiu-sbs-ol li::marker{color:#60A5FA}
 [data-theme="dark"] .tiu-sbs-ex,html.dark .tiu-sbs-ex{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45);color:#FDE68A}
+
+/* ---- v439: Material Page UI Polish (Clean Topic Tabs + Scannable Accordion Cards) ---- */
+#lesson .lc.materi .sbt{display:flex;flex-wrap:wrap;gap:6px;padding:6px;margin:14px 0 14px;border-radius:14px;background:#F1F5F9;border:1px solid #E2E8F0}
+#lesson .lc.materi .sbt button[data-sgi]{flex:0 1 auto;padding:8px 13px;border-radius:10px;border:1px solid transparent;background:transparent;color:#334155;font-size:13px;font-weight:600;line-height:1.25;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+#lesson .lc.materi .sbt button[data-sgi]:hover{background:rgba(15,41,74,.06);color:#0F172A}
+#lesson .lc.materi .sbt button[data-sgi].is-active{background:#0F294A;color:#FFFFFF;box-shadow:0 2px 6px rgba(15,41,74,.18)}
+#lesson .lc.materi details.mc{margin:0 0 10px;border-radius:14px;border:1px solid #E2E8F0;background:#FFFFFF;box-shadow:0 1px 2px rgba(15,23,42,.03);overflow:hidden}
+#lesson .lc.materi details.mc[open]{border-color:#CBD5E1;box-shadow:0 4px 12px rgba(15,23,42,.05)}
+#lesson .lc.materi details.mc > summary{display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:14.5px;font-weight:700;line-height:1.4;color:#0F172A}
+#lesson .lc.materi details.mc > summary .mn{flex:0 0 24px;width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#EFF6FF;color:#1D4ED8}
+#lesson .lc.materi details.mc.key > summary .mn{background:#FEF3C7;color:#B45309}
+#lesson .lc.materi details.mc .mb{padding:2px 16px 16px;font-size:14px;line-height:1.65;color:#1E293B}
+#lesson .lc.materi details.mc .mb > *:first-child{margin-top:0}
+#lesson .lc.materi details.mc .mb > *:last-child{margin-bottom:0}
+#lesson .lc.materi details.mc .tbw{border-radius:10px;border:1px solid #E2E8F0;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0}
+[data-theme="dark"] #lesson .lc.materi .sbt,html.dark #lesson .lc.materi .sbt{background:#0F172A;border-color:#1E293B}
+[data-theme="dark"] #lesson .lc.materi .sbt button[data-sgi],html.dark #lesson .lc.materi .sbt button[data-sgi]{color:#CBD5E1}
+[data-theme="dark"] #lesson .lc.materi .sbt button[data-sgi]:hover,html.dark #lesson .lc.materi .sbt button[data-sgi]:hover{background:rgba(148,163,184,.12);color:#F8FAFC}
+[data-theme="dark"] #lesson .lc.materi .sbt button[data-sgi].is-active,html.dark #lesson .lc.materi .sbt button[data-sgi].is-active{background:#2563EB;color:#FFFFFF;box-shadow:0 2px 8px rgba(37,99,235,.32)}
+[data-theme="dark"] #lesson .lc.materi details.mc,html.dark #lesson .lc.materi details.mc{background:#111827;border-color:#1E293B;box-shadow:none}
+[data-theme="dark"] #lesson .lc.materi details.mc[open],html.dark #lesson .lc.materi details.mc[open]{border-color:#334155}
+[data-theme="dark"] #lesson .lc.materi details.mc > summary,html.dark #lesson .lc.materi details.mc > summary{color:#F1F5F9}
+[data-theme="dark"] #lesson .lc.materi details.mc > summary .mn,html.dark #lesson .lc.materi details.mc > summary .mn{background:rgba(59,130,246,.18);color:#93C5FD}
+[data-theme="dark"] #lesson .lc.materi details.mc.key > summary .mn,html.dark #lesson .lc.materi details.mc.key > summary .mn{background:rgba(245,158,11,.2);color:#FCD34D}
+[data-theme="dark"] #lesson .lc.materi details.mc .mb,html.dark #lesson .lc.materi details.mc .mb{color:#CBD5E1}
+[data-theme="dark"] #lesson .lc.materi details.mc .tbw,html.dark #lesson .lc.materi details.mc .tbw{border-color:#1E293B}
+@media (max-width:640px){
+  #lesson .lc.materi .sbt{padding:5px;gap:5px;border-radius:12px}
+  #lesson .lc.materi .sbt button[data-sgi]{padding:7px 10px;font-size:12.5px}
+  #lesson .lc.materi details.mc > summary{padding:12px 13px;font-size:14px}
+  #lesson .lc.materi details.mc .mb{padding:2px 13px 14px;font-size:13.5px}
+}
