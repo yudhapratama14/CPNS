@@ -76,12 +76,19 @@
     '</tbody></table></div>'
   );
   add("nas",
-    '<h4>Peta Tokoh Pergerakan Nasional (Fokus Peran, Bukan Hafalan Tanggal)</h4>' +
-    '<ul>' +
-      '<li><b>dr. Wahidin Sudirohusodo &amp; dr. Soetomo (1908):</b> Menggagas dana belajar dan mendirikan <b>Budi Utomo</b> sebagai awal kesadaran berorganisasi modern.</li>' +
-      '<li><b>Ki Hajar Dewantara (Tiga Serangkai / Indische Partij &amp; Taman Siswa):</b> Memperjuangkan pendidikan inklusif bagi seluruh rakyat (<i>Ing ngarsa sung tulada, ing madya mangun karsa, tut wuri handayani</i>).</li>' +
-      '<li><b>Sutan Sjahrir &amp; Mohammad Hatta:</b> Memperjuangkan kemerdekaan melalui pendidikan kader kebangsaan dan diplomasi internasional.</li>' +
-    '</ul>'
+    '<h4>Peta Tujuan Utama &amp; Pembeda Organisasi Pergerakan Nasional (Jebakan Halus BKN)</h4>' +
+    '<p>Soal HOTS Nasionalisme sering menyajikan 5 opsi yang semuanya terdengar positif dan historis. Kuncinya ada pada <b>tujuan awal</b> dan <b>cakupan anggota</b> tiap organisasi, jangan sampai tertukar!</p>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Organisasi &amp; Tokoh</th><th>Tujuan Utama (Kunci BKN)</th><th>Jebakan yang Sering Tertukar</th></tr></thead><tbody>' +
+    '<tr><td><b>Budi Utomo (20 Mei 1908)</b><br>dr. Soetomo &amp; dr. Wahidin</td><td>Memajukan <b>pendidikan, pengajaran, dan kebudayaan</b> masyarakat Jawa-Madura lewat organisasi modern pertama.</td><td>Bukan partai politik penuntut merdeka penuh (itu Indische Partij / PNI).</td></tr>' +
+    '<tr><td><b>Sarekat Dagang Islam / SDI (Solo)</b><br>Haji Samanhudi</td><td><b>Menghimpun pedagang Muslim pribumi</b> (khususnya saudagar batik) untuk <b>memperkuat posisi dalam persaingan dagang</b>.</td><td>Jangan tertukar dengan <b>SI</b> yang terbuka bagi berbagai profesi, atau sekadar perluasan pasar/mutu batik.</td></tr>' +
+    '<tr><td><b>Sarekat Islam / SI (1912)</b><br>H.O.S. Tjokroaminoto</td><td>Menghapus kata "Dagang" agar terbuka bagi <b>pedagang dan masyarakat Muslim dari berbagai profesi</b> untuk kepentingan bersama.</td><td>Ini tahap lanjutan SDI; jika soal menyebut SDI Solo, pilih fokus pedagang Muslim pribumi.</td></tr>' +
+    '<tr><td><b>Indische Partij (25 Des 1912)</b><br>Tiga Serangkai (Douwes Dekker, Tjipto, Suwardi)</td><td><b>Partai politik pertama</b> yang inklusif bagi seluruh penduduk Hindia dan terang-terangan menuntut kemerdekaan.</td><td>Bukan organisasi pendidikan murni (BU) dan bukan kooperasi di Volksraad (GAPI).</td></tr>' +
+    '<tr><td><b>Taman Siswa (1922)</b><br>Ki Hajar Dewantara</td><td>Membangun <b>pendidikan kebangsaan merdeka</b> (<i>Ing ngarsa sung tulada, ing madya mangun karsa, tut wuri handayani</i>) di luar sistem kolonial.</td><td>Bukan mencetak pegawai administrasi Belanda atau beasiswa bangsawan.</td></tr>' +
+    '<tr><td><b>Perhimpunan Indonesia / PI (1925)</b><br>Moh. Hatta dkk. (Belanda)</td><td><b>Manifesto Politik 1925</b>: memopulerkan nama <b>Indonesia</b> di forum internasional dengan 4 asas (kesatuan nasional, solidaritas, nonkooperasi, swadaya).</td><td>Berbasis mahasiswa di Belanda &amp; diplomasi internasional, bukan gerakan buruh lokal.</td></tr>' +
+    '<tr><td><b>PNI (1927)</b><br>Ir. Soekarno</td><td>Menggalang persatuan rakyat lewat <b>aksi massa nonkooperatif</b> dan kemandirian bangsa lepas dari campur tangan kolonial.</td><td>Menolak jalur kooperasi Volksraad; berbeda dari GAPI yang berjuang lewat parlemen.</td></tr>' +
+    '<tr><td><b>Kongres Pemuda I (1926) vs II (1928)</b><br>M. Tabrani vs Soegondo Djojopoespito</td><td><b>KP I:</b> merintis gagasan persatuan pemuda kedaerahan. <b>KP II (28 Okt 1928):</b> melahirkan ikrar <b>Sumpah Pemuda</b> &amp; lagu <b>Indonesia Raya</b>.</td><td>Sering ditukar antara fase "perintisan gagasan" (KP I) dan "ikrar resmi + Indonesia Raya" (KP II).</td></tr>' +
+    '<tr><td><b>Pers Pergerakan &amp; GAPI (1939)</b><br>Tirto Adhi Soerjo · Husni Thamrin dkk.</td><td><b>Medan Prijaji</b> (pers pribumi pembela hak hukum &amp; kritik kolonial); <b>GAPI (1939)</b> menyatukan partai pascapenolakan Petisi Soetardjo menuntut <b>Indonesia Berparlemen</b>.</td><td>Medan Prijaji bukan buletin pemerintah; GAPI menempuh tuntutan parlemen, bukan bawah tanah.</td></tr>' +
+    '</tbody></table></div>'
   );
 
   /* ---- #15 & #19: HAM Pasal 27-34/28A-28J & Alur UU/Perppu (uud) ---- */

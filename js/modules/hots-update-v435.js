@@ -1250,6 +1250,136 @@
         ],
         a: 2,
         e: "Kunci C. Sama seperti pola soal mandat warga, cek fase yang ditanya: 'pada langkah Rendra SETELAH melapor kepada atasan'! Opsi A (Jujur) dan B (Berani) terjadi SAAT melapor. Tindakan SETELAH melapor (menelepon 12 bidang & kirim surat ralat untuk membereskan dampak salahnya) adalah inti nilai Tanggung Jawab! Trik Cepat: Melapor salah = Jujur; membereskan dampak kesalahan sampai beres = Tanggung Jawab!"
+      },
+      {
+        id: "nas",
+        q: "Pada awal abad ke-20, Haji Samanhudi memprakarsai pembentukan Sarekat Dagang Islam (SDI) di kalangan saudagar batik di Solo. Tujuan utama pembentukan organisasi tersebut adalah...",
+        o: [
+          "Memperluas jaringan pemasaran batik ke luar pulau Jawa agar penjualan para saudagar pribumi meningkat pesat",
+          "Menumbuhkan minat berwirausaha di kalangan masyarakat pribumi agar makin banyak warga membuka usaha batik",
+          "Menghimpun para pedagang Muslim pribumi untuk memperkuat posisi mereka dalam persaingan dagang",
+          "Mempererat hubungan antara saudagar batik dan para perajin agar mutu produksi dalam negeri semakin tinggi",
+          "Menghimpun pedagang serta masyarakat Muslim dari berbagai profesi untuk memperjuangkan kepentingan bersama"
+        ],
+        a: 2,
+        e: "Kunci C. SDI didirikan Haji Samanhudi di Solo secara khusus untuk menghimpun pedagang batik Muslim pribumi agar punya daya saing kuat menghadapi dominasi pedagang asing dan tekanan kolonial. Opsi E adalah jebakan paling halus karena menggambarkan fase setelah SDI berubah menjadi Sarekat Islam (SI) di bawah H.O.S. Tjokroaminoto yang terbuka bagi berbagai profesi. Opsi A, B, dan D hanya menyentuh aspek teknis pemasaran/produksi, bukan tujuan pokok berdirinya SDI. Trik Cepat: SDI (Samanhudi, Solo) = khusus pedagang Muslim pribumi perkuat posisi dagang; SI (Tjokroaminoto) = lintas profesi!"
+      },
+      {
+        id: "nas",
+        q: "Pada tahun 1912, di bawah kepemimpinan H.O.S. Tjokroaminoto, nama Sarekat Dagang Islam (SDI) resmi diubah menjadi Sarekat Islam (SI). Alasan strategis di balik penghapusan kata 'Dagang' pada perubahan nama tersebut adalah...",
+        o: [
+          "Menghindari pengawasan ketat pemerintah kolonial terhadap aktivitas transaksi jual beli batik di pasar rakyat",
+          "Mengalihkan fokus utama organisasi sepenuhnya dari sektor perekonomian menuju pendirian lembaga pendidikan formal",
+          "Menyamakan struktur keanggotaan dengan organisasi pemuda kedaerahan yang berkembang di kota pelabuhan Jawa",
+          "Mengubah organisasi menjadi partai politik bersenjata yang secara langsung menuntut pembubaran pemerintahan Hindia",
+          "Memperluas keanggotaan agar terbuka bagi masyarakat Muslim pribumi dari berbagai lapisan dan profesi"
+        ],
+        a: 4,
+        e: "Kunci E. Penghapusan kata 'Dagang' oleh H.O.S. Tjokroaminoto bertujuan membuka ruang gerak organisasi agar tidak terbatas pada kalangan saudagar batik, melainkan merangkul masyarakat Muslim pribumi dari berbagai lapisan dan profesi sehingga berkembang menjadi organisasi massa besar. Opsi A, B, C, dan D keliru secara historis (SI tidak menjadi gerakan bersenjata dan tidak meninggalkan isu sosial-ekonomi rakyat). Trik Cepat: SDI -> SI = hapus kata 'Dagang' agar terbuka lintas profesi!"
+      },
+      {
+        id: "nas",
+        q: "Kelahiran Budi Utomo pada 20 Mei 1908 di gedung STOVIA sering dijadikan tonggak Kebangkitan Nasional. Meskipun dikenang sebagai pelopor pergerakan modern, tujuan awal pembentukan organisasi ini pada mulanya adalah...",
+        o: [
+          "Membentuk partai politik massa lintas pulau yang secara terbuka menuntut kemerdekaan penuh dari pemerintah Belanda",
+          "Memajukan pendidikan, pengajaran, serta kebudayaan bagi masyarakat Jawa dan Madura secara terorganisasi",
+          "Menghimpun seluruh perkumpulan pemuda kedaerahan di Nusantara untuk mengikrarkan satu bahasa persatuan bersama",
+          "Membangun serikat pekerja di sektor perkebunan dan perkeretaapian guna menuntut kenaikan upah buruh pribumi",
+          "Menggalang kekuatan diplomatik pelajar Indonesia di luar negeri untuk menuntut penghapusan sistem tanam paksa"
+        ],
+        a: 1,
+        e: "Kunci B. Pada awal berdirinya (dr. Soetomo dkk. terinspirasi gagasan dana belajar dr. Wahidin Sudirohusodo), Budi Utomo bergerak di bidang sosial-budaya untuk memajukan pendidikan, pengajaran, dan kebudayaan di Jawa serta Madura, bukan langsung menjadi partai politik. Opsi A adalah ciri Indische Partij/PNI, C = Kongres Pemuda II, D = gerakan serikat buruh, E = Perhimpunan Indonesia di Belanda. Trik Cepat: Tujuan awal Budi Utomo (1908) = pendidikan, pengajaran, dan budaya Jawa-Madura!"
+      },
+      {
+        id: "nas",
+        q: "Indische Partij yang didirikan Tiga Serangkai (Douwes Dekker, Tjipto Mangunkusumo, dan Suwardi Suryaningrat) pada 1912 segera dinyatakan terlarang oleh pemerintah kolonial. Pembeda utama organisasi ini dibandingkan organisasi sezamannya adalah...",
+        o: [
+          "Menjadi partai politik pertama yang inklusif bagi seluruh penduduk Hindia dan menuntut kemerdekaan",
+          "Menghimpun golongan pelajar kedokteran di Batavia untuk memperjuangkan beasiswa pendidikan ke perguruan tinggi Eropa",
+          "Membatasi keanggotaannya bagi para saudagar pribumi agar mampu bersaing menghadapi monopoli perdagangan asing",
+          "Menempuh jalur kerja sama parlementer di Volksraad demi memperoleh otonomi daerah secara bertahap dari Belanda",
+          "Memfokuskan kegiatannya pada pembinaan perguruan swasta berlandaskan kebudayaan lokal di wilayah pedesaan Jawa"
+        ],
+        a: 0,
+        e: "Kunci A. Indische Partij (25 Des 1912) dikenal sebagai partai politik pertama di Hindia Belanda yang bersikap inklusif (terbuka bagi seluruh penduduk yang menganggap Hindia sebagai tanah airnya) dan secara tegas menuntut kemerdekaan penuh. Opsi B = Budi Utomo, C = SDI, D = strategi kooperasi/GAPI, E = Taman Siswa. Trik Cepat: Indische Partij (Tiga Serangkai) = parpol pertama, inklusif, tegas menuntut merdeka!"
+      },
+      {
+        id: "nas",
+        q: "Para mahasiswa Indonesia di Belanda mengubah nama Indische Vereeniging menjadi Perhimpunan Indonesia (PI) dan mengeluarkan Manifesto Politik 1925. Peran krusial PI yang mengubah arah perjuangan kebangsaan saat itu adalah...",
+        o: [
+          "Mendirikan jaringan sekolah kebangsaan di berbagai kota di Jawa untuk menampung anak pribumi yang ditolak sekolah kolonial",
+          "Menggabungkan seluruh organisasi pemuda daerah di Batavia dalam sebuah rapat besar untuk merumuskan ikrar bersama",
+          "Membentuk koperasi simpan pinjam bagi para petani kecil di Hindia Belanda agar terlepas dari jeratan rentenir kolonial",
+          "Memopulerkan identitas 'Indonesia' di forum internasional serta merumuskan asas kesatuan dan nonkooperasi",
+          "Menjadi fraksi oposisi resmi di dalam Volksraad untuk mendesak pembentukan parlemen rakyat yang sejajar dengan Belanda"
+        ],
+        a: 3,
+        e: "Kunci D. Perhimpunan Indonesia (Moh. Hatta, Nazir Pamontjak, Achmad Soebardjo, Ali Sastroamidjojo, dkk.) berjasa besar memopulerkan nama 'Indonesia' di tingkat internasional dan merumuskan 4 asas Manifesto Politik 1925: kesatuan nasional, solidaritas, nonkooperasi, dan swadaya. Opsi A = Taman Siswa, B = Kongres Pemuda, C = koperasi ekonomi lokal, E = GAPI/Fraksi Nasional. Trik Cepat: Perhimpunan Indonesia = mahasiswa di Belanda + Manifesto 1925 + populerkan nama Indonesia!"
+      },
+      {
+        id: "nas",
+        q: "Pada tahun 1922, Ki Hajar Dewantara mendirikan Perguruan Taman Siswa di Yogyakarta. Langkah ini dipandang penting dalam sejarah nasionalisme Indonesia karena tujuan utamanya adalah...",
+        o: [
+          "Menyiapkan tenaga administrasi terampil bagi kantor pemerintahan Hindia Belanda agar pribumi mengisi jabatan menengah",
+          "Menyalurkan bantuan dana beasiswa bagi putra golongan bangsawan Jawa agar dapat melanjutkan studi hukum ke Eropa",
+          "Membangun pendidikan kebangsaan yang merdeka dan menumbuhkan jati diri bangsa di luar sistem kolonial",
+          "Menyatukan seluruh partai politik beraliran nasionalis dan agama ke dalam satu wadah perjuangan di parlemen kolonial",
+          "Menerbitkan surat kabar berbahasa Melayu untuk mengkritik kebijakan sewa tanah serta kerja paksa di pedesaan Jawa"
+        ],
+        a: 2,
+        e: "Kunci C. Taman Siswa didirikan Ki Hajar Dewantara untuk memerdekakan pendidikan dari cengkeraman kurikulum kolonial yang diskriminatif serta membentuk manusia Indonesia berkarakter kebangsaan (dengan semboyan Ing ngarsa sung tulada, ing madya mangun karsa, tut wuri handayani). Opsi A adalah tujuan sekolah kolonial (OSVIA/STOVIA), B = gagasan dana belajar Wahidin, D = GAPI/PPPKI, E = pers pergerakan. Trik Cepat: Taman Siswa (1922) = pendidikan kebangsaan merdeka di luar sistem kolonial!"
+      },
+      {
+        id: "nas",
+        q: "Kongres Pemuda I (1926) dan Kongres Pemuda II (1928) merupakan dua peristiwa berurutan yang tidak terpisahkan dalam pertumbuhan nasionalisme. Capaian penentu yang membedakan Kongres Pemuda II dari Kongres Pemuda I adalah...",
+        o: [
+          "Untuk pertama kalinya mempertemukan wakil perkumpulan pemuda dari berbagai daerah dalam satu forum diskusi bersama",
+          "Merintis gagasan awal mengenai pentingnya persatuan seluruh organisasi pemuda kedaerahan yang masih terpisah-pisah",
+          "Membahas peran perempuan serta kedudukan bahasa daerah sebagai sarana komunikasi utama antarorganisasi kedaerahan",
+          "Menyetujui pembentukan federasi partai politik nasional untuk menuntut pendirian parlemen bagi rakyat Hindia Belanda",
+          "Melahirkan ikrar Sumpah Pemuda serta memperkenalkan lagu Indonesia Raya sebagai pengikat identitas bersama"
+        ],
+        a: 4,
+        e: "Kunci E. Kongres Pemuda I (1926, ketua M. Tabrani) masih berada pada tahap mempertemukan organisasi pemuda daerah dan merintis gagasan persatuan (opsi A, B, C). Baru pada Kongres Pemuda II (27-28 Oktober 1928, ketua Soegondo Djojopoespito) lahir ikrar resmi Sumpah Pemuda (satu tanah air, satu bangsa, satu bahasa) dan diperdengarkannya lagu Indonesia Raya ciptaan W.R. Supratman. Opsi D adalah GAPI (1939). Trik Cepat: KP I (1926) = rintis gagasan; KP II (1928) = Sumpah Pemuda + Indonesia Raya!"
+      },
+      {
+        id: "nas",
+        q: "Partai Nasional Indonesia (PNI) yang berdiri di Bandung pada 1927 di bawah kepemimpinan Ir. Soekarno membawa corak baru dalam pergerakan nasional. Strategi pokok yang diusung PNI untuk mencapai kemerdekaan adalah...",
+        o: [
+          "Mengajukan petisi resmi secara berkala kepada Ratu Belanda agar wilayah Hindia diberi status negara persemakmuran",
+          "Menggalang persatuan rakyat lewat aksi massa nonkooperatif dan kemandirian bangsa tanpa bergantung kolonial",
+          "Memusatkan kegiatan pada peningkatan kesejahteraan ekonomi pedagang pribumi melalui jaringan koperasi pasar daerah",
+          "Bekerja sama dengan pemerintah kolonial di dalam Volksraad demi memperluas kuota kursi bagi wakil golongan pribumi",
+          "Mengutamakan pendirian sekolah kejuruan teknik dan pertanian untuk mencukupi kebutuhan tenaga ahli di perusahaan asing"
+        ],
+        a: 1,
+        e: "Kunci B. PNI (4 Juli 1927) memadukan pengaruh Manifesto Politik PI dengan kekuatan massa rakyat (Marhaenisme) melalui asas self-help (kemandirian) dan nonkooperasi (menolak duduk di Volksraad). Opsi A & D adalah strategi kooperasi (seperti Petisi Soetardjo / GAPI), C lebih dekat ke SDI/koperasi, dan E bukan tujuan pergerakan kemerdekaan. Trik Cepat: PNI (Soekarno, 1927) = aksi massa rakyat + nonkooperasi + mandiri!"
+      },
+      {
+        id: "nas",
+        q: "Pada dekade awal abad ke-20, Tirto Adhi Soerjo menerbitkan surat kabar Medan Prijaji yang dikelola dan dibiayai sendiri oleh kalangan pribumi. Peran penting surat kabar ini bagi tumbuhnya kesadaran nasional adalah...",
+        o: [
+          "Menjadi corong pembela hak hukum rakyat pribumi sekaligus media kritik terhadap ketidakadilan kolonial",
+          "Menyediakan buletin resmi pemerintah Hindia Belanda untuk menyosialisasikan kebijakan Politik Etis di tingkat desa",
+          "Menjadi wadah komunikasi khusus mahasiswa Indonesia yang sedang menempuh pendidikan tinggi di berbagai kota di Eropa",
+          "Mempublikasikan daftar harga komoditas ekspor perkebunan untuk membantu perusahaan dagang Belanda menentukan tarif",
+          "Menghimpun karya sastra berbahasa daerah agar tradisi lisan kerajaan tetap lestari di kalangan keluarga bangsawan"
+        ],
+        a: 0,
+        e: "Kunci A. Medan Prijaji (didirikan R.M. Tirto Adhi Soerjo, Bapak Pers Nasional) adalah surat kabar nasional pertama yang bermodal, dikelola, dan ditujukan bagi kaum pribumi sebagai 'suara bagi sekalian raja-raja, bangsawan, dan rakyat yang terperintah' untuk membela hak hukum dan mengkritik kesewenang-wenangan kolonial. Opsi B, C (itu majalah Indonesia Merdeka milik PI), D, dan E keliru. Trik Cepat: Medan Prijaji (Tirto Adhi Soerjo) = pers pribumi pertama pembela rakyat & pengkritik kolonial!"
+      },
+      {
+        id: "nas",
+        q: "Menjelang pecahnya Perang Dunia II pada 1939, berbagai partai politik nasionalis dan Islam bergabung membentuk Gabungan Politik Indonesia (GAPI). Latar belakang utama sekaligus tuntutan pokok yang diperjuangkan GAPI adalah...",
+        o: [
+          "Menolak seluruh keikutsertaan wakil pribumi di lembaga perwakilan dan memilih menempuh perjuangan bawah tanah tertutup",
+          "Meminta pemerintah kolonial membubarkan organisasi pemuda kedaerahan agar seluruh pelajar fokus pada kegiatan pendidikan",
+          "Memperjuangkan penghapusan monopoli perdagangan kain batik agar para saudagar pribumi di Jawa Tengah kembali berkembang",
+          "Menyatukan partai yang kecewa atas penolakan Petisi Soetardjo untuk menuntut pembentukan Indonesia Berparlemen",
+          "Menuntut pemerintah Belanda segera membentuk angkatan bersenjata daerah yang berdiri terpisah dari pemerintah pusat"
+        ],
+        a: 3,
+        e: "Kunci D. GAPI (21 Mei 1939, diprakarsai M. Husni Thamrin dkk.) lahir dari kekecewaan atas ditolaknya Petisi Soetardjo (1936) dan ancaman fasisme menjelang PD II. Tuntutan populernya adalah semboyan 'Indonesia Berparlemen' yang dipilih oleh dan untuk rakyat Indonesia. Opsi A keliru karena GAPI justru memakai jalur parlementer/kooperatif; B, C (SDI), dan E meleset. Trik Cepat: GAPI (1939) = pascapenolakan Petisi Soetardjo -> tuntut 'Indonesia Berparlemen'!"
       }
     ];
 
