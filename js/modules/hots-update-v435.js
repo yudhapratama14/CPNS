@@ -851,6 +851,71 @@
         ],
         a: 1,
         e: "Kunci B. Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua: merawat keragaman tanpa menyeragamkan (Opsi A/D salah), tanpa segregasi (Opsi C salah), dan tanpa diskriminasi mayoritas (Opsi E salah). Trik Cepat: Bhinneka = Tunggal (satu tujuan/NKRI), BUKAN seragam!"
+      },
+      {
+        id: "nas",
+        q: "Di sebuah kabupaten kepulauan di perbatasan utara Indonesia, harga bahan pokok dari dalam negeri sering lebih mahal daripada barang selundupan dari negara tetangga karena kapal logistik hanya datang dua minggu sekali. Sebagian warga mulai terbiasa bertransaksi memakai mata uang negara tetangga untuk belanja harian. Pemerintah daerah kemudian berdebat soal langkah prioritas: ada yang mengusulkan razia ketat di pasar, ada pula yang mendorong penambahan rute tol laut serta penukaran rupiah di tiap kecamatan. Jika dikaji dari sudut pandang nasionalisme substantif dalam NKRI, kebijakan paling tepat yang seharusnya diutamakan adalah...",
+        o: [
+          "Memperbanyak operasi penertiban pasar dan menyita barang asing yang dijual warga perbatasan",
+          "Memperkuat konektivitas tol laut, stabilisasi harga kebutuhan pokok, dan layanan akses rupiah resmi di kecamatan",
+          "Mewajibkan seluruh pedagang pasar mengikuti sosialisasi cinta rupiah selama tiga hari berturut-turut",
+          "Menutup seluruh jalur perlintasan tradisional warga perbatasan agar tidak ada kontak ekonomi lintas batas",
+          "Memberikan sanksi administratif bagi kepala desa yang wilayahnya masih menggunakan mata uang asing"
+        ],
+        a: 1,
+        e: "Kunci B. Di soal kasus panjang BKN, baca akar masalahnya dulu: warga pakai mata uang asing bukan karena benci Indonesia, tapi karena distribusi logistik macet dan akses rupiah susah. Opsi A, D, dan E cuma main hukum/tutup jalur tanpa beresin perut warga; Opsi C cuma seremonial. Opsi B langsung beresin akar masalahnya lewat tol laut & akses rupiah. Trik Cepat: Soal perbatasan/3T = selalu pilih kehadiran layanan dasar & ekonomi negara, bukan cuma razia atau slogan."
+      },
+      {
+        id: "int",
+        q: "Raka adalah analis pengadaan di sebuah dinas provinsi yang sedang menyusun spesifikasi teknis pengadaan 400 unit laptop untuk sekolah negeri. Dua hari sebelum dokumen lelang diunggah, seorang teman kuliahnya yang kini bekerja di distributor laptop merek X mengajaknya makan malam dan menawarkan spesifikasi rinci yang 'siap pakai' agar pekerjaan Raka lebih cepat selesai. Temannya menegaskan tidak ada uang sepeser pun yang diberikan, hanya ingin membantu sesama alumni. Jika Raka tetap menggunakan draf spesifikasi tersebut tanpa membandingkan produk lain, pelanggaran integritas paling mendasar yang terjadi adalah...",
+        o: [
+          "Gratifikasi dalam bentuk jamuan makan malam yang nilainya melebihi batas kewajaran",
+          "Penggelapan anggaran negara karena jumlah laptop yang dibeli tidak sesuai kebutuhan sekolah",
+          "Benturan kepentingan dan pengkondisian spesifikasi yang menghilangkan persaingan usaha sehat",
+          "Penyalahgunaan wewenang karena Raka menolak bekerja sama dengan panitia lelang lainnya",
+          "Pelanggaran disiplin jam kerja karena menemui pihak eksternal di luar jam dinas resmi"
+        ],
+        a: 2,
+        e: "Kunci C. Jangan terkecoh kata 'tidak ada uang'! Dalam pengadaan barang/jasa, menyalin spesifikasi titipan vendor tertentu (merek X) adalah bentuk benturan kepentingan & pengkondisian lelang (mengarahkan ke 1 merek) yang merusak objektivitas. Opsi A terlalu sempit (masalah utamanya di dokumen lelang, bukan cuma makan malamnya), B salah karena belum ada penggelapan jumlah barang, D dan E meleset dari inti kasus. Trik Cepat: Vendor kasih 'draf spek siap pakai' = benturan kepentingan & mengarahkan lelang."
+      },
+      {
+        id: "bela",
+        q: "Menjelang musim hujan ekstrem, beredar pesan berantai di puluhan grup warga sebuah kota yang menyebutkan bendungan utama telah retak dan akan jebol dalam dua jam, lengkap dengan foto lama dari daerah lain yang diedit seolah baru terjadi. Akibatnya, lalu lintas macet total karena warga panik mengungsi dan beberapa fasilitas kesehatan kewalahan menerima pasien syok. Dini, seorang ASN di dinas komunikasi daerah yang sedang libur akhir pekan, mengetahui bahwa foto tersebut hoaks setelah mengecek laporan resmi petugas bendungan. Tindakan Bela Negara non-militer yang paling tepat dilakukan Dini saat itu adalah...",
+        o: [
+          "Menunggu hari Senin saat jam kerja resmi agar bisa membuat surat klarifikasi bertanda tangan pimpinan",
+          "Segera berkoordinasi dengan tim piket dinas untuk merilis klarifikasi data resmi yang mudah dipahami warga",
+          "Membalas satu per satu pengirim pesan di grup dengan ancaman pidana UU ITE agar mereka takut",
+          "Menghapus diri dari seluruh grup warga supaya tidak ikut terpapar kepanikan informasi palsu",
+          "Meneruskan foto pembanding dari internet pribadi tanpa mengecek apakah kanal resmi sudah siap merilisnya"
+        ],
+        a: 1,
+        e: "Kunci B. Hoaks yang bikin kepanikan massal termasuk ancaman non-militer terhadap ketertiban umum. Opsi A terlalu lambat (krisis terjadi sekarang, bukan Senin), Opsi C bikin suasana makin panas, Opsi D malah kabur, Opsi E berisiko salah koordinasi. Opsi B gerak cepat sesuai profesi lewat tim piket resmi supaya klarifikasi valid dan dipercaya publik. Trik Cepat: Krisis hoaks/bencana = gerak cepat + koordinasi kanal resmi, jangan tunggu Senin!"
+      },
+      {
+        id: "uud",
+        q: "Dalam sebuah diskusi publik, muncul usulan agar masa jabatan Presiden diperpanjang menjadi tiga periode melalui penerbitan Peraturan Pemerintah Pengganti Undang-Undang (Perppu) dengan alasan menjaga stabilitas proyek strategis nasional. Sebagian peserta diskusi menyetujui usulan tersebut asalkan DPR kemudian memberikan persetujuan pada masa sidang berikutnya. Berdasarkan sistem ketatanegaraan dalam UUD NRI 1945, alasan konstitusional paling kuat yang menggugurkan usulan tersebut adalah...",
+        o: [
+          "Perppu hanya boleh diterbitkan oleh Presiden apabila mendapat rekomendasi tertulis dari Mahkamah Agung",
+          "Pembatasan masa jabatan Presiden maksimal dua periode diatur dalam Pasal 7 UUD 1945 sehingga tidak bisa diubah dengan Perppu atau UU",
+          "DPR tidak memiliki kewenangan membahas atau menyetujui Perppu yang berkaitan dengan urusan pemerintahan pusat",
+          "Perpanjangan masa jabatan Presiden hanya dapat diputuskan langsung oleh Mahkamah Konstitusi melalui sidang pleno",
+          "Masa jabatan Presiden merupakan urusan internal lembaga eksekutif yang cukup diatur melalui Peraturan Presiden"
+        ],
+        a: 1,
+        e: "Kunci B. Pegang hierarki hukum: Pasal 7 UUD 1945 tegas menyebut Presiden dan Wapres menjabat 5 tahun dan sesudahnya dapat dipilih kembali hanya untuk 1 kali masa jabatan. Peraturan di bawah UUD (Perppu, UU, Perpres) TIDAK BOLEH menabrak UUD 1945 — perubahan pasal UUD cuma bisa lewat amandemen MPR (Pasal 37). Opsi A, C, D, E semua keliru soal kewenangan lembaga. Trik Cepat: Aturan sudah dikunci di UUD 1945 = tidak bisa diutak-atik pakai Perppu/UU!"
+      },
+      {
+        id: "pancasila",
+        q: "Di sebuah kecamatan yang warganya terdiri atas beragam latar belakang ekonomi dan agama, pemerintah desa menerima dana bantuan perbaikan rumah tidak layak huni dengan kuota terbatas untuk 20 keluarga, sementara pendaftar mencapai 55 keluarga. Sebagian warga mengusulkan agar dana tersebut dibagi rata saja ke seluruh 55 keluarga meskipun nilainya menjadi terlalu kecil untuk memperbaiki atap yang bocor. Kepala desa bersama tokoh masyarakat akhirnya memilih menyepakati kriteria prioritas berbasis kondisi rumah paling rusak dan penghasilan terendah secara terbuka di balai desa. Keputusan tersebut paling tepat mencerminkan perpaduan pengamalan Pancasila yaitu...",
+        o: [
+          "Sila ke-1 dan Sila ke-3 karena seluruh tokoh agama hadir menjaga kerukunan acara di balai desa",
+          "Sila ke-4 dan Sila ke-5 karena diputuskan lewat musyawarah terbuka serta menerapkan keadilan proporsional sesuai kebutuhan",
+          "Sila ke-2 dan Sila ke-3 karena warga rela berkorban tidak menerima bantuan demi menjaga nama baik desa",
+          "Sila ke-1 dan Sila ke-2 karena bantuan diberikan sebagai wujud rasa syukur kepada Tuhan Yang Maha Esa",
+          "Sila ke-3 dan Sila ke-5 karena semua pendaftar akhirnya mendapat jatah dana yang nominalnya sama persis"
+        ],
+        a: 1,
+        e: "Kunci B. Baca dua aksi utamanya: (1) menyepakati kriteria secara terbuka bersama warga di balai desa = Sila ke-4 (musyawarah mufakat); (2) memilih prioritas bagi yang paling membutuhkan, bukan asal bagi rata sampai nggak berguna = Sila ke-5 (keadilan proporsional). Opsi E salah fakta karena dananya TIDAK dibagi sama rata. Trik Cepat: Musyawarah terbuka = Sila 4; prioritas sesuai kebutuhan (bukan bagi rata) = Sila 5."
       }
     ];
 
@@ -1450,6 +1515,53 @@
         o: ["Rp280.000", "Rp288.000", "Rp300.000", "Rp310.000", "Rp320.000"],
         a: 2,
         e: "Kunci C. Langkah 1: Diskon 20% berarti harga yang dibayar adalah 100% - 20% = 80% (= 4/5) dari harga awal. Langkah 2: Jadi 80% x Harga Awal = Rp240.000. Langkah 3: Harga Awal = Rp240.000 x (100 / 80) = Rp240.000 x (5 / 4) = Rp60.000 x 5 = Rp300.000. Opsi B (Rp288.000) jebakan mengalikan Rp240.000 x 1,2! Trik Cepat: Cari harga SEBELUM diskon = Harga akhir dibagi % bayar (240.000 / 0,8 = 300.000)."
+      },
+      {
+        id: "silo",
+        q: "Di sebuah kementerian, setiap pegawai yang mengikuti diklat kepemimpinan tingkat lanjut wajib telah lulus evaluasi kinerja minimal berpredikat Baik dan telah mengabdi paling singkat empat tahun. Tidak ada pegawai berstatus CPNS yang telah mengabdi empat tahun. Sementara itu, seluruh peserta proyek transformasi layanan digital tahun ini berasal dari peserta diklat kepemimpinan tingkat lanjut. Berdasarkan rangkaian informasi tersebut, simpulan yang paling sah adalah...",
+        o: [
+          "Sebagian pegawai berstatus CPNS ikut dalam proyek transformasi layanan digital tahun ini",
+          "Tidak ada pegawai berstatus CPNS yang menjadi peserta proyek transformasi layanan digital tahun ini",
+          "Semua pegawai yang berpredikat kinerja Baik pasti mengikuti proyek transformasi layanan digital",
+          "Sebagian peserta proyek transformasi layanan digital belum lulus evaluasi kinerja berpredikat Baik",
+          "Semua pegawai yang telah mengabdi empat tahun pasti mengikuti diklat kepemimpinan tingkat lanjut"
+        ],
+        a: 1,
+        e: "Kunci B. Langkah 1: Susun rantai panahnya: Proyek Digital -> Diklat -> (Kinerja Baik DAN Abdi >= 4 thn). Langkah 2: CPNS -> TIDAK Abdi >= 4 thn. Langkah 3: Karena CPNS gagal di syarat 4 tahun, maka CPNS tidak mungkin ikut Diklat, dan otomatis tidak mungkin ikut Proyek Digital! Opsi C dan E salah karena membalik arah panah. Trik Cepat: Tarik rantai dari belakang ke depan: Proyek -> Diklat -> 4 thn; CPNS gagal di 4 thn = pasti gugur dari Proyek."
+      },
+      {
+        id: "analitis",
+        q: "Sebuah panitia seleksi mengatur jadwal wawancara 5 kandidat (Lia, Miko, Nanda, Oki, dan Putra) secara berurutan dari sesi 1 sampai sesi 5 tanpa jeda. Diketahui: Miko dijadwalkan tepat sebelum Oki. Putra tidak boleh di sesi pertama maupun sesi terakhir. Lia dijadwalkan dua sesi lebih awal daripada Nanda (artinya ada tepat satu orang di antara Lia dan Nanda). Jika Oki berada di sesi ke-5, maka kandidat yang pasti mendapat jadwal sesi ke-2 adalah...",
+        o: ["Lia", "Miko", "Nanda", "Oki", "Putra"],
+        a: 4,
+        e: "Kunci E. Langkah 1: Kunci posisi pasti: Sesi 5 = Oki. Karena Miko tepat sebelum Oki, maka Sesi 4 = Miko. Langkah 2: Sisa kursi tinggal Sesi 1, 2, 3 untuk Lia, Nanda, dan Putra. Langkah 3: Syarat 'Lia dua sesi lebih awal dari Nanda' di slot (1, 2, 3) hanya punya satu kemungkinan: Sesi 1 = Lia dan Sesi 3 = Nanda! Langkah 4: Satu-satunya kursi tersisa adalah Sesi 2 = Putra (pas dengan syarat Putra bukan di 1 atau 5). Trik Cepat: Kunci dulu pasangan ujung (4=Miko, 5=Oki), lalu sisanya langsung terkunci otomatis!"
+      },
+      {
+        id: "cerita",
+        q: "Sebuah gudang logistik bantuan bencana memiliki persediaan beras yang cukup untuk memberi makan 60 pengungsi selama 15 hari. Setelah 5 hari berjalan, datang 15 pengungsi baru dari desa tetangga yang juga harus ditanggung dari sisa persediaan beras yang sama. Dengan asumsi porsi makan per orang tetap sama, berapa hari lagi sisa persediaan beras tersebut akan habis terpakai?",
+        o: ["6 hari", "7 hari", "8 hari", "9 hari", "10 hari"],
+        a: 2,
+        e: "Kunci C. Langkah 1: Hitung sisa hari jatah awal setelah dipakai 5 hari -> 15 - 5 = 10 hari (untuk 60 orang). Langkah 2: Jumlah pengungsi sekarang bertambah jadi 60 + 15 = 75 orang. Langkah 3: Pakai perbandingan berbalik nilai (makin banyak orang, makin cepat habis): 60 x 10 = 75 x t -> 600 = 75t -> t = 600 / 75 = 8 hari. Opsi E (10 hari) jebakan lupa menghitung tambahan 15 orang. Trik Cepat: Sisa stok = (Orang awal x Sisa hari) / Orang baru = (60 x 10) / 75 = 8 hari!"
+      },
+      {
+        id: "banding",
+        q: "Sebuah unit percetakan kantor memiliki dua printer kecepatan tinggi. Printer X mencetak 45 halaman dalam 3 menit, sedangkan Printer Y mencetak 120 halaman dalam 6 menit. Jika P adalah waktu (dalam menit) yang dibutuhkan kedua printer secara bersama-sama untuk mencetak 350 halaman, dan Q = 11 menit, maka hubungan antara P dan Q adalah...",
+        o: ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+        a: 1,
+        e: "Kunci B. Langkah 1: Cari kecepatan tiap printer per 1 menit. Printer X = 45 / 3 = 15 halaman/menit. Printer Y = 120 / 6 = 20 halaman/menit. Langkah 2: Kalau dipakai bareng, kecepatan total = 15 + 20 = 35 halaman/menit. Langkah 3: Waktu cetak 350 halaman -> P = 350 / 35 = 10 menit. Karena Q = 11 menit, maka P < Q (10 < 11). Trik Cepat: Selalu ubah dulu ke satuan 'per 1 menit' sebelum dijumlahkan!"
+      },
+      {
+        id: "induktif",
+        q: "Sebuah survei terhadap 300 pegawai di tiga kantor pelayanan kota besar menunjukkan bahwa 78% pegawai yang tidur kurang dari 6 jam per malam mengalami penurunan ketelitian input data pada pukul 13.00-15.00. Sementara itu, di kelompok pegawai yang tidur 7-8 jam, hanya 19% yang mengalami penurunan ketelitian pada jam yang sama. Survei tidak mengukur faktor beban antrean maupun asupan kafein masing-masing pegawai. Simpulan yang paling hati-hati dan didukung data tersebut adalah...",
+        o: [
+          "Kurang tidur terbukti secara mutlak menjadi satu-satunya penyebab kesalahan input data di seluruh instansi pemerintah",
+          "Pegawai yang tidur 7-8 jam dipastikan tidak akan pernah melakukan kesalahan input data pada siang hari",
+          "Di antara sampel yang diamati, tidur kurang dari 6 jam berkaitan erat dengan kecenderungan turunnya ketelitian di siang hari",
+          "Beban antrean dan konsumsi kafein tidak berpengaruh sama sekali terhadap ketelitian kerja pegawai pelayanan",
+          "Seluruh kantor pelayanan di Indonesia wajib memajukan jam pulang menjadi pukul 13.00 agar bebas kesalahan"
+        ],
+        a: 2,
+        e: "Kunci C. Ini tipe penalaran induktif favorit BKN. Opsi A ('mutlak', 'satu-satunya', 'seluruh instansi'), B ('dipastikan tidak pernah'), D ('tidak berpengaruh sama sekali' padahal tidak diukur), dan E ('seluruh Indonesia wajib') semuanya gugur karena klaim ekstrem melebihi data sampel. Opsi C pas: pakai bahasa peluang/kecenderungan ('berkaitan erat', 'di antara sampel'). Trik Cepat Induktif: Langsung coret semua opsi yang pakai kata mutlak (pasti, satu-satunya, seluruh, tidak pernah)!"
       }
     ];
 
@@ -1999,6 +2111,76 @@
         a: 1,
         s: [1, 5, 2, 4, 3],
         e: "Skor 5 (B): Keamanan informasi ASN melarang keras membagikan kata sandi lewat tautan mencurigakan. Langkah terbaik adalah jangan klik, verifikasi ke kanal resmi, dan lapor tim TI agar rekan lain terlindungi. Opsi D lumayan aman (Skor 4) tapi belum melindungi rekan lain. Trik Cepat TKP TIK: Curiga phishing = JANGAN KLIK + verifikasi resmi + lapor tim TI."
+      },
+      {
+        id: "pel",
+        q: "Hari Jumat pukul 11.40, tepat 20 menit sebelum jam istirahat salat Jumat, antrean loket catatan sipil masih menyisakan 6 pemohon. Salah satunya adalah seorang ibu dari desa terpencil yang baru tiba setelah menempuh perjalanan perahu 3 jam untuk mengurus akta kelahiran anaknya yang dibutuhkan Senin pagi, namun berkas pengantar RT-nya tertinggal di rumah. Di sisi lain, warga lain di belakangnya mulai mengeluh kepanasan dan mendesak loket segera jalan cepat. Tindakan paling tepat yang Anda ambil sebagai petugas loket adalah...",
+        o: [
+          "Meminta ibu tersebut pulang dulu melengkapi surat pengantar lalu kembali lagi minggu depan sesuai jadwal antrean",
+          "Menjelaskan dengan tenang kekurangan berkas, mengecek apakah pengantar bisa dikirim fotonya via layanan resmi desa, lalu memproses warga lain sambil menunggu",
+          "Langsung menerbitkan akta kelahiran tanpa surat pengantar karena merasa kasihan dengan perjalanan jauh ibu tersebut",
+          "Menutup loket lebih awal pada pukul 11.45 agar semua warga bisa istirahat dan meminta mereka datang lagi jam 13.30",
+          "Meminta rekan di loket sebelah mengambil alih seluruh antrean Anda sementara Anda menelepon kepala desa ibu tersebut"
+        ],
+        a: 1,
+        s: [2, 5, 1, 3, 4],
+        e: "Skor 5 (B): Ini dilema klasik TKP BKN: empati vs SOP vs antrean lain. Opsi B dapet semua: tetap ramah, cari jalan keluar legal (cek pengiriman digital resmi desa), nggak melanggar SOP (beda dengan C yang skor 1), dan nggak bikin antrean belakang macet. Opsi E (skor 4) niatnya bagus tapi bikin beban loket sebelah numpuk. Trik Cepat: Cari solusi kreatif yang legal + antrean lain tetap jalan!"
+      },
+      {
+        id: "jej",
+        q: "Anda ditugaskan menjadi koordinator penyusunan dashboard data bantuan sosial yang menggabungkan data dari tiga dinas berbeda dalam waktu lima hari kerja. Pada hari kedua, perwakilan dari Dinas B belum mengirim data dan saat dihubungi justru menyinggung bahwa format tabel yang Anda kirim terlalu rumit serta menambah beban stafnya yang sedang sibuk audit. Sementara itu, atasan Anda meminta progres awal dipresentasikan besok pagi. Langkah paling efektif yang Anda lakukan adalah...",
+        o: [
+          "Melaporkan sikap kurang kooperatif perwakilan Dinas B kepada pimpinan agar segera diberikan teguran dinas",
+          "Mengajak perwakilan Dinas B berdiskusi singkat 15 menit, menyederhanakan kolom wajib dulu, dan menawarkan bantuan teknis penyesuaian format",
+          "Menyusun dashboard sementara hanya dari dua dinas lain lalu memberi catatan merah besar bahwa Dinas B menghambat proyek",
+          "Meminta data mentah seadanya dari Dinas B tanpa koordinasi ulang lalu mengolah asumsi kolom kosong sendiri agar besok siap",
+          "Mengirim ulang panduan format yang sama lewat surat resmi sambil menekankan batas waktu ketat dari pimpinan"
+        ],
+        a: 1,
+        s: [2, 5, 3, 1, 4],
+        e: "Skor 5 (B): Jejaring lintas dinas sering mentok di ego dan beban kerja. Opsi B langsung turun tangan cari titik tengah: diskusi singkat, pangkas dulu ke kolom paling penting buat presentasi besok, dan bantu teknisnya. Opsi E (skor 4) rapi secara surat tapi nggak nyelesain keluhan 'format rumit'; Opsi D (skor 1) nekat bikin asumsi data bansos. Trik Cepat: Beda instansi macet = ajak ngobrol singkat + sederhanakan target + bantu teknis!"
+      },
+      {
+        id: "sos",
+        q: "Anda baru dipindahtugaskan ke kantor pelayanan di daerah yang mayoritas warganya menggunakan bahasa daerah dalam percakapan sehari-hari. Saat melayani seorang warga sepuh yang kesulitan menjelaskan keperluannya dalam bahasa Indonesia, beberapa warga di antrean mulai berbisik karena merasa pelayanan berjalan lambat. Anda sendiri baru mengerti sedikit kosakata bahasa daerah setempat. Sikap paling tepat yang Anda tunjukkan adalah...",
+        o: [
+          "Meminta warga sepuh tersebut membawa anggota keluarga yang fasih berbahasa Indonesia lalu mengantre ulang besok",
+          "Tetap tersenyum sabar, meminta bantuan rekan lokal di kantor untuk menerjemahkan agar maksudnya akurat, dan tetap menjaga ritme antrean",
+          "Menebak-nebak sendiri maksud warga tersebut berdasarkan berkas yang dibawa agar antrean cepat bergerak",
+          "Menjelaskan kepada antrean bahwa bahasa resmi pelayanan negara adalah bahasa Indonesia sehingga warga harus menyesuaikan",
+          "Meminta warga di antrean belakang untuk membantu menerjemahkan data pribadi warga sepuh tersebut di depan loket"
+        ],
+        a: 1,
+        s: [2, 5, 1, 3, 4],
+        e: "Skor 5 (B): Adaptif budaya + jaga akurasi + jaga privasi data warga. Minta bantuan rekan kantor yang paham bahasa daerah bikin layanan tepat tanpa melanggar privasi (beda dengan Opsi E skor 4 yang melibatkan orang asing di antrean terhadap data pribadi warga). Opsi C (skor 1) bahaya salah input data. Trik Cepat: Kendala bahasa lokal = tetap ramah + libatkan rekan internal yang paham + jaga privasi!"
+      },
+      {
+        id: "tik",
+        q: "Unit kerja Anda baru menerapkan sistem tanda tangan elektronik (TTE) dan arsip cloud untuk menggantikan berkas kertas. Dua pegawai senior di tim Anda tampak cemas dan diam-diam masih mencetak semua dokumen lalu meminta staf muda mengunggahkannya setiap sore karena takut salah klik dan menghapus data penting. Akibatnya, beban staf muda menumpuk dan pemborosan kertas tetap terjadi. Sebagai rekan satu tim yang cukup mahir memakai sistem baru tersebut, langkah terbaik Anda adalah...",
+        o: [
+          "Melaporkan kebiasaan dua pegawai senior tersebut ke kepala bagian agar diberi peringatan tertulis karena boros kertas",
+          "Menawarkan sesi pendampingan santai 20 menit dengan panduan langkah bergambar dan mendampingi mereka mencoba langsung sampai percaya diri",
+          "Tetap membantu mengunggahkan berkas mereka setiap sore sebagai bentuk rasa hormat kepada pegawai yang lebih senior",
+          "Membiarkan mereka memakai cara manual sampai masa pensiun tiba agar tidak menimbulkan ketegangan di ruangan",
+          "Mengirimkan tautan video tutorial berdurasi dua jam di grup kerja dan meminta mereka mempelajarinya sendiri di rumah"
+        ],
+        a: 1,
+        s: [2, 5, 3, 1, 4],
+        e: "Skor 5 (B): Ciri khas soal TKP TIK + rekan gaptek: JANGAN dikerjain terus-terusan (Opsi C skor 3 bikin ketergantungan) dan JANGAN langsung dilaporin/dibiarkan. Ajak latihan bareng pelan-pelan pakai panduan simpel sampai mereka mandiri! Opsi E (skor 4) niatnya bantu tapi video 2 jam terlalu berat buat pegawai yang sedang cemas. Trik Cepat: Rekan gagap teknologi = dampingi praktik langsung sampai mandiri!"
+      },
+      {
+        id: "prof",
+        q: "Anda sedang cuti tahunan bersama keluarga di luar kota selama tiga hari dan sudah menyerahkan seluruh berkas serah terima tugas kepada rekan pengganti sebelum berangkat. Pada hari kedua cuti, rekan pengganti menghubungi Anda dengan panik karena ada satu berkas lampiran kontrak penting yang ternyata belum ikut tersalin ke folder bersama dan dibutuhkan untuk rapat pimpinan dua jam lagi. Kebetulan salinan cadangannya ada di laptop kerja yang Anda bawa. Sikap paling profesional Anda adalah...",
+        o: [
+          "Mematikan notifikasi ponsel kerja karena Anda sedang dalam masa cuti resmi dan seluruh tugas sudah diserahterimakan",
+          "Meluangkan waktu sejenak untuk segera mengirim berkas lampiran tersebut via kanal resmi kantor lalu kembali melanjutkan waktu bersama keluarga",
+          "Meminta rekan pengganti menunda rapat pimpinan sampai Anda pulang cuti dua hari lagi agar tidak ada kesalahan dokumen",
+          "Meminta rekan pengganti membuat ulang lampiran perkiraan sendiri berdasarkan kontrak tahun lalu supaya cepat selesai",
+          "Menjelaskan secara panjang lebar lewat telepon bahwa kelalaian tersebut bukan tanggung jawab Anda lagi karena sudah cuti"
+        ],
+        a: 1,
+        s: [2, 5, 3, 1, 4],
+        e: "Skor 5 (B): Profesionalisme berarti tetap bertanggung jawab menuntaskan celah serah terima dari sisi kita secara proporsional: kirim berkasnya sebentar lewat kanal resmi (cuma 5 menit), rapat pimpinan aman, lalu lanjut cuti dengan tenang. Opsi D (skor 1) fatal karena nyuruh bikin data perkiraan di kontrak! Opsi A/E terlalu kaku saat kesalahan kecil berasal dari berkas yang lupa tersalin. Trik Cepat: Ada kendala darurat kecil saat cuti & solusinya di tangan kita = bantu cepat via kanal resmi, lalu lanjut istirahat!"
       }
     ];
 
@@ -2044,7 +2226,7 @@
       pel: "TKP · Pelayanan Publik (HOTS 2026)", jej: "TKP · Jejaring Kerja (HOTS 2026)", sos: "TKP · Sosial Budaya (HOTS 2026)",
       tik: "TKP · TIK & Digital (HOTS 2026)", prof: "TKP · Profesionalisme (HOTS 2026)", anti: "TKP · Anti Radikalisme (HOTS 2026)"
     };
-    window.SKD_DRILL_HOTS_435 = TWK_ITEMS.concat(TIU_ITEMS, TKP_ITEMS).map(function (it) {
+    window.SKD_DRILL_HOTS_435 = TWK_ITEMS.slice().reverse().concat(TIU_ITEMS.slice().reverse(), TKP_ITEMS.slice().reverse()).map(function (it) {
       var rec = { g: DGMAP[it.id] || "SKD · HOTS 2026", q: it.q, o: it.o, a: it.a, e: it.e };
       if (it.s) rec.s = it.s;
       return rec;

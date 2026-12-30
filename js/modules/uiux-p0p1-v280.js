@@ -131,6 +131,8 @@
         '<button type="button" class="skd-qz-pill is-on" data-qact="all">Semua (' + total + ')</button>' +
         (unIdx.length ? '<button type="button" class="skd-qz-pill" data-qact="un">Belum dijawab (' + unIdx.length + ')</button>' : '') +
         (noIdx.length ? '<button type="button" class="skd-qz-pill" data-qact="no">Pernah salah (' + noIdx.length + ')</button>' : '') +
+        '<button type="button" class="skd-qz-pill" data-qact="rnd" title="Lompat ke soal acak agar tidak hafal urutan">Acak</button>' +
+        (total >= 12 ? '<button type="button" class="skd-qz-pill" data-qact="latest" title="Langsung coba soal HOTS panjang terbaru">HOTS terbaru</button>' : '') +
       '</div>' +
       '<button type="button" class="skd-qz-pill" data-qact="grid" aria-expanded="false">Peta soal (1-' + total + ')</button>';
 
@@ -172,6 +174,22 @@
         jumpFromList(unIdx);
       } else if (act === "no") {
         jumpFromList(noIdx);
+      } else if (act === "rnd") {
+        var pool = unIdx.filter(function (i) { return i !== curIdx; });
+        if (!pool.length) {
+          for (var ri = 0; ri < total; ri++) if (ri !== curIdx) pool.push(ri);
+        }
+        if (pool.length) {
+          var pick = pool[Math.floor(Math.random() * pool.length)];
+          if (dots[pick]) dots[pick].click();
+        }
+      } else if (act === "latest") {
+        var startLat = Math.max(0, total - 10);
+        var cand = [];
+        for (var li = total - 1; li >= startLat; li--) if (li !== curIdx) cand.push(li);
+        var nextLat = cand.find(function (i) { return unIdx.indexOf(i) !== -1; });
+        if (nextLat === undefined) nextLat = cand[0] !== undefined ? cand[0] : total - 1;
+        if (dots[nextLat]) dots[nextLat].click();
       } else if (act === "all") {
         if (dots[0]) dots[0].click();
       }

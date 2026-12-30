@@ -103,29 +103,29 @@
   function diagnoseTkpOption(optText, score, sid) {
     var t = stripTags(optText).toLowerCase();
     if (score >= 5) {
-      return "Paling tepat (skor 5): menyelesaikan masalah secara tuntas, santun, sesuai prosedur/wewenang, dan menjaga kepentingan publik.";
+      return "Paling pas (skor 5): langsung beresin masalahnya, tetap sopan, nggak nabrak aturan, dan warga/tim terbantu.";
     }
     if (score === 4) {
-      if (/tanpa|sebelum|sendiri|lisan|sebagian/.test(t)) return "Skor 4 (hampir tepat): niat dan arah solusinya sudah baik, tetapi ada langkah koordinasi/prosedur resmi yang belum lengkap dibanding opsi skor 5.";
-      if (/menunggu|nanti|setelah/.test(t)) return "Skor 4: tetap bertanggung jawab, tetapi responsnya kurang proaktif/cepat dibanding opsi skor 5.";
-      return "Skor 4 (baik namun belum optimal): sikapnya positif dan sesuai etika ASN, tetapi penyelesaiannya belum setuntas dan sistematis opsi skor 5.";
+      if (/tanpa|sebelum|sendiri|lisan|sebagian/.test(t)) return "Skor 4 (tipis banget sama skor 5): niatnya udah oke, cuma masih kurang satu langkah koordinasi atau jalur resmi.";
+      if (/menunggu|nanti|setelah/.test(t)) return "Skor 4: tetap tanggung jawab, tapi geraknya kalah cepat dibanding opsi skor 5.";
+      return "Skor 4 (hampir maksimal): sikapnya udah benar, cuma penyelesaiannya belum setuntas opsi skor 5.";
     }
     if (score === 3) {
-      if (/menunggu|arahan|atasan|rekan|meminta/.test(t)) return "Skor 3 (kurang inisiatif): cenderung menunggu atau melempar tindak lanjut ke pihak lain padahal masih ada langkah aktif yang bisa diambil sesuai wewenang.";
-      if (/seadanya|sementara|diam|memaklumi/.test(t)) return "Skor 3 (kompromi pasif): menjaga suasana sesaat, tetapi akar persoalan belum benar-benar dibereskan.";
-      return "Skor 3 (netral/setengah jalan): tidak melanggar aturan secara langsung, tetapi kurang solutif dan belum menuntaskan kebutuhan layanan/tim.";
+      if (/menunggu|arahan|atasan|rekan|meminta/.test(t)) return "Skor 3 (kurang gerak): terlalu nunggu atau lempar ke orang lain, padahal masih bisa ikut bantu sesuai tugas sendiri.";
+      if (/seadanya|sementara|diam|memaklumi/.test(t)) return "Skor 3 (cari aman): kelihatan adem sesaat, tapi masalah utamanya belum beres.";
+      return "Skor 3 (nanggung): nggak melanggar aturan sih, tapi belum kasih solusi nyata ke warga atau tim.";
     }
     // Skor 1 atau 2
     if (/menerima|ikut|menuruti|memproses.*tanpa|membocorkan|menempelkan data|memberikan.*sandi|otp/.test(t)) {
-      return "Skor " + score + " (jebakan integritas/keamanan): melanggar SOP, kode etik, atau keamanan data meskipun terlihat praktis/menyenangkan pihak lain.";
+      return "Skor " + score + " (jebakan fatal): melanggar SOP, kode etik, atau bocorin data walau kelihatan praktis.";
     }
     if (/menolak.*tanpa|ketus|marah|menyindir|membalas|mengancam|mempermalukan|menyalahkan/.test(t)) {
-      return "Skor " + score + " (reaktif/tidak ramah): bersikap konfrontatif atau menyalahkan pihak lain sehingga merusak etika pelayanan dan kerja sama ASN.";
+      return "Skor " + score + " (emosian/kasar): malah bikin ribut atau nyalahin orang lain, jauh dari etika ASN.";
     }
     if (/diam-diam|tanpa izin|sendiri tanpa|mengabaikan|membiarkan|menutup|menunda/.test(t)) {
-      return "Skor " + score + " (pasif/di luar prosedur): mengabaikan masalah atau bertindak sepihak di luar jalur resmi sehingga berisiko menimbulkan masalah baru.";
+      return "Skor " + score + " (cuek/jalan sendiri): nutup mata atau nekat di luar jalur resmi, malah bisa jadi masalah baru.";
     }
-    return "Skor " + score + " (kurang tepat): tidak menyelesaikan akar masalah sesuai standar profesionalisme, pelayanan publik, dan kolaborasi ASN.";
+    return "Skor " + score + " (kurang pas): nggak nyelesain inti masalah yang diminta di kasus ini.";
   }
 
   function diagnoseWrongOption(x, j, sid) {
@@ -212,45 +212,45 @@
 
     // 7. TWK (Nasionalisme, Integritas, Bela Negara, Pancasila, UUD 1945, NKRI, Bhinneka)
     if (/\b(memboikot|tertutup total|menutup total|menolak seluruh|chauvinis)\b/.test(tl)) {
-      return "Pendekatan ekstrem/isolasionis yang bertentangan dengan nasionalisme terbuka dan justru menghambat daya saing bangsa.";
+      return "Terlalu ekstrem/nutup diri. Nasionalisme itu bukan anti-luar negeri, tapi bikin produk dan bangsa sendiri makin kuat.";
     }
     if (/\b(pelarangan teknologi|menghapus.*internet|kembali ke.*tradisional|manual di kertas)\b/.test(tl)) {
-      return "Sikap anti-kemajuan; teknologi seharusnya dimanfaatkan untuk inovasi dan penguatan lokal, bukan dilarang.";
+      return "Malah mundur ke belakang. Teknologi itu dipakai buat bantu layanan, bukan dilarang.";
     }
     if (/\b(menunggu|bergantung penuh|pasrah|menyerahkan sepenuhnya)\b/.test(tl)) {
-      return "Sikap pasif dan bergantung penuh tanpa inisiatif nyata yang bisa dilakukan sesuai peran sendiri.";
+      return "Terlalu pasif dan cuma nunggu orang lain, nggak ada aksi nyata dari diri sendiri.";
     }
     if (/\b(tanpa peduli|kepentingan pribadi|menguntungkan diri|impor.*murah)\b/.test(tl)) {
-      return "Abai terhadap dampak sosial-ekonomi bagi masyarakat luas dan tidak mencerminkan keberpihakan pada kemandirian bangsa.";
+      return "Cuma mikir untung pribadi tanpa peduli dampaknya buat warga dan ekonomi lokal.";
     }
     if (/\b(rekayasa|mengganti nama|memalsukan|suap|jatah|komisi|menutupi)\b/.test(tl)) {
-      return "Melanggar prinsip integritas, transparansi, dan kode etik antikorupsi ASN.";
+      return "Jelas melanggar integritas dan masuk celah korupsi/curang.";
     }
     if (/\b(membatalkan seluruh|menutup loket|menolak melayani)\b/.test(tl)) {
-      return "Tindakan kaku yang merugikan kepentingan publik secara luas, padahal tersedia jalur penyelesaian proporsional.";
+      return "Terlalu kaku sampai merugikan warga yang butuh layanan, padahal ada jalan keluarnya.";
     }
     if (/\b(diam-diam|membiarkan|mengabaikan|menunda|mendiamkan|tidak ikut campur|bukan urusan)\b/.test(tl)) {
-      return "Sikap pembiaran/pasif: membiarkan penyimpangan atau masalah kebangsaan terus berjalan tanpa langkah korektif lewat jalur resmi.";
+      return "Terlalu cuek/pasif: masalahnya dibiarin jalan terus tanpa dilaporin lewat jalur resmi.";
     }
     if (/\b(menyeragamkan|melarang bahasa daerah|menghapus adat|satu budaya|mayoritas wajar|mengutamakan suku|putra daerah|pribumi asli)\b/.test(tl)) {
-      return "Bertentangan dengan prinsip Bhinneka Tunggal Ika & nasionalisme inklusif karena menyeragamkan perbedaan atau bersifat diskriminatif/primordial.";
+      return "Nabrak prinsip Bhinneka Tunggal Ika karena mau nyeragamin perbedaan atau pilih kasih ke kelompok tertentu.";
     }
     if (/\b(sama rata|dibagi rata)\b/.test(tl)) {
-      return "Jebakan konsep keadilan: adil menurut Pancasila (Sila ke-5) berarti proporsional sesuai hak & kebutuhan, bukan cuma bagi rata.";
+      return "Jebakan klasik Sila ke-5: adil itu sesuai hak dan kebutuhan, bukan asal dibagi sama rata.";
     }
     if (/\b(viral|media sosial|menyebarkan identitas|menghakimi|main hakim|membongkar paksa|emosi|membalas)\b/.test(tl)) {
-      return "Tindakan reaktif di luar prosedur hukum/negara hukum (Pasal 1 ayat 3 UUD 1945) yang justru memicu kegaduhan baru.";
+      return "Main hakim sendiri di luar jalur hukum (Pasal 1 ayat 3 UUD 1945), malah bikin ribut baru.";
     }
     if (/\b(mengikuti perintah|menuruti atasan|demi loyalitas|karena wewenang pimpinan|kompromi sebagian)\b/.test(tl)) {
-      return "Jebakan kepatuhan buta: loyalitas ASN adalah pada Pancasila, UUD 1945, dan aturan hukum, bukan menuruti arahan yang menyalahi aturan.";
+      return "Jebakan patuh buta: ASN itu setia ke aturan dan UUD 1945, bukan ikut perintah yang salah.";
     }
     if (sd === "uud" || /pasal|mahkamah|dpr|mpr|presiden|bpk|perppu|uu\b/.test(ql)) {
-      return "Kewenangan lembaga negara atau rujukan pasal UUD 1945 pada opsi ini tidak cocok dengan kasus yang ditanyakan.";
+      return "Salah lembaga atau salah rujukan pasal UUD 1945 untuk kasus yang ditanyain di soal.";
     }
     if (sd === "pancasila" || /sila ke-/.test(ql)) {
-      return "Mengarah pada nilai/butir sila lain, bukan inti pengamalan sila yang menjadi fokus kasus pada soal.";
+      return "Lebih cocok ke butir sila yang lain, bukan fokus utama kasus yang ditanyain soal ini.";
     }
-    return "Belum menjawab akar persoalan pada kasus secara proporsional dan konstitusional dibanding opsi " + L[x.a] + ".";
+    return "Belum kena ke inti masalah di kasus ini dibanding opsi " + L[x.a] + ".";
   }
 
   function upgradePbh() {
