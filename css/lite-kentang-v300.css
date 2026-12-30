@@ -8309,14 +8309,18 @@ html[data-theme="dark"] #lesson .saran-strip::before {
   border-top-color: rgba(148, 163, 184, 0.22);
 }
 
-/* v515/v519: Samakan lebar halaman Materi persis dengan Dashboard Awal (--dk-w) & rapikan isi */
-html body #lesson,
+/* v520: Lebar baca desktop ideal 880px rata tengah (seragam dari Audio, Materi, sampai Footer) */
 html body #lesson .lc.materi,
 html body #lesson .subm {
   max-width: 100% !important;
   width: 100% !important;
 }
 @media (min-width: 900px) {
+  html body #lesson {
+    max-width: 880px !important;
+    width: 100% !important;
+    margin-inline: auto !important;
+  }
   html body #lesson > .goal,
   html body #lesson > .tabs2,
   html body #lesson .lc.materi > p,
@@ -8328,13 +8332,19 @@ html body #lesson .subm {
   html body #lesson .subm li {
     max-width: none !important;
   }
+  html body #lesson > .tabs2 {
+    margin-bottom: 14px !important;
+  }
+  html body #lesson .lc.materi details.mc {
+    border-radius: 13px !important;
+  }
   html body #lesson .lc.materi details.mc > summary {
-    padding: 14px 20px !important;
-    font-size: calc(15px * var(--skd-fz, 1)) !important;
+    padding: 13px 18px !important;
+    font-size: calc(14.8px * var(--skd-fz, 1)) !important;
   }
   html body #lesson .lc.materi details.mc .mb {
-    padding: 14px 22px 18px !important;
-    font-size: calc(14.8px * var(--skd-fz, 1)) !important;
+    padding: 13px 20px 17px !important;
+    font-size: calc(14.6px * var(--skd-fz, 1)) !important;
     line-height: 1.72 !important;
   }
   html body #lesson .lc.materi .tbw,
@@ -8343,8 +8353,8 @@ html body #lesson .subm {
   }
   html body #lesson .lc.materi .skd-inti60 ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 6px 22px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 6px 20px;
   }
 }
 
