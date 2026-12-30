@@ -855,7 +855,7 @@
     var commentRows = rows.filter(function (r) { return !!r.saran; });
     var allComOn = commentRows.length > 0 && commentRows.every(function (r) { return !!srvSel[r.key]; });
 
-    var commentHtml = commentRows.length ? commentRows.slice(0, 50).map(function (r) {
+    var commentHtml = commentRows.length ? commentRows.slice(0, 500).map(function (r) {
       var on = !!srvSel[r.key];
       return '<div class="adm-row adm-pick adm-srv-row adm-srv-com' + (on ? " is-sel" : "") + '" data-svk="' + esc(r.key) + '">' +
         '<div class="adm-row-top">' +
@@ -874,7 +874,7 @@
       '</div>';
     }).join("") : '<div class="adm-empty">Belum ada komentar tertulis dari responden.</div>';
 
-    var listHtml = rows.slice(0, 50).map(function (r) {
+    var listHtml = rows.slice(0, 500).map(function (r) {
       var on = !!srvSel[r.key];
       return '<div class="adm-row adm-pick adm-srv-row' + (on ? " is-sel" : "") + '" data-svk="' + esc(r.key) + '">' +
         '<div class="adm-row-top">' +
