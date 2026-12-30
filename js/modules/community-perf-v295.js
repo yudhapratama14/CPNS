@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v469 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v470 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v469 (Terbaru):</b> Pembahasan soal makin detail (selalu jelaskan alasan kenapa pilihanmu keliru + analisis opsi lain untuk pembahasan singkat + sorotan <b>Trik Cepat</b>) &amp; fitur wajib bagikan ke teman di akhir survei.</li>' +
+            '<li><b>v470 (Terbaru):</b> <b>Sinkron 1-Klik HP &harr; Laptop</b> langsung di Progres Saya, <b>Rencana Belajar tidak acak ulang</b> saat tanggal ujian diubah, target skor tunggal tersinkron otomatis, dan <b>pembahasan TIU step-by-step</b> yang menjelaskan asal setiap angka &amp; rumus.</li>' +
+            '<li><b>v469:</b> Pembahasan soal makin detail (selalu jelaskan alasan kenapa pilihanmu keliru + analisis opsi lain untuk pembahasan singkat + sorotan <b>Trik Cepat</b>) &amp; fitur wajib bagikan ke teman di akhir survei.</li>' +
             '<li><b>v468:</b> <b>Perbaikan Cloud Sync Progres Saya</b> (auto-retry 2x, <code>sendBeacon</code>/<code>keepalive</code> saat tutup tab di HP/iPad, auto-sync saat online kembali, dan ikut menyimpan Bookmark, To-Do, Checklist 25 Bab &amp; Screen Time) + <b>Scroll 60fps di HP Android</b>.</li>' +
             '<li><b>v463-v467:</b> Tambah 24 soal HOTS 2026 + Trik Cepat, pemulihan UI otomatis setelah split-screen, desain ulang kartu Rank 1, dan teks duel ranking baru di 22 paket Tryout.</li>' +
             '<li><b>v462:</b> <b>Akses Offline 100% Aktif Kembali!</b> Seluruh materi 25 bab, coret-coretan, latihan soal, drilling, glosarium, dan 22 paket Tryout CAT kini otomatis tersimpan ke memori offline di latar belakang (bisa dicek progresnya di tombol <i>Siap Offline</i> sidebar).</li>' +

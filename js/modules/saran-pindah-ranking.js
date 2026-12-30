@@ -553,7 +553,7 @@ function samaW(k,w){var s=String(lget("pd-sync-at")||""),i=s.lastIndexOf(":");re
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){if(!ov.hidden&&!getKode()&&!lget("pd-token"))markPaying();autoSimpan(15000,true)}});window.addEventListener("pagehide",function(){if(!ov.hidden&&!getKode()&&!lget("pd-token"))markPaying();autoSimpan(15000,true)});window.addEventListener("online",function(){setTimeout(function(){autoSimpan(5000,false)},1800)});setInterval(function(){if(document.visibilityState==="visible")autoSimpan(60000,false)},75000);setTimeout(function(){autoSimpan(60000,false)},18000);
 setTimeout(function(){var t=+lget(PAY_KEY)||0;if(!getKode()&&!lget("pd-token")&&t>0&&(Date.now()-t)<PAY_AUTO_TTL&&ov.hidden){open(true)}else{syncResumePill()}},450);
 function mintaAwet(){try{if(getKode()&&navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(function(p){if(!p)return navigator.storage.persist()}).catch(function(){})}catch(e){}}
-setTimeout(cekHarian,1500);window.__pdOpen=open;window.__pdKode=getKode;window.__pdPending=function(){return!!lget("pd-token")};try{new MutationObserver(function(){try{window.dispatchEvent(new Event("skd-pd-change"))}catch(e){}}).observe(ov,{attributes:true,attributeFilter:["hidden"]})}catch(e){}window.__pdTest={pack:pack,unpack:unpack,apply:apply,mergeVal:mergeVal}})();
+setTimeout(cekHarian,1500);window.__pdOpen=open;window.__pdKode=getKode;window.__pdPending=function(){return!!lget("pd-token")};window.__pdQuickSync=async function(btn){var k=getKode();if(!k){open();return}if(isSimKode(k)){if(typeof window.__skdToast==="function")window.__skdToast("Mode Simulasi Admin hanya lokal.",2500);return}if(busy||autoBusy)return;if(navigator.onLine===false){if(typeof window.__skdToast==="function")window.__skdToast("Sedang offline. Sambungkan internet untuk sinkronisasi.",2800);return}busy=true;var orig=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="Menyinkronkan..."}var ubah=false;try{var s=await pdPost({a:"pindah-ambil",kode:k,dev:pdDev()},35000);var belumAda=!!(s&&!s.ok&&/belum ada progres/i.test(String(s.err||"")));if(!belumAda&&s&&s.ok&&s.data&&!(s.waktu&&lget("pd-sync-at")===k+":"+s.waktu)){var lama=await unpack(s.data);var srvNm=getOwnerName(lama&&lama.d),locNm=getOwnerName();if(srvNm&&locNm&&srvNm.toLowerCase()!==locNm.toLowerCase()){open();say("#pdSM","Peringatan: Data server atas nama \""+srvNm+"\" berbeda dengan perangkat ini (\""+locNm+"\"). Cek di sini dulu ya.","er");return}var sblm=await isi();apply(lama);ubah=(await isi())!==sblm}var data=await pack();var j=await pdPost({a:"pindah-simpan",kode:k,data:data,dev:pdDev()},35000);if(!j||!j.ok)throw new Error((j&&j.err)||"Gagal sinkronisasi.");lset("pd-auto-at",String(Date.now()));lset("pd-saved-at",String(j.waktu||Date.now()));if(j.waktu)lset("pd-sync-at",k+":"+j.waktu);lset("pd-auto-h",k+"|"+fp());ldel("pd-auto-skip");if(btn)btn.textContent="Tersinkron ✓";if(typeof window.__skdToast==="function")window.__skdToast(ubah?"Progres dari perangkat lain berhasil digabung & tersinkron! Memuat ulang...":"Progres 100% tersinkron ke cloud!",2800);try{window.dispatchEvent(new Event("skd-pd-change"))}catch(e){}if(ubah)setTimeout(function(){location.reload()},1100)}catch(x){if(typeof window.__skdToast==="function")window.__skdToast((x&&x.message)||"Gagal sinkronisasi. Coba lagi.",3200)}finally{busy=false;if(btn){btn.disabled=false;setTimeout(function(){if(btn)btn.textContent=orig},2200)}}};try{new MutationObserver(function(){try{window.dispatchEvent(new Event("skd-pd-change"))}catch(e){}}).observe(ov,{attributes:true,attributeFilter:["hidden"]})}catch(e){}window.__pdTest={pack:pack,unpack:unpack,apply:apply,mergeVal:mergeVal}})();
 ;
 
 /* === script#90 === */
@@ -613,7 +613,7 @@ function predict(ys){
 }
 function ambang(g){var el=$('[data-amb="'+g+'"]');var v=el?parseInt(el.textContent,10):NaN;return isNaN(v)?null:v}
 function targets(){var t=LS.get(K_TGT,null),o={};GK.forEach(function(g){var v=t&&typeof t[g]==="number"?t[g]:null;o[g]=v!==null&&v>=0&&v<=FULL[g]?Math.round(v):DEF[g]});return o}
-function setTarget(g,v){var t=targets();t[g]=clamp(Math.round(+v)||0,0,FULL[g]);LS.set(K_TGT,t)}
+function setTarget(g,v){var t=targets();t[g]=clamp(Math.round(+v)||0,0,FULL[g]);LS.set(K_TGT,t);try{var ob=LS.get("skd-onb",null);if(ob&&typeof ob==="object"){ob.skor=t.twk+t.tiu+t.tkp;LS.set("skd-onb",ob)}}catch(e){}}
 
 /* ============ radar: titik lemah ============ */
 function radar(){var R=LS.get(K_RADAR,{});return R&&typeof R==="object"&&!Array.isArray(R)?R:{}}
@@ -924,7 +924,7 @@ function kodePreviewHtml(){
 function syncBar(){
   var k="";try{k=window.__pdKode()}catch(e){}k=k?k.slice(0,4)+" "+k.slice(4):"";
   var sv="";try{var t=+localStorage.getItem("pd-saved-at")||0;if(t)sv='<small class="pg-sv">Terakhir disimpan '+esc(new Date(t).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+'</small>'}catch(e){}
-  return'<div class="pg-sync"><div class="pg-sc"><span class="pg-k2"><i aria-hidden="true"></i>Progres aktif</span><b>'+esc(k)+'</b>'+sv+'</div><div class="pg-sb"><button type="button" class="bp-btn sm" data-pd data-pdtab="kirim">Simpan dari sini</button><button type="button" class="bp-btn sm" data-pd data-pdtab="terima">Pulihkan di sini</button></div></div>'}
+  return'<div class="pg-sync"><div class="pg-sc"><span class="pg-k2"><i aria-hidden="true"></i>Progres aktif</span><b>'+esc(k)+'</b>'+sv+'</div><div class="pg-sb"><button type="button" class="bp-btn sm pri" id="bpQuickSync">Sinkron Sekarang</button><button type="button" class="bp-btn sm" data-pd data-pdtab="kirim">Kode &amp; Perangkat</button></div></div>'}
 function hideAbout(on){try{document.querySelectorAll("aside.ab").forEach(function(e){e.style.display=on?"none":""})}catch(x){}}
 function render(){
   try{var ae=document.activeElement;if(ui.pp&&panel&&document.body.contains(panel)&&ae&&panel.contains(ae)&&/^(INPUT|TEXTAREA)$/.test(ae.tagName))return}catch(e){}
@@ -937,6 +937,7 @@ function render(){
 /* ============ event ============ */
 function bind(){
   panel.querySelectorAll("[data-pgtab]").forEach(function(b){b.onclick=function(){LS.set(K_TAB,b.dataset.pgtab);render()}});
+  var qs=$("#bpQuickSync",panel);if(qs)qs.onclick=function(){if(typeof window.__pdQuickSync==="function")window.__pdQuickSync(qs)};
   panel.querySelectorAll("[data-pm]").forEach(function(b){b.onclick=function(){openAxis(b.dataset.pm)}});
   var w=$("#bpWeak",panel);if(w)w.onclick=startWeak;
   panel.querySelectorAll("[data-tg]").forEach(function(i){i.onchange=function(){setTarget(i.dataset.tg,i.value);queue()}});
@@ -958,7 +959,8 @@ function savePlanForm(){
   else if(!days.some(Boolean))err="Pilih minimal satu hari belajar.";
   else if(!activeDates({exam:exam,days:days},t0).length)err="Tidak ada hari belajar sebelum tanggal ujian. Tambah hari belajar atau majukan tanggal ujian.";
   if(err){ui.err=err;render();return}
-  var old=readPlan(),p={v:1,exam:exam,hrs:hrs,days:days,done:old?old.done:{},snap:null,shift:null,made:t0};
+  var old=readPlan(),keepSnap=(old&&old.snap&&old.snap.d===t0)?old.snap:null,keepShift=(old&&old.shift&&old.shift.d===t0)?old.shift:null;
+  var p={v:1,exam:exam,hrs:hrs,days:days,done:old?old.done:{},snap:keepSnap,shift:keepShift,made:old&&old.made?old.made:t0};
   savePlan(p);ui.edit=false;ui.err="";render()}
 function goTask(id){
   var k=id.split(":")[0];
