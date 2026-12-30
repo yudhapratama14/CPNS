@@ -129,8 +129,8 @@
             "</div>" +
           "</div>" +
           '<div class="skd-sv-q" style="--d:4">' +
-            '<div class="skd-sv-lrow"><label class="skd-sv-lbl" for="skdSvTxt">5. Satu saran jujur buat Saku CPNS? <small>(opsional)</small></label><span class="skd-sv-cnt" id="skdSvCnt">0/320</span></div>' +
-            '<textarea id="skdSvTxt" class="skd-sv-ta" rows="2" maxlength="320" placeholder="Tulis singkat aja, misal soal/fitur yang kamu butuhin..."></textarea>' +
+            '<div class="skd-sv-lrow"><label class="skd-sv-lbl" for="skdSvTxt">5. Satu saran jujur buat Saku CPNS? <span class="skd-sv-req">*</span></label><span class="skd-sv-cnt" id="skdSvCnt">0/320</span></div>' +
+            '<textarea id="skdSvTxt" class="skd-sv-ta" rows="2" maxlength="320" required placeholder="Tulis singkat aja, misal soal/fitur yang kamu butuhin..."></textarea>' +
           "</div>" +
           '<div id="skdSvErr" class="skd-sv-err" role="alert" hidden></div>' +
         "</div>" +
@@ -242,6 +242,10 @@
     if (ta) {
       ta.oninput = function () {
         if (cntEl) cntEl.textContent = ta.value.length + "/320";
+        if (ta.value.trim().length >= 3) {
+          var err = ov.querySelector("#skdSvErr");
+          if (err) err.hidden = true;
+        }
         updateProgress();
       };
     }
@@ -260,12 +264,23 @@
         }
         return;
       }
+      var note = (ta ? ta.value : "").trim();
+      if (note.length < 3) {
+        err.textContent = "Tulis dulu satu saran jujur singkatmu di nomor 5 ya (minimal 3 huruf).";
+        err.hidden = false;
+        if (ta) {
+          ta.classList.remove("is-shake");
+          void ta.offsetWidth;
+          ta.classList.add("is-shake");
+          ta.focus();
+        }
+        return;
+      }
       err.hidden = true;
       sendBtn.disabled = true;
       sendBtn.querySelector("span").textContent = "Mengirim...";
 
       var fitur = Object.keys(q2Sel);
-      var note = (ta ? ta.value : "").trim();
       var pesan =
         "[SURVEI] Rating: " + rating + "/5" +
         " | Fitur: " + (fitur.length ? fitur.join(", ") : "-") +
