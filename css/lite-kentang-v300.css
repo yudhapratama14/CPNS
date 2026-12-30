@@ -8309,26 +8309,14 @@ html[data-theme="dark"] #lesson .saran-strip::before {
   border-top-color: rgba(148, 163, 184, 0.22);
 }
 
-/* v515/v518: Lebar penuh mode desktop untuk Materi + rapikan seluruh proporsi isi */
+/* v515/v519: Samakan lebar halaman Materi persis dengan Dashboard Awal (--dk-w) & rapikan isi */
+html body #lesson,
 html body #lesson .lc.materi,
 html body #lesson .subm {
   max-width: 100% !important;
   width: 100% !important;
 }
 @media (min-width: 900px) {
-  html body {
-    --dk-w: 1240px;
-  }
-  html body #main {
-    padding: 28px clamp(24px, 3vw, 48px) 84px !important;
-  }
-  html body .view-inner {
-    max-width: var(--dk-w) !important;
-  }
-  html body #lesson {
-    max-width: 100% !important;
-    width: 100% !important;
-  }
   html body #lesson > .goal,
   html body #lesson > .tabs2,
   html body #lesson .lc.materi > p,
@@ -8355,13 +8343,8 @@ html body #lesson .subm {
   }
   html body #lesson .lc.materi .skd-inti60 ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 6px 24px;
-  }
-}
-@media (min-width: 1440px) {
-  html body {
-    --dk-w: 1360px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 6px 22px;
   }
 }
 
