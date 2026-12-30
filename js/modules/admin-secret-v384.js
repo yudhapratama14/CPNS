@@ -695,6 +695,9 @@
     );
   }
 
+  var srvSel = {};
+  var srvShowPrev = false;
+
   function isSurveyRow(x) {
     if (!x) return false;
     var p = String(x.pesan || "");
@@ -702,7 +705,7 @@
     return /^\[SURVEI\]/i.test(p) || /survei/i.test(h);
   }
 
-  function parseSurveyRow(x) {
+  function parseSurveyRow(x, idx) {
     var p = String(x.pesan || "");
     var mR = /Rating:\s*(\d)\s*\/\s*5/i.exec(p);
     var mF = /Fitur:\s*([^|]+)/i.exec(p);
@@ -711,6 +714,7 @@
     var mS = /Saran:\s*([\s\S]+)$/i.exec(p);
     var fitur = mF ? mF[1].split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s && s !== "-"; }) : [];
     return {
+      key: "sv_" + String(x.t || idx) + "_" + idx,
       rating: mR ? Number(mR[1]) : 0,
       fitur: fitur,
       prio: mP ? mP[1].trim() : "-",
@@ -719,6 +723,62 @@
       nama: x.nama || "Anonim",
       t: x.t || ""
     };
+  }
+
+  function buildSurveyPrompt(rows) {
+    var st = getLocalStats();
+    var ver = st.ver || "-";
+    var tgl = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    var total = rows.length;
+    var sumR = 0, rCnt = 0, rDist = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    var fMap = {}, pMap = {}, dMap = {};
+    rows.forEach(function (r) {
+      if (r.rating >= 1 && r.rating <= 5) { sumR += r.rating; rCnt++; rDist[r.rating]++; }
+      r.fitur.forEach(function (f) { fMap[f] = (fMap[f] || 0) + 1; });
+      if (r.prio && r.prio !== "-") pMap[r.prio] = (pMap[r.prio] || 0) + 1;
+      if (r.dev && r.dev !== "-") dMap[r.dev] = (dMap[r.dev] || 0) + 1;
+    });
+    var avg = rCnt ? (sumR / rCnt).toFixed(2) : "0.00";
+    function rankLines(map) {
+      var ks = Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
+      if (!ks.length) return ["- (belum ada data)"];
+      return ks.map(function (k, i) {
+        return (i + 1) + ". " + k + ": " + map[k] + " responden (" + Math.round((map[k] / Math.max(1, total)) * 100) + "%)";
+      });
+    }
+    var lines = [
+      "Tolong analisis hasil Survei Pengguna Saku CPNS berikut dan kerjakan rencana peningkatannya sampai tuntas dan zero-bug.",
+      "Konteks: " + ver + " · Tanggal: " + tgl + " · Total responden dianalisis: " + total + " · Rata-rata rating: " + avg + "/5.",
+      "",
+      "## 1. Distribusi Rating",
+      "- Bintang 5: " + rDist[5] + " | Bintang 4: " + rDist[4] + " | Bintang 3: " + rDist[3] + " | Bintang 2: " + rDist[2] + " | Bintang 1: " + rDist[1],
+      "",
+      "## 2. Prioritas Perbaikan Terbanyak"
+    ].concat(rankLines(pMap), [
+      "",
+      "## 3. Fitur Paling Sering Dipakai"
+    ], rankLines(fMap), [
+      "",
+      "## 4. Perangkat Pengguna"
+    ], rankLines(dMap), [
+      "",
+      "## 5. Komentar & Saran Jujur Responden"
+    ]);
+
+    var notes = rows.filter(function (r) { return !!r.saran; });
+    if (notes.length) {
+      notes.forEach(function (r, idx) {
+        lines.push((idx + 1) + '. "' + r.saran.replace(/\s+/g, " ") + '" [Rating ' + r.rating + '/5 · Prioritas: ' + r.prio + ' · ' + r.dev + (r.t ? ' · ' + fmtDate(r.t) : '') + ']');
+      });
+    } else {
+      lines.push("- (belum ada komentar tertulis, fokuskan pada ranking Prioritas Perbaikan di atas)");
+    }
+    lines.push("");
+    lines.push("## Instruksi Pengerjaan:");
+    lines.push("1. Prioritaskan perbaikan sesuai suara terbanyak di Prioritas Perbaikan & komentar responden di atas.");
+    lines.push("2. Pastikan tampilan rapi di desktop, mobile (390px), dan dark mode, tanpa gaya AI-slop, serta ringan di HP kentang.");
+    lines.push("3. Setelah semua selesai, bump versi (node scripts/bump.js), jalankan npm run verify sampai 100% lulus tanpa error, lalu commit & push ke main (jangan commit folder backend/).");
+    return lines.join("\n");
   }
 
   function renderSurveyTab() {
@@ -736,6 +796,11 @@
     }
     var rows = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow);
     var total = rows.length;
+    if (!total) {
+      return toolbar +
+        '<div class="adm-empty"><b>Belum ada responden survei yang masuk.</b><br><small>Survei baru aktif di v426+ (muncul 1x setelah user aktif 90 detik). Klik <b>Preview Modal Survei</b> di atas untuk langsung tes kirim.</small></div>';
+    }
+
     var sumR = 0, rCnt = 0;
     var rDist = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
     var fMap = {}, pMap = {}, dMap = {};
@@ -750,46 +815,77 @@
       var ks = Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
       return ks.length ? ks[0] : "-";
     }
-    function renderBars(title, map, denom) {
-      var ks = Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
+    function renderBentoBars(title, map, color, fixedKeys) {
+      var ks = fixedKeys || Object.keys(map).sort(function (a, b) { return map[b] - map[a]; });
       if (!ks.length) return "";
-      var base = Math.max(1, denom || total);
-      return '<div class="adm-sec">' + esc(title) + '</div><div class="adm-list" style="margin-bottom:12px">' +
+      return '<div class="adm-srv-box">' +
+        '<div class="adm-srv-bt">' + esc(title) + '</div>' +
         ks.map(function (k) {
-          var v = map[k], pct = Math.round((v / base) * 100);
-          return '<div class="adm-row" style="padding:8px 12px">' +
-            '<div class="adm-row-top"><b>' + esc(k) + '</b><span class="adm-row-time">' + v + ' (' + pct + '%)</span></div>' +
-            '<div style="height:6px;border-radius:999px;background:rgba(15,23,42,.08);overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:' + pct + '%;background:#2563EB;border-radius:999px"></i></div>' +
+          var v = map[k] || 0;
+          var pct = Math.round((v / Math.max(1, total)) * 100);
+          return '<div class="adm-srv-br">' +
+            '<div class="adm-srv-br-top"><span>' + esc(fixedKeys ? ("★ " + k) : k) + '</span><b>' + v + ' <small>(' + pct + '%)</small></b></div>' +
+            '<div class="adm-srv-trk"><i style="width:' + pct + '%;background:' + color + '"></i></div>' +
           '</div>';
-        }).join("") + '</div>';
+        }).join("") +
+      '</div>';
     }
 
-    if (!total) {
-      return toolbar +
-        '<div class="adm-empty"><b>Belum ada responden survei yang masuk.</b><br><small>Survei baru aktif di v426+ (muncul 1x setelah user aktif 90 detik). Klik <b>Preview Modal Survei</b> di atas untuk langsung tes kirim.</small></div>';
-    }
+    var selRows = rows.filter(function (r) { return !!srvSel[r.key]; });
+    var activeRows = selRows.length ? selRows : rows;
+    var allOn = rows.length > 0 && rows.every(function (r) { return !!srvSel[r.key]; });
+
+    var promptBar =
+      '<div class="adm-pbar" style="margin:12px 0">' +
+        '<div class="adm-pbar-l">' +
+          '<button type="button" class="adm-btn sm" id="admSrvSelAll">' + (allOn ? "Batal Pilih" : "Pilih Semua") + '</button>' +
+          (selRows.length
+            ? '<button type="button" class="adm-btn sm" id="admSrvSelClr">Reset (' + selRows.length + ')</button>'
+            : '<span class="adm-pbar-hint">Prompt mencakup semua (' + total + ') atau centang sebagian</span>') +
+        '</div>' +
+        '<div class="adm-acts">' +
+          '<button type="button" class="adm-btn sm pri" id="admSrvCopyPrompt">Salin Prompt</button>' +
+          '<button type="button" class="adm-btn sm" id="admSrvDlTxt">.txt</button>' +
+          '<button type="button" class="adm-btn sm" id="admSrvDlPdf">PDF</button>' +
+          '<button type="button" class="adm-btn sm" id="admSrvTogPrev">' + (srvShowPrev ? "Tutup" : "Preview") + '</button>' +
+        '</div>' +
+      '</div>' +
+      (srvShowPrev ? '<textarea class="adm-prev" id="admSrvPrevTa" readonly>' + esc(buildSurveyPrompt(activeRows)) + '</textarea>' : '');
 
     var listHtml = rows.slice(0, 50).map(function (r) {
-      return '<div class="adm-row">' +
+      var on = !!srvSel[r.key];
+      return '<div class="adm-row adm-pick adm-srv-row' + (on ? " is-sel" : "") + '" data-svk="' + esc(r.key) + '">' +
         '<div class="adm-row-top">' +
-          '<div class="adm-row-name"><b>' + esc(r.nama) + '</b><span class="adm-badge" style="background:#FEF3C7;color:#92400E">★ ' + r.rating + '/5</span><span class="adm-badge">' + esc(r.dev) + '</span></div>' +
+          '<div class="adm-row-name">' +
+            '<input type="checkbox" class="adm-chk adm-srv-chk" data-svk="' + esc(r.key) + '"' + (on ? " checked" : "") + ' aria-label="Pilih responden">' +
+            '<b>' + esc(r.nama) + '</b>' +
+            '<span class="adm-badge adm-srv-st">★ ' + r.rating + '/5</span>' +
+            '<span class="adm-badge adm-srv-dv">' + esc(r.dev) + '</span>' +
+          '</div>' +
           '<span class="adm-row-time" title="' + esc(fmtDate(r.t)) + '">' + esc(relTime(r.t)) + '</span>' +
         '</div>' +
-        '<p class="adm-row-msg" style="font-size:12.5px"><b>Prioritas:</b> ' + esc(r.prio) + (r.fitur.length ? ' · <b>Fitur:</b> ' + esc(r.fitur.join(", ")) : '') + '</p>' +
-        (r.saran ? '<p class="adm-row-msg" style="margin-top:4px;color:#0F172A">"' + esc(r.saran) + '"</p>' : '') +
+        '<div class="adm-srv-tags">' +
+          '<span class="adm-srv-pr">Prioritas: <b>' + esc(r.prio) + '</b></span>' +
+          r.fitur.map(function (f) { return '<span class="adm-srv-ft">' + esc(f) + '</span>'; }).join("") +
+        '</div>' +
+        (r.saran ? '<div class="adm-srv-qt">"' + esc(r.saran) + '"</div>' : '') +
       '</div>';
     }).join("");
 
     return toolbar +
       '<div class="adm-grid">' +
         '<div class="adm-stat"><small>Total Responden</small><b>' + total + '</b></div>' +
-        '<div class="adm-stat"><small>Rata-rata Rating</small><b>★ ' + avg + ' / 5</b></div>' +
+        '<div class="adm-stat"><small>Rata-rata Rating</small><b style="color:#B45309">★ ' + avg + ' / 5</b></div>' +
         '<div class="adm-stat"><small>Prioritas Utama</small><b style="font-size:13px">' + esc(topOf(pMap)) + '</b></div>' +
         '<div class="adm-stat"><small>Perangkat Dominan</small><b style="font-size:13px">' + esc(topOf(dMap)) + '</b></div>' +
       '</div>' +
-      renderBars("Prioritas Perbaikan Terbanyak", pMap, total) +
-      renderBars("Fitur Paling Sering Dipakai", fMap, total) +
-      renderBars("Perangkat Pengguna", dMap, total) +
+      promptBar +
+      '<div class="adm-srv-bento">' +
+        renderBentoBars("Distribusi Rating Bintang", rDist, "#F59E0B", ["5", "4", "3", "2", "1"]) +
+        renderBentoBars("Prioritas Perbaikan", pMap, "#2563EB") +
+        renderBentoBars("Fitur Paling Sering Dipakai", fMap, "#10B981") +
+        renderBentoBars("Perangkat Pengguna", dMap, "#6366F1") +
+      '</div>' +
       '<div class="adm-sec">Responden Terbaru (' + total + ')</div>' +
       '<div class="adm-list">' + listHtml + '</div>';
   }
@@ -914,6 +1010,49 @@
         closeModal();
         if (typeof window.__openSurveyOnce === "function") window.__openSurveyOnce();
       };
+      var getActiveSrv = function () {
+        var allR = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow);
+        var selR = allR.filter(function (r) { return !!srvSel[r.key]; });
+        return selR.length ? selR : allR;
+      };
+      box.querySelectorAll(".adm-srv-row").forEach(function (row) {
+        row.onclick = function (ev) {
+          var k = row.getAttribute("data-svk");
+          if (!k) return;
+          if (ev.target && ev.target.classList && ev.target.classList.contains("adm-srv-chk")) {
+            srvSel[k] = !!ev.target.checked;
+          } else {
+            srvSel[k] = !srvSel[k];
+          }
+          if (!srvSel[k]) delete srvSel[k];
+          renderPanel(ov);
+        };
+      });
+      var svAll = box.querySelector("#admSrvSelAll");
+      if (svAll) svAll.onclick = function () {
+        var allR = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow);
+        var allOn = allR.length > 0 && allR.every(function (r) { return !!srvSel[r.key]; });
+        allR.forEach(function (r) { if (allOn) delete srvSel[r.key]; else srvSel[r.key] = true; });
+        renderPanel(ov);
+      };
+      var svClr = box.querySelector("#admSrvSelClr");
+      if (svClr) svClr.onclick = function () { srvSel = {}; srvShowPrev = false; renderPanel(ov); };
+      var svCopy = box.querySelector("#admSrvCopyPrompt");
+      if (svCopy) svCopy.onclick = function () {
+        var txt = buildSurveyPrompt(getActiveSrv());
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { notify("Prompt survei disalin!"); }, function () { notify("Gagal menyalin, gunakan Preview."); });
+        } else { srvShowPrev = true; renderPanel(ov); }
+      };
+      var svTxt = box.querySelector("#admSrvDlTxt");
+      if (svTxt) svTxt.onclick = function () {
+        var d = new Date().toISOString().slice(0, 10);
+        downloadTextFile("prompt-survei-saku-cpns-" + d + ".txt", buildSurveyPrompt(getActiveSrv()));
+      };
+      var svPdf = box.querySelector("#admSrvDlPdf");
+      if (svPdf) svPdf.onclick = function () { printPromptPdf(buildSurveyPrompt(getActiveSrv())); };
+      var svPrev = box.querySelector("#admSrvTogPrev");
+      if (svPrev) svPrev.onclick = function () { srvShowPrev = !srvShowPrev; renderPanel(ov); };
     } else if (tab === "sar") {
       var saveKeyBtn = box.querySelector("#admSaveKey");
       var keyIn = box.querySelector("#admKeyIn");
