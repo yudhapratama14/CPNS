@@ -49,40 +49,46 @@
     );
   }
 
-  /* ---- 1b. Urutkan seluruh section <h4> ke tab OUTLINE yang tepat (Konsep -> Isi -> Cara -> Jebakan -> Pendalaman) ---- */
+  /* ---- 1b. Urutkan seluruh section <h4> ke grup topik OUTLINE yang paling cocok (tuntas per topik, anti menclo-menclo) ---- */
   function organizeAllOutlines() {
     if (typeof MATERI === "undefined" || typeof OUTLINE === "undefined") return;
+    var STOP = { yang:1, dari:1, pada:1, untuk:1, dengan:1, dalam:1, atau:1, adalah:1, cara:1, soal:1, materi:1, tabel:1, contoh:1, cepat:1, pendalaman:1, latihan:1, kasus:1, peta:1, daftar:1, pola:1, jenis:1, bentuk:1, langkah:1, dasar:1, umum:1, lain:1, baru:1, sering:1, keluar:1, wajib:1, hafal:1, utama:1, kunci:1, 2026:1, kepmen:1, panrb:1 };
     function cleanTitle(raw) {
       return String(raw || "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
     }
-    function pickGroupIndex(title, groups) {
+    function tokens(s) {
+      return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 4 && !STOP[w]; });
+    }
+    function pickGroupIndex(title, groups, gToks) {
       var n = groups.length;
       if (n <= 1) return 0;
+      var st = tokens(title);
+      var best = -1, bestScore = 0;
+      for (var i = 0; i < n; i++) {
+        var sc = 0;
+        for (var j = 0; j < st.length; j++) {
+          if (gToks[i][st[j]]) sc += 2;
+        }
+        if (sc > bestScore) { bestScore = sc; best = i; }
+      }
+      if (best >= 0) return best;
       var t = title.toLowerCase();
       function findTab(re, fb) {
-        for (var i = 0; i < n; i++) {
-          if (re.test(String(groups[i].g || "").toLowerCase())) return i;
+        for (var k = 0; k < n; k++) {
+          if (re.test(String(groups[k].g || "").toLowerCase())) return k;
         }
         return Math.min(n - 1, Math.max(0, fb));
       }
-      // 1. Jebakan, Red Flag, Mitos, Salah Kaprah, Dilema, Beda Tipis, Fallacy
       if (/jebakan|red flag|mitos|salah kaprah|dilema|beda tipis|sesat pikir|fallacy|pengganggu|lawan|skor 5 vs/i.test(t)) {
-        return findTab(/jebakan|soal|dilema|kasus|skor/i, n >= 4 ? 3 : n - 1);
+        return findTab(/jebakan|soal|dilema|kasus|skor/i, n - 1);
       }
-      // 2. Cara mengerjakan, Strategi, Algoritma, Trik, Framework, Checklist, Panduan, Bedah, Pemanasan
       if (/strategi|algoritma|trik|framework|checklist|panduan|bedah|cara |pemanasan|taksir|kapan harus|sketsa/i.test(t)) {
-        return findTab(/cara|strategi|langkah|pola|teknik/i, n >= 3 ? 2 : n - 1);
+        return findTab(/cara|strategi|langkah|pola|teknik|trik/i, Math.min(2, n - 1));
       }
-      // 3. Konsep, Peta Kompas, Core Values, Sejarah, Asas, Hak & Kewajiban, Wawasan, Alur UU
-      if (/konsep|kompas|berakhlak|sejarah|asas |hak &|wawasan|alur resmi|pembeda super|pembeda 3|pembeda tantangan|pembeda sikap/i.test(t)) {
-        return findTab(/konsep|identitas|dasar|aturan|wilayah|nilai/i, 0);
+      if (/konsep|kompas|berakhlak|sejarah|asas |hak &|wawasan|alur resmi|pembeda/i.test(t)) {
+        return findTab(/konsep|identitas|dasar|aturan|wilayah|nilai|pengertian/i, 0);
       }
-      // 4. Isi / Tabel / Matriks / Hierarki / Kewenangan / Angka / Kaidah / Kata Baku / Rumus / Pecahan / Pola Deret / Tokoh
-      if (/tabel|matriks|hierarki|kewenangan|angka|tenggat|kaidah|kata baku|rumus|formula|pecahan|pola deret|kuantor|peta batas|peta kritis|peta tokoh|peta 6|peta 10/i.test(t)) {
-        return findTab(/isi|korupsi|lembaga|ejaan|baku|rumus|pola|materi|wujud|butir/i, Math.min(1, n - 1));
-      }
-      // 5. Studi Kasus / Coret-coretan / Konteks Digital / Netralitas / Pendalaman
-      return findTab(/pendalaman|kasus|contoh|terapan|praktik/i, n - 1);
+      return findTab(/pendalaman|kasus|soal|contoh|terapan|praktik/i, n - 1);
     }
 
     Object.keys(OUTLINE).forEach(function (id) {
@@ -90,10 +96,14 @@
       var groups = OUTLINE[id];
       if (typeof html !== "string" || !Array.isArray(groups) || !groups.length) return;
       var existing = new Set();
-      groups.forEach(function (g) {
-        (g.i || []).forEach(function (x) {
+      var gToks = groups.map(function (g) {
+        var map = {};
+        var joined = String(g.g || "") + " " + (g.i || []).map(function (x) {
           if (x && x.t) existing.add(cleanTitle(x.t));
-        });
+          return (x && x.t) || "";
+        }).join(" ");
+        tokens(joined).forEach(function (w) { map[w] = 1; });
+        return map;
       });
       var re = /<h4[^>]*>([\s\S]*?)<\/h4>/gi, m;
       while ((m = re.exec(html)) !== null) {
@@ -101,7 +111,7 @@
         var normT = cleanTitle(m[1]);
         if (!normT || existing.has(normT)) continue;
         existing.add(normT);
-        var gi = pickGroupIndex(normT, groups);
+        var gi = pickGroupIndex(normT, groups, gToks);
         if (groups[gi] && Array.isArray(groups[gi].i)) {
           groups[gi].i.push({ t: rawT });
         }

@@ -71,6 +71,58 @@
         ],
         a: 0,
         e: "Kunci A. Di era digital, ancaman nonmiliter mencakup serangan siber dan penipuan data publik. Melaporkan phishing ke otoritas resmi dan mengedukasi masyarakat merupakan implementasi nyata bela negara nonfisik."
+      },
+      {
+        id: "nas",
+        q: "Sebuah komunitas pemuda mempromosikan produk UMKM lokal di media sosial sambil mengejek dan mengajak memboikot produk negara lain dengan narasi merendahkan martabat bangsa tersebut. Ditinjau dari nilai nasionalisme Pancasila, tindakan itu keliru karena mengarah pada...",
+        o: [
+          "Patriotisme modern yang wajar di tengah persaingan dagang global",
+          "Chauvinisme yang merendahkan bangsa lain dan melanggar kemanusiaan",
+          "Primordialisme kedaerahan yang hanya mementingkan satu suku saja",
+          "Kosmopolitanisme yang menolak peran negara dalam perdagangan",
+          "Liberalisme ekonomi yang membuka pasar seluas-luasnya tanpa batas"
+        ],
+        a: 1,
+        e: "Kunci B. Nasionalisme Indonesia bersifat terbuka dan menghargai bangsa lain (Sila ke-2 dan ke-3). Mencintai produk sendiri itu baik, tetapi merendahkan bangsa lain adalah chauvinisme (nasionalisme sempit)."
+      },
+      {
+        id: "bti",
+        q: "Di sebuah kecamatan yang warganya beragam, panitia perayaan hari jadi daerah memutuskan hanya menampilkan kesenian dari suku mayoritas agar acara lebih cepat dan seragam. Prinsip Bhinneka Tunggal Ika yang terabaikan dari keputusan tersebut adalah...",
+        o: [
+          "Persatuan dibangun lewat penghormatan keragaman, bukan penyeragaman",
+          "Kebudayaan daerah wajib diganti total menjadi budaya modern nasional",
+          "Kelompok minoritas harus menyelenggarakan perayaan terpisah sendiri",
+          "Pemerintah daerah dilarang mendanai kegiatan seni budaya tradisional",
+          "Keseragaman budaya adalah syarat mutlak agar tidak muncul konflik"
+        ],
+        a: 0,
+        e: "Kunci A. Bhinneka Tunggal Ika berarti 'berbeda-beda tetapi tetap satu' (tunggal berarti satu, bukan seragam). Menyingkirkan keragaman demi keseragaman justru melemahkan inklusivitas dan persatuan."
+      },
+      {
+        id: "bhs",
+        q: "Bacalah kalimat berikut: 'Bagi seluruh peserta seleksi yang belum mengunggah berkas asli diharap segera melengkapinya sebelum pukul 23.59 WIB.' Perbaikan paling tepat agar kalimat tersebut menjadi kalimat efektif baku adalah...",
+        o: [
+          "Menghapus kata 'Bagi' agar kalimat memiliki subjek yang jelas",
+          "Mengganti kata 'melengkapinya' menjadi 'dilengkapi oleh peserta'",
+          "Menambahkan kata 'agar supaya' tepat sebelum kata 'segera'",
+          "Memindahkan keterangan waktu 'sebelum pukul 23.59 WIB' ke awal",
+          "Mengganti kata 'seluruh' dengan 'para semua' agar lebih tegas"
+        ],
+        a: 0,
+        e: "Kunci A. Kata depan 'Bagi' di awal kalimat membuat subjek ('seluruh peserta seleksi...') berubah menjadi keterangan, sehingga kalimat kehilangan subjek. Menghapus 'Bagi' membuat struktur S-P-O-K menjadi efektif."
+      },
+      {
+        id: "uud",
+        q: "Apabila sekelompok warga menilai sebuah Peraturan Menteri bertentangan dengan Undang-Undang di atasnya, lembaga negara yang berwenang melakukan pengujian (judicial review) terhadap peraturan tersebut menurut UUD NRI 1945 adalah...",
+        o: [
+          "Mahkamah Konstitusi karena menyangkut hak konstitusional warga",
+          "Mahkamah Agung karena menguji peraturan di bawah undang-undang",
+          "Komisi Yudisial sebagai pengawas perilaku dan putusan hakim",
+          "Dewan Perwakilan Rakyat melalui hak angket terhadap menteri",
+          "Majelis Permusyawaratan Rakyat lewat sidang istimewa tahunan"
+        ],
+        a: 1,
+        e: "Kunci B. Berdasarkan Pasal 24A ayat (1) UUD NRI 1945, Mahkamah Agung (MA) berwenang menguji peraturan perundang-undangan di bawah UU terhadap UU. Mahkamah Konstitusi (MK) hanya menguji UU terhadap UUD 1945."
       }
     ];
 
@@ -115,6 +167,45 @@
         o: ["2 orang", "3 orang", "4 orang", "5 orang", "6 orang"],
         a: 0,
         e: "Langkah 1: Sisa beban normal setelah 5 hari = 8 orang x (15 - 5) hari = 80 orang-hari. Langkah 2: Sisa waktu nyata = 10 - 2 = 8 hari. Langkah 3: Total orang dibutuhkan = 80 / 8 = 10 orang. Tambahan analis = 10 - 8 = 2 orang. Kunci A."
+      },
+      {
+        id: "silo",
+        q: "Premis 1: Jika berkas pelamar lengkap, maka pelamar lolos verifikasi administrasi. Premis 2: Raka tidak lolos verifikasi administrasi, atau ia mendapat jadwal ujian susulan. Diketahui Raka tidak mendapat jadwal ujian susulan. Kesimpulan yang PASTI benar adalah...",
+        o: [
+          "Berkas pelamar milik Raka sudah lengkap sejak awal pendaftaran",
+          "Berkas pelamar milik Raka tidak lengkap saat verifikasi",
+          "Raka lolos verifikasi administrasi namun terlambat mendaftar",
+          "Semua pelamar yang berkasnya lengkap mendapat ujian susulan",
+          "Tidak dapat ditarik kesimpulan karena premis tidak saling terkait"
+        ],
+        a: 1,
+        e: "Langkah 1: Dari Premis 2 (~L v S) dan fakta ~S, dengan silogisme disjungtif diperoleh ~L (Raka tidak lolos verifikasi). Langkah 2: Gabungkan dengan Premis 1 (B -> L) dan ~L memakai Modus Tollens -> diperoleh ~B (berkas Raka tidak lengkap). Kunci B."
+      },
+      {
+        id: "induktif",
+        q: "Sebuah kota memasang kamera tilang elektronik di 15 persimpangan utama. Enam bulan kemudian, angka pelanggaran lampu merah di kota itu turun 35%. Kepala dinas menyimpulkan bahwa kamera tilang adalah penyebab utama penurunan tersebut. Pernyataan mana yang PALING MEMPERLEMAH kesimpulan itu?",
+        o: [
+          "Warga kota mengaku lebih tenang saat melintasi persimpangan utama",
+          "Pada periode yang sama, polisi menggandakan petugas jaga di 15 persimpangan itu",
+          "Kota tetangga yang juga memasang kamera mencatat penurunan 30%",
+          "Sebagian besar pelanggaran sebelum program terjadi pada jam berangkat kerja",
+          "Biaya perawatan kamera tilang elektronik dinilai cukup terjangkau APBD"
+        ],
+        a: 1,
+        e: "Langkah 1: Kesimpulan menyebut 'kamera tilang -> pelanggaran turun'. Langkah 2: Untuk memperlemah, cari penyebab alternatif yang terjadi pada waktu dan tempat yang sama. Langkah 3: Penggandaan petugas jaga di 15 persimpangan yang sama pada periode yang sama memberi penyebab lain atas turunnya pelanggaran. Kunci B."
+      },
+      {
+        id: "ctabel",
+        q: "Jumlah pemohon layanan online di Dinas A meningkat dari 240 orang pada bulan Januari menjadi 300 orang pada bulan Februari. Sementara di Dinas B meningkat dari 400 orang menjadi 480 orang. Persentase kenaikan pemohon yang lebih tinggi terjadi di...",
+        o: [
+          "Dinas A sebesar 25%, lebih tinggi dibanding Dinas B sebesar 20%",
+          "Dinas B sebesar 25%, lebih tinggi dibanding Dinas A sebesar 20%",
+          "Dinas B sebesar 80 orang, sehingga persentasenya pasti lebih besar",
+          "Keduanya sama persis karena sama-sama mengalami peningkatan tinggi",
+          "Dinas A sebesar 20%, sedangkan Dinas B sebesar 25%"
+        ],
+        a: 0,
+        e: "Langkah 1: Cek Dinas A = (300 - 240) / 240 x 100% = 60 / 240 = 1/4 = 25%. Langkah 2: Cek Dinas B = (480 - 400) / 400 x 100% = 80 / 400 = 1/5 = 20%. Langkah 3: Meski selisih orang Dinas B lebih besar (80 vs 60), persentase kenaikan Dinas A (25%) lebih tinggi dari Dinas B (20%). Kunci A."
       }
     ];
 
@@ -188,6 +279,48 @@
         a: 0,
         s: [5, 4, 3, 2, 1],
         e: "Skor 5 (A): Tegas melawan intoleransi/radikalisme di ruang digital dengan cara santun sekaligus memastikan tindak lanjut resmi lewat admin/atasan agar tidak menyebar luas. Skor 4 (B): Berani menegur secara terbuka tetapi belum ada langkah pencegahan sistemik."
+      },
+      {
+        id: "sos",
+        q: "Anda baru ditempatkan sebagai ASN di daerah terpencil dengan adat dan bahasa daerah yang sangat berbeda dari kampung halaman Anda. Pada rapat warga pertama, sebagian tokoh adat tampak ragu menerima program digitalisasi layanan. Sikap terbaik Anda adalah...",
+        o: [
+          "Mempelajari adat setempat, berdialog dengan tokoh adat, dan menjelaskan manfaat program secara sederhana",
+          "Menjelaskan secara rinci aturan pemerintah pusat agar tokoh adat memahami kewajiban program",
+          "Menyerahkan sosialisasi sepenuhnya kepada rekan kerja putra daerah agar tidak salah bicara",
+          "Menjalankan program langsung ke warga muda saja karena mereka lebih cepat memahami teknologi",
+          "Menunda pelaksanaan program sampai seluruh tokoh adat menyatakan setuju secara tertulis"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Adaptif secara sosial budaya, menghormati kearifan lokal, dan membangun jembatan komunikasi yang membumi agar program diterima inklusif. Skor 4 (B): Benar secara regulasi namun kurang luwes secara budaya."
+      },
+      {
+        id: "pel",
+        q: "Saat antrean loket sedang padat, aplikasi antrean online tiba-tiba mengalami error sehingga beberapa warga yang sudah mendaftar dari rumah nomornya tidak terbaca di layar. Mereka mulai protes kepada Anda. Langkah paling tepat adalah...",
+        o: [
+          "Menenangkan warga, memverifikasi bukti daftar di HP mereka, lalu mengatur antrean cadangan yang adil",
+          "Menjelaskan bahwa sistem sedang gangguan pusat dan meminta warga menunggu sampai pulih",
+          "Melaporkan gangguan ke tim TI terlebih dahulu baru melayani kembali setelah layar normal",
+          "Meminta warga yang nomornya tidak terbaca mengambil nomor antrean manual baru dari awal",
+          "Menutup loket sementara selama 30 menit agar tidak terjadi keributan di ruang tunggu"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Solutif, menjaga keadilan antrean, dan tetap melayani tanpa merugikan warga yang sudah mendaftar online meski sistem sedang error. Skor 4 (B): Informatif namun belum memberi jalan keluar cepat."
+      },
+      {
+        id: "prof",
+        q: "Atasan meminta Anda mempercepat laporan survei kepuasan masyarakat dengan membulatkan naik angka kepuasan agar terlihat melampaui target tahunan sebelum rapat evaluasi besok pagi. Tindakan paling berintegritas dan profesional adalah...",
+        o: [
+          "Menyajikan data asli secara objektif disertai analisis akar masalah dan rencana perbaikannya",
+          "Menolak permintaan tersebut secara halus lalu menyerahkan draf data mentah kepada atasan",
+          "Meminta pendapat rekan senior terlebih dahulu sebelum memutuskan mengubah angka laporan",
+          "Menaikkan angka sedikit saja pada indikator minor agar tidak terlalu jauh dari fakta lapangan",
+          "Mengikuti arahan atasan sepenuhnya karena tanggung jawab akhir laporan berada di pimpinan"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Menjaga kejujuran data dan profesionalisme ASN sekaligus tetap konstruktif membantu pimpinan dengan analisis akar masalah & rencana perbaikan nyata. Skor 4 (B): Jujur tetapi belum memberi nilai tambah solutif."
       }
     ];
 
