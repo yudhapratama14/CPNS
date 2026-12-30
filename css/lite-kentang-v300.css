@@ -7956,3 +7956,46 @@ html[data-fz-scaled="1"] #ar .ar-opt { font-size: calc(14px * var(--skd-fz, 1)) 
 html[data-fz-scaled="1"] .qz .qfb,
 html[data-fz-scaled="1"] .skd-dr-fb,
 html[data-fz-scaled="1"] #ar .ar-e { font-size: calc(14px * var(--skd-fz, 1)) !important; line-height: 1.58 !important; }
+
+/* ---- v502: Rapikan UI/UX Latihan Bab (hapus .lt-dots 69 titik, seimbangkan font Soal vs Opsi A-E) ---- */
+#lesson .lt-dots {
+  display: none !important;
+}
+#lesson .qz .qhd {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  margin-bottom: 10px !important;
+}
+#lesson .qz .qt {
+  font-size: calc(15.2px * var(--skd-fz, 1)) !important;
+  font-weight: 600 !important;
+  line-height: 1.58 !important;
+  padding: 14px 15px !important;
+  margin: 10px 0 12px !important;
+  letter-spacing: -0.005em !important;
+}
+#lesson .qz .opt {
+  padding: 11px 13px !important;
+  gap: 10px !important;
+  align-items: flex-start !important;
+}
+#lesson .qz .opt,
+#lesson .qz .opt .ot {
+  font-size: calc(14.4px * var(--skd-fz, 1)) !important;
+  font-weight: 500 !important;
+  line-height: 1.48 !important;
+}
+#lesson .qz .opt .ol,
+#lesson .qz .opt > b {
+  flex: none !important;
+  white-space: nowrap !important;
+}
+.skd-pre-q {
+  font-size: calc(14.8px * var(--skd-fz, 1)) !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  margin-bottom: 10px !important;
+}
