@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v533 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v534 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v533 (Terbaru):</b> <b>Upgrade Bab Nasionalisme (Peta Pembeda Organisasi Pergerakan + 10 Soal HOTS BKN)</b>: tambah tabel pembeda tajam tujuan awal &amp; jebakan halus organisasi pergerakan (<i>SDI Solo vs SI lintas profesi</i>, <i>Budi Utomo vs Indische Partij</i>, <i>Taman Siswa</i>, <i>Perhimpunan Indonesia Manifesto 1925</i>, <i>PNI 1927</i>, <i>KP I vs KP II</i>, <i>Medan Prijaji</i>, &amp; <i>GAPI 1939</i>) + <b>10 Soal HOTS Nasionalisme Baru</b> dengan 5 opsi historis setara.</li>' +
+            '<li><b>v534 (Terbaru):</b> <b>Upgrade Bab Bhinneka Tunggal Ika (Uji 2 Syarat BKN + 10 Soal HOTS)</b>: tambah panduan tajam membedakan opsi <i>Integrasi/Inklusif (rukun + kekhasan terjaga)</i> vs jebakan <i>Pelestarian 1 Sisi</i>, <i>Penyeragaman/Asimilasi Paksa</i>, dan <i>Eksklusivisme</i>, plus 4 prinsip BTI (inklusif, konvergen, akulturasi, non-sektarian) + <b>10 Soal HOTS Bhinneka Tunggal Ika Baru</b>.</li>' +
+            '<li><b>v533:</b> <b>Upgrade Bab Nasionalisme (Peta Pembeda Organisasi Pergerakan + 10 Soal HOTS BKN)</b>: tambah tabel pembeda tajam tujuan awal &amp; jebakan halus organisasi pergerakan (<i>SDI Solo vs SI lintas profesi</i>, <i>Budi Utomo vs Indische Partij</i>, <i>Taman Siswa</i>, <i>Perhimpunan Indonesia Manifesto 1925</i>, <i>PNI 1927</i>, <i>KP I vs KP II</i>, <i>Medan Prijaji</i>, &amp; <i>GAPI 1939</i>) + <b>10 Soal HOTS Nasionalisme Baru</b> dengan 5 opsi historis setara.</li>' +
             '<li><b>v532:</b> <b>Upgrade Bab Integritas (Materi 9 Nilai KPK + 10 Soal HOTS Model "[Nilai], karena ...")</b>: tambah tabel pembeda tajam 9 Nilai Integritas KPK berdasarkan fase tindakan (<i>akui salah = Jujur</i>, <i>tindak lanjut mandat = Tanggung Jawab</i>, <i>lawan tekanan = Berani</i>, <i>Peduli vs Adil</i>, <i>Mandiri/Disiplin/Kerja Keras/Sederhana</i>) + <b>10 Soal HOTS Integritas Baru</b> lengkap pembahasan jebakan fase.</li>' +
             '<li><b>v531:</b> <b>Upgrade Total Bab Pancasila (Materi + 14 Soal HOTS 6 Model BKN)</b>: lengkapi tabel 6 Kedudukan Pancasila (Dasar Negara, Ideologi, Pandangan Hidup, Kepribadian, Perjanjian Luhur, Ideologi Terbuka), aturan Hierarki Sila 1 vs Sila 4, batas tajam Sila 2 vs Sila 5, trik bedah narasi panjang <i>berturut-turut</i>, + <b>14 Soal HOTS Pancasila Baru</b> (pilihan nomor 1-5, narasi panjang multi-sila, dilema Sila 1 vs Sila 4, &amp; analisis dasar negara).</li>' +
             '<li><b>v530:</b> <b>Coret-coret (Scratchpad) Aktif di Semua Section</b> (Materi, Latihan Bab, Lab Interaktif, Drilling, Tryout CAT, &amp; Simpan + 10x lebih ringan di HP/iPad), <b>Fix Refresh &amp; Tombol Back</b> (tetap ingat bab terakhir saat refresh &amp; otomatis sorot/gulir ke kartu bab terakhir saat kembali ke Beranda), <b>Sinkron Cloud Lintas Perangkat</b> ikut bawa posisi baca &amp; markah bintang materi, <b>Optimasi HP Lebih Ringan</b> (matikan animasi idle berat di HP), &amp; <b>Tambah 8 Soal HOTS 2026 Baru</b> (4 TWK + 4 TIU).</li>' +

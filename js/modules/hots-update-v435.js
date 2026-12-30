@@ -1380,6 +1380,136 @@
         ],
         a: 3,
         e: "Kunci D. GAPI (21 Mei 1939, diprakarsai M. Husni Thamrin dkk.) lahir dari kekecewaan atas ditolaknya Petisi Soetardjo (1936) dan ancaman fasisme menjelang PD II. Tuntutan populernya adalah semboyan 'Indonesia Berparlemen' yang dipilih oleh dan untuk rakyat Indonesia. Opsi A keliru karena GAPI justru memakai jalur parlementer/kooperatif; B, C (SDI), dan E meleset. Trik Cepat: GAPI (1939) = pascapenolakan Petisi Soetardjo -> tuntut 'Indonesia Berparlemen'!"
+      },
+      {
+        id: "bti",
+        q: "Keberagaman bahasa, keyakinan, dan adat istiadat di Indonesia menuntut sikap sosial yang mampu merawat kerukunan tanpa menghapus kekhasan tiap kelompok. Perwujudan nyata Bhinneka Tunggal Ika dalam situasi tersebut tampak pada tindakan...",
+        o: [
+          "Menjaga kelestarian kebudayaan daerah asal agar tidak punah ditelan perkembangan zaman modern.",
+          "Menyeragamkan seluruh tata cara pergaulan warga meskipun berasal dari latar belakang budaya berbeda.",
+          "Melestarikan ragam kesenian tradisional di setiap provinsi sebagai bagian dari kekayaan nasional.",
+          "Menghormati warga lokal maupun pendatang yang memiliki perbedaan keyakinan dan adat istiadat.",
+          "Membatasi ruang interaksi sosial antarwarga yang memiliki perbedaan latar belakang adat dan agama."
+        ],
+        a: 3,
+        e: "Kunci D. Cek 2 syarat soal: (1) merawat kerukunan sosial lintas kelompok DAN (2) tanpa menghapus kekhasan tiap kelompok. Menghormati warga lokal maupun pendatang yang berbeda keyakinan dan adat memenuhi keduanya sekaligus. Opsi A dan C terdengar positif, tetapi baru menyentuh pelestarian budaya (1 sisi) dan belum menjawab interaksi kerukunan antarkelompok. Opsi B gugur karena 'menyeragamkan' menghapus kekhasan, sedangkan E gugur karena 'membatasi interaksi' adalah sikap eksklusif. Trik Cepat BTI: Pilih aksi rukun lintas kelompok + jaga kekhasan; coret 'menyeragamkan' & 'membatasi interaksi'!"
+      },
+      {
+        id: "bti",
+        q: "Sebuah perumahan baru di kawasan industri dihuni oleh warga asli daerah setempat dan pekerja pendatang dari berbagai provinsi. Ketika merancang aturan kegiatan lingkungan RW, langkah yang paling mencerminkan semangat Bhinneka Tunggal Ika adalah...",
+        o: [
+          "Mewajibkan seluruh warga pendatang menanggalkan kebiasaan adat asalnya demi keseragaman lingkungan RW",
+          "Menyusun agenda kerja bakti bersama sambil menghargai tata cara ibadah dan adat tiap warga",
+          "Membentuk dua kepengurusan RT yang terpisah antara warga lokal dan pendatang agar jarang berselisih",
+          "Menyelenggarakan pentas budaya khusus warga asli setempat pada setiap peringatan hari kemerdekaan",
+          "Mengimbau warga agar berinteraksi di kelompok daerah masing-masing supaya tidak muncul salah paham"
+        ],
+        a: 1,
+        e: "Kunci B. Kerja bakti bersama merawat integrasi sosial, sementara menghargai tata cara ibadah dan adat tiap warga menjaga kekhasan masing-masing. Opsi A adalah asimilasi paksa (menghapus kekhasan), opsi C dan E adalah segregasi/eksklusivisme yang memisahkan kelompok, dan opsi D mengabaikan partisipasi warga pendatang. Trik Cepat: Inklusif = berbaur dalam kegiatan bersama sambil saling hormati kekhasan!"
+      },
+      {
+        id: "bti",
+        q: "Di sebuah kantor pelayanan publik tingkat provinsi, para pegawai berasal dari beragam suku dengan bahasa ibu yang berbeda. Penerapan prinsip Bhinneka Tunggal Ika yang menjaga keutuhan komunikasi tanpa meniadakan identitas budaya daerah adalah...",
+        o: [
+          "Memakai bahasa Indonesia saat rapat dan layanan resmi sambil tetap menghargai bahasa daerah",
+          "Melarang pegawai mengucapkan kosakata bahasa daerah meski sedang berbincang santai pada jam istirahat",
+          "Menggunakan bahasa daerah mayoritas pegawai di seluruh rapat koordinasi agar suasana terasa lebih akrab",
+          "Membagi ruangan kerja pegawai berdasarkan kesamaan asal daerah supaya komunikasi harian lebih lancar",
+          "Membuat kamus pelestarian bahasa daerah lokal untuk dipajang di ruang arsip perpustakaan instansi"
+        ],
+        a: 0,
+        e: "Kunci A. Bahasa Indonesia berfungsi sebagai bahasa pemersatu di forum resmi dan pelayanan publik agar semua pihak setara dan paham, tanpa mematikan penghormatan terhadap bahasa daerah sebagai kekayaan identitas. Opsi B terlalu represif (menghapus kekhasan), C mendiskriminasi minoritas di rapat resmi, D memecah tim secara primordial, dan E baru soal dokumentasi pasif bukan komunikasi kerja. Trik Cepat: Bahasa Indonesia di forum resmi + tetap hormati bahasa daerah!"
+      },
+      {
+        id: "bti",
+        q: "Salah satu prinsip dasar Bhinneka Tunggal Ika adalah bersifat konvergen dan bukan divergen. Dalam penyelesaian perbedaan tradisi penyambutan hari besar di sebuah kecamatan multietnis, wujud prinsip konvergen tampak pada tindakan...",
+        o: [
+          "Menunda seluruh perayaan tradisi lintas etnis hingga semua warga sepakat memakai satu adat tunggal",
+          "Meminta setiap komunitas merayakan tradisinya di lokasi tertutup tanpa mengundang kelompok lain",
+          "Mencari titik temu jadwal dan ruang bersama agar tiap tradisi tetap berjalan rukun",
+          "Memperdebatkan tradisi mana yang paling tua untuk ditetapkan sebagai aturan baku bagi seluruh warga",
+          "Mewajibkan seluruh panitia daerah meniru persis satu bentuk seremoni yang berlaku di ibu kota"
+        ],
+        a: 2,
+        e: "Kunci C. Prinsip konvergen artinya mengarahkan perbedaan untuk menemukan titik temu demi tujuan bersama yang rukun, bukan mempertajam perpecahan (divergen). Mencari titik temu jadwal dan ruang bersama membuat tiap tradisi tetap hidup berdampingan. Opsi A dan E memaksa penyeragaman, B bersifat eksklusif, dan D memicu etnosentrisme. Trik Cepat: Konvergen = cari titik temu agar semua berjalan rukun!"
+      },
+      {
+        id: "bti",
+        q: "Sebuah sekolah menengah menggelar pekan budaya Nusantara yang diikuti siswa dari berbagai latar belakang suku dan agama. Sikap panitia yang mencerminkan akulturasi selaras dengan Bhinneka Tunggal Ika, bukan penyeragaman, adalah...",
+        o: [
+          "Mengharuskan seluruh kelas menampilkan satu tarian daerah yang sama agar penilaian juri lebih seragam",
+          "Memisahkan jadwal kunjungan pameran berdasarkan asal suku siswa supaya tidak terjadi perbedaan selera",
+          "Mengutamakan penampilan budaya daerah mayoritas karena jumlah penontonnya dianggap jauh lebih banyak",
+          "Mendokumentasikan koleksi pakaian adat sekolah ke dalam katalog cetak agar arsip tetap tersimpan rapi",
+          "Memadukan sajian lintas budaya dalam panggung kolaborasi tanpa menghilangkan ciri khas asalnya"
+        ],
+        a: 4,
+        e: "Kunci E. Akulturasi adalah perpaduan unsur budaya yang saling memperkaya tanpa menghilangkan ciri khas budaya asli. Opsi A jelas penyeragaman (asimilasi paksa), B adalah segregasi, C bersifat sektarian/mayoritarian, dan D hanya kegiatan arsip pasif yang tidak menjawab kolaborasi lintas budaya. Trik Cepat: Akulturasi BTI = kolaborasi lintas budaya tanpa hilangkan ciri khas asal!"
+      },
+      {
+        id: "bti",
+        q: "Pemerintah daerah merancang program beasiswa pendidikan dan bantuan UMKM bagi masyarakat di wilayahnya yang majemuk. Kebijakan yang paling sesuai dengan sifat inklusif dan non-sektarian dalam Bhinneka Tunggal Ika adalah...",
+        o: [
+          "Menetapkan syarat berbasis kebutuhan ekonomi dan prestasi yang terbuka setara bagi seluruh warga",
+          "Memprioritaskan alokasi kuota utama bagi warga dari kelompok adat mayoritas sebagai bentuk penghargaan",
+          "Menyalurkan bantuan melalui paguyuban daerah tertentu agar proses pendataan lapangan lebih ringkas",
+          "Mewajibkan seluruh penerima beasiswa mengikuti pembinaan seni tradisional satu wilayah secara seragam",
+          "Membagi besaran dana bantuan berdasarkan persentase jumlah penduduk dari masing-masing kelompok etnis"
+        ],
+        a: 0,
+        e: "Kunci A. Sifat inklusif dan non-sektarian berarti kebijakan publik tidak berpihak pada suku, agama, atau golongan tertentu, melainkan membuka akses setara berdasar kriteria objektif (kebutuhan ekonomi dan prestasi). Opsi B, C, dan E berbau sektarian/kuota etnis, sedangkan D memaksakan penyeragaman budaya. Trik Cepat: Non-sektarian = kriteria objektif & terbuka setara bagi semua warga!"
+      },
+      {
+        id: "bti",
+        q: "Sebuah unggahan viral di media sosial menyoroti perilaku buruk satu oknum warga lalu menggeneralisasinya sebagai watak seluruh penduduk dari daerah asal oknum tersebut. Sikap warga digital yang mencerminkan Bhinneka Tunggal Ika adalah...",
+        o: [
+          "Membela oknum pelaku secara penuh langsung karena berasal dari daerah yang sama dengan diri sendiri",
+          "Membalas komentar dengan merendahkan kebiasaan masyarakat dari daerah asal pembuat unggahan viral",
+          "Membagikan tautan video tersebut ke grup komunitas daerah agar masyarakat lebih waspada dan curiga",
+          "Menilai kesalahan pada perilaku individu pelaku tanpa melabeli buruk suku atau daerah asalnya",
+          "Menghapus seluruh identitas bahasa daerah dari profil media sosial agar terhindar dari perdebatan"
+        ],
+        a: 3,
+        e: "Kunci D. Menilai kesalahan sebatas perbuatan individu tanpa menggeneralisasi suku/daerahnya adalah cara memutus stereotip, prasangka, dan etnosentrisme di ruang digital. Opsi A adalah primordialisme sempit (membela salah karena sedaerah), B dan C memperkeruh konflik SARA, sedangkan E malah menyembunyikan jati diri budaya. Trik Cepat: Salah oknum = tanggung jawab individu, bukan label seluruh suku/daerah!"
+      },
+      {
+        id: "bti",
+        q: "Semboyan Bhinneka Tunggal Ika berasal dari Kitab Sutasoma karya Mpu Tantular pada masa Majapahit yang semula merujuk pada kerukunan umat Hindu-Siwa dan Buddha. Pemaknaan filosofis yang paling relevan diterapkan dalam kehidupan bermasyarakat kini adalah...",
+        o: [
+          "Menyamakan seluruh tata cara peribadatan berbagai umat beragama agar terwujud satu tradisi seragam",
+          "Mengakui perbedaan jalan keyakinan sambil bersatu menjaga kedamaian dan nilai kemanusiaan",
+          "Menganggap seluruh ajaran keyakinan identik sehingga tidak perlu lagi mengenal perbedaan doktrinnya",
+          "Mempelajari peninggalan prasasti sejarah kerajaan Majapahit sebagai koleksi warisan museum nasional",
+          "Menghindari dialog lintas iman di ruang publik agar masing-masing kelompok tetap aman di lingkungannya"
+        ],
+        a: 1,
+        e: "Kunci B. Makna asli 'Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa' mengakui keragaman jalan keyakinan tanpa meleburkan ajarannya, tetapi tetap bersatu dalam tujuan kebenaran, kedamaian, dan kemanusiaan bersama. Opsi A dan C keliru karena menyeragamkan/menyamakan doktrin agama, D hanya aspek sejarah pasif, dan E bersifat eksklusif. Trik Cepat: Sutasoma = beda jalan keyakinan, satu tujuan damai & kemanusiaan!"
+      },
+      {
+        id: "bti",
+        q: "Di sebuah puskesmas daerah perbatasan, petugas kesehatan melayani pasien dari suku asli pedalaman sekaligus warga transmigran yang memiliki kebiasaan berbeda dalam menjelaskan keluhan sakit. Sikap petugas yang mencerminkan Bhinneka Tunggal Ika adalah...",
+        o: [
+          "Menegur pasien pedalaman agar segera meniru gaya bicara warga perkotaan supaya pemeriksaan lebih cepat",
+          "Mengutamakan penanganan pasien yang paling fasih berbahasa Indonesia agar antrean loket tidak menumpuk",
+          "Memberikan layanan medis setara sambil menyesuaikan cara komunikasi dengan sopan tanpa diskriminasi",
+          "Membuat ruang tunggu terpisah antara warga asli dan transmigran agar tidak terjadi gesekan kebiasaan",
+          "Mencatat seluruh istilah lokal tentang penyakit ke dalam laporan arsip budaya kesehatan pemerintah"
+        ],
+        a: 2,
+        e: "Kunci C. Layanan publik berjiwa Bhinneka Tunggal Ika menjamin kesetaraan hak layanan bagi semua latar belakang budaya sekaligus adaptif menghargai perbedaan cara berkomunikasi tanpa merendahkan. Opsi A dan B diskriminatif, D menciptakan segregasi, dan E tidak menjawab kebutuhan layanan langsung pasien. Trik Cepat: Layanan publik BTI = setara tanpa diskriminasi + adaptif hargai latar budaya warga!"
+      },
+      {
+        id: "bti",
+        q: "Dalam organisasi kemahasiswaan yang anggotanya berasal dari seluruh pulau di Indonesia, muncul usulan agar jabatan ketua selalu dijabat mahasiswa dari daerah asal kampus tersebut berdiri. Respons yang paling tepat sesuai semangat Bhinneka Tunggal Ika adalah...",
+        o: [
+          "Menyetujui usulan tersebut sebagai wujud penghormatan mutlak terhadap budaya masyarakat setempat",
+          "Membubarkan seluruh himpunan mahasiswa daerah agar tidak ada lagi identitas kedaerahan di kampus",
+          "Menetapkan sistem bergilir ketat berdasar suku meski kandidat belum memenuhi syarat kepemimpinan",
+          "Membuat organisasi tandingan khusus mahasiswa perantau agar aspirasi mereka tetap dapat tersalurkan",
+          "Membuka pencalonan setara bagi semua anggota berdasar kapasitas sambil menghargai tradisi lokal"
+        ],
+        a: 4,
+        e: "Kunci E. Prinsip inklusif dan meritokratis memberi hak pencalonan setara kepada setiap anggota berdasarkan kapasitas tanpa memandang asal daerah, sekaligus tetap menghormati kearifan lokal tempat kampus berada. Opsi A adalah primordialisme sempit, B menghapus kekhasan identitas daerah, C mengabaikan merit, dan D memecah persatuan organisasi. Trik Cepat: Hak setara berbasis kapasitas + tetap hormati tradisi lokal = BTI inklusif!"
       }
     ];
 

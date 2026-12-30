@@ -108,8 +108,19 @@
     '</ul>'
   );
 
-  /* ---- #16: Asas Kewarganegaraan (bti) ---- */
+  /* ---- #16: Pola HOTS BTI + Asas Kewarganegaraan (bti) ---- */
   add("bti",
+    '<h4>Pola Soal HOTS Bhinneka Tunggal Ika: Merawat Kerukunan Tanpa Menghapus Kekhasan</h4>' +
+    '<p>Soal HOTS Bhinneka Tunggal Ika sering menyajikan beberapa opsi yang sama-sama positif. Gunakan <b>Uji 2 Syarat BKN</b> agar tidak terkecoh:</p>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Jenis Opsi di Soal HOTS</th><th>Ciri Kalimat</th><th>Status BKN</th></tr></thead><tbody>' +
+    '<tr><td><b>Integrasi &amp; Inklusif (2 Syarat)</b></td><td>Menghormati perbedaan (warga lokal maupun pendatang, beda agama/adat/bahasa) sambil bekerja sama rukun tanpa memaksa seragam</td><td><b>Kunci Tepat</b> (rukun + kekhasan terjaga)</td></tr>' +
+    '<tr><td><b>Pelestarian 1 Sisi</b></td><td>Hanya menyebut <i>"menjaga budaya lokal"</i> atau <i>"melestarikan budaya tiap daerah"</i> tanpa unsur interaksi/kerukunan antarwarga</td><td><b>Pengecoh Halus</b> (baru penuhi 1 sisi, belum jawab kerukunan)</td></tr>' +
+    '<tr><td><b>Penyeragaman (Asimilasi Paksa)</b></td><td>Ada kata <i>"menyeragamkan tata cara pergaulan"</i>, <i>"meleburkan adat"</i>, atau <i>"memakai satu aturan budaya tunggal"</i></td><td><b>Gugur</b> (<i>Tunggal</i> = satu tujuan, bukan seragam!)</td></tr>' +
+    '<tr><td><b>Eksklusivisme / Segregasi</b></td><td>Membatasi interaksi antarwarga berbeda latar belakang atau memisahkan warga lokal vs pendatang agar tidak ribut</td><td><b>Gugur</b> (memecah persatuan)</td></tr>' +
+    '</tbody></table></div>' +
+    '<ul>' +
+      '<li><b>4 Prinsip Kerja BTI:</b> <b>Inklusif &amp; non-sektarian</b> (tidak ada dominasi mayoritas atas minoritas), <b>konvergen bukan divergen</b> (mencari titik temu, bukan memperlebar perbedaan), <b>akulturasi/integrasi</b> (saling memperkaya tanpa menghapus jati diri asal), serta <b>nyata bukan formalistis</b>.</li>' +
+    '</ul>' +
     '<h4>Perbandingan Asas Kewarganegaraan &amp; Naturalisasi (UU 12/2006)</h4>' +
     '<div class="tbw"><table class="tb"><thead><tr><th>Istilah</th><th>Makna &amp; Contoh Kasus</th></tr></thead><tbody>' +
     '<tr><td><b>Ius Soli</b></td><td>Kewarganegaraan berdasarkan <b>tempat lahir</b></td></tr>' +
