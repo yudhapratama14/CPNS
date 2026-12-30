@@ -23,6 +23,12 @@
       script: "رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا",
       latin: "Rabbī zidnī 'ilmā, warzuqnī fahmā.",
       text: "Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan dan karuniakanlah kepadaku pemahaman yang baik serta manfaat dari apa yang kupelajari hari ini.",
+      amalan: [
+        "<b>Minta doa &amp; restu orang tua</b> sebelum belajar dan ujian.",
+        "<b>Jaga salat 5 waktu tepat waktu</b>, tambah Dhuha atau Tahajud saat mengejar target.",
+        "<b>Sedekah rutin &amp; berbagi ilmu</b> sekecil apa pun ke sesama pejuang.",
+        "<b>Luruskan niat</b> lulus ASN untuk mengabdi dan memberi manfaat luas."
+      ],
       cta: "Aamiin, Mulai Belajar →"
     },
     {
@@ -34,6 +40,12 @@
       script: "",
       latin: "",
       text: "Tuhan Yesus, sumber segala hikmat dan pengetahuan, terangilah pikiran dan hatiku hari ini agar aku mampu memahami setiap materi yang kupelajari dengan tekun, tenang, dan rendah hati. Sertailah setiap usahaku. Amin.",
+      amalan: [
+        "<b>Minta doa &amp; berkat orang tua</b> sebelum memulai belajar dan ujian.",
+        "<b>Saat teduh singkat tiap pagi</b> untuk menjaga damai sejahtera dan fokus.",
+        "<b>Berbagi kasih &amp; bantu sesama</b> pejuang belajar dengan hati tulus.",
+        "<b>Serahkan hasil kepada Tuhan</b> setelah berusaha maksimal dengan jujur."
+      ],
       cta: "Amin, Mulai Belajar →"
     },
     {
@@ -45,6 +57,12 @@
       script: "",
       latin: "",
       text: "Ya Allah Bapa yang Mahabaik, utuslah Roh Kudus-Mu untuk menerangi akal budiku agar aku dapat belajar dengan penuh kesungguhan, ketenangan, dan kebijaksanaan. Demi Kristus, Tuhan dan Pengantara kami. Amin.",
+      amalan: [
+        "<b>Mohon doa &amp; restu orang tua</b> sebagai penguat langkah persiapan.",
+        "<b>Luangkan waktu hening &amp; doa syukur</b> agar hati tenang menjelang ujian.",
+        "<b>Lakukan perbuatan kasih &amp; berbagi ilmu</b> kepada sesama yang membutuhkan.",
+        "<b>Niatkan kelulusan sebagai panggilan pelayanan</b> bagi masyarakat dan bangsa."
+      ],
       cta: "Amin, Mulai Belajar →"
     },
     {
@@ -56,6 +74,12 @@
       script: "",
       latin: "Om Awighnam Astu Namo Sidham. Om Saraswati Namostubhyam, Warade Kamarupini, Widyarambham Karisyami, Siddhir Bhawatu Me Sada.",
       text: "Ya Ida Sang Hyang Widhi Wasa, semoga tiada rintangan. Ya Dewi Saraswati, pemberi anugerah ilmu pengetahuan, aku memulai belajar hari ini; semoga keberhasilan dan kebijaksanaan senantiasa menyertaiku. Om Shanti, Shanti, Shanti Om.",
+      amalan: [
+        "<b>Mohon restu orang tua (Guru Rupaka)</b> agar jalan menuntut ilmu dilancarkan.",
+        "<b>Laksanakan Tri Sandya dengan tenang</b> untuk menjaga kejernihan pikiran.",
+        "<b>Terapkan Dana Punia &amp; berbagi kebaikan</b> tulus kepada sesama.",
+        "<b>Berusaha tulus (Karma Yoga)</b> tanpa cemas berlebihan pada hasil akhir."
+      ],
       cta: "Om Shanti, Mulai Belajar →"
     },
     {
@@ -67,6 +91,12 @@
       script: "",
       latin: "Namo Tassa Bhagavato Arahato Sammāsambuddhassa.",
       text: "Dengan batin yang tenang, penuh kesadaran (sati), dan ketekunan, semoga aku dapat menyerap dan memahami ilmu hari ini dengan bijaksana demi kebaikan diri sendiri dan semua makhluk. Sadhu, sadhu, sadhu.",
+      amalan: [
+        "<b>Hormati dan mohon restu orang tua</b> sebagai sumber kebajikan terbesar.",
+        "<b>Latih meditasi napas 5 menit</b> sebelum belajar agar batin hening dan fokus.",
+        "<b>Berbagi dana &amp; ilmu (Dhamma Dana)</b> dengan hati penuh cinta kasih (Metta).",
+        "<b>Tekun berusaha (Viriya)</b> dengan jujur dan lepaskan rasa cemas."
+      ],
       cta: "Sadhu, Mulai Belajar →"
     },
     {
@@ -78,6 +108,12 @@
       script: "",
       latin: "Wei De Dong Tian (Hanya Kebajikan Tian Berkenan).",
       text: "Ya Huang Tian, bimbinglah batin dan pikiranku agar senantiasa tekun menuntut ilmu, menjunjung kebenaran, menjaga ketenangan hati, serta mengamalkan pengetahuan dengan penuh kebajikan. Shanzai.",
+      amalan: [
+        "<b>Jalankan laku bakti (Xiao) &amp; mohon restu orang tua</b> sebelum belajar dan ujian.",
+        "<b>Jaga ketulusan hati (Cheng) &amp; disiplin belajar</b> setiap hari tanpa menunda.",
+        "<b>Berbuat kebajikan (Ren) &amp; bantu sesama</b> pejuang belajar dengan rendah hati.",
+        "<b>Niatkan kelulusan untuk mengabdi</b> dengan integritas dan kebenaran."
+      ],
       cta: "Shanzai, Mulai Belajar →"
     }
   ];
@@ -123,6 +159,14 @@
       ".skd-doa-ar{font-family:'Amiri','Scheherazade New','Traditional Arabic','Arabic Typesetting',serif;font-size:29px;line-height:2.05;text-align:center;direction:rtl;font-weight:400;letter-spacing:0;margin:4px 0 10px}" +
       ".skd-doa-lat{font-size:13.5px;font-style:italic;font-weight:600;opacity:.92;margin:0 0 8px;line-height:1.5}" +
       ".skd-doa-txt{font-size:14.2px;line-height:1.65;margin:0}" +
+      ".skd-doa-am{margin-bottom:13px;padding:11px 13px;border-radius:12px;background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.2)}" +
+      "html[data-theme='dark'] .skd-doa-am{background:rgba(255,255,255,.04);border-color:rgba(148,163,184,.18)}" +
+      ".skd-doa-am summary{font-size:12.5px;font-weight:800;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;color:inherit}" +
+      ".skd-doa-am summary::-webkit-details-marker{display:none}" +
+      ".skd-doa-am summary::after{content:'▾';font-size:12px;opacity:.6;transition:transform .15s}" +
+      ".skd-doa-am[open] summary::after{transform:rotate(180deg)}" +
+      ".skd-doa-am ul{margin:8px 0 0;padding-left:16px;font-size:12.8px;line-height:1.55}" +
+      ".skd-doa-am li{margin:4px 0}" +
       ".skd-doa-opt{display:flex;align-items:center;gap:8px;font-size:12.5px;opacity:.8;margin-bottom:14px;cursor:pointer;user-select:none}" +
       ".skd-doa-acts{display:flex;align-items:center;gap:8px}" +
       ".skd-doa-go{flex:1;padding:11px 14px;border:none;border-radius:12px;background:#0f766e;color:#fff;font-size:14px;font-weight:800;cursor:pointer}" +
@@ -150,6 +194,7 @@
       '<h3 class="skd-doa-h" id="skdDoaTitle">Tenang sebentar, berdoa dulu sebelum mulai belajar</h3>' +
       '<div class="skd-doa-tabs" role="tablist" aria-label="Pilih agama"></div>' +
       '<div class="skd-doa-box" id="skdDoaBody"></div>' +
+      '<details class="skd-doa-am" id="skdDoaAm" open><summary>Amalan baik &amp; ikhtiar batin menuju lolos CPNS</summary><ul id="skdDoaAmList"></ul></details>' +
       '<label class="skd-doa-opt"><input type="checkbox" id="skdDoaEvery"> <span>Tampilkan setiap kali buka bab materi (kalau tidak dicentang: cukup 1× per sesi belajar)</span></label>' +
       '<div class="skd-doa-acts">' +
       '<button type="button" class="skd-doa-skip" id="skdDoaSkip">Lewati</button>' +
@@ -209,6 +254,10 @@
       (p.script ? '<div class="skd-doa-ar">' + p.script + '</div>' : '') +
       (p.latin ? '<p class="skd-doa-lat">' + p.latin + '</p>' : '') +
       '<p class="skd-doa-txt">' + p.text + '</p>';
+    var amUl = ov.querySelector("#skdDoaAmList");
+    if (amUl && Array.isArray(p.amalan)) {
+      amUl.innerHTML = p.amalan.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    }
     var go = ov.querySelector("#skdDoaGo");
     go.textContent = p.cta;
     go.style.background = p.accent;
