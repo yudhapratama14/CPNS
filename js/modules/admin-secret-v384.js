@@ -723,11 +723,16 @@
 
   function renderSurveyTab() {
     var key = lsGet(ADM_KEY_LS, "").trim();
+    var toolbar =
+      '<div class="adm-toolbar" style="margin-bottom:12px">' +
+        (key ? '<button type="button" class="adm-btn sm" id="admRefSrv">Refresh</button>' : '') +
+        '<button type="button" class="adm-btn sm" id="admPrevSrv">Preview Modal Survei</button>' +
+      '</div>';
     if (!key) {
-      return '<div class="adm-key-box"><b>Hubungkan Admin Key dulu</b><p>Masuk ke tab <b>Saran</b> lalu simpan ADMIN_KEY untuk memuat hasil Survei live dari Google Sheet.</p></div>';
+      return toolbar + '<div class="adm-key-box"><b>Hubungkan Admin Key dulu</b><p>Masuk ke tab <b>Saran</b> lalu simpan ADMIN_KEY untuk memuat hasil Survei live dari Google Sheet.</p></div>';
     }
     if (state.sarLoading && !state.sarLoaded) {
-      return '<div class="adm-empty">Memuat rekap survei dari server...</div>';
+      return toolbar + '<div class="adm-empty">Memuat rekap survei dari server...</div>';
     }
     var rows = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow);
     var total = rows.length;
@@ -758,12 +763,6 @@
           '</div>';
         }).join("") + '</div>';
     }
-
-    var toolbar =
-      '<div class="adm-toolbar" style="margin-bottom:12px">' +
-        '<button type="button" class="adm-btn sm" id="admRefSrv">Refresh</button>' +
-        '<button type="button" class="adm-btn sm" id="admPrevSrv">Preview Modal Survei</button>' +
-      '</div>';
 
     if (!total) {
       return toolbar +

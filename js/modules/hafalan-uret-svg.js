@@ -335,7 +335,7 @@
   /* ---- v432: Coret-coretan SVG Langkah-per-Langkah P -> Q === ~P v Q -> ~(~P v Q) === P ^ ~Q ---- */
   var IMPLI_CORET_HTML =
     '<div class="cr-b skd-impli-coret" style="margin:12px 0;padding:12px 14px;border-radius:14px;border:1.5px dashed rgba(16,44,82,.22);background:#FFFDF7">' +
-      '<div style="font:800 13px/1.35 Figtree,system-ui,sans-serif;color:#102C52;margin-bottom:8px">Coret-coretan Langkah-per-Langkah: Dari P → Q sampai jadi P ∧ ~Q</div>' +
+      '<div style="font:800 13px/1.35 Figtree,system-ui,sans-serif;color:#102C52;margin-bottom:8px;padding-right:96px">Coret-coretan Langkah-per-Langkah: Dari P → Q sampai jadi P ∧ ~Q</div>' +
       '<svg viewBox="0 0 600 356" width="100%" role="img" aria-label="Coret-coretan langkah per langkah ekuivalensi P ke Q menjadi tidak P atau Q lalu ingkarannya menjadi P dan tidak Q" style="display:block;max-width:100%;height:auto">' +
         '<g font-family="Coret,Figtree,system-ui,sans-serif">' +
           /* Kamus simbol mini */

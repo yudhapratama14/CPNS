@@ -111,6 +111,7 @@
       }
     }
     if (!targetEl) return;
+    ev.stopPropagation();
     var curLim = +(list.dataset.glLim || 30);
     if (targetIdx + 35 > curLim) {
       list.dataset.glLim = String(Math.min(items.length, targetIdx + 35));
@@ -120,7 +121,22 @@
       x.classList.toggle("is-on", x === b);
     });
     requestAnimationFrame(function () {
-      targetEl.scrollIntoView({ behavior: document.documentElement.classList.contains("skd-lite") ? "auto" : "smooth", block: "start" });
+      var sc = list;
+      while (sc && sc !== document.body) {
+        var ovY = getComputedStyle(sc).overflowY;
+        if ((ovY === "auto" || ovY === "scroll") && sc.scrollHeight > sc.clientHeight + 4) break;
+        sc = sc.parentElement;
+      }
+      if (sc && sc !== document.body) {
+        var rSc = sc.getBoundingClientRect();
+        var rEl = targetEl.getBoundingClientRect();
+        sc.scrollTo({
+          top: Math.max(0, sc.scrollTop + (rEl.top - rSc.top) - 10),
+          behavior: document.documentElement.classList.contains("skd-lite") ? "auto" : "smooth"
+        });
+      } else {
+        targetEl.scrollIntoView({ behavior: "auto", block: "start" });
+      }
     });
   }, true);
 
