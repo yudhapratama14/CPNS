@@ -944,7 +944,7 @@ const SCN=(id,t,def)=>{let k=id==='uud'&&(BYT.find(x=>x[0].test(t))||[])[1];if(!
 let busy=0;function run(){busy=0;const root=document.querySelector('#lesson');if(!root)return;
  root.querySelectorAll('.lc.materi details.mc .mb:not([data-dd])').forEach(mb=>{mb.dataset.dd=1;
   if(mb.querySelector('.coret,.simhold,[data-sim],.ks-sv')||[...mb.querySelectorAll('svg[viewBox]')].some(s=>+s.getAttribute('viewBox').split(/[ ,]+/)[2]>100))return;
-  const s=mb.parentElement.querySelector('summary').cloneNode(true);s.querySelectorAll('.mn,svg,small').forEach(e=>e.remove());
+  const sumEl=mb.parentElement&&mb.parentElement.querySelector('summary');if(!sumEl)return;const s=sumEl.cloneNode(true);s.querySelectorAll('.mn,svg,small').forEach(e=>e.remove());
   const t=s.textContent.toLowerCase(),id=(window.__les||{}).id,me=L[id];
   const v=V.find(x=>x[0].test(t)&&x[1][id]);let h=v?v[1][id].split('|'):C[0][0].test(t)?C[0].slice(1):null;
   if(!h&&/konsep|pahami|kilas/.test(t))h=me;

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v434 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v437 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,21 +142,27 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v354 (Terbaru):</b> Fitur <b>Ringkasan Audio Materi</b> di seluruh 25 bab (TWK, TIU, TKP) lengkap dengan kontrol kecepatan 1x-1,5x &amp; seek bar, plus perbaikan soal Analitis #30.</li>' +
-            '<li><b>v347-v351:</b> 8 kartu Drilling Harian &amp; per-subtes (TWK, TIU, TKP, Figural HOTS hitam-putih CAT BKN), Stabilo highlight materi, dan Stability Engine super ringan untuk HP kentang &amp; laptop.</li>' +
-            '<li><b>v333-v346:</b> Upgrade Progres Saya (Bandingkan 2 Tryout, Rencana Belajar, FAQ lengkap), desain baru kotak Traktir Kopi + tier The Leader Rp50.000+, dan perbaikan hapus riwayat Tryout.</li>' +
-            '<li><b>v295:</b> Modal Info &amp; FAQ, Deep-Link bagikan 1 soal, Mode Presentasi, fallback offline Leaderboard/Donatur, dan validator bank soal CI.</li>' +
-            '<li><b>v292-v294:</b> Pengurutan otomatis seluruh 25 sub-bab materi (Konsep → Isi → Cara → Jebakan → Pendalaman) + sinkronisasi penuh ke Progres Saya.</li>' +
+            '<li><b>v437 (Terbaru):</b> Panduan <b>Step-by-Step 3 Langkah</b> di seluruh 11 sub-bab materi TIU, tambahan <b>15 soal HOTS 2026/2027</b> (TWK, TIU, TKP) + pembahasan rinci, dan perluasan petunjuk lengkap di kolom FAQ Bantuan.</li>' +
+            '<li><b>v418-v434:</b> Upgrade <b>Audio Ringkasan 7 menit</b> di seluruh bab TWK &amp; TKP, fitur <b>Soal Tersimpan (Bookmark)</b>, bank <b>Kecukupan Data &amp; Silogisme HOTS 2026</b>, Checklist Kesiapan 25 Bab, dan dukungan Offline PWA.</li>' +
+            '<li><b>v347-v417:</b> 8 kartu Drilling Harian &amp; per-subtes (TWK, TIU, TKP, Figural Matriks 2026), pencarian cepat sidebar, ukuran teks A-/A+, tombol Ulangi yang Salah Saja, dan Stability Engine ringan untuk HP kentang.</li>' +
+            '<li><b>v333-v346:</b> Upgrade Progres Saya (Bandingkan 2 Tryout, Rencana Belajar, FAQ lengkap) dan kotak Traktir Kopi + tier The Leader Rp50.000+.</li>' +
+            '<li><b>v292-v295:</b> Modal Info &amp; FAQ, Deep-Link bagikan 1 soal, Mode Presentasi, dan pengurutan otomatis seluruh 25 sub-bab materi.</li>' +
           '</ul>';
       } else if (tab === "faq") {
         var faqs = [
-          ["Apa saja fitur Progres Saya (Rp5.000)?", "Sekali bayar permanen (bukan langganan) untuk membuka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP), Peta Kelemahan & Radar SKD, Tren Skor & Prediksi Lulus, Heatmap & Riwayat Drilling, Rencana Belajar, Sinkronisasi Cloud HP ↔ Laptop, Backup 3 Versi, serta Download PDF Pembahasan Tryout & Ringkasan Bab."],
-          ["Gimana cara pindah progres dari HP ke Laptop?", "Buka menu Progres Saya → Pindah Progres, klik Simpan progres sekarang (atau pakai QR Transfer), lalu di perangkat baru masukkan kode 8 karakter lu di tab Pulihkan di sini."],
+          ["Baru mulai belajar SKD 2026, urutan belajar paling efektif gimana?", "Ikuti 4 langkah ini: (1) Baca ringkasan <b>Step-by-Step</b> dan coret-coretan materi per bab, (2) Putar <b>Audio Ringkasan 7 menit</b> sambil santai, (3) Kerjakan <b>Latihan Bab</b> lalu klik <i>Ulangi yang Salah Saja</i>, (4) Rutin kerjakan <b>Drilling Harian</b> dan ukur kesiapan lewat <b>Tryout CAT 110 Soal</b>."],
+          ["Berapa Passing Grade (Nilai Ambang Batas) SKD CPNS 2026?", "Mengacu Kepmen PANRB terbaru: <b>TWK minimal 65</b> (30 soal, benar +5, salah/kosong 0), <b>TIU minimal 80</b> (35 soal, benar +5, salah/kosong 0), dan <b>TKP minimal 166</b> (45 soal, skor 1 sampai 5, kosong 0). Total 110 soal dalam 100 menit."],
+          ["Gimana cara simpan soal sulit biar bisa diulang sebelum ujian?", "Ketuk ikon <b>Bookmark (Simpan)</b> di pojok kanan kartu soal saat Latihan Bab, Drilling, atau Tryout. Semua soal yang kamu tandai otomatis terkumpul di menu <b>Simpan</b> (navigasi bawah/samping) untuk diulang kapan saja."],
+          ["Gimana cara pakai Ringkasan Audio & lanjut dari menit terakhir?", "Buka salah satu dari 25 bab materi lalu tekan <b>Play</b> di pemutar audio. Kamu bisa atur kecepatan <b>1x sampai 1,75x</b>, lompat +/-15 detik, dan tetap baca materi lewat mini-bar di atas. Posisi menit terakhir tersimpan otomatis (tanda resume) meski halaman ditutup."],
+          ["Apakah Saku CPNS bisa dipakai tanpa internet (Mode Offline)?", "Bisa. Setelah dibuka sekali (atau dipasang ke Layar Utama lewat tombol di bawah), seluruh materi 25 bab, Glosarium 405+ istilah, dan latihan soal tetap bisa dibuka 100% tanpa kuota. Saat offline, banner status halus akan muncul di atas layar."],
+          ["Apa fungsi fitur Coretan (Scratchpad), A-/A+, dan Pencarian Sidebar?", "Di dalam bab materi terdapat pengatur ukuran huruf <b>A-/A+</b> dan lompatan cepat sub-bagian. Di sidebar tersedia kotak cari cepat untuk filter 25 bab. Saat Tryout CAT &amp; Latihan TIU, aktifkan <b>Coretan</b> untuk hitung cepat langsung di layar."],
+          ["Apa saja fitur Progres Saya (Rp5.000)?", "Sekali bayar permanen (bukan langganan) untuk membuka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP), Peta Kelemahan &amp; Radar SKD, Tren Skor &amp; Prediksi Lulus, Checklist Kesiapan 25 Bab, Heatmap Drilling, Sinkronisasi Cloud HP &harr; Laptop, Backup 3 Versi, serta Download PDF Pembahasan Tryout &amp; Ringkasan Bab."],
+          ["Gimana cara pindah progres dari HP ke Laptop?", "Buka menu Progres Saya &rarr; Pindah Progres, klik Simpan progres sekarang (atau pakai QR Transfer), lalu di perangkat baru masukkan kode 8 karakter lu di tab Pulihkan di sini."],
           ["Kenapa muncul peringatan simpanan baru dari perangkat lain?", "Artinya kode lu baru dipakai menyimpan dari HP/laptop lain. Jika itu perangkat lu sendiri, klik Simpan progres sekarang untuk menggabung. Jika bukan, klik Ganti kode baru supaya kode lama langsung dimatikan."],
-          ["Lupa kode Progres Saya, gimana cara pulihkan?", "Buka menu Progres Saya → Pindah Progres → tab Pulihkan di sini → klik Lupa kode? Cari lewat No HP, atau simpan cadangan pakai Backup Kode (.txt)."],
+          ["Lupa kode Progres Saya, gimana cara pulihkan?", "Buka menu Progres Saya &rarr; Pindah Progres &rarr; tab Pulihkan di sini &rarr; klik Lupa kode? Cari lewat No HP, atau simpan cadangan pakai Backup Kode (.txt)."],
           ["Bedanya Progres Saya Rp5.000 dengan Traktir Kopi?", "Rp5.000 membuka fitur Progres Saya + Ringkasan Audio Tutor 25 bab + cloud sync + PDF pembahasan tryout. Traktir Kopi (Rp20rb TKP, Rp25rb TKP+TIU, Rp30rb TKP+TIU+TWK, Rp50rb+ The Leader + semua PDF) terpisah dan berhadiah PDF Jurus Kilat materi."],
           ["Kenapa progres suka reset kalau dibuka dari IG / X / TikTok?", "Browser bawaan aplikasi sosmed menghapus data lokal saat tab ditutup. Selalu buka Saku CPNS langsung di Chrome atau Safari agar progres awet."],
-          ["Gimana cara instal Saku CPNS jadi aplikasi di HP?", "Di Android (Chrome): ketuk titik tiga kanan atas → Tambahkan ke layar utama. Di iPhone (Safari): ketuk ikon Share (kotak panah atas) → Add to Home Screen."]
+          ["Gimana cara instal Saku CPNS jadi aplikasi di HP?", "Di Android (Chrome): ketuk titik tiga kanan atas &rarr; Tambahkan ke layar utama. Di iPhone (Safari): ketuk ikon Share (kotak panah atas) &rarr; Add to Home Screen."]
         ];
         body = faqs.map(function (f) {
           return '<details class="skd-faq-item"><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>';

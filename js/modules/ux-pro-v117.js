@@ -197,6 +197,18 @@
       [
         "Sudah bayar Rp5.000 tapi fitur Progres atau PDF masih terkunci?",
         "Buka <b>Pindah Progres</b> → tab <b>Pulihkan di sini</b> lalu tempel kode 8 karakter lu. Jika bukti pembayaran masih dalam pengecekan manual, buka tab pertama lalu klik <b>Cek status</b>."
+      ],
+      [
+        "Gimana cara membaca Checklist Kesiapan 25 Bab di halaman ini?",
+        "Setiap bab menampilkan 3 indikator langsung: status <b>Baca Materi</b>, progres <b>Audio Ringkasan</b>, dan <b>Skor Latihan</b> terakhir. Ketuk nama bab mana saja untuk langsung lompat ke materi yang masih merah/belum tuntas."
+      ],
+      [
+        "Bagaimana cara memakai Soal Tersimpan (Bookmark) & Ulangi yang Salah?",
+        "Klik ikon <b>Bookmark</b> di soal sulit pada Latihan Bab, Drilling, atau Tryout agar tersimpan di menu <b>Simpan</b>. Setelah selesai latihan bab, kamu juga bisa klik <b>Ulangi yang Salah Saja</b> untuk langsung membereskan soal yang keliru."
+      ],
+      [
+        "Apakah materi & latihan tetap bisa dibuka saat HP tanpa internet?",
+        "Ya, Saku CPNS mendukung <b>Mode Offline (PWA)</b>. Pasang aplikasi ke Layar Utama (Chrome/Safari) agar seluruh materi 25 bab, Glosarium, dan latihan soal tetap lancar meski koneksi putus."
       ]
     ];
     var c = document.createElement("div");

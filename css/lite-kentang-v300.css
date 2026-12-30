@@ -6852,3 +6852,20 @@ html[data-theme="dark"] .adm-srv-qt {
 @media (max-width: 640px) {
   .adm-srv-bento { grid-template-columns: 1fr; }
 }
+
+/* ---- v435: Admin Survei Section Komentar + TIU Step-by-Step 3-Langkah Card ---- */
+.adm-srv-sec-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.adm-srv-com{border-left:3px solid #2563EB}
+[data-theme="dark"] .adm-srv-com,html.dark .adm-srv-com{border-left-color:#60A5FA}
+.tiu-sbs-card{margin:0 0 18px;padding:14px 16px;border-radius:14px;border:1px solid #DBEAFE;background:#F8FAFC}
+.tiu-sbs-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:14.5px;color:#0F172A}
+.tiu-sbs-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#0F294A;color:#FFFFFF;font-size:10.5px;font-weight:700;letter-spacing:.04em}
+.tiu-sbs-ol{margin:0 0 10px;padding-left:22px;list-style:decimal!important;display:grid;gap:6px;font-size:13.5px;line-height:1.55;color:#1E293B}
+.tiu-sbs-ol li::marker{font-weight:700;color:#2563EB}
+.tiu-sbs-ex{padding:9px 12px;border-radius:10px;border:1px dashed #F59E0B;background:#FFFBEB;font-size:13px;line-height:1.5;color:#78350F}
+[data-theme="dark"] .tiu-sbs-card,html.dark .tiu-sbs-card{background:#111827;border-color:#1E3A5F}
+[data-theme="dark"] .tiu-sbs-hd,html.dark .tiu-sbs-hd{color:#F1F5F9}
+[data-theme="dark"] .tiu-sbs-pill,html.dark .tiu-sbs-pill{background:#2563EB;color:#FFFFFF}
+[data-theme="dark"] .tiu-sbs-ol,html.dark .tiu-sbs-ol{color:#CBD5E1}
+[data-theme="dark"] .tiu-sbs-ol li::marker,html.dark .tiu-sbs-ol li::marker{color:#60A5FA}
+[data-theme="dark"] .tiu-sbs-ex,html.dark .tiu-sbs-ex{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.45);color:#FDE68A}
