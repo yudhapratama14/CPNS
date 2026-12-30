@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v484 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v485 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -418,7 +418,7 @@
 
   /* ---- Pop-up Update 1x (muncul sekali saja setelah survei selesai, tidak menabrak modal lain) ---- */
   var UPD_KEY = "skd-upd-seen";
-  var UPD_VER = "v484";
+  var UPD_VER = "v485";
   function showUpdatePopup(force) {
     try {
       if (!force && localStorage.getItem(UPD_KEY) === UPD_VER) return;

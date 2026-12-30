@@ -485,6 +485,57 @@
   }
 
   var tmr = 0;
+  /* ---- v485: Mode Tampilan Ringkas (Bersih / Fokus tanpa ramai teks) ---- */
+  function applyCleanUi(on) {
+    document.documentElement.classList.toggle("skd-clean-ui", !!on);
+    lsSet("skd-clean-ui", on ? "1" : "0");
+    var t1 = document.getElementById("skdCleanTog");
+    if (t1) {
+      t1.textContent = on ? "Tampilan Ringkas: ON" : "Tampilan Ringkas";
+      t1.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var t2 = document.getElementById("skdCleanSetBtn");
+    if (t2) t2.textContent = on ? "✨ Tampilan Ringkas (Bersih): ON" : "✨ Tampilan Ringkas (Bersih): OFF";
+  }
+  window.__skdToggleCleanUi = function () {
+    var next = !document.documentElement.classList.contains("skd-clean-ui");
+    applyCleanUi(next);
+    if (typeof window.__skdToast === "function") {
+      window.__skdToast(next ? "Tampilan Ringkas aktif: Beranda lebih tenang & fokus belajar" : "Tampilan Lengkap dikembalikan", 2400);
+    }
+  };
+  if (lsGet("skd-clean-ui", "0") === "1") {
+    document.documentElement.classList.add("skd-clean-ui");
+  }
+  function mountCleanUiBtn() {
+    var hero = document.querySelector("header.home .hero");
+    if (hero && !document.getElementById("skdCleanTog")) {
+      if (getComputedStyle(hero).position === "static") hero.style.position = "relative";
+      var b = document.createElement("button");
+      b.type = "button";
+      b.id = "skdCleanTog";
+      b.className = "skd-clean-tog";
+      var on = document.documentElement.classList.contains("skd-clean-ui");
+      b.textContent = on ? "Tampilan Ringkas: ON" : "Tampilan Ringkas";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("title", "Sembunyikan elemen tambahan di Beranda agar lebih bersih & fokus");
+      b.onclick = window.__skdToggleCleanUi;
+      hero.appendChild(b);
+    }
+    var setBox = document.querySelector("#skdSetOv .skd-set-box, #skdSetOv > div");
+    if (setBox && !setBox.querySelector("#skdCleanSetBtn")) {
+      var sb = document.createElement("button");
+      sb.type = "button";
+      sb.id = "skdCleanSetBtn";
+      sb.className = "skd-cache-rst";
+      sb.style.marginTop = "8px";
+      var on2 = document.documentElement.classList.contains("skd-clean-ui");
+      sb.textContent = on2 ? "✨ Tampilan Ringkas (Bersih): ON" : "✨ Tampilan Ringkas (Bersih): OFF";
+      sb.onclick = window.__skdToggleCleanUi;
+      setBox.appendChild(sb);
+    }
+  }
+
   function runAll() {
     tmr = 0;
     trackCurrentBab();
@@ -492,6 +543,7 @@
     removeResumeCard();
     mountReady25();
     mountBgmBtn();
+    mountCleanUiBtn();
   }
   function sched() {
     if (tmr) return;
@@ -502,7 +554,7 @@
     runAll();
     tryAutoResumeSession();
     document.addEventListener("click", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest("#skdSetBtn")) setTimeout(mountBgmBtn, 80);
+      if (ev.target && ev.target.closest && ev.target.closest("#skdSetBtn")) setTimeout(mountCleanUiBtn, 80);
     }, true);
     var obs = new MutationObserver(sched);
     var les = document.getElementById("lesson");
