@@ -8380,6 +8380,26 @@ html body #lesson .subm {
   }
 }
 
+/* v522: Fix modal Perbesar Coretan (#uxz) - konten SVG ikut membesar penuh & pas di tengah */
+#uxz .uxz-in {
+  margin-inline: auto !important;
+}
+#uxz .uxz-in > * {
+  width: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+#uxz .uxz-in svg {
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: block !important;
+  margin-inline: auto !important;
+}
+
 /* v516: Rapikan ritme, kepadatan & hierarki visual halaman Materi agar tenang & langsung fokus ke isi */
 #lesson .lc.materi #skdStPill {
   background: transparent !important;
