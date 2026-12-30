@@ -314,15 +314,46 @@
               "</div>" +
               '<b>Makasih banyak!</b>' +
               '<p>Masukan kamu sudah masuk. Semangat lolos CPNS 2026!</p>' +
+              '<div class="skd-sv-sh">' +
+                '<small>Bantu temen pejuang CPNS lain belajar gratis juga yuk:</small>' +
+                '<div class="skd-sv-sh-row">' +
+                  '<button type="button" class="skd-sv-sh-wa" id="skdSvShare">Bagikan ke Teman</button>' +
+                  '<button type="button" class="skd-sv-sh-cp" id="skdSvCopy">Salin Link</button>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="skd-sv-done-btn" id="skdSvDoneBtn">Lanjut Belajar</button>' +
             "</div>";
+          curPreview = true;
+          var shUrl = "https://yudhapratama14.github.io/CPNS/";
+          var shText = "Lagi persiapan SKD CPNS 2026? Coba Saku CPNS deh, gratis lengkap materi TWK/TIU/TKP, Drilling Harian, sama 22 Paket Tryout CAT 110 soal: " + shUrl;
+          var shBtn = body.querySelector("#skdSvShare");
+          var cpBtn = body.querySelector("#skdSvCopy");
+          var dnBtn = body.querySelector("#skdSvDoneBtn");
+          if (shBtn) {
+            shBtn.onclick = function () {
+              if (navigator.share) {
+                navigator.share({ title: "Saku CPNS 2026 Gratis", text: "Belajar materi SKD CPNS 2026, Drilling Harian, & 22 Paket Tryout CAT 110 soal gratis di Saku CPNS:", url: shUrl }).catch(function () {});
+              } else {
+                window.open("https://wa.me/?text=" + encodeURIComponent(shText), "_blank", "noopener");
+              }
+            };
+          }
+          if (cpBtn) {
+            cpBtn.onclick = function () {
+              var ok = function () {
+                cpBtn.textContent = "Tersalin ✓";
+                if (typeof window.__skdToast === "function") window.__skdToast("Link Saku CPNS disalin, tinggal bagikan ke teman!", 3200);
+              };
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shText).then(ok, function () { window.prompt("Salin link ini:", shUrl); });
+              } else {
+                window.prompt("Salin link ini:", shUrl);
+              }
+            };
+          }
+          if (dnBtn) dnBtn.onclick = closePreview;
         }
         if (ft) ft.style.display = "none";
-        setTimeout(function () {
-          if (ov) {
-            ov.classList.remove("is-in");
-            setTimeout(function () { if (ov) ov.hidden = true; }, 180);
-          }
-        }, 2400);
       };
 
       if (!ep) { doneUI(); return; }

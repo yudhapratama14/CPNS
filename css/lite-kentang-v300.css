@@ -7085,3 +7085,19 @@ html[data-theme="dark"] body header.home .hero #liveCard.live-card .lv-chip,html
   .ob-ov .ob-box h2{font-size:15px!important}
   .ob-ov .ob-box p{font-size:13px!important}
 }
+
+/* ---- v460: CTA Bagikan ke Teman di Layar Terima Kasih Survei ---- */
+.skd-sv-sh{margin:16px 0 12px;padding:13px 14px;border-radius:13px;border:1px solid #E2E8F0;background:#F8FAFC}
+.skd-sv-sh small{display:block;font-size:12.5px;color:#475569;margin-bottom:10px}
+.skd-sv-sh-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.skd-sv-sh-wa,.skd-sv-sh-cp{flex:1 1 130px;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s ease,opacity .12s ease}
+.skd-sv-sh-wa{border:0;background:#16A34A;color:#FFFFFF}
+.skd-sv-sh-wa:hover{background:#15803D}
+.skd-sv-sh-cp{border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A}
+.skd-sv-sh-cp:hover{border-color:#0F294A}
+.skd-sv-done-btn{margin-top:4px;padding:9px 22px;border-radius:10px;border:0;background:#0F294A;color:#FFFFFF;font-size:13.5px;font-weight:700;cursor:pointer}
+.skd-sv-done-btn:hover{background:#1E3A5F}
+[data-theme="dark"] .skd-sv-sh,html.dark .skd-sv-sh{background:#111827;border-color:#1E293B}
+[data-theme="dark"] .skd-sv-sh small,html.dark .skd-sv-sh small{color:#CBD5E1}
+[data-theme="dark"] .skd-sv-sh-cp,html.dark .skd-sv-sh-cp{background:#1E293B;border-color:#334155;color:#F8FAFC}
+[data-theme="dark"] .skd-sv-done-btn,html.dark .skd-sv-done-btn{background:#2563EB}
