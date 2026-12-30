@@ -86,16 +86,16 @@
       }
     }
 
-    // Pola 2: Kalimat gabungan "A memutuskan tanpa... B tidak menyentuh... D menganggap... E menunda..."
-    var multiRe = /(?:^|[,;.\s])([A-E])(?:\s+dan\s+([A-E]))?\s+((?:memutuskan|tidak|menganggap|menunda|membatasi|memisahkan|mengabaikan|menghapus|sekadar|mengutamakan|melewati|mengarah|keliru|salah|berlebihan|membebani|mengorbankan|belum|berpotensi|hanya|soal|untuk|mengenang|menolong|justru|tetap|tanpa|kurang|melanggar|memaksakan)[^,;.]{6,110})/g;
+    // Pola 2: Kalimat gabungan "Opsi A dan E terlalu ekstrem..., opsi C pasif, dan opsi D abai..."
+    var multiRe = /(?:^|[,;.\s])(?:(?:Opsi|Pilihan)\s+)?([A-E])(?:(?:\s*,\s*([A-E]))?(?:\s*(?:dan|&|\/)\s*([A-E])))?\s+((?:memutuskan|tidak|bukan|menganggap|menunda|membatasi|memisahkan|mengabaikan|menghapus|sekadar|mengutamakan|melewati|mengarah|keliru|salah|berlebihan|membebani|mengorbankan|belum|berpotensi|berisiko|hanya|soal|untuk|mengenang|menolong|justru|tetap|tanpa|kurang|melanggar|memaksakan|terlalu|ekstrem|pasif|abai|rawan|rekayasa|merugikan|menolak|memboikot|menunggu|melarang|menuntut|membiarkan|gugur|jebakan|memperkeruh|bergosip|menormalisasi|anti-|mengandung|menyamakan|terbalik)[^,;.]{3,130})/gi;
     var m;
     while ((m = multiRe.exec(plain)) !== null) {
-      var i1 = L.indexOf(m[1]);
-      var i2 = m[2] ? L.indexOf(m[2]) : -1;
-      var reason = m[3].trim();
+      var idxs = [m[1], m[2], m[3]].filter(Boolean).map(function (ch) { return L.indexOf(ch.toUpperCase()); });
+      var reason = m[4].trim();
       reason = reason.charAt(0).toUpperCase() + reason.slice(1) + (/\.$/.test(reason) ? "" : ".");
-      if (i1 >= 0 && i1 !== correctIdx && !map[i1]) map[i1] = reason;
-      if (i2 >= 0 && i2 !== correctIdx && !map[i2]) map[i2] = reason;
+      idxs.forEach(function (ix) {
+        if (ix >= 0 && ix !== correctIdx && !map[ix]) map[ix] = reason;
+      });
     }
     return map;
   }
@@ -211,6 +211,24 @@
     }
 
     // 7. TWK (Nasionalisme, Integritas, Bela Negara, Pancasila, UUD 1945, NKRI, Bhinneka)
+    if (/\b(memboikot|tertutup total|menutup total|menolak seluruh|chauvinis)\b/.test(tl)) {
+      return "Pendekatan ekstrem/isolasionis yang bertentangan dengan nasionalisme terbuka dan justru menghambat daya saing bangsa.";
+    }
+    if (/\b(pelarangan teknologi|menghapus.*internet|kembali ke.*tradisional|manual di kertas)\b/.test(tl)) {
+      return "Sikap anti-kemajuan; teknologi seharusnya dimanfaatkan untuk inovasi dan penguatan lokal, bukan dilarang.";
+    }
+    if (/\b(menunggu|bergantung penuh|pasrah|menyerahkan sepenuhnya)\b/.test(tl)) {
+      return "Sikap pasif dan bergantung penuh tanpa inisiatif nyata yang bisa dilakukan sesuai peran sendiri.";
+    }
+    if (/\b(tanpa peduli|kepentingan pribadi|menguntungkan diri|impor.*murah)\b/.test(tl)) {
+      return "Abai terhadap dampak sosial-ekonomi bagi masyarakat luas dan tidak mencerminkan keberpihakan pada kemandirian bangsa.";
+    }
+    if (/\b(rekayasa|mengganti nama|memalsukan|suap|jatah|komisi|menutupi)\b/.test(tl)) {
+      return "Melanggar prinsip integritas, transparansi, dan kode etik antikorupsi ASN.";
+    }
+    if (/\b(membatalkan seluruh|menutup loket|menolak melayani)\b/.test(tl)) {
+      return "Tindakan kaku yang merugikan kepentingan publik secara luas, padahal tersedia jalur penyelesaian proporsional.";
+    }
     if (/\b(diam-diam|membiarkan|mengabaikan|menunda|mendiamkan|tidak ikut campur|bukan urusan)\b/.test(tl)) {
       return "Sikap pembiaran/pasif: membiarkan penyimpangan atau masalah kebangsaan terus berjalan tanpa langkah korektif lewat jalur resmi.";
     }
@@ -227,12 +245,12 @@
       return "Jebakan kepatuhan buta: loyalitas ASN adalah pada Pancasila, UUD 1945, dan aturan hukum, bukan menuruti arahan yang menyalahi aturan.";
     }
     if (sd === "uud" || /pasal|mahkamah|dpr|mpr|presiden|bpk|perppu|uu\b/.test(ql)) {
-      return "Tidak tepat secara konstitusional: objek kewenangan lembaga negara atau rujukan pasal UUD 1945 pada opsi ini tidak sesuai dengan kasus yang ditanyakan.";
+      return "Kewenangan lembaga negara atau rujukan pasal UUD 1945 pada opsi ini tidak cocok dengan kasus yang ditanyakan.";
     }
     if (sd === "pancasila" || /sila ke-/.test(ql)) {
-      return "Nilai pada opsi ini kurang selaras atau mengarah ke butir sila lain, bukan inti pengamalan sila yang diminta pada kasus soal.";
+      return "Mengarah pada nilai/butir sila lain, bukan inti pengamalan sila yang menjadi fokus kasus pada soal.";
     }
-    return "Pengecoh konteks TWK: terdengar normatif/positif sebagian, tetapi belum menyentuh akar masalah konstitusional & kebangsaan setepat opsi " + L[x.a] + ".";
+    return "Belum menjawab akar persoalan pada kasus secara proporsional dan konstitusional dibanding opsi " + L[x.a] + ".";
   }
 
   function upgradePbh() {
