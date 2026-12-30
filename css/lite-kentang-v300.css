@@ -4569,21 +4569,31 @@ html[data-theme="dark"] .pd-resume-pill {
   border-color: rgba(255, 255, 255, 0.24);
 }
 
-/* v400: Tombol Hide Sidebar (#navToggle) sleek pill handle, tidak terpotong tepi sidebar */
+/* v457: Tombol Hide Sidebar (#navToggle) pas di dalam pojok kanan atas sidebar (anti kepotong) + padding sidebar lega */
 @media (min-width: 900px) {
+  html body #nav {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-bottom: 20px !important;
+  }
+  html body #nav .nav-btn {
+    min-height: 38px !important;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+  }
   html body #navToggle,
   html body #app #navToggle {
     z-index: 90 !important;
-    top: 24px !important;
-    left: calc(var(--sidebar-w, 212px) - 12px) !important;
-    width: 24px !important;
-    height: 36px !important;
+    top: 22px !important;
+    left: calc(var(--sidebar-w, 240px) - 36px) !important;
+    width: 28px !important;
+    height: 28px !important;
     padding: 0 !important;
-    border-radius: 10px !important;
-    background: #FFFFFF !important;
+    border-radius: 8px !important;
+    background: #F8FAFC !important;
     color: #334155 !important;
-    border: 1px solid rgba(15, 23, 42, 0.13) !important;
-    box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.22), 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
     display: grid !important;
     place-items: center !important;
     cursor: pointer !important;
@@ -4591,8 +4601,8 @@ html[data-theme="dark"] .pd-resume-pill {
   }
   html body.nav-collapsed #navToggle,
   html body.nav-collapsed #app #navToggle {
-    top: 24px !important;
-    left: 60px !important;
+    top: 22px !important;
+    left: 44px !important;
   }
   html body #navToggle svg {
     width: 14px !important;
