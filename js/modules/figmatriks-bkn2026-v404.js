@@ -124,7 +124,7 @@
       var d1D = renderQuad([0, 1, 2, 3].map(function (pos) { var src = base1[(pos - 2 + 4) % 4]; return { k: src.k, b: (src.b + 2) % 2, r: src.k === "ribbon" ? 90 : 0, fx: 0 }; })); /* ribbon terputar */
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 berikut (Model SKD 2026)! Gambar yang tepat untuk melengkapi kotak (?) di kanan atas adalah...<br>" + matrix3x3(g1, 0, 2),
+        q: "Perhatikan matriks 3×3 berikut! Gambar yang tepat untuk melengkapi kotak (?) di kanan atas adalah...<br>" + matrix3x3(g1, 0, 2),
         o: [d1A, d1B, ans1, d1C, d1D].map(function (x) { return cellSVG(x, true); }),
         a: 2,
         e: "Kunci C. Pola ke kanan tiap baris: keempat objek kuadran bergeser 1 langkah searah jarum jam (CW) dan warnanya selalu berbalik (hitam ↔ putih). Di baris 1 kolom 3 (geser 2x dari kolom 1), warna kembali sama dengan kolom 1: kait hitam di kanan bawah, pita putih di kiri bawah, sayap hitam di kiri atas, bintang lengkung putih di kanan atas. A warnanya tertukar; B kaitnya menghadap terbalik; D posisinya bergeser 3x; E pita ikut berputar 90°."
@@ -153,7 +153,7 @@
       var d2D = renderQuad([0, 1, 2, 3].map(function (pos) { var src = base2[(pos + 4) % 4]; return { k: src.k, b: (src.b + 2) % 2, r: 180, fx: 1 }; }));
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 berikut (Model SKD 2026)! Gambar yang tepat untuk melengkapi kotak (?) di kiri bawah adalah...<br>" + matrix3x3(g2, 2, 0),
+        q: "Perhatikan matriks 3×3 berikut! Gambar yang tepat untuk melengkapi kotak (?) di kiri bawah adalah...<br>" + matrix3x3(g2, 2, 0),
         o: [ans2, d2A, d2B, d2C, d2D].map(function (x) { return cellSVG(x, true); }),
         a: 0,
         e: "Kunci A. Pola ke bawah di tiap kolom: posisi 4 kuadran bertukar diagonal (geser 2 langkah), warna berbalik tiap baris (baris 3 kembali sama warna dengan baris 1), dan semua objek berputar 90° CW per baris (baris 3 = 180° dari baris 1). B warna terbalik; C rotasi kurang 90°; D posisi kuadran bergeser 1 langkah; E objek terbalik cermin."
@@ -201,7 +201,7 @@
       var d3D = weaveCell(0, 0, 0); /* tumpukan horizontal di atas */
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 pola anyaman pagar berikut (Model SKD 2026)! Gambar yang tepat mengisi kotak (?) di kiri bawah adalah...<br>" + matrix3x3(g3, 2, 0),
+        q: "Perhatikan matriks 3×3 pola anyaman pagar berikut! Gambar yang tepat mengisi kotak (?) di kiri bawah adalah...<br>" + matrix3x3(g3, 2, 0),
         o: [d3A, d3B, d3C, ans3, d3D].map(function (x) { return cellSVG(x, true); }),
         a: 3,
         e: "Kunci D. Cek 3 aturan: (1) Kolom 1 dan 3 selalu memakai batang vertikal putih di ATAS batang horizontal hitam; (2) Di tiap kolom, posisi ujung bulat berlubang bergantian kiri ↔ kanan tiap turun baris (baris 1 = kiri bawah, baris 2 = kanan bawah, baris 3 kembali kiri bawah). A & B posisi lubang salah; C warna/arah pagar tertukar dengan kolom tengah; E batang horizontal malah menindih batang vertikal."
@@ -220,7 +220,7 @@
       var d4D = weaveCell(0, 1, 2);
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 pola anyaman pagar berikut (Model SKD 2026)! Gambar yang tepat mengisi kotak (?) di kanan atas adalah...<br>" + matrix3x3(g4, 0, 2),
+        q: "Perhatikan matriks 3×3 pola anyaman pagar berikut! Gambar yang tepat mengisi kotak (?) di kanan atas adalah...<br>" + matrix3x3(g4, 0, 2),
         o: [d4A, ans4, d4B, d4C, d4D].map(function (x) { return cellSVG(x, true); }),
         a: 1,
         e: "Kunci B. Kolom 1 dan 3 selalu memakai batang vertikal hitam ditindih batang horizontal putih. Di kolom 3, lubang bulat berpindah vertikal atas ↔ bawah pada batang kanan (baris 3 di atas-kanan, baris 2 di bawah-kanan, maka baris 1 di atas-kanan). A di bawah-kanan; C di batang kiri; D batang vertikal malah di atas; E warna tertukar."
@@ -269,7 +269,7 @@
       var d5D = octCell([0, 1, 2, 3].map(function (p) { return { k: sh5u[(p - 2 + 4) % 4], b: (p === 1 || p === 2) ? 1 : 0 }; }), 1, 180); /* bentuk sudut geser salah */
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 berikut (Model SKD 2026)! Gambar yang tepat untuk melengkapi kotak (?) di tengah adalah...<br>" + matrix3x3(g5, 1, 1),
+        q: "Perhatikan matriks 3×3 berikut! Gambar yang tepat untuk melengkapi kotak (?) di tengah adalah...<br>" + matrix3x3(g5, 1, 1),
         o: [d5A, d5B, d5C, d5D, ans5].map(function (x) { return cellSVG(x, true); }),
         a: 4,
         e: "Kunci E. Pecah 3 pola independen: (1) Oktagon pusat membesar dari baris 1 → 2 → 3 (di baris 2 berukuran sedang); (2) Titik putih dalam oktagon berputar 90° CW ke kanan (di baris 2: bawah → kiri → atas, jadi tengah = kiri/180°); (3) Di baris 2, dua sudut kanan (kanan atas & kanan bawah) berwarna hitam, dan keempat bentuk sudut bergeser 1 langkah CW per kolom. A arah titik salah; B oktagon terlalu besar; C warna hitam malah di bawah; D bentuk sudut salah geser."
@@ -292,7 +292,7 @@
       var d6D = octCell([0, 1, 2, 3].map(function (p) { return { k: sh5u[(p + 1) % 4], b: (p === 2 || p === 0) ? 1 : 0 }; }), 0, 270);
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 berikut (Model SKD 2026)! Gambar yang tepat melengkapi kotak (?) di kanan bawah adalah...<br>" + matrix3x3(g6, 2, 2),
+        q: "Perhatikan matriks 3×3 berikut! Gambar yang tepat melengkapi kotak (?) di kanan bawah adalah...<br>" + matrix3x3(g6, 2, 2),
         o: [d6A, ans6, d6B, d6C, d6D].map(function (x) { return cellSVG(x, true); }),
         a: 1,
         e: "Kunci B. Ke kanan: oktagon pusat mengecil (besar → sedang → kecil), warna sudut selalu berpola diagonal yang bertukar tiap kolom (kolom 3 = kiri atas & kanan bawah hitam), dan titik putih berputar 90° CW (baris 3 kolom 3 = atas/270°). A ukuran sedang; C titik putih di bawah; D diagonal warna tertukar; E posisi bentuk sudut keliru."
@@ -343,7 +343,7 @@
       var d7D = quad4Cell(3, 1, 1, 90, 1); /* ranting menghadap kiri */
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 berikut (Model SKD 2026)! Gambar yang tepat melengkapi kotak (?) di kiri tengah adalah...<br>" + matrix3x3(g7, 1, 0),
+        q: "Perhatikan matriks 3×3 berikut! Gambar yang tepat melengkapi kotak (?) di kiri tengah adalah...<br>" + matrix3x3(g7, 1, 0),
         o: [d7A, ans7, d7C, d7B, d7D].map(function (x) { return cellSVG(x, true); }),
         a: 1,
         e: "Kunci B. Cek 4 elemen terpisah pada baris 2 kolom 1: (1) Ranting: baris 1 = 2 cabang, baris 2 = 3 cabang, baris 3 = 4 cabang; kolom 1 selalu menghadap kanan; (2) Bendera tiap baris selalu berisi 3 ukuran (kecil, sedang, besar) → baris 2 sudah ada besar & kecil, maka tersisa SEDANG; (3) Bintang kanan bawah selang-seling seperti papan catur → baris 2 kolom 1 HITAM; (4) Spiral berputar 90° CW. A jumlah cabang 4; C bendera kecil; D bintang putih; E ranting terbalik ke kiri."
@@ -361,7 +361,7 @@
       var d8D = quad4Cell(4, 1, 1, 180, 1);
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 berikut (Model SKD 2026)! Gambar yang tepat melengkapi kotak (?) di kanan atas adalah...<br>" + matrix3x3(g8, 0, 2),
+        q: "Perhatikan matriks 3×3 berikut! Gambar yang tepat melengkapi kotak (?) di kanan atas adalah...<br>" + matrix3x3(g8, 0, 2),
         o: [d8A, d8B, d8C, d8D, ans8].map(function (x) { return cellSVG(x, true); }),
         a: 4,
         e: "Kunci E. Di baris 1 kolom 3: (1) Cabang ranting bertambah 2 → 3 → 4 ke kanan dan menghadap kanan; (2) Ukuran bendera Latin square (baris 1 sudah ada besar & kecil, maka tersisa SEDANG); (3) Bintang kanan bawah selang-seling hitam → putih → HITAM; (4) Spiral berputar 90° CW tiap kolom (180°). A cabang cuma 3; B bendera kebesaran; C bintang putih; D ranting terbalik."
@@ -402,7 +402,7 @@
       var d9D = crossCell([0, 3, 0, 1]);
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 pola 4 kelopak silang berikut (Model SKD 2026)! Gambar yang tepat melengkapi kotak (?) di tengah adalah...<br>" + matrix3x3(g9, 1, 1),
+        q: "Perhatikan matriks 3×3 pola 4 kelopak silang berikut! Gambar yang tepat melengkapi kotak (?) di tengah adalah...<br>" + matrix3x3(g9, 1, 1),
         o: [d9A, d9B, ans9, d9C, d9D].map(function (x) { return cellSVG(x, true); }),
         a: 2,
         e: "Kunci C. Pola ke kanan di setiap baris sangat konsisten: keempat kelopak berputar utuh 90° searah jarum jam (atas → kanan → bawah → kiri). Maka kotak tengah (baris 2 kolom 2) cukup memutar kotak baris 2 kolom 1 sebesar 90° CW: kelopak atas (hitam penuh) pindah ke KANAN, kanan (putih penuh) ke BAWAH, bawah (luar-hitam) ke KIRI, dan kiri (putih penuh) ke ATAS. A, B, D, E masing-masing meleset di 1 kelopak."
@@ -423,7 +423,7 @@
       var d10D = crossCell([0, 2, 1, 2]);
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 pola 4 kelopak silang berikut (Model SKD 2026)! Gambar yang tepat melengkapi kotak (?) di kanan bawah adalah...<br>" + matrix3x3(g10, 2, 2),
+        q: "Perhatikan matriks 3×3 pola 4 kelopak silang berikut! Gambar yang tepat melengkapi kotak (?) di kanan bawah adalah...<br>" + matrix3x3(g10, 2, 2),
         o: [ans10, d10A, d10B, d10C, d10D].map(function (x) { return cellSVG(x, true); }),
         a: 0,
         e: "Kunci A. Di tiap baris ke kanan, seluruh 4 kelopak berputar 90° berlawanan arah jarum jam (CCW: kanan → atas → kiri → bawah). Putar kotak baris 3 kolom 2 sebesar 90° CCW untuk langsung mendapat kotak kanan bawah. B, C, D, E masing-masing salah isi warna pada salah satu kelopak."
@@ -469,7 +469,7 @@
       var d11D = netCell(false, 0, [0, 1, 2, 3].map(function (p) { var s = nd11[(p - 2 + 4) % 4]; return { k: s.k, b: s.b }; })); /* bintang rotasi salah */
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 pola jaringan garis Z/N berikut (Model SKD 2026)! Gambar yang tepat melengkapi kotak (?) di kanan bawah adalah...<br>" + matrix3x3(g11, 2, 2),
+        q: "Perhatikan matriks 3×3 pola jaringan garis Z/N berikut! Gambar yang tepat melengkapi kotak (?) di kanan bawah adalah...<br>" + matrix3x3(g11, 2, 2),
         o: [d11A, d11B, d11C, ans11, d11D].map(function (x) { return cellSVG(x, true); }),
         a: 3,
         e: "Kunci D. Perhatikan 3 pola: (1) Garis penghubung bergantian Z → N → Z dari kiri ke kanan (kolom 3 pasti berbentuk Z); (2) Keempat simpul sudut bergeser 1 langkah CW tiap pindah kolom, dan warnanya berbalik tiap turun baris (baris 3 kembali sama warna dengan baris 1); (3) Bintang hitam di tengah berputar 45° CW tiap langkah (baris 3 kolom 3 = 180°, menghadap bawah). A bentuk garis N; B warna simpul tertukar; C posisi simpul kurang geser; E arah bintang salah."
@@ -491,7 +491,7 @@
       var d12D = netCell(true, 90, [0, 1, 2, 3].map(function (p) { var s = nd11[(p + 2) % 4]; return { k: s.k, b: (s.b + 1) % 2 }; }));
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 pola jaringan garis Z/N berikut (Model SKD 2026)! Gambar yang tepat melengkapi kotak (?) di tengah adalah...<br>" + matrix3x3(g12, 1, 1),
+        q: "Perhatikan matriks 3×3 pola jaringan garis Z/N berikut! Gambar yang tepat melengkapi kotak (?) di tengah adalah...<br>" + matrix3x3(g12, 1, 1),
         o: [d12A, ans12, d12B, d12C, d12D].map(function (x) { return cellSVG(x, true); }),
         a: 1,
         e: "Kunci B. Pola garis Z/N berselang-seling seperti papan catur (di tengah baris 2 kolom 2 = N). Warna simpul berbalik tiap kolom ke kanan, posisi simpul bergeser 1 langkah CCW tiap turun baris, dan bintang pusat berputar 90° CW tiap kolom. A garis berbentuk Z; C warna simpul tidak berbalik; D bintang tidak berputar; E posisi simpul meleset."
@@ -543,7 +543,7 @@
       var d13D = propCell(4, 60, [0, 1, 2, 3].map(function (p) { var s = cr13[(p - 2 + 4) % 4]; return { k: s.k, b: s.b, r: 90 }; })); /* rotasi sudut salah */
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 pola baling-baling pusat berikut (Model SKD 2026)! Gambar yang tepat melengkapi kotak (?) di kanan bawah adalah...<br>" + matrix3x3(g13, 2, 2),
+        q: "Perhatikan matriks 3×3 pola baling-baling pusat berikut! Gambar yang tepat melengkapi kotak (?) di kanan bawah adalah...<br>" + matrix3x3(g13, 2, 2),
         o: [d13A, d13C, ans13, d13B, d13D].map(function (x) { return cellSVG(x, true); }),
         a: 2,
         e: "Kunci C. Kunci tercepat ada di baling-baling pusat: tiap baris dan kolom selalu berisi tepat satu pola 3 daun, 4 daun, dan 5 daun (Latin Square). Baris 3 sudah punya 5 daun dan 3 daun, jadi kotak (?) wajib 4 DAUN (langsung coret A dan D!). Selanjutnya cek 4 sudut: tiap kolom bergeser 1 langkah CW dan berputar 90° CW (kolom 3 = 180°), serta baris 3 kembali sama warna dengan baris 1 (sayap & semanggi hitam). B warna sudut tertukar; E rotasi sudut kurang 90°."
@@ -566,7 +566,7 @@
       var d14D = propCell(3, 0, [0, 1, 2, 3].map(function (p) { var s = cr13[(p + 1) % 4]; return { k: s.k, b: s.b, r: 90 }; }));
       ITEMS.push({
         id: "figmatriks",
-        q: "Perhatikan matriks 3×3 pola baling-baling pusat berikut (Model SKD 2026)! Gambar yang tepat melengkapi kotak (?) di kiri tengah adalah...<br>" + matrix3x3(g14, 1, 0),
+        q: "Perhatikan matriks 3×3 pola baling-baling pusat berikut! Gambar yang tepat melengkapi kotak (?) di kiri tengah adalah...<br>" + matrix3x3(g14, 1, 0),
         o: [d14A, d14B, d14C, d14D, ans14].map(function (x) { return cellSVG(x, true); }),
         a: 4,
         e: "Kunci E. Di baris 2, baling-baling sudah memiliki 5 daun dan 3 daun, maka kotak kiri tengah wajib 4 DAUN (coret A dan D). Cek 4 sudut di kolom 1: warna tetap sama seperti baris 1 & 3 (sayap & semanggi hitam), posisi bergeser 1 langkah CCW dari baris 1, dan setiap objek berputar 90° CW. B warna tertukar; C objek sudut belum berputar 90°."
