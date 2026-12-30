@@ -852,31 +852,9 @@
       '</div>' +
       (srvShowPrev ? '<textarea class="adm-prev" id="admSrvPrevTa" readonly>' + esc(buildSurveyPrompt(activeRows)) + '</textarea>' : '');
 
-    var commentRows = rows.filter(function (r) { return !!r.saran; });
-    var allComOn = commentRows.length > 0 && commentRows.every(function (r) { return !!srvSel[r.key]; });
-
-    var commentHtml = commentRows.length ? commentRows.slice(0, 500).map(function (r) {
-      var on = !!srvSel[r.key];
-      return '<div class="adm-row adm-pick adm-srv-row adm-srv-com' + (on ? " is-sel" : "") + '" data-svk="' + esc(r.key) + '">' +
-        '<div class="adm-row-top">' +
-          '<div class="adm-row-name">' +
-            '<input type="checkbox" class="adm-chk adm-srv-chk" data-svk="' + esc(r.key) + '"' + (on ? " checked" : "") + ' aria-label="Pilih komentar">' +
-            '<b>' + esc(r.nama) + '</b>' +
-            '<span class="adm-badge adm-srv-st">★ ' + r.rating + '/5</span>' +
-            '<span class="adm-badge adm-srv-dv">' + esc(r.dev) + '</span>' +
-          '</div>' +
-          '<span class="adm-row-time" title="' + esc(fmtDate(r.t)) + '">' + esc(relTime(r.t)) + '</span>' +
-        '</div>' +
-        '<div class="adm-srv-qt">"' + esc(r.saran) + '"</div>' +
-        '<div class="adm-srv-tags">' +
-          '<span class="adm-srv-pr">Prioritas: <b>' + esc(r.prio) + '</b></span>' +
-        '</div>' +
-      '</div>';
-    }).join("") : '<div class="adm-empty">Belum ada komentar tertulis dari responden.</div>';
-
     var listHtml = rows.slice(0, 500).map(function (r) {
       var on = !!srvSel[r.key];
-      return '<div class="adm-row adm-pick adm-srv-row' + (on ? " is-sel" : "") + '" data-svk="' + esc(r.key) + '">' +
+      return '<div class="adm-row adm-pick adm-srv-row' + (r.saran ? " adm-srv-com" : "") + (on ? " is-sel" : "") + '" data-svk="' + esc(r.key) + '">' +
         '<div class="adm-row-top">' +
           '<div class="adm-row-name">' +
             '<input type="checkbox" class="adm-chk adm-srv-chk" data-svk="' + esc(r.key) + '"' + (on ? " checked" : "") + ' aria-label="Pilih responden">' +
@@ -886,11 +864,11 @@
           '</div>' +
           '<span class="adm-row-time" title="' + esc(fmtDate(r.t)) + '">' + esc(relTime(r.t)) + '</span>' +
         '</div>' +
+        (r.saran ? '<div class="adm-srv-qt">"' + esc(r.saran) + '"</div>' : '') +
         '<div class="adm-srv-tags">' +
           '<span class="adm-srv-pr">Prioritas: <b>' + esc(r.prio) + '</b></span>' +
           r.fitur.map(function (f) { return '<span class="adm-srv-ft">' + esc(f) + '</span>'; }).join("") +
         '</div>' +
-        (r.saran ? '<div class="adm-srv-qt">"' + esc(r.saran) + '"</div>' : '') +
       '</div>';
     }).join("");
 
@@ -909,11 +887,9 @@
         renderBentoBars("Perangkat Pengguna", dMap, "#6366F1") +
       '</div>' +
       '<div class="adm-srv-sec-hd">' +
-        '<div class="adm-sec" style="margin:0">Komentar &amp; Saran Responden (' + commentRows.length + ')</div>' +
-        (commentRows.length ? '<button type="button" class="adm-btn sm" id="admSrvSelCom">' + (allComOn ? "Batal Pilih Komentar" : "Pilih Semua Komentar (" + commentRows.length + ")") + '</button>' : '') +
+        '<div class="adm-sec" style="margin:0">Responden &amp; Komentar (' + total + ')</div>' +
+        (rows.length ? '<button type="button" class="adm-btn sm" id="admSrvSelAll2">' + (allOn ? "Batal Pilih" : "Pilih Semua (" + total + ")") + '</button>' : '') +
       '</div>' +
-      '<div class="adm-list">' + commentHtml + '</div>' +
-      '<div class="adm-sec">Semua Responden (' + total + ')</div>' +
       '<div class="adm-list">' + listHtml + '</div>';
   }
 
@@ -1062,11 +1038,11 @@
         allR.forEach(function (r) { if (allOn) delete srvSel[r.key]; else srvSel[r.key] = true; });
         renderPanel(ov);
       };
-      var svCom = box.querySelector("#admSrvSelCom");
-      if (svCom) svCom.onclick = function () {
-        var comR = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow).filter(function (r) { return !!r.saran; });
-        var allComOn = comR.length > 0 && comR.every(function (r) { return !!srvSel[r.key]; });
-        comR.forEach(function (r) { if (allComOn) delete srvSel[r.key]; else srvSel[r.key] = true; });
+      var svAll2 = box.querySelector("#admSrvSelAll2");
+      if (svAll2) svAll2.onclick = function () {
+        var allR = (state.sarList || []).filter(isSurveyRow).map(parseSurveyRow);
+        var allOn = allR.length > 0 && allR.every(function (r) { return !!srvSel[r.key]; });
+        allR.forEach(function (r) { if (allOn) delete srvSel[r.key]; else srvSel[r.key] = true; });
         renderPanel(ov);
       };
       var svClr = box.querySelector("#admSrvSelClr");
