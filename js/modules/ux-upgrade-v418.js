@@ -84,6 +84,10 @@
   var POS_KEY = "skd-read-pos-v1";
   var posDismissed = {};
   var posScrollTmr = 0;
+  var userInteracted = false;
+  function markUserInteracted() { userInteracted = true; }
+  window.addEventListener("touchstart", markUserInteracted, { passive: true, once: true });
+  window.addEventListener("wheel", markUserInteracted, { passive: true, once: true });
 
   function getCurScrollY() {
     var m = document.getElementById("main");
@@ -281,13 +285,16 @@
     var targetPct = sess.pct || (savedRec && savedRec.pct) || 0;
     posDismissed[bab.id] = 1;
     setTimeout(function () {
+      if (userInteracted) return;
       var ls = document.getElementById("lesson");
       if (ls && !ls.hidden) return;
       jumpToBab(bab);
       setTimeout(function () {
+        if (userInteracted) return;
         if (targetTab && targetTab !== "materi") switchLessonTab(targetTab);
         if (targetY > 40) {
           setTimeout(function () {
+            if (userInteracted) return;
             var m = document.getElementById("main");
             if (m && getComputedStyle(m).overflowY === "auto") m.scrollTop = targetY;
             else window.scrollTo(0, targetY);

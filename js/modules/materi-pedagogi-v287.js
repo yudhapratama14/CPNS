@@ -460,6 +460,100 @@
       });
       mat.appendChild(xl);
     }
+
+    // v510: Markah Materi Penting (#SV-TDPX)
+    mountMaterialMarks(mat, sid);
+  }
+
+  var MK_KEY = "skd-mat-marks-v1";
+  var mkFilterOn = false;
+  function getMarks() {
+    try { return JSON.parse(localStorage.getItem(MK_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function saveMarks(m) {
+    try { localStorage.setItem(MK_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+  function mountMaterialMarks(mat, sid) {
+    if (!mat || !sid) return;
+    var cards = mat.querySelectorAll("details.mc");
+    if (!cards.length) return;
+    var marks = getMarks();
+    var count = 0;
+
+    function applyFilter() {
+      var curMarks = getMarks();
+      var cnt = 0;
+      cards.forEach(function (d) {
+        var k = d.getAttribute("data-mkk") || "";
+        var isOn = !!curMarks[k];
+        if (isOn) cnt++;
+        var btn = d.querySelector("summary .skd-mk-btn");
+        if (btn) {
+          btn.classList.toggle("is-on", isOn);
+          btn.textContent = isOn ? "★ Penting" : "☆";
+          btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+        }
+        if (mkFilterOn) {
+          d.classList.toggle("skd-mk-hide", !isOn);
+          if (isOn) d.open = true;
+        } else {
+          d.classList.remove("skd-mk-hide");
+        }
+      });
+      var flt = mat.querySelector("#skdMkFilter");
+      if (cnt === 0) {
+        mkFilterOn = false;
+        cards.forEach(function (d) { d.classList.remove("skd-mk-hide"); });
+        if (flt) flt.remove();
+        return;
+      }
+      if (!flt) {
+        flt = document.createElement("button");
+        flt.type = "button";
+        flt.id = "skdMkFilter";
+        flt.className = "skd-mk-flt";
+        flt.onclick = function () {
+          mkFilterOn = !mkFilterOn;
+          applyFilter();
+        };
+        var anc = mat.querySelector(":scope > .sgrp, :scope > details.mc");
+        if (anc) mat.insertBefore(flt, anc);
+        else mat.appendChild(flt);
+      }
+      flt.classList.toggle("is-on", mkFilterOn);
+      flt.textContent = mkFilterOn ? ("★ Menampilkan " + cnt + " Materi Penting (Klik untuk semua)") : ("★ Lihat Materi Ditandai (" + cnt + ")");
+    }
+
+    cards.forEach(function (d, idx) {
+      var sum = d.querySelector(":scope > summary");
+      if (!sum) return;
+      var rawT = (sum.textContent || "").replace(/★\s*Penting|☆/g, "").replace(/\s+/g, " ").trim().slice(0, 42);
+      var key = sid + "|" + (rawT || ("c" + idx));
+      d.setAttribute("data-mkk", key);
+      if (marks[key]) count++;
+      if (!sum.querySelector(".skd-mk-btn")) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "skd-mk-btn" + (marks[key] ? " is-on" : "");
+        btn.title = "Tandai kartu materi ini sebagai penting";
+        btn.setAttribute("aria-label", "Tandai materi penting");
+        btn.textContent = marks[key] ? "★ Penting" : "☆";
+        btn.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var m = getMarks();
+          if (m[key]) delete m[key];
+          else m[key] = 1;
+          saveMarks(m);
+          applyFilter();
+          if (typeof window.__skdToast === "function") {
+            window.__skdToast(m[key] ? "Materi ditandai sebagai penting (★)" : "Tanda materi dihapus", 1800);
+          }
+        });
+        sum.appendChild(btn);
+      }
+    });
+    if (count > 0 || mat.querySelector("#skdMkFilter")) applyFilter();
   }
 
   var t = 0;

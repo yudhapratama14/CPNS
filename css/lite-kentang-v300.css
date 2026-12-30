@@ -8087,3 +8087,112 @@ html[data-theme="dark"] .skd-pos-x {
     justify-content: flex-end;
   }
 }
+
+/* v510: Anti-potong tabel soal di HP (#SV-OEFI) + anti-auto-scroll Android (#SV-T0HT) */
+#main, #lesson, #lesson .lc.materi, #lesson .qz {
+  overflow-anchor: none !important;
+}
+#lesson .qt table,
+#lesson .pk-detail table,
+#ar .ar-q table,
+#ar .ar-exp table,
+#skdDrillOv table {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  border-collapse: collapse !important;
+}
+@media (max-width: 600px) {
+  #lesson .qt table th,
+  #lesson .qt table td,
+  #ar table th,
+  #ar table td,
+  #skdDrillOv table th,
+  #skdDrillOv table td {
+    padding: 6px 8px !important;
+    font-size: calc(12.2px * var(--skd-fz, 1)) !important;
+    white-space: nowrap;
+  }
+}
+
+/* v510: Markah Materi Penting (#SV-TDPX) */
+.skd-mk-btn {
+  flex: none;
+  margin-left: auto;
+  margin-right: 6px;
+  border: 1px solid rgba(15, 41, 74, 0.14);
+  background: transparent;
+  color: #64748B;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.skd-mk-btn.is-on {
+  background: #FEF3C7;
+  border-color: #F59E0B;
+  color: #B45309;
+}
+html[data-theme="dark"] .skd-mk-btn {
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #94A3B8;
+}
+html[data-theme="dark"] .skd-mk-btn.is-on {
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.55);
+  color: #FCD34D;
+}
+.skd-mk-flt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: #FFFBEB;
+  color: #92400E;
+  font-size: calc(12px * var(--skd-fz, 1));
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  margin: 0 0 10px;
+}
+.skd-mk-flt.is-on {
+  background: #F59E0B;
+  border-color: #D97706;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .skd-mk-flt {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #FCD34D;
+}
+html[data-theme="dark"] .skd-mk-flt.is-on {
+  background: #D97706;
+  color: #FFFFFF;
+}
+.skd-mk-hide {
+  display: none !important;
+}
+.qfb-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.qfb-redo {
+  border: 1px solid rgba(15, 41, 74, 0.18);
+  background: transparent;
+  color: inherit;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: calc(12.5px * var(--skd-fz, 1));
+  font-weight: 600;
+  cursor: pointer;
+}
+html[data-theme="dark"] .qfb-redo {
+  border-color: rgba(148, 163, 184, 0.3);
+}

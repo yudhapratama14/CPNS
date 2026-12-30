@@ -695,6 +695,110 @@
         ],
         a: 4,
         e: "Kunci E. Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia) menitikberatkan pemerataan hasil pembangunan, kepentingan publik luas, serta menghindari gaya hidup mewah/pemborosan. Bedakan dengan Sila ke-2 yang fokus pada harkat/martabat kemanusiaan personal. Trik Cepat: Ada kata kunci 'pemerataan pembangunan / tidak boros / akses publik luas' = langsung kunci Sila ke-5."
+      },
+      {
+        id: "nas",
+        q: "Seluruh langkah berikut bernilai positif bagi persatuan bangsa. Namun, dalam konteks menjaga nasionalisme Indonesia di wilayah perbatasan yang tertinggal infrastruktur, kebijakan negara yang paling menyentuh akar persoalan adalah...",
+        o: [
+          "Memperbanyak pemasangan bendera dan monumen kebangsaan di setiap persimpangan jalan perbatasan",
+          "Mewajibkan upacara bendera mingguan bagi seluruh perangkat desa dan pelajar di kecamatan perbatasan",
+          "Mempercepat pemerataan akses ekonomi, kesehatan, dan pendidikan agar warga merasakan kehadiran negara secara nyata",
+          "Mengirim tim penyuluh ideologi untuk menyelenggarakan seminar wawasan kebangsaan setiap akhir bulan",
+          "Menambah jumlah festival seni budaya daerah perbatasan untuk dipromosikan melalui media nasional"
+        ],
+        a: 2,
+        e: "Kunci C. Opsi A, B, D, dan E semuanya positif tetapi masih bersifat simbolik atau seremonial. Nasionalisme sejati di wilayah 3T/perbatasan paling kokoh ketika negara hadir memenuhi hak dasar kesejahteraan (ekonomi, pendidikan, kesehatan) sehingga loyalitas warga tumbuh organik. Trik Cepat TWK HOTS: Jika semua opsi positif, pilih yang menyentuh akar struktural/substantif, bukan sekadar seremonial."
+      },
+      {
+        id: "int",
+        q: "Kelima tindakan berikut menunjukkan kepedulian seorang ASN terhadap kualitas layanan unit kerjanya. Manakah yang paling mencerminkan integritas sistemik tertinggi?",
+        o: [
+          "Datang lebih awal setiap pagi agar seluruh berkas di mejanya sendiri selesai sebelum jam istirahat",
+          "Menolak pemberian bingkisan dari pemohon izin dengan ucapan terima kasih yang sopan di loket",
+          "Merancang alur layanan daring transparan bersama tim agar celah pungutan liar tertutup bagi semua petugas",
+          "Membantu rekan kerja yang kelelahan menyelesaikan laporan harian supaya target unit tercapai",
+          "Mengikuti seluruh seminar antikorupsi yang diselenggarakan instansi dengan kehadiran penuh"
+        ],
+        a: 2,
+        e: "Kunci C. Opsi A, B, D, dan E adalah perilaku positif level individual. Opsi C berada pada level integritas sistemik karena menutup celah korupsi bagi seluruh sistem secara berkelanjutan, bukan hanya menjaga diri sendiri. Trik Cepat TWK HOTS Integritas: Saat semua opsi baik, pilih yang membangun sistem transparan & pencegahan jangka panjang."
+      },
+      {
+        id: "bela",
+        q: "Semua kegiatan berikut bermanfaat bagi masyarakat. Dalam kerangka Bela Negara non-militer sesuai profesi di tengah krisis literasi digital, peran yang paling strategis dan berdampak luas bagi ASN adalah...",
+        o: [
+          "Menghapus akun media sosial pribadi agar terhindar dari perdebatan politik di ruang publik",
+          "Menyajikan informasi kebijakan publik berbasis data valid secara jelas dan aktif meluruskan hoaks yang meresahkan",
+          "Mengikuti latihan baris-berbaris bersama komunitas pegawai setiap hari Jumat pagi",
+          "Membagikan kutipan motivasi kebangsaan di status pesan singkat pada setiap hari besar nasional",
+          "Menyimpan dokumen kedinasan di perangkat pribadi yang dikunci kata sandi agar mudah diakses"
+        ],
+        a: 1,
+        e: "Kunci B. Opsi C dan D positif tapi simbolik; opsi A menghindari peran edukasi publik; opsi E berisiko kebocoran data jika memakai perangkat pribadi. Opsi B langsung menjawab ancaman non-militer (disinformasi) sesuai profesi ASN sebagai pelayan informasi publik. Trik Cepat: Bela Negara HOTS = cocokkan aksi profesi langsung dengan jenis ancaman pada kasus."
+      },
+      {
+        id: "pancasila",
+        q: "Kelima tindakan berikut mencerminkan nilai luhur Pancasila. Jika kasus yang dihadapi adalah keputusan pembangunan fasilitas umum yang menuai pro-kontra warga, tindakan yang paling tepat mencerminkan Sila ke-4 adalah...",
+        o: [
+          "Membagikan bantuan sembako kepada warga terdampak sebelum proyek dimulai sebagai wujud kepedulian",
+          "Mengutamakan tenaga kerja lokal sekitar proyek agar warga ikut menikmati manfaat ekonomi pembangunan",
+          "Membuka forum musyawarah inklusif dengan perwakilan warga untuk mencari mufakat yang dapat dipertanggungjawabkan",
+          "Menjamin tidak ada perbedaan perlakuan berdasarkan suku atau agama dalam akses fasilitas umum tersebut",
+          "Memulai acara peletakan batu pertama dengan doa bersama lintas tokoh agama setempat"
+        ],
+        a: 2,
+        e: "Kunci C. Semua opsi mencerminkan Pancasila, tetapi beda sila: Opsi A = Sila 2 (kemanusiaan), Opsi B = Sila 5 (keadilan sosial), Opsi D = Sila 3/2 (persatuan & non-diskriminasi), Opsi E = Sila 1 (ketuhanan). Hanya Opsi C yang tepat pada Sila ke-4 (musyawarah mufakat & akuntabilitas keputusan). Trik Cepat: Saat semua opsi baik, petakan tiap opsi ke nomor silanya!"
+      },
+      {
+        id: "uud",
+        q: "Semua lembaga berikut berperan penting dalam tata kelola negara hukum Indonesia. Apabila terjadi perselisihan hasil penghitungan suara Pemilihan Umum yang bersifat final dan mengikat, kewenangan konstitusional yang paling tepat menurut UUD NRI 1945 berada pada...",
+        o: [
+          "Komisi Pemilihan Umum sebagai penyelenggara teknis pemilu yang independen",
+          "Badan Pengawas Pemilu sebagai lembaga pengawas pelanggaran administratif pemilu",
+          "Mahkamah Agung sebagai puncak peradilan umum dan tata usaha negara",
+          "Mahkamah Konstitusi berdasarkan Pasal 24C ayat (1) UUD NRI 1945",
+          "Dewan Perwakilan Rakyat melalui pembentukan panitia khusus hak angket"
+        ],
+        a: 3,
+        e: "Kunci D. Opsi A (KPU) penyelenggara, Opsi B (Bawaslu) pengawas pelanggaran administratif/proses, Opsi C (MA) mengadili kasasi & uji peraturan di bawah UU, Opsi E (DPR) fungsi pengawasan politik. Memutus perselisihan hasil pemilu (PHPU) secara final adalah wewenang eksklusif MK (Pasal 24C ayat 1). Trik Cepat: Sengketa HASIL pemilu = selalu MK; pelanggaran proses/administrasi = Bawaslu."
+      },
+      {
+        id: "nkri",
+        q: "Dalam sistem otonomi daerah NKRI (Pasal 18 UUD 1945 dan UU Pemda), semua urusan berikut penting bagi kemajuan daerah. Namun, manakah kebijakan yang TETAP menjadi kewenangan absolut pemerintah pusat dan tidak boleh ditetapkan sepihak oleh pemerintah daerah?",
+        o: [
+          "Pengelolaan kurikulum muatan lokal bahasa daerah pada jenjang pendidikan dasar",
+          "Penetapan kebijakan fiskal nasional, pencetakan mata uang, dan politik luar negeri",
+          "Pengembangan jaringan transportasi umum antar-kecamatan di wilayah kabupaten",
+          "Penyelenggaraan layanan perizinan usaha mikro dan penataan pasar tradisional",
+          "Peningkatan fasilitas puskesmas pembantu serta program pencegahan stunting daerah"
+        ],
+        a: 1,
+        e: "Kunci B. Opsi A, C, D, dan E adalah urusan pemerintahan konkuren (wajib/pilihan) yang didesentralisasikan ke daerah. Hanya 6 urusan absolut yang tetap di pusat: Politik luar negeri, Pertahanan, Keamanan, Yustisi, Moneter & Fiskal Nasional, dan Agama (PO-HAN-KAM-YUS-MON-AG). Trik Cepat: Ingat 6 Urusan Pusat = PO-HAN-KAM-YUS-MON-AG."
+      },
+      {
+        id: "bti",
+        q: "Kelima sikap berikut tampak menghargai keberagaman di lingkungan kerja multikultural. Namun, manakah wujud Bhinneka Tunggal Ika yang paling substansial dan bukan sekadar toleransi pasif?",
+        o: [
+          "Tidak pernah membicarakan topik suku atau budaya sama sekali agar terhindar dari salah paham",
+          "Menggunakan pakaian adat daerah masing-masing secara serentak pada upacara hari kemerdekaan",
+          "Membangun ruang kerja inklusif dengan akses kesempatan karier setara serta kolaborasi lintas latar belakang",
+          "Membentuk kelompok kerja terpisah berdasarkan kesamaan asal daerah supaya komunikasi lebih cepat",
+          "Menghormati hari libur keagamaan rekan kerja tanpa ikut campur urusan pribadinya"
+        ],
+        a: 2,
+        e: "Kunci C. Opsi A dan E baru sebatas toleransi pasif (tidak mengganggu tapi belum merajut sinergi), Opsi B bersifat seremonial, dan Opsi D justru memicu segregasi/primordialisme. Opsi C mewujudkan persatuan substantif lewat kesetaraan akses dan kolaborasi lintas identitas. Trik Cepat BTI HOTS: Pilih integrasi + kesetaraan nyata, bukan sekadar diam/seremonial."
+      },
+      {
+        id: "bhs",
+        q: "Kelima kalimat berikut menyampaikan maksud yang sama tentang pengumpulan laporan dinas. Manakah kalimat yang paling efektif, baku sesuai EYD V, dan bebas dari pemborosan kata (pleonasme)?",
+        o: [
+          "Para peserta-peserta rapat diharapkan agar supaya segera mengumpulkan laporan akhir hari ini",
+          "Peserta rapat diharapkan mengumpulkan laporan akhir pada hari ini juga sebelum pukul 16.00 WIB",
+          "Kepada seluruh para peserta rapat diminta untuk segera menyerahkan berkas laporan akhirnya",
+          "Seluruh peserta rapat diwajibkan untuk segera mengumpulkan laporan akhir paling lambat pukul 16.00 WIB",
+          "Bagi semua peserta rapat agar segera menyerahkan laporan akhirnya sebelum jam 16.00 WIB"
+        ],
+        a: 3,
+        e: "Kunci D. Opsi A pleonasme ('para peserta-peserta', 'agar supaya'); Opsi B kurang hemat ('pada hari ini juga'); Opsi C salah subjek ('Kepada...' + pleonasme 'seluruh para'); Opsi E tidak memiliki subjek yang jelas ('Bagi... agar...'). Opsi D memiliki subjek-predikat jelas, baku, dan ringkas. Trik Cepat Bahasa Negara: Coret kalimat yang mulai dengan 'Kepada/Bagi' sebagai subjek atau punya kata dobel ('para + ulang', 'agar supaya')."
       }
     ];
 
@@ -1204,6 +1308,20 @@
         ],
         a: 2,
         e: "Kunci C. Cek (1) saja: 2(p + l) = 28 -> p + l = 14 (masih banyak kemungkinan pasangan p dan l, belum cukup). Cek (2) saja: p - l = 2 (belum cukup). Gabungkan (1) dan (2): (p + l) + (p - l) = 16 -> p = 8 cm dan l = 6 cm, sehingga Luas = 8 x 6 = 48 cm^2 (nilai tunggal, CUKUP!). Trik Cepat Kecukupan Data: Ada 2 variabel (p dan l) butuh 2 persamaan bebas!"
+      },
+      {
+        id: "hitung",
+        q: "Jika 15% dari suatu bilangan P adalah 45, maka nilai dari 40% x P + 1/5 x P adalah...",
+        o: ["120", "150", "180", "210", "240"],
+        a: 2,
+        e: "Kunci C. Langkah 1: 15% x P = 45 -> 1% x P = 3 -> P = 300. Langkah 2: Ubah 1/5 = 20%, jadi yang ditanya adalah (40% + 20%) x P = 60% x 300 = 180. Trik Cepat: Langsung gabungkan persennya (40% + 20% = 60%), lalu lihat rasio 60% / 15% = 4 kali -> 4 x 45 = 180 tanpa perlu cari P!"
+      },
+      {
+        id: "cerita",
+        q: "Kota A dan Kota B berjarak 210 km. Andi berangkat dari A pukul 07.00 dengan kecepatan 60 km/jam menuju B, sedangkan Budi berangkat dari B pukul 07.00 dengan kecepatan 80 km/jam menuju A melalui jalan yang sama. Pukul berapakah mereka berpapasan?",
+        o: ["08.15", "08.30", "08.45", "09.00", "09.30"],
+        a: 1,
+        e: "Kunci B. Karena berangkat di waktu yang sama (07.00), pakai rumus berpapasan: t = Jarak / (v1 + v2) = 210 / (60 + 80) = 210 / 140 = 1,5 jam = 1 jam 30 menit. Jadi mereka berpapasan pukul 07.00 + 1 jam 30 menit = 08.30. Trik Cepat: Berpapasan = kecepatan DITAMBAH (60+80=140), lalu 210/140 = 1,5 jam!"
       }
     ];
 
@@ -1697,6 +1815,34 @@
         a: 1,
         s: [3, 5, 2, 1, 4],
         e: "Skor 5 (B): Jejaring kerja efektif mengedepankan komunikasi asertif, empati, dan solusi kolaboratif (memprioritaskan data inti bersama) tanpa memotong wewenang atau menyudutkan rekan. Opsi D memalsukan data, A/E merusak sinergi, C pasif. Trik Cepat TKP Jejaring Kerja: Dialog santun dulu + cari jalan tengah kolaboratif + jaga integritas data."
+      },
+      {
+        id: "pel",
+        q: "Seorang pemohon layanan menyampaikan keluhan dengan nada tinggi di ruang tunggu karena berkasnya belum selesai sesuai estimasi awal, sehingga warga lain mulai merasa tidak nyaman. Sikap paling tepat Anda adalah...",
+        o: [
+          "Meminta petugas keamanan membawa warga tersebut keluar ruang tunggu agar suasana kembali tenang",
+          "Mengajak warga tersebut ke ruang konsultasi, mendengarkan keluhannya dengan tenang, dan memberi kepastian tindak lanjut",
+          "Menjelaskan dengan suara lantang di ruang tunggu bahwa keterlambatan disebabkan gangguan sistem pusat",
+          "Meminta warga tersebut menulis pengaduan di kotak saran lalu menunggu balasan resmi lewat surat",
+          "Mengabaikan keluhannya terlebih dahulu sambil terus melayani antrean berikutnya agar pekerjaan tidak tertunda"
+        ],
+        a: 1,
+        s: [2, 5, 1, 3, 4],
+        e: "Skor 5 (B): Menangani komplain di ruang publik butuh de-eskalasi cepat: pisahkan dari keramaian dengan santun agar warga lain nyaman, dengarkan keluhan, dan beri solusi/kepastian. Opsi C memperkeruh suasana, A represif, D birokratis pasif. Trik Cepat TKP Pelayanan Publik: Redam di ruang terpisah + dengarkan + beri kepastian solusi."
+      },
+      {
+        id: "sos",
+        q: "Anda baru ditugaskan di daerah dengan adat musyawarah kampung yang kuat. Saat sosialisasi program pemerintah, warga mengusulkan penyesuaian jadwal kegiatan agar tidak berbenturan dengan tradisi lokal setempat. Sikap paling tepat Anda adalah...",
+        o: [
+          "Tetap memaksakan jadwal dari kantor pusat tanpa perubahan agar seluruh daerah seragam pelaksanaannya",
+          "Menghormati usulan adat tersebut dan menyesuaikan jadwal sosialisasi selama target program dan aturan tetap terpenuhi",
+          "Menyerahkan seluruh keputusan jadwal dan isi program sepenuhnya kepada tokoh adat tanpa pedoman instansi",
+          "Menunda pelaksanaan program sampai tahun anggaran berikutnya agar tidak menimbulkan gesekan dengan warga",
+          "Menjalankan sosialisasi hanya bersama perangkat desa tanpa mengundang masyarakat umum yang sibuk tradisi"
+        ],
+        a: 1,
+        s: [2, 5, 3, 1, 4],
+        e: "Skor 5 (B): Sosial budaya ASN menuntut kepekaan dan adaptasi terhadap kearifan lokal tanpa mengorbankan tujuan maupun aturan program negara. Opsi A kaku, C lepas kendali aturan, D pasif, E tidak inklusif. Trik Cepat TKP Sosial Budaya: Adaptif adat lokal + tetap jaga target & aturan negara."
       }
     ];
 

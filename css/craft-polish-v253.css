@@ -463,7 +463,9 @@ html body [data-ch] {
 /* ---- #36: Uniform Cerita Tabel HTML formatting + smooth mobile scroll ---- */
 html body .tbw,
 html body #ar .ar-q table,
-html body #lesson .qt table {
+html body #lesson .qt table,
+html body #skdDrillOv table {
+  display: block;
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -471,12 +473,12 @@ html body #lesson .qt table {
 
 html body .tbw table.tb,
 html body #ar table,
-html body #lesson .qt table {
+html body #lesson .qt table,
+html body #skdDrillOv table {
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--skd-fz, 1));
   border-radius: var(--cp-r-sm);
-  overflow: hidden;
 }
 
 html body .tbw table.tb th,
