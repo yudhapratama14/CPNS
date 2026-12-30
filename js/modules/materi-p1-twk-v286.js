@@ -88,7 +88,12 @@
     '<tr><td><b>PNI (1927)</b><br>Ir. Soekarno</td><td>Menggalang persatuan rakyat lewat <b>aksi massa nonkooperatif</b> dan kemandirian bangsa lepas dari campur tangan kolonial.</td><td>Menolak jalur kooperasi Volksraad; berbeda dari GAPI yang berjuang lewat parlemen.</td></tr>' +
     '<tr><td><b>Kongres Pemuda I (1926) vs II (1928)</b><br>M. Tabrani vs Soegondo Djojopoespito</td><td><b>KP I:</b> merintis gagasan persatuan pemuda kedaerahan. <b>KP II (28 Okt 1928):</b> melahirkan ikrar <b>Sumpah Pemuda</b> &amp; lagu <b>Indonesia Raya</b>.</td><td>Sering ditukar antara fase "perintisan gagasan" (KP I) dan "ikrar resmi + Indonesia Raya" (KP II).</td></tr>' +
     '<tr><td><b>Pers Pergerakan &amp; GAPI (1939)</b><br>Tirto Adhi Soerjo · Husni Thamrin dkk.</td><td><b>Medan Prijaji</b> (pers pribumi pembela hak hukum &amp; kritik kolonial); <b>GAPI (1939)</b> menyatukan partai pascapenolakan Petisi Soetardjo menuntut <b>Indonesia Berparlemen</b>.</td><td>Medan Prijaji bukan buletin pemerintah; GAPI menempuh tuntutan parlemen, bukan bawah tanah.</td></tr>' +
-    '</tbody></table></div>'
+    '</tbody></table></div>' +
+    '<h4>Pola Soal HOTS Nasionalisme Kontemporer (Globalisasi Budaya &amp; Hilirisasi SDA)</h4>' +
+    '<ul>' +
+      '<li><b>Globalisasi Budaya Asing (5 Opsi Mirip):</b> Sikap paling mendasar bukan langsung menerima atau menutup diri, melainkan <b>menyeleksi (menyaring)</b> budaya asing berdasarkan kesesuaiannya dengan <b>karakter dan kepribadian bangsa (Pancasila)</b>. Waspada pengecoh seperti <i>"berdasarkan penerimaan masyarakat"</i> (selera pasar bukan ukuran nilai Pancasila) atau <i>"membatasi secara kaku"</i>.</li>' +
+      '<li><b>Hilirisasi &amp; Kebijakan Ekonomi Nasional (Uji 2 Syarat <i>"Namun..."</i>):</b> Jika soal menyebut <i>"Namun, pelaksanaannya harus memperhatikan tenaga kerja lokal dan kelestarian lingkungan"</i>, coret opsi yang hanya mengejar ekspor/investasi/volume produksi. Pilih opsi yang memenuhi <b>kedua syarat sekaligus</b>: peningkatan kompetensi/kesejahteraan <b>tenaga kerja lokal</b> + <b>secara berkelanjutan</b>.</li>' +
+    '</ul>'
   );
 
   /* ---- #15 & #19: HAM Pasal 27-34/28A-28J & Alur UU/Perppu (uud) ---- */
@@ -105,7 +110,15 @@
     '<ul>' +
       '<li><b>Pembentukan UU:</b> RUU (dari DPR, Presiden, atau DPD untuk bidang daerah) dibahas bersama oleh <b>DPR dan Presiden</b> untuk mendapat persetujuan bersama. Jika tidak disetujui bersama, tidak boleh diajukan lagi pada masa sidang itu. Jika sudah disetujui bersama namun Presiden tidak mengesahkan dalam <b>30 hari</b>, RUU <b>otomatis sah menjadi UU</b>.</li>' +
       '<li><b>Perppu (Pasal 22):</b> Ditetapkan Presiden dalam hal <b>ihwal kegentingan yang memaksa</b>. Wajib diajukan ke DPR pada persidangan berikutnya: jika <b>disetujui</b> menjadi UU, jika <b>ditolak</b> maka Perppu <b>harus dicabut</b>.</li>' +
-    '</ul>'
+      '<li><b>Budaya Demokrasi (Keseimbangan Hak &amp; Kewajiban):</b> Demonstrasi damai atau kritik publik berbasis data tanpa mengganggu ketertiban umum mencerminkan <b>keseimbangan antara hak berpendapat (Pasal 28E ayat 3) dan kewajiban menghormati hak orang lain &amp; ketertiban umum (Pasal 28J ayat 1-2)</b>.</li>' +
+    '</ul>' +
+    '<h4>Peta Kewenangan Lembaga Negara (Kunci Soal Daftar 1-8 BKN)</h4>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Lembaga</th><th>Kewenangan Sah di UUD 1945</th><th>Jebakan Klasik Soal 1-8</th></tr></thead><tbody>' +
+    '<tr><td><b>Presiden</b></td><td>Memegang kekuasaan pemerintahan (Ps. 4), angkat/berhentikan menteri (Ps. 17), angkat duta/konsul dengan <b>pertimbangan DPR</b> (Ps. 13), <b>Grasi &amp; Rehabilitasi</b> pertimbangan <b>MA</b> (Ps. 14 ayat 1), <b>Amnesti &amp; Abolisi</b> pertimbangan <b>DPR</b> (Ps. 14 ayat 2), beri gelar/tanda kehormatan berdasar UU (Ps. 15).</td><td>Jebakan: Grasi/Rehabilitasi sering ditulis pertimbangan DPR (salah, harus <b>MA</b>!); Presiden tidak mengubah UUD &amp; tidak menguji UU.</td></tr>' +
+    '<tr><td><b>MPR</b></td><td>Mengubah dan menetapkan UUD (Ps. 3 ayat 1), melantik Presiden/Wapres, memberhentikan Presiden/Wapres <b>setelah putusan MK</b> (Ps. 7B).</td><td>MPR mengubah UUD sendiri (bukan bersama Presiden); tidak bisa langsung memberhentikan Presiden tanpa putusan MK.</td></tr>' +
+    '<tr><td><b>DPR &amp; DPD</b></td><td><b>DPR:</b> fungsi legislasi, anggaran, pengawasan; hak interpelasi, angket, menyatakan pendapat; persetujuan perang/damai/perjanjian tertentu; pertimbangan duta/amnesti/abolisi. <b>DPD:</b> ajukan &amp; ikut bahas RUU otonomi daerah.</td><td><b>DPD tidak ikut mengesahkan RUU</b> (persetujuan bersama tetap DPR + Presiden).</td></tr>' +
+    '<tr><td><b>MK, MA &amp; BPK</b></td><td><b>MK:</b> uji UU terhadap UUD, sengketa kewenangan lembaga negara, pembubaran parpol, PHPU, putus pendapat DPR soal pemakzulan. <b>MA:</b> kasasi &amp; uji aturan di bawah UU terhadap UU. <b>BPK:</b> periksa keuangan negara (hasil ke DPR, DPD, DPRD; anggota dipilih DPR dengan pertimbangan DPD, diresmikan Presiden).</td><td>Jangan tukar uji UU (<b>MK</b>) dengan uji PP/Perpres/Perda (<b>MA</b>); anggota BPK dipilih <b>DPR</b>, bukan Presiden langsung.</td></tr>' +
+    '</tbody></table></div>'
   );
 
   /* ---- #16: Pola HOTS BTI + Asas Kewarganegaraan (bti) ---- */
@@ -120,6 +133,7 @@
     '</tbody></table></div>' +
     '<ul>' +
       '<li><b>4 Prinsip Kerja BTI:</b> <b>Inklusif &amp; non-sektarian</b> (tidak ada dominasi mayoritas atas minoritas), <b>konvergen bukan divergen</b> (mencari titik temu, bukan memperlebar perbedaan), <b>akulturasi/integrasi</b> (saling memperkaya tanpa menghapus jati diri asal), serta <b>nyata bukan formalistis</b>.</li>' +
+      '<li><b>Dilema Layanan Publik vs Hari Besar Keagamaan (Uji 2 Syarat Eksplisit):</b> Jika soal menuntut <i>toleransi sekaligus tanggung jawab pelayanan publik</i>, pilih solusi operasional yang eksplisit menjaga keduanya (misalnya <b>mengatur jadwal kerja bergilir/shift agar ibadah dan pelayanan tetap terlaksana</b>), bukan opsi umum yang hanya menyebut <i>"kebutuhan pegawai"</i> atau hanya mengutamakan satu sisi.</li>' +
     '</ul>' +
     '<h4>Perbandingan Asas Kewarganegaraan &amp; Naturalisasi (UU 12/2006)</h4>' +
     '<div class="tbw"><table class="tb"><thead><tr><th>Istilah</th><th>Makna &amp; Contoh Kasus</th></tr></thead><tbody>' +

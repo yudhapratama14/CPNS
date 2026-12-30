@@ -1510,6 +1510,162 @@
         ],
         a: 4,
         e: "Kunci E. Prinsip inklusif dan meritokratis memberi hak pencalonan setara kepada setiap anggota berdasarkan kapasitas tanpa memandang asal daerah, sekaligus tetap menghormati kearifan lokal tempat kampus berada. Opsi A adalah primordialisme sempit, B menghapus kekhasan identitas daerah, C mengabaikan merit, dan D memecah persatuan organisasi. Trik Cepat: Hak setara berbasis kapasitas + tetap hormati tradisi lokal = BTI inklusif!"
+      },
+      {
+        id: "nas",
+        q: "Globalisasi mempermudah masuknya berbagai budaya asing ke Indonesia melalui media digital dan interaksi lintas negara. Sikap nasionalisme yang paling tepat dalam menghadapi kondisi tersebut adalah...",
+        o: [
+          "Menerima budaya asing yang memperkaya kebudayaan nasional tanpa menghilangkan identitas asli bangsa.",
+          "Menyesuaikan budaya asing dengan perkembangan masyarakat modern tanpa mengabaikan nilai kehidupan nasional.",
+          "Menyeleksi budaya asing berdasarkan kesesuaiannya dengan karakter dan kepribadian bangsa Indonesia.",
+          "Memadukan budaya asing dengan kebudayaan nasional tanpa mengabaikan tingkat penerimaan masyarakat.",
+          "Mempertahankan budaya nasional dengan membatasi pengaruh budaya asing yang bertentangan dengan identitas."
+        ],
+        a: 2,
+        e: "Kunci C. Kelima opsi tampak positif, tetapi langkah paling mendasar dan aktif menghadapi arus budaya asing adalah MENYELEKSI (menyaring/filter) berdasarkan kesesuaiannya dengan karakter dan kepribadian bangsa (Pancasila). Opsi A & B baru tahap lanjutan setelah seleksi, D keliru karena 'tingkat penerimaan masyarakat' bisa terbawa tren keliru (bukan standar nilai bangsa), sedangkan E cenderung defensif/membatasi. Trik Cepat Globalisasi: Langkah pertama wajib SELEKTIF/MENYARING berdasar kepribadian bangsa!"
+      },
+      {
+        id: "nas",
+        q: "Pemerintah mengembangkan program hilirisasi mineral untuk meningkatkan nilai tambah sumber daya alam. Namun, pelaksanaannya harus memperhatikan tenaga kerja lokal dan kelestarian lingkungan. Kebijakan yang paling mencerminkan nasionalisme adalah...",
+        o: [
+          "Memperluas arus investasi industri pengolahan untuk meningkatkan nilai ekspor dan daya saing produk nasional.",
+          "Mempercepat pembangunan kawasan industri untuk meningkatkan kesempatan kerja dan pendapatan masyarakat daerah.",
+          "Memperkuat kerja sama alih teknologi guna meningkatkan kapasitas produksi dan daya saing industri nasional.",
+          "Meningkatkan volume produksi mineral olahan untuk memperkuat posisi Indonesia dalam perdagangan komoditas global.",
+          "Meningkatkan kompetensi tenaga kerja lokal untuk memperluas kesejahteraan masyarakat secara berkelanjutan."
+        ],
+        a: 4,
+        e: "Kunci E. Perhatikan kalimat kunci setelah kata 'Namun': pelaksanaan harus memperhatikan (1) tenaga kerja lokal DAN (2) kelestarian lingkungan. Opsi E menjawab keduanya sekaligus lewat frasa 'kompetensi tenaga kerja lokal' dan 'secara berkelanjutan' (prinsip pembangunan berwawasan lingkungan). Opsi A, C, dan D hanya mengejar angka ekonomi/ekspor, sedangkan B hanya menjawab sisi lapangan kerja tanpa aspek berkelanjutan. Trik Cepat: Ada kalimat 'Namun, harus memperhatikan X dan Y' -> pilih opsi yang memuat X + Y sekaligus!"
+      },
+      {
+        id: "nas",
+        q: "Pertumbuhan perdagangan lintas batas lewat lokapasar global membuka peluang ekspor sekaligus menekan produk perajin dalam negeri. Namun, kebijakan pengaturannya harus melindungi UMKM lokal dan tetap menjaga inovasi teknologi. Langkah yang paling mencerminkan nasionalisme ekonomi adalah...",
+        o: [
+          "Meningkatkan volume transaksi perdagangan lintas negara agar penerimaan pajak impor nasional meningkat signifikan.",
+          "Memperkuat daya saing UMKM lewat pembinaan digital sambil menegakkan aturan persaingan usaha yang adil.",
+          "Memperluas kerja sama promosi bersama platform asing untuk memperbanyak variasi barang konsumsi di pasar domestik.",
+          "Mendorong ekspansi gudang logistik modern di kota besar guna mempercepat pengiriman barang antarprovinsi.",
+          "Mengutamakan penurunan tarif bea masuk bahan baku impor demi menekan harga jual produk manufaktur nasional."
+        ],
+        a: 1,
+        e: "Kunci B. Cek 2 syarat soal setelah kata 'Namun': melindungi UMKM lokal + menjaga inovasi teknologi. Opsi B memenuhi keduanya secara seimbang: membina adaptasi digital UMKM (inovasi) sekaligus menegakkan aturan persaingan adil (perlindungan UMKM lokal). Opsi A, C, D, dan E hanya menyoroti sisi pajak, variasi barang asing, logistik, atau tarif impor tanpa menjawab 2 syarat inti. Trik Cepat: Nasionalisme ekonomi = lindungi UMKM lokal + tingkatkan daya saing digital!"
+      },
+      {
+        id: "nas",
+        q: "Kemudahan akses platform hiburan global membuat tren bahasa dan gaya hidup luar negeri cepat diadopsi generasi muda Indonesia. Sikap paling tepat untuk menjaga jati diri bangsa tanpa bersikap tertutup adalah...",
+        o: [
+          "Menyaring tren global sesuai nilai Pancasila sambil terus merawat bahasa Indonesia dan budaya daerah.",
+          "Mengadaptasi tren hiburan mancanegara secara penuh mengikuti selera mayoritas pengguna media sosial saat ini.",
+          "Mendorong pelaku industri kreatif lokal meniru format produksi luar negeri agar lebih cepat diminati pasar.",
+          "Membatasi akses generasi muda terhadap produk budaya luar negeri demi menjaga kemurnian tradisi lokal.",
+          "Menyerahkan sepenuhnya pilihan tren gaya hidup kepada mekanisme pasar agar perkembangan budaya berjalan bebas."
+        ],
+        a: 0,
+        e: "Kunci A. Kunci nasionalisme terbuka di era global adalah menyaring (selektif) arus tren luar berdasarkan nilai Pancasila sekaligus aktif merawat bahasa Indonesia dan budaya daerah. Opsi B dan E pasrah pada selera pasar (kehilangan filter), C sekadar meniru, sedangkan D melanggar syarat 'tanpa bersikap tertutup'. Trik Cepat: Terbuka tapi selektif = saring sesuai Pancasila + rawat jati diri sendiri!"
+      },
+      {
+        id: "bti",
+        q: "Kegiatan pelayanan publik di sebuah instansi bertepatan dengan hari besar keagamaan sebagian pegawai. Kebijakan pimpinan yang paling mencerminkan toleransi sekaligus tanggung jawab pelayanan publik adalah...",
+        o: [
+          "Menyesuaikan jadwal kerja berdasarkan kebutuhan pribadi pegawai dengan tetap mempertahankan jam pelayanan.",
+          "Mengatur pembagian jadwal kerja secara bergilir agar ibadah dan pelayanan publik tetap terlaksana.",
+          "Mengatur penugasan pegawai berdasarkan ketersediaan personel kantor agar operasional layanan tetap berjalan.",
+          "Memberikan kelonggaran waktu kerja bagi seluruh pegawai agar dapat menjalankan ibadah sesuai ketentuan.",
+          "Mengatur pembagian tugas antarunit kerja supaya kebutuhan administrasi pegawai dan pelayanan dapat terpenuhi."
+        ],
+        a: 1,
+        e: "Kunci B. Soal menuntut 2 unsur eksplisit: (1) toleransi ibadah pegawai DAN (2) tanggung jawab pelayanan publik. Opsi B paling konkret karena mengatur jadwal kerja bergilir (shift) dan menyebut tegas bahwa 'ibadah' sekaligus 'pelayanan publik' sama-sama terlaksana. Opsi A dan E terlalu kabur ('kebutuhan pegawai'), C hanya menyoroti layanan tanpa menyebut ibadah, sedangkan D hanya menyoroti kelonggaran ibadah tanpa menjamin layanan tetap berjalan. Trik Cepat: Dilema ibadah vs layanan = jadwal bergilir yang eksplisit sebut ibadah + pelayanan jalan!"
+      },
+      {
+        id: "bti",
+        q: "Tim dinas kependudukan menjadwalkan layanan jemput bola perekaman KTP di sebuah kecamatan majemuk yang sebagian warganya melaksanakan ibadah rutin pada jam tertentu. Pengaturan paling mencerminkan toleransi sekaligus efektivitas layanan adalah...",
+        o: [
+          "Menetapkan jam layanan tetap berdasarkan target jumlah perekaman harian agar kuota kecamatan segera tercapai.",
+          "Menyesuaikan lokasi mobil layanan berdasarkan ketersediaan lahan parkir agar antrean warga lebih tertib.",
+          "Memberikan dispensasi waktu perekaman bagi warga yang beribadah meski tanpa menjamin kuota pelayanan harian.",
+          "Membagi sesi layanan pagi dan siang agar warga tetap leluasa beribadah dan seluruh layanan tuntas.",
+          "Mengatur pembagian petugas antarposko desa agar kebutuhan administrasi tim dan warga dapat terlayani."
+        ],
+        a: 3,
+        e: "Kunci D. Cek 2 syarat soal: (1) menghormati waktu ibadah warga (toleransi) DAN (2) efektivitas layanan tetap tercapai. Membagi sesi pagi dan siang memberi solusi konkret agar warga bisa beribadah tenang sekaligus seluruh target layanan tuntas. Opsi A mengabaikan jadwal ibadah, B hanya soal parkir, C mengorbankan kepastian layanan, dan E masih terlalu umum. Trik Cepat: Pilih solusi teknis yang secara eksplisit menjaga ibadah warga + target layanan tuntas!"
+      },
+      {
+        id: "uud",
+        q: "Sekelompok masyarakat melakukan demonstrasi di depan Istana Negara untuk menyampaikan aspirasi secara damai tanpa mengganggu ketertiban umum. Perilaku tersebut mencerminkan budaya demokrasi, yaitu...",
+        o: [
+          "Menjaga keseimbangan antara hak dan kewajiban.",
+          "Mengutamakan musyawarah untuk mencapai mufakat bersama.",
+          "Menghargai keberagaman dalam kehidupan bermasyarakat.",
+          "Menjunjung tinggi persamaan kedudukan setiap warga negara.",
+          "Membudayakan sikap adil serta perilaku jujur di ruang publik."
+        ],
+        a: 0,
+        e: "Kunci A. Perhatikan 2 frasa kunci dalam soal: (1) 'demonstrasi menyampaikan aspirasi' = menggunakan HAK berpendapat di muka umum (Pasal 28E ayat 3 UUD 1945), dan (2) 'secara damai tanpa mengganggu ketertiban umum' = menaati KEWAJIBAN menghormati hak orang lain dan ketertiban umum (Pasal 28J ayat 1-2). Gabungan keduanya adalah wujud budaya demokrasi menjaga keseimbangan antara hak dan kewajiban! Trik Cepat: Menyampaikan aspirasi (Hak) + damai/tertib (Kewajiban) = Keseimbangan hak & kewajiban!"
+      },
+      {
+        id: "uud",
+        q: "Seorang warga menyampaikan kritik tajam terhadap kebijakan infrastruktur daerah melalui forum konsultasi publik dan media daring dengan menyertakan data lapangan tanpa menyebarkan fitnah atau ujaran kebencian. Tindakan ini mencerminkan prinsip konstitusional...",
+        o: [
+          "Kebebasan mutlak warga negara tanpa batas hukum apa pun di ruang digital.",
+          "Hak imunitas warga terhadap seluruh regulasi ketertiban dan etika publik.",
+          "Keseimbangan hak berpendapat dan kewajiban menghormati hak orang lain.",
+          "Kewenangan penuh masyarakat untuk membatalkan langsung peraturan daerah.",
+          "Prioritas kepentingan kelompok pengkritik di atas aturan ketertiban umum."
+        ],
+        a: 2,
+        e: "Kunci C. Pasal 28E ayat (3) menjamin kebebasan menyatakan pendapat dan kritik terhadap kebijakan publik, sementara Pasal 28J ayat (1)-(2) mewajibkan setiap orang menghormati hak asasi orang lain serta tunduk pada pembatasan undang-undang (bebas fitnah/ujaran kebencian). Opsi A dan B salah karena HAM dalam UUD 1945 bukan kebebasan mutlak tanpa batas; D dan E keliru secara konstitusional. Trik Cepat: Kritik berbasis data + tanpa fitnah = keseimbangan Ps. 28E & Ps. 28J!"
+      },
+      {
+        id: "uud",
+        q: "Dalam menjalankan kekuasaan pemerintahan, Presiden memiliki sejumlah kewenangan yang harus dilaksanakan dengan memperhatikan mekanisme konstitusional. Pernyataan yang tepat mengenai kewenangan Presiden ditunjukkan oleh...\n1) Memegang kekuasaan pemerintahan menurut UUD.\n2) Mengangkat duta dan konsul dengan memperhatikan pertimbangan DPR.\n3) Memberikan grasi dan rehabilitasi dengan memperhatikan pertimbangan DPR.\n4) Mengangkat dan memberhentikan menteri negara.\n5) Memberikan amnesti dan abolisi dengan memperhatikan pertimbangan DPR.\n6) Mengubah dan menetapkan UUD bersama MPR.\n7) Memberikan gelar dan tanda kehormatan yang diatur dengan undang-undang.\n8) Menguji undang-undang terhadap UUD.",
+        o: [
+          "1, 2, 4, 5, dan 7",
+          "1, 3, 4, 6, dan 8",
+          "2, 3, 5, 6, dan 7",
+          "1, 2, 4, 6, dan 7",
+          "3, 4, 5, 7, dan 8"
+        ],
+        a: 0,
+        e: "Kunci A (1, 2, 4, 5, dan 7). Cek 3 pernyataan jebakan: (3) SALAH karena grasi & rehabilitasi memperhatikan pertimbangan MA, bukan DPR (Ps. 14 ayat 1); (6) SALAH karena mengubah & menetapkan UUD adalah wewenang MPR sendiri (Ps. 3 ayat 1); (8) SALAH karena menguji UU terhadap UUD adalah wewenang MK (Ps. 24C ayat 1). Sedangkan (1) Ps. 4 ayat 1, (2) Ps. 13 ayat 2, (4) Ps. 17 ayat 2, (5) Ps. 14 ayat 2, dan (7) Ps. 15 semuanya tepat! Trik Cepat: Coret nomor 3 (Grasi=MA), 6 (UUD=MPR), dan 8 (Uji UU=MK) -> langsung ketemu A!"
+      },
+      {
+        id: "uud",
+        q: "Sistem peradilan pascaamandemen UUD NRI 1945 membagi kewenangan tegas antara Mahkamah Konstitusi (MK) dan Mahkamah Agung (MA). Pernyataan yang tepat mengenai kewenangan Mahkamah Konstitusi ditunjukkan oleh...\n1) Menguji undang-undang terhadap UUD NRI 1945.\n2) Menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang.\n3) Memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan UUD.\n4) Mengadili perkara pada tingkat kasasi.\n5) Memutus pembubaran partai politik.\n6) Memberikan pertimbangan kepada Presiden dalam pemberian grasi dan rehabilitasi.\n7) Memutus perselisihan tentang hasil pemilihan umum.\n8) Wajib memberi putusan atas pendapat DPR mengenai dugaan pelanggaran oleh Presiden/Wapres.",
+        o: [
+          "1, 2, 3, 5, dan 7",
+          "1, 3, 4, 6, dan 8",
+          "2, 4, 5, 6, dan 7",
+          "1, 3, 5, 7, dan 8",
+          "1, 2, 5, 7, dan 8"
+        ],
+        a: 3,
+        e: "Kunci D (1, 3, 5, 7, dan 8). Menurut Pasal 24C ayat (1) & (2) UUD NRI 1945, MK punya 4 wewenang + 1 kewajiban: (1) uji UU terhadap UUD, (3) sengketa kewenangan lembaga negara, (5) pembubaran parpol, (7) perselisihan hasil pemilu, serta (8) wajib memutus pendapat DPR soal pemakzulan Presiden/Wapres. Sementara nomor (2), (4), dan (6) adalah kewenangan Mahkamah Agung (Ps. 24A & Ps. 14 ayat 1). Trik Cepat: Coret nomor 2, 4, 6 (milik MA) -> langsung kunci D!"
+      },
+      {
+        id: "uud",
+        q: "UUD NRI 1945 membedakan secara jelas kewenangan DPR, DPD, dan MPR dalam sistem checks and balances. Pernyataan yang tepat mengenai kewenangan dan hak DPR ditunjukkan oleh...\n1) Membentuk undang-undang yang dibahas bersama Presiden untuk mendapat persetujuan bersama.\n2) Mengubah dan menetapkan UUD NRI 1945.\n3) Memiliki fungsi legislasi, fungsi anggaran, dan fungsi pengawasan.\n4) Melantik Presiden dan/atau Wakil Presiden hasil pemilihan umum.\n5) Memiliki hak interpelasi, hak angket, dan hak menyatakan pendapat.\n6) Memberikan pertimbangan kepada Presiden dalam pemberian amnesti dan abolisi.\n7) Mengajukan RUU tentang otonomi daerah kepada Presiden tanpa persetujuan lembaga lain.\n8) Memberikan persetujuan atas pernyataan perang, damai, dan perjanjian internasional tertentu oleh Presiden.",
+        o: [
+          "1, 2, 3, 5, dan 6",
+          "1, 3, 4, 6, dan 8",
+          "1, 3, 5, 6, dan 8",
+          "2, 3, 5, 7, dan 8",
+          "1, 3, 5, 6, dan 7"
+        ],
+        a: 2,
+        e: "Kunci C (1, 3, 5, 6, dan 8). Cek 3 pernyataan jebakan: (2) SALAH karena mengubah & menetapkan UUD adalah wewenang MPR (Ps. 3 ayat 1); (4) SALAH karena melantik Presiden/Wapres adalah wewenang MPR (Ps. 3 ayat 2); (7) SALAH karena mengajukan RUU otonomi daerah adalah wewenang DPD kepada DPR (Ps. 22D ayat 1), bukan langsung ke Presiden tanpa lembaga lain. Nomor 1, 3, 5, 6, dan 8 semuanya kewenangan & hak sah DPR (Ps. 11, 14, 20, 20A). Trik Cepat: Coret nomor 2 & 4 (milik MPR) dan 7 (milik DPD) -> langsung C!"
+      },
+      {
+        id: "uud",
+        q: "Perhatikan sejumlah kewenangan konstitusional lembaga negara menurut UUD NRI 1945 berikut!\n1) MPR berwenang mengubah dan menetapkan UUD NRI 1945.\n2) MPR berwenang melantik Presiden dan/atau Wakil Presiden.\n3) MPR berwenang memberhentikan Presiden atas usul DPR tanpa putusan Mahkamah Konstitusi.\n4) DPD dapat mengajukan RUU yang berkaitan dengan otonomi daerah dan hubungan pusat-daerah.\n5) DPD berwenang mengesahkan RUU otonomi daerah menjadi undang-undang bersama Presiden.\n6) BPK memeriksa pengelolaan dan tanggung jawab tentang keuangan negara.\n7) Hasil pemeriksaan keuangan negara oleh BPK diserahkan kepada DPR, DPD, dan DPRD sesuai kewenangannya.\n8) Anggota BPK dipilih langsung oleh Presiden dengan pertimbangan Mahkamah Agung.\nPernyataan yang sesuai dengan ketentuan UUD NRI 1945 ditunjukkan oleh...",
+        o: [
+          "1, 2, 3, 4, dan 6",
+          "1, 2, 5, 6, dan 7",
+          "2, 3, 4, 7, dan 8",
+          "1, 4, 5, 6, dan 8",
+          "1, 2, 4, 6, dan 7"
+        ],
+        a: 4,
+        e: "Kunci E (1, 2, 4, 6, dan 7). Cek 3 pernyataan jebakan: (3) SALAH karena MPR hanya bisa memberhentikan Presiden/Wapres SETELAH ada putusan MK yang menyatakan pelanggaran terbukti (Ps. 7B); (5) SALAH karena DPD hanya mengajukan & ikut membahas RUU otonomi daerah, TIDAK berwenang mengesahkan bersama Presiden (persetujuan bersama tetap DPR & Presiden, Ps. 20); (8) SALAH karena anggota BPK dipilih oleh DPR dengan memperhatikan pertimbangan DPD dan diresmikan Presiden (Ps. 23F ayat 1). Trik Cepat: Coret nomor 3, 5, dan 8 -> langsung ketemu E!"
       }
     ];
 
