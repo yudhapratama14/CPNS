@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v425 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v426 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */

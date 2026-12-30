@@ -6347,3 +6347,186 @@ details.anx-d > summary::after {
     display: none; /* hide "Belum/Dibaca" pill on <=375px so title + duration pill never clip */
   }
 }
+
+
+/* ==========================================================================
+   v426: Survei Singkat 1x Muncul (#skdSurvOv)
+   ========================================================================== */
+.skd-sv-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  background: rgba(15, 23, 42, 0.62);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.skd-sv-ov[hidden] { display: none; }
+.skd-sv-card {
+  width: min(520px, 100%);
+  max-height: 90vh;
+  background: #FFFFFF;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.28);
+}
+.skd-sv-hd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid #E2E8F0;
+}
+.skd-sv-hd b { display: block; font-size: 15px; font-weight: 800; color: #0F172A; }
+.skd-sv-hd small { display: block; font-size: 12px; color: #64748B; margin-top: 2px; }
+.skd-sv-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 0;
+  background: #F1F5F9;
+  color: #0F172A;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+}
+.skd-sv-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.skd-sv-q { display: flex; flex-direction: column; gap: 7px; }
+.skd-sv-lbl { font-size: 13px; font-weight: 800; color: #1E293B; line-height: 1.4; }
+.skd-sv-lbl em { color: #DC2626; font-style: normal; }
+.skd-sv-lbl small { font-weight: 600; color: #64748B; }
+.skd-sv-stars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.skd-sv-star {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #94A3B8;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.skd-sv-star span { font-size: 20px; line-height: 1; }
+.skd-sv-star small { font-size: 11px; font-weight: 800; color: #475569; }
+.skd-sv-star.is-on {
+  border-color: #F59E0B;
+  background: #FEF3C7;
+  color: #D97706;
+}
+.skd-sv-star.is-on small { color: #92400E; }
+.skd-sv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.skd-sv-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.skd-sv-chip.is-on {
+  background: #102C52;
+  border-color: #102C52;
+  color: #FFFFFF;
+}
+.skd-sv-ta {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font: 500 13.5px/1.45 inherit;
+  resize: vertical;
+}
+.skd-sv-ta:focus { outline: none; border-color: #2563EB; }
+.skd-sv-err {
+  font-size: 12px;
+  font-weight: 700;
+  color: #B91C1C;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.skd-sv-ft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 16px;
+  border-top: 1px solid #E2E8F0;
+  background: #F8FAFC;
+}
+.skd-sv-skip-grp { display: flex; align-items: center; gap: 10px; }
+.skd-sv-later,
+.skd-sv-never {
+  border: 0;
+  background: transparent;
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+.skd-sv-never { font-weight: 600; text-decoration: underline; }
+.skd-sv-send {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 0;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.skd-sv-send:disabled { opacity: 0.6; cursor: wait; }
+.skd-sv-ok { text-align: center; padding: 24px 12px; }
+.skd-sv-ok b { display: block; font-size: 16px; color: #047857; margin-bottom: 6px; }
+.skd-sv-ok p { margin: 0; font-size: 13px; color: #475569; }
+html[data-theme="dark"] .skd-sv-card { background: #162235; }
+html[data-theme="dark"] .skd-sv-hd,
+html[data-theme="dark"] .skd-sv-ft { border-color: rgba(148, 163, 184, 0.2); }
+html[data-theme="dark"] .skd-sv-ft { background: #0F172A; }
+html[data-theme="dark"] .skd-sv-hd b,
+html[data-theme="dark"] .skd-sv-lbl { color: #F1F5F9; }
+html[data-theme="dark"] .skd-sv-hd small,
+html[data-theme="dark"] .skd-sv-lbl small,
+html[data-theme="dark"] .skd-sv-later,
+html[data-theme="dark"] .skd-sv-never,
+html[data-theme="dark"] .skd-sv-ok p { color: #94A3B8; }
+html[data-theme="dark"] .skd-sv-x { background: #0F172A; color: #F1F5F9; }
+html[data-theme="dark"] .skd-sv-star,
+html[data-theme="dark"] .skd-sv-chip,
+html[data-theme="dark"] .skd-sv-ta {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #E2E8F0;
+}
+html[data-theme="dark"] .skd-sv-star small { color: #CBD5E1; }
+html[data-theme="dark"] .skd-sv-star.is-on {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #F59E0B;
+  color: #FCD34D;
+}
+html[data-theme="dark"] .skd-sv-chip.is-on,
+html[data-theme="dark"] .skd-sv-send { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
