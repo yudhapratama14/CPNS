@@ -90,6 +90,12 @@
   };
   var savedFz = (window.__skdFs && typeof window.__skdFs.get === "function") ? window.__skdFs.get() : parseFloat(lsGet("skd-fz"));
   if (!isNaN(savedFz)) applyFz(savedFz);
+  window.addEventListener("skd-fs", function (ev) {
+    var v = (ev && ev.detail) || (window.__skdFs && window.__skdFs.get ? window.__skdFs.get() : 1);
+    document.querySelectorAll(".fz-val, .fs-val").forEach(function (el) {
+      el.textContent = Math.round(v * 100) + "%";
+    });
+  });
 
   /* ---- #25: Mode Sepia (sinkron dengan Pengaturan Tampilan) ---- */
   if (lsGet("skd-sepia") === "1") {
@@ -578,15 +584,12 @@
           b.classList.toggle("is-on", on);
           syncFocusExit(on);
         } else if (a === "fz-" || a === "fz+" || a === "fz0") {
-          var cur = parseFloat(lsGet("skd-fz")) || 1;
           var next = 1;
-          if (a !== "fz0") {
-            var pos = FZ_STEPS.indexOf(cur);
-            if (pos < 0) pos = 1;
-            pos = Math.max(0, Math.min(FZ_STEPS.length - 1, pos + (a === "fz+" ? 1 : -1)));
-            next = FZ_STEPS[pos];
+          if (a === "fz0") {
+            applyFz(1);
+          } else {
+            next = window.__skdStepFz(a === "fz+" ? 1 : -1);
           }
-          applyFz(next);
           var fv = tb.querySelector(".fz-val");
           if (fv) fv.textContent = Math.round(next * 100) + "%";
         } else if (a === "sepia") {

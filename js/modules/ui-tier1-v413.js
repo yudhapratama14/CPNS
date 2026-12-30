@@ -14,16 +14,21 @@
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  /* ---- #22: Font-size baca materi (4 level: 0.94, 1, 1.1, 1.2) ---- */
-  var SCALES = [0.94, 1, 1.1, 1.2];
-  var scaleIdx = parseInt(lsGet("skd-read-scale-idx", "1"), 10);
-  if (isNaN(scaleIdx) || scaleIdx < 0 || scaleIdx >= SCALES.length) scaleIdx = 1;
-
-  function applyReadScale() {
-    document.documentElement.style.setProperty("--skd-read-scale", String(SCALES[scaleIdx]));
-    var ind = document.getElementById("skdFontInd");
-    if (ind) ind.textContent = Math.round(SCALES[scaleIdx] * 100) + "%";
+  /* ---- #22: Font-size baca materi (sinkron penuh dengan window.__skdFs 75%-135%) ---- */
+  var SCALES = (window.__skdFs && window.__skdFs.levels) ? window.__skdFs.levels : [0.75, 0.82, 0.9, 1, 1.1, 1.22, 1.35];
+  function getCurReadScale() {
+    if (window.__skdFs && typeof window.__skdFs.get === "function") return window.__skdFs.get();
+    var idx = parseInt(lsGet("skd-read-scale-idx", "3"), 10);
+    if (isNaN(idx) || idx < 0 || idx >= SCALES.length) idx = 3;
+    return SCALES[idx];
   }
+  function applyReadScale() {
+    var v = getCurReadScale();
+    document.documentElement.style.setProperty("--skd-read-scale", String(v));
+    var ind = document.getElementById("skdFontInd");
+    if (ind) ind.textContent = Math.round(v * 100) + "%";
+  }
+  window.addEventListener("skd-fs", applyReadScale);
   applyReadScale();
 
   /* ---- #25: Sticky Jump Pills + #22 Font Controls Bar ---- */
@@ -72,7 +77,7 @@
       '<div class="skd-jp-wrap" role="navigation" aria-label="Lompat bagian materi">' + pillsHtml + "</div>" +
       '<div class="skd-font-ctl" aria-label="Ukuran huruf baca">' +
         '<button type="button" class="skd-fbtn" data-fd="-1" aria-label="Perkecil huruf" title="Perkecil huruf">A-</button>' +
-        '<span id="skdFontInd" class="skd-find">' + Math.round(SCALES[scaleIdx] * 100) + '%</span>' +
+        '<span id="skdFontInd" class="skd-find">' + Math.round(getCurReadScale() * 100) + '%</span>' +
         '<button type="button" class="skd-fbtn" data-fd="1" aria-label="Perbesar huruf" title="Perbesar huruf">A+</button>' +
       "</div>";
 
@@ -90,8 +95,14 @@
       var fb = ev.target && ev.target.closest && ev.target.closest("[data-fd]");
       if (fb) {
         var d = Number(fb.getAttribute("data-fd")) || 0;
-        scaleIdx = Math.max(0, Math.min(SCALES.length - 1, scaleIdx + d));
-        lsSet("skd-read-scale-idx", String(scaleIdx));
+        if (window.__skdFs && typeof window.__skdFs.step === "function") {
+          window.__skdFs.step(d);
+        } else {
+          var cur = getCurReadScale();
+          var ci = SCALES.indexOf(cur); if (ci < 0) ci = 3;
+          var ni = Math.max(0, Math.min(SCALES.length - 1, ci + d));
+          lsSet("skd-read-scale-idx", String(ni));
+        }
         applyReadScale();
       }
     });
