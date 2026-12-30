@@ -500,6 +500,58 @@
         ],
         a: 1,
         e: "Kunci B. Konvergen berarti menyatukan/mencari titik temu dari berbagai perbedaan menuju tujuan bersama, bukan memperlebar jarak (divergen) maupun menyeragamkan paksa. Trik Cepat: Konvergen = menyatu cari titik temu; Divergen = melebar/memecah."
+      },
+      {
+        id: "int",
+        q: "Seorang analis anggaran menemukan celah aturan yang memungkinkan unitnya mencairkan honor kegiatan fiktif tanpa terdeteksi sistem otomatis. Meski rekan kerjanya menyebut dana itu akan dipakai untuk kegiatan sosial kantor, tindakan berintegritas yang paling tepat adalah...",
+        o: [
+          "Menolak mencairkan dana tersebut dan melaporkan celah sistem ke unit pengawasan internal",
+          "Mencairkan sebagian dana saja lalu mencatatnya sebagai biaya operasional darurat",
+          "Menyerahkan keputusan sepenuhnya kepada rekan kerja agar tidak memicu konflik",
+          "Membiarkan celah itu terbuka selama belum ada pemeriksaan dari auditor eksternal",
+          "Menggunakan dana tersebut untuk kegiatan sosial asalkan ada kuitansi pengeluaran"
+        ],
+        a: 0,
+        e: "Kunci A. Integritas berarti jujur dan taat hukum meski tidak ada yang mengawasi (termasuk menolak pencairan fiktif walau dalihnya sosial) serta menutup celah sistem lewat jalur resmi. Trik Cepat: Tujuan baik TIDAK pernah membenarkan cara curang/fiktif."
+      },
+      {
+        id: "bela",
+        q: "Di tengah isu kelangkaan pangan global, seorang ASN penyuluh pertanian berinisiatif mendampingi petani lokal memanfaatkan lahan tidur dengan bibit unggul tahan cuaca ekstrem. Aksi ini paling tepat mencerminkan nilai bela negara...",
+        o: [
+          "Cinta tanah air dan rela berkorban memperkuat ketahanan pangan nasional",
+          "Kesiapan mengikuti wajib militer cadangan di wilayah perbatasan negara",
+          "Pengambilalihan kewenangan koperasi desa untuk mempercepat distribusi",
+          "Penerapan kebijakan impor darurat untuk menjaga kestabilan harga pasar",
+          "Pelaksanaan tugas administratif rutin demi memenuhi target jam kerja"
+        ],
+        a: 0,
+        e: "Kunci A. Ketahanan pangan merupakan bagian vital dari ketahanan nasional nonmiliter; mendampingi petani meningkatkan produksi dalam negeri adalah wujud nyata cinta tanah air dan bela negara sesuai profesi. Trik Cepat: Bela negara ASN = kontribusi nyata sesuai keahlian profesi untuk ketahanan bangsa."
+      },
+      {
+        id: "nas",
+        q: "Saat bertugas di daerah terpencil dengan fasilitas terbatas, seorang ASN baru tetap melayani warga dengan tulus, mempelajari budaya setempat agar komunikasi hangat, dan tidak meminta pindah sebelum masa tugas selesai. Sikap ini paling tepat menggambarkan...",
+        o: [
+          "Patriotisme dan nasionalisme nyata melalui pengabdian tulus di seluruh wilayah NKRI",
+          "Chauvinisme kedaerahan yang menganggap wilayah penugasan paling unggul",
+          "Kosmopolitanisme yang menolak keterikatan pada batas administratif negara",
+          "Primordialisme sempit yang hanya memihak kelompok warga asli daerah tersebut",
+          "Formalitas birokrasi semata agar penilaian kinerja tahunan tetap aman"
+        ],
+        a: 0,
+        e: "Kunci A. Bersedia mengabdi di mana pun di wilayah NKRI dengan tulus dan menghormati masyarakat setempat adalah wujud patriotisme dan nasionalisme positif. Trik Cepat: Mengabdi tulus di pelosok tanpa pamrih = Patriotisme + Nasionalisme."
+      },
+      {
+        id: "uud",
+        q: "Apabila terdapat sengketa kewenangan antarlembaga negara yang kewenangannya diberikan langsung oleh UUD NRI 1945, lembaga peradilan yang berwenang memutus pada tingkat pertama dan terakhir yang putusannya bersifat final adalah...",
+        o: [
+          "Mahkamah Agung melalui mekanisme kasasi khusus tata negara",
+          "Mahkamah Konstitusi sesuai Pasal 24C ayat (1) UUD NRI 1945",
+          "Majelis Permusyawaratan Rakyat melalui sidang paripurna istimewa",
+          "Komisi Yudisial bersama Dewan Perwakilan Rakyat secara kolektif",
+          "Pengadilan Tata Usaha Negara tingkat banding di ibu kota negara"
+        ],
+        a: 1,
+        e: "Kunci B. Pasal 24C ayat (1) UUD NRI 1945 menetapkan 4 wewenang MK yang bersifat final: uji UU terhadap UUD, sengketa kewenangan lembaga negara yang kewenangannya dari UUD, pembubaran parpol, dan sengketa hasil pemilu. Trik Cepat: Hafalkan 4 wewenang MK = 'UU, Lembaga, Parpol, Pemilu'."
       }
     ];
 
@@ -873,6 +925,40 @@
         o: ["Kamis", "Jumat", "Sabtu", "Minggu", "Senin"],
         a: 1,
         e: "Kunci B. KPK(6, 8, 12) = 24 hari. Karena 1 minggu = 7 hari, hitung sisa bagi 24 : 7 = 3 sisa 3. Hitung 3 hari setelah Selasa: Rabu (1), Kamis (2), Jumat (3). Trik Cepat: Cari KPK -> bagi 7 -> ambil sisanya saja, lalu majukan dari hari awal!"
+      },
+      {
+        id: "silo",
+        q: "Premis 1: Jika anggaran disetujui, maka seluruh gedung direnovasi. Premis 2: Jika seluruh gedung direnovasi, maka jadwal proyek dipercepat. Premis 3: Jadwal proyek tidak dipercepat. Kesimpulan yang PASTI BENAR adalah...",
+        o: [
+          "Anggaran disetujui tetapi sebagian gedung tidak direnovasi",
+          "Anggaran tidak disetujui",
+          "Sebagian gedung tetap direnovasi sesuai rencana awal",
+          "Anggaran disetujui namun jadwal proyek ditunda",
+          "Tidak dapat ditarik kesimpulan yang pasti"
+        ],
+        a: 1,
+        e: "Kunci B. Gunakan modus tollens berantai: dari Premis 1 (A -> B) dan Premis 2 (B -> C), kita dapat rantai A -> C (Jika anggaran disetujui, jadwal dipercepat). Karena Premis 3 menyatakan ~C (jadwal tidak dipercepat), maka PASTI ~A (Anggaran tidak disetujui). Trik Cepat: Panah berantai A -> B -> C; kalau ujung belakang ingkar (~C), ujung depan pasti ingkar (~A)!"
+      },
+      {
+        id: "analitis",
+        q: "Lima peserta (P, Q, R, S, T) memperoleh skor tryout berbeda. Skor P lebih tinggi daripada Q tetapi lebih rendah daripada R. Skor T lebih tinggi daripada S tetapi lebih rendah daripada Q. Peserta yang berada di peringkat ke-2 dan ke-4 dari yang tertinggi adalah...",
+        o: ["R dan Q", "P dan T", "Q dan S", "P dan Q", "R dan T"],
+        a: 1,
+        e: "Kunci B. Susun dari kalimat pertama: R > P > Q. Susun dari kalimat kedua: Q > T > S. Gabungkan keduanya lewat penghubung Q menjadi urutan lengkap: (1) R > (2) P > (3) Q > (4) T > (5) S. Jadi peringkat ke-2 adalah P dan ke-4 adalah T. Trik Cepat: Langsung tulis tanda '>' di kertas coretan dan sambungkan lewat huruf yang kembar (Q)."
+      },
+      {
+        id: "deret",
+        q: "Tentukan dua bilangan berikutnya dari deret: 4, 100, 9, 90, 16, 80, 25, 70, ..., ...",
+        o: ["32 dan 60", "36 dan 60", "36 dan 65", "34 dan 60", "49 dan 60"],
+        a: 1,
+        e: "Kunci B. Ini deret 2-larik (lompat 1 angka). Larik ganjil adalah bilangan kuadrat berurutan: 2^2=4, 3^2=9, 4^2=16, 5^2=25 -> berikutnya 6^2 = 36. Larik genap turun tetap -10: 100, 90, 80, 70 -> berikutnya 60. Trik Cepat: Kalau angka naik-turun drastis (kecil-besar-kecil-besar), langsung curigai deret lompat 1 (2 larik)!"
+      },
+      {
+        id: "hitung",
+        q: "Diketahui dua bilangan real a dan b memenuhi a + b = 12 dan a x b = 35. Berapakah nilai dari a^2 + b^2?",
+        o: ["64", "70", "74", "84", "109"],
+        a: 2,
+        e: "Kunci C. Pakai identitas kuadrat: (a + b)^2 = a^2 + 2ab + b^2. Pindahkan 2ab ke kiri sehingga a^2 + b^2 = (a + b)^2 - 2ab. Masukkan angkanya: 12^2 - 2(35) = 144 - 70 = 74. Trik Cepat: Hafalkan rumus sakti a^2 + b^2 = (a + b)^2 - 2ab, tidak perlu repot cari nilai a dan b satu per satu!"
       }
     ];
 
@@ -1240,6 +1326,62 @@
         a: 0,
         s: [5, 4, 3, 2, 1],
         e: "Skor 5 (A): Inisiatif transformasi digital yang terukur (buat purwarupa sederhana, uji coba, dan ajukan secara resmi ke pimpinan) agar efisien sekaligus sesuai prosedur."
+      },
+      {
+        id: "pel",
+        q: "Saat antrean loket sedang sangat panjang, sistem cetak nomor antrean tiba-tiba macet dan beberapa warga mulai kesal serta saling menyerobot. Tindakan paling tepat Anda sebagai petugas adalah...",
+        o: [
+          "Menenangkan warga dengan sopan, membagikan nomor antrean manual sementara agar tertib, dan melapor ke tim IT agar mesin segera diperbaiki",
+          "Menghentikan seluruh layanan loket sampai teknisi IT datang memperbaiki mesin cetak antrean",
+          "Tetap melayani warga yang paling dekat dengan loket terlebih dahulu tanpa memperhatikan urutan datang",
+          "Meminta warga menulis sendiri nomor urutnya di kertas sambil menunggu sistem menyala kembali",
+          "Menegur warga yang ribut dengan suara keras agar suasana ruang tunggu kembali tenang"
+        ],
+        a: 0,
+        s: [5, 2, 1, 4, 3],
+        e: "Skor 5 (A): Pelayanan publik tetap berjalan tertib lewat solusi cepat (nomor manual sementara), komunikasi santun meredakan emosi, sekaligus eskalasi perbaikan mesin ke IT. Trik Cepat TKP Pelayanan: Cari opsi yang menjaga layanan tetap jalan + tertib + proaktif perbaiki akar masalah."
+      },
+      {
+        id: "jej",
+        q: "Anda ditunjuk menjadi koordinator proyek lintas dinas. Salah satu dinas mitra lambat mengirim data penting karena staf penanggung jawabnya baru saja dimutasi. Sikap Anda adalah...",
+        o: [
+          "Menghubungi pimpinan dinas mitra dengan santun untuk menanyakan pengganti PIC dan menawarkan bantuan teknis agar data cepat selesai",
+          "Menunggu sampai dinas mitra menunjuk pengganti baru dan mengirim data secara sukarela",
+          "Melaporkan keterlambatan dinas mitra tersebut dalam rapat evaluasi agar tim Anda tidak disalahkan",
+          "Mengerjakan proyek tanpa data dari dinas mitra tersebut supaya jadwal tidak mundur",
+          "Mengirim surat teguran formal bernada keras agar mereka segera memprioritaskan permintaan Anda"
+        ],
+        a: 0,
+        s: [5, 2, 3, 1, 4],
+        e: "Skor 5 (A): Jejaring kerja unggul ditunjukkan lewat komunikasi proaktif, santun, dan kolaboratif (bantu teknis) untuk mencari solusi bersama tanpa saling menyalahkan. Trik Cepat TKP Jejaring: Hindari sikap pasif menunggu atau menyalahkan mitra; pilih koordinasi + bantu solusi."
+      },
+      {
+        id: "prof",
+        q: "Anda mendapat dua tugas mendesak dengan tenggat bersamaan: satu dari atasan langsung dan satu lagi permintaan bantuan mendadak dari rekan unit lain. Langkah paling profesional adalah...",
+        o: [
+          "Memprioritaskan tugas utama dari atasan, lalu mengomunikasikan estimasi waktu kapan Anda bisa membantu rekan tersebut secara jujur",
+          "Mengerjakan permintaan rekan terlebih dahulu karena pekerjaannya terlihat lebih singkat",
+          "Menerima keduanya tanpa memberi tahu kondisi beban kerja meski berisiko terlambat",
+          "Menolak mentah-mentah permintaan rekan karena bukan tanggung jawab unit Anda",
+          "Melimpahkan tugas utama dari atasan kepada staf junior agar keduanya selesai bersamaan"
+        ],
+        a: 0,
+        s: [5, 2, 3, 4, 1],
+        e: "Skor 5 (A): Profesionalisme berarti memahami skala prioritas tugas pokok sekaligus menjaga komunikasi transparan dan kooperatif terhadap rekan kerja. Trik Cepat TKP Profesionalisme: Utamakan tugas pokok/prioritas + komunikasikan dengan jujur dan santun."
+      },
+      {
+        id: "anti",
+        q: "Di grup chat komunitas warga tempat Anda tinggal, seseorang rutin membagikan narasi yang mengajak menolak upacara bendera dan menyebut sistem negara tidak sah. Sikap paling tepat Anda sebagai ASN adalah...",
+        o: [
+          "Menyampaikan klarifikasi santun berbasis fakta kebangsaan, tidak ikut menyebarkan provokasi, dan melaporkan konten berindikasi radikalisme ke kanal resmi",
+          "Langsung keluar dari grup chat tanpa berkomentar apa pun agar tidak terlibat masalah",
+          "Membalas dengan kata-kata kasar dan mengancam akan memviralkan identitas pengirimnya",
+          "Membiarkan pesan tersebut berlalu karena menganggap itu sekadar kebebasan berpendapat",
+          "Menyimpan tangkapan layarnya lalu menyebarkannya ke grup lain untuk mempermalukan pengirim"
+        ],
+        a: 0,
+        s: [5, 3, 1, 2, 4],
+        e: "Skor 5 (A): Anti radikalisme menuntut sikap tegas menolak paham anti-NKRI lewat counter-narasi santun dan pelaporan melalui jalur resmi, bukan main hakim sendiri atau diam membiarkan. Trik Cepat TKP Anti Radikalisme: Tegas tolak + edukasi santun + lapor jalur resmi."
       }
     ];
 

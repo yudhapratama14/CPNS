@@ -1114,10 +1114,19 @@ function simCard(){
   var tx=ok?"Skor tryout terakhir lu sudah di atas semua ambang. Jaga konsistensi, jangan tipis-tipis."+(short?"":""):"Belum lolos ambang. Paling jauh di "+GN[short.g]+", kurang "+(-short.gp)+" poin.";
   return'<div class="bp-card">'+head+'<div class="pgx-rows">'+rows+'</div><div class="pp-say"><span class="pp-ic" aria-hidden="true">'+(ok?"\u2705":"\ud83d\udea7")+'</span><div><b>'+(ok?"Di jalur lolos":"Masih ada yang dikejar")+'</b><p>'+tx+' Rata-rata '+l3.length+' tryout terakhir: '+avg+' dari 550.</p></div></div><p class="bp-note">Ambang dari Kepmenpan RB 674/2026. Selalu cek pengumuman resmi MenPANRB dan BKN.</p></div>'}
 function histCard(){
-  var log=readLog().slice(-8);if(!log.length)return"";
-  var W=320,H=120,n=log.length,st=(W-12)/n,bw=Math.min(30,st-8),tot=log.map(logTotal),best=Math.max.apply(null,tot),av=Math.round(tot.reduce(function(a,b){return a+b},0)/n);
+  var allLog=readLog();if(!allLog.length)return"";
+  var fullLog=allLog.filter(function(e){return e&&e.mx&&((+e.mx.twk||0)+(+e.mx.tiu||0)+(+e.mx.tkp||0))>=500});
+  var miniLog=allLog.filter(function(e){return e&&e.mx&&((+e.mx.twk||0)+(+e.mx.tiu||0)+(+e.mx.tkp||0))<500});
+  var log=(fullLog.length?fullLog:allLog).slice(-8);
+  var W=320,H=120,n=log.length,st=(W-12)/n,bw=Math.min(30,st-8),tot=log.map(logTotal),best=Math.max.apply(null,tot);
+  var fullAv=fullLog.length?Math.round(fullLog.map(logTotal).reduce(function(a,b){return a+b},0)/fullLog.length):null;
+  var miniAv=miniLog.length?Math.round(miniLog.map(function(e){return(+e.sc.twk||0)+(+e.sc.tiu||0)+(+e.sc.tkp||0)}).reduce(function(a,b){return a+b},0)/miniLog.length):null;
+  var miniMx=miniLog.length?Math.round(miniLog.map(function(e){return(+e.mx.twk||0)+(+e.mx.tiu||0)+(+e.mx.tkp||0)}).reduce(function(a,b){return a+b},0)/miniLog.length):150;
   var bars=tot.map(function(v,i){var bh=Math.max(3,Math.round(v/550*(H-34))),x=6+i*st+(st-bw)/2;return'<rect class="pgx-bar'+(i===n-1?" now":"")+'" x="'+x.toFixed(1)+'" y="'+(H-16-bh)+'" width="'+bw.toFixed(1)+'" height="'+bh+'" rx="6"/><text class="pgx-bv" x="'+(x+bw/2).toFixed(1)+'" y="'+(H-20-bh)+'" text-anchor="middle">'+v+'</text><text class="pgx-bl" x="'+(x+bw/2).toFixed(1)+'" y="'+(H-3)+'" text-anchor="middle">P'+esc(log[i].pk||"?")+'</text>'}).join("");
-  return'<div class="bp-card"><div class="bp-top"><h3 class="bp-t">Riwayat tryout</h3><span class="bp-chip">'+n+' terakhir</span></div><div class="pp-stats"><div class="pp-st pp-s1"><span>Terbaik</span><b>'+best+'</b></div><div class="pp-st pp-s2"><span>Rata-rata</span><b>'+av+'</b></div></div><svg class="pgx-hist" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik skor total '+n+' tryout terakhir">'+bars+'</svg><p class="bp-note">Skor total dari 550. P menunjukkan nomor paket.</p></div>'}
+  var statsHtml='<div class="pp-st pp-s1"><span>Terbaik TO</span><b>'+best+'</b></div>'
+    +'<div class="pp-st pp-s2"><span>Rata-rata TO (110)</span><b>'+(fullAv!=null?fullAv:"-")+'</b></div>'
+    +(miniAv!=null?'<div class="pp-st pp-s3"><span>Rata-rata Mini TO</span><b>'+miniAv+'<small style="font-size:11px;font-weight:600;opacity:.7">/'+miniMx+'</small></b></div>':"");
+  return'<div class="bp-card"><div class="bp-top"><h3 class="bp-t">Riwayat tryout</h3><span class="bp-chip">'+n+' terakhir</span></div><div class="pp-stats">'+statsHtml+'</div><svg class="pgx-hist" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik skor total '+n+' tryout terakhir">'+bars+'</svg><p class="bp-note">Rata-rata TO 110 soal (maks 550) dan Mini TO kini dihitung terpisah. P menunjukkan nomor paket.</p></div>'}
 function actCard(){
   var a=actLog(),t=today(),cells="",tot=0,dy=0;
   for(var i=34;i>=0;i--){var d=addDays(t,-i),n=+a[d]||0;tot+=n;if(n)dy++;cells+='<i class="pgx-c l'+(n>=30?3:n>=10?2:n>0?1:0)+'" title="'+esc(fmt(d))+": "+n+' soal"></i>'}
