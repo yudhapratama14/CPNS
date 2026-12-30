@@ -747,7 +747,64 @@
     }
   }
 
+  /* ========================================================================
+     1b. NORMALISASI & ACAK POLA PILIHAN SELURUH SOAL TKP DI LATIHAN BAB
+         (mengikuti rumus shuffleOpts + skor 5..1 Drilling TKP, deterministik)
+     ======================================================================== */
+  var TKP_IDS = ["pel", "jej", "sos", "tik", "prof", "anti"];
+  function hashStr32(str) {
+    var h = 2166136261;
+    var s = String(str || "");
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function normalizeAllTkpInQZ() {
+    if (typeof QZ === "undefined") return;
+    TKP_IDS.forEach(function (id) {
+      var list = QZ[id];
+      if (!Array.isArray(list)) return;
+      list.forEach(function (q) {
+        if (!q || q._tkpShuf || !Array.isArray(q.o) || q.o.length !== 5) return;
+        q._tkpShuf = 1;
+        var hasS = Array.isArray(q.s) && q.s.length === 5;
+        var hasR = Array.isArray(q.r) && q.r.length === 5;
+        var oldA = (typeof q.a === "number" && q.a >= 0 && q.a < 5) ? q.a : 0;
+        var fb = [4, 3, 2, 1], fi = 0;
+        var pairs = q.o.map(function (txt, idx) {
+          var sc = hasS ? q.s[idx] : (idx === oldA ? 5 : (fb[fi++] || 1));
+          return { txt: txt, ok: idx === oldA, sc: sc, rs: hasR ? q.r[idx] : "" };
+        });
+        // Pastikan tepat 1 opsi berskor 5 sesuai oldA
+        pairs.forEach(function (p) { if (p.ok) p.sc = 5; });
+        var seed = hashStr32(q.q) || 1;
+        function nextRng() {
+          seed = (seed + 0x6D2B79F5) >>> 0;
+          var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        }
+        for (var i = pairs.length - 1; i > 0; i--) {
+          var j = Math.floor(nextRng() * (i + 1));
+          var tmp = pairs[i]; pairs[i] = pairs[j]; pairs[j] = tmp;
+        }
+        var newA = 0;
+        pairs.forEach(function (p, idx) { if (p.ok) newA = idx; });
+        q.o = pairs.map(function (p) { return p.txt; });
+        q.a = newA;
+        q.s = pairs.map(function (p) { return p.sc; });
+        if (hasR) q.r = pairs.map(function (p) { return p.rs; });
+        if (typeof q.e === "string") {
+          q.e = q.e.replace(/^(Skor\s*5\s*)\([A-E]\)/i, "$1(" + L[newA] + ")");
+        }
+      });
+    });
+  }
+
   function runAll() {
+    normalizeAllTkpInQZ();
     upgradePbh();
     syncActiveLessonCards();
     enhanceLatihanResult();
