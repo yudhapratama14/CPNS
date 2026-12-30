@@ -65,8 +65,16 @@
     '</tbody></table></div>'
   );
 
-  /* ---- #14: Peta Tokoh Teladan Integritas & Pergerakan Nasional ---- */
+  /* ---- #14: Peta Tokoh Teladan & Pola Baru BKN 2026 Integritas ---- */
   add("int",
+    '<h4>Pola Baru BKN 2026: Soal "Kelima Pernyataan Berikut Benar" &amp; 4 Prinsip Integritas</h4>' +
+    '<p>Di soal TWK Integritas 2026, sering muncul pengantar <b>"Kelima pernyataan berikut benar. Tanggapan/kewajiban yang paling tepat adalah..."</b> Jangan mencari pernyataan yang faktanya salah (karena 5-5nya memang benar!). Pilih satu opsi yang <b>paling langsung mematahkan alasan keliru</b> atau <b>paling spesifik menjawab inti dilema</b>, lalu singkirkan fakta pinggiran/opsi terlalu umum.</p>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Prinsip Integritas BKN</th><th>Pola Kasus di Soal 2026</th><th>Kunci Jawaban Paling Tepat</th></tr></thead><tbody>' +
+    '<tr><td><b>Konsistensi &amp; Pengawasan</b></td><td>Pejabat lembaga pengawas jadi tersangka / alasan "semua orang melakukan" / "sudah banyak berjasa"</td><td>Jabatan pengawas tidak membuat kebal pelanggaran (<b>pengawas pun tetap perlu diawasi</b>); kebiasaan salah &amp; jasa lama tidak menghapus pelanggaran.</td></tr>' +
+    '<tr><td><b>Komitmen Bangsa (Substansi vs Formalitas)</b></td><td>Habiskan sisa anggaran Desember untuk studi tidak relevan tapi SPJ lengkap &amp; sah</td><td><b>Uang rakyat hanya untuk kegiatan yang benar-benar menunjang program kerja</b>; kelengkapan kertas/SPJ tidak membenarkan pemborosan.</td></tr>' +
+    '<tr><td><b>Keteguhan Moral (Kewajiban Spesifik PNS)</b></td><td>5 opsi sama-sama kewajiban PNS (PP 94/2021): diminta bocoran soal wawancara, pakai mobil dinas wisata, intervensi pilkada</td><td>Pilih kewajiban <b>paling spesifik</b> (bocoran soal = <b>simpan rahasia jabatan</b>; mobil dinas = <b>pelihara BMN</b>; pilkada = <b>netralitas ASN</b>), kalahkan opsi umum <i>"bekerja jujur &amp; tanggung jawab"</i>.</td></tr>' +
+    '<tr><td><b>Independensi &amp; Verifikasi Faktual</b></td><td>Berkas peserta yang dekat pejabat tinggi meragukan / tender melibatkan kerabat</td><td><b>Verifikasi faktual ke penerbit</b> sesuai SOP + catat objektif di <b>berita acara</b> tanpa pandang relasi; ungkap konflik kepentingan secara tertulis &amp; mundur dari tim penilai.</td></tr>' +
+    '</tbody></table></div>' +
     '<h4>Peta Tokoh Teladan Integritas ASN &amp; Pejabat Publik</h4>' +
     '<div class="tbw"><table class="tb"><thead><tr><th>Tokoh</th><th>Kisah / Teladan Kunci di Soal TWK</th><th>Nilai Utama</th></tr></thead><tbody>' +
     '<tr><td><b>Mohammad Hatta</b></td><td>Menjaga kerahasiaan kebijakan sanering 1950 dari istrinya sendiri; tetap hidup bersahaja hingga wafat</td><td>Kerahasiaan jabatan, integritas, sederhana</td></tr>' +

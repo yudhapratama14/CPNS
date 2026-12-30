@@ -1666,6 +1666,136 @@
         ],
         a: 4,
         e: "Kunci E (1, 2, 4, 6, dan 7). Cek 3 pernyataan jebakan: (3) SALAH karena MPR hanya bisa memberhentikan Presiden/Wapres SETELAH ada putusan MK yang menyatakan pelanggaran terbukti (Ps. 7B); (5) SALAH karena DPD hanya mengajukan & ikut membahas RUU otonomi daerah, TIDAK berwenang mengesahkan bersama Presiden (persetujuan bersama tetap DPR & Presiden, Ps. 20); (8) SALAH karena anggota BPK dipilih oleh DPR dengan memperhatikan pertimbangan DPD dan diresmikan Presiden (Ps. 23F ayat 1). Trik Cepat: Coret nomor 3, 5, dan 8 -> langsung ketemu E!"
+      },
+      {
+        id: "int",
+        q: "Menyusul ramainya sorotan publik terkait keabsahan dokumen penyetaraan pendidikan dan sertifikat kompetensi dalam seleksi jabatan publik, seorang verifikator administrasi menemukan bahwa berkas milik peserta yang dekat dengan pejabat tinggi instansi tampak meragukan keasliannya. Sikap paling berintegritas yang harus diambil verifikator tersebut adalah...",
+        o: [
+          "Meloloskan berkas tersebut secara bersyarat sambil meminta peserta menandatangani surat pernyataan tanggung jawab mutlak agar proses seleksi tidak terhambat",
+          "Mengonsultasikan temuan kejanggalan tersebut secara informal kepada pejabat terkait agar peserta yang bersangkutan diberi kesempatan menarik berkas diam-diam",
+          "Menunda pengumuman hasil seleksi administrasi seluruh peserta hingga diterbitkan arahan resmi dari pejabat pembina kepegawaian mengenai status berkas tersebut",
+          "Menyerahkan keputusan kelulusan berkas sepenuhnya kepada pimpinan panitia seleksi guna menghindari risiko tekanan karier terhadap dirinya di masa mendatang",
+          "Melakukan verifikasi faktual ke lembaga penerbit dokumen sesuai prosedur baku dan mencatat hasilnya secara objektif dalam berita acara tanpa pandang relasi"
+        ],
+        a: 4,
+        e: "Kunci E. Integritas verifikator menuntut objektivitas berbasis bukti dan prosedur resmi: lakukan verifikasi faktual ke lembaga penerbit dokumen, lalu tuangkan hasilnya apa adanya dalam berita acara tanpa terpengaruh relasi kekuasaan. Opsi A berkompromi meloloskan berkas meragukan, B menutupi indikasi pelanggaran lewat jalur informal, C merugikan peserta lain dan membuka ruang intervensi, sedangkan D menghindar dari tanggung jawab. Trik Cepat: Berkas meragukan milik orang dekat pejabat = verifikasi faktual + berita acara objektif!"
+      },
+      {
+        id: "int",
+        q: "Andaikan seorang mantan pejabat lembaga pengawas ditetapkan sebagai tersangka perintangan penyidikan perkara korupsi. Seorang warganet berpendapat bahwa pejabat lembaga pengawas pasti bersih, karena tugasnya justru mengawasi penyelenggara negara lain. Kelima pernyataan berikut benar. Tanggapan yang paling tepat atas pendapat warganet itu adalah...",
+        o: [
+          "Orang yang bertugas mengawasi pun dapat menyalahgunakan jabatannya dan tetap perlu diawasi.",
+          "Lembaga pengawas pelayanan publik berwenang memeriksa dugaan maladministrasi oleh instansi pemerintah dan badan tertentu.",
+          "Perbuatan merintangi proses penyidikan perkara tindak pidana korupsi diancam pidana dalam undang-undang pemberantasan korupsi.",
+          "Pimpinan lembaga pengawas negara dipilih melalui mekanisme uji kelayakan oleh DPR dari calon yang diusulkan Presiden.",
+          "Status tersangka dalam proses penyidikan belum berarti seseorang terbukti bersalah sebelum ada putusan pengadilan berkekuatan tetap."
+        ],
+        a: 0,
+        e: "Kunci A. Pada model soal 'kelima pernyataan berikut benar', fokuslah pada pernyataan yang paling langsung mematahkan klaim keliru warganet ('pejabat pengawas pasti bersih'). Opsi A menghantam langsung premis keliru itu: jabatan pengawas tidak membuat seseorang kebal dari penyalahgunaan wewenang sehingga tetap harus diawasi (prinsip konsistensi & checks and balances). Opsi B, C, D, dan E memang benar secara fakta/hukum, tetapi hanya fakta pinggiran yang tidak menjawab klaim warganet. Trik Cepat: 5 opsi benar -> cari yang langsung mematahkan asumsi keliru di soal!"
+      },
+      {
+        id: "int",
+        q: "Pada pertengahan Desember, anggaran perjalanan dinas sebuah unit kerja masih tersisa cukup besar. Atasan mengusulkan kunjungan studi ke kota lain yang dokumennya dapat disusun lengkap dan sah, padahal topiknya tidak berkaitan dengan program kerja unit itu. Ia beralasan, 'daripada anggaran kita dipotong tahun depan karena dinilai tidak terserap'. Kelima pernyataan berikut benar. Tanggapan yang paling tepat atas alasan atasan itu adalah...",
+        o: [
+          "Setiap perjalanan dinas wajib dipertanggungjawabkan dengan surat tugas, bukti tiket resmi, dan laporan kegiatan yang lengkap.",
+          "Tingkat penyerapan anggaran tahun berjalan dapat menjadi salah satu bahan evaluasi dalam penyusunan pagu anggaran tahun berikutnya.",
+          "Uang rakyat semestinya dibelanjakan untuk kegiatan yang benar-benar relevan menunjang program kerja.",
+          "Komponen biaya perjalanan dinas pegawai negeri dibayarkan sesuai standar biaya masukan yang telah ditetapkan oleh pemerintah.",
+          "Kunjungan studi antardaerah dapat memperluas wawasan teknis pegawai bila dirancang sesuai kebutuhan nyata unit kerjanya."
+        ],
+        a: 2,
+        e: "Kunci C. Ini jebakan integritas substansial vs formalitas administrasi! Alasan atasan ('yang penting dokumen lengkap dan anggaran habis biar tidak dipotong') harus dipatahkan pada prinsip dasarnya: anggaran adalah uang rakyat yang semestinya dibelanjakan untuk kegiatan yang benar-benar relevan menunjang program kerja, bukan serapan semu akhir tahun. Opsi A, B, D, dan E benar secara aturan teknis, tetapi tidak mematahkan dalih pemborosan atasan. Trik Cepat: SPJ lengkap bukan pembenaran belanja tak relevan -> uang rakyat wajib tunjang program kerja!"
+      },
+      {
+        id: "int",
+        q: "Andaikan seorang ASN menjadi anggota panitia seleksi terbuka calon pimpinan tinggi di instansinya. Seorang kerabat yang menjadi peserta seleksi memintanya memberi tahu daftar pertanyaan wawancara sebelum seleksi berlangsung. Kelima pernyataan berikut adalah kewajiban PNS yang benar. Kewajiban yang paling tepat diterapkan pada permintaan itu adalah...",
+        o: [
+          "Menggunakan dan memelihara seluruh barang milik negara di instansi dengan sebaik-baiknya.",
+          "Menyimpan rahasia jabatan sesuai dengan ketentuan peraturan perundang-undangan.",
+          "Melaporkan daftar harta kekayaannya kepada pejabat yang berwenang sesuai ketentuan berlaku.",
+          "Menaati ketentuan hari dan jam kerja yang berlaku di instansi tempatnya bertugas sehari-hari.",
+          "Melaksanakan tugas kedinasan dengan pengabdian, kejujuran, kesadaran, dan penuh tanggung jawab."
+        ],
+        a: 1,
+        e: "Kunci B. Kelima opsi adalah kewajiban resmi PNS menurut PP No. 94 Tahun 2021, tetapi permintaan membocorkan daftar pertanyaan wawancara panitia seleksi secara spesifik menyasar kewajiban 'menyimpan rahasia jabatan' (opsi B). Opsi E terdengar sangat positif, tetapi terlalu umum dibandingkan B yang langsung mengunci pokok pelanggarannya; sedangkan A (BMN), C (LHKPN), dan D (jam kerja) beda konteks. Trik Cepat: Soal 5 kewajiban PNS benar -> pilih yang PALING SPESIFIK ke kasusnya (bocoran soal = rahasia jabatan)!"
+      },
+      {
+        id: "int",
+        q: "Seorang pegawai di loket perizinan menerima uang terima kasih dari pemohon setelah dokumen selesai tanpa memintanya terlebih dahulu. Rekannya membela dengan alasan, 'jumlahnya kecil dan hampir semua petugas loket dulu juga menerima hal serupa tanpa masalah'. Kelima pernyataan berikut benar. Tanggapan yang paling tepat atas pembelaan rekan tersebut adalah...",
+        o: [
+          "Penerimaan gratifikasi yang berhubungan dengan jabatan wajib dilaporkan kepada KPK paling lambat 30 hari kerja sejak diterima.",
+          "Pengurus layanan publik berhak menerima gaji dan tunjangan kinerja yang bersumber dari anggaran negara sesuai ketentuan resmi.",
+          "Warga yang merasa puas atas pelayanan instansi dapat menyampaikan apresiasi melalui survei kepuasan masyarakat resmi.",
+          "Kebiasaan keliru yang dilakukan banyak orang tetap merupakan pelanggaran dan tidak menjadi pembenaran.",
+          "Inspektorat daerah berwenang melakukan pembinaan serta pemeriksaan berkala terhadap kepatuhan etika pelayanan publik."
+        ],
+        a: 3,
+        e: "Kunci D. Cek inti dalih rekannya: 'jumlahnya kecil dan hampir semua petugas dulu juga menerima' (sesat pikir normalisasi/bandwagon). Opsi D mematahkan langsung dalih tersebut: perbuatan salah tidak berubah menjadi benar hanya karena sering dilakukan banyak orang. Opsi A, B, C, dan E benar secara aturan, tetapi tidak langsung membantah logika pembenaran 'semua orang juga melakukan'. Trik Cepat: Dalih 'semua orang melakukannya' -> patahkan dengan prinsip konsistensi moral!"
+      },
+      {
+        id: "int",
+        q: "Panitia pengadaan di sebuah dinas membeli perangkat komputer dengan harga sesuai pagu dan kuitansi yang sah secara administrasi, padahal spesifikasinya sengaja dipilih di bawah kebutuhan riil agar sisa selisih bisa dialihkan ke rapat seremonial di hotel. Panitia berdalih, 'yang penting tidak melebihi pagu dan kuitansinya resmi'. Kelima pernyataan berikut benar. Tanggapan yang paling tepat atas dalih panitia tersebut adalah...",
+        o: [
+          "Kepatuhan administrasi di atas kertas tidak membenarkan pengadaan yang mengabaikan mutu dan manfaat publik.",
+          "Setiap proses pengadaan barang dan jasa pemerintah wajib mengacu pada katalog elektronik dan ketentuan pagu anggaran yang disahkan.",
+          "Badan Pemeriksa Keuangan berwenang memeriksa bukti pertanggungjawaban belanja instansi pada setiap akhir tahun anggaran.",
+          "Rapat koordinasi di luar kantor diperbolehkan apabila telah direncanakan sejak awal dalam dokumen pelaksanaan anggaran.",
+          "Pejabat pembuat komitmen bertanggung jawab menandatangani kontrak pengadaan sesuai jadwal yang tercantum dalam rencana kerja."
+        ],
+        a: 0,
+        e: "Kunci A. Dalih panitia bertumpu pada kepatuhan formal semata ('sesuai pagu dan kuitansi resmi') sambil mengorbankan kualitas barang dan mengalihkan dana ke seremonial. Opsi A langsung mematahkan dalih itu: integritas pengadaan menuntut mutu dan manfaat nyata bagi layanan publik, bukan sekadar rapi di atas kertas. Opsi B, C, D, dan E benar secara prosedur namun tidak menjawab inti dalih panitia. Trik Cepat: Dalih 'yang penting sesuai pagu/kuitansi' -> jawab dengan integritas substansi & manfaat publik!"
+      },
+      {
+        id: "int",
+        q: "Menjelang libur panjang akhir pekan, seorang kepala subbagian meminta sopir dinas menyiapkan mobil operasional kantor untuk mengantar keluarganya berwisata ke luar kota dengan alasan bahan bakarnya ia tanggung sendiri. Kelima pernyataan berikut adalah kewajiban PNS yang benar. Kewajiban yang paling tepat diterapkan untuk menolak permintaan tersebut adalah...",
+        o: [
+          "Menyimpan rahasia jabatan sesuai ketentuan peraturan perundang-undangan yang berlaku di lingkungan instansi.",
+          "Melaporkan harta kekayaan pribadi kepada pejabat berwenang secara berkala sesuai ketentuan peraturan perundang-undangan.",
+          "Menggunakan dan memelihara barang milik negara dengan sebaik-baiknya untuk kepentingan dinas.",
+          "Menaati seluruh ketentuan jam kerja dan daftar hadir elektronik di unit kerja tempatnya ditugaskan.",
+          "Melaksanakan tugas kedinasan dengan pengabdian, kejujuran, kesadaran, serta rasa tanggung jawab tinggi."
+        ],
+        a: 2,
+        e: "Kunci C. Mobil operasional kantor adalah Barang Milik Negara (BMN) yang peruntukannya khusus menunjang tugas kedinasan, bukan wisata keluarga meskipun BBM dibayar sendiri. Di antara 5 kewajiban PNS yang semuanya benar (PP 94/2021), opsi C adalah yang paling spesifik menyasar kasus penyalahgunaan aset dinas, mengalahkan opsi E yang terlalu umum. Trik Cepat: Pakai mobil/laptop dinas untuk kepentingan pribadi = kewajiban gunakan & pelihara BMN!"
+      },
+      {
+        id: "int",
+        q: "Menjelang pemilihan kepala daerah, seorang lurah berstatus PNS diminta oleh tim sukses salah satu pasangan calon untuk mengarahkan ketua RT agar mendukung kandidat petahana demi kelancaran proyek infrastruktur kelurahan. Kelima pernyataan berikut adalah kewajiban dan aturan ASN yang benar. Ketentuan yang paling tepat diterapkan pada permintaan tersebut adalah...",
+        o: [
+          "Memberikan pelayanan administrasi kependudukan kepada seluruh warga kelurahan secara cepat dan tanpa pungutan liar.",
+          "Mengelola dan memelihara fasilitas kantor kelurahan serta arsip data warga dengan penuh kehati-hatian dan tertib.",
+          "Menyampaikan laporan realisasi pembangunan infrastruktur kelurahan secara berkala kepada camat sesuai jadwal kerja.",
+          "Menaati ketentuan pakaian dinas harian dan disiplin kehadiran apel pagi di lingkungan pemerintah daerah setempat.",
+          "Menjaga netralitas pegawai ASN dari pengaruh seluruh golongan dan partai politik dalam setiap tahapan pemilu."
+        ],
+        a: 4,
+        e: "Kunci E. Permintaan mengarahkan ketua RT untuk mendukung salah satu pasangan calon kepala daerah secara langsung bertentangan dengan asas netralitas ASN (UU No. 20 Tahun 2023 tentang ASN & PP 94/2021). Meskipun opsi A, B, C, dan D semuanya adalah aturan/kewajiban ASN yang benar, opsi E adalah aturan paling spesifik yang menjawab inti permintaan tim sukses tersebut. Trik Cepat: Diminta dukung paslon/arahkan warga saat pemilu/pilkada = kewajiban jaga netralitas ASN!"
+      },
+      {
+        id: "int",
+        q: "Seorang kepala dinas yang bertahun-tahun meraih penghargaan inovasi layanan publik terbukti memotong honor kegiatan stafnya untuk kas tidak resmi. Sebagian rekannya berpendapat bahwa pelanggaran itu sebaiknya dimaklumi karena jasa dan prestasinya bagi daerah jauh lebih besar. Kelima pernyataan berikut benar. Tanggapan yang paling tepat atas pendapat tersebut adalah...",
+        o: [
+          "Pegawai ASN yang menunjukkan prestasi kerja luar biasa berhak memperoleh tanda kehormatan serta penghargaan dari pemerintah.",
+          "Prestasi dan jasa di masa lalu tidak menghapus pertanggungjawaban atas pelanggaran integritas yang dilakukan.",
+          "Pemotongan hak keuangan pegawai di luar ketentuan resmi dapat dikategorikan sebagai bentuk penyalahgunaan wewenang jabatan.",
+          "Penilaian kinerja pegawai instansi daerah dilakukan secara periodik oleh pejabat penilai berdasarkan capaian target tahunan.",
+          "Penjatuhan hukuman disiplin berat bagi PNS ditetapkan setelah melalui pemeriksaan oleh tim pemeriksa yang dibentuk berwenang."
+        ],
+        a: 1,
+        e: "Kunci B. Pendapat rekan kepala dinas mengandung sesat pikir bahwa 'prestasi besar boleh menukar/memaklumi pelanggaran integritas'. Opsi B mematahkan langsung argumen itu: integritas menuntut konsistensi aturan tanpa pengecualian sehingga jasa di masa lalu tidak menghapus pertanggungjawaban atas pelanggaran. Opsi A, C, D, dan E memang benar secara fakta/hukum, tetapi tidak langsung membantah argumen 'dimaklumi karena berjasa'. Trik Cepat: Dalih 'sudah banyak berjasa' -> patahkan bahwa prestasi tidak menghapus pelanggaran integritas!"
+      },
+      {
+        id: "int",
+        q: "Dalam proses evaluasi penawaran tender pengadaan alat laboratorium, seorang anggota kelompok kerja pemilihan baru mengetahui bahwa salah satu direktur perusahaan peserta adalah kakak kandungnya sendiri. Sikap paling berintegritas yang harus diambil pegawai tersebut adalah...",
+        o: [
+          "Tetap ikut menilai seluruh berkas penawaran peserta secara diam-diam sambil berjanji dalam hati akan bersikap objektif tanpa memihak",
+          "Menggugurkan perusahaan kakaknya secara sepihak pada tahap awal tanpa alasan teknis agar dirinya tidak dicurigai rekan kerja lainnya",
+          "Mengonsultasikan peluang menang perusahaan kakaknya secara informal kepada ketua panitia agar tidak menimbulkan sorotan publik kelak",
+          "Mengungkapkan potensi konflik kepentingan secara tertulis sesuai prosedur dan mengajukan pengunduran diri dari tim penilai tender",
+          "Menyerahkan penilaian berkas perusahaan kakaknya kepada rekan satu tim sambil tetap ikut menentukan pemenang pada rapat akhir tender"
+        ],
+        a: 3,
+        e: "Kunci D. Standar integritas penanganan benturan kepentingan (conflict of interest) menuntut keterbukaan prosedural (disclosure) tertulis dan menarik diri dari proses pengambilan keputusan agar objektivitas tender terjaga mutlak. Opsi A dan E tetap membiarkan potensi konflik kepentingan, B melanggar prinsip keadilan objektif, dan C justru membuka ruang kolusi informal. Trik Cepat: Ada hubungan keluarga di tender/seleksi = lapor tertulis konflik kepentingan + mundur dari tim penilai!"
       }
     ];
 
