@@ -7008,3 +7008,14 @@ html[data-theme="dark"] body #lesson .lc.materi ol.skd-mc-ol > li.is-no[data-tag
 [data-theme="dark"] .skd-st-col.is-now .skd-st-bar i,html.dark .skd-st-col.is-now .skd-st-bar i{background:#3B82F6}
 [data-theme="dark"] .skd-st-col.is-now .skd-st-day,[data-theme="dark"] .skd-st-col.is-now .skd-st-val,html.dark .skd-st-col.is-now .skd-st-day,html.dark .skd-st-col.is-now .skd-st-val{color:#93C5FD}
 @media (max-width:600px){.skd-st-kpis{grid-template-columns:1fr}}
+
+/* ---- v453: Live Stats (#liveCard) melebur rapi ke dalam Hero tanpa kotak terpisah ---- */
+html body header.home .hero #liveCard.live-card{display:flex!important;flex-wrap:wrap!important;align-items:center!important;width:auto!important;margin:14px 0 0!important;padding:11px 0 0!important;gap:6px 10px!important;background:transparent!important;border:0!important;border-top:1px solid rgba(15,41,74,.09)!important;border-radius:0!important;box-shadow:none!important;font-size:12.5px!important;color:#475569!important}
+html body header.home .hero #liveCard.live-card[hidden]{display:none!important}
+html body header.home .hero #liveCard.live-card .lv-dot{width:8px!important;height:8px!important;background:#16A34A!important;box-shadow:0 0 0 3px rgba(22,163,74,.18)!important}
+html body header.home .hero #liveCard.live-card b{color:#0F172A!important;font-weight:800!important}
+html body header.home .hero #liveCard.live-card .lv-per,html body header.home .hero #liveCard.live-card .lv-acts{display:inline-flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;flex-basis:auto!important;margin-left:2px!important;padding:0!important;border:0!important}
+html body header.home .hero #liveCard.live-card .lv-chip{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:3px 9px!important;border-radius:999px!important;background:rgba(15,41,74,.055)!important;border:1px solid rgba(15,41,74,.08)!important;font-size:12px!important;font-weight:600!important}
+html[data-theme="dark"] body header.home .hero #liveCard.live-card,html.dark body header.home .hero #liveCard.live-card{background:transparent!important;border-top-color:rgba(148,163,184,.16)!important;color:#94A3B8!important}
+html[data-theme="dark"] body header.home .hero #liveCard.live-card b,html.dark body header.home .hero #liveCard.live-card b{color:#F1F5F9!important}
+html[data-theme="dark"] body header.home .hero #liveCard.live-card .lv-chip,html.dark body header.home .hero #liveCard.live-card .lv-chip{background:rgba(148,163,184,.1)!important;border-color:rgba(148,163,184,.16)!important}
