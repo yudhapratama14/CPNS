@@ -161,20 +161,20 @@
       return "Hubungan aljabar ini tidak cocok saat diuji dengan nilai hasil hitung P dan Q (yang benar: " + ans + ").";
     }
 
-    // 3. TIU Numerik (Hitung, Deret, Cerita, Tabel) — hanya untuk soal numerik murni, BUKAN tahun/pasal TWK
-    var pureNumRe = /^[\d.,+\-−×÷\/%\s()Rp]+$/;
-    var numOpt = parseFloat(opt.replace(/[^\d,\-.]/g, "").replace(/\./g, "").replace(",", "."));
-    var numAns = parseFloat(ans.replace(/[^\d,\-.]/g, "").replace(/\./g, "").replace(",", "."));
-    if (/^(hitung|deret|cerita|ctabel)$/.test(sd) || (pureNumRe.test(opt.trim()) && pureNumRe.test(ans.trim()) && !isNaN(numOpt) && !isNaN(numAns))) {
-      if (/tidak cukup/.test(tl)) return "Keliru karena informasi yang diberikan sudah menghasilkan jawaban tunggal yang pasti (" + ans + ").";
-      if (/^cukup informasi \([12]\)/i.test(opt)) return "Pernyataan tunggal ini saja masih menyisakan lebih dari satu kemungkinan nilai, sehingga belum cukup menjawab pasti (jawaban tepat: " + ans + ").";
-      if (!isNaN(numOpt) && !isNaN(numAns) && numOpt !== numAns) {
-        var diff = Math.abs(numOpt - numAns);
-        if (sd === "deret") return "Pengecoh pola deret (" + opt + ", selisih " + (numOpt > numAns ? "+" : "−") + diff + " dari suku yang benar " + ans + "), biasanya muncul jika salah membaca beda/rasio tingkat kedua.";
-        if (Math.abs(numOpt + numAns) < 0.001) return "Jebakan tanda positif/negatif: besarnya angka mirip tetapi tandanya terbalik (seharusnya " + ans + ").";
-        if (diff <= 2) return "Jebakan selisih tipis (" + opt + " vs " + ans + "), sering terjadi bila meleset ±1 langkah urutan atau lupa menambahkan suku acuan awal.";
-        return "Hasil " + opt + " meleset dari perhitungan operasi/proporsi yang tepat (" + ans + "), biasanya akibat salah urutan operasi (×/÷) atau belum menyamakan satuan.";
-      }
+    // 3. TIU Numerik (Hitung, Deret, Cerita, Tabel) — hanya untuk 1 angka tunggal murni (BUKAN 2 angka, rasio, pecahan, atau jam)
+    var singleNumRe = /^[+-]?\s*(?:Rp\s*)?\d+(?:[.,]\d+)?\s*%?$/;
+    var isSingleNum = singleNumRe.test(opt.trim()) && singleNumRe.test(ans.trim());
+    var numOpt = isSingleNum ? parseFloat(opt.replace(/[^\d,\-.]/g, "").replace(/\./g, "").replace(",", ".")) : NaN;
+    var numAns = isSingleNum ? parseFloat(ans.replace(/[^\d,\-.]/g, "").replace(/\./g, "").replace(",", ".")) : NaN;
+    if (isSingleNum && !isNaN(numOpt) && !isNaN(numAns) && numOpt !== numAns) {
+      var diff = Math.abs(numOpt - numAns);
+      if (sd === "deret") return "Tidak cocok dengan pola deret yang menghasilkan " + ans + ".";
+      if (Math.abs(numOpt + numAns) < 0.001) return "Tanda positif/negatif terbalik dari hasil seharusnya (" + ans + ").";
+      return "Hasil " + opt + " tidak sesuai dengan perhitungan yang menghasilkan " + ans + ".";
+    }
+    if (/^(hitung|deret|cerita|ctabel)$/.test(sd)) {
+      if (/tidak cukup/.test(tl)) return "Keliru karena informasi pada soal sudah cukup menghasilkan jawaban pasti (" + ans + ").";
+      if (/^cukup informasi \([12]\)/i.test(opt)) return "Satu pernyataan saja belum menghasilkan jawaban tunggal (yang tepat: " + ans + ").";
     }
 
     // 4. TIU Penalaran Induktif
@@ -293,25 +293,30 @@
         return html;
       }
 
-      // KASUS C: Belum ada blok penjelasan opsi salah yang terstruktur (termasuk seluruh Latihan Soal QZ!)
+      // KASUS C: Untuk soal TIU yang sudah punya pembahasan spesifik (x.e), JANGAN tempel kalimat generik berulang!
+      // Hanya tampilkan "Cek opsi lain" jika benar-benar ada alasan spesifik per opsi di embedded[j] (atau soal non-TIU tanpa pembahasan rinci).
+      var isTiuSub = /^(silo|induktif|analitis|hitung|deret|banding|cerita|ctabel|fig)/.test(sd);
+      var hasRealExp = stripTags(x.e || "").trim().length >= 30;
       var hasAnyWrongSection = /Kenapa (?:opsi|pilihan) lain|Pengecoh lainnya|Cek opsi lain|class="pt-s pt-w"|class="ln tk-wr"/.test(html);
       if (!hasAnyWrongSection) {
-        var addBlock = '<div class="pt-w-auto" style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(16,44,82,.16)">' +
-          '<div class="ln"><b>Cek opsi lain:</b></div>' +
-          x.o.map(function (o, j) {
-            if (j === x.a) return "";
-            var rsn = embedded[j] || diagnoseWrongOption(x, j, sd);
-            var lbl = /<svg/i.test(String(o || "")) ? ("Gambar " + L[j]) : escHtml(stripTags(o));
-            return '<div class="ln"><b>' + L[j] + '.</b> <span class="x">' + lbl + '</span>' +
-              (pick === j ? ' <span class="nt rd">pilihan lu</span>' : '') +
-              '</div><div class="ln" style="font-size:.9em;opacity:.9;margin-bottom:4px">↳ ' + escHtml(rsn) + '</div>';
-          }).join("") +
-          '</div>';
-        var lastClose = html.lastIndexOf("</div>");
-        if (lastClose > 0) {
-          html = html.slice(0, lastClose) + addBlock + html.slice(lastClose);
-        } else {
-          html += addBlock;
+        var rowsHtml = x.o.map(function (o, j) {
+          if (j === x.a) return "";
+          var rsn = embedded[j] || ((isTiuSub && hasRealExp) ? "" : diagnoseWrongOption(x, j, sd));
+          if (!rsn) return "";
+          var lbl = /<svg/i.test(String(o || "")) ? ("Gambar " + L[j]) : escHtml(stripTags(o));
+          return '<div class="ln"><b>' + L[j] + '.</b> <span class="x">' + lbl + '</span>' +
+            (pick === j ? ' <span class="nt rd">pilihan lu</span>' : '') +
+            '</div><div class="ln" style="font-size:.9em;opacity:.9;margin-bottom:4px">↳ ' + escHtml(rsn) + '</div>';
+        }).join("");
+        if (rowsHtml) {
+          var addBlock = '<div class="pt-w-auto" style="margin-top:10px;padding-top:8px;border-top:1px dashed rgba(16,44,82,.16)">' +
+            '<div class="ln"><b>Cek opsi lain:</b></div>' + rowsHtml + '</div>';
+          var lastClose = html.lastIndexOf("</div>");
+          if (lastClose > 0) {
+            html = html.slice(0, lastClose) + addBlock + html.slice(lastClose);
+          } else {
+            html += addBlock;
+          }
         }
       }
       return html;
