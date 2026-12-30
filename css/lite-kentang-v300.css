@@ -7019,3 +7019,38 @@ html body header.home .hero #liveCard.live-card .lv-chip{display:inline-flex!imp
 html[data-theme="dark"] body header.home .hero #liveCard.live-card,html.dark body header.home .hero #liveCard.live-card{background:transparent!important;border-top-color:rgba(148,163,184,.16)!important;color:#94A3B8!important}
 html[data-theme="dark"] body header.home .hero #liveCard.live-card b,html.dark body header.home .hero #liveCard.live-card b{color:#F1F5F9!important}
 html[data-theme="dark"] body header.home .hero #liveCard.live-card .lv-chip,html.dark body header.home .hero #liveCard.live-card .lv-chip{background:rgba(148,163,184,.1)!important;border-color:rgba(148,163,184,.16)!important}
+
+/* ---- v454: To-Do List Belajar Harian di Progres Saya ---- */
+.skd-td-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.skd-td-hd h3{margin:0}
+.skd-td-sub{display:block;font-size:12px;color:#64748B;margin-top:2px}
+.skd-td-pill{padding:4px 10px;border-radius:999px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;font-size:12px;font-weight:700;white-space:nowrap}
+.skd-td-pill.is-all{background:#DCFCE7;border-color:#86EFAC;color:#166534}
+.skd-td-trk{height:6px;border-radius:999px;background:#E2E8F0;overflow:hidden;margin-bottom:12px}
+.skd-td-trk i{display:block;height:100%;background:#0F294A;border-radius:999px;transition:width .2s ease}
+.skd-td-form{display:flex;gap:8px;margin-bottom:12px}
+.skd-td-form input{flex:1 1 auto;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:13.5px}
+.skd-td-form input:focus{outline:none;border-color:#2563EB}
+.skd-td-add{flex:0 0 auto;padding:9px 14px;border-radius:10px;border:0;background:#0F294A;color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer}
+.skd-td-add:hover{background:#1E3A5F}
+.skd-td-list{display:grid;gap:7px}
+.skd-td-row{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:11px;border:1px solid #E2E8F0;background:#F8FAFC}
+.skd-td-row.is-done{background:#F0FDF4;border-color:#BBF7D0}
+.skd-td-row.is-done .skd-td-lbl span{text-decoration:line-through;color:#64748B}
+.skd-td-lbl{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px;line-height:1.45;color:#1E293B}
+.skd-td-chk{width:17px;height:17px;accent-color:#16A34A;flex:0 0 auto;cursor:pointer}
+.skd-td-del{flex:0 0 26px;width:26px;height:26px;border-radius:7px;border:0;background:transparent;color:#94A3B8;font-size:18px;line-height:1;cursor:pointer}
+.skd-td-del:hover{background:#FEE2E2;color:#DC2626}
+.skd-td-empty{padding:12px;text-align:center;font-size:13px;color:#64748B}
+.skd-td-ft{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.skd-td-sm{padding:5px 10px;border-radius:8px;border:1px solid #CBD5E1;background:#FFFFFF;color:#334155;font-size:12px;font-weight:600;cursor:pointer}
+[data-theme="dark"] .skd-td-trk,html.dark .skd-td-trk{background:#1E293B}
+[data-theme="dark"] .skd-td-trk i,html.dark .skd-td-trk i{background:#3B82F6}
+[data-theme="dark"] .skd-td-pill,html.dark .skd-td-pill{background:rgba(37,99,235,.2);border-color:rgba(96,165,250,.35);color:#93C5FD}
+[data-theme="dark"] .skd-td-pill.is-all,html.dark .skd-td-pill.is-all{background:rgba(22,163,74,.2);border-color:rgba(74,222,128,.35);color:#86EFAC}
+[data-theme="dark"] .skd-td-form input,html.dark .skd-td-form input{background:#0F172A;border-color:#334155;color:#F8FAFC}
+[data-theme="dark"] .skd-td-add,html.dark .skd-td-add{background:#2563EB}
+[data-theme="dark"] .skd-td-row,html.dark .skd-td-row{background:#0F172A;border-color:#1E293B}
+[data-theme="dark"] .skd-td-row.is-done,html.dark .skd-td-row.is-done{background:rgba(22,163,74,.12);border-color:rgba(74,222,128,.3)}
+[data-theme="dark"] .skd-td-lbl,html.dark .skd-td-lbl{color:#E2E8F0}
+[data-theme="dark"] .skd-td-sm,html.dark .skd-td-sm{background:#1E293B;border-color:#334155;color:#CBD5E1}

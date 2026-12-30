@@ -188,6 +188,71 @@
         ],
         a: 0,
         e: "Kunci A. Bentuk baku menurut KBBI adalah analisis (bukan analisa), risiko (bukan resiko), apotek (bukan apotik), kuitansi (bukan kwitansi), dan sekadar (bukan sekedar)."
+      },
+      {
+        id: "uud",
+        q: "Dalam hal Presiden dan Wakil Presiden mangkat, berhenti, atau tidak dapat melakukan kewajibannya secara bersamaan, siapa yang melaksanakan tugas kepresidenan hingga MPR memilih Presiden dan Wakil Presiden baru paling lambat 30 hari?",
+        o: [
+          "Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan secara bersama-sama",
+          "Ketua MPR bersama Ketua DPR dan Ketua Mahkamah Agung secara bergantian",
+          "Panglima TNI bersama Kapolri hingga pemilihan umum presiden dipercepat selesai",
+          "Menteri Sekretaris Negara atas persetujuan Dewan Perwakilan Rakyat",
+          "Ketua Mahkamah Konstitusi dibantu seluruh pimpinan komisi DPR RI"
+        ],
+        a: 0,
+        e: "Kunci A. Sesuai Pasal 8 ayat (3) UUD NRI 1945, pelaksana tugas kepresidenan secara bersama-sama adalah Menteri Luar Negeri, Menteri Dalam Negeri, dan Menteri Pertahanan, dan selambat-lambatnya 30 hari MPR menyelenggarakan sidang memilih Presiden dan Wakil Presiden baru."
+      },
+      {
+        id: "int",
+        q: "Seorang bendahara dinas menggunakan sementara sisa dana kas kegiatan sebesar Rp5 juta untuk biaya berobat keluarganya, lalu mengembalikannya utuh dua hari kemudian sebelum pemeriksaan BPK dimulai. Menurut Pasal 4 UU Tipikor, pengembalian uang tersebut...",
+        o: [
+          "Tidak menghapuskan dipidananya pelaku atas tindak pidana korupsi yang telah terjadi",
+          "Otomatis menggugurkan seluruh sanksi pidana maupun disiplin kepegawaiannya",
+          "Dianggap sah secara administratif selama ada surat izin lisan dari rekan kerja",
+          "Hanya dikenai teguran tertulis ringan karena tidak menimbulkan kerugian akhir",
+          "Membuat perkara cukup diselesaikan secara kekeluargaan di tingkat internal unit"
+        ],
+        a: 0,
+        e: "Kunci A. Pasal 4 UU 31/1999 (UU Tipikor) menegaskan bahwa pengembalian kerugian keuangan negara tidak menghapuskan dipidananya pelaku tindak pidana korupsi; pengembalian hanya menjadi salah satu faktor yang meringankan dalam putusan hakim."
+      },
+      {
+        id: "bti",
+        q: "Dua warga di lingkungan perumahan berbeda keyakinan. Saat salah satu warga merayakan hari besar keagamaannya, tetangganya membantu mengatur parkir tamu di depan gang tanpa mengikuti ritual ibadahnya. Sikap tersebut paling tepat mencerminkan...",
+        o: [
+          "Toleransi aktif yang menghargai perbedaan tanpa mencampuradukkan ajaran",
+          "Sinkretisme yang menggabungkan seluruh tata cara ibadah menjadi satu bentuk",
+          "Asimilasi paksa yang menghilangkan identitas budaya kelompok minoritas",
+          "Eksklusivisme sosial yang membatasi interaksi hanya pada kelompok seagama",
+          "Etnosentrisme yang menilai tradisi kelompok sendiri paling unggul"
+        ],
+        a: 0,
+        e: "Kunci A. Toleransi dalam Bhinneka Tunggal Ika berarti saling menghormati dan membantu dalam kehidupan sosial bermasyarakat tanpa mencampuradukkan keyakinan atau ritual ibadah masing-masing."
+      },
+      {
+        id: "nas",
+        q: "Di tengah maraknya produk impor berharga murah, seorang ASN rutin menggunakan produk UMKM lokal saat dinas dan ikut mempromosikan kualitas kerajinan daerahnya di kanal resmi instansi tanpa merendahkan negara lain. Tindakan ini wujud...",
+        o: [
+          "Nasionalisme ekonomi yang terbuka dan mendukung kemandirian bangsa",
+          "Chauvinisme ekonomi yang menolak seluruh bentuk kerja sama internasional",
+          "Primordialisme sempit yang hanya membela warga satu suku kelahirannya",
+          "Pelanggaran netralitas ASN karena mempromosikan kegiatan usaha warga",
+          "Proteksionisme ilegal yang melanggar aturan perdagangan bebas dunia"
+        ],
+        a: 0,
+        e: "Kunci A. Mencintai dan menggerakkan ekonomi produk dalam negeri tanpa merendahkan bangsa lain merupakan wujud nyata nasionalisme Pancasila di bidang ekonomi."
+      },
+      {
+        id: "pancasila",
+        q: "Ketika terjadi perbedaan pendapat tajam dalam rapat penentuan program prioritas desa, ketua rapat memberi kesempatan bicara yang setara kepada seluruh perwakilan warga hingga tercapai mufakat. Setelah disepakati, semua pihak melaksanakannya bersama. Hal ini mengamalkan...",
+        o: [
+          "Sila ke-4 Pancasila tentang musyawarah mufakat dan melaksanakan keputusan bersama",
+          "Sila ke-1 Pancasila tentang kebebasan menjalankan ibadah sesuai keyakinan",
+          "Sila ke-2 Pancasila tentang kewajiban menjalin kerja sama luar negeri",
+          "Sila ke-3 Pancasila tentang penggunaan simbol dan lambang negara resmi",
+          "Sila ke-5 Pancasila tentang larangan memiliki harta kekayaan pribadi"
+        ],
+        a: 0,
+        e: "Kunci A. Mengutamakan musyawarah untuk mufakat, menghargai suara setiap peserta secara setara, dan menerima serta melaksanakan hasil keputusan bersama dengan iktikad baik adalah inti Sila ke-4."
       }
     ];
 
@@ -318,6 +383,53 @@
         ],
         a: 0,
         e: "Langkah 1: Misalkan harga awal = 100. Langkah 2: Naik 20% -> 120. Diskon 20% dari 120 = 24 -> harga akhir = 120 - 24 = 96. Langkah 3: Dari 100 menjadi 96 berarti turun 4% (rumus cepat: naik x% lalu turun x% selalu turun (x^2/100)% = 400/100 = 4%). Kunci A."
+      },
+      {
+        id: "hitung",
+        q: "Nilai dari 33,33% x 240 + 16,67% x 180 - 25% x 120 adalah...",
+        o: ["70", "75", "80", "85", "90"],
+        a: 2,
+        e: "Langkah 1: Ubah ke pecahan istimewa -> 33,33% = 1/3, 16,67% = 1/6, 25% = 1/4. Langkah 2: Hitung -> (1/3)x240 = 80; (1/6)x180 = 30; (1/4)x120 = 30. Langkah 3: 80 + 30 - 30 = 80. Kunci C."
+      },
+      {
+        id: "deret",
+        q: "Tentukan angka berikutnya pada deret: 3, 5, 9, 17, 33, 65, ...",
+        o: ["97", "113", "129", "131", "135"],
+        a: 2,
+        e: "Langkah 1: Cek selisih antar suku -> +2, +4, +8, +16, +32 (selalu dikali 2). Langkah 2: Selisih berikutnya adalah 32 x 2 = +64. Langkah 3: 65 + 64 = 129 (atau pola 2n - 1 -> 2(65) - 1 = 129). Kunci C."
+      },
+      {
+        id: "silo",
+        q: "Semua peserta yang lulus SKD wajib mengikuti tes SKB. Sebagian peserta yang hadir di aula hari ini tidak wajib mengikuti tes SKB. Kesimpulan yang PASTI benar adalah...",
+        o: [
+          "Sebagian peserta yang hadir di aula hari ini tidak lulus SKD",
+          "Semua peserta yang hadir di aula hari ini tidak lulus SKD",
+          "Sebagian peserta yang lulus SKD tidak hadir di aula hari ini",
+          "Tidak ada peserta di aula hari ini yang lulus SKD",
+          "Semua peserta yang tidak lulus SKD hadir di aula hari ini"
+        ],
+        a: 0,
+        e: "Langkah 1: Premis 1: Lulus SKD -> Wajib SKB. Kontraposisinya: Tidak Wajib SKB -> Tidak Lulus SKD. Langkah 2: Premis 2: Sebagian peserta di aula adalah Tidak Wajib SKB. Langkah 3: Gabungkan -> Sebagian peserta yang hadir di aula hari ini tidak lulus SKD. Kunci A."
+      },
+      {
+        id: "banding",
+        q: "Sebuah mobil melaju dari kota A ke kota B sejauh 180 km dalam 3 jam. Jika P adalah kecepatan mobil dalam km/jam dan Q adalah jarak yang ditempuh motor berkecepatan 45 km/jam selama 1 jam 20 menit (dalam km), maka hubungan P dan Q adalah...",
+        o: [
+          "P = Q",
+          "P > Q",
+          "P < Q",
+          "P = 2Q",
+          "Hubungan P dan Q tidak dapat ditentukan"
+        ],
+        a: 0,
+        e: "Langkah 1: Hitung P = 180 / 3 = 60 km/jam. Langkah 2: Ubah 1 jam 20 menit = 1 + 1/3 = 4/3 jam, maka Q = 45 x (4/3) = 60 km. Langkah 3: Nilai P = 60 dan Q = 60, sehingga P = Q. Kunci A."
+      },
+      {
+        id: "cerita",
+        q: "Rata-rata nilai 4 peserta tryout adalah 380. Setelah nilai peserta ke-5 digabungkan, rata-ratanya naik menjadi 392. Berapakah nilai peserta ke-5 tersebut?",
+        o: ["420", "430", "440", "448", "452"],
+        a: 2,
+        e: "Langkah 1: Jumlah nilai 4 orang = 4 x 380 = 1.520. Langkah 2: Jumlah nilai 5 orang = 5 x 392 = 1.960. Langkah 3: Nilai peserta ke-5 = 1.960 - 1.520 = 440 (cara cepat: 392 + 4 x 12 = 440). Kunci C."
       }
     ];
 
@@ -503,6 +615,76 @@
         a: 0,
         s: [5, 4, 3, 2, 1],
         e: "Skor 5 (A): Aktif menjaga komitmen ideologi Pancasila & NKRI dengan cara dialogis, edukatif, dan terukur melalui jalur pembinaan resmi jika berlanjut. Skor 4 (B): Tegas namun berisiko memicu konflik terbuka tanpa pembinaan."
+      },
+      {
+        id: "pel",
+        q: "Anda bertugas di loket informasi rumah sakit daerah. Seorang keluarga pasien datang dengan panik karena bingung alur rujukan BPJS, sementara di belakangnya ada beberapa warga lain yang juga menunggu dilayani. Langkah terbaik Anda adalah...",
+        o: [
+          "Menenangkannya dengan empati, memberi penjelasan alur yang singkat-jelas, dan tetap menjaga antrean berjalan tertib",
+          "Memintanya membaca papan alur rujukan di dinding dulu agar antrean di belakangnya tidak menunggu lama",
+          "Mengarahkannya langsung ke bagian pendaftaran lain agar bisa ditangani petugas yang sedang tidak sibuk",
+          "Memintanya menunggu di kursi sampai seluruh antrean di loket informasi selesai baru dibantu rinci",
+          "Memberikan nomor telepon call center pusat agar ia bisa menanyakan prosedur BPJS dari rumah"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Cepat menenangkan emosi warga yang panik, memberi informasi jelas-ringkas yang langsung bisa diikuti, sekaligus tetap adil menjaga kelancaran antrean di belakangnya."
+      },
+      {
+        id: "jej",
+        q: "Dalam proyek pelayanan terpadu bersama dua instansi lain, terjadi salah paham pembagian tugas sehingga satu tahapan penting belum dikerjakan siapa pun. Sikap paling tepat Anda adalah...",
+        o: [
+          "Mengajak perwakilan kedua instansi berkoordinasi cepat untuk membagi ulang tahapan itu secara jelas dan tertulis",
+          "Mengerjakan sendiri seluruh tahapan yang tertinggal tanpa memberi tahu instansi lain agar tidak memicu konflik",
+          "Mengirim laporan ke atasan bahwa kedua instansi mitra lalai menjalankan kesepakatan awal rapat",
+          "Menunggu instansi lain menyadari kekurangannya agar pembagian tanggung jawab tetap sesuai rencana semula",
+          "Menunda peluncuran proyek hingga instansi mitra mengajukan usulan pembagian tugas baru secara resmi"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Proaktif memfasilitasi koordinasi lintas instansi tanpa saling menyalahkan, memperjelas pembagian tugas tertulis agar masalah tidak terulang dan proyek tetap jalan."
+      },
+      {
+        id: "sos",
+        q: "Pada acara syukuran kantor, panitia menyediakan menu makanan yang ternyata sebagian tidak dapat dikonsumsi rekan kerja dengan pantangan agama/alergi tertentu. Sebagai anggota panitia, tindakan terbaik Anda adalah...",
+        o: [
+          "Segera meminta maaf, mencarikan menu alternatif yang aman dan halal bagi mereka, lalu mencatatnya sebagai standar acara berikutnya",
+          "Mempersilakan mereka memilih lauk lain yang tersedia di meja prasmanan sambil menjelaskan keterbatasan panitia",
+          "Mengusulkan agar pada acara tahun depan peserta membawa makanan masing-masing dari rumah",
+          "Menyerahkan penanganan keluhan tersebut sepenuhnya kepada ketua panitia karena bukan bagian seksi Anda",
+          "Membiarkannya karena sebagian besar pegawai lain sudah merasa puas dengan hidangan yang disajikan"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Inklusif, responsif terhadap kebutuhan beragam rekan kerja, memberi solusi nyata saat itu juga, dan memperbaiki standar panitia ke depan."
+      },
+      {
+        id: "tik",
+        q: "Anda menerima pesan di aplikasi chat dari nomor tak dikenal yang mengaku pejabat pusat, memakai foto profil pimpinan, dan meminta Anda segera mengirim file rekap data pegawai hari ini juga. Tindakan paling tepat adalah...",
+        o: [
+          "Memverifikasi langsung lewat saluran resmi instansi/atasan dan tidak mengirim data apa pun sebelum terkonfirmasi sah",
+          "Menanyakan surat tugas resmi melalui chat tersebut terlebih dahulu baru mengirimkan sebagian data umum",
+          "Mengirimkan data pegawai yang tidak memuat nomor induk kependudukan agar terlihat tetap responsif",
+          "Langsung memblokir nomor tersebut tanpa memberi tahu atasan maupun rekan kerja lain di kantor",
+          "Meneruskan permintaan tersebut ke grup pegawai agar ada rekan lain yang membantu mengirimkannya"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Cerdas literasi digital dan keamanan data (anti social engineering/impersonation): verifikasi out-of-band lewat jalur resmi sebelum berbagi data internal."
+      },
+      {
+        id: "prof",
+        q: "Anda ditugaskan menyusun analisis kebijakan baru yang bidangnya belum pernah Anda tangani sebelumnya dengan tenggat satu minggu. Sikap paling profesional Anda adalah...",
+        o: [
+          "Mempelajari regulasi terkait, berdiskusi dengan rekan berpengalaman, dan menyusun jadwal kerja terukur agar selesai tepat waktu",
+          "Mengerjakan sesuai pengetahuan yang Anda miliki sekarang saja karena waktunya dinilai terlalu singkat",
+          "Meminta atasan memindahkan tugas tersebut kepada pegawai lain yang sudah berpengalaman di bidang itu",
+          "Menyalin kerangka laporan dari instansi lain lalu mengganti nama daerahnya agar cepat selesai",
+          "Menunggu arahan teknis langkah demi langkah dari atasan sebelum mulai menyusun draf awal"
+        ],
+        a: 0,
+        s: [5, 4, 3, 2, 1],
+        e: "Skor 5 (A): Kompeten, adaptif belajar cepat dari regulasi dan kolaborasi, serta disiplin mengelola waktu untuk menuntaskan tugas baru secara berkualitas."
       }
     ];
 

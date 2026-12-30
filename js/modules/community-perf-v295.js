@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v453 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v454 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,7 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v452 (Terbaru):</b> Fitur baru <b>Screen Time Baca Materi</b> (durasi baca hari ini, per-bab, tombol Jeda/Lanjut, &amp; grafik 7 hari di Progres Saya) + optimasi performa runtime (hilangkan observer berat di body &amp; content-visibility scroll).</li>' +
+            '<li><b>v454 (Terbaru):</b> Fitur baru <b>To-Do List Belajar Harian</b> di Progres Saya (checklist harian otomatis reset + tambah target custom) &amp; total <b>55 soal HOTS 2026 baru</b> (TWK, TIU, TKP) yang otomatis masuk ke Drilling Harian, Latihan Bab, &amp; Tryout CAT.</li>' +
             '<li><b>v418-v434:</b> Upgrade <b>Audio Ringkasan 7 menit</b> di seluruh bab TWK &amp; TKP, fitur <b>Soal Tersimpan (Bookmark)</b>, bank <b>Kecukupan Data &amp; Silogisme HOTS 2026</b>, Checklist Kesiapan 25 Bab, dan dukungan Offline PWA.</li>' +
             '<li><b>v347-v417:</b> 8 kartu Drilling Harian &amp; per-subtes (TWK, TIU, TKP, Figural Matriks 2026), pencarian cepat sidebar, ukuran teks A-/A+, tombol Ulangi yang Salah Saja, dan Stability Engine ringan untuk HP kentang.</li>' +
             '<li><b>v333-v346:</b> Upgrade Progres Saya (Bandingkan 2 Tryout, Rencana Belajar, FAQ lengkap) dan kotak Traktir Kopi + tier The Leader Rp50.000+.</li>' +
