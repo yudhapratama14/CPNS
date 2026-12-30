@@ -157,98 +157,98 @@
     }, 500);
   }
 
-  /* ---- Musik Fokus: Warm Rhodes Electric Piano Arpeggio + Hujan Lembut (0 KB Web Audio API) ---- */
-  var bgmCtx = null, bgmOn = false, bgmTmr = 0, bgmStep = 0, rainSrc = null, rainGain = null;
-  /* Progresi Lo-Fi Jazz adem: Fmaj9 -> Em7 -> Dm9 -> Cmaj9 (oktaf hangat) */
-  var BGM_CHORDS = [
-    [174.61, 220.00, 261.63, 329.63, 392.00],
-    [164.81, 196.00, 246.94, 293.66, 392.00],
-    [146.83, 174.61, 220.00, 261.63, 329.63],
-    [130.81, 196.00, 246.94, 293.66, 329.63]
+  /* ---- Musik Fokus: Upbeat Study Groove 110 BPM (Anti-Ngantuk, 0 KB Web Audio API) ---- */
+  var bgmCtx = null, bgmOn = false, bgmTmr = 0, bgmBar = 0, noiseBuf = null;
+  var BGM_BPM = 110;
+  var BGM_STEP = 60 / BGM_BPM / 4; // 16th note (~0.136s)
+  /* Progresi cerah & bikin melek: Cmaj7 -> G6 -> Am7 -> Fmaj7 */
+  var BGM_BARS = [
+    { bass: 130.81, chord: [261.63, 329.63, 392.00, 493.88], mel: [523.25, 0, 659.25, 0, 587.33, 0, 523.25, 392.00, 440.00, 0, 523.25, 0, 659.25, 0, 587.33, 0] },
+    { bass: 98.00,  chord: [246.94, 293.66, 392.00, 440.00], mel: [587.33, 0, 783.99, 0, 659.25, 0, 587.33, 493.88, 523.25, 0, 587.33, 0, 659.25, 0, 587.33, 0] },
+    { bass: 110.00, chord: [220.00, 261.63, 329.63, 392.00], mel: [659.25, 0, 587.33, 0, 523.25, 0, 440.00, 523.25, 587.33, 0, 659.25, 0, 783.99, 0, 659.25, 0] },
+    { bass: 87.31,  chord: [220.00, 261.63, 329.63, 349.23], mel: [523.25, 0, 440.00, 0, 523.25, 0, 659.25, 587.33, 523.25, 0, 440.00, 0, 392.00, 0, 440.00, 0] }
   ];
-  function startRain() {
-    if (!bgmCtx || rainSrc) return;
-    try {
-      var sr = bgmCtx.sampleRate, len = sr * 3;
-      var buf = bgmCtx.createBuffer(1, len, sr);
-      var out = buf.getChannelData(0);
-      var b0 = 0, b1 = 0, b2 = 0;
-      for (var i = 0; i < len; i++) {
-        var w = Math.random() * 2 - 1;
-        b0 = 0.997 * b0 + w * 0.029;
-        b1 = 0.985 * b1 + w * 0.032;
-        b2 = 0.950 * b2 + w * 0.048;
-        out[i] = (b0 + b1 + b2 + w * 0.015) * 0.55;
-      }
-      var src = bgmCtx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-      var lp = bgmCtx.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.value = 720;
-      var g = bgmCtx.createGain();
-      g.gain.setValueAtTime(0.0001, bgmCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.032, bgmCtx.currentTime + 1.4);
-      src.connect(lp);
-      lp.connect(g);
-      g.connect(bgmCtx.destination);
-      src.start();
-      rainSrc = src;
-      rainGain = g;
-    } catch (e) {}
+  function getNoiseBuf() {
+    if (noiseBuf || !bgmCtx) return noiseBuf;
+    var sr = bgmCtx.sampleRate, len = Math.floor(sr * 0.25);
+    var buf = bgmCtx.createBuffer(1, len, sr);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    noiseBuf = buf;
+    return noiseBuf;
   }
-  function stopRain() {
-    try {
-      if (rainGain && bgmCtx) {
-        rainGain.gain.exponentialRampToValueAtTime(0.0001, bgmCtx.currentTime + 0.3);
-      }
-      var s = rainSrc;
-      rainSrc = null;
-      rainGain = null;
-      if (s) setTimeout(function () { try { s.stop(); } catch (_) {} }, 350);
-    } catch (e) {}
+  function hitKick(t) {
+    var o = bgmCtx.createOscillator(), g = bgmCtx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(145, t);
+    o.frequency.exponentialRampToValueAtTime(46, t + 0.09);
+    g.gain.setValueAtTime(0.11, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    o.connect(g); g.connect(bgmCtx.destination);
+    o.start(t); o.stop(t + 0.15);
   }
-  function playRhodesNote(freq, startAt, dur, vol) {
-    try {
-      var o1 = bgmCtx.createOscillator();
-      var o2 = bgmCtx.createOscillator();
-      var g = bgmCtx.createGain();
-      var lp = bgmCtx.createBiquadFilter();
-      o1.type = "sine";
-      o2.type = "sine";
-      o1.frequency.setValueAtTime(freq, startAt);
-      o2.frequency.setValueAtTime(freq * 2, startAt);
-      var g2 = bgmCtx.createGain();
-      g2.gain.setValueAtTime(0.12, startAt);
-      lp.type = "lowpass";
-      lp.frequency.setValueAtTime(1100, startAt);
-      lp.frequency.exponentialRampToValueAtTime(420, startAt + dur);
-      g.gain.setValueAtTime(0.0001, startAt);
-      g.gain.linearRampToValueAtTime(vol, startAt + 0.06);
-      g.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
-      o1.connect(lp);
-      o2.connect(g2);
-      g2.connect(lp);
-      lp.connect(g);
-      g.connect(bgmCtx.destination);
-      o1.start(startAt);
-      o2.start(startAt);
-      o1.stop(startAt + dur + 0.05);
-      o2.stop(startAt + dur + 0.05);
-    } catch (e) {}
+  function hitSnare(t) {
+    var nb = getNoiseBuf(); if (!nb) return;
+    var src = bgmCtx.createBufferSource(); src.buffer = nb;
+    var bp = bgmCtx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 1.2;
+    var g = bgmCtx.createGain();
+    g.gain.setValueAtTime(0.036, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+    src.connect(bp); bp.connect(g); g.connect(bgmCtx.destination);
+    src.start(t); src.stop(t + 0.09);
   }
-  function playBgmChord() {
+  function hitHat(t, accent) {
+    var nb = getNoiseBuf(); if (!nb) return;
+    var src = bgmCtx.createBufferSource(); src.buffer = nb;
+    var hp = bgmCtx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 7500;
+    var g = bgmCtx.createGain();
+    g.gain.setValueAtTime(accent ? 0.022 : 0.011, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.038);
+    src.connect(hp); hp.connect(g); g.connect(bgmCtx.destination);
+    src.start(t); src.stop(t + 0.042);
+  }
+  function playPluck(freq, t, dur, vol, type) {
+    var o = bgmCtx.createOscillator(), g = bgmCtx.createGain(), lp = bgmCtx.createBiquadFilter();
+    o.type = type || "triangle";
+    o.frequency.setValueAtTime(freq, t);
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(2600, t);
+    lp.frequency.exponentialRampToValueAtTime(680, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(bgmCtx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  function scheduleBgmBar() {
     if (!bgmOn || !bgmCtx || document.hidden) return;
     try {
-      var now = bgmCtx.currentTime + 0.05;
-      var notes = BGM_CHORDS[bgmStep % BGM_CHORDS.length];
-      bgmStep++;
-      notes.forEach(function (freq, idx) {
-        playRhodesNote(freq, now + idx * 0.16, 3.8, idx === 0 ? 0.042 : 0.026);
-      });
-      /* Sentuhan melodi atas lembut di ketukan ke-3 */
-      var topNote = notes[notes.length - 1] * (bgmStep % 2 === 0 ? 1.5 : 1.0);
-      playRhodesNote(topNote, now + 2.1, 2.2, 0.018);
+      var bar = BGM_BARS[bgmBar % BGM_BARS.length];
+      bgmBar++;
+      var t0 = bgmCtx.currentTime + 0.04;
+      for (var s = 0; s < 16; s++) {
+        var t = t0 + s * BGM_STEP;
+        /* Kick bouncy: ketukan 1, 2.5, 3, 4.5 */
+        if (s === 0 || s === 6 || s === 8 || s === 14) hitKick(t);
+        /* Snare/rimshot crisp: ketukan 2 & 4 */
+        if (s === 4 || s === 12) hitSnare(t);
+        /* Hi-hat 8th-note groove */
+        if (s % 2 === 0) hitHat(t, s % 4 === 2);
+        /* Bassline bouncy */
+        if (s === 0 || s === 6 || s === 8 || s === 11 || s === 14) {
+          playPluck(bar.bass * (s === 11 ? 1.5 : 1), t, 0.24, 0.068, "triangle");
+        }
+        /* Chord stab ringan di awal bar & off-beat */
+        if (s === 0 || s === 6 || s === 10) {
+          for (var c = 0; c < bar.chord.length; c++) {
+            playPluck(bar.chord[c], t + c * 0.012, 0.36, 0.015, "sine");
+          }
+        }
+        /* Melodi pluck cerah anti-ngantuk */
+        if (bar.mel[s]) {
+          playPluck(bar.mel[s], t, 0.26, 0.026, "triangle");
+        }
+      }
     } catch (e) {}
   }
   function setBgm(on) {
@@ -259,11 +259,8 @@
       if (!AC) { bgmOn = false; return false; }
       if (!bgmCtx) bgmCtx = new AC();
       if (bgmCtx.state === "suspended") bgmCtx.resume().catch(function () {});
-      startRain();
-      playBgmChord();
-      bgmTmr = setInterval(playBgmChord, 4200);
-    } else {
-      stopRain();
+      scheduleBgmBar();
+      bgmTmr = setInterval(scheduleBgmBar, Math.round(BGM_STEP * 16 * 1000));
     }
     var btn = document.getElementById("skdBgmBtn");
     if (btn) {
@@ -277,13 +274,9 @@
   window.__skdToggleBgm = function () {
     var st = setBgm(!bgmOn);
     if (typeof window.__skdToast === "function") {
-      window.__skdToast(st ? "Musik fokus Hujan & Piano dinyalakan (jeda otomatis saat audio materi diputar)" : "Musik fokus dimatikan", 2600);
+      window.__skdToast(st ? "Musik fokus Upbeat Groove (110 BPM) dinyalakan! Anti-ngantuk" : "Musik fokus dimatikan", 2600);
     }
   };
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden && bgmOn) stopRain();
-    else if (!document.hidden && bgmOn) startRain();
-  });
   document.addEventListener("play", function (ev) {
     if (bgmOn && ev.target && ev.target.tagName === "AUDIO") setBgm(false);
   }, true);
@@ -297,7 +290,7 @@
     btn.id = "skdBgmBtn";
     btn.className = bgmOn ? "is-on" : "";
     btn.setAttribute("aria-pressed", bgmOn ? "true" : "false");
-    btn.setAttribute("title", "Musik Fokus (Hujan Lembut & Piano)");
+    btn.setAttribute("title", "Musik Fokus Upbeat (110 BPM Anti-Ngantuk)");
     btn.innerHTML =
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>' +
       "<span>" + (bgmOn ? "Musik ON" : "Musik") + "</span>";
