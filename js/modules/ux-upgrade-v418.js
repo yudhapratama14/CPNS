@@ -68,10 +68,14 @@
         setTimeout(function () {
           var sb = document.querySelector('#lesson .sbx-b[data-sb="' + item.id + '"]');
           if (sb) sb.click();
-          window.scrollTo({ top: 0, behavior: "auto" });
+          var mn = document.getElementById("main");
+          if (mn) mn.scrollTop = 0;
+          window.scrollTo(0, 0);
         }, 140);
       } else {
-        window.scrollTo({ top: 0, behavior: "auto" });
+        var mn2 = document.getElementById("main");
+        if (mn2) mn2.scrollTop = 0;
+        window.scrollTo(0, 0);
       }
     }, 60);
   }

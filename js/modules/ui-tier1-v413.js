@@ -134,13 +134,28 @@
     return (window.__les && window.__les.id) ? String(window.__les.id) : "";
   }
 
+  function scrollTopAll() {
+    var go = function () {
+      try {
+        var mn = document.getElementById("main");
+        if (mn) mn.scrollTop = 0;
+        window.scrollTo(0, 0);
+        if (document.documentElement) document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+      } catch (e) {}
+    };
+    go();
+    requestAnimationFrame(go);
+    setTimeout(go, 80);
+  }
+
   function openBabTarget(item) {
     if (!item) return;
     // If target is a TIU sub-bab inside current parent, click its sub-button directly
     var subBtn = document.querySelector('#lesson .sbx-b[data-sb="' + item.id + '"]');
     if (subBtn) {
       subBtn.click();
-      window.scrollTo({ top: 0, behavior: "auto" });
+      scrollTopAll();
       return;
     }
     var targetId = item.parent || item.id;
@@ -154,10 +169,10 @@
       setTimeout(function () {
         var sb = document.querySelector('#lesson .sbx-b[data-sb="' + item.id + '"]');
         if (sb) sb.click();
-        window.scrollTo({ top: 0, behavior: "auto" });
+        scrollTopAll();
       }, 140);
     } else {
-      window.scrollTo({ top: 0, behavior: "auto" });
+      scrollTopAll();
     }
   }
 
