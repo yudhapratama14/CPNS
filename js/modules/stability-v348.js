@@ -14,7 +14,48 @@
     document.documentElement.classList.toggle("skd-bg-paused", !!document.hidden);
   }
   document.addEventListener("visibilitychange", syncBgState);
+  window.addEventListener("focus", function () {
+    document.documentElement.classList.remove("skd-bg-paused");
+  });
   syncBgState();
+
+  /* ---- Split-Screen & Resize Recovery (v463): cegah UI pending/nyangkut saat keluar split-screen HP/laptop ---- */
+  var rsTmr = 0;
+  function recoverLayout() {
+    rsTmr = 0;
+    var R = document.documentElement;
+    R.classList.remove("skd-bg-paused");
+    var w = window.innerWidth || R.clientWidth || 0;
+    var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 0;
+    if (h > 0) R.style.setProperty("--skd-vh", (h * 0.01).toFixed(2) + "px");
+    if (w < 960) R.classList.remove("ux-nav-hide");
+    var anyModal = !!document.querySelector(
+      "#skdInfoOv:not([hidden]), #skdUpdOv:not([hidden]), #skdCfmOv:not([hidden]), #skdLogOv:not([hidden]), #skdAdmOv:not([hidden]), #skdSurveyOv.on, #skdDrillOv:not([hidden]), .kp-ov.is-open"
+    );
+    if (!anyModal) {
+      R.classList.remove("skd-modal-lock");
+      if (document.body && document.body.style.overflow === "hidden") {
+        document.body.style.overflow = "";
+      }
+    }
+    var app = document.getElementById("app");
+    if (app) {
+      void app.offsetHeight;
+    }
+    try { window.dispatchEvent(new Event("skd-layout-sync")); } catch (_) {}
+  }
+  function schedRecover() {
+    clearTimeout(rsTmr);
+    rsTmr = setTimeout(recoverLayout, 110);
+  }
+  window.addEventListener("resize", schedRecover, { passive: true });
+  window.addEventListener("orientationchange", schedRecover, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", schedRecover, { passive: true });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) schedRecover();
+  });
 
   /* ---- #3: One-shot 20-frame FPS probe on boot (zero ongoing overhead) ---- */
   function runFpsProbe() {

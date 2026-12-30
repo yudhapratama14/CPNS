@@ -370,6 +370,136 @@
         ],
         a: 0,
         e: "Kunci A. Menurut EYD V, tanda koma wajib dipakai sebelum kata penghubung pertentangan seperti 'tetapi', 'melainkan', dan 'sedangkan'."
+      },
+      {
+        id: "pancasila",
+        q: "Pemerintah pusat merancang kebijakan tarif pajak progresif dan subsidi tepat sasaran agar kelompok berpenghasilan tinggi berkontribusi lebih besar bagi pembiayaan pendidikan gratis warga kurang mampu. Secara konsensus Pancasila, kebijakan ini terutama mengaktualisasikan nilai instrumental dari...",
+        o: [
+          "Sila ke-1 tentang kewajiban beramal sesuai keyakinan pribadi",
+          "Sila ke-2 tentang larangan diskriminasi dalam hubungan antarnegara",
+          "Sila ke-5 tentang keadilan distributif dan pemerataan kesejahteraan",
+          "Sila ke-3 tentang penyeragaman ekonomi seluruh provinsi di Indonesia",
+          "Sila ke-4 tentang pemungutan suara terbuka di tingkat kelurahan"
+        ],
+        a: 2,
+        e: "Kunci C. Pajak progresif dan subsidi pendidikan gratis adalah wujud keadilan sosial/distributif (Sila ke-5) dalam pasal-pasal UUD (nilai instrumental). Trik Cepat: Jika soal menyinggung pemerataan ekonomi, subsidi, atau hak sosial warga, langsung kunci Sila ke-5."
+      },
+      {
+        id: "pancasila",
+        q: "Dalam sebuah diskusi kebijakan publik, terdapat usulan peraturan daerah yang hanya mengakomodasi kepentingan kelompok pemodal besar dengan mengabaikan hak masyarakat adat sekitar hutan. Sebagai ideologi terbuka, Pancasila menolak usulan tersebut terutama karena bertentangan dengan dimensi...",
+        o: [
+          "Realitas dan fleksibilitas yang mengutamakan pertumbuhan investasi saja",
+          "Idealisme Pancasila yang menjunjung keadilan dan martabat manusia",
+          "Keterbukaan pasar bebas yang menuntut efisiensi tanpa batas sosial",
+          "Sentralisasi kekuasaan yang melarang daerah menyusun peraturan sendiri",
+          "Individualisme hukum yang menempatkan kontrak bisnis di atas konstitusi"
+        ],
+        a: 1,
+        e: "Kunci B. Sebagai ideologi terbuka, Pancasila memiliki dimensi idealisme (nilai dasar keadilan & kemanusiaan yang tidak boleh dilanggar oleh kebijakan praktis). Trik Cepat: Ingat 3 dimensi ideologi terbuka (Idealisme = cita-cita/nilai dasar, Normatif = dijabarkan ke aturan, Realitas = hidup di masyarakat)."
+      },
+      {
+        id: "pancasila",
+        q: "Seorang kepala instansi menolak memecat pegawai yang berbeda pandangan politik dengannya selama pegawai tersebut bekerja profesional dan netral di kantor. Keputusan kepala instansi ini selaras dengan kedudukan Pancasila sebagai paradigma pembangunan di bidang...",
+        o: [
+          "Hukum dan HAM yang menjamin perlakuan setara tanpa diskriminasi",
+          "Pertahanan militer untuk memperkuat komando internal birokrasi",
+          "Ekonomi kerakyatan berbasis koperasi pegawai di lingkungan kerja",
+          "Kebudayaan daerah untuk melestarikan adat istiadat lokal kantor",
+          "Politik luar negeri bebas aktif dalam forum kerja sama regional"
+        ],
+        a: 0,
+        e: "Kunci A. Menjamin hak bekerja tanpa diskriminasi politik selama ASN bersikap netral adalah wujud paradigma pembangunan bidang hukum dan HAM (Sila ke-2). Trik Cepat: Kata kunci 'perlakuan setara / tidak diskriminatif' selalu berpasangan dengan Hukum & HAM (Sila ke-2)."
+      },
+      {
+        id: "uud",
+        q: "DPR mengajukan usul pemberhentian Presiden karena dugaan pelanggaran hukum berat sesuai Pasal 7A UUD NRI 1945. Sebelum MPR dapat bersidang mengambil keputusan akhir, lembaga negara yang wajib memeriksa, mengadili, dan memutus pendapat DPR tersebut adalah...",
+        o: [
+          "Mahkamah Agung melalui rapat pleno hakim agung secara tertutup",
+          "Komisi Yudisial bersama pimpinan Dewan Perwakilan Daerah RI",
+          "Mahkamah Konstitusi dalam waktu paling lama 90 hari sejak diterima",
+          "Badan Pemeriksa Keuangan setelah menyelesaikan audit keuangan negara",
+          "Kejaksaan Agung bersama Kepolisian Republik Indonesia secara terpadu"
+        ],
+        a: 2,
+        e: "Kunci C. Berdasarkan Pasal 7B UUD NRI 1945, pendapat DPR wajib diperiksa, diadili, dan diputus oleh Mahkamah Konstitusi maksimal 90 hari sebelum dibawa ke MPR. Trik Cepat: Hafalkan alur pemakzulan 3 langkah: DPR usul -> MK memutus (maks 90 hari) -> MPR memutuskan (maks 30 hari)."
+      },
+      {
+        id: "uud",
+        q: "Dalam keadaan kegentingan yang memaksa, Presiden menetapkan Peraturan Pemerintah Pengganti Undang-Undang (Perppu). Agar Perppu tersebut tetap berlaku seterusnya menjadi undang-undang, syarat konstitusional menurut Pasal 22 UUD NRI 1945 adalah...",
+        o: [
+          "Mendapat persetujuan DPR pada masa persidangan berikutnya",
+          "Disahkan oleh Mahkamah Konstitusi paling lambat 30 hari kerja",
+          "Ditandatangani bersama oleh Ketua MPR dan seluruh gubernur",
+          "Diujicobakan selama satu tahun anggaran tanpa persetujuan DPR",
+          "Diumumkan lewat sidang istimewa DPD sebelum berlaku di daerah"
+        ],
+        a: 0,
+        e: "Kunci A. Pasal 22 ayat (2)-(3) UUD NRI 1945 menegaskan Perppu harus mendapat persetujuan DPR pada persidangan berikutnya; jika tidak disetujui, Perppu wajib dicabut. Trik Cepat: Kata kunci Perppu = 'Presiden terbitkan saat genting -> DPR setujui di sidang berikutnya (bukan MK/MPR)'."
+      },
+      {
+        id: "uud",
+        q: "Perbedaan mendasar kewenangan pengujian peraturan perundang-undangan antara Mahkamah Konstitusi (MK) dan Mahkamah Agung (MA) berdasarkan UUD NRI 1945 hasil amandemen adalah...",
+        o: [
+          "MK menguji peraturan daerah, sedangkan MA menguji undang-undang",
+          "MK menguji undang-undang terhadap UUD 1945, MA menguji aturan di bawah UU",
+          "MK dan MA sama-sama berwenang membatalkan seluruh ketetapan MPR",
+          "MA menguji undang-undang terhadap UUD 1945, MK menguji peraturan menteri",
+          "MK hanya memutus sengketa pilkada, sedangkan MA menguji seluruh UU"
+        ],
+        a: 1,
+        e: "Kunci B. Pasal 24C memberi MK wewenang judicial review UU terhadap UUD 1945, sedangkan Pasal 24A memberi MA wewenang menguji peraturan perundang-undangan di bawah UU terhadap UU. Trik Cepat: MK = UU vs UUD (level atas), MA = di bawah UU vs UU (PP/Perpres/Perda)."
+      },
+      {
+        id: "nkri",
+        q: "Sebuah pemerintah provinsi ingin menjalin perjanjian pertahanan militer langsung dengan negara asing untuk mengamankan perairan di wilayahnya karena merasa anggaran patroli daerah terbatas. Dalam sistem NKRI (UU 23/2014), langkah ini tidak sah karena...",
+        o: [
+          "Provinsi hanya boleh bekerja sama militer dengan negara tetangga dekat",
+          "Urusan pertahanan dan politik luar negeri adalah kewenangan absolut pusat",
+          "Gubernur harus meminta persetujuan DPRD kabupaten terlebih dahulu",
+          "Anggaran patroli laut sepenuhnya dibiayai melalui retribusi pelabuhan",
+          "Kerja sama pertahanan hanya boleh dilakukan oleh pemerintah kota"
+        ],
+        a: 1,
+        e: "Kunci B. Enam urusan pemerintahan absolut milik pemerintah pusat (tidak didesentralisasikan) adalah politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal nasional, dan agama. Trik Cepat: Hafalkan jembatan keledai 6 urusan pusat: 'Po-Per-Ke-Yus-Mo-Ag' (Politik LN, Pertahanan, Keamanan, Yustisi, Moneter, Agama)."
+      },
+      {
+        id: "nkri",
+        q: "Pasal 37 ayat (5) UUD NRI 1945 secara tegas menetapkan bahwa bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan. Makna strategis dari ketentuan tersebut bagi keutuhan bangsa adalah...",
+        o: [
+          "Otonomi daerah dihapus agar seluruh kebijakan ditentukan di ibu kota",
+          "Bentuk negara kesatuan bersifat final dan tidak boleh diubah jadi federal",
+          "Pemilihan kepala daerah secara langsung dilarang di seluruh provinsi",
+          "Seluruh peraturan daerah harus seragam tanpa melihat kekhasan lokal",
+          "MPR tidak lagi berwenang mengubah pasal lain mana pun di UUD 1945"
+        ],
+        a: 1,
+        e: "Kunci B. Pasal 37 ayat (5) mengunci bentuk NKRI sebagai konsensus final yang tidak dapat diamandemen, namun tetap membuka ruang otonomi daerah seluas-luasnya dalam kerangka kesatuan. Trik Cepat: Pasal 37 ayat (5) = 'NKRI harga mati secara konstitusi, tidak bisa diubah lewat amandemen'."
+      },
+      {
+        id: "bti",
+        q: "Di sebuah kantor pelayanan publik, muncul konflik kecil karena sebagian pegawai ingin menggunakan bahasa daerah saat rapat resmi lintas unit sehingga pegawai dari daerah lain tidak memahami keputusan rapat. Penyelesaian paling tepat sesuai semangat Bhinneka Tunggal Ika adalah...",
+        o: [
+          "Melarang total penggunaan bahasa daerah bahkan saat jam istirahat",
+          "Menggunakan bahasa Indonesia dalam rapat resmi dan tetap menghormati bahasa daerah di ruang nonformal",
+          "Memisahkan unit kerja berdasarkan kesamaan asal daerah pegawai",
+          "Mewajibkan seluruh pegawai pendatang menghafal bahasa lokal dalam sepekan",
+          "Menghapus agenda rapat bersama dan menggantinya dengan pesan singkat"
+        ],
+        a: 1,
+        e: "Kunci B. Bhinneka Tunggal Ika menyeimbangkan persatuan (bahasa Indonesia sebagai bahasa resmi negara/rapat) dengan penghargaan terhadap keberagaman budaya (bahasa daerah tetap dihormati dalam pergaulan nonformal). Trik Cepat: Pilih opsi yang memadukan 'persatuan di ruang resmi' + 'penghormatan keragaman', hindari opsi ekstrem 'melarang total' atau 'memisahkan'."
+      },
+      {
+        id: "bti",
+        q: "Penerapan prinsip Bhinneka Tunggal Ika bersifat konvergen, bukan divergen. Contoh nyata sikap konvergen seorang ASN di masyarakat majemuk adalah...",
+        o: [
+          "Membesar-besarkan perbedaan tradisi agar kelompok sendiri tampak unik",
+          "Mencari titik temu kepentingan bersama saat terjadi perbedaan pandangan warga",
+          "Memaksakan satu budaya dominan agar seluruh warga menjadi seragam",
+          "Menghindari seluruh kegiatan sosial lintas komunitas supaya tidak ribut",
+          "Membentuk kelompok eksklusif khusus pegawai yang berasal dari satu daerah"
+        ],
+        a: 1,
+        e: "Kunci B. Konvergen berarti menyatukan/mencari titik temu dari berbagai perbedaan menuju tujuan bersama, bukan memperlebar jarak (divergen) maupun menyeragamkan paksa. Trik Cepat: Konvergen = menyatu cari titik temu; Divergen = melebar/memecah."
       }
     ];
 
@@ -615,6 +745,134 @@
         o: ["5 menit", "6 menit", "7 menit", "7,5 menit", "8 menit"],
         a: 1,
         e: "Langkah 1: Laju A = 30 lembar/menit, laju B = 20 lembar/menit. Langkah 2: Laju gabungan = 30 + 20 = 50 lembar/menit. Langkah 3: Waktu = 300 / 50 = 6 menit (atau rumus cepat (10 x 15)/(10 + 15) = 150/25 = 6 menit). Kunci B."
+      },
+      {
+        id: "banding",
+        q: "Suatu proyek renovasi gedung dijadwalkan selesai dalam 40 hari oleh 24 pekerja. Setelah bekerja selama 10 hari, proyek terpaksa dihentikan selama 6 hari karena hujan deras. Agar proyek selesai tepat waktu, berapa banyak TAMBAHAN pekerja yang diperlukan?",
+        o: ["4 orang", "6 orang", "8 orang", "10 orang", "12 orang"],
+        a: 1,
+        e: "Kunci B. Sisa beban kerja = 24 x (40 - 10) = 720 orang-hari. Sisa hari = 40 - 10 - 6 = 24 hari. Pekerja dibutuhkan = 720 / 24 = 30 orang, sehingga tambahan = 30 - 24 = 6 orang. Trik Cepat: Tambahan pekerja = (Pekerja awal x Hari berhenti) / Sisa hari = (24 x 6) / 24 = 6 orang."
+      },
+      {
+        id: "banding",
+        q: "Sebanyak 8 staf administrasi dapat memverifikasi 240 berkas dalam waktu 6 hari. Jika tersedia 12 staf dengan kecepatan kerja sama dan harus memverifikasi 540 berkas, berapa hari waktu yang dibutuhkan?",
+        o: ["6 hari", "8 hari", "9 hari", "10 hari", "12 hari"],
+        a: 2,
+        e: "Kunci C. Laju 1 staf = 240 / (8 x 6) = 5 berkas/hari. Maka 12 staf memverifikasi 12 x 5 = 60 berkas/hari. Waktu untuk 540 berkas = 540 / 60 = 9 hari. Trik Cepat: Gunakan rumus perbandingan campuran H2 = H1 x (Berkas2/Berkas1) x (Staf1/Staf2) = 6 x (540/240) x (8/12) = 9 hari."
+      },
+      {
+        id: "banding",
+        q: "Persediaan logistik di sebuah posko cukup untuk 60 pengungsi selama 15 hari. Setelah 3 hari berjalan, datang 20 pengungsi baru. Berapa hari lagi sisa persediaan logistik tersebut akan habis?",
+        o: ["8 hari", "9 hari", "10 hari", "11 hari", "12 hari"],
+        a: 1,
+        e: "Kunci B. Setelah 3 hari, sisa logistik cukup untuk 60 orang selama 15 - 3 = 12 hari (total 60 x 12 = 720 porsi-hari). Kini ada 60 + 20 = 80 orang, sehingga logistik habis dalam 720 / 80 = 9 hari. Trik Cepat: Langsung kalikan (Orang awal x Sisa hari) lalu bagi Total orang baru: (60 x 12) / 80 = 9 hari."
+      },
+      {
+        id: "banding",
+        q: "Perbandingan anggaran bidang A dan B adalah 3 : 4, sedangkan perbandingan anggaran bidang B dan C adalah 6 : 5. Jika selisih anggaran bidang A dan C sebesar Rp12 juta, berapakah total anggaran ketiga bidang tersebut?",
+        o: ["Rp310 juta", "Rp348 juta", "Rp360 juta", "Rp372 juta", "Rp384 juta"],
+        a: 3,
+        e: "Kunci D. Samakan rasio B (KPK 4 dan 6 = 12): A : B = 9 : 12 dan B : C = 12 : 10, jadi A : B : C = 9 : 12 : 10. Selisih C - A = 1 bagian = Rp12 juta. Total = (9 + 12 + 10) x 12 = 31 x 12 = Rp372 juta. Trik Cepat: Samakan variabel penghubung (B) dulu pakai KPK, lalu hitung (Total rasio / Selisih rasio) x Nilai selisih."
+      },
+      {
+        id: "banding",
+        q: "Mesin cetak P, Q, dan R masing-masing dapat menyelesaikan 1 paket modul dalam 12 jam, 15 jam, dan 20 jam jika bekerja sendiri. Ketiganya dinyalakan bersama selama 3 jam, lalu mesin P dan Q dimatikan. Berapa jam lagi mesin R menyelesaikan sisa pekerjaan tersebut?",
+        o: ["6 jam", "7 jam", "8 jam", "9 jam", "10 jam"],
+        a: 2,
+        e: "Kunci C. Misalkan total beban kerja = KPK(12, 15, 20) = 60 unit. Laju P = 5, Q = 4, R = 3 unit/jam (gabungan = 12 unit/jam). Dalam 3 jam selesai 3 x 12 = 36 unit, sisa 24 unit. Waktu R = 24 / 3 = 8 jam. Trik Cepat: Hindari pecahan; ubah pekerjaan jadi angka KPK(12,15,20)=60 unit supaya hitungannya bulat dan super cepat!"
+      },
+      {
+        id: "banding",
+        q: "[Kecukupan Data] Apakah bilangan bulat x lebih besar dari 5? Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut. (1) x^2 > 25   (2) x > 0",
+        o: [
+          "Pernyataan (1) SAJA cukup, tetapi pernyataan (2) SAJA tidak cukup",
+          "Pernyataan (2) SAJA cukup, tetapi pernyataan (1) SAJA tidak cukup",
+          "DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan SAJA tidak cukup",
+          "Pernyataan (1) SAJA cukup atau pernyataan (2) SAJA cukup",
+          "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab"
+        ],
+        a: 2,
+        e: "Kunci C. Dari (1) saja, x bisa -6 (tidak > 5) atau 6 (> 5), belum pasti. Dari (2) saja, x bisa 1 atau 10, belum pasti. Jika (1) dan (2) digabung, x positif dan x^2 > 25, maka PASTI x > 5. Trik Cepat: Di soal kuadrat x^2 > a^2, selalu cek bilangan negatif sebagai jebakan!"
+      },
+      {
+        id: "banding",
+        q: "[Kecukupan Data] Berapakah nilai rata-rata gabungan 30 peserta kelas A dan 20 peserta kelas B? Putuskan kecukupan pernyataan berikut: (1) Rata-rata kelas A adalah 410 dan kelas B adalah 435. (2) Jumlah total nilai seluruh 50 peserta kedua kelas adalah 21.000.",
+        o: [
+          "Pernyataan (1) SAJA cukup, tetapi pernyataan (2) SAJA tidak cukup",
+          "Pernyataan (2) SAJA cukup, tetapi pernyataan (1) SAJA tidak cukup",
+          "DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan SAJA tidak cukup",
+          "Pernyataan (1) SAJA cukup atau pernyataan (2) SAJA cukup",
+          "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab"
+        ],
+        a: 3,
+        e: "Kunci D. Dari (1) saja, rata-rata gabungan = (30x410 + 20x435)/50 = 420 (CUKUP). Dari (2) saja, rata-rata gabungan = 21.000 / 50 = 420 (CUKUP). Karena masing-masing cukup sendiri, jawabannya D. Trik Cepat: Di Kecukupan Data, tidak wajib menghitung hasil akhir sampai tuntas, cukup pastikan datanya bisa menghasilkan 1 angka pasti."
+      },
+      {
+        id: "banding",
+        q: "[Kecukupan Data] Berapakah luas ruang ujian berbentuk persegi panjang? Putuskan kecukupan pernyataan berikut: (1) Keliling ruang ujian tersebut 44 meter. (2) Selisih panjang dan lebar ruang ujian tersebut 4 meter.",
+        o: [
+          "Pernyataan (1) SAJA cukup, tetapi pernyataan (2) SAJA tidak cukup",
+          "Pernyataan (2) SAJA cukup, tetapi pernyataan (1) SAJA tidak cukup",
+          "DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan SAJA tidak cukup",
+          "Pernyataan (1) SAJA cukup atau pernyataan (2) SAJA cukup",
+          "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab"
+        ],
+        a: 2,
+        e: "Kunci C. (1) saja memberi p + l = 22 (masih banyak kemungkinan). (2) saja memberi p - l = 4 (masih banyak kemungkinan). Digabung: p + l = 22 dan p - l = 4 menghasilkan p = 13 m dan l = 9 m, luas = 117 m^2 (CUKUP). Trik Cepat: Untuk mencari 2 variabel (p dan l), butuh minimal 2 persamaan linear yang berbeda."
+      },
+      {
+        id: "banding",
+        q: "[Kecukupan Data] Berapakah harga 1 buku modul SKD? Putuskan kecukupan pernyataan berikut: (1) Harga 2 buku modul dan 4 pulpen adalah Rp100.000. (2) Harga 1 buku modul dan 2 pulpen adalah Rp50.000.",
+        o: [
+          "Pernyataan (1) SAJA cukup, tetapi pernyataan (2) SAJA tidak cukup",
+          "Pernyataan (2) SAJA cukup, tetapi pernyataan (1) SAJA tidak cukup",
+          "DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan SAJA tidak cukup",
+          "Pernyataan (1) SAJA cukup atau pernyataan (2) SAJA cukup",
+          "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab"
+        ],
+        a: 4,
+        e: "Kunci E. Persamaan (1) adalah 2b + 4p = 100.000; jika dibagi 2 hasilnya b + 2p = 50.000, yang persis sama dengan persamaan (2)! Karena kedua persamaan identik, nilai b tidak bisa ditentukan. Trik Cepat: Selalu cek apakah persamaan (1) hanya kelipatan dari (2); jika ya, pasti E (tidak cukup)!"
+      },
+      {
+        id: "banding",
+        q: "[Kecukupan Data] Berapakah usia Raka saat ini? Putuskan kecukupan pernyataan berikut: (1) Lima tahun lagi, usia Raka sama dengan dua kali usianya 4 tahun yang lalu. (2) Usia Raka saat ini 3 tahun lebih muda daripada kakaknya.",
+        o: [
+          "Pernyataan (1) SAJA cukup, tetapi pernyataan (2) SAJA tidak cukup",
+          "Pernyataan (2) SAJA cukup, tetapi pernyataan (1) SAJA tidak cukup",
+          "DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan SAJA tidak cukup",
+          "Pernyataan (1) SAJA cukup atau pernyataan (2) SAJA cukup",
+          "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab"
+        ],
+        a: 0,
+        e: "Kunci A. Dari (1) saja: R + 5 = 2(R - 4) -> R + 5 = 2R - 8 -> R = 13 tahun (CUKUP). Dari (2) saja, usia kakak tidak diketahui sehingga tidak cukup. Trik Cepat: Jika satu pernyataan cuma memuat 1 variabel (R saja) dalam persamaan linear, langsung pasti cukup!"
+      },
+      {
+        id: "cerita",
+        q: "Sebuah laptop pengadaan kantor berharga Rp10.000.000 mendapat diskon toko 20%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Setelah itu dikenakan PPN 10% dari harga akhir setelah diskon. Berapakah total yang harus dibayar?",
+        o: ["Rp7.700.000", "Rp7.800.000", "Rp7.920.000", "Rp8.000.000", "Rp8.100.000"],
+        a: 2,
+        e: "Kunci C. Diskon 20% -> Rp8.000.000. Diskon lagi 10% -> Rp8.000.000 x 0,9 = Rp7.200.000. Ditambah PPN 10% -> Rp7.200.000 x 1,1 = Rp7.920.000. Trik Cepat: Jangan jumlahkan persen secara langsung; kalikan faktornya beruntun: 10 juta x 0,8 x 0,9 x 1,1 = Rp7.920.000."
+      },
+      {
+        id: "cerita",
+        q: "Rata-rata nilai tryout SKD kelompok putra adalah 390 dan kelompok putri adalah 420. Jika rata-rata gabungan seluruh 45 peserta adalah 402, berapakah banyak peserta putri?",
+        o: ["15 orang", "18 orang", "20 orang", "24 orang", "27 orang"],
+        a: 1,
+        e: "Kunci B. Selisih rata-rata putra ke gabungan = 402 - 390 = 12; selisih putri ke gabungan = 420 - 402 = 18. Perbandingan jumlahnya dibalik: Putra : Putri = 18 : 12 = 3 : 2. Banyak putri = (2 / 5) x 45 = 18 orang. Trik Cepat: Pakai aturan jungkat-jungkit (selisih dibalik): rasio jumlah = selisih lawan = 18 : 12 = 3 : 2."
+      },
+      {
+        id: "cerita",
+        q: "Mobil A berangkat dari kantor pukul 07.00 WIB dengan kecepatan 60 km/jam. Pukul 07.40 WIB, mobil B menyusul melalui rute yang sama dengan kecepatan 80 km/jam. Pada pukul berapakah mobil B tepat menyusul mobil A?",
+        o: ["09.00 WIB", "09.20 WIB", "09.40 WIB", "10.00 WIB", "10.20 WIB"],
+        a: 2,
+        e: "Kunci C. Selisih waktu berangkat = 40 menit = 2/3 jam. Jarak yang sudah ditempuh A = 60 x 2/3 = 40 km. Waktu menyusul = Jarak selisih / Selisih kecepatan = 40 / (80 - 60) = 2 jam setelah B berangkat, yaitu pukul 07.40 + 2 jam = 09.40 WIB. Trik Cepat: t susul = (V1 x selisih waktu) / (V2 - V1), lalu tambahkan ke jam berangkat yang KEDUA."
+      },
+      {
+        id: "cerita",
+        q: "Tim audit A memeriksa berkas setiap 6 hari sekali, tim B setiap 8 hari sekali, dan tim C setiap 12 hari sekali. Jika ketiganya melakukan pemeriksaan bersama pada hari Selasa, pada hari apakah mereka akan memeriksa bersama lagi berikutnya?",
+        o: ["Kamis", "Jumat", "Sabtu", "Minggu", "Senin"],
+        a: 1,
+        e: "Kunci B. KPK(6, 8, 12) = 24 hari. Karena 1 minggu = 7 hari, hitung sisa bagi 24 : 7 = 3 sisa 3. Hitung 3 hari setelah Selasa: Rabu (1), Kamis (2), Jumat (3). Trik Cepat: Cari KPK -> bagi 7 -> ambil sisanya saja, lalu majukan dari hari awal!"
       }
     ];
 
