@@ -414,7 +414,18 @@
       ".skd-auth-leg input{flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1px solid rgba(15,41,74,.18);background:transparent;color:inherit;font-size:13px;letter-spacing:.06em}" +
       ".skd-auth-leg input::placeholder{letter-spacing:0;opacity:.55}" +
       ".skd-auth-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:9px;background:rgba(37,99,235,.1);color:#1D4ED8}" +
-      "html[data-theme='dark'] .skd-auth-badge{background:rgba(37,99,235,.22);color:#93C5FD}";
+      "html[data-theme='dark'] .skd-auth-badge{background:rgba(37,99,235,.22);color:#93C5FD}" +
+      "#skdAuthPgCard{margin:0 0 16px;padding:18px 20px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--bd,rgba(15,41,74,.1));box-shadow:0 4px 18px -8px rgba(15,23,42,.08)}" +
+      "html[data-theme='dark'] #skdAuthPgCard{background:#111827;border-color:rgba(148,163,184,.16)}" +
+      ".skd-pg-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}" +
+      ".skd-pg-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 220px}" +
+      ".skd-pg-left img,.skd-pg-left .skd-nav-av{width:42px;height:42px;font-size:16px}" +
+      ".skd-pg-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}" +
+      ".skd-pg-sub{font-size:12.5px;opacity:.75;margin-top:3px;line-height:1.45}" +
+      ".skd-pg-leg{margin-top:14px;padding-top:13px;border-top:1px dashed rgba(15,41,74,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}" +
+      "html[data-theme='dark'] .skd-pg-leg{border-top-color:rgba(148,163,184,.18)}" +
+      ".skd-pg-leg-f{display:flex;gap:8px;align-items:center;flex:1 1 240px;max-width:340px}" +
+      ".skd-pg-leg-f input{flex:1;min-width:0;padding:8px 11px;border-radius:10px;border:1px solid rgba(15,41,74,.18);background:transparent;color:inherit;font-size:13px;letter-spacing:.06em}";
     document.head.appendChild(s);
   }
 
@@ -427,36 +438,102 @@
     '</svg>';
 
   function renderButtons() {
-    var nav = document.getElementById("nav");
-    if (!nav) return;
-    // Hapus wrapper lama jika ada
+    // Hapus tombol terpisah di sidebar agar sidebar tetap bersih & akun menyatu di Progres Saya
     var oldWrap = document.getElementById("skdAuthNavWrap");
     if (oldWrap) oldWrap.remove();
+    var oldBtn = document.getElementById("skdAuthBtn");
+    if (oldBtn) oldBtn.remove();
 
-    var btn = document.getElementById("skdAuthBtn");
-    if (!btn) {
-      btn = document.createElement("button");
-      btn.type = "button";
-      btn.id = "skdAuthBtn";
-      btn.className = "nav-btn";
-      var anchor = nav.querySelector(".nav-kopi, #skdInfoBtn, #skdLiteBtn");
-      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor);
-      else nav.appendChild(btn);
-      btn.onclick = function () { openModal(); };
+    // Pasang kartu Akun Saku CPNS menyatu di bagian atas halaman Progres Saya
+    var pgInner = document.querySelector("#view-progres .view-inner");
+    if (!pgInner) return;
+    var card = document.getElementById("skdAuthPgCard");
+    if (!card) {
+      card = document.createElement("section");
+      card.id = "skdAuthPgCard";
+      card.setAttribute("aria-label", "Akun Saku CPNS");
+      var head = pgInner.querySelector(".pg-head");
+      if (head && head.nextSibling) pgInner.insertBefore(card, head.nextSibling);
+      else pgInner.insertBefore(card, pgInner.firstChild);
     }
 
     var u = state.sess && state.sess.user;
-    if (u) {
-      var name = getUserName(u);
-      var av = getUserAvatar(u);
-      var avHtml = av
-        ? '<img class="skd-nav-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
-        : '<span class="skd-nav-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
-      var proTag = hasLocalPro() ? '<span class="skd-nav-pro">PRO</span>' : "";
-      btn.innerHTML = avHtml + '<span class="nav-tx" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + name + '</span>' + proTag;
-    } else {
-      btn.innerHTML = GOOGLE_SVG + '<span class="nav-tx">Masuk Google</span>';
+    if (!u) {
+      card.innerHTML =
+        '<div class="skd-pg-top">' +
+          '<div class="skd-pg-left">' +
+            '<span class="skd-nav-av" style="background:rgba(15,41,74,.07);color:inherit">' + GOOGLE_SVG + '</span>' +
+            '<div>' +
+              '<div class="skd-auth-name">Akun Saku CPNS</div>' +
+              '<div class="skd-pg-sub">Masuk pakai Google untuk sinkronisasi progres otomatis lintas HP &amp; Laptop dengan <b>Saku Pro</b> (atau tautkan kode progres lama).</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="skd-pg-act">' +
+            '<button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>Masuk Google</span></button>' +
+          '</div>' +
+        '</div>';
+      var goBtn = card.querySelector("#skdPgGo");
+      if (goBtn) goBtn.onclick = signInGoogle;
+      return;
     }
+
+    var name = getUserName(u);
+    var av = getUserAvatar(u);
+    var isProNow = hasLocalPro();
+    var avHtml = av
+      ? '<img class="skd-nav-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
+      : '<span class="skd-nav-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
+    var tierBadge = isProNow
+      ? '<span class="skd-auth-tier is-pro">Saku Pro</span>'
+      : '<span class="skd-auth-tier is-free">Gratis</span>';
+    var statusTxt = isProNow
+      ? '<span id="skdPgStat">' + formatSyncTime() + '</span>'
+      : 'Materi, Latihan &amp; Tryout CAT gratis. Aktifkan <b>Saku Pro</b> untuk sync otomatis lintas perangkat, Rapor Kelemahan &amp; Audio 25 Bab.';
+
+    var actHtml = isProNow
+      ? '<button type="button" class="skd-auth-pri" id="skdPgSync" style="flex:none">Sinkron Sekarang</button>' +
+        '<button type="button" class="skd-auth-sec" id="skdPgOut">Keluar</button>'
+      : '<button type="button" class="skd-auth-pri" id="skdPgUp" style="flex:none">Aktifkan Saku Pro</button>' +
+        '<button type="button" class="skd-auth-sec" id="skdPgOut">Keluar</button>';
+
+    var legHtml = state.legacyCode
+      ? '<div class="skd-pg-leg"><span class="skd-auth-badge">✓ Kode Progres lama tertaut: ' + state.legacyCode + '</span></div>'
+      : '<div class="skd-pg-leg">' +
+          '<span style="font-size:12.5px;font-weight:600;opacity:.85">Sudah pernah beli Kode Progres lama?</span>' +
+          '<div class="skd-pg-leg-f">' +
+            '<input id="skdPgLegIn" type="text" maxlength="12" placeholder="8 karakter kode" autocomplete="off">' +
+            '<button type="button" class="skd-auth-sec" id="skdPgLegBtn"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan') + '</button>' +
+          '</div>' +
+        '</div>';
+
+    card.innerHTML =
+      '<div class="skd-pg-top">' +
+        '<div class="skd-pg-left">' + avHtml +
+          '<div>' +
+            '<div class="skd-auth-name">' + name + ' ' + tierBadge + '</div>' +
+            '<div class="skd-auth-mail">' + (u.email || "") + '</div>' +
+            '<div class="skd-pg-sub">' + statusTxt + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="skd-pg-act">' + actHtml + '</div>' +
+      '</div>' +
+      legHtml;
+
+    var syncBtn = card.querySelector("#skdPgSync");
+    if (syncBtn) syncBtn.onclick = function () {
+      syncAccountProfile(false).then(function () { toast("Progres berhasil disinkronkan!"); });
+    };
+    var upBtn = card.querySelector("#skdPgUp");
+    if (upBtn) upBtn.onclick = function () {
+      if (window.__skdPro && typeof window.__skdPro.openActivate === "function") window.__skdPro.openActivate();
+    };
+    var outBtn = card.querySelector("#skdPgOut");
+    if (outBtn) outBtn.onclick = signOut;
+    var legBtn = card.querySelector("#skdPgLegBtn");
+    if (legBtn) legBtn.onclick = function () {
+      var inp = card.querySelector("#skdPgLegIn");
+      if (inp) linkLegacyCode(inp.value);
+    };
   }
 
   function ensureModal() {
@@ -493,8 +570,11 @@
   }
 
   function updateModalStatus() {
+    var txt = formatSyncTime();
     var el = document.getElementById("skdAuthStat");
-    if (el) el.textContent = formatSyncTime();
+    if (el) el.textContent = txt;
+    var pgEl = document.getElementById("skdPgStat");
+    if (pgEl) pgEl.textContent = txt;
   }
 
   function renderModalContent() {
