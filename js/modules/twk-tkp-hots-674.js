@@ -246,6 +246,66 @@
           ],
           0,
           "Kunci A. Deklarasi Djuanda (13 Des 1957) menghapus Ordonansi 1939 (3 mil) dan dikukuhkan secara internasional lewat UNCLOS 1982 (UU 17/1985)."
+        ),
+        mkQ(
+          "Sebuah pemerintah daerah menerbitkan peraturan yang mewajibkan seluruh proyek infrastruktur lokal hanya boleh dikerjakan kontraktor asal provinsi tersebut dengan alasan memberdayakan ekonomi daerah. Ditinjau dari prinsip NKRI dan keadilan, kebijakan ini...",
+          [
+            "Sah karena otonomi daerah memberi wewenang mutlak atas pasar lokal",
+            "Keliru karena bertentangan dengan kesatuan ekonomi nasional NKRI",
+            "Sah selama disetujui oleh seluruh fraksi DPRD setempat",
+            "Keliru hanya jika proyek dibiayai dana pinjaman luar negeri",
+            "Sah apabila diterapkan khusus pada proyek bernilai kecil saja"
+          ],
+          1,
+          "Kunci B. Otonomi daerah dijalankan dalam kerangka NKRI (Pasal 18 UUD 1945). Diskriminasi pelaku usaha berdasarkan asal daerah melanggar asas kesatuan ekonomi dan persamaan hak warga negara."
+        ),
+        mkQ(
+          "Seorang panitia pengadaan barang mengetahui adiknya ikut mendaftar sebagai direktur salah satu perusahaan peserta tender. Langkah paling tepat sesuai prinsip integritas ASN adalah...",
+          [
+            "Tetap menilai secara objektif tanpa memberi tahu ketua panitia",
+            "Menyatakan konflik kepentingan dan mengundurkan diri dari panitia",
+            "Meminta adiknya mundur diam-diam tanpa melapor ke pimpinan",
+            "Tetap ikut menilai tetapi menyerahkan skor perusahaan adiknya ke rekan",
+            "Menunda pengumuman pemenang sampai kontrak adiknya dialihkan"
+          ],
+          1,
+          "Kunci B. Integritas menuntut keterbukaan konflik kepentingan sejak awal dan mengundurkan diri dari tim penilai agar keputusan pengadaan bebas bias dan akuntabel."
+        ),
+        mkQ(
+          "Dalam rapat evaluasi, seorang kepala bidang meminta staf menghapus temuan keterlambatan layanan dari laporan publik agar citra instansi tetap baik di media. Sikap ASN berintegritas adalah...",
+          [
+            "Mengikuti arahan pimpinan demi menjaga nama baik instansi di publik",
+            "Menghapus sebagian angka sambil menyimpan catatan asli pribadi",
+            "Mempertahankan data riil disertai rencana perbaikan layanan konkret",
+            "Menyebarkan draf laporan mentah ke media sosial agar publik tahu",
+            "Menolak menandatangani laporan tanpa mengusulkan langkah perbaikan"
+          ],
+          2,
+          "Kunci C. Akuntabilitas publik melarang manipulasi data kinerja. Data riil harus disampaikan jujur lengkap dengan analisis penyebab dan solusi perbaikan."
+        ),
+        mkQ(
+          "Ketika DPR dan Presiden tidak mencapai persetujuan bersama atas suatu rancangan undang-undang, konsekuensi konstitusional menurut Pasal 20 ayat (3) UUD NRI 1945 adalah...",
+          [
+            "RUU langsung disahkan Presiden lewat peraturan pengganti UU",
+            "RUU tidak boleh diajukan lagi pada masa sidang DPR saat itu",
+            "RUU otomatis berlaku setelah tiga puluh hari kerja berikutnya",
+            "RUU diserahkan kepada Mahkamah Konstitusi untuk diputuskan",
+            "RUU wajib disahkan ulang melalui sidang paripurna MPR"
+          ],
+          1,
+          "Kunci B. Pasal 20 ayat (3) UUD 1945: RUU yang tidak mendapat persetujuan bersama tidak boleh diajukan lagi dalam persidangan DPR masa itu."
+        ),
+        mkQ(
+          "Seorang ASN aktif menyebarkan artikel provokatif yang menjelekkan kebijakan pemerintah pusat di akun media sosial publik dengan mencantumkan identitas instansi. Tindakan ini terutama melanggar nilai BerAKHLAK...",
+          [
+            "Berorientasi Pelayanan",
+            "Kompeten",
+            "Loyal",
+            "Adaptif",
+            "Kolaboratif"
+          ],
+          2,
+          "Kunci C. Panduan perilaku Loyal meliputi setia pada NKRI dan pemerintahan yang sah serta menjaga nama baik sesama ASN, pimpinan, instansi, dan negara."
         )
       ],
 
@@ -559,6 +619,66 @@
           ],
           1,
           "Kunci B (skor 5). Cepat melapor ke pihak berwenang mencegah penyalahgunaan nama instansi dan menjaga ketertiban umum tanpa bertindak di luar prosedur."
+        ),
+        mkQ(
+          "Aplikasi layanan perizinan daring mendadak error saat antrean pemohon menumpuk di loket, sementara sebagian warga sudah datang dari desa jauh. Langkah terbaik Anda adalah...",
+          [
+            "Meminta seluruh warga pulang sampai sistem pulih esok hari",
+            "Catat berkas manual, lapor tim TI, kabari warga",
+            "Menunggu teknisi datang tanpa memberi kepastian kepada warga",
+            "Menyalahkan penyedia aplikasi di depan para pemohon layanan",
+            "Hanya melayani pemohon yang membawa berkas dari kota terdekat"
+          ],
+          1,
+          "Kunci B (skor 5). Pelayanan publik + TIK menuntut solusi darurat yang tetap melayani warga (pencatatan manual sementara), eskalasi cepat ke tim TI, dan komunikasi transparan."
+        ),
+        mkQ(
+          "Rekan satu divisi sering terlambat menyerahkan bagian datanya sehingga jadwal laporan mingguan tim selalu mepet tenggat. Sikap paling tepat Anda adalah...",
+          [
+            "Mengerjakan bagiannya diam-diam setiap pekan agar cepat beres",
+            "Ajak diskusi cari kendala dan sepakati tenggat bantu",
+            "Langsung melaporkan keterlambatannya ke pimpinan tanpa bicara dulu",
+            "Menegurnya dengan nada tinggi di grup kerja seluruh kantor",
+            "Membiarkan laporan terlambat supaya ia sadar akan kesalahannya"
+          ],
+          1,
+          "Kunci B (skor 5). Jejaring kerja dan profesionalisme mengedepankan komunikasi konstruktif untuk menemukan akar kendala dan menyepakati alur kerja bersama."
+        ),
+        mkQ(
+          "Saat Anda sedang mengejar tenggat laporan penting, seorang warga lansia tampak kebingungan membaca formulir pengajuan di ruang tunggu. Tindakan paling tepat Anda adalah...",
+          [
+            "Tetap fokus di meja karena membantu formulir bukan tugas pokok",
+            "Bantu jelaskan singkat atau arahkan ke petugas loket",
+            "Menyuruhnya meminta bantuan warga lain yang sedang mengantre",
+            "Meninggalkan laporan seharian penuh untuk mengurus berkasnya",
+            "Memberikan brosur aturan tebal agar dibaca sendiri di rumah"
+          ],
+          1,
+          "Kunci B (skor 5). Responsif membantu warga rentan dengan cara yang proporsional (pandu singkat atau sambungkan ke petugas loket) tanpa mengorbankan tanggung jawab utama."
+        ),
+        mkQ(
+          "Anda menerima tautan pembaruan data kepegawaian yang dikirim lewat nomor asing dengan ancaman akun diblokir dalam 2 jam. Langkah terbaik Anda adalah...",
+          [
+            "Segera mengisi NIP dan kata sandi agar akun tidak diblokir",
+            "Abaikan tautan, konfirmasi ke tim TI resmi instansi",
+            "Meneruskan tautan ke grup pegawai agar teman lain ikut cek",
+            "Membalas pesan dengan menanyakan identitas lengkap pengirim",
+            "Membuka tautan dari ponsel pribadi untuk melihat tampilannya"
+          ],
+          1,
+          "Kunci B (skor 5). Literasi keamanan digital (TIK): waspada phishing bermodus urgensi, jangan klik tautan asing, dan selalu verifikasi melalui kanal resmi tim TI."
+        ),
+        mkQ(
+          "Dalam rapat penyusunan program kerja, usulan Anda ditolak mayoritas peserta dan rapat memilih konsep milik rekan lain yang lebih efisien. Sikap Anda adalah...",
+          [
+            "Menarik diri dari kepanitiaan karena ide tidak dipakai",
+            "Terima keputusan rapat dan dukung pelaksanaannya penuh",
+            "Menjalankan tugas seadanya sambil menunggu program itu gagal",
+            "Mengajak beberapa rekan dekat untuk menolak hasil rapat",
+            "Meminta pimpinan membatalkan keputusan rapat secara sepihak"
+          ],
+          1,
+          "Kunci B (skor 5). Profesionalisme & kolaborasi menuntut kedewasaan menerima keputusan bersama dan berkomitmen penuh menyukseskan target tim."
         )
       ]
     };

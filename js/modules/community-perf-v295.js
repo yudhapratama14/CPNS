@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v581 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v582 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v580 (Terbaru):</b> <b>Perbaikan Survei v578 (#SV-EZ8J, #SV-5QAD)</b>: (1) Tambah kontrol skala soal <b>A- / % / A+</b> &amp; tombol 1 klik <b>1 Layar</b> di Tryout CAT serta tombol <b>A- / A+</b> di Drilling agar seluruh soal + 5 opsi muat 1 layar tanpa scroll; (2) Kurangi pengulangan soal antar paket Tryout CAT 9-22 (prioritaskan bank umum sebelum paket 1-7) dan catat soal dari semua paket ke pelacak soal baru Paket Acak.</li>' +
+            '<li><b>v582 (Terbaru):</b> <b>Perbaikan Survei v581 (#SV-7AJX, #SV-TK5U)</b>: (1) Bersihkan seluruh tampilan kotak pembahasan &amp; catatan dari background garis buku tulis, font tulisan tangan, dan ornamen berlebih agar jauh lebih tenang untuk fokus belajar (Light, Sepia &amp; Dark Mode); (2) Tambah 15 soal HOTS baru Kepmen PANRB 674/2026 (5 TWK penalaran kasus, 5 TIU numerik/silogisme/analitis, 5 TKP layanan/TIK/profesionalisme).</li>' +
+            '<li><b>v580:</b> <b>Perbaikan Survei v578 (#SV-EZ8J, #SV-5QAD)</b>: (1) Tambah kontrol skala soal <b>A- / % / A+</b> &amp; tombol 1 klik <b>1 Layar</b> di Tryout CAT serta tombol <b>A- / A+</b> di Drilling agar seluruh soal + 5 opsi muat 1 layar tanpa scroll; (2) Kurangi pengulangan soal antar paket Tryout CAT 9-22 (prioritaskan bank umum sebelum paket 1-7) dan catat soal dari semua paket ke pelacak soal baru Paket Acak.</li>' +
             '<li><b>v577:</b> <b>Perbaikan Survei v572 Batch 2 (#SV-WCG0, #SV-Q84D, #SV-YU0K, #SV-IU1Z)</b>: (1) Perbaiki bug besar sinkronisasi cloud Supabase yang sebelumnya belum menyertakan <code>skd-progress</code> &amp; <code>skd-lt-state</code>, kini seluruh 45+ kunci progres di-merge aman (tanpa saling timpa) dan akun yang sudah menautkan kode lama otomatis menarik progres dari server sebelumnya; (2) Pindah dari web lama ke <b>sakucpns.my.id</b> kini otomatis membawa progres dasar pengguna gratis; (3) Sesi Drilling &amp; Latihan Gabungan yang belum selesai kini tersimpan otomatis dengan tombol <b>Lanjutkan</b> agar tidak mengulang dari nomor 1; (4) Optimasi <code>content-visibility</code> &amp; auto Mode Ringan agar jauh lebih enteng di HP Android.</li>' +
             '<li><b>v576:</b> <b>Perbaikan Survei v572 (#SV-WDB9, #SV-O80F, #SV-3ZBN, #SV-2YHR, #SV-PN4D)</b>: (1) Tautkan kode lama ke Akun Google kini otomatis menarik &amp; menggabungkan seluruh progres lama dari server sebelumnya agar tidak hilang; (2) Pertahankan halaman bab, sub-tab, dan posisi scroll terakhir saat pindah tab browser lalu kembali; (3) Tambah <b>Latihan Gabungan Semua Bab</b> per subtes (TWK 30, TIU 35, TKP 45 soal); (4) Paket Acak Tryout CAT &amp; Latihan Gabungan kini memprioritaskan soal yang belum pernah dikerjakan agar tidak mengulang soal yang sama; (5) Perinci 19 pembahasan soal TIU agar langkah hitungannya makin jelas.</li>' +
             '<li><b>v572:</b> <b>Perbaikan Survei v552 (#SV-V71A, #SV-QQPC, #SV-YVD0, #SV-3MZ4, #SV-OQ11)</b>: (1) Perbaiki bug pemulihan kode lama yang sempat muncul "Data rusak" ketika cadangan server lama terpotong, sehingga kode valid kini langsung membuka Saku Pro &amp; siap sinkron lintas HP, Tablet/iPad, dan Laptop lewat Akun Google; (2) Tambah tombol <b>Teks Saja</b> di materi bagi pengguna yang lebih nyaman belajar tanpa gambar/coretan; (3) Rapikan hierarki navigasi sidebar &amp; performa anti-lag global.</li>' +

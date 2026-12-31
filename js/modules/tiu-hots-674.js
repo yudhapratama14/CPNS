@@ -69,7 +69,19 @@
           "Perbandingan umur A dan B adalah 3 : 5. Jika selisih umur mereka 12 tahun, maka jumlah umur mereka 4 tahun lagi adalah...",
           ["48 tahun", "52 tahun", "56 tahun", "60 tahun", "64 tahun"],
           2,
-          "Kunci C. Selisih rasio = 2 bagian = 12 → 1 bagian = 6. Jumlah sekarang = 8×6 = 48. Empat tahun lagi (keduanya +4): 48 + 8 = 56 tahun."
+          "Kunci C. Selisih rasio = 2 bagian = 12 -> 1 bagian = 6. Jumlah sekarang = 8 x 6 = 48. Empat tahun lagi (keduanya +4): 48 + 8 = 56 tahun."
+        ),
+        mkQ(
+          "Sebuah proyek perbaikan jalan direncanakan selesai dalam 30 hari oleh 15 pekerja. Setelah dikerjakan 6 hari, pekerjaan terhenti selama 4 hari karena hujan deras. Agar proyek tetap selesai tepat waktu, jumlah pekerja tambahan yang dibutuhkan adalah...",
+          ["2 orang", "3 orang", "4 orang", "5 orang", "6 orang"],
+          1,
+          "Kunci B. Sisa beban kerja = (30 - 6) x 15 = 24 x 15 = 360 hari-pekerja. Sisa waktu = 30 - 6 - 4 = 20 hari. Pekerja dibutuhkan = 360 / 20 = 18 orang. Tambahan = 18 - 15 = 3 orang."
+        ),
+        mkQ(
+          "Harga sebuah buku didiskon 20%, lalu didiskon lagi 10% dari harga setelah diskon pertama sehingga harga akhirnya Rp72.000. Harga awal buku tersebut sebelum diskon adalah...",
+          ["Rp90.000", "Rp95.000", "Rp100.000", "Rp105.000", "Rp110.000"],
+          2,
+          "Kunci C. Faktor harga akhir = 0,80 x 0,90 = 0,72. Maka 0,72 x Harga Awal = 72.000 -> Harga Awal = 72.000 / 0,72 = Rp100.000."
         )
       ],
 
@@ -109,6 +121,18 @@
           ],
           1,
           "Kunci B. Hukum De Morgan: negasi dari (P ∧ Q) adalah (¬P ∨ ¬Q), kata 'dan' wajib berubah menjadi 'atau'!"
+        ),
+        mkQ(
+          "Jika anggaran disahkan tepat waktu, maka pembangunan jembatan dimulai bulan depan. Jika pembangunan jembatan dimulai bulan depan, maka jalur alternatif dibuka. Ternyata jalur alternatif tidak dibuka. Kesimpulan yang sah adalah...",
+          [
+            "Anggaran disahkan tepat waktu tetapi tertunda",
+            "Pembangunan jembatan tetap dimulai bulan depan",
+            "Anggaran tidak disahkan tepat waktu",
+            "Jalur alternatif dibuka bulan berikutnya",
+            "Tidak ada kesimpulan yang dapat diambil"
+          ],
+          2,
+          "Kunci C. Rantai silogisme: A -> B -> C. Premis ~C (jalur alternatif tidak dibuka) menurunkan ~B lalu ~A dengan modus tollens: anggaran tidak disahkan tepat waktu."
         )
       ],
 
@@ -136,6 +160,18 @@
           ],
           0,
           "Kunci A. Rangkai pertidaksamaan dari yang paling pendek: Wulan < Laila < Nadia < Tari. Jadi urutan dari paling pendek adalah Wulan, Laila, Nadia, Tari."
+        ),
+        mkQ(
+          "Lima peserta wawancara (K, L, M, N, O) mendapat nomor urut 1 sampai 5. M tepat sesudah K. O berada di urutan terakhir. L bukan di urutan pertama dan selalu setelah N. Peserta yang pasti mendapat urutan pertama adalah...",
+          ["K", "L", "M", "N", "Tidak pasti"],
+          4,
+          "Kunci E. O di posisi 5. Sisa posisi 1-4 diisi blok (K,M) dan pasangan urut (N sebelum L). Bisa K, M, N, L, O (urutan 1 = K) atau N, L, K, M, O (urutan 1 = N). Jadi urutan pertama tidak pasti."
+        ),
+        mkQ(
+          "Diketahui x dan y bilangan bulat dengan 2 < x < 6 dan -3 < y < 1. Nilai maksimum yang mungkin dari (x - y) adalah...",
+          ["5", "6", "7", "8", "9"],
+          2,
+          "Kunci C. Karena x dan y bilangan bulat: x maksimum = 5 (dari 3, 4, 5) dan y minimum = -2 (dari -2, -1, 0). Nilai maksimum (x - y) = 5 - (-2) = 7."
         )
       ]
     };

@@ -9830,3 +9830,106 @@ html[data-theme="dark"] .skd-isme-done {
     grid-template-columns: 1fr;
   }
 }
+
+/* v582 (#SV-7AJX): Pembahasan & catatan fokus teks bersih tanpa background garis buku & ornamen berlebih */
+html body .coret,
+html body #ar .coret,
+html body #lesson .coret,
+html body #lesson .qz .coret,
+html body .q-exp .coret,
+html body .tl-exp .coret,
+html body .skd-dr-fb .coret,
+html body .skd-dr-rbox-e .coret,
+html body .skd-pre-fb .coret,
+html body #lesson .mc-cx,
+html body #lesson .skd-uret-card,
+html body #lesson .skd-buku-card,
+html body .skd-mnem-item {
+  background-image: none !important;
+  background-color: #f8fafc !important;
+  border: 1px solid rgba(15, 41, 74, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  padding: 14px 16px !important;
+  line-height: 1.62 !important;
+}
+html[data-theme="dark"] body .coret,
+html[data-theme="dark"] body #ar .coret,
+html[data-theme="dark"] body #lesson .coret,
+html[data-theme="dark"] body #lesson .qz .coret,
+html[data-theme="dark"] body .q-exp .coret,
+html[data-theme="dark"] body .tl-exp .coret,
+html[data-theme="dark"] body .skd-dr-fb .coret,
+html[data-theme="dark"] body .skd-dr-rbox-e .coret,
+html[data-theme="dark"] body .skd-pre-fb .coret,
+html[data-theme="dark"] body #lesson .mc-cx,
+html[data-theme="dark"] body #lesson .skd-uret-card,
+html[data-theme="dark"] body #lesson .skd-buku-card,
+html[data-theme="dark"] body .skd-mnem-item {
+  background-image: none !important;
+  background-color: #151e2e !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0 !important;
+}
+html.skd-sepia body .coret,
+html.sepia-read body .coret,
+html.skd-sepia body #lesson .mc-cx,
+html.skd-sepia body #lesson .skd-buku-card {
+  background-image: none !important;
+  background-color: #f5efe0 !important;
+  border-color: rgba(92, 70, 40, 0.18) !important;
+}
+html body .coret::before,
+html body .coret::after,
+html body .coret .ln::before,
+html body .coret .ln::after,
+html body .coret .vr::before,
+html body .coret .vr::after,
+html body #lesson .mc-cx::before,
+html body #lesson .mc-cx::after,
+html body #lesson .skd-buku-card::before,
+html body #lesson .skd-buku-card::after {
+  display: none !important;
+  content: none !important;
+}
+html body .coret .tt,
+html body #ar .coret .tt,
+html body #lesson .coret .tt {
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 0 6px 0 !important;
+  margin-bottom: 6px !important;
+  border-bottom: 1px solid rgba(15, 41, 74, 0.1) !important;
+  display: block !important;
+}
+html[data-theme="dark"] body .coret .tt,
+html[data-theme="dark"] body #ar .coret .tt,
+html[data-theme="dark"] body #lesson .coret .tt {
+  border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+}
+html body .coret .ln,
+html body #ar .coret .ln,
+html body #lesson .coret .ln {
+  font-family: inherit !important;
+  font-size: calc(13.8px * var(--skd-fz, 1)) !important;
+  line-height: 1.62 !important;
+  background: transparent !important;
+  padding: 2px 0 !important;
+  border: 0 !important;
+}
+html body .coret .nt,
+html body .coret .vr,
+html body .coret .analogi,
+html body .coret .anx {
+  font-family: inherit !important;
+  font-size: calc(13.2px * var(--skd-fz, 1)) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transform: none !important;
+  margin-top: 8px !important;
+}
