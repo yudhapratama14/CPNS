@@ -9229,3 +9229,26 @@ html[data-theme="dark"] .pd-gm-ok {
   border-color: rgba(52, 211, 153, 0.3);
   color: #6EE7B7;
 }
+
+/* v563: Fix #skdFreeDaily full-width span di grid desktop #bpPanel + rapikan posisi pill pengingat bukti bayar */
+#view-progres #skdFreeDaily,
+#view-progres .skd-free-daily,
+#view-progres .skd-cmp-card {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+@media (min-width: 900px) {
+  .pd-resume-pill {
+    left: auto !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 899px) {
+  .pd-resume-pill {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
