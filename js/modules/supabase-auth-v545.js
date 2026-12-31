@@ -483,8 +483,8 @@
         lset(PRO_CACHE_KEY, "1");
       }
       // v577 (#SV-WCG0/#SV-YU0K): Tarik otomatis 1x progres lama dari server sebelumnya jika akun sudah tertaut kode lama
-      if (state.legacyCode && lget("skd-sb-legacy-pulled") !== state.legacyCode && window.SAKU_ENDPOINT) {
-        var devIdAuto = lget("pd-dev") || ("sb-" + String(state.sess.user.id || "").slice(0, 12));
+      if (state.legacyCode && state.legacyCode !== "ADMPRO99" && lget("skd-sb-legacy-pulled") !== state.legacyCode && window.SAKU_ENDPOINT) {
+        var devIdAuto = lget("rk-dev") || ("sb" + String(state.sess.user.id || "web12345").replace(/[^a-z0-9]/gi, "").slice(0, 18));
         var pulledN = await pullLegacyFromSheets(window.SAKU_ENDPOINT, state.legacyCode, devIdAuto);
         lset("skd-sb-legacy-pulled", state.legacyCode);
         if (pulledN > 0) {
@@ -606,13 +606,15 @@
     state.linkErr = "";
     var clean = String(rawInput || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (clean.length !== 8) {
-      state.linkErr = "Kode harus 8 huruf/angka tanpa simbol (contoh: ADMP RO99).";
+      state.linkErr = "Kode harus 8 huruf/angka tanpa simbol (contoh: ABCD 1234).";
       renderButtons();
       renderModalContent();
       return false;
     }
+    var userEmail = String((state.sess && state.sess.user && state.sess.user.email) || "").toLowerCase();
+    var isOwnerAdminCode = (clean === "ADMPRO99" && userEmail === "yudhapratama14n@gmail.com");
     var ep = window.SAKU_ENDPOINT;
-    if (!ep) {
+    if (!ep && !isOwnerAdminCode) {
       state.linkErr = "Server verifikasi belum siap. Coba muat ulang halaman (F5) lalu ulangi.";
       renderButtons();
       renderModalContent();
@@ -624,25 +626,33 @@
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
     var tmr = ctl ? setTimeout(function () { ctl.abort(); }, 18000) : null;
     try {
-      var devId = lget("rk-dev") || ("sb-" + (state.sess ? state.sess.user.id.slice(0, 12) : "web"));
-      var fOpts = {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ a: "pindah-cek", kode: clean, dev: devId })
-      };
-      if (ctl) fOpts.signal = ctl.signal;
-      var r = await fetch(ep, fOpts);
-      if (tmr) clearTimeout(tmr);
-      var res = null;
-      try { res = await r.json(); } catch (e) {}
-      if (!r.ok || !res || res.err || res.ok === false || res.status === "salah") {
-        state.linkErr = (res && res.err)
-          ? res.err
-          : "Kode tidak ditemukan. Cek huruf O vs angka 0, pastikan 8 karakter sesuai bukti bayar.";
-        return false;
+      var rawRkDev = lget("rk-dev") || "";
+      var devId = /^[a-z0-9]{8,40}$/i.test(rawRkDev)
+        ? rawRkDev
+        : ("sb" + String((state.sess && state.sess.user && state.sess.user.id) || "web12345678").replace(/[^a-z0-9]/gi, "").slice(0, 18));
+      var restoredN = 0;
+      if (!isOwnerAdminCode) {
+        var fOpts = {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ a: "pindah-cek", kode: clean, dev: devId })
+        };
+        if (ctl) fOpts.signal = ctl.signal;
+        var r = await fetch(ep, fOpts);
+        if (tmr) clearTimeout(tmr);
+        var res = null;
+        try { res = await r.json(); } catch (e) {}
+        if (!r.ok || !res || res.err || res.ok === false || res.status === "salah") {
+          state.linkErr = (res && res.err)
+            ? res.err
+            : "Kode tidak ditemukan. Cek huruf O vs angka 0, pastikan 8 karakter sesuai bukti bayar.";
+          return false;
+        }
+        // Tarik seluruh progres lama dari Google Sheets sebelum mendorong ke Supabase (#SV-WDB9)
+        restoredN = await pullLegacyFromSheets(ep, clean, devId);
+      } else if (tmr) {
+        clearTimeout(tmr);
       }
-      // Tarik seluruh progres lama dari Google Sheets sebelum mendorong ke Supabase (#SV-WDB9)
-      var restoredN = await pullLegacyFromSheets(ep, clean, devId);
       var prevCode = state.legacyCode;
       var prevPro = state.isPro;
       state.legacyCode = clean;
@@ -923,7 +933,7 @@
         '<div class="skd-flow-steps">' +
           '<div class="skd-flow-st"><span class="skd-flow-n is-done">✓</span><span><b>Tidak perlu bayar lagi!</b> Khusus pengguna lama dari <code>yudhapratama14.github.io/CPNS</code> yang sudah punya kode progres, cukup tautkan sekali ke akun Google di bawah.</span></div>' +
           '<div class="skd-flow-st"><span class="skd-flow-n' + (u ? ' is-done' : '') + '">' + (u ? '✓' : '1') + '</span><span>' + (u ? '<b>Sudah masuk Google</b>. Lanjut masukkan kode progres lamamu di bawah.' : '<b>Masuk Google (1 klik)</b> dulu supaya kode lamamu bisa dipindahkan permanen ke akun Google.') + '</span></div>' +
-          '<div class="skd-flow-st"><span class="skd-flow-n">2</span><span><b>Tautkan Kode Progres lama</b> (8 huruf/angka, contoh: <b>ADMP RO99</b>). Setelah terverifikasi, akunmu langsung aktif <b>Saku Pro permanen</b> tanpa bayar ulang dan tanpa perlu ketik kode lagi!</span></div>' +
+          '<div class="skd-flow-st"><span class="skd-flow-n">2</span><span><b>Tautkan Kode Progres lama</b> (8 huruf/angka, contoh: <b>ABCD 1234</b>). Setelah terverifikasi, akunmu langsung aktif <b>Saku Pro permanen</b> tanpa bayar ulang dan tanpa perlu ketik kode lagi!</span></div>' +
         '</div>' +
         (u
           ? '<div class="skd-pg-leg-f" style="max-width:100%">' +
