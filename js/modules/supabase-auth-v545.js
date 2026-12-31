@@ -566,8 +566,9 @@
     } else {
       bodyHtml =
         '<div class="skd-flow-steps">' +
+          '<div class="skd-flow-st"><span class="skd-flow-n is-done">✓</span><span><b>Tidak perlu bayar lagi!</b> Khusus pengguna lama dari <code>yudhapratama14.github.io/CPNS</code> yang sudah punya kode progres, cukup tautkan sekali ke akun Google di bawah.</span></div>' +
           '<div class="skd-flow-st"><span class="skd-flow-n' + (u ? ' is-done' : '') + '">' + (u ? '✓' : '1') + '</span><span>' + (u ? '<b>Sudah masuk Google</b>. Lanjut masukkan kode progres lamamu di bawah.' : '<b>Masuk Google (1 klik)</b> dulu supaya kode lamamu bisa dipindahkan permanen ke akun Google.') + '</span></div>' +
-          '<div class="skd-flow-st"><span class="skd-flow-n">2</span><span><b>Tautkan Kode Progres lama</b> (8 huruf/angka, contoh: <b>ADMP RO99</b>). Setelah terverifikasi, akunmu langsung jadi <b>Saku Pro permanen</b> tanpa perlu ketik kode lagi!</span></div>' +
+          '<div class="skd-flow-st"><span class="skd-flow-n">2</span><span><b>Tautkan Kode Progres lama</b> (8 huruf/angka, contoh: <b>ADMP RO99</b>). Setelah terverifikasi, akunmu langsung aktif <b>Saku Pro permanen</b> tanpa bayar ulang dan tanpa perlu ketik kode lagi!</span></div>' +
         '</div>' +
         (u
           ? '<div class="skd-pg-leg-f" style="max-width:100%">' +
