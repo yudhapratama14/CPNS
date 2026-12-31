@@ -143,6 +143,9 @@
   }
   function shuffleOpts(q) {
     if (!q || !Array.isArray(q.o) || q.o.length !== 5 || q.fig) return q;
+    if (/\b[A-E]\.\s|\bopsi\s+[A-E]\b|\b[A-E]\s+(?:benar|salah)\b|\bkunci\s+[A-E]\b|\([A-E]\s+(?:benar|salah)\)/i.test(String(q.e || ""))) {
+      return q;
+    }
     var hasS = Array.isArray(q.s) && q.s.length === 5;
     var hasR = Array.isArray(q.r) && q.r.length === 5;
     var isTkp = /TKP/i.test(q.g || "");

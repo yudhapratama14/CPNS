@@ -10028,3 +10028,66 @@ html[data-theme="dark"] .ar-sf-b.on {
     font-size: 15.5px;
   }
 }
+
+/* v589: Fix 7 temuan audit live Chrome (duplikat A-A+ CAT, Mode Ringan sidebar, kw-more dark, uret dark, mobile FAB) */
+#ar .ar-chs .qfs {
+  display: none !important;
+}
+#ar .ar-fz-grp {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  vertical-align: middle !important;
+}
+#ar .ar-fz-grp .ar-fz-pct {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1 !important;
+}
+#ar.ar-cat .card {
+  padding-bottom: 84px !important;
+}
+@media (min-width: 900px) {
+  html body:not(.nav-collapsed) #nav #skdLiteBtn {
+    gap: 6px !important;
+    padding: 5px 8px 5px 6px !important;
+  }
+  html body:not(.nav-collapsed) #nav #skdLiteBtn .skd-lite-lbl {
+    gap: 7px !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  html body:not(.nav-collapsed) #nav #skdLiteBtn .skd-lite-lbl span {
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+}
+html body .kw-more,
+html[data-theme="dark"] body .kw-more {
+  width: auto !important;
+  min-width: max-content !important;
+  flex: none !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+html[data-theme="dark"] body #lesson .skd-uret-fold,
+html[data-theme="dark"] body #lesson .skd-uret-fold > summary,
+html[data-theme="dark"] body #lesson .skd-uret-fold .skd-uret-body,
+html[data-theme="dark"] body #lesson .skd-uret-card {
+  background-color: #151e2e !important;
+  background-image: none !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+@media (max-width: 899px) {
+  #skdPadBtn {
+    bottom: calc(134px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    left: auto !important;
+  }
+  #lesson .lf-toc {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 12px !important;
+    right: auto !important;
+  }
+}
