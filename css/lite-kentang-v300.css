@@ -8874,70 +8874,121 @@ html.skd-sb-pro-on #view-progres #pdBar {
   display: none !important;
 }
 
-/* v555: Desain tombol Bayar lewat Saweria yang rapi, modern, dan mudah dikenali */
-.pd-saweria {
+/* v556: Desain modern & lega untuk area upload bukti pembayaran, input No HP, dan status box di modal Progres Saya */
+#pdBuy .pd-file {
   display: flex !important;
   align-items: center !important;
-  gap: 12px !important;
+  justify-content: center !important;
   width: 100% !important;
   box-sizing: border-box !important;
-  margin: 10px 0 12px !important;
-  padding: 11px 14px !important;
+  margin: 14px 0 10px !important;
+  padding: 15px 16px !important;
   border-radius: 14px !important;
-  text-decoration: none !important;
-  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%) !important;
-  border: 1.5px solid #F59E0B !important;
-  color: #78350F !important;
-  box-shadow: 0 4px 14px -6px rgba(217, 119, 6, 0.35) !important;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease !important;
+  border: 1.5px dashed rgba(16, 44, 82, 0.34) !important;
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+  cursor: pointer !important;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease !important;
 }
-.pd-saweria:hover {
-  transform: translateY(-1px) !important;
-  border-color: #D97706 !important;
-  box-shadow: 0 8px 20px -8px rgba(217, 119, 6, 0.45) !important;
+#pdBuy .pd-file:hover {
+  border-color: #2563EB !important;
+  background: #EFF6FF !important;
 }
-.pd-saweria .pd-sw-ic {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #F59E0B;
-  color: #FFFFFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.pd-saweria .pd-sw-tx {
+#pdBuy .pd-up-in {
   display: flex;
   flex-direction: column;
-  gap: 1px;
-  text-align: left;
-  flex: 1;
-  min-width: 0;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
 }
-.pd-saweria .pd-sw-tx b {
+#pdBuy .pd-up-in svg {
+  color: #1D4ED8;
+  margin-bottom: 2px;
+}
+#pdBuy .pd-up-in b {
   font-size: 13.8px;
-  font-weight: 800;
-  line-height: 1.25;
-  color: #78350F;
+  font-weight: 700;
+  color: #0F172A;
 }
-.pd-saweria .pd-sw-tx small {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #92400E;
-  opacity: 0.85;
+#pdBuy .pd-up-in small {
+  font-size: 11.8px;
+  color: #64748B;
+  font-weight: 500;
 }
-.pd-saweria .pd-sw-ar {
-  font-size: 16px;
-  font-weight: 800;
-  color: #B45309;
-  flex: none;
+#pdBuy .pd-txt {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 10px 0 6px !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(15, 41, 74, 0.16) !important;
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  font-size: 13.5px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
 }
-html[data-theme="dark"] .pd-saweria {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(217, 119, 6, 0.22) 100%) !important;
-  border-color: rgba(251, 191, 36, 0.45) !important;
-  color: #FEF3C7 !important;
+#pdBuy .pd-txt:focus {
+  outline: none !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
 }
-html[data-theme="dark"] .pd-saweria .pd-sw-tx b { color: #FEF3C7; }
-html[data-theme="dark"] .pd-saweria .pd-sw-tx small { color: #FDE68A; }
-html[data-theme="dark"] .pd-saweria .pd-sw-ar { color: #FBBF24; }
+#pdBuy .pd-i {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: #64748B !important;
+  margin: 4px 2px 12px !important;
+}
+#pdBuy .pd-m {
+  margin: 10px 0 12px !important;
+  padding: 11px 14px !important;
+  border-radius: 12px !important;
+  background: #EFF6FF !important;
+  border: 1px solid #BFDBFE !important;
+  color: #1E3A8A !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+}
+#pdBuy .pd-m.err {
+  background: #FEF2F2 !important;
+  border-color: #FECACA !important;
+  color: #991B1B !important;
+}
+#pdBuy .pd-m.ok {
+  background: #ECFDF5 !important;
+  border-color: #A7F3D0 !important;
+  color: #065F46 !important;
+}
+html[data-theme="dark"] #pdBuy .pd-file {
+  background: rgba(30, 41, 59, 0.65) !important;
+  border-color: rgba(148, 163, 184, 0.34) !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] #pdBuy .pd-file:hover {
+  border-color: #60A5FA !important;
+  background: rgba(37, 99, 235, 0.16) !important;
+}
+html[data-theme="dark"] #pdBuy .pd-up-in svg { color: #60A5FA; }
+html[data-theme="dark"] #pdBuy .pd-up-in b { color: #F8FAFC; }
+html[data-theme="dark"] #pdBuy .pd-up-in small { color: #94A3B8; }
+html[data-theme="dark"] #pdBuy .pd-txt {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #F8FAFC !important;
+}
+html[data-theme="dark"] #pdBuy .pd-i { color: #94A3B8 !important; }
+html[data-theme="dark"] #pdBuy .pd-m {
+  background: rgba(37, 99, 235, 0.14) !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+  color: #BFDBFE !important;
+}
+html[data-theme="dark"] #pdBuy .pd-m.err {
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: rgba(248, 113, 113, 0.3) !important;
+  color: #FCA5A5 !important;
+}
+html[data-theme="dark"] #pdBuy .pd-m.ok {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
+  color: #6EE7B7 !important;
+}
