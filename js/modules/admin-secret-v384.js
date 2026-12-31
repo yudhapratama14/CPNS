@@ -513,7 +513,7 @@
     } else if (!filtered.length) {
       rowsHtml = '<div class="adm-empty">Tidak ada donatur yang cocok.</div>';
     } else {
-      rowsHtml = '<div class="adm-list">' + filtered.slice(0, 60).map(function (x) {
+      rowsHtml = '<div class="adm-list">' + filtered.slice(0, 500).map(function (x) {
         var ti = tierInfo(x.v);
         var badge = (state.donFromAdmin && x.nominal)
           ? '<span class="adm-badge ' + ti.cls + '">' + esc(fmtRp(x.nominal)) + '</span>'
@@ -906,7 +906,7 @@
       '</div>' +
       (srvShowPrev ? '<textarea class="adm-prev" id="admSrvPrevTa" readonly>' + esc(buildSurveyPrompt(activeRows)) + '</textarea>' : '');
 
-    var listHtml = visRows.length ? visRows.slice(0, 500).map(function (r) {
+    var listHtml = visRows.length ? visRows.slice(0, 10000).map(function (r) {
       var on = !!srvSel[r.key];
       var isDone = !!doneMap[r.ref];
       return '<div class="adm-row adm-pick adm-srv-row' + (r.saran ? " adm-srv-com" : "") + (on ? " is-sel" : "") + (isDone ? " is-done" : "") + '" data-svk="' + esc(r.key) + '">' +
@@ -1074,7 +1074,7 @@
         var filtered = q ? list.filter(function (x) {
           return String(x.n || "").toLowerCase().indexOf(q) > -1 || String(x.p || "").toLowerCase().indexOf(q) > -1;
         }) : list;
-        wrap.innerHTML = filtered.length ? ('<div class="adm-list">' + filtered.slice(0, 60).map(function (x) {
+        wrap.innerHTML = filtered.length ? ('<div class="adm-list">' + filtered.slice(0, 500).map(function (x) {
           var ti = tierInfo(x.v);
           var badge = (state.donFromAdmin && x.nominal)
             ? '<span class="adm-badge ' + ti.cls + '">' + esc(fmtRp(x.nominal)) + '</span>'
