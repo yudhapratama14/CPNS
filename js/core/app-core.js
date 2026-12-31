@@ -19,20 +19,25 @@ document.head.appendChild(st);
 /* v494: feTurbulence/feDisplacementMap #bdwob dihapus agar iPhone/iOS tidak OOM crash & HP tidak lag */
 const S='stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
 const rows=[["BAHASA","Bahasa Indonesia"],["BENDERA","Merah Putih"],["LAMBANG","Garuda Pancasila"],["LAGU","Indonesia Raya ♪"],["SEMBOYAN","Bhinneka Tunggal Ika"],["DASAR","Pancasila"]];
-const ID=`<div class="dwg"><svg class="dw" viewBox="0 0 340 300" role="img" aria-label="KTP bangsa Indonesia berisi enam identitas nasional, dan keberagaman yang dipersatukan">
-<text x="6" y="24" font-size="26" font-weight="700">KTP-nya bangsa Indonesia</text>
-<g filter="url(#bdwob)"><path d="M8 31q80 6 200 0" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round"/>
-<rect x="8" y="42" width="324" height="170" rx="14" fill="#FFE9A0" fill-opacity=".8" ${S}/>
-<rect x="20" y="56" width="62" height="22" fill="#E5484D" ${S}/><rect x="20" y="78" width="62" height="22" fill="#fff" ${S}/>
-<path d="M30 112h42v26q0 16-21 24q-21-8-21-24z" fill="#FFD66B" ${S}/>
-${rows.map((r,i)=>`<path d="M92 ${72+i*26}h232" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="3 4"/>`).join("")}</g>
-<text x="51" y="145" font-size="22" text-anchor="middle">★</text><text x="51" y="188" font-size="17" text-anchor="middle">foto =</text><text x="51" y="204" font-size="17" text-anchor="middle">bendera</text>
-${rows.map((r,i)=>`<text class="lb" x="94" y="${67+i*26}">${r[0]}</text><text x="160" y="${69+i*26}" font-size="20" font-weight="700"${r[1].length>13?' textLength="168" lengthAdjust="spacingAndGlyphs"':''}>${r[1]}</text>`).join("")}
-<text x="6" y="238" font-size="23" font-weight="700">Keberagaman = kekayaan</text>
-<g filter="url(#bdwob)">${[["#FF9F9F","suku",44],["#9FD8FF","agama",116],["#B6E8A5","budaya",188],["#FFD66B","adat",260]].map(c=>`<circle cx="${c[2]}" cy="262" r="24" fill="${c[0]}" ${S}/><path d="M${c[2]} 286q0 8 ${(170-c[2])*0.35} 8" fill="none" ${S}/>`).join("")}
-<path d="M30 296q140 10 280 0" fill="none" stroke="#1FA971" stroke-width="3.4" stroke-linecap="round"/></g>
-${[["suku",44],["agama",116],["budaya",188],["adat",260]].map(c=>`<text x="${c[1]}" y="268" font-size="17" text-anchor="middle" font-weight="700">${c[0]}</text>`).join("")}
-<text x="326" y="256" font-size="16" text-anchor="end" fill="#0F7B52" style="fill:#0F7B52">beda-beda,</text><text x="326" y="272" font-size="16" text-anchor="end" style="fill:#0F7B52">satu bangsa</text></svg>
+const ID=`<div class="dwg"><svg class="dw" viewBox="0 0 420 348" role="img" aria-label="Kartu Identitas Nasional Republik Indonesia berisi enam unsur beserta pasal UUD 1945 dan keberagaman yang dipersatukan" style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+<rect x="8" y="8" width="404" height="206" rx="14" fill="#FFFDF7" stroke="#CBD5E1" stroke-width="1.6"/>
+<path d="M8 22a14 14 0 0 1 14-14h376a14 14 0 0 1 14 14v24H8Z" fill="#102C52"/>
+<rect x="8" y="46" width="404" height="3.5" fill="#DC2626"/>
+<text x="22" y="31" font-size="11.5" font-weight="800" fill="#FFFFFF" letter-spacing="0.6">KARTU IDENTITAS NASIONAL · RI</text>
+<text x="398" y="31" font-size="10.5" font-weight="700" fill="#93C5FD" text-anchor="end">UUD NRI 1945</text>
+<rect x="22" y="62" width="76" height="50" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+<path d="M22 68a6 6 0 0 1 6-6h64a6 6 0 0 1 6 6v19H22Z" fill="#DC2626"/>
+<rect x="22" y="122" width="76" height="76" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+<path d="M60 132l17 6v16c0 11-7.5 18.5-17 22-9.5-3.5-17-11-17-22v-16Z" fill="#FBBF24" stroke="#92400E" stroke-width="1.3"/>
+<text x="60" y="160" font-size="17" font-weight="800" fill="#78350F" text-anchor="middle">★</text>
+<text x="60" y="189" font-size="9.5" font-weight="700" fill="#92400E" text-anchor="middle">6 Ciri Khas</text>
+${[["BENDERA","Sang Merah Putih","Pasal 35"],["BAHASA","Bahasa Indonesia","Pasal 36"],["LAMBANG","Garuda Pancasila","Pasal 36A"],["SEMBOYAN","Bhinneka Tunggal Ika","Pasal 36A"],["LAGU","Indonesia Raya","Pasal 36B"],["DASAR","Pancasila","Pembukaan"]].map((r,i)=>{const y=74+i*24;return`${i?'<line x1="112" y1="'+(y-14)+'" x2="398" y2="'+(y-14)+'" stroke="#E2E8F0" stroke-width="1"/>':''}<text x="112" y="${y}" font-size="9.5" font-weight="700" fill="#64748B">${r[0]}</text><text x="176" y="${y}" font-size="12.5" font-weight="800" fill="#0F172A">${r[1]}</text><rect x="334" y="${y-11}" width="64" height="16" rx="8" fill="#EFF6FF"/><text x="366" y="${y}" font-size="9.2" font-weight="700" fill="#1D4ED8" text-anchor="middle">${r[2]}</text>`}).join("")}
+<text x="10" y="238" font-size="13.5" font-weight="800" fill="#0F294A">Keberagaman = Kekayaan Bangsa</text>
+${[["#FEE2E2","#991B1B","Suku",10],["#E0F2FE","#075985","Agama",114],["#DCFCE7","#166534","Budaya",218],["#FEF3C7","#92400E","Adat",322]].map(c=>`<rect x="${c[3]}" y="248" width="88" height="32" rx="10" fill="${c[0]}" stroke="${c[1]}" stroke-opacity=".28" stroke-width="1.2"/><text x="${c[3]+44}" y="268.5" font-size="12.5" font-weight="800" fill="${c[1]}" text-anchor="middle">${c[2]}</text><line x1="${c[3]+44}" y1="280" x2="${c[3]+44}" y2="294" stroke="#94A3B8" stroke-width="1.4"/>`).join("")}
+<path d="M54 294H366M210 294v12" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
+<rect x="64" y="306" width="292" height="32" rx="16" fill="#DCFCE7" stroke="#15803D" stroke-width="1.4"/>
+<text x="210" y="326.5" font-size="12.5" font-weight="800" fill="#14532D" text-anchor="middle">Berbeda-beda, tetap Satu Bangsa (NKRI)</text>
+</svg>
 <div class="dwc"><span class="dw-k">Identitas nasional</span> = ciri khas yang membedakan Indonesia dari bangsa lain: enam di KTP itu. <span class="dw-k">Keberagaman</span> suku, agama, dan budaya dipersatukan jadi kekayaan bangsa.</div></div>`;
 if(typeof MATERI!=="undefined"&&typeof MATERI.nas==="string")MATERI.nas=MATERI.nas.replace(/(<h4>Identitas nasional<\/h4>)<ul>[\s\S]*?<\/ul>/,(m,a)=>a+ID);
 const R=[["#1FA971","RASA · Cinta tanah air","Di hati, urusan pribadi. Tanya: “dia merasakan apa?”","Kata kunci: sayang, bangga, kangen kampung."],["#3B82F6","PAHAM · Nasionalisme","Di kepala, urusan bersama. Tanya: “dia sadar kita satu bangsa?”","Kata kunci: persatuan, kepentingan bangsa di atas golongan."],["#E5484D","SEMANGAT · Patriotisme","Di jiwa, ada harga yang dibayar. Tanya: “apa yang rela dikorbankan?”","Kata kunci: berani, rela berkorban, setia."],["#6C5CE7","TINDAKAN · Bela negara","Di tangan, jadi kewajiban warga. Tanya: “apa perbuatan nyatanya?”","Kata kunci: kewajiban hukum, taat aturan, bayar pajak, bekerja jujur."]];
