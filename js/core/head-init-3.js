@@ -100,7 +100,10 @@ var K='#1E293B',S=''
 +'<path d="M13 24.2v5.4" fill="none" stroke="#FDE68A" stroke-width="2.3" stroke-linecap="round" opacity=".9"/>'
 +'<ellipse cx="23" cy="19.2" rx="13.5" ry="3.6" fill="#7C3F1D" stroke="'+K+'" stroke-width="2"/>'
 +'<ellipse cx="23" cy="19.4" rx="11" ry="2.2" fill="#B4693A" opacity=".55"/>'
-+'<path d="M23 20.7c-2.2-1.1-2.8-2.4-1.6-3.1.7-.4 1.4 0 1.6.6.2-.6.9-1 1.6-.6 1.2.7.6 2-1.6 3.1z" fill="#FFF7ED"/>';
++'<path d="M23 20.7c-2.2-1.1-2.8-2.4-1.6-3.1.7-.4 1.4 0 1.6.6.2-.6.9-1 1.6-.6 1.2.7.6 2-1.6 3.1z" fill="#FFF7ED"/>'
++'<g class="kc-eyes"><ellipse cx="17.8" cy="29" rx="2.1" ry="2.5" fill="'+K+'"/><ellipse cx="28.2" cy="29" rx="2.1" ry="2.5" fill="'+K+'"/><circle cx="18.5" cy="28" r=".75" fill="#FFFFFF"/><circle cx="28.9" cy="28" r=".75" fill="#FFFFFF"/></g>'
++'<ellipse cx="14.2" cy="32.4" rx="2" ry="1.2" fill="#FDA4AF" opacity=".62"/><ellipse cx="31.8" cy="32.4" rx="2" ry="1.2" fill="#FDA4AF" opacity=".62"/>'
++'<path d="M20.6 32.8q2.4 3.1 4.8 0z" fill="#E8606E" stroke="'+K+'" stroke-width="1.4" stroke-linejoin="round"/>';
 function skin(){document.querySelectorAll('.kopi-ic svg:not([data-kx])').forEach(function(s){s.setAttribute('data-kx','1');s.innerHTML=S})}
 var q;function go(){if(q)return;q=requestAnimationFrame(function(){q=0;skin()})}
 function init(){skin();setTimeout(skin,800)}
