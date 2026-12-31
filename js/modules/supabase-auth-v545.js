@@ -18,10 +18,13 @@
       var st = document.createElement("style");
       st.id = "skdMigCss";
       st.textContent =
+        "@keyframes skdBorderSpin{0%{transform:translate(-50%,-50%) rotate(0deg)}100%{transform:translate(-50%,-50%) rotate(360deg)}}" +
         "html.skd-mig-lock,html.skd-mig-lock body{overflow:hidden!important}" +
-        "#skdMigOv{position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.74);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}" +
-        ".skd-mig-card{width:100%;max-width:472px;max-height:92vh;overflow-y:auto;background:#fff;color:#0F172A;border-radius:18px;padding:22px 22px 20px;box-shadow:0 24px 56px rgba(15,23,42,.26);border:1px solid #E2E8F0;border-top:4px solid #102C52;font-family:var(--font,system-ui,-apple-system,sans-serif)}" +
-        "html[data-theme='dark'] .skd-mig-card{background:#111827;color:#F8FAFC;border-color:rgba(148,163,184,.2);border-top-color:#3B82F6}" +
+        "#skdMigOv{position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.76);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}" +
+        ".skd-mig-shell{position:relative;width:100%;max-width:476px;padding:2.5px;border-radius:20px;overflow:hidden;box-shadow:0 26px 64px rgba(10,22,46,.42)}" +
+        ".skd-mig-shell::before{content:'';position:absolute;top:50%;left:50%;width:160%;aspect-ratio:1;background:conic-gradient(from 0deg,#102C52 0deg,#38BDF8 75deg,#E2E8F0 140deg,#10B981 205deg,#F59E0B 280deg,#102C52 360deg);animation:skdBorderSpin 5.5s linear infinite;pointer-events:none}" +
+        ".skd-mig-card{position:relative;z-index:1;width:100%;box-sizing:border-box;max-height:calc(92vh - 5px);overflow-y:auto;background:#fff;color:#0F172A;border-radius:17.5px;padding:22px 22px 20px;font-family:var(--font,system-ui,-apple-system,sans-serif)}" +
+        "html[data-theme='dark'] .skd-mig-card{background:#111827;color:#F8FAFC}" +
         ".skd-mig-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}" +
         ".skd-mig-brand img{width:36px;height:36px;border-radius:10px;border:1px solid #E2E8F0;flex:none}" +
         "html[data-theme='dark'] .skd-mig-brand img{border-color:rgba(148,163,184,.22)}" +
@@ -61,7 +64,7 @@
         ".skd-mig-portal::after{animation-delay:1.1s}" +
         ".skd-mig-pcore{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E0F2FE 0%,#38BDF8 55%,#1D4ED8 100%);color:#08203E;font-size:12.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(56,189,248,.65);animation:skdWarpCore 2.2s ease-in-out infinite}" +
         ".skd-mig-pring{position:absolute;inset:-2px;border-radius:50%;border:1.5px dashed rgba(186,230,253,.6);animation:skdWarpSpin 7s linear infinite;pointer-events:none}" +
-        "@media (prefers-reduced-motion:reduce){.skd-mig-go::after,.skd-mig-portal::before,.skd-mig-portal::after,.skd-mig-pcore,.skd-mig-pring{animation:none!important}}" +
+        "@media (prefers-reduced-motion:reduce){.skd-mig-shell::before,.skd-mig-go::after,.skd-mig-portal::before,.skd-mig-portal::after,.skd-mig-pcore,.skd-mig-pring{animation:none!important}}" +
         ".skd-mig-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
         ".skd-mig-subbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px 12px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-weight:600;font-size:12.6px;cursor:pointer}" +
         ".skd-mig-subbtn:hover{background:#F8FAFC}" +
@@ -74,7 +77,7 @@
       ov.setAttribute("aria-modal", "true");
       ov.setAttribute("aria-label", "Saku CPNS pindah ke sakucpns.my.id");
       ov.innerHTML =
-        '<div class="skd-mig-card">' +
+        '<div class="skd-mig-shell"><div class="skd-mig-card">' +
           '<div class="skd-mig-brand">' +
             '<img src="./icon-192.png" alt="Saku CPNS" width="36" height="36">' +
             '<div><b>Saku CPNS</b><small>Pengumuman Pindah Alamat Resmi</small></div>' +
@@ -99,7 +102,7 @@
             '<button type="button" class="skd-mig-subbtn" id="skdMigShare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Bagikan ke Teman</span></button>' +
             '<button type="button" class="skd-mig-subbtn" id="skdMigCopyU"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin Link</span></button>' +
           '</div>' +
-        '</div>';
+        '</div></div>';
       document.documentElement.classList.add("skd-mig-lock");
       document.body.appendChild(ov);
       var goA = document.getElementById("skdMigGo");
@@ -723,7 +726,7 @@
               '<div class="skd-pg-sub">Materi 25 Bab, Latihan &amp; Tryout CAT tetap <b>100% gratis</b>. Pilih jalurmu di bawah untuk aktifkan Saku Pro (Rp10.000 sekali bayar):</div>' +
             '</div>' +
           '</div>' +
-        '</div>';
+        '</div></div>';
     }
 
     var isBaru = activeFlowTab === "baru";
