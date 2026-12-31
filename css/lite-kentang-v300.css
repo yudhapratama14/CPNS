@@ -9253,14 +9253,43 @@ html[data-theme="dark"] .pd-gm-ok {
   }
 }
 
-/* v572 (#SV-OQ11): Mode "Teks Saja" untuk pembaca yang lebih nyaman tanpa gambar/coretan stikman */
+/* v572/v574 (#SV-OQ11): Mode "Teks Saja" untuk pembaca yang lebih nyaman tanpa gambar/coretan stikman */
 html.skd-text-only #lesson .lc.materi .dwg,
 html.skd-text-only #lesson .lc.materi .dd,
 html.skd-text-only #lesson .lc.materi .cr-b,
 html.skd-text-only #lesson .lc.materi .skd-buku-card .bk-row svg,
 html.skd-text-only #lesson .lc.materi .skd-buku-card .bk-svg,
+html.skd-text-only #lesson .lc.materi .twk-up-card .bk-svg,
+html.skd-text-only #lesson .skd-tujuan-card .tuj-head svg,
 html.skd-text-only #lesson .lc.materi .skd-uret-fold {
   display: none !important;
+}
+
+/* v574: Fix 4 bug overlap hasil audit live Chrome (Tampilan Ringkas vs logo, #pdResumePill, #skdPadBtn vs .lf-toc di HP) */
+@media (min-width: 900px) {
+  .home-hero .home-logo {
+    margin-top: 30px !important;
+  }
+}
+.pd-resume-pill {
+  top: 12px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  z-index: 10080 !important;
+}
+@media (max-width: 899px) {
+  .lf-toc {
+    left: 14px !important;
+    right: auto !important;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #skdPadBtn {
+    right: 14px !important;
+    left: auto !important;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
 
 /* v572 (#SV-3MZ4): Hierarki sidebar lebih simpel (5 menu belajar utama menonjol, utilitas sekunder tenang) */
