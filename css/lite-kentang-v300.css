@@ -8869,6 +8869,8 @@ html[data-theme="dark"] .ob-card {
   border-width: 3px !important;
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16), 0 0 0 9999px rgba(15, 23, 42, 0.48) !important;
 }
+html.skd-sb-on #view-progres .pd-bar,
+html.skd-sb-on #view-progres #pdBar,
 html.skd-sb-pro-on #view-progres .pd-bar,
 html.skd-sb-pro-on #view-progres #pdBar {
   display: none !important;

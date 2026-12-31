@@ -483,6 +483,7 @@
   var activeFlowTab = "baru";
 
   function syncProBodyClass() {
+    document.documentElement.classList.add("skd-sb-on");
     var on = !!(state.sess && state.sess.user && hasLocalPro());
     document.documentElement.classList.toggle("skd-sb-pro-on", on);
     if (on && typeof window.__pgRender === "function") {

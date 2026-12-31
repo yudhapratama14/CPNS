@@ -864,7 +864,7 @@ function lockHtml(){
    +'<ul class="pg-perk"><li><b>Akun Cloud Permanen:</b> simpan &amp; sinkron 1-klik antar HP dan Laptop</li><li><b>Ringkasan Audio 25 Bab</b> (TWK, TIU, TKP) + kontrol kecepatan 1x-1,5x</li><li><b>Download PDF</b> pembahasan Tryout, ringkasan bab &amp; Cheat-Sheet A4</li><li><b>Analitik Lengkap:</b> Peta kelemahan, prediksi skor hari H &amp; rencana belajar</li></ul>'
    +'<details class="pg-more"><summary>Lihat rincian fitur lainnya</summary><ul class="pg-perk"><li>Target skor per subtes &amp; perbandingan 2 percobaan tryout</li><li>Analisis kecepatan, jenis kesalahan, &amp; posisi ranking</li><li>Ujian khusus soal salah lintas bab, rekap mingguan, lencana &amp; backup 3 versi</li></ul></details>'
    +'<div class="pg-why"><b>Semua materi, soal &amp; tryout tetap 100% gratis.</b> Rp10.000 sekali bayar hanya untuk biaya server cloud &amp; audio.</div><div class="pg-price"><b>Rp10.000</b><span>sekali bayar, permanen</span></div><p class="pg-count" id="pgCount" hidden></p>'
-   +'<button type="button" class="bp-btn pri wide" data-pd>Aktifkan Akun Cloud (Rp10.000)</button><button type="button" class="pg-link" data-pd data-pdtab="terima">Sudah punya kode? Masuk / Pulihkan</button></div>'
+   +'<button type="button" class="bp-btn pri wide" data-pd>Aktifkan Saku Pro (Rp10.000)</button><button type="button" class="pg-link" data-pd data-pdtab="terima">Sudah punya kode? Masuk / Pulihkan</button></div>'
    +'<div class="skd-pv-tabs" role="tablist" aria-label="Pilih contoh fitur Progres Saya">'
      +'<button type="button" role="tab" class="is-on" data-pvt="0" aria-selected="true">Audio &amp; Peta</button>'
      +'<button type="button" role="tab" data-pvt="1" aria-selected="false">Prediksi &amp; Tren</button>'
