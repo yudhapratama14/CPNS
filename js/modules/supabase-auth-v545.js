@@ -31,8 +31,9 @@
         ".skd-mig-route{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;background:#F8FAFC;border:1px solid #E2E8F0;margin-bottom:14px;font-size:12px}" +
         "html[data-theme='dark'] .skd-mig-route{background:rgba(255,255,255,.04);border-color:rgba(148,163,184,.16)}" +
         ".skd-mig-old{color:#94A3B8;text-decoration:line-through;font-family:ui-monospace,SFMono-Regular,monospace;font-size:11.5px}" +
-        ".skd-mig-new{font-weight:800;color:#102C52;background:#EFF6FF;padding:2px 8px;border-radius:6px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px}" +
-        "html[data-theme='dark'] .skd-mig-new{color:#93C5FD;background:rgba(37,99,235,.22)}" +
+        ".skd-mig-new{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#102C52;background:#EFF6FF;border:1px solid #BFDBFE;padding:3px 9px;border-radius:7px;font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px;text-decoration:none;transition:background .15s,border-color .15s,transform .12s}" +
+        ".skd-mig-new:hover{background:#DBEAFE;border-color:#93C5FD;transform:translateY(-1px)}" +
+        "html[data-theme='dark'] .skd-mig-new{color:#93C5FD;background:rgba(37,99,235,.22);border-color:rgba(96,165,250,.35)}" +
         ".skd-mig-card h2{margin:0 0 10px;font-size:18.5px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:inherit}" +
         ".skd-mig-card p{margin:0 0 10px;font-size:13.3px;line-height:1.58;color:#334155}" +
         "html[data-theme='dark'] .skd-mig-card p{color:#CBD5E1}" +
@@ -46,8 +47,15 @@
         "html[data-theme='dark'] .skd-mig-kode{background:rgba(16,185,129,.12);border-color:rgba(52,211,153,.28);color:#6EE7B7}" +
         ".skd-mig-kode b{font-size:15px;letter-spacing:.08em;display:block;margin-top:2px}" +
         ".skd-mig-copyk{padding:6px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer}" +
-        ".skd-mig-go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;background:#102C52;color:#fff;font-weight:700;font-size:14px;text-decoration:none;text-align:center;margin-bottom:8px}" +
-        "html[data-theme='dark'] .skd-mig-go{background:#2563EB}" +
+        "@keyframes skdMigSheen{0%,62%{transform:translateX(-140%) skewX(-22deg)}100%{transform:translateX(260%) skewX(-22deg)}}" +
+        "@keyframes skdMigNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}" +
+        ".skd-mig-go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;padding:14px 18px;border-radius:14px;background:linear-gradient(180deg,#163B70 0%,#0E284E 100%);color:#fff;font-weight:800;font-size:14.5px;letter-spacing:.005em;text-decoration:none;text-align:center;margin-bottom:9px;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 24px -8px rgba(14,40,78,.6),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .16s ease,box-shadow .16s ease}" +
+        ".skd-mig-go::after{content:'';position:absolute;top:0;left:0;width:42%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);pointer-events:none;animation:skdMigSheen 3.2s ease-in-out infinite}" +
+        ".skd-mig-go:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(14,40,78,.7),inset 0 1px 0 rgba(255,255,255,.28)}" +
+        ".skd-mig-go:active{transform:translateY(0)}" +
+        ".skd-mig-go .skd-mig-ar{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;animation:skdMigNudge 1.6s ease-in-out infinite}" +
+        "html[data-theme='dark'] .skd-mig-go{background:linear-gradient(180deg,#3B82F6 0%,#1D4ED8 100%);box-shadow:0 10px 24px -8px rgba(37,99,235,.55),inset 0 1px 0 rgba(255,255,255,.25)}" +
+        "@media (prefers-reduced-motion:reduce){.skd-mig-go::after,.skd-mig-go .skd-mig-ar{animation:none!important}}" +
         ".skd-mig-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
         ".skd-mig-subbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px 12px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-weight:600;font-size:12.6px;cursor:pointer}" +
         ".skd-mig-subbtn:hover{background:#F8FAFC}" +
@@ -68,7 +76,7 @@
           '<div class="skd-mig-route">' +
             '<span class="skd-mig-old">yudhapratama14.github.io/CPNS</span>' +
             '<span aria-hidden="true">→</span>' +
-            '<span class="skd-mig-new">sakucpns.my.id</span>' +
+            '<a class="skd-mig-new" href="https://sakucpns.my.id">sakucpns.my.id ↗</a>' +
           '</div>' +
           '<h2>Mohon Maaf Sebesar-Besarnya, Saku CPNS Resmi Pindah ke sakucpns.my.id</h2>' +
           '<p>Halo Pejuang CPNS, aku sebagai pembuat Saku CPNS memohon maaf yang sebesar-besarnya atas ketidaknyamanan perpindahan alamat web ini.</p>' +
@@ -80,7 +88,7 @@
           (savedKode
             ? '<div class="skd-mig-kode"><div><span>Kode Progres lama di perangkat ini terdeteksi:</span><b>' + savedKode + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigCopyK">Salin Kode</button></div>'
             : '') +
-          '<a class="skd-mig-go" href="https://sakucpns.my.id">Beralih ke sakucpns.my.id →</a>' +
+          '<a class="skd-mig-go" href="https://sakucpns.my.id"><span>Beralih ke sakucpns.my.id Sekarang</span><span class="skd-mig-ar" aria-hidden="true">→</span></a>' +
           '<div class="skd-mig-row">' +
             '<button type="button" class="skd-mig-subbtn" id="skdMigShare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Bagikan ke Teman</span></button>' +
             '<button type="button" class="skd-mig-subbtn" id="skdMigCopyU"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin Link</span></button>' +
