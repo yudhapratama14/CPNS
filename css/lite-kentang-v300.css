@@ -8755,3 +8755,56 @@ html[data-theme="dark"] #lesson .lc.materi .skd-ls-stages {
 html[data-theme="dark"] #lesson .lc.materi details.mc:hover {
   border-color: rgba(148, 163, 184, 0.34) !important;
 }
+
+/* v547: Ritme vertikal sidebar desktop agar semua menu pas terlihat di layar laptop (720px-860px) tanpa terasa mepet */
+@media (min-width: 900px) and (max-height: 900px) {
+  html body:not(.nav-collapsed) #nav {
+    padding: 14px 12px 10px !important;
+  }
+  html body:not(.nav-collapsed) #nav .brand {
+    margin: 0 0 10px !important;
+    padding: 0 6px 10px !important;
+    gap: 10px !important;
+  }
+  html body:not(.nav-collapsed) #nav .brand-mark {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-search,
+  html body:not(.nav-collapsed) #nav .sb-find {
+    margin-bottom: 8px !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-list {
+    gap: 2px !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-list::before {
+    padding: 2px 10px 4px !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-btn,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn,
+  html body:not(.nav-collapsed) #nav #skdInfoBtn,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn,
+  html body:not(.nav-collapsed) #nav #skdAuthBtn {
+    min-height: 36px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    margin-top: 1px !important;
+    margin-bottom: 1px !important;
+    gap: 10px !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-btn svg,
+  html body:not(.nav-collapsed) #nav .skd-lite-ic,
+  html body:not(.nav-collapsed) #nav .skd-info-ic,
+  html body:not(.nav-collapsed) #nav .skd-pwa-ic,
+  html body:not(.nav-collapsed) #nav #skdAuthBtn .skd-nav-av {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-btn svg {
+    padding: 6px !important;
+    border-radius: 9px !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-me {
+    padding-top: 6px !important;
+  }
+}
