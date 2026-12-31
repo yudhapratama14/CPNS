@@ -775,6 +775,8 @@
         '<div class="skd-dr-top">' +
           '<div class="skd-dr-title-wrap"><span class="skd-dr-cat">' + esc(it.g) + '</span><h3>' + esc(title) + '</h3></div>' +
           '<div class="skd-dr-top-acts">' +
+            '<button type="button" class="skd-dr-fz" onclick="window.__skdStepFz&&window.__skdStepFz(-1)" title="Perkecil soal & opsi">A-</button>' +
+            '<button type="button" class="skd-dr-fz" onclick="window.__skdStepFz&&window.__skdStepFz(1)" title="Perbesar soal & opsi">A+</button>' +
             '<button type="button" class="skd-dr-tbtn' + (timerOn ? ' is-on' : '') + '" id="drTimerBtn" title="Toggle target 50 detik per soal">⏱ ' + (timerOn ? '50d' : 'Timer') + '</button>' +
             '<button type="button" class="skd-dr-x" id="drX" aria-label="Tutup">' + IC_CLOSE + '</button>' +
           '</div>' +

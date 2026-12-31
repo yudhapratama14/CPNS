@@ -9486,3 +9486,74 @@ html[data-theme="dark"] .skd-wip-del {
   content-visibility: auto;
   contain-intrinsic-size: auto 150px;
 }
+
+/* v580 (#SV-EZ8J): Kontrol perbesar/perkecil soal & mode Muat 1 Layar di CAT & Drilling */
+.ar-fz-pct {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.75;
+  padding: 0 3px;
+  min-width: 34px;
+  text-align: center;
+}
+.ar-fit-b.on {
+  background: #102c52 !important;
+  color: #fff !important;
+  border-color: #102c52 !important;
+}
+html[data-theme="dark"] .ar-fit-b.on {
+  background: #38bdf8 !important;
+  color: #0f172a !important;
+  border-color: #38bdf8 !important;
+}
+.skd-dr-fz {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 44, 82, 0.2);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-dr-fz {
+  border-color: rgba(148, 163, 184, 0.3);
+}
+#skdDrillBox .skd-dr-q {
+  font-size: calc(15px * var(--skd-fz, 1));
+}
+#skdDrillBox .skd-dr-opt {
+  font-size: calc(14px * var(--skd-fz, 1));
+}
+html[data-fz-compact="1"] #ar.ar-cat .ar-top {
+  padding: 8px 12px !important;
+  margin-bottom: 8px !important;
+  gap: 6px !important;
+}
+html[data-fz-compact="1"] #ar.ar-cat .card {
+  padding: 12px 14px !important;
+}
+html[data-fz-compact="1"] #ar.ar-cat .ar-q {
+  font-size: calc(15px * var(--skd-fz, 0.85)) !important;
+  line-height: 1.42 !important;
+  margin: 8px 0 10px !important;
+}
+html[data-fz-compact="1"] #ar.ar-cat .ar-o {
+  padding: 7px 10px !important;
+  margin-bottom: 5px !important;
+  font-size: calc(14px * var(--skd-fz, 0.85)) !important;
+  line-height: 1.36 !important;
+}
+html[data-fz-compact="1"] #ar.ar-cat .ar-row {
+  margin-top: 8px !important;
+  gap: 6px !important;
+}
+html[data-fz-compact="1"] #skdDrillBox .skd-dr-q {
+  line-height: 1.42 !important;
+  margin: 8px 0 10px !important;
+}
+html[data-fz-compact="1"] #skdDrillBox .skd-dr-opt {
+  padding: 7px 10px !important;
+  line-height: 1.36 !important;
+}

@@ -61,8 +61,19 @@
     });
   }
 
-  /* ---- #16: Font size global merata 75%-135% (sinkron dengan __skdFs, --fs, --qfs, --skd-fz) ---- */
+  /* ---- #16 + #SV-EZ8J: Font size & zoom halaman soal 75%-135% + mode Muat 1 Layar ---- */
   var FZ_STEPS = [0.75, 0.82, 0.9, 1, 1.1, 1.22, 1.35];
+  function syncCompactAttr(v) {
+    var compact = v <= 0.9;
+    document.documentElement.setAttribute("data-fz-compact", compact ? "1" : "0");
+    document.querySelectorAll(".fz-val, .fs-val").forEach(function (el) {
+      el.textContent = Math.round(v * 100) + "%";
+    });
+    document.querySelectorAll(".ar-fit-b").forEach(function (b) {
+      b.classList.toggle("on", compact);
+      b.setAttribute("aria-pressed", String(compact));
+    });
+  }
   function applyFz(v) {
     if (window.__skdFs && typeof window.__skdFs.set === "function") {
       window.__skdFs.set(v);
@@ -74,9 +85,7 @@
       document.documentElement.setAttribute("data-fz-scaled", v === 1 ? "0" : "1");
       lsSet("skd-fz", s);
     }
-    document.querySelectorAll(".fz-val, .fs-val").forEach(function (el) {
-      el.textContent = Math.round(v * 100) + "%";
-    });
+    syncCompactAttr(v);
   }
   window.__skdStepFz = function (dir) {
     var cur = (window.__skdFs && typeof window.__skdFs.get === "function") ? window.__skdFs.get() : (parseFloat(lsGet("skd-fz")) || 1);
@@ -85,16 +94,23 @@
     var nextIdx = Math.max(0, Math.min(FZ_STEPS.length - 1, bestIdx + (dir > 0 ? 1 : -1)));
     var nv = FZ_STEPS[nextIdx];
     applyFz(nv);
-    if (typeof window.__skdToast === "function") window.__skdToast("Ukuran teks: " + Math.round(nv * 100) + "%", 1600);
+    if (typeof window.__skdToast === "function") window.__skdToast("Skala soal: " + Math.round(nv * 100) + "%", 1600);
+    return nv;
+  };
+  window.__skdToggleFit = function () {
+    var cur = (window.__skdFs && typeof window.__skdFs.get === "function") ? window.__skdFs.get() : (parseFloat(lsGet("skd-fz")) || 1);
+    var nv = cur <= 0.9 ? 1 : 0.82;
+    applyFz(nv);
+    if (typeof window.__skdToast === "function") {
+      window.__skdToast(nv <= 0.9 ? "Mode Muat 1 Layar aktif (82%)" : "Skala normal (100%)", 1800);
+    }
     return nv;
   };
   var savedFz = (window.__skdFs && typeof window.__skdFs.get === "function") ? window.__skdFs.get() : parseFloat(lsGet("skd-fz"));
   if (!isNaN(savedFz)) applyFz(savedFz);
   window.addEventListener("skd-fs", function (ev) {
     var v = (ev && ev.detail) || (window.__skdFs && window.__skdFs.get ? window.__skdFs.get() : 1);
-    document.querySelectorAll(".fz-val, .fs-val").forEach(function (el) {
-      el.textContent = Math.round(v * 100) + "%";
-    });
+    syncCompactAttr(v);
   });
 
   /* ---- #25: Mode Sepia (sinkron dengan Pengaturan Tampilan) ---- */
