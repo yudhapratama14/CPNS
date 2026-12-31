@@ -448,6 +448,13 @@
     });
     if (hadCoreUpdate) {
       try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
+      try {
+        var sig = String((lget("skd-progress") || "").length) + ":" + String((lget("arena-hist") || "").length);
+        if (sessionStorage.getItem("skd-sb-reloaded-sig") !== sig) {
+          sessionStorage.setItem("skd-sb-reloaded-sig", sig);
+          setTimeout(function () { location.reload(); }, 700);
+        }
+      } catch (e) {}
     }
     return applied;
   }
@@ -496,13 +503,16 @@
         state.isPro = true;
         lset(PRO_CACHE_KEY, "1");
       }
-      // v577 (#SV-WCG0/#SV-YU0K): Tarik otomatis 1x progres lama dari server sebelumnya jika akun sudah tertaut kode lama
-      if (state.legacyCode && state.legacyCode !== "ADMPRO99" && lget("skd-sb-legacy-pulled") !== state.legacyCode && window.SAKU_ENDPOINT) {
-        var devIdAuto = lget("rk-dev") || ("sb" + String(state.sess.user.id || "web12345").replace(/[^a-z0-9]/gi, "").slice(0, 18));
+      // v586: Tarik otomatis progres lama dari server sebelumnya jika belum berhasil ditarik (hanya tandai selesai jika pulledN > 0)
+      if (state.legacyCode && state.legacyCode !== "ADMPRO99" && lget("skd-sb-legacy-pulled-v2") !== state.legacyCode && window.SAKU_ENDPOINT) {
+        var rawDevAuto = lget("rk-dev") || "";
+        var devIdAuto = /^[a-z0-9]{8,40}$/i.test(rawDevAuto)
+          ? rawDevAuto
+          : ("sb" + String(state.sess.user.id || "web12345").replace(/[^a-z0-9]/gi, "").slice(0, 18));
         var pulledN = await pullLegacyFromSheets(window.SAKU_ENDPOINT, state.legacyCode, devIdAuto);
-        lset("skd-sb-legacy-pulled", state.legacyCode);
         if (pulledN > 0) {
-          toast("Progres lama dari web sebelumnya (" + pulledN + " data) berhasil dipulihkan!");
+          lset("skd-sb-legacy-pulled-v2", state.legacyCode);
+          toast("Progres lama dari web sebelumnya (" + pulledN + " data) berhasil dipulihkan! Memuat ulang...");
         }
       }
       await syncPushInternal(tok);
@@ -922,7 +932,9 @@
         ? '<img class="skd-nav-av" src="' + avP + '" alt="" referrerpolicy="no-referrer">'
         : '<span class="skd-nav-av">' + (nameP.charAt(0).toUpperCase() || "U") + "</span>";
       var legBadge = state.legacyCode
-        ? '<div class="skd-pg-leg"><span class="skd-auth-badge">✓ Kode Progres lama tertaut permanen: ' + fmtCode(state.legacyCode) + '</span></div>'
+        ? '<div class="skd-pg-leg"><span class="skd-auth-badge">✓ Kode Progres lama tertaut permanen: ' + fmtCode(state.legacyCode) + '</span>' +
+          (state.legacyCode !== "ADMPRO99" ? '<button type="button" class="skd-auth-sec" id="skdPgPullLeg" style="padding:6px 11px;font-size:12px">Tarik Ulang Progres Lama</button>' : '') +
+          '</div>'
         : '';
       card.innerHTML =
         '<div class="skd-pg-top">' +
@@ -942,6 +954,33 @@
       card.querySelector("#skdPgSync").onclick = function () {
         syncAccountProfile(false).then(function () { toast("Progres berhasil disinkronkan!"); });
       };
+      var pullLegBtn = card.querySelector("#skdPgPullLeg");
+      if (pullLegBtn) {
+        pullLegBtn.onclick = async function () {
+          if (!window.SAKU_ENDPOINT || !state.legacyCode) return;
+          pullLegBtn.disabled = true;
+          pullLegBtn.textContent = "Menarik data...";
+          try {
+            var rawDev = lget("rk-dev") || "";
+            var devId = /^[a-z0-9]{8,40}$/i.test(rawDev)
+              ? rawDev
+              : ("sb" + String((state.sess && state.sess.user && state.sess.user.id) || "web12345").replace(/[^a-z0-9]/gi, "").slice(0, 18));
+            var n = await pullLegacyFromSheets(window.SAKU_ENDPOINT, state.legacyCode, devId);
+            if (n > 0) {
+              lset("skd-sb-legacy-pulled-v2", state.legacyCode);
+              await syncPushInternal();
+              toast("Berhasil memulihkan " + n + " data progres lama! Memuat ulang...");
+            } else {
+              toast("Semua data dari server lama sudah cocok / belum ada cadangan baru.");
+            }
+          } catch (e) {
+            toast("Gagal menghubungi server lama. Coba lagi sebentar ya.");
+          } finally {
+            pullLegBtn.disabled = false;
+            pullLegBtn.textContent = "Tarik Ulang Progres Lama";
+          }
+        };
+      }
       card.querySelector("#skdPgOut").onclick = signOut;
       return;
     }
