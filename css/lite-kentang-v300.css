@@ -10251,3 +10251,112 @@ html[data-theme="dark"] body #lesson .lc.materi .sbt {
     bottom: calc(134px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* v594: Animasi premium & detail untuk Stikman THE LEADER (.sk4) + kontributor (.sk0-.sk3) */
+.sk4 .sk-all {
+  transform-origin: 12px 21px;
+  animation: s4HeroBob 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite !important;
+}
+.sk4 .sx-aura {
+  transform-origin: 12px 11.8px;
+  animation: s4AuraSpin 16s linear infinite !important;
+}
+.sk4 .sx-cape {
+  transform-origin: 12px 11.1px;
+  animation: s4CapeBillow 2.6s ease-in-out infinite !important;
+}
+.sk4 .sx-h {
+  transform-origin: 12px 11px;
+  animation: s4HeadRegal 3.2s ease-in-out infinite !important;
+}
+.sk4 .sx-crown {
+  transform-origin: 12px 6.8px;
+  animation: s4CrownLift 3.2s ease-in-out infinite !important;
+}
+.sk4 .sx-eye {
+  transform-origin: 12px 8.85px;
+  animation: s4Blink 4.6s ease-in-out infinite !important;
+}
+.sk4 .sx-la {
+  transform-origin: 8.4px 11.9px;
+  animation: s4LeftArm 3.2s ease-in-out infinite !important;
+}
+.sk4 .sx-sc {
+  transform-origin: 18.4px 21.8px;
+  animation: s4ScepterSalute 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+}
+.sk4 .sx-orb {
+  transform-origin: 18.4px 5.6px;
+  animation: s4OrbRadiant 2s ease-in-out infinite !important;
+}
+.sk4 .sx-jw {
+  transform-origin: 12px 5.3px;
+  animation: s4OrbRadiant 2.2s ease-in-out 0.45s infinite !important;
+}
+.sk4 .sx-sp {
+  transform-origin: 3.8px 5.4px;
+  animation: s4DiamondTwinkle 2.4s ease-in-out infinite !important;
+}
+.sk4 .sx-sp2 {
+  transform-origin: 20.8px 12px;
+  animation: s4DiamondTwinkle 2.4s ease-in-out 0.8s infinite !important;
+}
+.sk4 .sx-sp3 {
+  transform-origin: 5.2px 16.3px;
+  animation: s4DiamondTwinkle 2.4s ease-in-out 1.5s infinite !important;
+}
+@keyframes s4HeroBob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-0.55px) scale(1.015); }
+}
+@keyframes s4AuraSpin {
+  0% { transform: rotate(0deg) scale(0.96); opacity: 0.72; }
+  50% { transform: rotate(180deg) scale(1.04); opacity: 1; }
+  100% { transform: rotate(360deg) scale(0.96); opacity: 0.72; }
+}
+@keyframes s4CapeBillow {
+  0%, 100% { transform: skewX(-4.5deg) scaleX(0.99); }
+  35% { transform: skewX(3.5deg) scaleX(1.04); }
+  70% { transform: skewX(5.5deg) scaleX(1.06); }
+}
+@keyframes s4HeadRegal {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  45% { transform: rotate(-2.8deg) translateY(-0.25px); }
+  75% { transform: rotate(1.6deg) translateY(-0.1px); }
+}
+@keyframes s4CrownLift {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-0.28px) scale(1.025); }
+}
+@keyframes s4Blink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.12); }
+}
+@keyframes s4LeftArm {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+@keyframes s4ScepterSalute {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  18% { transform: translateY(-1.6px) rotate(-3.5deg); }
+  30% { transform: translateY(0.2px) rotate(0.8deg); }
+  42% { transform: translateY(-0.3px) rotate(0deg); }
+}
+@keyframes s4OrbRadiant {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.22); opacity: 1; }
+}
+@keyframes s4DiamondTwinkle {
+  0%, 100% { transform: scale(0.45) rotate(0deg); opacity: 0.25; }
+  50% { transform: scale(1.18) rotate(45deg); opacity: 1; }
+}
+.kq-leader .kq-av {
+  box-shadow: 0 0 0 2.5px #fbbf24, 0 0 18px rgba(251, 191, 36, 0.55) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.kq-leader:hover .kq-av {
+  transform: scale(1.06) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk4, .sk4 * { animation: none !important; }
+}
