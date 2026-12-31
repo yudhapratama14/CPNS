@@ -10679,3 +10679,78 @@ html[data-theme="dark"] .skd-trik-body {
     background-color: #0c1322 !important;
   }
 }
+
+/* v609 (#SV-MZPN): Optimasi kontras Dark Mode untuk seluruh tanda soal sudah dikerjakan (Latihan Bab, Tryout CAT, & Peta Bab) */
+html[data-theme="dark"] #lesson .opt.ok,
+html[data-theme="dark"] #lesson .opt.correct {
+  background: rgba(22, 163, 74, 0.24) !important;
+  border-color: #4ade80 !important;
+  color: #dcfce7 !important;
+}
+html[data-theme="dark"] #lesson .opt.no,
+html[data-theme="dark"] #lesson .opt.wrong {
+  background: rgba(220, 38, 38, 0.24) !important;
+  border-color: #f87171 !important;
+  color: #fee2e2 !important;
+}
+html[data-theme="dark"] #lesson .opt.sel,
+html[data-theme="dark"] #lesson .opt.pick,
+html[data-theme="dark"] #ar .ar-o.on {
+  background: rgba(56, 189, 248, 0.22) !important;
+  border-color: #38bdf8 !important;
+  color: #f0f9ff !important;
+}
+html[data-theme="dark"] .skd-qz-num,
+html[data-theme="dark"] #ar .ar-nav button {
+  background: #1a2436 !important;
+  border-color: rgba(148, 163, 184, 0.32) !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .skd-qz-num.is-ok,
+html[data-theme="dark"] .skd-qz-num.ok,
+html[data-theme="dark"] #ar .ar-nav button.ans,
+html[data-theme="dark"] #ar .ar-nav button.done {
+  background: rgba(22, 163, 74, 0.34) !important;
+  border-color: #4ade80 !important;
+  color: #dcfce7 !important;
+}
+html[data-theme="dark"] .skd-qz-num.is-no,
+html[data-theme="dark"] .skd-qz-num.no {
+  background: rgba(220, 38, 38, 0.34) !important;
+  border-color: #f87171 !important;
+  color: #fee2e2 !important;
+}
+html[data-theme="dark"] #ar .ar-nav button.flag,
+html[data-theme="dark"] #ar .ar-nav button.ragu {
+  background: rgba(245, 158, 11, 0.3) !important;
+  border-color: #fbbf24 !important;
+  color: #fef3c7 !important;
+}
+html[data-theme="dark"] .skd-qz-num.is-cur,
+html[data-theme="dark"] .skd-qz-num.now,
+html[data-theme="dark"] #ar .ar-nav button.now,
+html[data-theme="dark"] #ar .ar-nav button.cur {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45) !important;
+}
+html[data-theme="dark"] #peta .lcard .skd-peta-qbadge,
+html[data-theme="dark"] .skd-qz-pill {
+  background: rgba(56, 189, 248, 0.16) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+  color: #bae6fd !important;
+}
+html[data-theme="dark"] #peta .lcard .bar {
+  background: rgba(148, 163, 184, 0.22) !important;
+}
+html[data-theme="dark"] #peta .lcard .bar i {
+  background: #38bdf8 !important;
+}
+html[data-theme="dark"] #peta .lcard.done .bar i,
+html[data-theme="dark"] #peta .lcard .done-tag {
+  background: #22c55e !important;
+  color: #052e16 !important;
+}
+html[data-theme="dark"] #lesson .mc.done > summary,
+html[data-theme="dark"] #lesson details.mc.done > summary {
+  border-left: 3px solid #4ade80 !important;
+}
