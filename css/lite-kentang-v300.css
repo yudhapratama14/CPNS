@@ -7622,14 +7622,22 @@ html[data-theme="dark"] .skd-uret-fold-tag {
   border-radius: 0 !important;
 }
 
-/* ---- v494/v540: Anti-Crash iOS/HP (content-visibility hanya di details tertutup, jangan di .dwg agar SVG tidak pernah collapse 0x0) ---- */
+/* ---- v494/v540/v542: Anti-Crash iOS/HP (content-visibility hanya di details tertutup; matikan di semua kartu SVG agar tidak pernah collapse 0x0) ---- */
 #lesson details.mc:not([open]) {
   content-visibility: auto;
   contain-intrinsic-size: auto 64px;
 }
-#lesson .dwg {
+#lesson .dwg,
+#lesson .dd,
+#lesson .cr-b,
+#lesson .cz.yc,
+#lesson .mc-cx,
+#lesson .twk-up-card,
+#lesson .skd-buku-card,
+#lesson .skd-uret-card {
   width: 100% !important;
-  content-visibility: visible;
+  content-visibility: visible !important;
+  contain: none !important;
 }
 .skd-i60-trick {
   margin-top: 10px;
