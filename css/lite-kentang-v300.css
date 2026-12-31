@@ -7833,7 +7833,27 @@ html[data-theme="dark"] .skd-sv-newbox > p { color: #CBD5E1; }
 .adm-srv-br-click:hover { background: rgba(245, 158, 11, 0.1); }
 .adm-srv-br-click.is-on { background: rgba(245, 158, 11, 0.18); }
 
-/* ---- v500: Pengingat Drilling Harian & Nomor Referensi Admin ---- */
+/* ---- v500/v539: Pengingat Drilling Harian, Tombol Paket Baru & Nomor Referensi Admin ---- */
+.skd-drill-fresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 118, 110, 0.28);
+  background: #F0FDFA;
+  color: #0F766E;
+  font: 700 11.5px/1.2 inherit;
+  cursor: pointer;
+}
+.skd-drill-fresh svg { width: 13px; height: 13px; }
+.skd-drill-fresh:hover { background: #CCFBF1; }
+html[data-theme="dark"] .skd-drill-fresh {
+  background: rgba(20, 184, 166, 0.16);
+  border-color: rgba(45, 212, 191, 0.35);
+  color: #5EEAD4;
+}
+html[data-theme="dark"] .skd-drill-fresh:hover { background: rgba(20, 184, 166, 0.26); }
 .skd-drill-rem {
   display: inline-flex;
   align-items: center;

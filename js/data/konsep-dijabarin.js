@@ -5,12 +5,19 @@
   Object.keys(D).forEach(function(k){
     var h = MATERI[k];
     if (typeof h !== "string" || h.indexOf("Dijabarin pelan-pelan") > -1) return;
+    /* v539 (#SV-9MKA): Ringkas blok Konsep agar padat & tidak mengulang isi di bawahnya:
+       pertahankan 1 paragraf pembuka ringan + 1 kotak Analogi, buang uraian panjang berulang. */
+    var raw = D[k];
+    var mLead = raw.match(/<p><b>Dijabarin pelan-pelan\.[\s\S]*?<\/p>/i);
+    var mMemo = raw.match(/<div class='memo'>[\s\S]*?<\/div>/i);
+    var compact = (mLead ? mLead[0] : "") + (mMemo ? mMemo[0] : "");
+    var piece = compact || raw;
     var first = h.indexOf("<h4>Tujuan materi");
     var second = first > -1 ? h.indexOf("<h4", first + 4) : -1;
     if (second > -1) {
-      MATERI[k] = h.slice(0, second) + D[k] + h.slice(second);
+      MATERI[k] = h.slice(0, second) + piece + h.slice(second);
     } else {
-      MATERI[k] = h + D[k];
+      MATERI[k] = h + piece;
     }
   });
 })();

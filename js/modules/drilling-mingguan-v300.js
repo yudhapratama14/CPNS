@@ -443,21 +443,47 @@
   }
 
   /* ========================================================================
-     4. DAILY ROTATION CALCULATION (Ganti otomatis tiap hari jam 00:00)
+     4. FAST 4-HOUR ROTATION (6 sesi baru/hari, maks 4 jam + tombol acak langsung)
      ======================================================================== */
+  var SEEN_DRILL_KEY = "skd-drill-seen-v1";
+  function getSeenDrillMap() {
+    try { return JSON.parse(sessionStorage.getItem(SEEN_DRILL_KEY) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function markSeenDrill(list) {
+    try {
+      var m = getSeenDrillMap();
+      var keys = Object.keys(m);
+      if (keys.length > 260) m = {};
+      (list || []).forEach(function (it) {
+        if (it && it.q) m[String(it.q).slice(0, 48)] = 1;
+      });
+      sessionStorage.setItem(SEEN_DRILL_KEY, JSON.stringify(m));
+    } catch (e) {}
+  }
+
   function getDailyInfo() {
     var now = new Date();
     var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
-    var seed = y * 10000 + m * 100 + d;
-    var nextMid = new Date(y, now.getMonth(), d + 1, 0, 0, 0, 0);
-    var hrsLeft = Math.max(1, Math.ceil((nextMid - now) / 3600000));
+    var slot = Math.floor(now.getHours() / 4); // 0..5 (rotasi tiap 4 jam)
+    var seed = y * 100000 + m * 1000 + d * 10 + slot;
+    var nextSlot = new Date(y, now.getMonth(), d, (slot + 1) * 4, 0, 0, 0);
+    var minsLeft = Math.max(1, Math.ceil((nextSlot - now) / 60000));
+    var hrsLeft = Math.max(1, Math.ceil(minsLeft / 60));
+    var leftLbl = minsLeft < 60 ? (minsLeft + " mnt lagi") : (hrsLeft + " jam lagi");
     var lbl = now.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
-    return { seed: seed, label: lbl, hrsLeft: hrsLeft };
+    return { seed: seed, label: lbl, hrsLeft: hrsLeft, leftLbl: leftLbl, slotNum: slot + 1 };
   }
 
   function buildDailySet(seed) {
     var rng = mulberry32(seed);
-    var hots = getAllHotsBank().slice().sort(function () { return rng() - 0.5; }).slice(0, 10);
+    var seen = getSeenDrillMap();
+    var allHots = getAllHotsBank().slice();
+    var unseenH = allHots.filter(function (x) { return x && !seen[String(x.q || "").slice(0, 48)]; });
+    var seenH = allHots.filter(function (x) { return x && seen[String(x.q || "").slice(0, 48)]; });
+    unseenH.sort(function () { return rng() - 0.5; });
+    seenH.sort(function () { return rng() - 0.5; });
+    var hots = unseenH.concat(seenH).slice(0, 10);
+    markSeenDrill(hots);
     var num = genFreshNumericSet(seed + 777, 9);
     function pickFiguralMix(seed, total, bknCount) {
       var bkn = Array.isArray(window.SKD_FIGMATRIKS_2026) ? window.SKD_FIGMATRIKS_2026.slice() : [];
@@ -973,7 +999,8 @@
             '<p class="skd-drill-sub">Soal baru beda dari latihan bab · masuk otomatis ke Progres Saya</p>' +
           '</div>' +
           '<div class="skd-drill-badges">' +
-            '<span class="skd-drill-week">Edisi ' + esc(dy.label) + ' · Ganti ' + dy.hrsLeft + ' jam lagi</span>' +
+            '<span class="skd-drill-week">Sesi #' + dy.slotNum + ' · Ganti ' + esc(dy.leftLbl) + '</span>' +
+            '<button type="button" class="skd-drill-fresh" id="skdDrillFreshBtn" title="Acak paket drilling baru sekarang tanpa menunggu">' + IC_REFRESH + '<span>Paket Baru</span></button>' +
             '<button type="button" class="skd-drill-rem" id="skdDrillRemBtn" title="Atur pengingat harian untuk menyelesaikan drilling"></button>' +
             '<span class="skd-drill-stat" id="skdDrillStat"' + (st ? '' : ' hidden') + '>' + (st ? (st.count + ' sesi · Rata-rata ' + st.avg + '%') : '') + '</span>' +
           '</div>' +
@@ -988,7 +1015,7 @@
             '<button type="button" class="skd-drill-btn is-hero" id="drBtnWeek">' +
               '<span class="skd-db-ic">' + IC_CAL + '</span>' +
               '<b>Gabungan Harian</b>' +
-              '<small>25 soal campur<br>ganti tiap hari</small>' +
+              '<small>25 soal campur<br>ganti tiap 4 jam</small>' +
               '<span class="skd-db-pill">Mulai →</span>' +
             '</button>' +
             '<button type="button" class="skd-drill-btn is-case" id="drSubTwk">' +
@@ -1040,9 +1067,17 @@
       else peta.appendChild(card);
 
       card.querySelector("#drBtnWeek").onclick = function () {
-        var runD = function (s) { openDrillModal("Drilling Harian · " + dy.label, buildDailySet(s), function () { runD(Date.now()); }); };
-        runD(dy.seed);
+        var cur = getDailyInfo();
+        var runD = function (s, extraTag) { openDrillModal("Drilling Sesi #" + cur.slotNum + (extraTag ? " · Baru" : " · " + cur.label), buildDailySet(s), function () { runD(Date.now(), true); }); };
+        runD(cur.seed, false);
       };
+      var freshBtn = card.querySelector("#skdDrillFreshBtn");
+      if (freshBtn) {
+        freshBtn.onclick = function () {
+          var runFresh = function (s) { openDrillModal("Drilling Paket Baru · Acak Segar", buildDailySet(s), function () { runFresh(Date.now() + Math.floor(Math.random() * 9999)); }); };
+          runFresh(Date.now() + Math.floor(Math.random() * 9999));
+        };
+      }
 
       /* ---- v500: Pengingat Harian Drilling (Non-Popup, Ringan) ---- */
       var REM_KEY = "skd-drill-rem-hh";

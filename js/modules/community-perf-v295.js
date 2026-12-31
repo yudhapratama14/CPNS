@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v538 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v539 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v538 (Terbaru):</b> <b>Tambah 8 Coretan Stikman SVG Buku Tulis untuk Materi HOTS BKN Terbaru</b> (Pancasila: <i>Beda 4 Kedudukan</i> &amp; <i>Sila 2 vs Sila 5</i>; Integritas: <i>Bedah Fase Nilai KPK</i> &amp; <i>Trik Soal 5 Pernyataan Benar</i>; Nasionalisme: <i>SDI vs SI &amp; BU vs IP</i> + <i>Globalisasi &amp; Hilirisasi</i>; Bhinneka: <i>Rukun Tanpa Hapus Kekhasan</i>; UUD 1945: <i>Kunci Soal 1-8 Lembaga &amp; Demokrasi</i>) bergaya coretan asli lengkap tombol Perbesar &amp; mode gelap.</li>' +
+            '<li><b>v539 (Terbaru):</b> <b>Perbaikan Survei Pengguna (Drilling Lebih Cepat, Materi Lebih Padat &amp; Bebas Ulang, Fix Error Simpan Progres iPad/Tablet, dan Pembahasan Lebih Jelas)</b>: rotasi Drilling Harian dipercepat jadi <b>tiap 4 jam</b> + tombol <b>Paket Baru</b> langsung di header (prioritaskan soal yang belum muncul), pangkas pengulangan panjang antara bagian <i>Konsep</i> dan <i>Isi</i> di 23 bab + dedup semantik lintas kartu + filter <i>Ringkas Inti</i>, perbaiki error simpan progres di iPad/Tablet (timeout aman gzip, batas ukuran sel 44 KB otomatis, 3x retry anti-HTML error, &amp; antre sinkronisasi latar), serta perluas 30 pembahasan latihan soal TIU &amp; TKP.</li>' +
+            '<li><b>v538:</b> <b>Tambah 8 Coretan Stikman SVG Buku Tulis untuk Materi HOTS BKN Terbaru</b> (Pancasila: <i>Beda 4 Kedudukan</i> &amp; <i>Sila 2 vs Sila 5</i>; Integritas: <i>Bedah Fase Nilai KPK</i> &amp; <i>Trik Soal 5 Pernyataan Benar</i>; Nasionalisme: <i>SDI vs SI &amp; BU vs IP</i> + <i>Globalisasi &amp; Hilirisasi</i>; Bhinneka: <i>Rukun Tanpa Hapus Kekhasan</i>; UUD 1945: <i>Kunci Soal 1-8 Lembaga &amp; Demokrasi</i>) bergaya coretan asli lengkap tombol Perbesar &amp; mode gelap.</li>' +
             '<li><b>v537:</b> <b>Fix Bug Ketik Kode Progres di HP (Android/iOS)</b>: hapus penulisan ulang <code>input.value</code> saat mengetik yang memicu bentrok keyboard IME (huruf awal terhapus saat ganti ketik angka seperti <i>RO99</i> jadi <i>99</i>), matikan autocorrect, perlebar batas paste agar tidak terpotong spasi/tanda hubung, serta tambah pratinjau langsung <i>8/8 karakter</i> &amp; dukungan paste tautan QR.</li>' +
             '<li><b>v536:</b> <b>Upgrade Bab Integritas Pola Baru BKN 2026 ("Kelima Pernyataan Berikut Benar" + 10 Soal HOTS)</b>: tambah panduan &amp; tabel 4 prinsip integritas BKN 2026 (<i>Konsistensi &amp; Pengawasan</i>, <i>Substansi vs Formalitas SPJ/Anggaran</i>, <i>Kewajiban Spesifik PNS PP 94/2021</i>, dan <i>Verifikasi Faktual Tolak Relasi Kekuasaan</i>) + <b>10 Soal HOTS Integritas 2026 Baru</b> (verifikasi dokumen meragukan, pengawas tetap diawasi, serapan anggaran akhir tahun, rahasia jabatan, BMN, netralitas ASN, konflik kepentingan).</li>' +
             '<li><b>v535:</b> <b>Upgrade HOTS BKN Nasionalisme, Konsensus Kebangsaan (UUD 1945) &amp; BTI (+12 Soal HOTS Ultra-Tipis)</b>: tambah materi &amp; soal model 5 opsi mirip <i>Globalisasi Budaya Asing (Selektif Pancasila)</i>, <i>Hilirisasi SDA (2 Syarat: Tenaga Kerja Lokal + Berkelanjutan)</i>, <i>Dilema Hari Besar Keagamaan vs Layanan Publik (Jadwal Bergilir)</i>, <i>Budaya Demokrasi (Keseimbangan Hak Ps. 28E &amp; Kewajiban Ps. 28J)</i>, serta <b>Tabel &amp; 4 Soal Model Daftar 1-8 Kewenangan Lembaga Negara</b> (Presiden, MPR, DPR, DPD, MK, MA, BPK).</li>' +

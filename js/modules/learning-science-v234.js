@@ -34,9 +34,31 @@
       var blocks = parts.slice(1);
       if (blocks.length < 2) return;
 
-      // 1a. True Dedup & Merge judul <h4> yang sama / hampir sama + pangkas <li> duplikat dalam 1 bab (#SV-OQ6S)
+      // 1a. True Dedup & Merge judul <h4> yang sama / hampir sama + pangkas <li>/<p> duplikat lintas blok (#SV-OQ6S, #SV-9MKA)
       var seenIdx = {};
       var seenLi = {};
+      var seenToks = [];
+      var STOP_DD = { yang:1, dan:1, atau:1, dari:1, pada:1, untuk:1, dengan:1, dalam:1, adalah:1, agar:1, bukan:1, tidak:1, bisa:1, harus:1, wajib:1, jika:1, kalau:1, soal:1, opsi:1, pilih:1, lebih:1, karena:1, tetap:1, sudah:1, juga:1, akan:1, saat:1 };
+      function tokSet(txt) {
+        var m = {}, arr = txt.replace(/[^a-z0-9\s]/g, " ").split(/\s+/);
+        for (var k = 0; k < arr.length; k++) {
+          var w = arr[k];
+          if (w.length >= 4 && !STOP_DD[w]) m[w] = 1;
+        }
+        return m;
+      }
+      function isNearDup(txt) {
+        var ts = tokSet(txt), ks = Object.keys(ts);
+        if (ks.length < 5) return false;
+        for (var p = 0; p < seenToks.length; p++) {
+          var prev = seenToks[p], hit = 0;
+          for (var j = 0; j < ks.length; j++) if (prev.m[ks[j]]) hit++;
+          var jac = hit / (ks.length + prev.n - hit);
+          if (jac >= 0.68 || (hit >= 5 && hit / Math.min(ks.length, prev.n) >= 0.82)) return true;
+        }
+        seenToks.push({ m: ts, n: ks.length });
+        return false;
+      }
       var merged = [];
       blocks.forEach(function (b) {
         var i = b.indexOf("</h4>");
@@ -44,8 +66,8 @@
         var titleHtml = b.slice(0, i).trim();
         var bodyHtml = b.slice(i + 5).trim();
         var norm = titleHtml.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().toLowerCase();
-        // Pangkas blok pengulangan narasi "Pahami dulu: penjelasan runtut dan analogi" jika bab sudah padat
-        if (norm === "pahami dulu: penjelasan runtut dan analogi" && blocks.length >= 6) {
+        // Pangkas blok pengulangan narasi jika bab sudah padat
+        if ((norm === "pahami dulu: penjelasan runtut dan analogi" || norm === "ringkasan 1 menit: pola jebakan twk 2026") && blocks.length >= 6) {
           return;
         }
         // Gabungkan variasi judul yang membahas hal sama agar tidak menclo-menclo
@@ -56,12 +78,12 @@
         } else if (/^(jebakan tambahan|jebakan yang sering muncul|jebakan soal)$/.test(norm)) {
           norm = "__jebakan__";
         }
-        // Pangkas <li> yang persis/hampir sama lintas blok dalam 1 bab
+        // Pangkas <li> yang persis atau hampir sama (Jaccard >= 0.68) lintas blok dalam 1 bab
         bodyHtml = bodyHtml.replace(/<li\b[^>]*>[\s\S]*?<\/li>/gi, function (liMatch) {
           var lt = liMatch.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
           if (lt.length < 24) return liMatch;
           var key = lt.slice(0, 52);
-          if (seenLi[key]) return "";
+          if (seenLi[key] || (lt.length >= 46 && isNearDup(lt))) return "";
           seenLi[key] = 1;
           return liMatch;
         }).replace(/<ul\b[^>]*>\s*<\/ul>/gi, "");
@@ -204,16 +226,16 @@
     var wrap = document.createElement("div");
     wrap.className = "skd-ls-wrap";
 
-    /* A. Filter 3 Tahap Belajar — HANYA tampil jika bab panjang (>= 7 kartu) & punya pembeda nyata (tidak pernah 0!) */
+    /* A. Filter 3 Tahap Belajar — tampil jika bab >= 5 kartu & punya pembeda nyata (Mode Ringkas vs Lengkap) */
     var showCore = coreN > 0 && coreN < cardNodes.length;
     var showTrap = trapN > 0 && trapN < cardNodes.length;
-    if (cardNodes.length >= 7 && (showCore || showTrap)) {
+    if (cardNodes.length >= 5 && (showCore || showTrap)) {
       var stageBar = document.createElement("div");
       stageBar.className = "skd-ls-stages";
       stageBar.innerHTML =
-        '<span class="skd-ls-lbl">Tahap Belajar:</span>' +
-        '<button type="button" class="skd-ls-btn is-on" data-st="all">Semua (' + cardNodes.length + ')</button>' +
-        (showCore ? '<button type="button" class="skd-ls-btn" data-st="core">Inti 3 Menit (' + coreN + ')</button>' : '') +
+        '<span class="skd-ls-lbl">Tampilan:</span>' +
+        '<button type="button" class="skd-ls-btn is-on" data-st="all">Lengkap (' + cardNodes.length + ')</button>' +
+        (showCore ? '<button type="button" class="skd-ls-btn" data-st="core">Ringkas Inti (' + coreN + ')</button>' : '') +
         (showTrap ? '<button type="button" class="skd-ls-btn" data-st="trap">Trik &amp; Jebakan (' + trapN + ')</button>' : '');
 
       stageBar.addEventListener("click", function (ev) {
