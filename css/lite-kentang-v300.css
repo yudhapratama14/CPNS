@@ -7622,14 +7622,14 @@ html[data-theme="dark"] .skd-uret-fold-tag {
   border-radius: 0 !important;
 }
 
-/* ---- v494: Anti-Crash iOS/HP (content-visibility), Trik Hafal 5 Detik & Petunjuk Materi ---- */
+/* ---- v494/v540: Anti-Crash iOS/HP (content-visibility hanya di details tertutup, jangan di .dwg agar SVG tidak pernah collapse 0x0) ---- */
 #lesson details.mc:not([open]) {
   content-visibility: auto;
   contain-intrinsic-size: auto 64px;
 }
 #lesson .dwg {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 320px;
+  width: 100% !important;
+  content-visibility: visible;
 }
 .skd-i60-trick {
   margin-top: 10px;
@@ -8402,13 +8402,14 @@ html body #lesson .subm {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 6px 20px;
   }
-  /* v521: Batasi ukuran SVG coret-coretan di desktop agar proporsional & muat 1 layar */
+  /* v521/v540: Ukuran SVG coret-coretan desktop proporsional & anti-collapse di flex .mc > .mb */
   html body #lesson .lc.materi .dwg,
   html body #lesson .lc.materi .dd,
   html body #lesson .lc.materi .cr-b,
   html body #lesson .lc.materi .cz.yc,
   html body #lesson .lc.materi .skd-buku-card {
-    max-width: 520px !important;
+    width: 100% !important;
+    max-width: 460px !important;
     margin-inline: auto !important;
   }
   html body #lesson .lc.materi .dwg svg,
@@ -8417,9 +8418,9 @@ html body #lesson .subm {
   html body #lesson .lc.materi .cz.yc svg,
   html body #lesson .lc.materi .skd-buku-card svg,
   html body #lesson .lc.materi .skd-uret-fold svg {
+    width: 100% !important;
     max-width: 100% !important;
-    max-height: 460px !important;
-    width: auto !important;
+    max-height: 520px !important;
     height: auto !important;
     margin-inline: auto !important;
     display: block !important;
