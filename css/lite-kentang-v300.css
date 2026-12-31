@@ -8756,7 +8756,7 @@ html[data-theme="dark"] #lesson .lc.materi details.mc:hover {
   border-color: rgba(148, 163, 184, 0.34) !important;
 }
 
-/* v547/v552: Tipografi & ritme sidebar desktop lebih ramping (-1.5px), seragam, dan muat rapi di layar laptop */
+/* v575: Seragamkan 100% ukuran font (13px), ikon (32x32px bulat), tinggi (40px), dan jarak kiri seluruh 11 menu sidebar desktop */
 @media (min-width: 900px) {
   html body:not(.nav-collapsed) #nav {
     padding: 14px 12px 10px !important;
@@ -8792,41 +8792,76 @@ html[data-theme="dark"] #lesson .lc.materi details.mc:hover {
     font-size: 10px !important;
     letter-spacing: 0.12em !important;
   }
+  html body:not(.nav-collapsed) #nav li .nav-btn,
   html body:not(.nav-collapsed) #nav .nav-btn,
   html body:not(.nav-collapsed) #nav .nav-kopi,
-  html body:not(.nav-collapsed) #nav #skdLiteBtn,
   html body:not(.nav-collapsed) #nav #skdInfoBtn,
   html body:not(.nav-collapsed) #nav #skdPwaNavBtn,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn,
   html body:not(.nav-collapsed) #nav #skdSetBtn {
-    min-height: 35px !important;
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
-    margin-top: 1px !important;
-    margin-bottom: 1px !important;
-    gap: 10px !important;
-    font-size: 12.5px !important;
+    min-height: 40px !important;
+    padding: 4px 10px 4px 6px !important;
+    margin: 1px 0 !important;
+    gap: 11px !important;
+    font-family: var(--font, "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
     line-height: 1.25 !important;
+    letter-spacing: 0 !important;
+    opacity: 1 !important;
   }
-  html body:not(.nav-collapsed) #nav .nav-btn > span,
-  html body:not(.nav-collapsed) #nav .nav-kopi > span,
-  html body:not(.nav-collapsed) #nav #skdLiteBtn .skd-lite-lbl,
+  html body:not(.nav-collapsed) #nav li .nav-btn > span:not(.kbd):not(.nav-ic),
+  html body:not(.nav-collapsed) #nav .nav-btn > span:not(.kbd):not(.nav-ic),
+  html body:not(.nav-collapsed) #nav .nav-kopi > span:not(.kbd):not(.cta-ic),
   html body:not(.nav-collapsed) #nav #skdInfoBtn > span,
   html body:not(.nav-collapsed) #nav #skdPwaNavBtn > span,
-  html body:not(.nav-collapsed) #nav #skdSetBtn > span {
-    font-size: 12.5px !important;
-    font-weight: 650 !important;
+  html body:not(.nav-collapsed) #nav #skdLiteBtn .skd-lite-lbl,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn .skd-lite-lbl > span,
+  html body:not(.nav-collapsed) #nav #skdSetBtn > span:not(.kbd) {
+    font-family: var(--font, "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif) !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
     line-height: 1.25 !important;
+    letter-spacing: 0 !important;
   }
-  html body:not(.nav-collapsed) #nav .nav-btn svg,
-  html body:not(.nav-collapsed) #nav .skd-lite-ic,
-  html body:not(.nav-collapsed) #nav .skd-info-ic,
-  html body:not(.nav-collapsed) #nav .skd-pwa-ic {
-    width: 28px !important;
-    height: 28px !important;
+  html body:not(.nav-collapsed) #nav #skdLiteBtn .skd-lite-lbl {
+    gap: 11px !important;
+    align-items: center !important;
   }
-  html body:not(.nav-collapsed) #nav .nav-btn svg {
-    padding: 5px !important;
-    border-radius: 9px !important;
+  /* Semua lingkaran ikon sidebar seragam persis 32x32px */
+  html body:not(.nav-collapsed) #nav .nav-btn > svg,
+  html body:not(.nav-collapsed) #nav #skdSetBtn > svg {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    padding: 7px !important;
+    border-radius: 50% !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-kopi .cta-ic,
+  html body:not(.nav-collapsed) #nav .nav-btn .nav-ic,
+  html body:not(.nav-collapsed) #nav #skdInfoBtn .skd-info-ic,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn .skd-pwa-ic,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn .skd-lite-ic {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: none !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-kopi .cta-ic svg,
+  html body:not(.nav-collapsed) #nav .nav-btn .nav-ic svg,
+  html body:not(.nav-collapsed) #nav #skdInfoBtn .skd-info-ic svg,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn .skd-pwa-ic svg,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn .skd-lite-ic svg {
+    width: 16px !important;
+    height: 16px !important;
+    padding: 0 !important;
   }
   html body:not(.nav-collapsed) #nav .nav-me {
     padding-top: 6px !important;
@@ -9292,19 +9327,4 @@ html.skd-text-only #lesson .lc.materi .skd-uret-fold {
   }
 }
 
-/* v572 (#SV-3MZ4): Hierarki sidebar lebih simpel (5 menu belajar utama menonjol, utilitas sekunder tenang) */
-@media (min-width: 900px) {
-  html body:not(.nav-collapsed) #nav .nav-kopi,
-  html body:not(.nav-collapsed) #nav #skdInfoBtn,
-  html body:not(.nav-collapsed) #nav #skdPwaNavBtn,
-  html body:not(.nav-collapsed) #nav #skdLiteBtn {
-    opacity: 0.84;
-    transition: opacity 0.15s ease, background 0.15s ease;
-  }
-  html body:not(.nav-collapsed) #nav .nav-kopi:hover,
-  html body:not(.nav-collapsed) #nav #skdInfoBtn:hover,
-  html body:not(.nav-collapsed) #nav #skdPwaNavBtn:hover,
-  html body:not(.nav-collapsed) #nav #skdLiteBtn:hover {
-    opacity: 1;
-  }
-}
+/* v575: Hapus opacity berbeda di utilitas sidebar agar semua 11 item seragam tajam */
