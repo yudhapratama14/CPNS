@@ -28,6 +28,7 @@
     sess: null,
     syncing: false,
     linking: false,
+    linkErr: "",
     lastSync: 0,
     legacyCode: "",
     isPro: false,
@@ -279,12 +280,14 @@
     if (!tok) return false;
     var u = state.sess.user;
     var isProNow = hasLocalPro();
+    var rawLocalCode = String(lget("pd-kode") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    var finalLegacy = (state.legacyCode || (rawLocalCode.length === 8 ? rawLocalCode : "") || null);
     var payload = {
       user_id: u.id,
       email: u.email || null,
       display_name: getUserName(u) || null,
       avatar_url: getUserAvatar(u) || null,
-      legacy_code: state.legacyCode || lget("pd-kode") || null,
+      legacy_code: finalLegacy,
       is_pro: isProNow,
       // Data progres penuh hanya di-sync ke cloud untuk akun Saku Pro
       data: isProNow ? collectLocalData() : {},
@@ -305,9 +308,11 @@
         state.lastSync = Date.now();
         lset(LAST_SYNC_KEY, String(state.lastSync));
       }
-      return true;
+      return { ok: true, status: res.status };
     }
-    return false;
+    var errTxt = "";
+    try { errTxt = await res.text(); } catch (e) {}
+    return { ok: false, status: res.status, detail: errTxt };
   }
 
   function schedulePush() {
@@ -320,51 +325,83 @@
   }
 
   /* ---- Verifikasi Asli Kode Progres Lama ke Apps Script ---- */
+  function fmtCode(c) {
+    var s = String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    return s.length === 8 ? s.slice(0, 4) + " " + s.slice(4) : s;
+  }
+
   async function linkLegacyCode(rawInput) {
     if (state.linking) return false;
+    state.linkErr = "";
     var clean = String(rawInput || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (clean.length !== 8) {
-      toast("Kode progres lama harus 8 huruf/angka (misal: ADMP RO99).");
+      state.linkErr = "Kode harus 8 huruf/angka tanpa simbol (contoh: ADMP RO99).";
+      renderButtons();
+      renderModalContent();
       return false;
     }
     var ep = window.SAKU_ENDPOINT;
     if (!ep) {
-      toast("Server verifikasi belum siap. Coba muat ulang halaman.");
+      state.linkErr = "Server verifikasi belum siap. Coba muat ulang halaman (F5) lalu ulangi.";
+      renderButtons();
+      renderModalContent();
       return false;
     }
     state.linking = true;
+    renderButtons();
     renderModalContent();
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var tmr = ctl ? setTimeout(function () { ctl.abort(); }, 18000) : null;
     try {
       var devId = lget("rk-dev") || ("sb-" + (state.sess ? state.sess.user.id.slice(0, 12) : "web"));
-      var r = await fetch(ep, {
+      var fOpts = {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ a: "pindah-cek", kode: clean, dev: devId })
-      });
+      };
+      if (ctl) fOpts.signal = ctl.signal;
+      var r = await fetch(ep, fOpts);
+      if (tmr) clearTimeout(tmr);
       var res = null;
       try { res = await r.json(); } catch (e) {}
-      if (!r.ok || !res || res.err || res.ok === false) {
-        toast((res && res.err) ? res.err : "Kode tidak ditemukan. Cek lagi 8 huruf/angkanya ya.");
+      if (!r.ok || !res || res.err || res.ok === false || res.status === "salah") {
+        state.linkErr = (res && res.err)
+          ? res.err
+          : "Kode tidak ditemukan. Cek huruf O vs angka 0, pastikan 8 karakter sesuai bukti bayar.";
         return false;
       }
-      var formatted = clean.slice(0, 4) + " " + clean.slice(4);
-      state.legacyCode = formatted;
+      var prevCode = state.legacyCode;
+      var prevPro = state.isPro;
+      state.legacyCode = clean;
       state.isPro = true;
       lset(PRO_CACHE_KEY, "1");
-      lset("pd-kode", formatted);
-      var ok = await syncPushInternal();
-      if (ok) {
-        toast("Kode " + formatted + " terverifikasi! Akun Google kamu sekarang Saku Pro.");
-        renderButtons();
+      lset("pd-kode", clean);
+      var pushRes = await syncPushInternal();
+      if (pushRes && pushRes.ok) {
+        state.linkErr = "";
+        toast("Kode " + fmtCode(clean) + " terverifikasi! Akun Google kamu sekarang Saku Pro.");
         return true;
       }
-      toast("Kode valid, tapi gagal menyimpan ke akun. Coba klik Sinkron Sekarang.");
+      // Rollback jika ditolak Supabase (misal 409: kode sudah tertaut ke akun Google lain)
+      state.legacyCode = prevCode;
+      state.isPro = prevPro;
+      if (!prevPro) ldel(PRO_CACHE_KEY);
+      if (!prevCode) ldel("pd-kode");
+      if (pushRes && (pushRes.status === 409 || /23505|duplicate|unique/i.test(pushRes.detail || ""))) {
+        state.linkErr = "Kode " + fmtCode(clean) + " sudah tertaut ke akun Google lain. Masuk pakai akun Google tersebut atau hubungi admin jika ini milikmu.";
+      } else {
+        state.linkErr = "Kode valid, tapi penyimpanan ke cloud gagal sementara. Coba klik Tautkan sekali lagi.";
+      }
       return false;
     } catch (e) {
-      toast("Koneksi ke server verifikasi terganggu. Coba lagi sebentar ya.");
+      if (tmr) clearTimeout(tmr);
+      state.linkErr = (e && e.name === "AbortError")
+        ? "Koneksi ke server verifikasi terlalu lama (timeout). Pastikan internet stabil lalu coba lagi."
+        : "Koneksi ke server verifikasi terganggu. Coba lagi beberapa detik ya.";
       return false;
     } finally {
       state.linking = false;
+      renderButtons();
       renderModalContent();
     }
   }
@@ -436,7 +473,10 @@
       ".skd-flow-st{display:flex;align-items:flex-start;gap:8px}" +
       ".skd-flow-n{width:20px;height:20px;border-radius:50%;background:#102C52;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}" +
       "html[data-theme='dark'] .skd-flow-n{background:#2563EB}" +
-      ".skd-flow-n.is-done{background:#10B981}";
+      ".skd-flow-n.is-done{background:#10B981}" +
+      ".skd-link-err{margin-top:9px;padding:9px 12px;border-radius:10px;background:#FEF2F2;border:1px solid rgba(220,38,38,.22);color:#991B1B;font-size:12.5px;line-height:1.5}" +
+      "html[data-theme='dark'] .skd-link-err{background:rgba(239,68,68,.14);border-color:rgba(248,113,113,.28);color:#FCA5A5}" +
+      ".skd-link-help{margin-top:6px;display:inline-block;background:none;border:0;padding:0;color:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}";
     document.head.appendChild(s);
   }
 
@@ -488,7 +528,7 @@
         ? '<img class="skd-nav-av" src="' + avP + '" alt="" referrerpolicy="no-referrer">'
         : '<span class="skd-nav-av">' + (nameP.charAt(0).toUpperCase() || "U") + "</span>";
       var legBadge = state.legacyCode
-        ? '<div class="skd-pg-leg"><span class="skd-auth-badge">✓ Kode Progres lama tertaut permanen: ' + state.legacyCode + '</span></div>'
+        ? '<div class="skd-pg-leg"><span class="skd-auth-badge">✓ Kode Progres lama tertaut permanen: ' + fmtCode(state.legacyCode) + '</span></div>'
         : '';
       card.innerHTML =
         '<div class="skd-pg-top">' +
@@ -574,7 +614,8 @@
           ? '<div class="skd-pg-leg-f" style="max-width:100%">' +
               '<input id="skdPgLegIn" type="text" maxlength="12" placeholder="Masukkan 8 karakter kode lama" autocomplete="off">' +
               '<button type="button" class="skd-auth-pri" id="skdPgLegBtn" style="flex:none"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan & Pindah ke Google') + '</button>' +
-            '</div>'
+            '</div>' +
+            (state.linkErr ? '<div class="skd-link-err">' + state.linkErr + '<br><button type="button" class="skd-link-help" id="skdPgLegHelp">Lupa kode atau butuh bantuan admin? Klik di sini</button></div>' : '')
           : '<div class="skd-pg-act"><button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>1. Masuk Google untuk Tautkan Kode</span></button></div>');
     }
 
@@ -595,6 +636,10 @@
     if (legBtn) legBtn.onclick = function () {
       var inp = card.querySelector("#skdPgLegIn");
       if (inp) linkLegacyCode(inp.value);
+    };
+    var helpBtn = card.querySelector("#skdPgLegHelp");
+    if (helpBtn) helpBtn.onclick = function () {
+      if (window.__skdPro && typeof window.__skdPro.openActivate === "function") window.__skdPro.openActivate();
     };
   }
 
