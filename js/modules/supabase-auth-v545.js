@@ -4,6 +4,8 @@
    ========================================================================== */
 (function () {
   "use strict";
+  // Hanya aktif di domain baru (sakucpns.my.id / workers.dev / localhost), tidak mengganggu github.io lama
+  if (location.hostname === "yudhapratama14.github.io") return;
 
   var SB_URL = "https://jokzlpwpezclelocmtnc.supabase.co";
   var SB_KEY = "sb_publishable_pLDf_-p8Zi5CYWjaXf9s3g_AIjtZtf0";
