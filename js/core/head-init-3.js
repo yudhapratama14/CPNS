@@ -88,19 +88,19 @@ e.stopPropagation();e.preventDefault();react(c,n)},true);
 
 /* === script#14 #kx-skin === */
 (function(){
-var K='#14161C',S='<g class="cup-st" fill="none" stroke="'+K+'" stroke-width="2" stroke-linecap="round"><path d="M12 9c-2-1.6 2-3 0-5M36 9c-2-1.6 2-3 0-5"/></g>'
-+'<path d="M40 7l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1z" fill="#FFC24D"/><path d="M6 8l.8 1.8 1.8.8-1.8.8L6 13l-.8-1.8-1.8-.8 1.8-.8z" fill="#FFC24D"/>'
-+'<path class="kx-arm kx-al" d="M9 28c-3.6-.4-5.2-3.4-3.8-6.4" fill="none" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round"/><path class="kx-arm kx-ar" d="M39.6 22.6c2.9-.3 4.3-2.5 3.3-4.9" fill="none" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round"/>'
-+'<ellipse cx="17" cy="43" rx="3.4" ry="2.2" fill="#FFE3A3" stroke="'+K+'" stroke-width="2"/><ellipse cx="31" cy="43" rx="3.4" ry="2.2" fill="#FFE3A3" stroke="'+K+'" stroke-width="2"/>'
-+'<path d="M39.8 25h1.6a4.9 4.9 0 0 1 0 9.8h-2.8" fill="none" stroke="'+K+'" stroke-width="2.4" stroke-linecap="round"/>'
-+'<path d="M8 20c0-1.6 1.2-2.6 2.8-2.6h26.4c1.6 0 2.8 1 2.8 2.6v10.5C40 38 33 42.5 24 42.5S8 38 8 30.5z" fill="#fff" stroke="'+K+'" stroke-width="2.4" stroke-linejoin="round"/>'
-+'<path d="M11 25v5" fill="none" stroke="#FFE3A3" stroke-width="2.4" stroke-linecap="round"/>'
-+'<ellipse cx="24" cy="18" rx="16" ry="4" fill="#A8693F" stroke="'+K+'" stroke-width="2.2"/>'
-+'<path d="M15 17.6c-2.6-3 .4-6.2 4-5.2.8-3.3 6.5-3.7 7.9-.4 3.6-.8 5.5 2.7 3.4 5.6z" fill="#FFF7EA" stroke="'+K+'" stroke-width="2" stroke-linejoin="round"/>'
-+'<circle cx="24" cy="9.2" r="1.7" fill="#E8434F" stroke="'+K+'" stroke-width="1.3"/>'
-+'<g class="kc-eyes"><ellipse cx="16.5" cy="30" rx="2.8" ry="3.3" fill="'+K+'"/><ellipse cx="31.5" cy="30" rx="2.8" ry="3.3" fill="'+K+'"/><ellipse cx="17.6" cy="28.6" rx="1.1" ry="1.3" fill="#fff"/><ellipse cx="32.6" cy="28.6" rx="1.1" ry="1.3" fill="#fff"/><circle cx="15.6" cy="31.4" r=".5" fill="#fff"/><circle cx="30.6" cy="31.4" r=".5" fill="#fff"/></g>'
-+'<path d="M21 34.2q3 4.2 6 0z" fill="#E8606E" stroke="'+K+'" stroke-width="1.7" stroke-linejoin="round"/>'
-+'<ellipse cx="11.6" cy="35" rx="2.6" ry="1.8" fill="#FF9DB0"/><ellipse cx="36.4" cy="35" rx="2.6" ry="1.8" fill="#FF9DB0"/>';
+var K='#1E293B',S=''
++'<g class="kp-st kp-st1" fill="none" stroke="#92400E" stroke-width="1.9" stroke-linecap="round"><path d="M16.5 14.5c-1.4-2.2 1.4-3.6 0-6"/></g>'
++'<g class="kp-st kp-st2" fill="none" stroke="#B45309" stroke-width="2.1" stroke-linecap="round"><path d="M23 13.5c-1.6-2.5 1.6-4 0-6.8"/></g>'
++'<g class="kp-st kp-st3" fill="none" stroke="#92400E" stroke-width="1.9" stroke-linecap="round"><path d="M29.5 14.5c-1.4-2.2 1.4-3.6 0-6"/></g>'
++'<ellipse cx="23" cy="40.8" rx="16.5" ry="3.2" fill="#FDE68A" stroke="'+K+'" stroke-width="2"/>'
++'<ellipse cx="23" cy="40.2" rx="11.5" ry="1.6" fill="#F59E0B" opacity=".28"/>'
++'<path d="M35.5 22.8h2.6a4.7 4.7 0 0 1 0 9.4h-3.6" fill="none" stroke="'+K+'" stroke-width="2.3" stroke-linecap="round"/>'
++'<path d="M9.5 19.2h27v9.8c0 6.8-5.6 11.2-13.5 11.2S9.5 35.8 9.5 29z" fill="#FFFFFF" stroke="'+K+'" stroke-width="2.2" stroke-linejoin="round"/>'
++'<path d="M27.5 20.4h7.8v8.4c0 5.4-3.6 9-9.2 10 3.2-1.8 4.4-5.2 4.4-9.8v-8.6z" fill="#F5E6D3" opacity=".75"/>'
++'<path d="M13 24.2v5.4" fill="none" stroke="#FDE68A" stroke-width="2.3" stroke-linecap="round" opacity=".9"/>'
++'<ellipse cx="23" cy="19.2" rx="13.5" ry="3.6" fill="#7C3F1D" stroke="'+K+'" stroke-width="2"/>'
++'<ellipse cx="23" cy="19.4" rx="11" ry="2.2" fill="#B4693A" opacity=".55"/>'
++'<path d="M23 20.7c-2.2-1.1-2.8-2.4-1.6-3.1.7-.4 1.4 0 1.6.6.2-.6.9-1 1.6-.6 1.2.7.6 2-1.6 3.1z" fill="#FFF7ED"/>';
 function skin(){document.querySelectorAll('.kopi-ic svg:not([data-kx])').forEach(function(s){s.setAttribute('data-kx','1');s.innerHTML=S})}
 var q;function go(){if(q)return;q=requestAnimationFrame(function(){q=0;skin()})}
 function init(){skin();setTimeout(skin,800)}

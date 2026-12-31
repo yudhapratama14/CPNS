@@ -10360,3 +10360,31 @@ html[data-theme="dark"] body #lesson .lc.materi .sbt {
 @media (prefers-reduced-motion: reduce) {
   .sk4, .sk4 * { animation: none !important; }
 }
+
+/* v595: Ikon cangkir kopi bersih & animasi uap halus (tanpa goyang kawaii) */
+.kopi-ic svg {
+  animation: none !important;
+  transition: transform 0.22s ease !important;
+}
+.kopi:hover .kopi-ic svg {
+  transform: translateY(-1.5px) !important;
+}
+.kopi-ic .kp-st {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: kpSteamRise 2.8s ease-in-out infinite !important;
+}
+.kopi-ic .kp-st2 {
+  animation-delay: 0.9s !important;
+}
+.kopi-ic .kp-st3 {
+  animation-delay: 1.8s !important;
+}
+@keyframes kpSteamRise {
+  0% { opacity: 0; transform: translateY(3px) scaleY(0.85); }
+  40% { opacity: 0.85; transform: translateY(0) scaleY(1); }
+  100% { opacity: 0; transform: translateY(-4px) scaleY(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kopi-ic .kp-st { animation: none !important; opacity: 0.7; }
+}
