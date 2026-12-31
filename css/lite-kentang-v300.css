@@ -8873,3 +8873,71 @@ html.skd-sb-pro-on #view-progres .pd-bar,
 html.skd-sb-pro-on #view-progres #pdBar {
   display: none !important;
 }
+
+/* v555: Desain tombol Bayar lewat Saweria yang rapi, modern, dan mudah dikenali */
+.pd-saweria {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 10px 0 12px !important;
+  padding: 11px 14px !important;
+  border-radius: 14px !important;
+  text-decoration: none !important;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%) !important;
+  border: 1.5px solid #F59E0B !important;
+  color: #78350F !important;
+  box-shadow: 0 4px 14px -6px rgba(217, 119, 6, 0.35) !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease !important;
+}
+.pd-saweria:hover {
+  transform: translateY(-1px) !important;
+  border-color: #D97706 !important;
+  box-shadow: 0 8px 20px -8px rgba(217, 119, 6, 0.45) !important;
+}
+.pd-saweria .pd-sw-ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #F59E0B;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.pd-saweria .pd-sw-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+.pd-saweria .pd-sw-tx b {
+  font-size: 13.8px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #78350F;
+}
+.pd-saweria .pd-sw-tx small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #92400E;
+  opacity: 0.85;
+}
+.pd-saweria .pd-sw-ar {
+  font-size: 16px;
+  font-weight: 800;
+  color: #B45309;
+  flex: none;
+}
+html[data-theme="dark"] .pd-saweria {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(217, 119, 6, 0.22) 100%) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+  color: #FEF3C7 !important;
+}
+html[data-theme="dark"] .pd-saweria .pd-sw-tx b { color: #FEF3C7; }
+html[data-theme="dark"] .pd-saweria .pd-sw-tx small { color: #FDE68A; }
+html[data-theme="dark"] .pd-saweria .pd-sw-ar { color: #FBBF24; }
