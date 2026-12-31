@@ -26,7 +26,7 @@ for (const file of ["index.html", "sw.js"]) {
   if (file === "sw.js") s = s.replace(/saku-cpns-v\d+/, "saku-cpns-v" + verNum);
   for (const t of targets) {
     const esc = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const re = new RegExp(esc + "\\?v=\\d+", "g");
+    const re = new RegExp(esc + "(?:\\?v=\\d+)?(?=['\"])", "g");
     s = s.replace(re, t + "?v=" + verNum);
   }
   fs.writeFileSync(file, s, "utf8");

@@ -8410,27 +8410,43 @@ html body #lesson .subm {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 6px 20px;
   }
-  /* v521/v540: Ukuran SVG coret-coretan desktop proporsional & anti-collapse di flex .mc > .mb */
+  /* v521/v540/v543: Ukuran SVG coret-coretan desktop proporsional & anti-collapse di flex .mc > .mb (tanpa menarik maskot kecil di .bk-row) */
   html body #lesson .lc.materi .dwg,
   html body #lesson .lc.materi .dd,
   html body #lesson .lc.materi .cr-b,
-  html body #lesson .lc.materi .cz.yc,
-  html body #lesson .lc.materi .skd-buku-card {
+  html body #lesson .lc.materi .cz.yc {
     width: 100% !important;
     max-width: 460px !important;
     margin-inline: auto !important;
   }
-  html body #lesson .lc.materi .dwg svg,
-  html body #lesson .lc.materi .dd svg,
-  html body #lesson .lc.materi .cr-b svg,
-  html body #lesson .lc.materi .cz.yc svg,
-  html body #lesson .lc.materi .skd-buku-card svg,
-  html body #lesson .lc.materi .skd-uret-fold svg {
+  html body #lesson .lc.materi .skd-buku-card {
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: 720px !important;
+    margin-inline: auto !important;
+  }
+  html body #lesson .lc.materi .dwg > svg,
+  html body #lesson .lc.materi .dwg svg.dw,
+  html body #lesson .lc.materi .dd > svg,
+  html body #lesson .lc.materi .dd svg.dw,
+  html body #lesson .lc.materi .cr-b > svg,
+  html body #lesson .lc.materi .cr-b svg.dw,
+  html body #lesson .lc.materi .cz.yc > svg,
+  html body #lesson .lc.materi .cz.yc svg.dw,
+  html body #lesson .lc.materi .skd-buku-card .bk-svg svg,
+  html body #lesson .lc.materi .skd-uret-fold .uret-svg svg {
+    width: 100% !important;
+    max-width: 460px !important;
     max-height: 520px !important;
     height: auto !important;
     margin-inline: auto !important;
+    display: block !important;
+  }
+  html body #lesson .lc.materi .skd-buku-card .bk-row svg {
+    width: auto !important;
+    max-width: 112px !important;
+    height: auto !important;
+    flex: none !important;
+    margin: 0 !important;
     display: block !important;
   }
 }

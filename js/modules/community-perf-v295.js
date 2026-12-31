@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v542 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v543 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v542 (Terbaru):</b> <b>Hardening Menyeluruh Semua Kartu Visual &amp; Coretan SVG di Materi</b>: matikan <code>content-visibility: auto</code> &amp; kunci <code>width: 100%</code> pada seluruh varian kartu coretan (<code>.dwg</code>, <code>.dd</code>, <code>.cr-b</code>, <code>.cz.yc</code>, <code>.mc-cx</code>, <code>.twk-up-card</code>, <code>.skd-buku-card</code>, <code>.skd-uret-card</code>) sehingga 0% kartu bisa menciut jadi kotak kosong di desktop, tablet, maupun HP.</li>' +
+            '<li><b>v543 (Terbaru):</b> <b>Audit Total 25 Bab Materi &amp; Zero-Bug Polish</b>: (1) Perbaiki ukuran maskot stikman kecil di <code>.skd-buku-card</code> agar tetap proporsional di desktop (tidak melar memenuhi kartu) sambil menjaga diagram <code>.bk-svg</code> &amp; <code>.dwg</code> tetap lebar; (2) Perbaiki tombol <code>Buka semua</code> agar langsung membuka seluruh kartu pada tab submateri aktif di klik pertama tanpa jeda; (3) Tambahkan cache-busting <code>?v=</code> ke seluruh 24 aset lokal agar pembaruan materi (termasuk Latihan Mandiri Integritas &amp; Bhinneka Tunggal Ika) langsung terunduh tanpa tertahan cache lama.</li>' +
+            '<li><b>v542:</b> <b>Hardening Menyeluruh Semua Kartu Visual &amp; Coretan SVG di Materi</b>: matikan <code>content-visibility: auto</code> &amp; kunci <code>width: 100%</code> pada seluruh varian kartu coretan (<code>.dwg</code>, <code>.dd</code>, <code>.cr-b</code>, <code>.cz.yc</code>, <code>.mc-cx</code>, <code>.twk-up-card</code>, <code>.skd-buku-card</code>, <code>.skd-uret-card</code>) sehingga 0% kartu bisa menciut jadi kotak kosong di desktop, tablet, maupun HP.</li>' +
             '<li><b>v541:</b> <b>Redesign Kartu Latihan Mandiri di Materi (Integritas, Bhinneka Tunggal Ika, &amp; Perbandingan Kuantitatif) + Fix Jarak Daftar Bernomor</b>: ubah daftar soal &amp; paragraf kunci menumpuk menjadi kartu interaktif per nomor (ketuk tiap soal untuk buka kunci &amp; alasan tanpa spoiler, rapi di desktop, HP, &amp; mode gelap) serta perbaiki jarak kosong berlebih pada daftar bernomor <code>&lt;ol&gt;</code> di seluruh materi.</li>' +
             '<li><b>v540:</b> <b>Fix Total Bug Stikman SVG Mengecil Jadi Kotak Kosong di Desktop</b>: perbaiki konflik <code>width: auto</code> + <code>margin-inline: auto</code> di dalam flex container <code>.mc &gt; .mb</code> serta <code>content-visibility: auto</code> pada <code>.dwg</code> yang membuat coretan stikman menciut jadi 34x30px saat kartu materi dibuka di layar desktop.</li>' +
             '<li><b>v539:</b> <b>Perbaikan Survei Pengguna (Drilling Lebih Cepat, Materi Lebih Padat &amp; Bebas Ulang, Fix Error Simpan Progres iPad/Tablet, dan Pembahasan Lebih Jelas)</b>: rotasi Drilling Harian dipercepat jadi <b>tiap 4 jam</b> + tombol <b>Paket Baru</b> langsung di header (prioritaskan soal yang belum muncul), pangkas pengulangan panjang antara bagian <i>Konsep</i> dan <i>Isi</i> di 23 bab + dedup semantik lintas kartu + filter <i>Ringkas Inti</i>, perbaiki error simpan progres di iPad/Tablet (timeout aman gzip, batas ukuran sel 44 KB otomatis, 3x retry anti-HTML error, &amp; antre sinkronisasi latar), serta perluas 30 pembahasan latihan soal TIU &amp; TKP.</li>' +
