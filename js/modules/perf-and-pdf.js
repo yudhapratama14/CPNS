@@ -217,7 +217,7 @@
     d.innerHTML =
       '<summary>Status semua PDF gw (4 file)</summary>' +
       '<ul class="skd-pdf-list">' +
-      '<li><span><b>Pembahasan Tryout</b><small>Sekali bayar Rp5.000 (include Progres Saya)</small></span><em class="' + (hasProgres ? "ok" : "lk") + '">' + (hasProgres ? "Tersedia" : "Terkunci") + '</em></li>' +
+      '<li><span><b>Pembahasan Tryout</b><small>Sekali bayar Rp10.000 (include Progres Saya)</small></span><em class="' + (hasProgres ? "ok" : "lk") + '">' + (hasProgres ? "Tersedia" : "Terkunci") + '</em></li>' +
       '<li><span><b>PDF Jurus Kilat TKP</b><small>Bonus traktir Rp20.000</small></span><em class="lk">Cek di Traktir</em></li>' +
       '<li><span><b>PDF Jurus Kilat TIU</b><small>Bonus traktir Rp25.000 (TKP + TIU)</small></span><em class="lk">Cek di Traktir</em></li>' +
       '<li><span><b>PDF Jurus Kilat TWK</b><small>Bonus traktir Rp30.000 (TKP + TIU + TWK)</small></span><em class="lk">Cek di Traktir</em></li>' +

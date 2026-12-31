@@ -425,8 +425,29 @@
       ".skd-pg-leg{margin-top:14px;padding-top:13px;border-top:1px dashed rgba(15,41,74,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}" +
       "html[data-theme='dark'] .skd-pg-leg{border-top-color:rgba(148,163,184,.18)}" +
       ".skd-pg-leg-f{display:flex;gap:8px;align-items:center;flex:1 1 240px;max-width:340px}" +
-      ".skd-pg-leg-f input{flex:1;min-width:0;padding:8px 11px;border-radius:10px;border:1px solid rgba(15,41,74,.18);background:transparent;color:inherit;font-size:13px;letter-spacing:.06em}";
+      ".skd-pg-leg-f input{flex:1;min-width:0;padding:8px 11px;border-radius:10px;border:1px solid rgba(15,41,74,.18);background:transparent;color:inherit;font-size:13px;letter-spacing:.06em}" +
+      ".skd-flow-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:rgba(15,41,74,.055);margin:12px 0 10px}" +
+      "html[data-theme='dark'] .skd-flow-tabs{background:rgba(255,255,255,.06)}" +
+      ".skd-flow-tab{border:0;background:transparent;color:inherit;font:700 12.5px/1.2 var(--font,system-ui,sans-serif);padding:7px 12px;border-radius:9px;cursor:pointer;opacity:.72;transition:background .15s,opacity .15s}" +
+      ".skd-flow-tab.is-on{background:#fff;opacity:1;box-shadow:0 2px 6px rgba(15,23,42,.08);color:#102C52}" +
+      "html[data-theme='dark'] .skd-flow-tab.is-on{background:#1E293B;color:#F8FAFC}" +
+      ".skd-flow-steps{display:grid;gap:7px;margin:0 0 12px;padding:11px 13px;border-radius:12px;background:rgba(15,41,74,.03);border:1px solid rgba(15,41,74,.07);font-size:12.8px;line-height:1.5}" +
+      "html[data-theme='dark'] .skd-flow-steps{background:rgba(255,255,255,.035);border-color:rgba(148,163,184,.12)}" +
+      ".skd-flow-st{display:flex;align-items:flex-start;gap:8px}" +
+      ".skd-flow-n{width:20px;height:20px;border-radius:50%;background:#102C52;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}" +
+      "html[data-theme='dark'] .skd-flow-n{background:#2563EB}" +
+      ".skd-flow-n.is-done{background:#10B981}";
     document.head.appendChild(s);
+  }
+
+  var activeFlowTab = "baru";
+
+  function syncProBodyClass() {
+    var on = !!(state.sess && state.sess.user && hasLocalPro());
+    document.documentElement.classList.toggle("skd-sb-pro-on", on);
+    if (on && typeof window.__pgRender === "function") {
+      try { window.__pgRender(); } catch (e) {}
+    }
   }
 
   var GOOGLE_SVG =
@@ -438,13 +459,12 @@
     '</svg>';
 
   function renderButtons() {
-    // Hapus tombol terpisah di sidebar agar sidebar tetap bersih & akun menyatu di Progres Saya
+    syncProBodyClass();
     var oldWrap = document.getElementById("skdAuthNavWrap");
     if (oldWrap) oldWrap.remove();
     var oldBtn = document.getElementById("skdAuthBtn");
     if (oldBtn) oldBtn.remove();
 
-    // Pasang kartu Akun Saku CPNS menyatu di bagian atas halaman Progres Saya
     var pgInner = document.querySelector("#view-progres .view-inner");
     if (!pgInner) return;
     var card = document.getElementById("skdAuthPgCard");
@@ -458,71 +478,112 @@
     }
 
     var u = state.sess && state.sess.user;
-    if (!u) {
+    var isProNow = hasLocalPro();
+
+    // Tampilan saat sudah login Google + Saku Pro aktif (super bersih, tanpa tab alur lagi)
+    if (u && isProNow) {
+      var nameP = getUserName(u);
+      var avP = getUserAvatar(u);
+      var avHtmlP = avP
+        ? '<img class="skd-nav-av" src="' + avP + '" alt="" referrerpolicy="no-referrer">'
+        : '<span class="skd-nav-av">' + (nameP.charAt(0).toUpperCase() || "U") + "</span>";
+      var legBadge = state.legacyCode
+        ? '<div class="skd-pg-leg"><span class="skd-auth-badge">✓ Kode Progres lama tertaut permanen: ' + state.legacyCode + '</span></div>'
+        : '';
       card.innerHTML =
+        '<div class="skd-pg-top">' +
+          '<div class="skd-pg-left">' + avHtmlP +
+            '<div>' +
+              '<div class="skd-auth-name">' + nameP + ' <span class="skd-auth-tier is-pro">Saku Pro</span></div>' +
+              '<div class="skd-auth-mail">' + (u.email || "") + '</div>' +
+              '<div class="skd-pg-sub"><span id="skdPgStat">' + formatSyncTime() + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="skd-pg-act">' +
+            '<button type="button" class="skd-auth-pri" id="skdPgSync" style="flex:none">Sinkron Sekarang</button>' +
+            '<button type="button" class="skd-auth-sec" id="skdPgOut">Keluar</button>' +
+          '</div>' +
+        '</div>' +
+        legBadge;
+      card.querySelector("#skdPgSync").onclick = function () {
+        syncAccountProfile(false).then(function () { toast("Progres berhasil disinkronkan!"); });
+      };
+      card.querySelector("#skdPgOut").onclick = signOut;
+      return;
+    }
+
+    // Tampilan Alur Pengguna Baru vs Pengguna Lama (Punya Kode)
+    var headerHtml = "";
+    if (u) {
+      var name = getUserName(u);
+      var av = getUserAvatar(u);
+      var avHtml = av
+        ? '<img class="skd-nav-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
+        : '<span class="skd-nav-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
+      headerHtml =
+        '<div class="skd-pg-top">' +
+          '<div class="skd-pg-left">' + avHtml +
+            '<div>' +
+              '<div class="skd-auth-name">' + name + ' <span class="skd-auth-tier is-free">Gratis</span></div>' +
+              '<div class="skd-auth-mail">' + (u.email || "") + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="skd-pg-act"><button type="button" class="skd-auth-sec" id="skdPgOut">Keluar</button></div>' +
+        '</div>';
+    } else {
+      headerHtml =
         '<div class="skd-pg-top">' +
           '<div class="skd-pg-left">' +
             '<span class="skd-nav-av" style="background:rgba(15,41,74,.07);color:inherit">' + GOOGLE_SVG + '</span>' +
             '<div>' +
-              '<div class="skd-auth-name">Akun Saku CPNS</div>' +
-              '<div class="skd-pg-sub">Masuk pakai Google untuk sinkronisasi progres otomatis lintas HP &amp; Laptop dengan <b>Saku Pro</b> (atau tautkan kode progres lama).</div>' +
+              '<div class="skd-auth-name">Akun Saku CPNS &amp; Saku Pro</div>' +
+              '<div class="skd-pg-sub">Materi 25 Bab, Latihan &amp; Tryout CAT tetap <b>100% gratis</b>. Pilih jalurmu di bawah untuk aktifkan Saku Pro (Rp10.000 sekali bayar):</div>' +
             '</div>' +
           '</div>' +
-          '<div class="skd-pg-act">' +
-            '<button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>Masuk Google</span></button>' +
-          '</div>' +
         '</div>';
-      var goBtn = card.querySelector("#skdPgGo");
-      if (goBtn) goBtn.onclick = signInGoogle;
-      return;
     }
 
-    var name = getUserName(u);
-    var av = getUserAvatar(u);
-    var isProNow = hasLocalPro();
-    var avHtml = av
-      ? '<img class="skd-nav-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
-      : '<span class="skd-nav-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
-    var tierBadge = isProNow
-      ? '<span class="skd-auth-tier is-pro">Saku Pro</span>'
-      : '<span class="skd-auth-tier is-free">Gratis</span>';
-    var statusTxt = isProNow
-      ? '<span id="skdPgStat">' + formatSyncTime() + '</span>'
-      : 'Materi, Latihan &amp; Tryout CAT gratis. Aktifkan <b>Saku Pro</b> untuk sync otomatis lintas perangkat, Rapor Kelemahan &amp; Audio 25 Bab.';
+    var isBaru = activeFlowTab === "baru";
+    var tabsHtml =
+      '<div class="skd-flow-tabs" role="tablist" aria-label="Pilih jalur pengguna">' +
+        '<button type="button" role="tab" class="skd-flow-tab' + (isBaru ? ' is-on' : '') + '" data-ft="baru">Pengguna Baru</button>' +
+        '<button type="button" role="tab" class="skd-flow-tab' + (!isBaru ? ' is-on' : '') + '" data-ft="lama">Pengguna Lama (Punya Kode)</button>' +
+      '</div>';
 
-    var actHtml = isProNow
-      ? '<button type="button" class="skd-auth-pri" id="skdPgSync" style="flex:none">Sinkron Sekarang</button>' +
-        '<button type="button" class="skd-auth-sec" id="skdPgOut">Keluar</button>'
-      : '<button type="button" class="skd-auth-pri" id="skdPgUp" style="flex:none">Aktifkan Saku Pro</button>' +
-        '<button type="button" class="skd-auth-sec" id="skdPgOut">Keluar</button>';
-
-    var legHtml = state.legacyCode
-      ? '<div class="skd-pg-leg"><span class="skd-auth-badge">✓ Kode Progres lama tertaut: ' + state.legacyCode + '</span></div>'
-      : '<div class="skd-pg-leg">' +
-          '<span style="font-size:12.5px;font-weight:600;opacity:.85">Sudah pernah beli Kode Progres lama?</span>' +
-          '<div class="skd-pg-leg-f">' +
-            '<input id="skdPgLegIn" type="text" maxlength="12" placeholder="8 karakter kode" autocomplete="off">' +
-            '<button type="button" class="skd-auth-sec" id="skdPgLegBtn"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan') + '</button>' +
-          '</div>' +
-        '</div>';
-
-    card.innerHTML =
-      '<div class="skd-pg-top">' +
-        '<div class="skd-pg-left">' + avHtml +
-          '<div>' +
-            '<div class="skd-auth-name">' + name + ' ' + tierBadge + '</div>' +
-            '<div class="skd-auth-mail">' + (u.email || "") + '</div>' +
-            '<div class="skd-pg-sub">' + statusTxt + '</div>' +
-          '</div>' +
+    var bodyHtml = "";
+    if (isBaru) {
+      bodyHtml =
+        '<div class="skd-flow-steps">' +
+          '<div class="skd-flow-st"><span class="skd-flow-n' + (u ? ' is-done' : '') + '">' + (u ? '✓' : '1') + '</span><span>' + (u ? '<b>Sudah masuk Google</b> (' + (u.email || '') + ').' : '<b>Masuk Google (1 klik)</b> agar akunmu siap menyimpan progres lintas HP &amp; Laptop.') + '</span></div>' +
+          '<div class="skd-flow-st"><span class="skd-flow-n">2</span><span><b>Aktifkan Saku Pro (Rp10.000 sekali bayar)</b> untuk membuka Sinkronisasi Cloud lintas perangkat, Peta Kelemahan, PDF Pembahasan, dan Audio 25 Bab.</span></div>' +
         '</div>' +
-        '<div class="skd-pg-act">' + actHtml + '</div>' +
-      '</div>' +
-      legHtml;
+        '<div class="skd-pg-act">' +
+          (u
+            ? '<button type="button" class="skd-auth-pri" id="skdPgUp" style="flex:none">Aktifkan Saku Pro (Rp10.000)</button>'
+            : '<button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>1. Masuk Google Dulu</span></button>' +
+              '<button type="button" class="skd-auth-pri" id="skdPgUp" style="flex:none">Aktifkan Saku Pro (Rp10.000)</button>') +
+        '</div>';
+    } else {
+      bodyHtml =
+        '<div class="skd-flow-steps">' +
+          '<div class="skd-flow-st"><span class="skd-flow-n' + (u ? ' is-done' : '') + '">' + (u ? '✓' : '1') + '</span><span>' + (u ? '<b>Sudah masuk Google</b>. Lanjut masukkan kode progres lamamu di bawah.' : '<b>Masuk Google (1 klik)</b> dulu supaya kode lamamu bisa dipindahkan permanen ke akun Google.') + '</span></div>' +
+          '<div class="skd-flow-st"><span class="skd-flow-n">2</span><span><b>Tautkan Kode Progres lama</b> (8 huruf/angka, contoh: <b>ADMP RO99</b>). Setelah terverifikasi, akunmu langsung jadi <b>Saku Pro permanen</b> tanpa perlu ketik kode lagi!</span></div>' +
+        '</div>' +
+        (u
+          ? '<div class="skd-pg-leg-f" style="max-width:100%">' +
+              '<input id="skdPgLegIn" type="text" maxlength="12" placeholder="Masukkan 8 karakter kode lama" autocomplete="off">' +
+              '<button type="button" class="skd-auth-pri" id="skdPgLegBtn" style="flex:none"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan & Pindah ke Google') + '</button>' +
+            '</div>'
+          : '<div class="skd-pg-act"><button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>1. Masuk Google untuk Tautkan Kode</span></button></div>');
+    }
 
-    var syncBtn = card.querySelector("#skdPgSync");
-    if (syncBtn) syncBtn.onclick = function () {
-      syncAccountProfile(false).then(function () { toast("Progres berhasil disinkronkan!"); });
-    };
+    card.innerHTML = headerHtml + tabsHtml + bodyHtml;
+
+    card.querySelectorAll(".skd-flow-tab").forEach(function (tb) {
+      tb.onclick = function () { activeFlowTab = tb.dataset.ft; renderButtons(); };
+    });
+    var goBtn = card.querySelector("#skdPgGo");
+    if (goBtn) goBtn.onclick = signInGoogle;
     var upBtn = card.querySelector("#skdPgUp");
     if (upBtn) upBtn.onclick = function () {
       if (window.__skdPro && typeof window.__skdPro.openActivate === "function") window.__skdPro.openActivate();

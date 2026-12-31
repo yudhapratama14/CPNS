@@ -3,7 +3,7 @@
    - Dashboard Hasil Tryout Bento 4 Kartu (+ selisih Passing Grade)
    - Tombol 'Lompat ke Soal Salah' + Filter 'TKP 1-3' di Pembahasan
    - Bookmark Soal Favorit (skd-fav-q)
-   - Preview 1 halaman contoh PDF Pembahasan sebelum bayar Rp5.000
+   - Preview 1 halaman contoh PDF Pembahasan sebelum bayar Rp10.000
    - FAQ Super Ringkas di Progres Saya
    - Mini TO Cepat 30 soal (10 TWK + 10 TIU + 10 TKP)
    ========================================================================== */
@@ -112,7 +112,7 @@
     });
   }
 
-  /* ---- 4. Preview 1 Halaman Contoh PDF Pembahasan sebelum bayar Rp5.000 ---- */
+  /* ---- 4. Preview 1 Halaman Contoh PDF Pembahasan sebelum bayar Rp10.000 ---- */
   function openPdfSample() {
     var ov = document.getElementById("skdPdfPrevOv");
     if (!ov) {
@@ -136,7 +136,7 @@
         'Jawaban lu: C (Benar)<br>' +
         '<span style="color:#475569">Pembahasan lengkap seluruh 110 soal termasuk tabel, gambar SVG figural, dan bedah jebakan tiap opsi!</span>' +
         '</div></div>' +
-        '<p style="font-size:12px;color:#475569;margin:0">Sekali bayar <b>Rp5.000</b> sudah termasuk buka <b>Progres Saya</b> + download PDF pembahasan semua tryout tanpa batas.</p>' +
+        '<p style="font-size:12px;color:#475569;margin:0">Sekali bayar <b>Rp10.000</b> sudah termasuk buka <b>Progres Saya</b> + download PDF pembahasan semua tryout tanpa batas.</p>' +
         '</div>';
       ov.addEventListener("click", function (e) { if (e.target === ov) ov.hidden = true; });
       document.body.appendChild(ov);
@@ -167,16 +167,16 @@
     }
     var faqs = [
       [
-        "Apa saja fitur yang terbuka di Progres Saya (Rp5.000)?",
+        "Apa saja fitur yang terbuka di Progres Saya (Rp10.000)?",
         "Sekali bayar permanen (bukan langganan) untuk membuka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP), Peta Kelemahan & Radar SKD, Tren Skor & Prediksi Lulus, Heatmap & Riwayat Drilling, Target & Rencana Belajar, Sinkronisasi Cloud HP ↔ Laptop, Backup 3 Versi (Rollback), serta Download PDF Pembahasan Tryout & Ringkasan Bab."
       ],
       [
-        "Apa bedanya Progres Saya Rp5.000 dengan Traktir Kopi?",
-        "<b>Progres Saya (Rp5.000)</b> fokus untuk analitik belajar, Ringkasan Audio Tutor 25 bab, simpan cloud lintas perangkat, dan download PDF pembahasan tryout. <b>Traktir Kopi (Rp20rb / Rp25rb / Rp30rb / Rp50rb+ The Leader)</b> terpisah dan berhadiah PDF Jurus Kilat materi (TKP / TIU / TWK)."
+        "Apa bedanya Progres Saya Rp10.000 dengan Traktir Kopi?",
+        "<b>Progres Saya (Rp10.000)</b> fokus untuk analitik belajar, Ringkasan Audio Tutor 25 bab, simpan cloud lintas perangkat, dan download PDF pembahasan tryout. <b>Traktir Kopi (Rp20rb / Rp25rb / Rp30rb / Rp50rb+ The Leader)</b> terpisah dan berhadiah PDF Jurus Kilat materi (TKP / TIU / TWK)."
       ],
       [
         "Apakah perlu bikin akun atau login email?",
-        "Tidak perlu bikin akun atau password. Progres otomatis tersimpan di browser perangkat lu. Setelah aktivasi Rp5.000, lu dapat <b>kode pribadi 8 karakter</b> untuk simpan dan pulihkan data di HP atau laptop mana pun."
+        "Tidak perlu bikin akun atau password. Progres otomatis tersimpan di browser perangkat lu. Setelah aktivasi Rp10.000, lu dapat <b>kode pribadi 8 karakter</b> untuk simpan dan pulihkan data di HP atau laptop mana pun."
       ],
       [
         "Gimana cara pindah atau sinkron progres dari HP ke Laptop?",
@@ -195,7 +195,7 @@
         "Browser bawaan aplikasi sosmed menghapus penyimpanan lokal otomatis saat tab ditutup. Selalu buka Saku CPNS langsung lewat <b>Chrome atau Safari</b>, lalu simpan progres secara berkala ke cloud."
       ],
       [
-        "Sudah bayar Rp5.000 tapi fitur Progres atau PDF masih terkunci?",
+        "Sudah bayar Rp10.000 tapi fitur Progres atau PDF masih terkunci?",
         "Buka <b>Pindah Progres</b> → tab <b>Pulihkan di sini</b> lalu tempel kode 8 karakter lu. Jika bukti pembayaran masih dalam pengecekan manual, buka tab pertama lalu klik <b>Cek status</b>."
       ],
       [

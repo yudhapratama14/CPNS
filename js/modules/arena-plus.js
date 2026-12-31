@@ -298,17 +298,17 @@
     host.appendChild(card);
   }
 
-  /* ---- Upgrade Riwayat Tryout: judul lebih jelas + tombol ⬇ PDF (wajib PRO Rp5.000) ---- */
+  /* ---- Upgrade Riwayat Tryout: judul lebih jelas + tombol ⬇ PDF (wajib PRO Rp10.000) ---- */
   function isProPaid() {
     try { return typeof window.__pdKode === "function" && !!window.__pdKode(); } catch (e) { return false; }
   }
   function syncHistPdfBtn(pdfBtn) {
     var paid = isProPaid();
     pdfBtn.classList.toggle("is-locked", !paid);
-    pdfBtn.textContent = paid ? "⬇ PDF" : "🔒 PDF · Rp5rb";
+    pdfBtn.textContent = paid ? "⬇ PDF" : "🔒 PDF · Rp10rb";
     pdfBtn.title = paid
       ? "Buka & langsung download PDF pembahasan tryout ini"
-      : "Wajib aktifkan Progres Saya (Rp5.000 sekali bayar) untuk download PDF";
+      : "Wajib aktifkan Progres Saya (Rp10.000 sekali bayar) untuk download PDF";
   }
   function enhanceHistPdf() {
     var box = document.querySelector("#view-tryout details.ar-hist");

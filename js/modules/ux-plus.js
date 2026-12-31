@@ -648,10 +648,10 @@
     if (prBtn) {
       var pro = isProgresPro();
       prBtn.classList.toggle("is-locked", !pro);
-      prBtn.title = pro ? "Cetak ringkasan bab ke PDF A4" : "Fitur Progres PRO (Rp5.000 sekali bayar)";
+      prBtn.title = pro ? "Cetak ringkasan bab ke PDF A4" : "Fitur Progres PRO (Rp10.000 sekali bayar)";
       prBtn.innerHTML = pro
         ? '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Cetak Bab</span>'
-        : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Cetak Bab · Rp5rb</span>';
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Cetak Bab · Rp10rb</span>';
     }
 
     // #24 Jump-to-Section TOC (pakai details.mc > summary atau h4 yang aktif di DOM)

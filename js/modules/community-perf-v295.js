@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v548 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v549 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -198,11 +198,11 @@
           ["Gimana cara pakai Ringkasan Audio & lanjut dari menit terakhir?", "Buka salah satu dari 25 bab materi lalu tekan <b>Play</b> di pemutar audio. Kamu bisa atur kecepatan <b>1x sampai 1,75x</b>, lompat +/-15 detik, dan tetap baca materi lewat mini-bar di atas. Posisi menit terakhir tersimpan otomatis (tanda resume) meski halaman ditutup."],
           ["Apakah Saku CPNS bisa dipakai tanpa internet (Mode Offline)?", "Bisa. Setelah dibuka sekali (atau dipasang ke Layar Utama lewat tombol di bawah), seluruh materi 25 bab, Glosarium 405+ istilah, dan latihan soal tetap bisa dibuka 100% tanpa kuota. Saat offline, banner status halus akan muncul di atas layar."],
           ["Apa fungsi fitur Coretan (Scratchpad), A-/A+, dan Pencarian Sidebar?", "Di dalam bab materi terdapat pengatur ukuran huruf <b>A-/A+</b> dan lompatan cepat sub-bagian. Di sidebar tersedia kotak cari cepat untuk filter 25 bab. Saat Tryout CAT &amp; Latihan TIU, aktifkan <b>Coretan</b> untuk hitung cepat langsung di layar."],
-          ["Apa saja fitur Progres Saya (Rp5.000)?", "Sekali bayar permanen (bukan langganan) untuk membuka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP), Peta Kelemahan &amp; Radar SKD, Tren Skor &amp; Prediksi Lulus, Checklist Kesiapan 25 Bab, Heatmap Drilling, Sinkronisasi Cloud HP &harr; Laptop, Backup 3 Versi, serta Download PDF Pembahasan Tryout &amp; Ringkasan Bab."],
+          ["Apa saja fitur Progres Saya (Rp10.000)?", "Sekali bayar permanen (bukan langganan) untuk membuka Ringkasan Audio Tutor di seluruh 25 bab (TWK, TIU, TKP), Peta Kelemahan &amp; Radar SKD, Tren Skor &amp; Prediksi Lulus, Checklist Kesiapan 25 Bab, Heatmap Drilling, Sinkronisasi Cloud HP &harr; Laptop, Backup 3 Versi, serta Download PDF Pembahasan Tryout &amp; Ringkasan Bab."],
           ["Gimana cara pindah progres dari HP ke Laptop?", "Buka menu Progres Saya &rarr; Pindah Progres, klik Simpan progres sekarang (atau pakai QR Transfer), lalu di perangkat baru masukkan kode 8 karakter lu di tab Pulihkan di sini."],
           ["Kenapa muncul peringatan simpanan baru dari perangkat lain?", "Artinya kode lu baru dipakai menyimpan dari HP/laptop lain. Jika itu perangkat lu sendiri, klik Simpan progres sekarang untuk menggabung. Jika bukan, klik Ganti kode baru supaya kode lama langsung dimatikan."],
           ["Lupa kode Progres Saya, gimana cara pulihkan?", "Buka menu Progres Saya &rarr; Pindah Progres &rarr; tab Pulihkan di sini &rarr; klik Lupa kode? Cari lewat No HP, atau simpan cadangan pakai Backup Kode (.txt)."],
-          ["Bedanya Progres Saya Rp5.000 dengan Traktir Kopi?", "Rp5.000 membuka fitur Progres Saya + Ringkasan Audio Tutor 25 bab + cloud sync + PDF pembahasan tryout. Traktir Kopi (Rp20rb TKP, Rp25rb TKP+TIU, Rp30rb TKP+TIU+TWK, Rp50rb+ The Leader + semua PDF) terpisah dan berhadiah PDF Jurus Kilat materi."],
+          ["Bedanya Progres Saya Rp10.000 dengan Traktir Kopi?", "Rp10.000 membuka fitur Progres Saya + Ringkasan Audio Tutor 25 bab + cloud sync + PDF pembahasan tryout. Traktir Kopi (Rp20rb TKP, Rp25rb TKP+TIU, Rp30rb TKP+TIU+TWK, Rp50rb+ The Leader + semua PDF) terpisah dan berhadiah PDF Jurus Kilat materi."],
           ["Kenapa progres suka reset kalau dibuka dari IG / X / TikTok?", "Browser bawaan aplikasi sosmed menghapus data lokal saat tab ditutup. Selalu buka Saku CPNS langsung di Chrome atau Safari agar progres awet."],
           ["Gimana cara instal Saku CPNS jadi aplikasi di HP?", "Di Android (Chrome): ketuk titik tiga kanan atas &rarr; Tambahkan ke layar utama. Di iPhone (Safari): ketuk ikon Share (kotak panah atas) &rarr; Add to Home Screen."]
         ];

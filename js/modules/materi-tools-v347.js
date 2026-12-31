@@ -319,7 +319,7 @@
             '<span class="skd-aud-ttl">' + cfg.title + "</span>" +
             '<span class="skd-aud-tag">Progres Saya</span>' +
           "</div>" +
-          '<div class="skd-aud-sub">' + cfg.dur + " · Buka semua 25 audio sekali bayar Rp5.000</div>" +
+          '<div class="skd-aud-sub">' + cfg.dur + " · Buka semua 25 audio sekali bayar Rp10.000</div>" +
         "</div>" +
         '<button type="button" class="skd-aud-unlock">Buka Audio</button>';
       bar.querySelector(".skd-aud-unlock").onclick = openActivate;

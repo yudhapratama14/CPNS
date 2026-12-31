@@ -2,9 +2,9 @@
    Saku CPNS — v270 Feature Suite
    #1  Mode CAT BKN Asli (Strict UI)
    #14 Mode Jebakan Skor 4 vs 5 Khusus TKP
-   #42 Cheat-Sheet 1 Halaman Siap Cetak A4 (Eksklusif Progres Saya Rp5.000)
+   #42 Cheat-Sheet 1 Halaman Siap Cetak A4 (Eksklusif Progres Saya Rp10.000)
    #49 Auto-Clean Cache & Recovery Halus saat Update SW
-   #50 Peta Jalan Belajar 30 Hari untuk Pemula (Eksklusif Progres Saya Rp5.000)
+   #50 Peta Jalan Belajar 30 Hari untuk Pemula (Eksklusif Progres Saya Rp10.000)
    ========================================================================== */
 (function () {
   "use strict";
@@ -164,7 +164,7 @@
   }
 
   /* ========================================================================
-     #42: CHEAT-SHEET 1 HALAMAN SIAP CETAK A4 (EKSKLUSIF PROGRES SAYA Rp5.000)
+     #42: CHEAT-SHEET 1 HALAMAN SIAP CETAK A4 (EKSKLUSIF PROGRES SAYA Rp10.000)
      ======================================================================== */
   var CHEATS = {
     twk: {
@@ -270,7 +270,7 @@
   }
 
   /* ========================================================================
-     #50: PETA JALAN BELAJAR 30 HARI (EKSKLUSIF PROGRES SAYA Rp5.000)
+     #50: PETA JALAN BELAJAR 30 HARI (EKSKLUSIF PROGRES SAYA Rp10.000)
      ======================================================================== */
   var RM_KEY = "skd-roadmap-30";
   var ROADMAP_30 = [
@@ -348,8 +348,8 @@
         });
       } else {
         cCard.innerHTML =
-          '<h3><span>Cheat-Sheet 1 Halaman Siap Cetak A4 <span class="skd-pro-tag">Khusus Progres Rp5.000</span></span></h3>' +
-          '<div class="skd-pro-lockbox">Aktifkan Progres Saya (Rp5.000) untuk membuka &amp; mencetak Cheat-Sheet 1 Halaman A4 (TWK, TIU, TKP) sekaligus simpan progres ke cloud.<br>' +
+          '<h3><span>Cheat-Sheet 1 Halaman Siap Cetak A4 <span class="skd-pro-tag">Khusus Progres Rp10.000</span></span></h3>' +
+          '<div class="skd-pro-lockbox">Aktifkan Progres Saya (Rp10.000) untuk membuka &amp; mencetak Cheat-Sheet 1 Halaman A4 (TWK, TIU, TKP) sekaligus simpan progres ke cloud.<br>' +
           '<button type="button" id="skdUnlockCs">Aktifkan Progres Saya</button></div>';
         cCard.querySelector("#skdUnlockCs").onclick = function () {
           var b = document.querySelector("#pdBtn, .pd-btn, [data-pd-open]");
@@ -367,7 +367,7 @@
       function drawRm() {
         if (!isProgresAktif()) {
           rCard.innerHTML =
-            '<h3><span>Peta Jalan Belajar 30 Hari <span class="skd-pro-tag">Khusus Progres Rp5.000</span></span></h3>' +
+            '<h3><span>Peta Jalan Belajar 30 Hari <span class="skd-pro-tag">Khusus Progres Rp10.000</span></span></h3>' +
             '<div class="skd-pro-lockbox">Panduan terurut Hari 1 sampai Hari 30 (dari nol sampai siap ujian SKD) dengan checklist otomatis yang ikut tersimpan di cloud Progres Saya.<br>' +
             '<button type="button" id="skdUnlockRm">Aktifkan Progres Saya</button></div>';
           rCard.querySelector("#skdUnlockRm").onclick = function () {

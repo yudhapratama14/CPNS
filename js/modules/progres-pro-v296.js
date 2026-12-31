@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Saku CPNS — Pilar J: Eksklusif Progres Saya Rp5.000 (#91–#100) (v296)
+   Saku CPNS — Pilar J: Eksklusif Progres Saya Rp10.000 (#91–#100) (v296)
    #91 Auto background cloud sync trigger
    #92 Custom Study Plan Generator
    #93 Cetak / PDF Pembahasan Tryout
@@ -204,7 +204,7 @@
     btn.id = "skdArPdfBtn";
     btn.type = "button";
     btn.className = "skd-qz-pill";
-    btn.textContent = isPro() ? "Unduh PDF Pembahasan" : "PDF Pembahasan (Progres Rp5rb)";
+    btn.textContent = isPro() ? "Unduh PDF Pembahasan" : "PDF Pembahasan (Progres Rp10rb)";
     btn.onclick = function () {
       if (!isPro()) { openActivate(); return; }
       var html = Array.prototype.slice.call(revs).map(function (r) {
@@ -247,9 +247,9 @@
       }
       wrap.innerHTML =
         '<div class="skd-pj-card">' +
-          '<div class="skd-pj-hd"><h3>Progres Saya (Rp5.000 Permanen)</h3><span class="skd-pro-tag">Eksklusif</span></div>' +
+          '<div class="skd-pj-hd"><h3>Progres Saya (Rp10.000 Permanen)</h3><span class="skd-pro-tag">Eksklusif</span></div>' +
           '<p class="skd-pj-sub">Aktifkan sekali untuk membuka seluruh fitur Progres Saya yang tersinkron antar HP dan Laptop: Ringkasan Audio 25 Bab (TWK, TIU, TKP), Profil Pejuang NIP, Jadwal Belajar Otomatis, Perbandingan 2 Tryout, Backup 3 Versi, Ujian Khusus Soal Salah, Cheat-Sheet A4, PDF Pembahasan Tryout, &amp; Rapor Mingguan.</p>' +
-          '<button type="button" class="skd-pj-btn pri" id="skdPjUnlock">Aktifkan Progres Saya (Rp5.000)</button>' +
+          '<button type="button" class="skd-pj-btn pri" id="skdPjUnlock">Aktifkan Progres Saya (Rp10.000)</button>' +
         '</div>';
       wrap.querySelector("#skdPjUnlock").onclick = openActivate;
       return;
