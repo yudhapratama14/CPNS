@@ -726,7 +726,7 @@
               '<div class="skd-pg-sub">Materi 25 Bab, Latihan &amp; Tryout CAT tetap <b>100% gratis</b>. Pilih jalurmu di bawah untuk aktifkan Saku Pro (Rp10.000 sekali bayar):</div>' +
             '</div>' +
           '</div>' +
-        '</div></div>';
+        '</div>';
     }
 
     var isBaru = activeFlowTab === "baru";
