@@ -10206,3 +10206,48 @@ html[data-theme="dark"] body #lesson .lc.materi .sbt {
     padding-bottom: 140px !important;
   }
 }
+
+/* v593: Exact-selector fixes from v592 live Chrome re-verification */
+html body .kw-go,
+html[data-theme="dark"] body .kw-go {
+  width: auto !important;
+  min-width: max-content !important;
+  height: auto !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  flex: none !important;
+}
+html body #lesson .sbt,
+html body #lesson .lc.materi .sbt {
+  background: #f6f7f9 !important;
+  background-color: #f6f7f9 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body #lesson .sbt,
+html[data-theme="dark"] body #lesson .lc.materi .sbt {
+  background: #0c1322 !important;
+  background-color: #0c1322 !important;
+  opacity: 1 !important;
+}
+@media (max-width: 899px) {
+  html body .lf,
+  html body .lf .lf-toc,
+  html body button.lf-toc {
+    left: 12px !important;
+    right: auto !important;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body .lf .lf-top,
+  html body button.lf-top {
+    right: 12px !important;
+    left: auto !important;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body #skdPadBtn {
+    right: 12px !important;
+    left: auto !important;
+    bottom: calc(134px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
