@@ -19,23 +19,32 @@
       st.id = "skdMigCss";
       st.textContent =
         "html.skd-mig-lock,html.skd-mig-lock body{overflow:hidden!important}" +
-        "#skdMigOv{position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.86);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}" +
-        ".skd-mig-card{width:100%;max-width:480px;background:#fff;color:#0F172A;border-radius:22px;padding:24px 22px;box-shadow:0 24px 64px rgba(0,0,0,.4);border:1px solid rgba(15,41,74,.12);font-family:var(--font,system-ui,-apple-system,sans-serif)}" +
+        "#skdMigOv{position:fixed;inset:0;z-index:99999;background:rgba(10,18,32,.88);display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}" +
+        ".skd-mig-card{width:100%;max-width:480px;max-height:94vh;overflow-y:auto;background:#fff;color:#0F172A;border-radius:22px;box-shadow:0 28px 70px rgba(0,0,0,.45);border:1px solid rgba(15,41,74,.14);font-family:var(--font,system-ui,-apple-system,sans-serif)}" +
         "html[data-theme='dark'] .skd-mig-card{background:#111827;color:#F8FAFC;border-color:rgba(148,163,184,.2)}" +
-        ".skd-mig-tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:4px 10px;border-radius:999px;background:#FEF3C7;color:#92400E;margin-bottom:10px}" +
-        "html[data-theme='dark'] .skd-mig-tag{background:rgba(245,158,11,.2);color:#FCD34D}" +
-        ".skd-mig-card h2{margin:0 0 10px;font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.015em}" +
-        ".skd-mig-card p{margin:0 0 10px;font-size:13.5px;line-height:1.6;opacity:.9}" +
-        ".skd-mig-list{margin:10px 0 14px;padding:12px 14px;border-radius:14px;background:#F8FAFC;border:1px solid rgba(15,41,74,.09);display:grid;gap:8px;font-size:12.8px;line-height:1.5}" +
+        ".skd-mig-hero{background:linear-gradient(135deg,#0B213F 0%,#163A6B 100%);color:#fff;padding:20px 22px 18px;border-radius:21px 21px 0 0}" +
+        ".skd-mig-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(251,191,36,.18);color:#FDE68A;border:1px solid rgba(251,191,36,.32);margin-bottom:10px}" +
+        ".skd-mig-hero h2{margin:0;font-size:18.5px;font-weight:800;line-height:1.32;letter-spacing:-.015em;color:#fff}" +
+        ".skd-mig-url{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:#93C5FD;letter-spacing:.01em}" +
+        ".skd-mig-body{padding:18px 22px 22px}" +
+        ".skd-mig-body p{margin:0 0 10px;font-size:13.4px;line-height:1.6;color:inherit;opacity:.9}" +
+        ".skd-mig-list{margin:12px 0 14px;padding:13px 14px;border-radius:14px;background:#F8FAFC;border:1px solid rgba(15,41,74,.09);display:grid;gap:10px;font-size:12.7px;line-height:1.5}" +
         "html[data-theme='dark'] .skd-mig-list{background:rgba(255,255,255,.04);border-color:rgba(148,163,184,.14)}" +
-        ".skd-mig-kode{margin:0 0 14px;padding:11px 13px;border-radius:12px;background:#ECFDF5;border:1.5px solid #A7F3D0;color:#065F46;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.8px}" +
+        ".skd-mig-li{display:flex;align-items:flex-start;gap:9px}" +
+        ".skd-mig-ic{width:20px;height:20px;border-radius:50%;background:#DCFCE7;color:#15803D;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}" +
+        "html[data-theme='dark'] .skd-mig-ic{background:rgba(16,185,129,.22);color:#6EE7B7}" +
+        ".skd-mig-kode{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#ECFDF5;border:1.5px solid #A7F3D0;color:#065F46;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px}" +
         "html[data-theme='dark'] .skd-mig-kode{background:rgba(16,185,129,.15);border-color:rgba(52,211,153,.32);color:#6EE7B7}" +
-        ".skd-mig-kode b{font-size:15px;letter-spacing:.08em;display:block;margin-top:2px}" +
-        ".skd-mig-copyk{padding:7px 12px;border-radius:9px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer}" +
-        ".skd-mig-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:13px 16px;border-radius:13px;background:#102C52;color:#fff;font-weight:800;font-size:14.5px;text-decoration:none;text-align:center;margin-bottom:8px}" +
+        ".skd-mig-kode b{font-size:16px;letter-spacing:.1em;display:block;margin-top:2px}" +
+        ".skd-mig-copyk{padding:7px 13px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer}" +
+        ".skd-mig-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:13px 16px;border-radius:13px;background:#102C52;color:#fff;font-weight:800;font-size:14.2px;text-decoration:none;text-align:center;margin-bottom:9px;box-shadow:0 8px 20px -8px rgba(16,44,82,.5);transition:transform .14s ease}" +
+        ".skd-mig-go:hover{transform:translateY(-1px)}" +
         "html[data-theme='dark'] .skd-mig-go{background:#2563EB}" +
-        ".skd-mig-subbtn{width:100%;padding:10px 14px;border-radius:11px;border:1px solid rgba(15,41,74,.18);background:transparent;color:inherit;font-weight:600;font-size:13px;cursor:pointer}" +
-        "html[data-theme='dark'] .skd-mig-subbtn{border-color:rgba(148,163,184,.24)}";
+        ".skd-mig-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+        ".skd-mig-subbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 12px;border-radius:11px;border:1.5px solid rgba(15,41,74,.15);background:transparent;color:inherit;font-weight:700;font-size:12.8px;cursor:pointer}" +
+        ".skd-mig-subbtn:hover{background:rgba(15,41,74,.04)}" +
+        "html[data-theme='dark'] .skd-mig-subbtn{border-color:rgba(148,163,184,.24)}" +
+        "html[data-theme='dark'] .skd-mig-subbtn:hover{background:rgba(255,255,255,.06)}";
       document.head.appendChild(st);
       var ov = document.createElement("div");
       ov.id = "skdMigOv";
@@ -44,19 +53,27 @@
       ov.setAttribute("aria-label", "Saku CPNS pindah ke sakucpns.my.id");
       ov.innerHTML =
         '<div class="skd-mig-card">' +
-          '<span class="skd-mig-tag">Pengumuman Resmi · Upgrade Saku CPNS</span>' +
-          '<h2>Mohon Maaf Sebesar-Besarnya, Saku CPNS Resmi Pindah ke sakucpns.my.id</h2>' +
-          '<p>Halo Pejuang CPNS, aku sebagai pembuat Saku CPNS memohon maaf yang sebesar-besarnya atas ketidaknyamanan perpindahan alamat web ini.</p>' +
-          '<p>Perpindahan ke <b>sakucpns.my.id</b> dilakukan karena <b>aku benar-benar mendengar seluruh saran dan masukan dari teman-teman sekalian</b> untuk meng-upgrade web ini agar jauh lebih cepat, lebih ringan di HP/laptop, bebas lag, dan kini hadir dengan <b>fitur Akun Google</b> supaya progres belajarmu aman di semua perangkat.</p>' +
-          '<div class="skd-mig-list">' +
-            '<div><b>✓ 100% Tetap Gratis:</b> Semua 25 Bab Materi TWK/TIU/TKP, Latihan Soal, Tryout CAT 110 Soal &amp; Pembahasan tetap gratis.</div>' +
-            '<div><b>✓ Pengguna Lama Tidak Perlu Bayar Lagi:</b> Jika kamu sudah punya Kode Progres lama, cukup buka <b>sakucpns.my.id</b> -> <b>Progres Saya</b> -> masuk Google -> tautkan kode lamamu sekali, langsung aktif <b>Saku Pro permanen</b>.</div>' +
+          '<div class="skd-mig-hero">' +
+            '<span class="skd-mig-tag">Pengumuman Resmi · Upgrade Saku CPNS</span>' +
+            '<h2>Mohon Maaf Sebesar-Besarnya, Saku CPNS Resmi Pindah ke sakucpns.my.id</h2>' +
+            '<span class="skd-mig-url">https://sakucpns.my.id</span>' +
           '</div>' +
-          (savedKode
-            ? '<div class="skd-mig-kode"><div><span>Kode Progres lama di perangkat ini terdeteksi:</span><b>' + savedKode + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigCopyK">Salin Kode</button></div>'
-            : '') +
-          '<a class="skd-mig-go" href="https://sakucpns.my.id">Beralih ke sakucpns.my.id Sekarang →</a>' +
-          '<button type="button" class="skd-mig-subbtn" id="skdMigCopyU">Salin Link https://sakucpns.my.id</button>' +
+          '<div class="skd-mig-body">' +
+            '<p>Halo Pejuang CPNS, aku sebagai pembuat Saku CPNS memohon maaf yang sebesar-besarnya atas ketidaknyamanan perpindahan alamat web ini.</p>' +
+            '<p>Perpindahan ke <b>sakucpns.my.id</b> dilakukan karena <b>aku benar-benar mendengar seluruh saran dan masukan dari teman-teman sekalian</b> untuk meng-upgrade web ini agar jauh lebih cepat, lebih ringan di HP/laptop, bebas lag, dan kini hadir dengan <b>fitur Akun Google</b> supaya progres belajarmu aman di semua perangkat.</p>' +
+            '<div class="skd-mig-list">' +
+              '<div class="skd-mig-li"><span class="skd-mig-ic">✓</span><div><b>100% Tetap Gratis:</b> Semua 25 Bab Materi TWK/TIU/TKP, Latihan Soal, Tryout CAT 110 Soal &amp; Pembahasan tetap gratis.</div></div>' +
+              '<div class="skd-mig-li"><span class="skd-mig-ic">✓</span><div><b>Pengguna Lama Tidak Perlu Bayar Lagi:</b> Jika sudah punya Kode Progres lama, buka <b>sakucpns.my.id</b> → <b>Progres Saya</b> → masuk Google → tautkan kode lamamu sekali, langsung aktif <b>Saku Pro permanen</b>.</div></div>' +
+            '</div>' +
+            (savedKode
+              ? '<div class="skd-mig-kode"><div><span>Kode Progres lama di perangkat ini terdeteksi:</span><b>' + savedKode + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigCopyK">Salin Kode</button></div>'
+              : '') +
+            '<a class="skd-mig-go" href="https://sakucpns.my.id">Beralih ke sakucpns.my.id Sekarang →</a>' +
+            '<div class="skd-mig-row">' +
+              '<button type="button" class="skd-mig-subbtn" id="skdMigShare"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Bagikan ke Teman</span></button>' +
+              '<button type="button" class="skd-mig-subbtn" id="skdMigCopyU"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin Link</span></button>' +
+            '</div>' +
+          '</div>' +
         '</div>';
       document.documentElement.classList.add("skd-mig-lock");
       document.body.appendChild(ov);
@@ -65,10 +82,19 @@
         if (navigator.clipboard) navigator.clipboard.writeText(savedKode.replace(/\s+/g, "")).catch(function () {});
         ck.textContent = "Tersalin ✓";
       };
+      var cs = document.getElementById("skdMigShare");
+      if (cs) cs.onclick = function () {
+        var msg = "Eh, Saku CPNS sekarang resmi pindah alamat ke https://sakucpns.my.id ya! Lebih ngebut, bebas lag, udah ada login Google, dan materi + tryout CAT-nya tetap 100% gratis!";
+        if (navigator.share) {
+          navigator.share({ title: "Saku CPNS Pindah ke sakucpns.my.id", text: msg, url: "https://sakucpns.my.id" }).catch(function () {});
+        } else {
+          window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        }
+      };
       var cu = document.getElementById("skdMigCopyU");
       if (cu) cu.onclick = function () {
         if (navigator.clipboard) navigator.clipboard.writeText("https://sakucpns.my.id").catch(function () {});
-        cu.textContent = "Link tersalin ✓";
+        cu.querySelector("span").textContent = "Link tersalin ✓";
       };
     }
     if (document.readyState !== "loading") showGithubMigration();
