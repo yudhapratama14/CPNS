@@ -9413,3 +9413,76 @@ html[data-theme="dark"] .skd-mix-btn span {
     padding: 9px 13px;
   }
 }
+
+/* v577 (#SV-Q84D): Banner lanjutkan sesi Drilling / Gabungan yang belum selesai */
+.skd-drill-wip {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(15, 118, 110, 0.28);
+  background: rgba(15, 118, 110, 0.06);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+html[data-theme="dark"] .skd-drill-wip {
+  background: rgba(45, 212, 191, 0.08);
+  border-color: rgba(45, 212, 191, 0.3);
+}
+.skd-wip-txt {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #0f294a;
+}
+.skd-wip-txt span {
+  opacity: 0.8;
+  font-weight: 600;
+}
+html[data-theme="dark"] .skd-wip-txt {
+  color: #e2e8f0;
+}
+.skd-wip-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.skd-wip-go {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 0;
+  background: #0f766e;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-wip-go {
+  background: #14b8a6;
+  color: #042f2e;
+}
+.skd-wip-del {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 41, 74, 0.2);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-wip-del {
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+/* v577 (#SV-IU1Z): Optimasi render & paint ringan di HP Android (content-visibility) */
+#peta .lcard,
+#lesson .lc.materi > details.mc,
+#view-tryout .ar-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 150px;
+}

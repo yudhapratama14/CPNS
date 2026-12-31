@@ -76,7 +76,24 @@
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
       ov.setAttribute("aria-label", "Saku CPNS pindah ke sakucpns.my.id");
-      var destUrl = "https://sakucpns.my.id/?from=github" + (savedKode ? "#mk=" + savedKode.replace(/\s+/g, "") : "");
+      var migHashParts = [];
+      if (savedKode) migHashParts.push("mk=" + savedKode.replace(/\s+/g, ""));
+      try {
+        var mpObj = {};
+        ["skd-progress", "mat-read", "mat-paham", "arena-best", "skd-lt-state", "skd-streak", "skd-read-babs"].forEach(function (k) {
+          var v = localStorage.getItem(k);
+          if (v && v !== "{}" && v !== "[]") mpObj[k] = v;
+        });
+        if (Object.keys(mpObj).length) {
+          var mpJson = JSON.stringify(mpObj);
+          var mpBytes = new TextEncoder().encode(mpJson);
+          var mpBin = "";
+          for (var mi = 0; mi < mpBytes.length; mi++) mpBin += String.fromCharCode(mpBytes[mi]);
+          var mpB64 = btoa(mpBin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+          if (mpB64.length <= 5600) migHashParts.push("mp=" + mpB64);
+        }
+      } catch (e) {}
+      var destUrl = "https://sakucpns.my.id/?from=github" + (migHashParts.length ? "#" + migHashParts.join("&") : "");
       ov.innerHTML =
         '<div class="skd-mig-shell"><div class="skd-mig-card">' +
           '<div class="skd-mig-brand">' +
@@ -147,10 +164,17 @@
   var PRO_CACHE_KEY = "skd-sb-pro";
 
   var SYNC_EXACT = [
-    "mat-read", "arena-best", "arena-hist", "wrong-book", "pd-kode", "pd-nama",
-    "skd-notes", "skd-highlights", "skd-bookmarks", "skd-audio-unlocked",
-    "skd-drill-hist", "skd-streak", "skd-goal", "skd-fz", "skd-theme",
-    "skd-seen-q", "skd-bm-mat"
+    "skd-progress", "skd-lt-state", "skd-bab-hwm", "skd-mat-100", "skd-agama",
+    "skd-roadmap-30", "skd-custom-plan", "skd-drill-hist", "skd-drill-types",
+    "skd-highlights", "arena-best", "arena-hist", "arena-hist-del", "arena-prof",
+    "wrong-book", "skd-radar", "skd-radar-to", "skd-day", "skd-glo", "rk-nama",
+    "skd-nama", "skd-onb", "skd-plan", "skd-target", "skd-skorlog", "skd-pers",
+    "skd-streak", "mat-read", "mat-paham", "sk-done", "skd-actlog", "skd-time",
+    "skd-pg-prof", "skd-pomo-total", "skd-fav-q", "skd-notes", "skd-sm2",
+    "skd-bookmarks-v419", "skd-todo-v454", "skd-read-babs", "skd-last-bab",
+    "skd-screentime-v452", "skd-read-pos-v1", "skd-mat-marks-v1",
+    "pd-kode", "pd-nama", "skd-bookmarks", "skd-audio-unlocked", "skd-goal",
+    "skd-fz", "skd-theme", "skd-seen-q", "skd-bm-mat", "skd-seen-to", "skd-mix-seen-v1"
   ];
   var SYNC_PREFIX = /^(?:cpns-|skd-fx-|skd-quiz-|skd-to-|skd-mat-|qz-)/;
 
@@ -333,20 +357,84 @@
     return out;
   }
 
+  var MERGE_OBJ_KEYS = {
+    "skd-progress": 1, "skd-lt-state": 1, "mat-read": 1, "mat-paham": 1,
+    "skd-bab-hwm": 1, "skd-notes": 1, "arena-best": 1, "skd-read-babs": 1
+  };
+  var MERGE_ARR_KEYS = {
+    "arena-hist": 1, "skd-drill-hist": 1, "wrong-book": 1, "skd-bookmarks-v419": 1
+  };
+
   function applyCloudData(cloudObj) {
     if (!cloudObj || typeof cloudObj !== "object") return 0;
     var applied = 0;
+    var hadCoreUpdate = false;
     Object.keys(cloudObj).forEach(function (k) {
       if (k === SESS_KEY || k === VERIF_KEY) return;
       if (SYNC_EXACT.indexOf(k) < 0 && !SYNC_PREFIX.test(k)) return;
       var cv = cloudObj[k];
-      if (typeof cv !== "string") return;
+      if (typeof cv !== "string" || !cv) return;
       var lv = lget(k);
-      if (lv == null || cv.length > lv.length) {
+      if (lv == null || lv === "" || lv === "{}" || lv === "[]") {
+        lset(k, cv);
+        applied++;
+        if (k === "skd-progress" || k === "arena-hist" || k === "skd-drill-hist") hadCoreUpdate = true;
+        return;
+      }
+      if (MERGE_OBJ_KEYS[k]) {
+        try {
+          var co = JSON.parse(cv), lo = JSON.parse(lv);
+          if (co && typeof co === "object" && !Array.isArray(co) && lo && typeof lo === "object" && !Array.isArray(lo)) {
+            var changed = false;
+            var merged = Object.assign({}, co, lo);
+            if (k === "arena-best") {
+              Object.keys(co).forEach(function (bk) {
+                if (typeof co[bk] === "number" && (typeof merged[bk] !== "number" || co[bk] > merged[bk])) {
+                  merged[bk] = co[bk];
+                  changed = true;
+                }
+              });
+            }
+            Object.keys(co).forEach(function (ck) {
+              if (!Object.prototype.hasOwnProperty.call(lo, ck)) changed = true;
+            });
+            if (changed) {
+              lset(k, JSON.stringify(merged));
+              applied++;
+              if (k === "skd-progress") hadCoreUpdate = true;
+            }
+            return;
+          }
+        } catch (e) {}
+      }
+      if (MERGE_ARR_KEYS[k]) {
+        try {
+          var ca = JSON.parse(cv), la = JSON.parse(lv);
+          if (Array.isArray(ca) && Array.isArray(la)) {
+            var seen = {}, out = [];
+            la.concat(ca).forEach(function (item) {
+              if (!item) return;
+              var id = item.t ? String(item.t) : (item.q ? String(item.q).slice(0, 60) : JSON.stringify(item).slice(0, 60));
+              if (!seen[id]) { seen[id] = 1; out.push(item); }
+            });
+            if (out.length > la.length) {
+              if (out.length > 120) out = out.slice(-120);
+              lset(k, JSON.stringify(out));
+              applied++;
+              if (k === "arena-hist" || k === "skd-drill-hist") hadCoreUpdate = true;
+            }
+            return;
+          }
+        } catch (e) {}
+      }
+      if (cv.length > lv.length) {
         lset(k, cv);
         applied++;
       }
     });
+    if (hadCoreUpdate) {
+      try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
+    }
     return applied;
   }
 
@@ -393,6 +481,15 @@
         state.legacyCode = lget("pd-kode");
         state.isPro = true;
         lset(PRO_CACHE_KEY, "1");
+      }
+      // v577 (#SV-WCG0/#SV-YU0K): Tarik otomatis 1x progres lama dari server sebelumnya jika akun sudah tertaut kode lama
+      if (state.legacyCode && lget("skd-sb-legacy-pulled") !== state.legacyCode && window.SAKU_ENDPOINT) {
+        var devIdAuto = lget("pd-dev") || ("sb-" + String(state.sess.user.id || "").slice(0, 12));
+        var pulledN = await pullLegacyFromSheets(window.SAKU_ENDPOINT, state.legacyCode, devIdAuto);
+        lset("skd-sb-legacy-pulled", state.legacyCode);
+        if (pulledN > 0) {
+          toast("Progres lama dari web sebelumnya (" + pulledN + " data) berhasil dipulihkan!");
+        }
       }
       await syncPushInternal(tok);
       renderButtons();
@@ -1012,7 +1109,26 @@
     var hashMk = "";
     var hm = /mk=([A-Za-z0-9]{8})/.exec(location.hash || "");
     if (hm) hashMk = hm[1].toUpperCase();
-    if (!fromGh && !hashMk) return;
+    // v577 (#SV-YU0K): Bawa otomatis progres dasar dari web lama (termasuk pengguna gratis)
+    var mpMatch = /mp=([A-Za-z0-9_-]+)/.exec(location.hash || "");
+    var carriedCount = 0;
+    if (mpMatch) {
+      try {
+        var b64 = mpMatch[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        var binStr = atob(b64);
+        var u8 = new Uint8Array(binStr.length);
+        for (var bi = 0; bi < binStr.length; bi++) u8[bi] = binStr.charCodeAt(bi);
+        var mpParsed = JSON.parse(new TextDecoder().decode(u8));
+        if (mpParsed && typeof mpParsed === "object") {
+          carriedCount = applyCloudData(mpParsed);
+          if (carriedCount > 0) {
+            setTimeout(function () { toast("Progres belajarmu dari web lama berhasil terbawa (" + carriedCount + " data)!", 3600); }, 700);
+          }
+        }
+      } catch (e) {}
+    }
+    if (!fromGh && !hashMk && !carriedCount) return;
 
     try {
       sessionStorage.setItem("skd-from-gh", "1");

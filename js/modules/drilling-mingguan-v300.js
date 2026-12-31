@@ -21,9 +21,11 @@
   var LITE_KEY = "skd-lite-mode";
   function isLowEndDevice() {
     var mem = typeof navigator.deviceMemory === "number" ? navigator.deviceMemory : 0;
+    var cores = typeof navigator.hardwareConcurrency === "number" ? navigator.hardwareConcurrency : 0;
+    var isMob = window.innerWidth <= 899;
     var saveData = !!(navigator.connection && navigator.connection.saveData);
     var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    return (mem > 0 && mem <= 2) || saveData || reduceMotion;
+    return (mem > 0 && mem <= 4) || (isMob && cores > 0 && cores <= 4) || saveData || reduceMotion;
   }
   function getLitePref() {
     var saved = lsGet(LITE_KEY, "");
@@ -602,6 +604,52 @@
     } catch (e) { return false; }
   }
 
+  var DRILL_WIP_KEY = "skd-drill-wip-v1";
+  function saveDrillWip(data) {
+    try {
+      if (!data || !Array.isArray(data.questions) || data.idx >= data.questions.length) {
+        localStorage.removeItem(DRILL_WIP_KEY);
+      } else {
+        localStorage.setItem(DRILL_WIP_KEY, JSON.stringify(data));
+      }
+    } catch (e) {}
+  }
+  function loadDrillWip() {
+    try {
+      var raw = lsJson(DRILL_WIP_KEY, null);
+      if (!raw || !Array.isArray(raw.questions) || !raw.questions.length) return null;
+      if (typeof raw.idx !== "number" || raw.idx < 0 || raw.idx >= raw.questions.length) return null;
+      if (raw.ts && (Date.now() - raw.ts) > 48 * 3600 * 1000) return null;
+      return raw;
+    } catch (e) { return null; }
+  }
+  function renderDrillWipBanner() {
+    var el = document.getElementById("skdDrillWip");
+    if (!el) return;
+    var w = loadDrillWip();
+    if (!w) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    el.innerHTML =
+      '<div class="skd-wip-txt"><b>Sesi belum selesai:</b> ' + esc(w.title || "Drilling") +
+      ' <span>(lanjut soal ' + (w.idx + 1) + '/' + w.questions.length + ')</span></div>' +
+      '<div class="skd-wip-acts">' +
+        '<button type="button" class="skd-wip-go" id="drWipGo">Lanjutkan →</button>' +
+        '<button type="button" class="skd-wip-del" id="drWipDel" aria-label="Buang sesi belum selesai">Buang</button>' +
+      '</div>';
+    el.querySelector("#drWipGo").onclick = function () {
+      openDrillModal(w.title || "Drilling", w.questions, function () {
+        saveDrillWip(null);
+        renderDrillWipBanner();
+        var fresh = document.getElementById("skdDrillFreshBtn");
+        if (fresh) fresh.click();
+      }, Object.assign({}, w.opts || {}, { resumeState: w }));
+    };
+    el.querySelector("#drWipDel").onclick = function () {
+      saveDrillWip(null);
+      renderDrillWipBanner();
+    };
+  }
+
   function openDrillModal(title, questions, onRefresh, opts) {
     opts = opts || {};
     var ov = document.getElementById("skdDrillOv");
@@ -615,9 +663,11 @@
       document.body.appendChild(ov);
     }
     var box = ov.querySelector("#skdDrillBox");
-    questions = (questions || []).map(shuffleOpts);
-    var idx = 0, score = 0;
-    var picks = [];
+    var rs = opts.resumeState;
+    questions = rs ? rs.questions.slice() : (questions || []).map(shuffleOpts);
+    var idx = rs ? (rs.idx || 0) : 0;
+    var score = rs ? (rs.score || 0) : 0;
+    var picks = rs && Array.isArray(rs.picks) ? rs.picks.slice() : [];
     var timerSec = opts.timerSec || 50;
     var timerOn = opts.autoTimer ? true : (lsGet("skd-dr-timer", "0") === "1");
     var L = ["A", "B", "C", "D", "E"];
@@ -650,6 +700,8 @@
     function render() {
       stopDrillTimer();
       if (idx >= questions.length) {
+        saveDrillWip(null);
+        renderDrillWipBanner();
         var pct = Math.round((score / questions.length) * 100);
         var wrong = questions.length - score;
         var verdict = pct >= 80 ? "Tajam banget! Pertahankan ritme ini." : (pct >= 60 ? "Udah solid, ulangi lagi biar makin refleks." : "Pemanasan bagus, coba acak paket baru biar makin hafal polanya.");
@@ -807,6 +859,16 @@
           var pick = +b.dataset.j, ok = pick === it.a;
           picks[idx] = pick;
           if (ok) score++;
+          saveDrillWip({
+            title: title,
+            questions: questions,
+            idx: idx + 1,
+            score: score,
+            picks: picks,
+            opts: { autoTimer: !!opts.autoTimer, timerSec: timerSec },
+            ts: Date.now()
+          });
+          renderDrillWipBanner();
           /* #28: Catat akurasi per tipe pola Drilling */
           try {
             var dtMap = lsJson("skd-drill-types", {});
@@ -1007,6 +1069,7 @@
         '</div>' +
         '<div class="skd-drill-rem-pop" id="skdDrillRemPop" hidden></div>' +
         '<div class="skd-drill-rem-ban" id="skdDrillRemBan" hidden></div>' +
+        '<div class="skd-drill-wip" id="skdDrillWip" hidden></div>' +
         '<div class="skd-drill-stage">' +
           '<svg class="skd-drill-wave" viewBox="0 0 900 120" preserveAspectRatio="none" aria-hidden="true">' +
             '<path d="M-20,92 C140,18 290,18 450,62 C610,106 760,102 920,30" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round"/>' +
@@ -1170,6 +1233,7 @@
         };
       }
       renderReminderUI();
+      renderDrillWipBanner();
       window.addEventListener("skd-drill-done", renderReminderUI);
       card.querySelector("#drBtnNum").onclick = function () {
         var runN = function () { openDrillModal("Drilling Numerik & Deret Fresh", genFreshNumericSet(Date.now(), 15), runN); };
