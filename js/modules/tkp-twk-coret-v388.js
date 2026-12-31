@@ -321,6 +321,111 @@
       { lClr: "gr", rClr: "rd", lProp: 2, rProp: 1 }
     ));
 
+    /* ======================================================================
+       C. CORETAN STIKMAN MATERI HOTS BKN 2026 (v538: PANCASILA, INT, NAS, BTI, UUD)
+       ====================================================================== */
+
+    /* 18. PANCASILA (1): Beda 4 Kedudukan Pancasila */
+    ins("pancasila", "Peta 6 Kedudukan &amp; Fungsi Pancasila (Kunci Soal Pilihan Nomor 1-5)", C.grid("coret538-panc1", {
+      t: "Beda 4 kedudukan Pancasila",
+      f: "UU/negara = Dasar · filter/arah = Ideologi",
+      r: [
+        ["Dasar Negara", "cita-cita hukum & landasan susun UU/Perda", 7],
+        ["Ideologi Negara", "filter budaya asing & arah pembangunan", 1],
+        ["Pandangan Hidup", "pedoman sikap warga sehari-hari", 2],
+        ["Kepribadian Bangsa", "ciri khas pembeda dengan bangsa lain", 3]
+      ]
+    }));
+
+    /* 19. PANCASILA (2): Sila 2 vs Sila 5 + Hierarki Sila 1 vs Sila 4 */
+    ins("pancasila", "Peta Kritis Pasangan Sila Rawan Ketuker &amp; Aturan Hierarki Sila (HOTS)", vsBoard(
+      "coret538-panc2",
+      "Sila 2 atau Sila 5?",
+      "Sila 2 · Kemanusiaan",
+      ["Prioritas evakuasi lansia & ibu hamil", "Tidak bedakan suku, ras, atau ekonomi", "Santunan anak yatim & korban bencana", "Bantu sesama atas dasar empati HAM"],
+      "Sila 5 · Keadilan",
+      ["Bagi tugas adil & jalankan kewajiban", "Hargai hasil karya orang lain", "Salurkan modal usaha pedagang kecil", "Pajak progresif & pemerataan ekonomi"],
+      "Ingat Hierarki Sila!",
+      "Rapat Sila 4 tidak boleh memangkas jadwal ibadah (Sila 1)",
+      { lClr: "gr", rClr: "bl", lProp: 0, rProp: 6 }
+    ));
+
+    /* 20. INTEGRITAS (1): Bedah Fase 9 Nilai KPK ("[Nilai], karena ...") */
+    ins("int", "Peta Pembeda 9 Nilai Integritas KPK di Soal HOTS (Model \"[Nilai], karena ...\")", C.grid("coret538-int1", {
+      t: "Bedah fase nilai integritas",
+      f: "Cek frasa setelah mengakui = Tanggung Jawab!",
+      r: [
+        ["Jujur (saat akui)", "berterus terang ada usulan atau salah ketik", 2],
+        ["Tanggung Jawab", "tindak lanjuti mandat & ralat setelah akui", 4],
+        ["Berani (ditekan)", "tolak intervensi & verifikasi faktual ke penerbit", 1],
+        ["Adil vs Peduli", "Adil = patuh antrean · Peduli = bantu di luar tugas", 6]
+      ]
+    }));
+
+    /* 21. INTEGRITAS (2): Trik Soal BKN 2026 "Kelima Pernyataan Berikut Benar" */
+    ins("int", "Pola Baru BKN 2026: Soal \"Kelima Pernyataan Berikut Benar\" &amp; 4 Prinsip Integritas", vsBoard(
+      "coret538-int2",
+      "Soal 5 pernyataan benar",
+      "Pilih yang Tepat",
+      ["Patahkan dalih: pengawas tetap perlu diawasi", "Substansi: uang rakyat wajib tunjang proker", "Kewajiban spesifik (bocoran = rahasia jabatan)", "Mobil dinas = BMN · pilkada = netralitas ASN"],
+      "Singkirkan Pengecoh",
+      ["Fakta pinggiran yang tidak jawab klaim soal", "Dalih SPJ lengkap walau acara tak relevan", "Kewajiban terlalu umum (bekerja jujur & baik)", "Alasan semua orang lakukan atau jasa lama"],
+      "Trik BKN 2026 (5 Opsi Benar):",
+      "Jangan cari yang salah! Pilih yang paling spesifik & patahkan dalih",
+      { lClr: "gr", rClr: "rd", lProp: 1, rProp: 4, rSad: 1 }
+    ));
+
+    /* 22. NASIONALISME (1): Jebakan Organisasi Pergerakan (SDI vs SI & BU vs IP) */
+    ins("nas", "Peta Tujuan Utama &amp; Pembeda Organisasi Pergerakan Nasional (Jebakan Halus BKN)", vsBoard(
+      "coret538-nas1",
+      "SDI vs SI & BU vs IP",
+      "Tahap Awal / Khusus",
+      ["SDI (Solo, Samanhudi): pedagang batik Muslim", "Budi Utomo (1908): pendidikan & budaya Jawa", "Kongres Pemuda I (1926): rintis gagasan bersatu", "Taman Siswa (1922): pendidikan merdeka"],
+      "Tahap Luas / Politik",
+      ["SI (1912, Tjokro): lintas profesi hapus Dagang", "Indische Partij (1912): parpol inklusif merdeka", "Kongres Pemuda II (1928): Sumpah Pemuda", "PI (1925), PNI (nonkooperasi), GAPI (parlemen)"],
+      "Jebakan Paling Halus BKN:",
+      "SDI khusus pedagang Muslim; SI baru terbuka lintas profesi!",
+      { lClr: "gr", rClr: "bl", lProp: 7, rProp: 3 }
+    ));
+
+    /* 23. NASIONALISME (2): Globalisasi Budaya & Hilirisasi SDA (2 Syarat) */
+    ins("nas", "Pola Soal HOTS Nasionalisme Kontemporer (Globalisasi Budaya &amp; Hilirisasi SDA)", vsBoard(
+      "coret538-nas2",
+      "Globalisasi & Hilirisasi",
+      "Budaya Asing (Global)",
+      ["Langkah utama: MENYELEKSI budaya asing", "Ukuran filter: karakter & kepribadian Pancasila", "Tetap rawat bahasa Indonesia & budaya daerah", "Jangan ikut selera pasar atau menutup diri"],
+      "Hilirisasi SDA (2 Syarat)",
+      ["Cek kalimat: Namun, perhatikan X dan Y", "Syarat 1: kompetensi & serapan tenaga lokal", "Syarat 2: kelestarian lingkungan berkelanjutan", "Coret opsi yang cuma kejar ekspor/produksi"],
+      "Rumus Cepat Nasionalisme Kini:",
+      "Global = seleksi dulu · Hilirisasi = tenaga lokal + berkelanjutan",
+      { lClr: "gr", rClr: "bl", lProp: 1, rProp: 6 }
+    ));
+
+    /* 24. BHINNEKA TUNGGAL IKA: Uji 2 Syarat (Rukun + Kekhasan) & Layanan Publik */
+    ins("bti", "Pola Soal HOTS Bhinneka Tunggal Ika: Merawat Kerukunan Tanpa Menghapus Kekhasan", vsBoard(
+      "coret538-bti1",
+      "Rukun tanpa hapus khas",
+      "Lulus 2 Syarat",
+      ["Hormati lokal & pendatang beda keyakinan/adat", "Bahasa Indonesia di rapat + hargai bahasa daerah", "Konvergen: cari titik temu & akulturasi setara", "Hari besar vs layanan: jadwal kerja bergilir"],
+      "3 Jebakan Gugur",
+      ["Menyeragamkan pergaulan (hapus kekhasan!)", "Membatasi interaksi (eksklusif/pisahkan warga)", "Cuma melestarikan budaya (1 sisi, belum rukun)", "Opsi kabur tanpa sebut ibadah & layanan jalan"],
+      "Uji 2 Syarat Bhinneka:",
+      "Harus ada RUKUN lintas kelompok + KEKHASAN tetap terjaga!",
+      { lClr: "gr", rClr: "rd", lProp: 0, rProp: 5, rSad: 1 }
+    ));
+
+    /* 25. UUD 1945: Kunci Soal Daftar 1-8 Kewenangan Lembaga & Budaya Demokrasi */
+    ins("uud", "Peta Kewenangan Lembaga Negara (Kunci Soal Daftar 1-8 BKN)", C.grid("coret538-uud1", {
+      t: "Kunci soal 1-8 lembaga",
+      f: "Coret jebakan: Grasi=MA · Ubah UUD=MPR · Uji UU=MK",
+      r: [
+        ["Presiden (Ps. 4-17)", "angkat menteri & duta (DPR); Grasi/Rehab = MA; Amnesti = DPR", 4],
+        ["MPR, DPR & DPD", "MPR ubah UUD & lantik; DPR+Presiden sahkan UU; DPD ajukan RUU", 7],
+        ["MK, MA & BPK", "MK uji UU; MA uji bawah UU & kasasi; BPK dipilih DPR", 6],
+        ["Demo damai (Demokrasi)", "aspirasi (Hak Ps. 28E) + tertib (Wajib Ps. 28J) = seimbang", 1]
+      ]
+    }));
+
   } catch (e) {
     console.error("tkp-twk-coret-v388", e);
   }
