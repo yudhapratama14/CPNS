@@ -13,6 +13,7 @@
    ========================================================================== */
 (function () {
   "use strict";
+  try { if (localStorage.getItem("skd-text-only") === "1") document.documentElement.classList.add("skd-text-only"); } catch (e) {}
 
   var ALL_IDS = [
     "nas", "int", "bela", "pancasila", "uud", "nkri", "bti", "bhs",
@@ -236,13 +237,20 @@
         '<span class="skd-ls-lbl">Tampilan:</span>' +
         '<button type="button" class="skd-ls-btn is-on" data-st="all">Lengkap (' + cardNodes.length + ')</button>' +
         (showCore ? '<button type="button" class="skd-ls-btn" data-st="core">Ringkas Inti (' + coreN + ')</button>' : '') +
-        (showTrap ? '<button type="button" class="skd-ls-btn" data-st="trap">Trik &amp; Jebakan (' + trapN + ')</button>' : '');
+        (showTrap ? '<button type="button" class="skd-ls-btn" data-st="trap">Trik &amp; Jebakan (' + trapN + ')</button>' : '') +
+        '<button type="button" class="skd-ls-btn' + (document.documentElement.classList.contains("skd-text-only") ? ' is-on' : '') + '" data-st="textonly" title="Sembunyikan gambar/coretan stikman agar fokus teks saja">Teks Saja</button>';
 
       stageBar.addEventListener("click", function (ev) {
         var b = ev.target.closest && ev.target.closest(".skd-ls-btn");
         if (!b) return;
         var st = b.dataset.st;
-        stageBar.querySelectorAll(".skd-ls-btn").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+        if (st === "textonly") {
+          var on = document.documentElement.classList.toggle("skd-text-only");
+          try { localStorage.setItem("skd-text-only", on ? "1" : "0"); } catch (e) {}
+          document.querySelectorAll('.skd-ls-btn[data-st="textonly"]').forEach(function (x) { x.classList.toggle("is-on", on); });
+          return;
+        }
+        stageBar.querySelectorAll('.skd-ls-btn:not([data-st="textonly"])').forEach(function (x) { x.classList.toggle("is-on", x === b); });
         var opened = 0;
         cardNodes.forEach(function (el) {
           var show = st === "all" || (st === "core" && el.dataset.lsCore === "1") || (st === "trap" && el.dataset.lsTrap === "1");

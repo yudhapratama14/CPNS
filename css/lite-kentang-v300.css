@@ -9252,3 +9252,30 @@ html[data-theme="dark"] .pd-gm-ok {
     bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* v572 (#SV-OQ11): Mode "Teks Saja" untuk pembaca yang lebih nyaman tanpa gambar/coretan stikman */
+html.skd-text-only #lesson .lc.materi .dwg,
+html.skd-text-only #lesson .lc.materi .dd,
+html.skd-text-only #lesson .lc.materi .cr-b,
+html.skd-text-only #lesson .lc.materi .skd-buku-card .bk-row svg,
+html.skd-text-only #lesson .lc.materi .skd-buku-card .bk-svg,
+html.skd-text-only #lesson .lc.materi .skd-uret-fold {
+  display: none !important;
+}
+
+/* v572 (#SV-3MZ4): Hierarki sidebar lebih simpel (5 menu belajar utama menonjol, utilitas sekunder tenang) */
+@media (min-width: 900px) {
+  html body:not(.nav-collapsed) #nav .nav-kopi,
+  html body:not(.nav-collapsed) #nav #skdInfoBtn,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn {
+    opacity: 0.84;
+    transition: opacity 0.15s ease, background 0.15s ease;
+  }
+  html body:not(.nav-collapsed) #nav .nav-kopi:hover,
+  html body:not(.nav-collapsed) #nav #skdInfoBtn:hover,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn:hover,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn:hover {
+    opacity: 1;
+  }
+}
