@@ -172,15 +172,55 @@
           ["5", "6", "7", "8", "9"],
           2,
           "Kunci C. Karena x dan y bilangan bulat: x maksimum = 5 (dari 3, 4, 5) dan y minimum = -2 (dari -2, -1, 0). Nilai maksimum (x - y) = 5 - (-2) = 7."
+        ),
+        mkQ(
+          "Enam peserta ujian (A, B, C, D, E, F) duduk sejajar di kursi 1 sampai 6. E di kursi 1 dan F di kursi 6. C duduk tepat di kanan A, sedangkan D duduk tepat di kanan B. Jika A duduk di kursi 2, maka posisi D adalah...",
+          ["Kursi 2", "Kursi 3", "Kursi 4", "Kursi 5", "Tidak pasti"],
+          3,
+          "Kunci D. E di kursi 1 dan F di kursi 6. Karena A di kursi 2 dan C tepat di kanannya, maka C di kursi 3. Sisa kursi 4 dan 5 diisi pasangan berurutan (B, D), sehingga B di kursi 4 dan D di kursi 5."
+        ),
+        mkQ(
+          "Nilai rata-rata 12 peserta kelas A adalah 80. Setelah 3 peserta susulan bergabung, rata-rata keseluruhan naik menjadi 82. Nilai rata-rata 3 peserta susulan tersebut adalah...",
+          ["86", "88", "90", "92", "94"],
+          2,
+          "Kunci C. Total awal = 12 x 80 = 960. Total baru = 15 x 82 = 1.230. Jumlah nilai 3 peserta susulan = 1.230 - 960 = 270, sehingga rata-ratanya = 270 : 3 = 90."
+        ),
+        mkQ(
+          "Sebuah toko menjual tas dengan untung 25% seharga Rp250.000. Jika toko ingin mendapat untung 40% dari modal yang sama, harga jual tas tersebut harus menjadi...",
+          ["Rp275.000", "Rp280.000", "Rp285.000", "Rp290.000", "Rp300.000"],
+          1,
+          "Kunci B. Harga 125% = Rp250.000, maka modal (100%) = 250.000 / 1,25 = Rp200.000. Untuk untung 40%, harga jual = 140% x Rp200.000 = Rp280.000."
+        ),
+        mkQ(
+          "Semua peserta yang lolos ambang batas SKD berhak mengikuti SKB. Sebagian pelamar formasi analis tidak berhak mengikuti SKB. Simpulan yang pasti benar adalah...",
+          [
+            "Semua pelamar formasi analis tidak lolos ambang batas SKD",
+            "Sebagian pelamar formasi analis tidak lolos ambang batas SKD",
+            "Sebagian peserta yang lolos SKD tidak berhak ikut SKB",
+            "Semua yang berhak ikut SKB adalah pelamar formasi analis",
+            "Tidak ada pelamar formasi analis yang berhak ikut SKB"
+          ],
+          1,
+          "Kunci B. Kontraposisi premis 1: jika tidak berhak ikut SKB, maka tidak lolos ambang batas SKD. Karena sebagian pelamar analis tidak berhak ikut SKB, pasti sebagian pelamar analis tidak lolos ambang batas SKD."
+        ),
+        mkQ(
+          "Perhatikan pola deret angka berikut: 2, 5, 11, 23, 47, ... Suku berikutnya yang tepat adalah...",
+          ["89", "93", "95", "97", "99"],
+          2,
+          "Kunci C. Pola tiap suku dikali 2 lalu ditambah 1 (atau selisih +3, +6, +12, +24, berikutnya +48): 47 x 2 + 1 = 95."
         )
       ]
     };
 
     Object.keys(TIU_QS).forEach(function (id) {
       if (!Array.isArray(QZ[id])) QZ[id] = [];
-      TIU_QS[id].forEach(function (it) {
-        if (!QZ[id].some(function (ex) { return ex && ex.q === it.q; })) QZ[id].push(it);
+      var fresh = TIU_QS[id].filter(function (it) {
+        return !QZ[id].some(function (ex) { return ex && ex.q === it.q; });
       });
+      if (!fresh.length) return;
+      // v591 (#SV-KUBY): Sisipkan soal TIU HOTS mulai indeks 2 agar latihan bab langsung setara level Tryout CAT
+      var pos = Math.min(2, QZ[id].length);
+      Array.prototype.splice.apply(QZ[id], [pos, 0].concat(fresh));
     });
   } catch (e) {
     try { console.error("tiu-hots-674", e); } catch (_) {}

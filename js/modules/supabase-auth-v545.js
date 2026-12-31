@@ -373,7 +373,8 @@
 
   var MERGE_OBJ_KEYS = {
     "skd-progress": 1, "skd-lt-state": 1, "mat-read": 1, "mat-paham": 1,
-    "skd-bab-hwm": 1, "skd-notes": 1, "arena-best": 1, "skd-read-babs": 1
+    "skd-bab-hwm": 1, "skd-notes": 1, "arena-best": 1, "skd-read-babs": 1,
+    "skd-actlog": 1, "skd-day": 1, "skd-streak": 1
   };
   var MERGE_ARR_KEYS = {
     "arena-hist": 1, "skd-drill-hist": 1, "wrong-book": 1, "skd-bookmarks-v419": 1
@@ -414,17 +415,40 @@
           if (co && typeof co === "object" && !Array.isArray(co) && lo && typeof lo === "object" && !Array.isArray(lo)) {
             var changed = false;
             var merged = Object.assign({}, co, lo);
-            if (k === "arena-best") {
+            if (k === "arena-best" || k === "skd-actlog") {
               Object.keys(co).forEach(function (bk) {
-                if (typeof co[bk] === "number" && (typeof merged[bk] !== "number" || co[bk] > merged[bk])) {
-                  merged[bk] = co[bk];
+                var cvn = +co[bk] || 0, lvn = +lo[bk] || 0;
+                if (cvn > lvn) {
+                  merged[bk] = cvn;
                   changed = true;
+                } else if (lvn > 0) {
+                  merged[bk] = lvn;
                 }
               });
+            } else if (k === "skd-day") {
+              var cd = String(co.d || ""), ld = String(lo.d || "");
+              if (cd > ld) {
+                merged = Object.assign({}, co);
+                changed = true;
+              } else if (cd === ld && (+co.n || 0) > (+lo.n || 0)) {
+                merged = { d: ld, n: +co.n };
+                changed = true;
+              } else {
+                merged = Object.assign({}, lo);
+              }
+            } else if (k === "skd-streak") {
+              var cLast = String(co.last || co.d || ""), lLast = String(lo.last || lo.d || "");
+              var bestV = Math.max(+co.best || 0, +lo.best || 0);
+              var cCur = +(co.cur != null ? co.cur : co.n) || 0;
+              var lCur = +(lo.cur != null ? lo.cur : lo.n) || 0;
+              var pick = (cLast > lLast || (cLast === lLast && cCur > lCur)) ? co : lo;
+              merged = Object.assign({}, pick, { best: bestV });
+              if (JSON.stringify(merged) !== JSON.stringify(lo)) changed = true;
+            } else {
+              Object.keys(co).forEach(function (ck) {
+                if (!Object.prototype.hasOwnProperty.call(lo, ck)) changed = true;
+              });
             }
-            Object.keys(co).forEach(function (ck) {
-              if (!Object.prototype.hasOwnProperty.call(lo, ck)) changed = true;
-            });
             if (changed) {
               lset(k, JSON.stringify(merged));
               applied++;

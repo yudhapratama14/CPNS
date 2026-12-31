@@ -685,10 +685,13 @@
 
     Object.keys(NEW_QS).forEach(function (id) {
       if (!Array.isArray(QZ[id])) QZ[id] = [];
-      NEW_QS[id].forEach(function (item) {
-        var dup = QZ[id].some(function (ex) { return ex && ex.q === item.q; });
-        if (!dup) QZ[id].push(item);
+      var fresh = NEW_QS[id].filter(function (item) {
+        return !QZ[id].some(function (ex) { return ex && ex.q === item.q; });
       });
+      if (!fresh.length) return;
+      // v591 (#SV-KUBY): Sisipkan soal HOTS 674/2026 mulai indeks 2 agar latihan per bab langsung setara level Tryout CAT
+      var pos = Math.min(2, QZ[id].length);
+      Array.prototype.splice.apply(QZ[id], [pos, 0].concat(fresh));
     });
 
     /* Pastikan global reference tersedia untuk audit */

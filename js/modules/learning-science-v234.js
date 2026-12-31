@@ -238,7 +238,12 @@
         '<button type="button" class="skd-ls-btn is-on" data-st="all">Lengkap (' + cardNodes.length + ')</button>' +
         (showCore ? '<button type="button" class="skd-ls-btn" data-st="core">Ringkas Inti (' + coreN + ')</button>' : '') +
         (showTrap ? '<button type="button" class="skd-ls-btn" data-st="trap">Trik &amp; Jebakan (' + trapN + ')</button>' : '') +
-        '<button type="button" class="skd-ls-btn' + (document.documentElement.classList.contains("skd-text-only") ? ' is-on' : '') + '" data-st="textonly" title="Sembunyikan gambar/coretan stikman agar fokus teks saja">Teks Saja</button>';
+        '<button type="button" class="skd-ls-btn' + (document.documentElement.classList.contains("skd-text-only") ? ' is-on' : '') + '" data-st="textonly" title="Sembunyikan gambar/coretan stikman agar fokus teks saja">Teks Saja</button>' +
+        '<span class="skd-ls-fz" aria-label="Atur ukuran huruf materi">' +
+          '<button type="button" class="skd-ls-fzb" onclick="window.__skdStepFz&&window.__skdStepFz(-1)" title="Perkecil huruf materi">A-</button>' +
+          '<span class="fz-val skd-ls-fzpct">' + Math.round((parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--skd-fz")) || 1) * 100) + '%</span>' +
+          '<button type="button" class="skd-ls-fzb" onclick="window.__skdStepFz&&window.__skdStepFz(1)" title="Perbesar huruf materi">A+</button>' +
+        '</span>';
 
       stageBar.addEventListener("click", function (ev) {
         var b = ev.target.closest && ev.target.closest(".skd-ls-btn");
