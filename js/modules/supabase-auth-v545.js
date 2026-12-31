@@ -47,15 +47,21 @@
         "html[data-theme='dark'] .skd-mig-kode{background:rgba(16,185,129,.12);border-color:rgba(52,211,153,.28);color:#6EE7B7}" +
         ".skd-mig-kode b{font-size:15px;letter-spacing:.08em;display:block;margin-top:2px}" +
         ".skd-mig-copyk{padding:6px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer}" +
-        "@keyframes skdMigSheen{0%,62%{transform:translateX(-140%) skewX(-22deg)}100%{transform:translateX(260%) skewX(-22deg)}}" +
-        "@keyframes skdMigNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}" +
-        ".skd-mig-go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;padding:14px 18px;border-radius:14px;background:linear-gradient(180deg,#163B70 0%,#0E284E 100%);color:#fff;font-weight:800;font-size:14.5px;letter-spacing:.005em;text-decoration:none;text-align:center;margin-bottom:9px;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 24px -8px rgba(14,40,78,.6),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .16s ease,box-shadow .16s ease}" +
-        ".skd-mig-go::after{content:'';position:absolute;top:0;left:0;width:42%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);pointer-events:none;animation:skdMigSheen 3.2s ease-in-out infinite}" +
-        ".skd-mig-go:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(14,40,78,.7),inset 0 1px 0 rgba(255,255,255,.28)}" +
-        ".skd-mig-go:active{transform:translateY(0)}" +
-        ".skd-mig-go .skd-mig-ar{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;animation:skdMigNudge 1.6s ease-in-out infinite}" +
-        "html[data-theme='dark'] .skd-mig-go{background:linear-gradient(180deg,#3B82F6 0%,#1D4ED8 100%);box-shadow:0 10px 24px -8px rgba(37,99,235,.55),inset 0 1px 0 rgba(255,255,255,.25)}" +
-        "@media (prefers-reduced-motion:reduce){.skd-mig-go::after,.skd-mig-go .skd-mig-ar{animation:none!important}}" +
+        "@keyframes skdWarpBeam{0%{transform:translateX(-160%) skewX(-24deg);opacity:0}20%{opacity:.95}55%{transform:translateX(260%) skewX(-24deg);opacity:0}100%{transform:translateX(260%) skewX(-24deg);opacity:0}}" +
+        "@keyframes skdWarpRing{0%{transform:scale(.75);opacity:.8}70%{transform:scale(1.85);opacity:0}100%{transform:scale(1.85);opacity:0}}" +
+        "@keyframes skdWarpSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}" +
+        "@keyframes skdWarpCore{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}" +
+        ".skd-mig-go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:11px;width:100%;box-sizing:border-box;padding:14px 18px;border-radius:14px;background-color:#0B2242;background-image:radial-gradient(rgba(147,197,253,.16) 1px,transparent 1px),radial-gradient(circle at 86% 50%,rgba(56,189,248,.28) 0%,transparent 48%),linear-gradient(135deg,#0A1F3D 0%,#14396E 52%,#0B2244 100%);background-size:10px 10px,100% 100%,100% 100%;color:#fff;font-weight:800;font-size:14.2px;letter-spacing:.01em;text-decoration:none;text-align:center;margin-bottom:9px;border:1px solid rgba(147,197,253,.32);box-shadow:0 12px 28px -8px rgba(10,31,61,.68),0 0 0 1px rgba(56,189,248,.14),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -2px 6px rgba(2,6,23,.38);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease}" +
+        ".skd-mig-go::after{content:'';position:absolute;top:-10%;left:0;width:46%;height:120%;background:linear-gradient(90deg,transparent 0%,rgba(125,211,252,.12) 28%,rgba(224,242,254,.36) 50%,rgba(125,211,252,.12) 72%,transparent 100%);pointer-events:none;animation:skdWarpBeam 4.2s cubic-bezier(.4,0,.2,1) infinite}" +
+        ".skd-mig-go:hover{transform:translateY(-2px);border-color:rgba(125,211,252,.58);box-shadow:0 16px 32px -8px rgba(14,40,78,.78),0 0 18px -4px rgba(56,189,248,.45),inset 0 1px 0 rgba(255,255,255,.32)}" +
+        ".skd-mig-go:active{transform:scale(.985)}" +
+        ".skd-mig-go.is-warp{transform:scale(1.02);border-color:#7DD3FC;box-shadow:0 0 28px rgba(56,189,248,.7),inset 0 0 18px rgba(186,230,253,.35)}" +
+        ".skd-mig-portal{position:relative;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none}" +
+        ".skd-mig-portal::before,.skd-mig-portal::after{content:'';position:absolute;inset:1px;border-radius:50%;border:1.5px solid rgba(125,211,252,.72);pointer-events:none;animation:skdWarpRing 2.2s cubic-bezier(.16,1,.3,1) infinite}" +
+        ".skd-mig-portal::after{animation-delay:1.1s}" +
+        ".skd-mig-pcore{position:relative;z-index:1;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E0F2FE 0%,#38BDF8 55%,#1D4ED8 100%);color:#08203E;font-size:12.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(56,189,248,.65);animation:skdWarpCore 2.2s ease-in-out infinite}" +
+        ".skd-mig-pring{position:absolute;inset:-2px;border-radius:50%;border:1.5px dashed rgba(186,230,253,.6);animation:skdWarpSpin 7s linear infinite;pointer-events:none}" +
+        "@media (prefers-reduced-motion:reduce){.skd-mig-go::after,.skd-mig-portal::before,.skd-mig-portal::after,.skd-mig-pcore,.skd-mig-pring{animation:none!important}}" +
         ".skd-mig-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
         ".skd-mig-subbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:9px 12px;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-weight:600;font-size:12.6px;cursor:pointer}" +
         ".skd-mig-subbtn:hover{background:#F8FAFC}" +
@@ -88,7 +94,7 @@
           (savedKode
             ? '<div class="skd-mig-kode"><div><span>Kode Progres lama di perangkat ini terdeteksi:</span><b>' + savedKode + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigCopyK">Salin Kode</button></div>'
             : '') +
-          '<a class="skd-mig-go" href="https://sakucpns.my.id"><span>Beralih ke sakucpns.my.id Sekarang</span><span class="skd-mig-ar" aria-hidden="true">→</span></a>' +
+          '<a class="skd-mig-go" id="skdMigGo" href="https://sakucpns.my.id"><span id="skdMigGoTx">Beralih ke sakucpns.my.id Sekarang</span><span class="skd-mig-portal" aria-hidden="true"><span class="skd-mig-pring"></span><span class="skd-mig-pcore">→</span></span></a>' +
           '<div class="skd-mig-row">' +
             '<button type="button" class="skd-mig-subbtn" id="skdMigShare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Bagikan ke Teman</span></button>' +
             '<button type="button" class="skd-mig-subbtn" id="skdMigCopyU"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin Link</span></button>' +
@@ -96,6 +102,14 @@
         '</div>';
       document.documentElement.classList.add("skd-mig-lock");
       document.body.appendChild(ov);
+      var goA = document.getElementById("skdMigGo");
+      if (goA) goA.onclick = function (e) {
+        e.preventDefault();
+        goA.classList.add("is-warp");
+        var tx = document.getElementById("skdMigGoTx");
+        if (tx) tx.textContent = "Menteleportasi ke sakucpns.my.id...";
+        setTimeout(function () { location.href = "https://sakucpns.my.id"; }, 280);
+      };
       var ck = document.getElementById("skdMigCopyK");
       if (ck) ck.onclick = function () {
         if (navigator.clipboard) navigator.clipboard.writeText(savedKode.replace(/\s+/g, "")).catch(function () {});
