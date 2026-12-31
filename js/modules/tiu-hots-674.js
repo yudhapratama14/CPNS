@@ -214,13 +214,9 @@
 
     Object.keys(TIU_QS).forEach(function (id) {
       if (!Array.isArray(QZ[id])) QZ[id] = [];
-      var fresh = TIU_QS[id].filter(function (it) {
-        return !QZ[id].some(function (ex) { return ex && ex.q === it.q; });
+      TIU_QS[id].forEach(function (it) {
+        if (!QZ[id].some(function (ex) { return ex && ex.q === it.q; })) QZ[id].push(it);
       });
-      if (!fresh.length) return;
-      // v591 (#SV-KUBY): Sisipkan soal TIU HOTS mulai indeks 2 agar latihan bab langsung setara level Tryout CAT
-      var pos = Math.min(2, QZ[id].length);
-      Array.prototype.splice.apply(QZ[id], [pos, 0].concat(fresh));
     });
   } catch (e) {
     try { console.error("tiu-hots-674", e); } catch (_) {}

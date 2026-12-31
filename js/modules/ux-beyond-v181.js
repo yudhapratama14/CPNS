@@ -54,28 +54,11 @@
     var lastQShownAt = Date.now(), rushWrong = 0, lastFatigueAt = 0;
     function showFatiguePause() {
       var now = Date.now();
-      if (now - lastFatigueAt < 180000) return;
+      if (now - lastFatigueAt < 300000) return;
       lastFatigueAt = now;
-      var ov = makeModal("skdFatigueOv", "😴 Eh, lagi capek / buru-buru ya?",
-        '<p style="font-size:13.5px;line-height:1.55;margin:0 0 10px">Lu barusan jawab 3 soal berturut-turut kurang dari 4 detik dan semuanya meleset. Tarik napas sebentar 5 detik biar fokus balik lagi!</p>' +
-        '<div class="skd-breath-ring" id="skdFatCnt">5</div>' +
-        '<div style="text-align:center"><button type="button" class="skd-lab-b is-on" id="skdFatGo" disabled>Tunggu 5 dtk...</button></div>'
-      );
-      var sec = 5, btn = ov.querySelector("#skdFatGo"), cnt = ov.querySelector("#skdFatCnt");
-      var iv = setInterval(function () {
-        sec--;
-        if (sec <= 0) {
-          clearInterval(iv);
-          cnt.textContent = "✓";
-          btn.disabled = false;
-          btn.textContent = "Oke, lanjut fokus!";
-        } else {
-          cnt.textContent = String(sec);
-          btn.textContent = "Tunggu " + sec + " dtk...";
-        }
-      }, 1000);
-      ov._onClose = function () { clearInterval(iv); };
-      btn.addEventListener("click", function () { clearInterval(iv); ov.hidden = true; });
+      if (typeof window.__skdToast === "function") {
+        window.__skdToast("Pelan-pelan ya, baca pelan soalnya biar lebih teliti.", 2600);
+      }
     }
 
     document.addEventListener("click", function (e) {

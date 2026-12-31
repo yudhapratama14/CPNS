@@ -330,6 +330,33 @@
       wrap.appendChild(pre);
     }
 
+    /* C. Trik Cepat Mengingat Bab Ini (#SV-FFAM) */
+    var TRIK_MAP = {
+      nas: "<b>BU-SP-RI-DJ:</b> 1908 Budi Utomo (organisasi) -> 1928 Sumpah Pemuda -> 1945 Proklamasi -> 1957 Deklarasi Djuanda (laut 12 mil). Bedakan: <b>Nasionalisme</b> = cinta inklusif, <b>Chauvinisme</b> = merendahkan bangsa lain, <b>Etnosentrisme</b> = merendahkan suku/budaya lain.",
+      int: "<b>JU-PE-MA-DI-TA-KE-SE-BE-A</b> (9 Nilai KPK: Jujur, Peduli, Mandiri, Disiplin, Tanggung jawab, Kerja keras, Sederhana, Berani, Adil). Gratifikasi wajib lapor ke KPK/UPG maks <b>30 hari kerja</b>. Suap = ada kesepakatan timbal balik; Pemerasan = pejabat memaksa.",
+      bela: "<b>5 Nilai Bela Negara (CS-SD-PA-RE-KE):</b> Cinta tanah air, Sadar berbangsa & bernegara, Setia pada Pancasila, Rela berkorban, Kemampuan awal bela negara. Komponen Utama = TNI (Pasal 30), Cadangan = dimobilisasi, Pendukung = non-mobilisasi.",
+      pilar: "<b>Pancasila</b> = dasar & ideologi (Sila 2 kemanusiaan/martabat vs Sila 5 keadilan sosial/hak publik). <b>UUD 1945</b> = konstitusi (Pasal 14: <b>G-R = MA</b>, <b>A-A = DPR</b>; Uji UU ke UUD = <b>MK</b>, bawah UU ke UU = <b>MA</b>). <b>NKRI</b> = 6 urusan absolut pusat (Polugri, Hankam, Yustisi, Moneter-Fiskal, Agama).",
+      bhs: "<b>Cek cepat EYD V:</b> (1) Kata baku wajib (aktivitas, apotek, analisis, risiko, sistem, praktik, objek); (2) Kalimat efektif = S+P jelas, tanpa pleonasme ('para hadirin', 'sangat sekali'); (3) Ide pokok = kalimat utama (deduktif di awal / induktif di akhir).",
+      verbal: "<b>Silogisme:</b> Modus Ponens (P->Q, P => Q), Modus Tollens (P->Q, ~Q => ~P). <b>Jebakan:</b> 'Sebagian A adalah B' TIDAK otomatis berarti 'sebagian lain bukan', dan 'Semua A adalah B' JANGAN dibalik jadi 'Semua B adalah A'. <b>Analitis:</b> gambar garis urutan 1..N dari syarat paling pasti dulu.",
+      numerik: "<b>Pecahan Wajib Hafal:</b> 12,5% = 1/8 · 25% = 1/4 · 33,3% = 1/3 · 37,5% = 3/8 · 62,5% = 5/8 · 75% = 3/4. <b>Perbandingan:</b> Senilai = kali silang; Berbalik nilai (pekerja vs hari) = kali sejajar (P1 x H1 = P2 x H2). <b>Deret:</b> cek selisih tingkat 1, tingkat 2, lalu pola loncat 2.",
+      figural: "<b>Rumus 3 Cek Figural (RO-JU-WA):</b> (1) <b>RO</b>tasi (45/90/180 derajat searah atau berlawanan jarum jam); (2) <b>JU</b>mlah sisi/titik/garis (bertambah/berkurang konstan); (3) <b>WA</b>rna isian (hitam-putih bergantian / pencerminan kiri-kanan).",
+      pel: "<b>Kunci Skor 5 Pelayanan Publik:</b> Ramah + Solutif + Taat SOP + Cepat + Prioritaskan kelompok rentan (lansia/disabilitas/ibu hamil). Hindari opsi melanggar aturan meski demi warga, atau menolak ketus tanpa solusi.",
+      jej: "<b>Kunci Skor 5 Jejaring Kerja:</b> Aktif membangun kolaborasi lintas unit, komunikasi terbuka berbasis data, dan tidak bekerja sendiri (ego sektoral) maupun langsung mengadu tanpa tabayyun.",
+      sos: "<b>Kunci Skor 5 Sosial Budaya:</b> Menghormati adat/keyakinan berbeda, menengahi konflik dengan dialog adil tanpa memihak, serta beradaptasi cepat dengan lingkungan baru.",
+      tik: "<b>Kunci Skor 5 TIK:</b> Adaptif mempelajari aplikasi baru, menjaga keamanan data/sandi (waspada phishing, verifikasi ke tim TI), dan pakai jalur resmi untuk pelaporan error.",
+      prof: "<b>Kunci Skor 5 Profesionalisme:</b> Fokus target & tenggat, jujur mengakui & segera memperbaiki kesalahan, pisahkan urusan pribadi dari dinas, dan tolak gratifikasi/konflik kepentingan.",
+      anti: "<b>Kunci Skor 5 Anti Radikalisme:</b> Tegas menolak paham/provokasi anti-Pancasila, verifikasi informasi sebelum menyebarkan, jaga kerukunan, dan laporkan lewat jalur resmi bila ada tekanan."
+    };
+    var curLid = (window.__les && window.__les.id) || "";
+    if (TRIK_MAP[curLid]) {
+      var trik = document.createElement("details");
+      trik.className = "skd-trik-box";
+      trik.innerHTML =
+        '<summary><b>Trik Cepat Mengingat Bab Ini</b><span>Buka ringkasan hafalan 10 detik</span></summary>' +
+        '<div class="skd-trik-body">' + TRIK_MAP[curLid] + '</div>';
+      wrap.appendChild(trik);
+    }
+
     mat.insertBefore(wrap, mat.firstChild);
     if (typeof window.__skdFormatFracs === "function") setTimeout(window.__skdFormatFracs, 50);
   }

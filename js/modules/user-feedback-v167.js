@@ -168,9 +168,11 @@
     var numAns = isSingleNum ? parseFloat(ans.replace(/[^\d,\-.]/g, "").replace(/\./g, "").replace(",", ".")) : NaN;
     if (isSingleNum && !isNaN(numOpt) && !isNaN(numAns) && numOpt !== numAns) {
       var diff = Math.abs(numOpt - numAns);
-      if (sd === "deret") return "Tidak cocok dengan pola deret yang menghasilkan " + ans + ".";
-      if (Math.abs(numOpt + numAns) < 0.001) return "Tanda positif/negatif terbalik dari hasil seharusnya (" + ans + ").";
-      return "Hasil " + opt + " tidak sesuai dengan perhitungan yang menghasilkan " + ans + ".";
+      var relDir = numOpt > numAns ? "lebih besar " : "lebih kecil ";
+      var diffStr = Number.isInteger(diff) ? String(diff) : diff.toFixed(2).replace(/\.?0+$/, "").replace(".", ",");
+      if (sd === "deret") return "Nilai " + opt + " meleset (" + relDir + diffStr + ") dari pola deret yang menghasilkan " + ans + ".";
+      if (Math.abs(numOpt + numAns) < 0.001) return "Tanda positif/negatif terbalik (" + opt + " vs hasil benar " + ans + ").";
+      return "Nilai " + opt + " meleset (" + relDir + diffStr + ") dari hasil perhitungan yang tepat yaitu " + ans + ".";
     }
     if (/^(hitung|deret|cerita|ctabel)$/.test(sd)) {
       if (/tidak cukup/.test(tl)) return "Keliru karena informasi pada soal sudah cukup menghasilkan jawaban pasti (" + ans + ").";
@@ -245,12 +247,15 @@
       return "Jebakan patuh buta: ASN itu setia ke aturan dan UUD 1945, bukan ikut perintah yang salah.";
     }
     if (sd === "uud" || /pasal|mahkamah|dpr|mpr|presiden|bpk|perppu|uu\b/.test(ql)) {
-      return "Salah lembaga atau salah rujukan pasal UUD 1945 untuk kasus yang ditanyain di soal.";
+      var shortOpt = opt.length > 48 ? opt.slice(0, 48).trim() + "..." : opt;
+      return "Klaim '" + shortOpt + "' keliru rujukan lembaga atau pasal UUD 1945 (yang tepat: " + L[x.a] + ").";
     }
     if (sd === "pancasila" || /sila ke-/.test(ql)) {
-      return "Lebih cocok ke butir sila yang lain, bukan fokus utama kasus yang ditanyain soal ini.";
+      var shortP = opt.length > 48 ? opt.slice(0, 48).trim() + "..." : opt;
+      return "Pilihan '" + shortP + "' merujuk pada butir sila yang berbeda dari inti kasus ini.";
     }
-    return "Belum kena ke inti masalah di kasus ini dibanding opsi " + L[x.a] + ".";
+    var shortGen = opt.length > 52 ? opt.slice(0, 52).trim() + "..." : opt;
+    return "Pilihan '" + shortGen + "' meleset dari syarat utama kasus ini dibanding opsi " + L[x.a] + ".";
   }
 
   function upgradePbh() {
