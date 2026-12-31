@@ -1,0 +1,12 @@
+backend/
+dist/
+scripts/
+node_modules/
+.git/
+.github/
+package.json
+package-lock.json
+wrangler.jsonc
+.gitignore
+.assetsignore
+*.md
