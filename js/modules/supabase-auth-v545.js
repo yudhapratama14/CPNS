@@ -76,24 +76,69 @@
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
       ov.setAttribute("aria-label", "Saku CPNS pindah ke sakucpns.my.id");
-      var migHashParts = [];
-      if (savedKode) migHashParts.push("mk=" + savedKode.replace(/\s+/g, ""));
-      try {
-        var mpObj = {};
-        ["skd-progress", "mat-read", "mat-paham", "arena-best", "skd-lt-state", "skd-streak", "skd-read-babs"].forEach(function (k) {
-          var v = localStorage.getItem(k);
-          if (v && v !== "{}" && v !== "[]") mpObj[k] = v;
-        });
-        if (Object.keys(mpObj).length) {
-          var mpJson = JSON.stringify(mpObj);
-          var mpBytes = new TextEncoder().encode(mpJson);
-          var mpBin = "";
-          for (var mi = 0; mi < mpBytes.length; mi++) mpBin += String.fromCharCode(mpBytes[mi]);
-          var mpB64 = btoa(mpBin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-          if (mpB64.length <= 5600) migHashParts.push("mp=" + mpB64);
-        }
-      } catch (e) {}
-      var destUrl = "https://sakucpns.my.id/?from=github" + (migHashParts.length ? "#" + migHashParts.join("&") : "");
+      var destUrl = "https://sakucpns.my.id/?from=github" + (savedKode ? "#mk=" + savedKode.replace(/\s+/g, "") : "");
+      async function buildRichMigUrl() {
+        var parts = [];
+        if (savedKode) parts.push("mk=" + savedKode.replace(/\s+/g, ""));
+        try {
+          var mpObj = {};
+          var keys = [
+            "skd-progress", "skd-lt-state", "mat-read", "mat-paham", "arena-best",
+            "arena-hist", "skd-drill-hist", "skd-streak", "skd-day", "skd-actlog",
+            "skd-read-babs", "rk-nama", "skd-target", "wrong-book"
+          ];
+          keys.forEach(function (k) {
+            var v = localStorage.getItem(k);
+            if (!v || v === "{}" || v === "[]") return;
+            if (k === "arena-hist") {
+              try {
+                var ah = JSON.parse(v);
+                if (Array.isArray(ah)) {
+                  v = JSON.stringify(ah.slice(0, 25).map(function (r) {
+                    if (!r || typeof r !== "object") return r;
+                    var cp = Object.assign({}, r);
+                    delete cp.all;
+                    delete cp.rev;
+                    return cp;
+                  }));
+                }
+              } catch (e) {}
+            } else if (k === "wrong-book") {
+              try {
+                var wb = JSON.parse(v);
+                if (Array.isArray(wb) && wb.length > 25) v = JSON.stringify(wb.slice(-25));
+              } catch (e) {}
+            }
+            mpObj[k] = v;
+          });
+          if (Object.keys(mpObj).length) {
+            var rawBytes = new TextEncoder().encode(JSON.stringify(mpObj));
+            var toB64Url = function (u8) {
+              var bin = "";
+              for (var i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+              return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+            };
+            if (window.CompressionStream && typeof Blob === "function") {
+              try {
+                var gzStream = new Blob([rawBytes]).stream().pipeThrough(new CompressionStream("gzip"));
+                var gzBuf = await Promise.race([
+                  new Response(gzStream).arrayBuffer(),
+                  new Promise(function (_, rej) { setTimeout(function () { rej(new Error("to")); }, 2000); })
+                ]);
+                var gzB64 = toB64Url(new Uint8Array(gzBuf));
+                if (gzB64.length <= 28000) {
+                  parts.push("mgz=" + gzB64);
+                }
+              } catch (e) {}
+            }
+            if (!parts.some(function (p) { return p.indexOf("mgz=") === 0; })) {
+              var plainB64 = toB64Url(rawBytes);
+              if (plainB64.length <= 12000) parts.push("mp=" + plainB64);
+            }
+          }
+        } catch (e) {}
+        return "https://sakucpns.my.id/?from=github" + (parts.length ? "#" + parts.join("&") : "");
+      }
       ov.innerHTML =
         '<div class="skd-mig-shell"><div class="skd-mig-card">' +
           '<div class="skd-mig-brand">' +
@@ -124,12 +169,14 @@
       document.documentElement.classList.add("skd-mig-lock");
       document.body.appendChild(ov);
       var goA = document.getElementById("skdMigGo");
-      if (goA) goA.onclick = function (e) {
+      if (goA) goA.onclick = async function (e) {
         e.preventDefault();
         goA.classList.add("is-warp");
         var tx = document.getElementById("skdMigGoTx");
-        if (tx) tx.textContent = "Menteleportasi ke sakucpns.my.id...";
-        setTimeout(function () { location.href = destUrl; }, 280);
+        if (tx) tx.textContent = "Membawa progresmu ke sakucpns.my.id...";
+        var finalUrl = destUrl;
+        try { finalUrl = await buildRichMigUrl(); } catch (_) {}
+        setTimeout(function () { location.href = finalUrl; }, 180);
       };
       var ck = document.getElementById("skdMigCopyK");
       if (ck) ck.onclick = function () {
@@ -293,6 +340,12 @@
         saveSess(data);
         toast("Berhasil masuk sebagai " + (getUserName(data.user) || data.user.email) + "!");
         await syncAccountProfile(true);
+        // v605: Auto-tautkan kode lama yang terbawa dari github.io setelah login Google selesai
+        var pendMk = String(lget("skd-pending-mk") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (!state.isPro && pendMk.length === 8) {
+          ldel("skd-pending-mk");
+          await linkLegacyCode(pendMk);
+        }
         return true;
       }
     } catch (e) {}
@@ -393,6 +446,25 @@
     } catch (e) {}
   }
 
+  var CORE_RELOAD_KEYS = {
+    "skd-progress": 1, "skd-lt-state": 1, "arena-hist": 1, "skd-drill-hist": 1,
+    "skd-streak": 1, "skd-actlog": 1, "mat-read": 1, "mat-paham": 1
+  };
+  var cloudHadData = false;
+  function hasCoreLocalData() {
+    try {
+      var pr = JSON.parse(lget("skd-progress") || "{}");
+      if (pr && typeof pr === "object" && Object.keys(pr).length > 0) return true;
+      var ah = JSON.parse(lget("arena-hist") || "[]");
+      if (Array.isArray(ah) && ah.length > 0) return true;
+      var dh = JSON.parse(lget("skd-drill-hist") || "[]");
+      if (Array.isArray(dh) && dh.length > 0) return true;
+      var mr = JSON.parse(lget("mat-read") || "{}");
+      if (mr && typeof mr === "object" && Object.keys(mr).length > 0) return true;
+    } catch (e) {}
+    return false;
+  }
+
   function applyCloudData(cloudObj) {
     if (!cloudObj || typeof cloudObj !== "object") return 0;
     var applied = 0;
@@ -406,7 +478,7 @@
       if (lv == null || lv === "" || lv === "{}" || lv === "[]") {
         lset(k, cv);
         applied++;
-        if (k === "skd-progress" || k === "arena-hist" || k === "skd-drill-hist") hadCoreUpdate = true;
+        if (CORE_RELOAD_KEYS[k]) hadCoreUpdate = true;
         return;
       }
       if (MERGE_OBJ_KEYS[k]) {
@@ -452,7 +524,7 @@
             if (changed) {
               lset(k, JSON.stringify(merged));
               applied++;
-              if (k === "skd-progress") hadCoreUpdate = true;
+              if (CORE_RELOAD_KEYS[k]) hadCoreUpdate = true;
             }
             return;
           }
@@ -514,18 +586,22 @@
       var res = await fetch(SB_URL + "/rest/v1/user_progress?user_id=eq." + encodeURIComponent(uid) + "&select=*", {
         headers: { "apikey": SB_KEY, "Authorization": "Bearer " + tok }
       });
-      if (res.ok) {
-        var rows = await res.json();
-        if (Array.isArray(rows) && rows.length) {
-          var row = rows[0];
-          state.legacyCode = row.legacy_code || "";
-          state.isPro = !!(row.is_pro || row.legacy_code);
-          if (state.isPro) lset(PRO_CACHE_KEY, "1");
-          if (state.legacyCode && !lget("pd-kode")) lset("pd-kode", state.legacyCode);
-          if (state.isPro) {
-            var n = applyCloudData(row.data);
-            if (n > 0 && showNotice) toast("Progres Saku Pro berhasil dipulihkan (" + n + " data).");
-          }
+      // v605 ANTI-WIPE: Jika GET dari Supabase gagal, JANGAN pernah lanjut push data lokal yang mungkin masih kosong!
+      if (!res.ok) {
+        if (showNotice) toast("Gagal memuat data cloud sementara. Coba klik Sinkron Sekarang sebentar lagi.");
+        return;
+      }
+      var rows = await res.json();
+      if (Array.isArray(rows) && rows.length) {
+        var row = rows[0];
+        state.legacyCode = row.legacy_code || "";
+        state.isPro = !!(row.is_pro || row.legacy_code);
+        if (row.data && typeof row.data === "object" && Object.keys(row.data).length > 0) cloudHadData = true;
+        if (state.isPro) lset(PRO_CACHE_KEY, "1");
+        if (state.legacyCode && !lget("pd-kode")) lset("pd-kode", state.legacyCode);
+        if (state.isPro) {
+          var n = applyCloudData(row.data);
+          if (n > 0 && showNotice) toast("Progres Saku Pro berhasil dipulihkan (" + n + " data).");
         }
       }
       // Jika user sudah punya kode lama lokal, otomatis sinkronkan status Pro-nya
@@ -573,16 +649,20 @@
           if (JSON.stringify(dataObj).length > 160000) dataObj = collectLocalData(true);
         } catch (e) {}
       }
-      return {
+      var obj = {
         user_id: u.id,
         email: u.email || null,
         display_name: getUserName(u) || null,
         avatar_url: getUserAvatar(u) || null,
         legacy_code: finalLegacy,
         is_pro: isProNow,
-        data: dataObj,
         updated_at: new Date().toISOString()
       };
+      // v605 ANTI-WIPE: Jangan pernah timpa kolom data di Supabase dengan objek kosong jika cloud sudah punya data
+      if (!cloudHadData || hasCoreLocalData()) {
+        obj.data = dataObj;
+      }
+      return obj;
     }
 
     async function doPost(useTok, payloadObj) {
@@ -1258,16 +1338,34 @@
   }
 
   /* ---- Onboarding Terarah Khusus Pengunjung Pindahan dari github.io ---- */
-  function checkFromGithubOnboarding() {
+  async function checkFromGithubOnboarding() {
     var params = new URLSearchParams(location.search);
     var fromGh = params.get("from") === "github";
     var hashMk = "";
     var hm = /mk=([A-Za-z0-9]{8})/.exec(location.hash || "");
     if (hm) hashMk = hm[1].toUpperCase();
-    // v577 (#SV-YU0K): Bawa otomatis progres dasar dari web lama (termasuk pengguna gratis)
+    // v605: Bawa otomatis progres penuh dari web lama (gzip #mgz=... atau plain #mp=...)
+    var mgzMatch = /mgz=([A-Za-z0-9_-]+)/.exec(location.hash || "");
     var mpMatch = /mp=([A-Za-z0-9_-]+)/.exec(location.hash || "");
     var carriedCount = 0;
-    if (mpMatch) {
+    if (mgzMatch && window.DecompressionStream && typeof Blob === "function") {
+      try {
+        var b64g = mgzMatch[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (b64g.length % 4) b64g += "=";
+        var binG = atob(b64g);
+        var u8g = new Uint8Array(binG.length);
+        for (var gi = 0; gi < binG.length; gi++) u8g[gi] = binG.charCodeAt(gi);
+        var gStream = new Blob([u8g]).stream().pipeThrough(new DecompressionStream("gzip"));
+        var gBuf = await Promise.race([
+          new Response(gStream).arrayBuffer(),
+          new Promise(function (_, rej) { setTimeout(function () { rej(new Error("to")); }, 6000); })
+        ]);
+        var mgzParsed = JSON.parse(new TextDecoder().decode(new Uint8Array(gBuf)));
+        if (mgzParsed && typeof mgzParsed === "object") {
+          carriedCount = applyCloudData(mgzParsed);
+        }
+      } catch (e) {}
+    } else if (mpMatch) {
       try {
         var b64 = mpMatch[1].replace(/-/g, "+").replace(/_/g, "/");
         while (b64.length % 4) b64 += "=";
@@ -1277,18 +1375,21 @@
         var mpParsed = JSON.parse(new TextDecoder().decode(u8));
         if (mpParsed && typeof mpParsed === "object") {
           carriedCount = applyCloudData(mpParsed);
-          if (carriedCount > 0) {
-            toast("Progres belajarmu dari web lama berhasil terbawa (" + carriedCount + " data)!", 3600);
-            maybeReloadAfterSync();
-          }
         }
       } catch (e) {}
+    }
+    if (carriedCount > 0) {
+      toast("Progres belajarmu dari web lama berhasil terbawa (" + carriedCount + " data)!", 3600);
+      maybeReloadAfterSync();
     }
     if (!fromGh && !hashMk && !carriedCount) return;
 
     try {
       sessionStorage.setItem("skd-from-gh", "1");
-      if (hashMk) sessionStorage.setItem("skd-from-gh-kode", hashMk);
+      if (hashMk) {
+        sessionStorage.setItem("skd-from-gh-kode", hashMk);
+        lset("skd-pending-mk", hashMk);
+      }
     } catch (e) {}
 
     // Bersihkan ?from=github & #mk= dari URL
@@ -1395,7 +1496,7 @@
     renderButtons();
     setTimeout(renderPdGmailSlot, 600);
     hookAutoSync();
-    checkFromGithubOnboarding();
+    await checkFromGithubOnboarding();
     var loggedInJustNow = await handleAuthCallback();
     if (!loggedInJustNow && state.sess) {
       setTimeout(function () { syncAccountProfile(false); }, 1200);
