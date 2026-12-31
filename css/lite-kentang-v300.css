@@ -10149,3 +10149,60 @@ html.skd-sepia #lesson .lc.materi p,
 html.skd-sepia #lesson .lc.materi li {
   color: #2c2418;
 }
+
+/* v592: Zero-overlap polish Mobile 390px & Desktop (Hero, .sbt solid sticky, .lf-top, search/online wrap) */
+.skd-clean-tog {
+  background: var(--card, #ffffff) !important;
+  z-index: 5 !important;
+}
+html[data-theme="dark"] .skd-clean-tog {
+  background: #172133 !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+html body #lesson .lc.materi .sbt {
+  background: var(--bg, #f6f7f9) !important;
+  padding: 8px 6px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme="dark"] body #lesson .lc.materi .sbt {
+  background: #0c1322 !important;
+  box-shadow: 0 3px 12px -4px rgba(0, 0, 0, 0.55) !important;
+}
+#lesson .lc.materi details.mc {
+  scroll-margin-top: 84px;
+}
+@media (max-width: 899px) {
+  .home-hero,
+  header.home .hero {
+    padding-top: 44px !important;
+  }
+  .home-hero .hero-wm,
+  header.home .hero-wm {
+    opacity: 0.04 !important;
+    pointer-events: none !important;
+  }
+  .home-hero .sugs,
+  .home-hero .online-row,
+  .home-hero .live-pills,
+  header.home .sugs {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+  }
+  #lesson .lf-top {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    left: auto !important;
+    z-index: 45 !important;
+  }
+  #skdPadBtn {
+    bottom: calc(134px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 12px !important;
+    left: auto !important;
+    z-index: 45 !important;
+  }
+  #lesson .lc.materi {
+    padding-bottom: 140px !important;
+  }
+}
