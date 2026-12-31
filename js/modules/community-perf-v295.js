@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v595 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v596 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v591 (Terbaru):</b> <b>Perbaikan Survei v590 (#SV-UFCG, #SV-RFMP, #SV-2JF8, #SV-KUBY)</b>: (1) Smart-merge <code>skd-streak</code>, <code>skd-day</code>, dan <code>skd-actlog</code> saat sinkron/pulihkan cloud agar streak &amp; jumlah soal harian hari ini/kemarin tidak pernah tertimpa; (2) Tambah tombol cepat <b>A- / % / A+</b> langsung di bar atas Materi + naikkan kontras &amp; ukuran font materi agar nyaman dibaca pengguna mata minus; (3) Sisipkan soal HOTS 674/2026 sejak nomor 3 di Latihan per Bab agar tingkat kesulitannya langsung setara Tryout CAT + tambah 5 soal TIU HOTS baru berpembahasan rinci.</li>' +
+            '<li><b>v596 (Terbaru):</b> <b>Perbaikan Survei v591 (#SV-MQ8B)</b>: Pembahasan setelah Tryout (dan di Riwayat Tryout) kini tampil dalam mode <b>Per Soal</b> dilengkapi <b>kotak nomor 1-110 berwarna (Hijau Benar, Merah Salah, Abu Kosong)</b>, filter status Benar/Salah/Kosong, tombol <b>Sebelumnya / Berikutnya</b>, serta opsi pindah ke tampilan Semua Daftar.</li>' +
+            '<li><b>v591:</b> <b>Perbaikan Survei v590 (#SV-UFCG, #SV-RFMP, #SV-2JF8, #SV-KUBY)</b>: (1) Smart-merge <code>skd-streak</code>, <code>skd-day</code>, dan <code>skd-actlog</code> saat sinkron/pulihkan cloud agar streak &amp; jumlah soal harian hari ini/kemarin tidak pernah tertimpa; (2) Tambah tombol cepat <b>A- / % / A+</b> langsung di bar atas Materi + naikkan kontras &amp; ukuran font materi agar nyaman dibaca pengguna mata minus; (3) Sisipkan soal HOTS 674/2026 sejak nomor 3 di Latihan per Bab agar tingkat kesulitannya langsung setara Tryout CAT + tambah 5 soal TIU HOTS baru berpembahasan rinci.</li>' +
             '<li><b>v584:</b> <b>Perbaikan Survei v581 (#SV-ASL6)</b>: Tampilkan ringkasan <b>nilai per subtes (TWK, TIU, TKP + status Lulus PG)</b> beserta tombol filter subtes langsung di halaman <b>Pembahasan Tryout</b>.</li>' +
             '<li><b>v582:</b> <b>Perbaikan Survei v581 (#SV-7AJX, #SV-TK5U)</b>: (1) Bersihkan seluruh tampilan kotak pembahasan &amp; catatan dari background garis buku tulis, font tulisan tangan, dan ornamen berlebih agar jauh lebih tenang untuk fokus belajar (Light, Sepia &amp; Dark Mode); (2) Tambah 15 soal HOTS baru Kepmen PANRB 674/2026 (5 TWK penalaran kasus, 5 TIU numerik/silogisme/analitis, 5 TKP layanan/TIK/profesionalisme).</li>' +
             '<li><b>v580:</b> <b>Perbaikan Survei v578 (#SV-EZ8J, #SV-5QAD)</b>: (1) Tambah kontrol skala soal <b>A- / % / A+</b> &amp; tombol 1 klik <b>1 Layar</b> di Tryout CAT serta tombol <b>A- / A+</b> di Drilling agar seluruh soal + 5 opsi muat 1 layar tanpa scroll; (2) Kurangi pengulangan soal antar paket Tryout CAT 9-22 (prioritaskan bank umum sebelum paket 1-7) dan catat soal dari semua paket ke pelacak soal baru Paket Acak.</li>' +
