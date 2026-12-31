@@ -9557,3 +9557,276 @@ html[data-fz-compact="1"] #skdDrillBox .skd-dr-opt {
   padding: 7px 10px !important;
   line-height: 1.36 !important;
 }
+
+/* v581: Desain baru Detektor Nasionalisme vs Chauvinisme vs Etnosentrisme */
+.skd-isme-card {
+  margin: 18px 0;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--card, #ffffff);
+  border: 1px solid rgba(15, 41, 74, 0.12);
+  box-shadow: 0 4px 16px rgba(15, 41, 74, 0.05);
+}
+html[data-theme="dark"] .skd-isme-card {
+  background: #141d2e;
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: none;
+}
+.skd-isme-hd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.skd-isme-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0f766e;
+  margin-bottom: 3px;
+}
+html[data-theme="dark"] .skd-isme-tag {
+  color: #5eead4;
+}
+.skd-isme-hd h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0f294a;
+}
+html[data-theme="dark"] .skd-isme-hd h3 {
+  color: #f1f5f9;
+}
+.skd-isme-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+}
+html[data-theme="dark"] .skd-isme-meta {
+  color: #94a3b8;
+}
+.skd-isme-score {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 41, 74, 0.07);
+  color: #0f294a;
+  font-size: 12px;
+  font-weight: 750;
+}
+.skd-isme-score.is-done {
+  background: #dcfce7;
+  color: #166534;
+}
+html[data-theme="dark"] .skd-isme-score {
+  background: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+.skd-isme-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(15, 41, 74, 0.08);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.skd-isme-bar i {
+  display: block;
+  height: 100%;
+  background: #102c52;
+  border-radius: 999px;
+  transition: width 0.22s ease;
+}
+html[data-theme="dark"] .skd-isme-bar {
+  background: rgba(148, 163, 184, 0.16);
+}
+html[data-theme="dark"] .skd-isme-bar i {
+  background: #38bdf8;
+}
+.skd-isme-quote {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border-left: 3.5px solid #102c52;
+  margin-bottom: 14px;
+}
+html[data-theme="dark"] .skd-isme-quote {
+  background: rgba(255, 255, 255, 0.04);
+  border-left-color: #38bdf8;
+}
+.skd-isme-qm {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  line-height: 1;
+  color: #102c52;
+  opacity: 0.35;
+  flex: none;
+  margin-top: -2px;
+}
+html[data-theme="dark"] .skd-isme-qm {
+  color: #38bdf8;
+}
+.skd-isme-quote p {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.55;
+  color: #0f172a;
+}
+html[data-theme="dark"] .skd-isme-quote p {
+  color: #f1f5f9;
+}
+.skd-isme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.skd-isme-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(15, 41, 74, 0.16);
+  background: #ffffff;
+  color: #0f294a;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, transform 0.12s;
+}
+.skd-isme-opt:hover:not(:disabled) {
+  border-color: #102c52;
+  background: #f1f5f9;
+  transform: translateY(-1px);
+}
+.skd-isme-k {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: rgba(15, 41, 74, 0.08);
+  color: #102c52;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+html[data-theme="dark"] .skd-isme-opt {
+  background: #1b263b;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .skd-isme-opt:hover:not(:disabled) {
+  border-color: #38bdf8;
+  background: #22304a;
+}
+html[data-theme="dark"] .skd-isme-k {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+.skd-isme-opt.is-ok {
+  border-color: #15803d !important;
+  background: rgba(22, 163, 74, 0.12) !important;
+  color: #14532d !important;
+}
+.skd-isme-opt.is-ok .skd-isme-k {
+  background: #15803d;
+  color: #fff;
+}
+html[data-theme="dark"] .skd-isme-opt.is-ok {
+  color: #bbf7d0 !important;
+}
+.skd-isme-opt.is-no {
+  border-color: #dc2626 !important;
+  background: rgba(220, 38, 38, 0.1) !important;
+  color: #7f1d1d !important;
+}
+.skd-isme-opt.is-no .skd-isme-k {
+  background: #dc2626;
+  color: #fff;
+}
+html[data-theme="dark"] .skd-isme-opt.is-no {
+  color: #fecaca !important;
+}
+.skd-isme-opt.is-dim {
+  opacity: 0.52;
+}
+.skd-isme-fb {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.skd-isme-fb.is-ok {
+  background: rgba(22, 163, 74, 0.09);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+}
+.skd-isme-fb.is-no {
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.24);
+}
+.skd-isme-fb-tx {
+  flex: 1 1 240px;
+}
+.skd-isme-next {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: #102c52;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 750;
+  cursor: pointer;
+  flex: none;
+}
+html[data-theme="dark"] .skd-isme-next {
+  background: #38bdf8;
+  color: #0f172a;
+}
+.skd-isme-done {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fafc;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.skd-isme-done p {
+  margin: 6px 0 12px;
+  opacity: 0.88;
+}
+html[data-theme="dark"] .skd-isme-done {
+  background: rgba(255, 255, 255, 0.04);
+}
+@media (max-width: 640px) {
+  .skd-isme-card {
+    padding: 14px;
+  }
+  .skd-isme-hd {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .skd-isme-grid {
+    grid-template-columns: 1fr;
+  }
+}

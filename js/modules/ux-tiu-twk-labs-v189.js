@@ -614,77 +614,90 @@
     }
 
     /* ======================================================================
-       #18 KUIS KILAT TOKOH & ORGANISASI + #20 DETEKTOR ISME (nas)
+       #20 DETEKTOR NASIONALISME vs CHAUVINISME vs ETNOSENTRISME (nas)
        ====================================================================== */
     function mountNasLabs(mat) {
       if (!mat || (curLesId() && curLesId() !== "nas")) return;
+      if (document.getElementById("skdIsmeLab")) return;
 
-      /* #18 Match Pairs Tokoh & Organisasi */
-      if (!document.getElementById("skdTokohLab")) {
-        var PAIRS = [
-          { t: "dr. Soetomo", o: "Budi Utomo (1908)" },
-          { t: "Tiga Serangkai", o: "Indische Partij (1912)" },
-          { t: "W.R. Supratman", o: "Indonesia Raya (1928)" },
-          { t: "Mohammad Natsir", o: "Mosi Integral (1950)" }
-        ];
-        var selT = -1, matched = {};
-        var c1 = mkCard("skdTokohLab", "Match Pairs: Tokoh ↔ Organisasi Pergerakan", "Klik 1 tokoh di kiri lalu klik pasangannya di kanan:");
-        c1.innerHTML += '<div class="skd-ix-grid2"><div id="skdTkL" style="display:grid;gap:6px"></div><div id="skdTkR" style="display:grid;gap:6px"></div></div><div class="skd-ix-box" id="skdTkFb" style="text-align:center">Cocokkan 4 pasangan tokoh & tonggak sejarah!</div>';
-        mat.appendChild(c1);
-        var orderR = [2, 0, 3, 1];
-        function drawM() {
-          c1.querySelector("#skdTkL").innerHTML = PAIRS.map(function (p, i) {
-            var cls = matched[i] ? " is-ok" : (selT === i ? " is-on" : "");
-            return '<button type="button" class="skd-ix-opt' + cls + '" data-tl="' + i + '">' + esc(p.t) + "</button>";
-          }).join("");
-          c1.querySelector("#skdTkR").innerHTML = orderR.map(function (idx) {
-            var cls = matched[idx] ? " is-ok" : "";
-            return '<button type="button" class="skd-ix-opt' + cls + '" data-tr="' + idx + '">' + esc(PAIRS[idx].o) + "</button>";
-          }).join("");
+      var STMTS = [
+        { q: "Bangsa kita paling unggul di dunia, bangsa lain derajatnya lebih rendah!", a: "Chauvinisme", w: "Cinta tanah air yang berlebihan sampai merendahkan bangsa lain disebut Chauvinisme." },
+        { q: "Adat suku saya paling benar, budaya daerah lain aneh dan tidak beradab.", a: "Etnosentrisme", w: "Menilai suku atau budaya lain dengan standar superioritas sukunya sendiri disebut Etnosentrisme." },
+        { q: "Bangga membeli produk UMKM lokal sambil tetap menghormati karya bangsa lain.", a: "Nasionalisme", w: "Cinta tanah air yang terbuka dan tetap menghargai bangsa lain adalah Nasionalisme sehat." },
+        { q: "Negara lain tidak pantas diajak kerja sama karena hanya bangsa kita yang layak memimpin dunia.", a: "Chauvinisme", w: "Merasa bangsa sendiri paling mulia dan menolak kesetaraan antarbangsa adalah ciri Chauvinisme." },
+        { q: "Saya hanya mau memilih rekan satu daerah untuk masuk tim kerja karena budaya kami paling unggul.", a: "Etnosentrisme", w: "Menganggap kelompok/budaya daerah sendiri paling unggul hingga mendiskriminasi daerah lain adalah Etnosentrisme." },
+        { q: "Menjaga kearifan lokal daerah sendiri sambil aktif belajar dan menghargai tradisi provinsi lain.", a: "Nasionalisme", w: "Menghargai keberagaman dalam bingkai persatuan tanpa merasa paling tinggi adalah wujud Nasionalisme." }
+      ];
+      var LABELS = ["Nasionalisme", "Chauvinisme", "Etnosentrisme"];
+      var si = 0, sc = 0, locked = false;
+
+      var c2 = document.createElement("section");
+      c2.id = "skdIsmeLab";
+      c2.className = "skd-isme-card";
+      c2.setAttribute("aria-label", "Detektor Nasionalisme vs Chauvinisme vs Etnosentrisme");
+      mat.appendChild(c2);
+
+      function render() {
+        if (si >= STMTS.length) {
+          c2.innerHTML =
+            '<div class="skd-isme-hd">' +
+              '<div><span class="skd-isme-tag">Latihan Cepat TWK</span><h3>Detektor: Nasionalisme vs Chauvinisme vs Etnosentrisme</h3></div>' +
+              '<span class="skd-isme-score is-done">Skor ' + sc + '/' + STMTS.length + '</span>' +
+            '</div>' +
+            '<div class="skd-isme-done">' +
+              '<b>' + (sc === STMTS.length ? 'Sempurna! ' : '') + 'Kamu tepat ' + sc + ' dari ' + STMTS.length + ' kasus.</b>' +
+              '<p>Ingat patokannya: Nasionalisme = cinta inklusif; Chauvinisme = mengagungkan bangsa sendiri sambil merendahkan bangsa lain; Etnosentrisme = menilai budaya/suku lain lebih rendah dari sukunya sendiri.</p>' +
+              '<button type="button" class="skd-isme-next" id="skdIsReset">Ulangi 6 Kasus ↻</button>' +
+            '</div>';
+          c2.querySelector("#skdIsReset").onclick = function () { si = 0; sc = 0; locked = false; render(); };
+          return;
         }
-        c1.addEventListener("click", function (e) {
-          var l = e.target.closest("[data-tl]"), r = e.target.closest("[data-tr]");
-          if (l) { selT = +l.dataset.tl; drawM(); return; }
-          if (r && selT >= 0) {
-            var ri = +r.dataset.tr;
-            if (ri === selT) {
-              matched[ri] = true; selT = -1;
-              var cnt = Object.keys(matched).length;
-              c1.querySelector("#skdTkFb").innerHTML = cnt === 4 ? '<b style="color:#065F46">★ 4/4 Sempurna! Semua tokoh & organisasi cocok!</b>' : '<b style="color:#065F46">✓ Cocok!</b> (' + cnt + "/4 selesai)";
-            } else {
-              c1.querySelector("#skdTkFb").innerHTML = '<b style="color:#DC2626">✕ Belum pas!</b> Coba pasangan lain.';
-              selT = -1;
-            }
-            drawM();
-          }
-        });
-        drawM();
-      }
+        var it = STMTS[si];
+        var pct = Math.round(((si + 1) / STMTS.length) * 100);
+        c2.innerHTML =
+          '<div class="skd-isme-hd">' +
+            '<div><span class="skd-isme-tag">Latihan Cepat TWK</span><h3>Detektor: Nasionalisme vs Chauvinisme vs Etnosentrisme</h3></div>' +
+            '<div class="skd-isme-meta"><span>Kasus ' + (si + 1) + '/' + STMTS.length + '</span><span class="skd-isme-score">Skor ' + sc + '</span></div>' +
+          '</div>' +
+          '<div class="skd-isme-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="skd-isme-quote"><span class="skd-isme-qm" aria-hidden="true">“</span><p>' + esc(it.q) + '</p></div>' +
+          '<div class="skd-isme-grid">' +
+            LABELS.map(function (k, idx) {
+              return '<button type="button" class="skd-isme-opt" data-is="' + k + '"><span class="skd-isme-k">' + (idx + 1) + '</span><span>' + k + '</span></button>';
+            }).join("") +
+          '</div>' +
+          '<div class="skd-isme-fb" id="skdIsFb" hidden></div>';
 
-      /* #20 Detektor Nasionalisme vs Chauvinisme vs Etnosentrisme */
-      if (!document.getElementById("skdIsmeLab")) {
-        var STMTS = [
-          { q: "\"Bangsa kita paling unggul di dunia, bangsa lain derajatnya lebih rendah!\"", a: "Chauvinisme", w: "Cinta tanah air ekstrem sambil merendahkan bangsa lain = Chauvinisme." },
-          { q: "\"Adat suku saya paling benar, budaya daerah lain aneh dan tidak beradab.\"", a: "Etnosentrisme", w: "Menilai suku/budaya lain dengan kacamata superioritas sukunya sendiri = Etnosentrisme." },
-          { q: "\"Bangga beli produk UMKM lokal sambil tetap menghormati karya bangsa lain.\"", a: "Nasionalisme", w: "Cinta tanah air inklusif tanpa merendahkan pihak lain = Nasionalisme sehat!" }
-        ];
-        var si = 0;
-        var c2 = mkCard("skdIsmeLab", "Detektor: Nasionalisme vs Chauvinisme vs Etnosentrisme", "Baca pernyataan di bawah lalu klik label isme yang tepat:");
-        c2.innerHTML +=
-          '<div class="skd-ix-box" id="skdIsQ" style="text-align:center;font-style:italic;font-weight:700;margin-bottom:8px"></div>' +
-          '<div class="skd-lab-ctrl">' + ["Nasionalisme", "Chauvinisme", "Etnosentrisme"].map(function (k) { return '<button type="button" class="skd-lab-b" data-is="' + k + '">' + k + "</button>"; }).join("") + "</div>" +
-          '<div class="skd-ix-box" id="skdIsFb" style="text-align:center">Pilih label yang tepat!</div>';
-        mat.appendChild(c2);
-        function drawI() { c2.querySelector("#skdIsQ").textContent = STMTS[si % STMTS.length].q; }
-        c2.addEventListener("click", function (e) {
-          var b = e.target.closest("[data-is]");
-          if (!b) return;
-          var it = STMTS[si % STMTS.length], ok = b.dataset.is === it.a;
-          c2.querySelector("#skdIsFb").innerHTML = (ok ? '<b style="color:#065F46">✓ Benar!</b> ' : '<b style="color:#DC2626">✕ Kurang tepat!</b> Jawaban: <b>' + it.a + "</b>. ") + esc(it.w);
-          si++; drawI();
+        c2.querySelectorAll("[data-is]").forEach(function (btn) {
+          btn.onclick = function () {
+            if (locked) return;
+            locked = true;
+            var pick = btn.dataset.is;
+            var ok = pick === it.a;
+            if (ok) sc++;
+            c2.querySelectorAll("[data-is]").forEach(function (b) {
+              b.disabled = true;
+              if (b.dataset.is === it.a) b.classList.add("is-ok");
+              else if (b.dataset.is === pick) b.classList.add("is-no");
+              else b.classList.add("is-dim");
+            });
+            var scEl = c2.querySelector(".skd-isme-score");
+            if (scEl) scEl.textContent = "Skor " + sc;
+            var fb = c2.querySelector("#skdIsFb");
+            fb.hidden = false;
+            fb.className = "skd-isme-fb " + (ok ? "is-ok" : "is-no");
+            fb.innerHTML =
+              '<div class="skd-isme-fb-tx"><b>' + (ok ? '✓ Tepat!' : '✕ Kurang tepat · Kunci: ' + it.a) + '</b> ' + esc(it.w) + '</div>' +
+              '<button type="button" class="skd-isme-next" id="skdIsNext">' + (si + 1 >= STMTS.length ? 'Lihat Ringkasan →' : 'Kasus Berikutnya →') + '</button>';
+            fb.querySelector("#skdIsNext").onclick = function () {
+              si++;
+              locked = false;
+              render();
+            };
+          };
         });
-        drawI();
       }
+      render();
     }
 
     /* ======================================================================

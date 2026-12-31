@@ -297,36 +297,9 @@
       { y: "1999–2002", t: "4 Kali Amandemen UUD NRI 1945", d: "Tidak ada lagi lembaga tertinggi negara (semua sejajar), lahir MK/KY/DPD, Presiden dipilih langsung rakyat, maksimal 2 periode (Pasal 7)." },
       { y: "2023–2026", t: "UU ASN 20/2023 & Kepmen PANRB 674/2026", d: "Core Values BerAKHLAK (Bangga Melayani Bangsa), transformasi Pemerintah Digital (SPBE/UU PDP), dan standar SKD 2026 berbasis penalaran kasus." }
     ];
-    function mountHistoryTimeline(mat) {
-      if (!mat || document.getElementById("skdHistTl")) return;
-      var lid = (window.__les && window.__les.id) || "";
-      var isNas = lid ? lid === "nas" : /Nasionalisme/i.test((document.querySelector("#lesson h1, #lesson h2") || {}).textContent || "");
-      if (!isNas) return;
-      var card = document.createElement("div");
-      card.id = "skdHistTl";
-      card.className = "skd-buku-card";
-      card.innerHTML =
-        '<div class="bk-hd"><b>Timeline Sejarah Interaktif (1908 → 2026)</b></div>' +
-        '<input type="range" class="skd-tl-range" id="skdTlRange" min="0" max="' + (ERAS.length - 1) + '" value="0" aria-label="Geser tahun sejarah">' +
-        '<div class="skd-lab-ctrl">' +
-        ERAS.map(function (e, i) { return '<button type="button" class="skd-lab-b' + (i === 0 ? " is-on" : "") + '" data-ei="' + i + '">' + e.y + "</button>"; }).join("") +
-        "</div>" +
-        '<div class="skd-lab-info" id="skdTlInfo"></div>';
-      mat.appendChild(card);
-
-      var rng = card.querySelector("#skdTlRange");
-      function setEra(i) {
-        var e = ERAS[i] || ERAS[0];
-        rng.value = String(i);
-        card.querySelectorAll("[data-ei]").forEach(function (b) { b.classList.toggle("is-on", +b.dataset.ei === i); });
-        card.querySelector("#skdTlInfo").innerHTML = "<b>" + esc(e.y + " · " + e.t) + "</b><br>" + esc(e.d);
-      }
-      rng.addEventListener("input", function () { setEra(+rng.value); });
-      card.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-ei]");
-        if (b) setEra(+b.dataset.ei);
-      });
-      setEra(0);
+    function mountHistoryTimeline() {
+      /* Dihapus di v581 agar halaman materi Nasionalisme lebih bersih */
+      return;
     }
 
     /* ======================================================================
