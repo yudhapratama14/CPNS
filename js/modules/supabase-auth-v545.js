@@ -499,8 +499,24 @@
     '<path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>' +
     '</svg>';
 
+  function renderPdGmailSlot() {
+    var slot = document.getElementById("pdGmailSlot");
+    if (!slot) return;
+    var u = state.sess && state.sess.user;
+    if (u) {
+      slot.innerHTML =
+        '<div class="pd-gm-ok"><span>✓</span><div><b>Sudah masuk Gmail: ' + (u.email || getUserName(u)) + '</b><small>Begitu bukti terverifikasi, Saku Pro langsung aktif permanen di akun Google ini.</small></div></div>';
+    } else {
+      slot.innerHTML =
+        '<div class="pd-gm-ask"><div><b>Langkah awal: Masuk Gmail dulu</b><small>Supaya setelah bayar Rp10.000, status Saku Pro langsung tersimpan permanen di akun Google kamu.</small></div><button type="button" class="skd-auth-gbtn" id="pdGmGo" style="width:auto;padding:8px 13px;font-size:12.5px">' + GOOGLE_SVG + '<span>Masuk Google</span></button></div>';
+      var b = slot.querySelector("#pdGmGo");
+      if (b) b.onclick = signInGoogle;
+    }
+  }
+
   function renderButtons() {
     syncProBodyClass();
+    renderPdGmailSlot();
     var oldWrap = document.getElementById("skdAuthNavWrap");
     if (oldWrap) oldWrap.remove();
     var oldBtn = document.getElementById("skdAuthBtn");
