@@ -720,17 +720,18 @@
     }
 
     var p1 = makePayload(false);
-    var out = await doPost(tok, p1);
+    var patchOnly = (p1.data === undefined);
+    var out = patchOnly ? await doPatch(tok, p1) : await doPost(tok, p1);
     if (!out.ok && out.status === 401 && state.sess && state.sess.refresh_token) {
       state.sess.expires_at = 0;
       var freshTok = await ensureFreshToken();
       if (freshTok) {
         tok = freshTok;
-        out = await doPost(tok, p1);
+        out = patchOnly ? await doPatch(tok, p1) : await doPost(tok, p1);
       }
     }
     var isDup = out.status === 409 || /23505|duplicate|unique/i.test(out.detail || "");
-    if (!out.ok && !isDup) {
+    if (!out.ok && !isDup && !patchOnly) {
       var p2 = makePayload(true);
       out = await doPatch(tok, p2);
       isDup = out.status === 409 || /23505|duplicate|unique/i.test(out.detail || "");
