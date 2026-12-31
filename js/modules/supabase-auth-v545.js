@@ -1,6 +1,8 @@
 /* ==========================================================================
-   Saku CPNS — Akun Google Login & Cloud Sync (Supabase REST + PKCE OAuth)
-   Zero external SDK bloat, offline-first, supports legacy Kode Progres link.
+   Saku CPNS — Akun Google Login, Saku Pro & Cloud Sync (Supabase REST + PKCE)
+   - Materi, Latihan, Tryout CAT & Pembahasan: 100% Gratis
+   - Saku Pro: Cloud Sync lintas perangkat, Rapor Progres, Audio 25 Bab, PDF
+   - User lama pemilik Kode Progres: tautkan 1x -> verifikasi asli -> Saku Pro
    ========================================================================== */
 (function () {
   "use strict";
@@ -12,8 +14,8 @@
   var SESS_KEY = "skd-sb-sess";
   var VERIF_KEY = "skd-sb-pkce";
   var LAST_SYNC_KEY = "skd-sb-lastsync";
+  var PRO_CACHE_KEY = "skd-sb-pro";
 
-  // Kunci localStorage yang disinkronkan ke cloud (tanpa batas 44 KB)
   var SYNC_EXACT = [
     "mat-read", "arena-best", "arena-hist", "wrong-book", "pd-kode", "pd-nama",
     "skd-notes", "skd-highlights", "skd-bookmarks", "skd-audio-unlocked",
@@ -25,6 +27,7 @@
   var state = {
     sess: null,
     syncing: false,
+    linking: false,
     lastSync: 0,
     legacyCode: "",
     isPro: false,
@@ -35,7 +38,26 @@
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function ldel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function toast(msg, ms) {
-    if (typeof window.__skdToast === "function") window.__skdToast(msg, ms || 3000);
+    if (typeof window.__skdToast === "function") window.__skdToast(msg, ms || 3200);
+  }
+
+  function hasLocalPro() {
+    try {
+      if (state.isPro || lget(PRO_CACHE_KEY) === "1") return true;
+      if (lget("pd-kode")) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  // Sambungkan status Pro dari akun Google ke global window.__skdPro
+  function patchGlobalPro() {
+    if (window.__skdPro && !window.__skdPro.__sbPatched) {
+      var origIsPro = window.__skdPro.isPro;
+      window.__skdPro.isPro = function () {
+        return hasLocalPro() || (typeof origIsPro === "function" && !!origIsPro());
+      };
+      window.__skdPro.__sbPatched = true;
+    }
   }
 
   function loadSess() {
@@ -50,7 +72,7 @@
   function saveSess(s) {
     state.sess = s;
     if (s) lset(SESS_KEY, JSON.stringify(s));
-    else ldel(SESS_KEY);
+    else { ldel(SESS_KEY); ldel(PRO_CACHE_KEY); }
     renderButtons();
   }
 
@@ -67,8 +89,7 @@
     crypto.getRandomValues(arr);
     var verifier = b64url(arr);
     var digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
-    var challenge = b64url(digest);
-    return { verifier: verifier, challenge: challenge };
+    return { verifier: verifier, challenge: b64url(digest) };
   }
 
   /* ---- Auth Flows ---- */
@@ -78,11 +99,10 @@
       try { sessionStorage.setItem(VERIF_KEY, pkce.verifier); } catch (e) {}
       lset(VERIF_KEY, pkce.verifier);
       var redirectTo = location.origin + location.pathname;
-      var url = SB_URL + "/auth/v1/authorize?provider=google" +
+      location.href = SB_URL + "/auth/v1/authorize?provider=google" +
         "&redirect_to=" + encodeURIComponent(redirectTo) +
         "&code_challenge=" + encodeURIComponent(pkce.challenge) +
         "&code_challenge_method=s256";
-      location.href = url;
     } catch (e) {
       toast("Gagal memulai login Google. Coba muat ulang halaman.");
     }
@@ -98,7 +118,6 @@
     try { sessionStorage.removeItem(VERIF_KEY); } catch (e) {}
     ldel(VERIF_KEY);
 
-    // Bersihkan ?code= dari URL segera
     try {
       params.delete("code");
       var q = params.toString();
@@ -118,7 +137,7 @@
         data.expires_at = Math.floor(Date.now() / 1000) + (data.expires_in || 3600);
         saveSess(data);
         toast("Berhasil masuk sebagai " + (getUserName(data.user) || data.user.email) + "!");
-        await syncPullThenPush(true);
+        await syncAccountProfile(true);
         return true;
       }
     } catch (e) {}
@@ -212,8 +231,8 @@
     return m.avatar_url || m.picture || "";
   }
 
-  /* ---- Cloud Pull & Push ---- */
-  async function syncPullThenPush(showNotice) {
+  /* ---- Cloud Profile & Pro Sync ---- */
+  async function syncAccountProfile(showNotice) {
     if (!state.sess || state.syncing) return;
     var tok = await ensureFreshToken();
     if (!tok) return;
@@ -229,13 +248,24 @@
         if (Array.isArray(rows) && rows.length) {
           var row = rows[0];
           state.legacyCode = row.legacy_code || "";
-          state.isPro = !!row.is_pro;
+          state.isPro = !!(row.is_pro || row.legacy_code);
+          if (state.isPro) lset(PRO_CACHE_KEY, "1");
           if (state.legacyCode && !lget("pd-kode")) lset("pd-kode", state.legacyCode);
-          var n = applyCloudData(row.data);
-          if (n > 0 && showNotice) toast("Progres dari cloud berhasil dipulihkan (" + n + " data).");
+          if (state.isPro) {
+            var n = applyCloudData(row.data);
+            if (n > 0 && showNotice) toast("Progres Saku Pro berhasil dipulihkan (" + n + " data).");
+          }
         }
       }
+      // Jika user sudah punya kode lama lokal, otomatis sinkronkan status Pro-nya
+      if (!state.isPro && lget("pd-kode")) {
+        state.legacyCode = lget("pd-kode");
+        state.isPro = true;
+        lset(PRO_CACHE_KEY, "1");
+      }
       await syncPushInternal(tok);
+      renderButtons();
+      renderModalContent();
     } catch (e) {
     } finally {
       state.syncing = false;
@@ -248,16 +278,16 @@
     var tok = existingTok || (await ensureFreshToken());
     if (!tok) return false;
     var u = state.sess.user;
-    var localCode = (lget("pd-kode") || "").trim().toUpperCase();
-    var finalCode = state.legacyCode || localCode || null;
+    var isProNow = hasLocalPro();
     var payload = {
       user_id: u.id,
       email: u.email || null,
       display_name: getUserName(u) || null,
       avatar_url: getUserAvatar(u) || null,
-      legacy_code: finalCode,
-      is_pro: !!(state.isPro || finalCode),
-      data: collectLocalData(),
+      legacy_code: state.legacyCode || lget("pd-kode") || null,
+      is_pro: isProNow,
+      // Data progres penuh hanya di-sync ke cloud untuk akun Saku Pro
+      data: isProNow ? collectLocalData() : {},
       updated_at: new Date().toISOString()
     };
     var res = await fetch(SB_URL + "/rest/v1/user_progress", {
@@ -271,17 +301,17 @@
       body: JSON.stringify(payload)
     });
     if (res.ok) {
-      state.lastSync = Date.now();
-      lset(LAST_SYNC_KEY, String(state.lastSync));
-      if (finalCode) state.legacyCode = finalCode;
-      if (payload.is_pro) state.isPro = true;
+      if (isProNow) {
+        state.lastSync = Date.now();
+        lset(LAST_SYNC_KEY, String(state.lastSync));
+      }
       return true;
     }
     return false;
   }
 
   function schedulePush() {
-    if (!state.sess) return;
+    if (!state.sess || !hasLocalPro()) return;
     clearTimeout(state.pushTimer);
     state.pushTimer = setTimeout(function () {
       if (!navigator.onLine) return;
@@ -289,63 +319,101 @@
     }, 2500);
   }
 
+  /* ---- Verifikasi Asli Kode Progres Lama ke Apps Script ---- */
   async function linkLegacyCode(rawInput) {
+    if (state.linking) return false;
     var clean = String(rawInput || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (clean.length !== 8) {
-      toast("Kode progres lama harus 8 huruf/angka (contoh: ADMP RO99).");
+      toast("Kode progres lama harus 8 huruf/angka (misal: ADMP RO99).");
       return false;
     }
-    var formatted = clean.slice(0, 4) + " " + clean.slice(4);
-    state.legacyCode = formatted;
-    state.isPro = true;
-    lset("pd-kode", formatted);
-    var ok = await syncPushInternal();
-    if (ok) {
-      toast("Kode progres lama (" + formatted + ") berhasil ditautkan ke akun Google!");
-      renderModalContent();
-      return true;
+    var ep = window.SAKU_ENDPOINT;
+    if (!ep) {
+      toast("Server verifikasi belum siap. Coba muat ulang halaman.");
+      return false;
     }
-    toast("Gagal menyimpan ke server. Coba lagi saat sinyal stabil.");
-    return false;
+    state.linking = true;
+    renderModalContent();
+    try {
+      var devId = lget("rk-dev") || ("sb-" + (state.sess ? state.sess.user.id.slice(0, 12) : "web"));
+      var r = await fetch(ep, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ a: "pindah-cek", kode: clean, dev: devId })
+      });
+      var res = null;
+      try { res = await r.json(); } catch (e) {}
+      if (!r.ok || !res || res.err || res.ok === false) {
+        toast((res && res.err) ? res.err : "Kode tidak ditemukan. Cek lagi 8 huruf/angkanya ya.");
+        return false;
+      }
+      var formatted = clean.slice(0, 4) + " " + clean.slice(4);
+      state.legacyCode = formatted;
+      state.isPro = true;
+      lset(PRO_CACHE_KEY, "1");
+      lset("pd-kode", formatted);
+      var ok = await syncPushInternal();
+      if (ok) {
+        toast("Kode " + formatted + " terverifikasi! Akun Google kamu sekarang Saku Pro.");
+        renderButtons();
+        return true;
+      }
+      toast("Kode valid, tapi gagal menyimpan ke akun. Coba klik Sinkron Sekarang.");
+      return false;
+    } catch (e) {
+      toast("Koneksi ke server verifikasi terganggu. Coba lagi sebentar ya.");
+      return false;
+    } finally {
+      state.linking = false;
+      renderModalContent();
+    }
   }
 
-  /* ---- UI Styling & Rendering ---- */
+  /* ---- UI Styling & Native Sidebar Rendering ---- */
   function injectStyle() {
     if (document.getElementById("skdSbAuthCss")) return;
     var s = document.createElement("style");
     s.id = "skdSbAuthCss";
     s.textContent =
-      ".skd-auth-btn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:11px;border:1px solid rgba(15,41,74,.14);background:#fff;color:#0F172A;font:600 13.5px/1.2 var(--font,system-ui,sans-serif);cursor:pointer;transition:background .15s,border-color .15s;text-align:left}" +
-      ".skd-auth-btn:hover{background:#F8FAFC;border-color:rgba(15,41,74,.28)}" +
-      "html[data-theme='dark'] .skd-auth-btn{background:#161F2E;color:#F1F5F9;border-color:rgba(148,163,184,.2)}" +
-      "html[data-theme='dark'] .skd-auth-btn:hover{background:#1E293B}" +
-      ".skd-auth-av{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;background:#2563EB;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}" +
-      ".skd-auth-dot{width:7px;height:7px;border-radius:50%;background:#10B981;margin-left:auto;flex:none}" +
-      ".skd-auth-tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}" +
-      "#skdAuthOv{position:fixed;inset:0;z-index:10120;background:rgba(15,23,42,.52);display:flex;align-items:center;justify-content:center;padding:16px}" +
+      ".skd-nav-av{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none;background:#102C52;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700}" +
+      "html[data-theme='dark'] .skd-nav-av{background:#2563EB}" +
+      ".skd-nav-pro{margin-left:auto;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(16,185,129,.14);color:#047857;letter-spacing:.03em}" +
+      "html[data-theme='dark'] .skd-nav-pro{background:rgba(16,185,129,.22);color:#6EE7B7}" +
+      "#skdAuthOv{position:fixed;inset:0;z-index:10120;background:rgba(15,23,42,.48);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}" +
       "#skdAuthOv[hidden]{display:none!important}" +
-      ".skd-auth-card{width:100%;max-width:420px;background:#fff;color:#0F172A;border-radius:18px;padding:20px;box-shadow:0 20px 50px rgba(15,23,42,.25);border:1px solid rgba(15,41,74,.1)}" +
-      "html[data-theme='dark'] .skd-auth-card{background:#111827;color:#F1F5F9;border-color:rgba(148,163,184,.18)}" +
-      ".skd-auth-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}" +
-      ".skd-auth-hd h3{margin:0;font-size:16px;font-weight:700}" +
-      ".skd-auth-x{background:none;border:0;font-size:20px;line-height:1;cursor:pointer;color:inherit;opacity:.65;padding:4px 8px}" +
-      ".skd-auth-prof{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:#F8FAFC;border:1px solid rgba(15,41,74,.08);margin-bottom:14px}" +
-      "html[data-theme='dark'] .skd-auth-prof{background:#1E293B;border-color:rgba(148,163,184,.14)}" +
-      ".skd-auth-prof img,.skd-auth-prof .skd-auth-av{width:40px;height:40px;font-size:16px}" +
-      ".skd-auth-name{font-weight:700;font-size:14.5px;line-height:1.3}" +
-      ".skd-auth-mail{font-size:12px;opacity:.7;word-break:break-all}" +
-      ".skd-auth-stat{font-size:12.5px;margin:0 0 12px;padding:8px 11px;border-radius:10px;background:#ECFDF5;color:#065F46}" +
-      "html[data-theme='dark'] .skd-auth-stat{background:rgba(16,185,129,.15);color:#6EE7B7}" +
-      ".skd-auth-row{display:flex;gap:8px;margin-bottom:12px}" +
-      ".skd-auth-pri{flex:1;padding:10px 14px;border-radius:11px;border:0;background:#102C52;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}" +
+      ".skd-auth-card{width:100%;max-width:400px;background:var(--card,#fff);color:var(--ink,#0F172A);border-radius:20px;padding:22px;box-shadow:0 24px 60px -12px rgba(15,23,42,.28);border:1px solid var(--bd,rgba(15,41,74,.1))}" +
+      "html[data-theme='dark'] .skd-auth-card{background:#111827;color:#F1F5F9;border-color:rgba(148,163,184,.16)}" +
+      ".skd-auth-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}" +
+      ".skd-auth-hd h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em}" +
+      ".skd-auth-x{width:30px;height:30px;border-radius:999px;background:rgba(15,41,74,.06);border:0;font-size:18px;line-height:1;cursor:pointer;color:inherit;display:inline-flex;align-items:center;justify-content:center}" +
+      "html[data-theme='dark'] .skd-auth-x{background:rgba(255,255,255,.08)}" +
+      ".skd-auth-prof{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:14px;background:rgba(15,41,74,.035);border:1px solid rgba(15,41,74,.08);margin-bottom:14px}" +
+      "html[data-theme='dark'] .skd-auth-prof{background:rgba(255,255,255,.04);border-color:rgba(148,163,184,.14)}" +
+      ".skd-auth-prof img,.skd-auth-prof .skd-nav-av{width:42px;height:42px;font-size:16px}" +
+      ".skd-auth-name{font-weight:700;font-size:14.5px;line-height:1.25;display:flex;align-items:center;gap:7px;flex-wrap:wrap}" +
+      ".skd-auth-mail{font-size:12px;opacity:.68;margin-top:2px;word-break:break-all}" +
+      ".skd-auth-tier{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.02em}" +
+      ".skd-auth-tier.is-pro{background:#DCFCE7;color:#166534}" +
+      ".skd-auth-tier.is-free{background:#F1F5F9;color:#475569}" +
+      "html[data-theme='dark'] .skd-auth-tier.is-pro{background:rgba(16,185,129,.22);color:#6EE7B7}" +
+      "html[data-theme='dark'] .skd-auth-tier.is-free{background:rgba(148,163,184,.18);color:#CBD5E1}" +
+      ".skd-auth-box{font-size:12.8px;line-height:1.5;margin:0 0 14px;padding:11px 13px;border-radius:12px;background:rgba(15,41,74,.035);color:inherit}" +
+      ".skd-auth-box.is-ok{background:#ECFDF5;color:#065F46}" +
+      "html[data-theme='dark'] .skd-auth-box{background:rgba(255,255,255,.04)}" +
+      "html[data-theme='dark'] .skd-auth-box.is-ok{background:rgba(16,185,129,.15);color:#6EE7B7}" +
+      ".skd-auth-row{display:flex;gap:8px;margin-bottom:10px}" +
+      ".skd-auth-pri{flex:1;padding:10px 14px;border-radius:12px;border:0;background:#102C52;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}" +
       "html[data-theme='dark'] .skd-auth-pri{background:#2563EB}" +
-      ".skd-auth-sec{padding:10px 14px;border-radius:11px;border:1px solid rgba(15,41,74,.18);background:transparent;color:inherit;font-weight:600;font-size:13.5px;cursor:pointer}" +
-      "html[data-theme='dark'] .skd-auth-sec{border-color:rgba(148,163,184,.25)}" +
-      ".skd-auth-leg{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(15,41,74,.15)}" +
-      "html[data-theme='dark'] .skd-auth-leg{border-top-color:rgba(148,163,184,.2)}" +
-      ".skd-auth-leg label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}" +
-      ".skd-auth-leg input{flex:1;padding:9px 11px;border-radius:10px;border:1px solid rgba(15,41,74,.2);background:transparent;color:inherit;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase}" +
-      ".skd-auth-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:#DBEAFE;color:#1E40AF}" +
+      ".skd-auth-sec{padding:10px 14px;border-radius:12px;border:1px solid rgba(15,41,74,.16);background:transparent;color:inherit;font-weight:600;font-size:13px;cursor:pointer}" +
+      "html[data-theme='dark'] .skd-auth-sec{border-color:rgba(148,163,184,.24)}" +
+      ".skd-auth-gbtn{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(15,41,74,.18);background:#fff;color:#0F172A;font-weight:700;font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}" +
+      "html[data-theme='dark'] .skd-auth-gbtn{background:#1E293B;color:#F8FAFC;border-color:rgba(148,163,184,.24)}" +
+      ".skd-auth-leg{margin-top:14px;padding-top:14px;border-top:1px solid rgba(15,41,74,.09)}" +
+      "html[data-theme='dark'] .skd-auth-leg{border-top-color:rgba(148,163,184,.14)}" +
+      ".skd-auth-leg label{display:block;font-size:12.2px;font-weight:600;margin-bottom:7px;opacity:.85}" +
+      ".skd-auth-leg input{flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1px solid rgba(15,41,74,.18);background:transparent;color:inherit;font-size:13px;letter-spacing:.06em}" +
+      ".skd-auth-leg input::placeholder{letter-spacing:0;opacity:.55}" +
+      ".skd-auth-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:6px 10px;border-radius:9px;background:rgba(37,99,235,.1);color:#1D4ED8}" +
       "html[data-theme='dark'] .skd-auth-badge{background:rgba(37,99,235,.22);color:#93C5FD}";
     document.head.appendChild(s);
   }
@@ -361,32 +429,34 @@
   function renderButtons() {
     var nav = document.getElementById("nav");
     if (!nav) return;
-    var wrap = document.getElementById("skdAuthNavWrap");
-    if (!wrap) {
-      wrap = document.createElement("div");
-      wrap.id = "skdAuthNavWrap";
-      wrap.style.cssText = "padding:8px 10px 4px;";
-      var foot = nav.querySelector(".nav-foot, .nav-kopi, #skdLiteBtn");
-      if (foot && foot.parentNode) foot.parentNode.insertBefore(wrap, foot);
-      else nav.appendChild(wrap);
+    // Hapus wrapper lama jika ada
+    var oldWrap = document.getElementById("skdAuthNavWrap");
+    if (oldWrap) oldWrap.remove();
+
+    var btn = document.getElementById("skdAuthBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "skdAuthBtn";
+      btn.className = "nav-btn";
+      var anchor = nav.querySelector(".nav-kopi, #skdInfoBtn, #skdLiteBtn");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor);
+      else nav.appendChild(btn);
+      btn.onclick = function () { openModal(); };
     }
+
     var u = state.sess && state.sess.user;
     if (u) {
       var name = getUserName(u);
       var av = getUserAvatar(u);
       var avHtml = av
-        ? '<img class="skd-auth-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
-        : '<span class="skd-auth-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
-      wrap.innerHTML =
-        '<button type="button" class="skd-auth-btn" id="skdAuthBtn">' +
-        avHtml + '<span class="skd-auth-tx">' + name + '</span><span class="skd-auth-dot" title="Tersinkron"></span></button>';
+        ? '<img class="skd-nav-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
+        : '<span class="skd-nav-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
+      var proTag = hasLocalPro() ? '<span class="skd-nav-pro">PRO</span>' : "";
+      btn.innerHTML = avHtml + '<span class="nav-tx" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + name + '</span>' + proTag;
     } else {
-      wrap.innerHTML =
-        '<button type="button" class="skd-auth-btn" id="skdAuthBtn">' +
-        GOOGLE_SVG + '<span class="skd-auth-tx">Masuk Google</span></button>';
+      btn.innerHTML = GOOGLE_SVG + '<span class="nav-tx">Masuk Google</span>';
     }
-    var btn = document.getElementById("skdAuthBtn");
-    if (btn) btn.onclick = function () { openModal(); };
   }
 
   function ensureModal() {
@@ -412,14 +482,14 @@
   }
 
   function formatSyncTime() {
-    if (state.syncing) return "Sedang menyinkronkan ke cloud...";
+    if (state.syncing) return "Sedang menyinkronkan progres...";
     var t = state.lastSync || parseInt(lget(LAST_SYNC_KEY) || "0", 10);
-    if (!t) return "Siap sinkron otomatis ke cloud (Singapore).";
+    if (!t) return "Sinkronisasi otomatis lintas perangkat aktif.";
     var sec = Math.max(0, Math.floor((Date.now() - t) / 1000));
-    if (sec < 60) return "Tersinkron ke cloud · baru saja";
+    if (sec < 60) return "Progres tersinkron · baru saja";
     var min = Math.floor(sec / 60);
-    if (min < 60) return "Tersinkron ke cloud · " + min + " menit lalu";
-    return "Tersinkron ke cloud · " + Math.floor(min / 60) + " jam lalu";
+    if (min < 60) return "Progres tersinkron · " + min + " menit lalu";
+    return "Progres tersinkron · " + Math.floor(min / 60) + " jam lalu";
   }
 
   function updateModalStatus() {
@@ -434,9 +504,9 @@
     if (!u) {
       body.innerHTML =
         '<div class="skd-auth-hd"><h3>Akun Saku CPNS</h3><button type="button" class="skd-auth-x" id="skdAuthX" aria-label="Tutup">×</button></div>' +
-        '<p style="margin:0 0 14px;font-size:13.5px;line-height:1.55;opacity:.85">Masuk 1 klik pakai Google biar progres materi, riwayat Tryout CAT, bookmark, dan catatan belajar kamu aman di semua HP &amp; Laptop.</p>' +
-        '<button type="button" class="skd-auth-btn" id="skdAuthGo" style="justify-content:center;padding:11px 14px;font-weight:700">' + GOOGLE_SVG + '<span>Lanjutkan dengan Google</span></button>' +
-        '<p style="margin:12px 0 0;font-size:12px;opacity:.65;text-align:center">Gratis 100%. Materi &amp; Tryout tetap bisa dipakai tanpa login.</p>';
+        '<p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;opacity:.85">Masuk 1 klik pakai Google untuk menyimpan akunmu dan membuka fitur <b>Saku Pro</b> di semua HP &amp; Laptop.</p>' +
+        '<button type="button" class="skd-auth-gbtn" id="skdAuthGo">' + GOOGLE_SVG + '<span>Lanjutkan dengan Google</span></button>' +
+        '<p style="margin:12px 0 0;font-size:12px;opacity:.65;text-align:center">Materi, Latihan &amp; Tryout CAT tetap 100% gratis tanpa wajib login.</p>';
       body.querySelector("#skdAuthX").onclick = closeModal;
       body.querySelector("#skdAuthGo").onclick = signInGoogle;
       return;
@@ -444,29 +514,54 @@
 
     var name = getUserName(u);
     var av = getUserAvatar(u);
+    var isProNow = hasLocalPro();
     var avHtml = av
-      ? '<img class="skd-auth-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
-      : '<span class="skd-auth-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
+      ? '<img class="skd-nav-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
+      : '<span class="skd-nav-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
+    var tierBadge = isProNow
+      ? '<span class="skd-auth-tier is-pro">Saku Pro</span>'
+      : '<span class="skd-auth-tier is-free">Gratis</span>';
+
+    var midHtml = isProNow
+      ? '<div class="skd-auth-box is-ok" id="skdAuthStat">' + formatSyncTime() + '</div>' +
+        '<div class="skd-auth-row">' +
+          '<button type="button" class="skd-auth-pri" id="skdAuthSync">Sinkron Sekarang</button>' +
+          '<button type="button" class="skd-auth-sec" id="skdAuthOut">Keluar</button>' +
+        '</div>'
+      : '<div class="skd-auth-box"><b>Materi, Latihan &amp; Tryout CAT 100% gratis.</b> Upgrade ke <b>Saku Pro</b> untuk sinkronisasi progres otomatis lintas HP &amp; Laptop, Rapor Kelemahan, dan Audio 25 Bab.</div>' +
+        '<div class="skd-auth-row">' +
+          '<button type="button" class="skd-auth-pri" id="skdAuthUp">Aktifkan Saku Pro</button>' +
+          '<button type="button" class="skd-auth-sec" id="skdAuthOut">Keluar</button>' +
+        '</div>';
+
     var legHtml = state.legacyCode
-      ? '<div class="skd-auth-badge">✓ Kode Progres Lama Tertaut: ' + state.legacyCode + '</div>'
-      : '<label for="skdAuthLegIn">Punya Kode Progres lama? Tautkan ke akun ini:</label>' +
-        '<div class="skd-auth-row"><input id="skdAuthLegIn" type="text" maxlength="12" placeholder="Contoh: ADMP RO99" autocomplete="off"><button type="button" class="skd-auth-sec" id="skdAuthLegBtn">Tautkan</button></div>';
+      ? '<div class="skd-auth-badge">✓ Kode Progres tertaut: ' + state.legacyCode + '</div>'
+      : '<label for="skdAuthLegIn">Sudah pernah beli Kode Progres? Tautkan ke akun ini:</label>' +
+        '<div class="skd-auth-row"><input id="skdAuthLegIn" type="text" maxlength="12" placeholder="Masukkan 8 karakter kode" autocomplete="off"><button type="button" class="skd-auth-sec" id="skdAuthLegBtn"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan') + '</button></div>';
 
     body.innerHTML =
       '<div class="skd-auth-hd"><h3>Akun Saku CPNS</h3><button type="button" class="skd-auth-x" id="skdAuthX" aria-label="Tutup">×</button></div>' +
-      '<div class="skd-auth-prof">' + avHtml + '<div><div class="skd-auth-name">' + name + '</div><div class="skd-auth-mail">' + (u.email || "") + '</div></div></div>' +
-      '<div class="skd-auth-stat" id="skdAuthStat">' + formatSyncTime() + '</div>' +
-      '<div class="skd-auth-row">' +
-        '<button type="button" class="skd-auth-pri" id="skdAuthSync">Sinkron Sekarang</button>' +
-        '<button type="button" class="skd-auth-sec" id="skdAuthOut">Keluar</button>' +
-      '</div>' +
+      '<div class="skd-auth-prof">' + avHtml + '<div><div class="skd-auth-name">' + name + ' ' + tierBadge + '</div><div class="skd-auth-mail">' + (u.email || "") + '</div></div></div>' +
+      midHtml +
       '<div class="skd-auth-leg">' + legHtml + '</div>';
 
     body.querySelector("#skdAuthX").onclick = closeModal;
-    body.querySelector("#skdAuthSync").onclick = function () {
-      syncPullThenPush(false).then(function () { toast("Progres berhasil disinkronkan ke cloud!"); });
-    };
     body.querySelector("#skdAuthOut").onclick = signOut;
+    var syncBtn = body.querySelector("#skdAuthSync");
+    if (syncBtn) {
+      syncBtn.onclick = function () {
+        syncAccountProfile(false).then(function () { toast("Progres berhasil disinkronkan!"); });
+      };
+    }
+    var upBtn = body.querySelector("#skdAuthUp");
+    if (upBtn) {
+      upBtn.onclick = function () {
+        closeModal();
+        if (window.__skdPro && typeof window.__skdPro.openActivate === "function") {
+          window.__skdPro.openActivate();
+        }
+      };
+    }
     var legBtn = body.querySelector("#skdAuthLegBtn");
     if (legBtn) {
       legBtn.onclick = function () {
@@ -476,15 +571,14 @@
     }
   }
 
-  /* ---- Auto-Sync Triggers ---- */
+  /* ---- Auto-Sync Triggers (Pro Only) ---- */
   function hookAutoSync() {
-    window.addEventListener("online", function () { if (state.sess) syncPullThenPush(false); });
+    window.addEventListener("online", function () { if (state.sess && hasLocalPro()) syncAccountProfile(false); });
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "hidden" && state.sess) schedulePush();
+      if (document.visibilityState === "hidden" && state.sess && hasLocalPro()) schedulePush();
     });
-    // Hook ringan setiap kali user menyelesaikan aksi belajar (klik tombol latihan/paham/tryout)
     document.addEventListener("click", function (e) {
-      if (!state.sess) return;
+      if (!state.sess || !hasLocalPro()) return;
       var t = e.target && e.target.closest && e.target.closest("button");
       if (!t) return;
       var txt = (t.textContent || "").toLowerCase();
@@ -495,12 +589,14 @@
   /* ---- Boot ---- */
   async function boot() {
     injectStyle();
+    patchGlobalPro();
     state.sess = loadSess();
+    if (lget(PRO_CACHE_KEY) === "1") state.isPro = true;
     renderButtons();
     hookAutoSync();
     var loggedInJustNow = await handleAuthCallback();
     if (!loggedInJustNow && state.sess) {
-      setTimeout(function () { syncPullThenPush(false); }, 1200);
+      setTimeout(function () { syncAccountProfile(false); }, 1200);
     }
   }
 
@@ -508,8 +604,9 @@
     open: openModal,
     signIn: signInGoogle,
     signOut: signOut,
-    syncNow: function () { return syncPullThenPush(false); },
-    getUser: function () { return state.sess ? state.sess.user : null; }
+    syncNow: function () { return syncAccountProfile(false); },
+    getUser: function () { return state.sess ? state.sess.user : null; },
+    isPro: hasLocalPro
   };
 
   if (document.readyState !== "loading") boot();
