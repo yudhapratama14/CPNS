@@ -10631,4 +10631,18 @@ html[data-theme="dark"] .skd-trik-body {
     z-index: 65 !important;
     pointer-events: auto !important;
   }
+  /* v604 (#SV-FRQ3): Stabilkan layout saat mengerjakan soal di HP Android (anti geser/lompat) */
+  #lesson .qz,
+  #ar.ar-cat,
+  #skdDrillBox {
+    overflow-anchor: none;
+    touch-action: manipulation;
+  }
+  #lesson .qz .opt,
+  #ar.ar-cat .ar-o,
+  #skdDrillBox .skd-dr-opt {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transform: none !important;
+  }
 }

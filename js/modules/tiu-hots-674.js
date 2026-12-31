@@ -208,6 +208,36 @@
           ["89", "93", "95", "97", "99"],
           2,
           "Kunci C. Pola tiap suku dikali 2 lalu ditambah 1 (atau selisih +3, +6, +12, +24, berikutnya +48): 47 x 2 + 1 = 95."
+        ),
+        mkQ(
+          "Jika 3 mesin fotokopi identik dapat mencetak 900 lembar dalam 15 menit, berapa lembar yang dapat dicetak oleh 5 mesin yang sama dalam 20 menit?",
+          ["1.500 lembar", "1.800 lembar", "2.000 lembar", "2.250 lembar", "2.500 lembar"],
+          2,
+          "Kunci C. Laju 1 mesin = 900 : (3 x 15) = 900 : 45 = 20 lembar/menit. Untuk 5 mesin selama 20 menit = 5 x 20 x 20 = 2.000 lembar."
+        ),
+        mkQ(
+          "Uang Raka dan Sinta berbanding 4 : 7. Jika Sinta memberikan Rp30.000 kepada Raka, uang mereka menjadi sama banyak. Jumlah uang mereka berdua adalah...",
+          ["Rp180.000", "Rp200.000", "Rp220.000", "Rp240.000", "Rp260.000"],
+          2,
+          "Kunci C. Misal uang awal 4k dan 7k. Setelah transfer Rp30.000: 4k + 30.000 = 7k - 30.000 -> 3k = 60.000 -> k = 20.000. Total uang = 11k = 11 x 20.000 = Rp220.000."
+        ),
+        mkQ(
+          "Sebuah kendaraan menempuh jarak 120 km dari kota A ke B dengan kecepatan 60 km/jam, lalu kembali dari B ke A dengan kecepatan 40 km/jam. Kecepatan rata-rata seluruh perjalanan pergi-pulang adalah...",
+          ["45 km/jam", "48 km/jam", "50 km/jam", "52 km/jam", "54 km/jam"],
+          1,
+          "Kunci B. Waktu pergi = 120 : 60 = 2 jam; waktu pulang = 120 : 40 = 3 jam. Total jarak = 240 km, total waktu = 5 jam. Kecepatan rata-rata = 240 : 5 = 48 km/jam (hati-hati jebakan 50 km/jam!)."
+        ),
+        mkQ(
+          "Diketahui P = 37,5% dari 320 dan Q = 5/6 dari 144. Hubungan yang tepat antara P dan Q adalah...",
+          ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan tidak dapat ditentukan"],
+          2,
+          "Kunci C. Ubah ke pecahan istimewa: 37,5% = 3/8, maka P = 3/8 x 320 = 3 x 40 = 120. Hitung Q = 5/6 x 144 = 5 x 24 = 120. Karena P = 120 dan Q = 120, maka P = Q."
+        ),
+        mkQ(
+          "Dari 45 pelamar di suatu instansi, 28 orang menguasai Excel, 22 orang menguasai Python, dan 7 orang tidak menguasai keduanya. Banyak pelamar yang menguasai keduanya adalah...",
+          ["8 orang", "10 orang", "12 orang", "14 orang", "16 orang"],
+          2,
+          "Kunci C. Yang menguasai minimal satu = 45 - 7 = 38 orang. Irisan (keduanya) = (28 + 22) - 38 = 50 - 38 = 12 orang."
         )
       ]
     };

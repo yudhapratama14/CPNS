@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v603 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v604 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v603 (Terbaru):</b> <b>Perbaikan Survei v596 (14 Responden: #SV-W8K4, #SV-M45Z, #SV-6CWF, #SV-5LO9, #SV-FFAM, #SV-AM68)</b>: (1) Perbaiki progres Latihan per Bab yang sebelumnya tidak mencapai 100% jika ada soal salah atau indeks bergeser; (2) Perbaiki fitur <b>Ulangi Soal Salah</b> agar aktif penuh untuk semua pengguna &amp; ganti popup istirahat paksa menjadi toast halus; (3) Munculkan kembali <b>Timer Fokus</b> di HP pada posisi aman di atas bottom bar agar tidak kepencet menu utama; (4) Buat alasan opsi salah lebih spesifik per opsi (tanpa kalimat berulang); (5) Tambah kartu <b>Trik Cepat Mengingat Bab Ini</b> di setiap bab &amp; perlega jarak baca materi.</li>' +
+            '<li><b>v604 (Terbaru):</b> <b>Perbaikan Survei v596 Batch 2 (#SV-WHK6, #SV-FRQ3, #SV-DA3W, #SV-WSVN)</b>: (1) Tambah pengaman anti-timpa di auto-sync agar perangkat kosong tidak pernah menimpa cadangan progres di server; (2) Stabilkan tampilan &amp; sentuhan saat mengerjakan soal di HP Android (<code>overflow-anchor: none</code> &amp; <code>touch-action: manipulation</code>); (3) Perinci 9 pembahasan soal TIU hitungan/cerita langkah demi langkah + tambah 5 soal TIU HOTS baru sesuai kisi-kisi Kepmen PANRB 674/2026.</li>' +
+            '<li><b>v603:</b> <b>Perbaikan Survei v596 (14 Responden: #SV-W8K4, #SV-M45Z, #SV-6CWF, #SV-5LO9, #SV-FFAM, #SV-AM68)</b>: (1) Perbaiki progres Latihan per Bab yang sebelumnya tidak mencapai 100% jika ada soal salah atau indeks bergeser; (2) Perbaiki fitur <b>Ulangi Soal Salah</b> agar aktif penuh untuk semua pengguna &amp; ganti popup istirahat paksa menjadi toast halus; (3) Munculkan kembali <b>Timer Fokus</b> di HP pada posisi aman di atas bottom bar agar tidak kepencet menu utama; (4) Buat alasan opsi salah lebih spesifik per opsi (tanpa kalimat berulang); (5) Tambah kartu <b>Trik Cepat Mengingat Bab Ini</b> di setiap bab &amp; perlega jarak baca materi.</li>' +
             '<li><b>v596:</b> <b>Perbaikan Survei v591 (#SV-MQ8B)</b>: Pembahasan setelah Tryout (dan di Riwayat Tryout) kini tampil dalam mode <b>Per Soal</b> dilengkapi <b>kotak nomor 1-110 berwarna (Hijau Benar, Merah Salah, Abu Kosong)</b>, filter status Benar/Salah/Kosong, tombol <b>Sebelumnya / Berikutnya</b>, serta opsi pindah ke tampilan Semua Daftar.</li>' +
             '<li><b>v591:</b> <b>Perbaikan Survei v590 (#SV-UFCG, #SV-RFMP, #SV-2JF8, #SV-KUBY)</b>: (1) Smart-merge <code>skd-streak</code>, <code>skd-day</code>, dan <code>skd-actlog</code> saat sinkron/pulihkan cloud agar streak &amp; jumlah soal harian hari ini/kemarin tidak pernah tertimpa; (2) Tambah tombol cepat <b>A- / % / A+</b> langsung di bar atas Materi + naikkan kontras &amp; ukuran font materi agar nyaman dibaca pengguna mata minus; (3) Sisipkan soal HOTS 674/2026 sejak nomor 3 di Latihan per Bab agar tingkat kesulitannya langsung setara Tryout CAT + tambah 5 soal TIU HOTS baru berpembahasan rinci.</li>' +
             '<li><b>v584:</b> <b>Perbaikan Survei v581 (#SV-ASL6)</b>: Tampilkan ringkasan <b>nilai per subtes (TWK, TIU, TKP + status Lulus PG)</b> beserta tombol filter subtes langsung di halaman <b>Pembahasan Tryout</b>.</li>' +
