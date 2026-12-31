@@ -379,6 +379,19 @@
     "arena-hist": 1, "skd-drill-hist": 1, "wrong-book": 1, "skd-bookmarks-v419": 1
   };
 
+  var needCoreReload = false;
+  function maybeReloadAfterSync() {
+    if (!needCoreReload) return;
+    needCoreReload = false;
+    try {
+      var sig = String((lget("skd-progress") || "").length) + ":" + String((lget("arena-hist") || "").length) + ":" + String((lget("skd-lt-state") || "").length);
+      if (sessionStorage.getItem("skd-sb-reloaded-sig") !== sig) {
+        sessionStorage.setItem("skd-sb-reloaded-sig", sig);
+        setTimeout(function () { location.reload(); }, 450);
+      }
+    } catch (e) {}
+  }
+
   function applyCloudData(cloudObj) {
     if (!cloudObj || typeof cloudObj !== "object") return 0;
     var applied = 0;
@@ -447,14 +460,8 @@
       }
     });
     if (hadCoreUpdate) {
+      needCoreReload = true;
       try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
-      try {
-        var sig = String((lget("skd-progress") || "").length) + ":" + String((lget("arena-hist") || "").length);
-        if (sessionStorage.getItem("skd-sb-reloaded-sig") !== sig) {
-          sessionStorage.setItem("skd-sb-reloaded-sig", sig);
-          setTimeout(function () { location.reload(); }, 700);
-        }
-      } catch (e) {}
     }
     return applied;
   }
@@ -503,21 +510,22 @@
         state.isPro = true;
         lset(PRO_CACHE_KEY, "1");
       }
-      // v586: Tarik otomatis progres lama dari server sebelumnya jika belum berhasil ditarik (hanya tandai selesai jika pulledN > 0)
-      if (state.legacyCode && state.legacyCode !== "ADMPRO99" && lget("skd-sb-legacy-pulled-v2") !== state.legacyCode && window.SAKU_ENDPOINT) {
+      // v587: Tarik otomatis progres lama dari server sebelumnya dengan DecompressionStream anti-deadlock
+      if (state.legacyCode && state.legacyCode !== "ADMPRO99" && lget("skd-sb-legacy-pulled-v3") !== state.legacyCode && window.SAKU_ENDPOINT) {
         var rawDevAuto = lget("rk-dev") || "";
         var devIdAuto = /^[a-z0-9]{8,40}$/i.test(rawDevAuto)
           ? rawDevAuto
           : ("sb" + String(state.sess.user.id || "web12345").replace(/[^a-z0-9]/gi, "").slice(0, 18));
         var pulledN = await pullLegacyFromSheets(window.SAKU_ENDPOINT, state.legacyCode, devIdAuto);
         if (pulledN > 0) {
-          lset("skd-sb-legacy-pulled-v2", state.legacyCode);
-          toast("Progres lama dari web sebelumnya (" + pulledN + " data) berhasil dipulihkan! Memuat ulang...");
+          lset("skd-sb-legacy-pulled-v3", state.legacyCode);
+          toast("Progres lama dari web sebelumnya (" + pulledN + " data) berhasil dipulihkan!");
         }
       }
       await syncPushInternal(tok);
       renderButtons();
       renderModalContent();
+      maybeReloadAfterSync();
     } catch (e) {
     } finally {
       state.syncing = false;
@@ -625,46 +633,48 @@
     }, 2500);
   }
 
-  /* ---- Tarik & Gabungkan Progres Lama dari Google Sheets (pindah-ambil) ---- */
+  /* ---- Tarik & Gabungkan Progres Lama dari Google Sheets (pindah-ambil, anti-deadlock) ---- */
   async function pullLegacyFromSheets(ep, clean, devId) {
-    var ctl = typeof AbortController === "function" ? new AbortController() : null;
-    var tmr = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
-    try {
-      var opts = {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ a: "pindah-ambil", kode: clean, dev: devId })
-      };
-      if (ctl) opts.signal = ctl.signal;
-      var r = await fetch(ep, opts);
-      if (tmr) clearTimeout(tmr);
-      if (!r.ok) return 0;
-      var j = await r.json();
-      if (!j || !j.ok || !j.data) return 0;
-      var raw = String(j.data).replace(/\s+/g, "");
-      var m = /^SKD([01])\.([A-Za-z0-9+\/=]+)$/.exec(raw);
-      if (!m) return 0;
-      var bin = atob(m[2]);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      if (m[1] === "1") {
-        if (!window.DecompressionStream) return 0;
-        var ds = new DecompressionStream("gzip");
-        var w = ds.writable.getWriter();
-        w.write(bytes);
-        w.close();
-        var buf = await Promise.race([
-          new Response(ds.readable).arrayBuffer(),
-          new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 4000); })
-        ]);
-        bytes = new Uint8Array(buf);
+    for (var attempt = 0; attempt < 2; attempt++) {
+      var ctl = typeof AbortController === "function" ? new AbortController() : null;
+      var tmr = ctl ? setTimeout(function () { ctl.abort(); }, 25000) : null;
+      try {
+        var opts = {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ a: "pindah-ambil", kode: clean, dev: devId })
+        };
+        if (ctl) opts.signal = ctl.signal;
+        var r = await fetch(ep, opts);
+        if (tmr) clearTimeout(tmr);
+        if (!r.ok) continue;
+        var j = await r.json();
+        if (!j || !j.ok || !j.data) return 0;
+        var raw = String(j.data).replace(/\s+/g, "");
+        var m = /^SKD([01])\.([A-Za-z0-9+\/_=-]+)$/.exec(raw);
+        if (!m) return 0;
+        var b64 = m[2].replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        if (m[1] === "1") {
+          if (!window.DecompressionStream) return 0;
+          var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+          var buf = await Promise.race([
+            new Response(stream).arrayBuffer(),
+            new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 10000); })
+          ]);
+          bytes = new Uint8Array(buf);
+        }
+        var parsed = JSON.parse(new TextDecoder().decode(bytes));
+        if (parsed && parsed.d && typeof parsed.d === "object") {
+          return applyCloudData(parsed.d);
+        }
+        return 0;
+      } catch (e) {
+        if (tmr) clearTimeout(tmr);
       }
-      var parsed = JSON.parse(new TextDecoder().decode(bytes));
-      if (parsed && parsed.d && typeof parsed.d === "object") {
-        return applyCloudData(parsed.d);
-      }
-    } catch (e) {
-      if (tmr) clearTimeout(tmr);
     }
     return 0;
   }
@@ -736,10 +746,12 @@
       var pushRes = await syncPushInternal();
       if (pushRes && pushRes.ok) {
         state.linkErr = "";
+        if (restoredN > 0) lset("skd-sb-legacy-pulled-v3", clean);
         try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
         toast(restoredN > 0
           ? "Kode " + fmtCode(clean) + " terverifikasi! " + restoredN + " data progres lama dipulihkan & Saku Pro aktif permanen."
           : "Kode " + fmtCode(clean) + " terverifikasi! Akun Google kamu sekarang Saku Pro permanen.");
+        maybeReloadAfterSync();
         return true;
       }
       // Hanya rollback jika benar-benar 409 duplikat (kode sudah tertaut ke akun Google lain)
@@ -967,9 +979,10 @@
               : ("sb" + String((state.sess && state.sess.user && state.sess.user.id) || "web12345").replace(/[^a-z0-9]/gi, "").slice(0, 18));
             var n = await pullLegacyFromSheets(window.SAKU_ENDPOINT, state.legacyCode, devId);
             if (n > 0) {
-              lset("skd-sb-legacy-pulled-v2", state.legacyCode);
+              lset("skd-sb-legacy-pulled-v3", state.legacyCode);
               await syncPushInternal();
               toast("Berhasil memulihkan " + n + " data progres lama! Memuat ulang...");
+              maybeReloadAfterSync();
             } else {
               toast("Semua data dari server lama sudah cocok / belum ada cadangan baru.");
             }
@@ -1241,7 +1254,8 @@
         if (mpParsed && typeof mpParsed === "object") {
           carriedCount = applyCloudData(mpParsed);
           if (carriedCount > 0) {
-            setTimeout(function () { toast("Progres belajarmu dari web lama berhasil terbawa (" + carriedCount + " data)!", 3600); }, 700);
+            toast("Progres belajarmu dari web lama berhasil terbawa (" + carriedCount + " data)!", 3600);
+            maybeReloadAfterSync();
           }
         }
       } catch (e) {}
