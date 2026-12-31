@@ -454,6 +454,50 @@
     }, 2500);
   }
 
+  /* ---- Tarik & Gabungkan Progres Lama dari Google Sheets (pindah-ambil) ---- */
+  async function pullLegacyFromSheets(ep, clean, devId) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var tmr = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+    try {
+      var opts = {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ a: "pindah-ambil", kode: clean, dev: devId })
+      };
+      if (ctl) opts.signal = ctl.signal;
+      var r = await fetch(ep, opts);
+      if (tmr) clearTimeout(tmr);
+      if (!r.ok) return 0;
+      var j = await r.json();
+      if (!j || !j.ok || !j.data) return 0;
+      var raw = String(j.data).replace(/\s+/g, "");
+      var m = /^SKD([01])\.([A-Za-z0-9+\/=]+)$/.exec(raw);
+      if (!m) return 0;
+      var bin = atob(m[2]);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      if (m[1] === "1") {
+        if (!window.DecompressionStream) return 0;
+        var ds = new DecompressionStream("gzip");
+        var w = ds.writable.getWriter();
+        w.write(bytes);
+        w.close();
+        var buf = await Promise.race([
+          new Response(ds.readable).arrayBuffer(),
+          new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 4000); })
+        ]);
+        bytes = new Uint8Array(buf);
+      }
+      var parsed = JSON.parse(new TextDecoder().decode(bytes));
+      if (parsed && parsed.d && typeof parsed.d === "object") {
+        return applyCloudData(parsed.d);
+      }
+    } catch (e) {
+      if (tmr) clearTimeout(tmr);
+    }
+    return 0;
+  }
+
   /* ---- Verifikasi Asli Kode Progres Lama ke Apps Script ---- */
   function fmtCode(c) {
     var s = String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -500,6 +544,8 @@
           : "Kode tidak ditemukan. Cek huruf O vs angka 0, pastikan 8 karakter sesuai bukti bayar.";
         return false;
       }
+      // Tarik seluruh progres lama dari Google Sheets sebelum mendorong ke Supabase (#SV-WDB9)
+      var restoredN = await pullLegacyFromSheets(ep, clean, devId);
       var prevCode = state.legacyCode;
       var prevPro = state.isPro;
       state.legacyCode = clean;
@@ -509,7 +555,9 @@
       var pushRes = await syncPushInternal();
       if (pushRes && pushRes.ok) {
         state.linkErr = "";
-        toast("Kode " + fmtCode(clean) + " terverifikasi! Akun Google kamu sekarang Saku Pro.");
+        toast(restoredN > 0
+          ? "Kode " + fmtCode(clean) + " terverifikasi! " + restoredN + " data progres lama dipulihkan & Saku Pro aktif permanen."
+          : "Kode " + fmtCode(clean) + " terverifikasi! Akun Google kamu sekarang Saku Pro permanen.");
         return true;
       }
       // Rollback jika ditolak Supabase (misal 409: kode sudah tertaut ke akun Google lain)

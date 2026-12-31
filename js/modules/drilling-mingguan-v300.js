@@ -1061,6 +1061,14 @@
               '<span class="skd-db-pill">' + getSuperHotsBank().length + ' kasus</span>' +
             '</button>' +
           '</div>' +
+        '</div>' +
+        '<div class="skd-mix-bar">' +
+          '<span class="skd-mix-lbl">Gabungan Semua Bab (1 Subtes Penuh):</span>' +
+          '<div class="skd-mix-btns">' +
+            '<button type="button" class="skd-mix-btn" id="drMixTwk"><b>TWK Gabungan</b><span>30 soal</span></button>' +
+            '<button type="button" class="skd-mix-btn" id="drMixTiu"><b>TIU Gabungan</b><span>35 soal</span></button>' +
+            '<button type="button" class="skd-mix-btn" id="drMixTkp"><b>TKP Gabungan</b><span>45 soal</span></button>' +
+          '</div>' +
         '</div>';
       var grp = peta.querySelector("#groups");
       if (grp) grp.insertAdjacentElement("beforebegin", card);
@@ -1212,6 +1220,92 @@
         };
         runS();
       };
+
+      /* ---- v576 (#SV-3ZBN): Latihan Gabungan per Subtes (semua bab TWK/TIU/TKP, prioritaskan soal baru) ---- */
+      var MIX_CFG = {
+        TWK: {
+          ids: ["nas", "int", "bela", "pancasila", "uud", "nkri", "bti", "bhs"],
+          n: 30,
+          title: "Latihan Gabungan TWK (30 Soal · Semua Bab)"
+        },
+        TIU: {
+          ids: ["silo", "induktif", "analitis", "hitung", "deret", "banding", "cerita", "ctabel", "figserial", "figanalogi", "figmatriks"],
+          n: 35,
+          title: "Latihan Gabungan TIU (35 Soal · Semua Bab)"
+        },
+        TKP: {
+          ids: ["pel", "jej", "sos", "tik", "prof", "anti"],
+          n: 45,
+          title: "Latihan Gabungan TKP (45 Soal · Semua Bab)"
+        }
+      };
+      var MIX_LBL = {
+        nas: "Nasionalisme", int: "Integritas", bela: "Bela Negara", pancasila: "Pancasila",
+        uud: "UUD 1945", nkri: "NKRI", bti: "Bhinneka", bhs: "Bahasa Indonesia",
+        silo: "Silogisme", induktif: "Analogi & Induktif", analitis: "Analitis",
+        hitung: "Berhitung", deret: "Deret", banding: "Perbandingan", cerita: "Soal Cerita", ctabel: "Tabel",
+        figserial: "Figural Serial", figanalogi: "Figural Analogi", figmatriks: "Figural Matriks",
+        pel: "Pelayanan Publik", jej: "Jejaring Kerja", sos: "Sosial Budaya",
+        tik: "TIK", prof: "Profesionalisme", anti: "Anti Radikalisme"
+      };
+      function buildSubtestMix(subKey) {
+        var cfg = MIX_CFG[subKey];
+        if (!cfg || typeof QZ === "undefined") return [];
+        var seenArr = lsJson("skd-mix-seen-v1", []);
+        if (!Array.isArray(seenArr)) seenArr = [];
+        var seenMap = {};
+        seenArr.forEach(function (k) { seenMap[k] = 1; });
+        var unseen = [], seen = [], dedup = {};
+        cfg.ids.forEach(function (cid) {
+          var arr = QZ[cid];
+          if (!Array.isArray(arr)) return;
+          arr.forEach(function (q) {
+            if (!q || !q.q || !Array.isArray(q.o) || q.o.length !== 5) return;
+            var bestA = typeof q.a === "number" ? q.a : (Array.isArray(q.s) ? q.s.indexOf(Math.max.apply(null, q.s)) : 0);
+            if (bestA < 0) bestA = 0;
+            var fp = subKey + ":" + cid + ":" + stripHtmlPlain(q.q).slice(0, 44);
+            if (dedup[fp]) return;
+            dedup[fp] = 1;
+            var item = {
+              g: subKey + " · " + (MIX_LBL[cid] || cid.toUpperCase()),
+              q: q.q,
+              o: q.o.slice(),
+              a: bestA,
+              e: q.e || "",
+              fig: /<svg/i.test(String(q.o[0] || "")),
+              _fp: fp
+            };
+            if (seenMap[fp]) seen.push(item);
+            else unseen.push(item);
+          });
+        });
+        unseen.sort(function () { return Math.random() - 0.5; });
+        seen.sort(function () { return Math.random() - 0.5; });
+        var picked = unseen.concat(seen).slice(0, cfg.n);
+        picked.forEach(function (it) {
+          if (it._fp && !seenMap[it._fp]) {
+            seenArr.push(it._fp);
+            seenMap[it._fp] = 1;
+          }
+        });
+        if (seenArr.length > 650) seenArr = seenArr.slice(-650);
+        lsSet("skd-mix-seen-v1", JSON.stringify(seenArr));
+        return picked;
+      }
+      function bindMix(btnId, subKey) {
+        var b = card.querySelector(btnId);
+        if (!b) return;
+        b.onclick = function () {
+          var runM = function () {
+            var list = buildSubtestMix(subKey);
+            if (list.length) openDrillModal(MIX_CFG[subKey].title, list, runM);
+          };
+          runM();
+        };
+      }
+      bindMix("#drMixTwk", "TWK");
+      bindMix("#drMixTiu", "TIU");
+      bindMix("#drMixTkp", "TKP");
     }
   }
 

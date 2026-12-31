@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v575 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v576 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v572 (Terbaru):</b> <b>Perbaikan Survei v552 (#SV-V71A, #SV-QQPC, #SV-YVD0, #SV-3MZ4, #SV-OQ11)</b>: (1) Perbaiki bug pemulihan kode lama yang sempat muncul "Data rusak" ketika cadangan server lama terpotong, sehingga kode valid kini langsung membuka Saku Pro &amp; siap sinkron lintas HP, Tablet/iPad, dan Laptop lewat Akun Google; (2) Tambah tombol <b>Teks Saja</b> di materi bagi pengguna yang lebih nyaman belajar tanpa gambar/coretan; (3) Rapikan hierarki navigasi sidebar &amp; performa anti-lag global.</li>' +
+            '<li><b>v576 (Terbaru):</b> <b>Perbaikan Survei v572 (#SV-WDB9, #SV-O80F, #SV-3ZBN, #SV-2YHR, #SV-PN4D)</b>: (1) Tautkan kode lama ke Akun Google kini otomatis menarik &amp; menggabungkan seluruh progres lama dari server sebelumnya agar tidak hilang; (2) Pertahankan halaman bab, sub-tab, dan posisi scroll terakhir saat pindah tab browser lalu kembali; (3) Tambah <b>Latihan Gabungan Semua Bab</b> per subtes (TWK 30, TIU 35, TKP 45 soal); (4) Paket Acak Tryout CAT &amp; Latihan Gabungan kini memprioritaskan soal yang belum pernah dikerjakan agar tidak mengulang soal yang sama; (5) Perinci 19 pembahasan soal TIU agar langkah hitungannya makin jelas.</li>' +
+            '<li><b>v572:</b> <b>Perbaikan Survei v552 (#SV-V71A, #SV-QQPC, #SV-YVD0, #SV-3MZ4, #SV-OQ11)</b>: (1) Perbaiki bug pemulihan kode lama yang sempat muncul "Data rusak" ketika cadangan server lama terpotong, sehingga kode valid kini langsung membuka Saku Pro &amp; siap sinkron lintas HP, Tablet/iPad, dan Laptop lewat Akun Google; (2) Tambah tombol <b>Teks Saja</b> di materi bagi pengguna yang lebih nyaman belajar tanpa gambar/coretan; (3) Rapikan hierarki navigasi sidebar &amp; performa anti-lag global.</li>' +
             '<li><b>v543:</b> <b>Audit Total 25 Bab Materi &amp; Zero-Bug Polish</b>: (1) Perbaiki ukuran maskot stikman kecil di <code>.skd-buku-card</code> agar tetap proporsional di desktop (tidak melar memenuhi kartu) sambil menjaga diagram <code>.bk-svg</code> &amp; <code>.dwg</code> tetap lebar; (2) Perbaiki tombol <code>Buka semua</code> agar langsung membuka seluruh kartu pada tab submateri aktif di klik pertama tanpa jeda; (3) Tambahkan cache-busting <code>?v=</code> ke seluruh 24 aset lokal agar pembaruan materi (termasuk Latihan Mandiri Integritas &amp; Bhinneka Tunggal Ika) langsung terunduh tanpa tertahan cache lama.</li>' +
             '<li><b>v542:</b> <b>Hardening Menyeluruh Semua Kartu Visual &amp; Coretan SVG di Materi</b>: matikan <code>content-visibility: auto</code> &amp; kunci <code>width: 100%</code> pada seluruh varian kartu coretan (<code>.dwg</code>, <code>.dd</code>, <code>.cr-b</code>, <code>.cz.yc</code>, <code>.mc-cx</code>, <code>.twk-up-card</code>, <code>.skd-buku-card</code>, <code>.skd-uret-card</code>) sehingga 0% kartu bisa menciut jadi kotak kosong di desktop, tablet, maupun HP.</li>' +
             '<li><b>v541:</b> <b>Redesign Kartu Latihan Mandiri di Materi (Integritas, Bhinneka Tunggal Ika, &amp; Perbandingan Kuantitatif) + Fix Jarak Daftar Bernomor</b>: ubah daftar soal &amp; paragraf kunci menumpuk menjadi kartu interaktif per nomor (ketuk tiap soal untuk buka kunci &amp; alasan tanpa spoiler, rapi di desktop, HP, &amp; mode gelap) serta perbaiki jarak kosong berlebih pada daftar bernomor <code>&lt;ol&gt;</code> di seluruh materi.</li>' +
