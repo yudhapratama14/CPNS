@@ -427,42 +427,9 @@
       }
     } catch (_) {}
 
-    // #63: Cross-Link Lintas Bab Terkait
-    if (info.links && info.links.length && !mat.querySelector(".skd-xlink[data-sid='" + sid + "']")) {
-      var oldX = mat.querySelector(".skd-xlink");
-      if (oldX) oldX.remove();
-      var xl = document.createElement("div");
-      xl.className = "skd-xlink";
-      xl.setAttribute("data-sid", sid);
-      xl.innerHTML =
-        '<div class="skd-xlink-hd">Materi terkait yang sering keluar bareng di SKD:</div>' +
-        '<div class="skd-xlink-row">' +
-        info.links.map(function (lk) {
-          return '<button type="button" class="skd-xlink-btn" data-xl="' + lk[0] + '">' + lk[1] + ' →</button>';
-        }).join("") +
-        '</div>';
-      xl.addEventListener("click", function (ev) {
-        var b = ev.target && ev.target.closest && ev.target.closest("[data-xl]");
-        if (!b) return;
-        var target = b.getAttribute("data-xl");
-        // Find parent lesson id if target is a sub-bab
-        var subs = (typeof SUBS !== "undefined" ? SUBS : window.SUBS) || {};
-        var parentId = target;
-        Object.keys(subs).forEach(function (pid) {
-          if (Array.isArray(subs[pid]) && subs[pid].some(function (s) { return s.id === target; })) parentId = pid;
-        });
-        if (typeof window.__openLesson === "function") {
-          window.__openLesson(parentId);
-          if (parentId !== target) {
-            setTimeout(function () {
-              var sb = document.querySelector('#lesson .sbx-b[data-sb="' + target + '"]');
-              if (sb) sb.click();
-            }, 80);
-          }
-        }
-      });
-      mat.appendChild(xl);
-    }
+    // #63: Cross-Link Lintas Bab Terkait dihapus di v600 agar halaman materi lebih bersih
+    var oldX = mat.querySelector(".skd-xlink");
+    if (oldX) oldX.remove();
 
     // v510: Markah Materi Penting (#SV-TDPX)
     mountMaterialMarks(mat, sid);
