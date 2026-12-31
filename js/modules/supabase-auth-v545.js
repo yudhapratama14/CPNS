@@ -81,61 +81,76 @@
         var parts = [];
         if (savedKode) parts.push("mk=" + savedKode.replace(/\s+/g, ""));
         try {
-          var mpObj = {};
-          var keys = [
-            "skd-progress", "skd-lt-state", "mat-read", "mat-paham", "arena-best",
-            "arena-hist", "skd-drill-hist", "skd-streak", "skd-day", "skd-actlog",
-            "skd-read-babs", "rk-nama", "skd-target", "wrong-book"
+          var fullKeys = [
+            "skd-progress", "skd-lt-state", "skd-bab-hwm", "skd-mat-100",
+            "mat-read", "mat-paham", "sk-done", "arena-best", "arena-hist",
+            "skd-skorlog", "skd-radar", "skd-radar-to", "skd-drill-hist",
+            "skd-drill-types", "skd-streak", "skd-day", "skd-actlog",
+            "skd-read-babs", "rk-nama", "skd-nama", "skd-target", "skd-plan",
+            "skd-pomo-total", "skd-freeze", "skd-roadmap-30", "skd-custom-plan",
+            "skd-todo-v454", "skd-notes", "skd-bookmarks-v419", "wrong-book"
           ];
-          keys.forEach(function (k) {
-            var v = localStorage.getItem(k);
-            if (!v || v === "{}" || v === "[]") return;
-            if (k === "arena-hist") {
-              try {
-                var ah = JSON.parse(v);
-                if (Array.isArray(ah)) {
-                  v = JSON.stringify(ah.slice(0, 25).map(function (r) {
-                    if (!r || typeof r !== "object") return r;
-                    var cp = Object.assign({}, r);
-                    delete cp.all;
-                    delete cp.rev;
-                    return cp;
-                  }));
-                }
-              } catch (e) {}
-            } else if (k === "wrong-book") {
-              try {
-                var wb = JSON.parse(v);
-                if (Array.isArray(wb) && wb.length > 25) v = JSON.stringify(wb.slice(-25));
-              } catch (e) {}
-            }
-            mpObj[k] = v;
-          });
-          if (Object.keys(mpObj).length) {
-            var rawBytes = new TextEncoder().encode(JSON.stringify(mpObj));
-            var toB64Url = function (u8) {
-              var bin = "";
-              for (var i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
-              return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-            };
+          var coreKeys = [
+            "skd-progress", "skd-lt-state", "skd-bab-hwm", "skd-mat-100",
+            "mat-read", "mat-paham", "sk-done", "arena-best", "arena-hist",
+            "skd-skorlog", "skd-radar", "skd-radar-to", "skd-drill-hist",
+            "skd-streak", "skd-day", "skd-actlog", "skd-read-babs",
+            "rk-nama", "skd-nama", "skd-target"
+          ];
+          function collectMig(keyList, slim) {
+            var mpObj = {};
+            keyList.forEach(function (k) {
+              var v = localStorage.getItem(k);
+              if (!v || v === "{}" || v === "[]") return;
+              if (k === "arena-hist") {
+                try {
+                  var ah = JSON.parse(v);
+                  if (Array.isArray(ah)) {
+                    v = JSON.stringify(ah.slice(0, slim ? 20 : 40).map(function (r) {
+                      if (!r || typeof r !== "object") return r;
+                      var cp = Object.assign({}, r);
+                      delete cp.all;
+                      delete cp.rev;
+                      return cp;
+                    }));
+                  }
+                } catch (e) {}
+              } else if (k === "wrong-book") {
+                try {
+                  var wb = JSON.parse(v);
+                  if (Array.isArray(wb) && wb.length > 25) v = JSON.stringify(wb.slice(-25));
+                } catch (e) {}
+              }
+              mpObj[k] = v;
+            });
+            return mpObj;
+          }
+          var toB64Url = function (u8) {
+            var bin = "";
+            for (var i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+            return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+          };
+          var encodeObj = async function (obj) {
+            if (!Object.keys(obj).length) return "";
+            var rawBytes = new TextEncoder().encode(JSON.stringify(obj));
             if (window.CompressionStream && typeof Blob === "function") {
               try {
                 var gzStream = new Blob([rawBytes]).stream().pipeThrough(new CompressionStream("gzip"));
                 var gzBuf = await Promise.race([
                   new Response(gzStream).arrayBuffer(),
-                  new Promise(function (_, rej) { setTimeout(function () { rej(new Error("to")); }, 2000); })
+                  new Promise(function (_, rej) { setTimeout(function () { rej(new Error("to")); }, 2500); })
                 ]);
                 var gzB64 = toB64Url(new Uint8Array(gzBuf));
-                if (gzB64.length <= 28000) {
-                  parts.push("mgz=" + gzB64);
-                }
+                if (gzB64.length <= 32000) return "mgz=" + gzB64;
               } catch (e) {}
             }
-            if (!parts.some(function (p) { return p.indexOf("mgz=") === 0; })) {
-              var plainB64 = toB64Url(rawBytes);
-              if (plainB64.length <= 12000) parts.push("mp=" + plainB64);
-            }
-          }
+            var plainB64 = toB64Url(rawBytes);
+            if (plainB64.length <= 14000) return "mp=" + plainB64;
+            return "";
+          };
+          var enc = await encodeObj(collectMig(fullKeys, false));
+          if (!enc) enc = await encodeObj(collectMig(coreKeys, true));
+          if (enc) parts.push(enc);
         } catch (e) {}
         return "https://sakucpns.my.id/?from=github" + (parts.length ? "#" + parts.join("&") : "");
       }
@@ -169,15 +184,18 @@
       document.documentElement.classList.add("skd-mig-lock");
       document.body.appendChild(ov);
       var goA = document.getElementById("skdMigGo");
-      if (goA) goA.onclick = async function (e) {
+      var topNew = ov.querySelector(".skd-mig-new");
+      var doTeleport = async function (e) {
         e.preventDefault();
-        goA.classList.add("is-warp");
+        if (goA) goA.classList.add("is-warp");
         var tx = document.getElementById("skdMigGoTx");
-        if (tx) tx.textContent = "Membawa progresmu ke sakucpns.my.id...";
+        if (tx) tx.textContent = "Membawa seluruh progresmu ke sakucpns.my.id...";
         var finalUrl = destUrl;
         try { finalUrl = await buildRichMigUrl(); } catch (_) {}
-        setTimeout(function () { location.href = finalUrl; }, 180);
+        setTimeout(function () { location.href = finalUrl; }, 160);
       };
+      if (goA) goA.onclick = doTeleport;
+      if (topNew) topNew.onclick = doTeleport;
       var ck = document.getElementById("skdMigCopyK");
       if (ck) ck.onclick = function () {
         if (navigator.clipboard) navigator.clipboard.writeText(savedKode.replace(/\s+/g, "")).catch(function () {});
@@ -216,7 +234,7 @@
     "skd-highlights", "arena-best", "arena-hist", "arena-hist-del", "arena-prof",
     "wrong-book", "skd-radar", "skd-radar-to", "skd-day", "skd-glo", "rk-nama",
     "skd-nama", "skd-onb", "skd-plan", "skd-target", "skd-skorlog", "skd-pers",
-    "skd-streak", "mat-read", "mat-paham", "sk-done", "skd-actlog", "skd-time",
+    "skd-streak", "skd-freeze", "mat-read", "mat-paham", "sk-done", "skd-actlog", "skd-time",
     "skd-pg-prof", "skd-pomo-total", "skd-fav-q", "skd-notes", "skd-sm2",
     "skd-bookmarks-v419", "skd-todo-v454", "skd-read-babs", "skd-last-bab",
     "skd-screentime-v452", "skd-read-pos-v1", "skd-mat-marks-v1",
@@ -426,11 +444,12 @@
 
   var MERGE_OBJ_KEYS = {
     "skd-progress": 1, "skd-lt-state": 1, "mat-read": 1, "mat-paham": 1,
-    "skd-bab-hwm": 1, "skd-notes": 1, "arena-best": 1, "skd-read-babs": 1,
+    "skd-bab-hwm": 1, "skd-mat-100": 1, "sk-done": 1, "skd-notes": 1,
+    "arena-best": 1, "skd-read-babs": 1, "skd-radar": 1, "skd-radar-to": 1,
     "skd-actlog": 1, "skd-day": 1, "skd-streak": 1
   };
   var MERGE_ARR_KEYS = {
-    "arena-hist": 1, "skd-drill-hist": 1, "wrong-book": 1, "skd-bookmarks-v419": 1
+    "arena-hist": 1, "skd-skorlog": 1, "skd-drill-hist": 1, "wrong-book": 1, "skd-bookmarks-v419": 1
   };
 
   var needCoreReload = false;
@@ -447,8 +466,9 @@
   }
 
   var CORE_RELOAD_KEYS = {
-    "skd-progress": 1, "skd-lt-state": 1, "arena-hist": 1, "skd-drill-hist": 1,
-    "skd-streak": 1, "skd-actlog": 1, "mat-read": 1, "mat-paham": 1
+    "skd-progress": 1, "skd-lt-state": 1, "arena-hist": 1, "skd-skorlog": 1,
+    "skd-radar": 1, "skd-radar-to": 1, "skd-drill-hist": 1,
+    "skd-streak": 1, "skd-actlog": 1, "mat-read": 1, "mat-paham": 1, "sk-done": 1
   };
   var cloudHadData = false;
   function hasCoreLocalData() {
