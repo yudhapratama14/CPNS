@@ -53,8 +53,8 @@
           '<p>Halo Pejuang CPNS, aku sebagai pembuat Saku CPNS memohon maaf yang sebesar-besarnya atas ketidaknyamanan perpindahan alamat web ini.</p>' +
           '<p>Perpindahan ke <b>sakucpns.my.id</b> dilakukan karena <b>aku benar-benar mendengar seluruh saran dan masukan dari teman-teman sekalian</b> untuk meng-upgrade web ini agar jauh lebih cepat, lebih ringan di HP/laptop, bebas lag, dan kini hadir dengan <b>fitur Akun Google</b> supaya progres belajarmu aman di semua perangkat.</p>' +
           '<div class="skd-mig-list">' +
-            '<div><b>100% Tetap Gratis:</b> Semua 25 Bab Materi TWK/TIU/TKP, Latihan Soal, Tryout CAT 110 Soal &amp; Pembahasan tetap gratis.</div>' +
-            '<div><b>Pengguna Lama Tidak Perlu Bayar Lagi:</b> Jika sudah punya Kode Progres lama, buka <b>sakucpns.my.id</b> → <b>Progres Saya</b> → masuk Google → tautkan kode lamamu sekali, langsung aktif <b>Saku Pro permanen</b>.</div>' +
+            '<div><b>Belajar Tetap Gratis:</b> Semua 25 Bab Materi TWK/TIU/TKP, Latihan Soal, Tryout CAT 110 Soal &amp; Pembahasan tetap 100% gratis seperti biasa.</div>' +
+            '<div><b>Khusus Pemilik Kode Progres Lama:</b> Kalau sebelumnya kamu sudah pernah aktivasi fitur tambahan <b>Progres Cloud &amp; Audio</b>, <b>tidak perlu bayar lagi</b>. Cukup buka <b>sakucpns.my.id</b> → <b>Progres Saya</b> → masuk Google → tautkan kode lamamu sekali, langsung aktif permanen.</div>' +
           '</div>' +
           (savedKode
             ? '<div class="skd-mig-kode"><div><span>Kode Progres lama di perangkat ini terdeteksi:</span><b>' + savedKode + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigCopyK">Salin Kode</button></div>'
