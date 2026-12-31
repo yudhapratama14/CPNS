@@ -482,7 +482,7 @@
 
     var ftr = document.createElement("div");
     ftr.className = "sph-ftr";
-    ftr.textContent = "Modul Saku CPNS PRO (" + kodeMask + ")" + (opts.nama ? " · Pemilik: " + opts.nama : "") + " · yudhapratama14.github.io/CPNS";
+    ftr.textContent = "Modul Saku CPNS PRO (" + kodeMask + ")" + (opts.nama ? " · Pemilik: " + opts.nama : "") + " · sakucpns.my.id";
     wrap.appendChild(ftr);
 
     document.body.appendChild(wrap);

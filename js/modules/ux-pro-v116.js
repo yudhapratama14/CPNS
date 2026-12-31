@@ -143,7 +143,7 @@
       x.fillText("Berani adu skor? Cek di:", W / 2, 1640);
       x.fillStyle = "#FDE68A";
       x.font = "bold 34px system-ui,sans-serif";
-      x.fillText("yudhapratama14.github.io/CPNS", W / 2, 1705);
+      x.fillText("sakucpns.my.id", W / 2, 1705);
       c.toBlob(resolve, "image/png");
     });
   }

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var URL_APP = "https://yudhapratama14.github.io/CPNS";
+  var URL_APP = "https://sakucpns.my.id";
 
   /* ---- Minimal ISO/IEC 18004 QR Encoder (Version 3, ECC-M, Byte mode, <= 42 bytes) ---- */
   function encodeQrV3M(text) {
@@ -242,7 +242,7 @@
 
     x.fillStyle = "#CBD5E1";
     x.font = "500 24px Figtree, system-ui, -apple-system, sans-serif";
-    x.fillText("yudhapratama14.github.io/CPNS", W / 2, 960);
+    x.fillText("sakucpns.my.id", W / 2, 960);
 
     x.fillStyle = "#94A3B8";
     x.font = "500 20px Figtree, system-ui, -apple-system, sans-serif";

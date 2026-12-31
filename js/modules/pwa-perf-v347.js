@@ -230,7 +230,7 @@
         "DTEND:" + dStr + "T203000",
         "RRULE:FREQ=DAILY;COUNT=30",
         "SUMMARY:Belajar SKD CPNS · Drilling Harian Saku CPNS",
-        "DESCRIPTION:Target 25 soal Drilling Harian + review 1 bab materi di https://yudhapratama14.github.io/CPNS",
+        "DESCRIPTION:Target 25 soal Drilling Harian + review 1 bab materi di https://sakucpns.my.id",
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");

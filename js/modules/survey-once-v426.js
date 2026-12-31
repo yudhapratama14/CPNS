@@ -372,8 +372,8 @@
               '<button type="button" class="skd-sv-done-btn" id="skdSvDoneBtn" disabled style="opacity:.52;cursor:not-allowed">Bagikan dulu ke 1 teman untuk lanjut</button>' +
               '<button type="button" id="skdSvSkipShare" hidden style="margin-top:8px;background:none;border:0;color:var(--mut,#64748B);font-size:12px;text-decoration:underline;cursor:pointer">Sudah pernah bagikan sebelumnya, lanjut</button>' +
             "</div>";
-          var shUrl = "https://yudhapratama14.github.io/CPNS/";
-          var shText = "Lagi persiapan SKD CPNS 2026? Coba Saku CPNS deh, gratis lengkap materi TWK/TIU/TKP, Drilling Harian, sama 22 Paket Tryout CAT 110 soal: " + shUrl;
+          var shUrl = "https://sakucpns.my.id";
+          var shText = "Eh, lu lagi persiapan CPNS juga kan? Gw lagi belajar di Saku CPNS nih, enak bgt materi TWK/TIU/TKP sama Tryout CAT-nya gratis semua. Coba deh buka di sini: " + shUrl;
           var shBtn = body.querySelector("#skdSvShare");
           var cpBtn = body.querySelector("#skdSvCopy");
           var dnBtn = body.querySelector("#skdSvDoneBtn");

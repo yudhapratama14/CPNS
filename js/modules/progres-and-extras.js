@@ -115,7 +115,7 @@
     });
     wrap.querySelector("#pgxWrap").addEventListener("click", function () {
       var cur = getRealStats();
-      var txt = "📊 Ringkasan Saku CPNS gw\n• Skor terbaik: " + cur.best.tot + "/550 (TWK " + cur.best.twk + " · TIU " + cur.best.tiu + " · TKP " + cur.best.tkp + ")\n• Streak belajar: " + cur.streak + " hari\nBelajar gratis di https://yudhapratama14.github.io/CPNS";
+      var txt = "📊 Ringkasan Saku CPNS gw\n• Skor terbaik: " + cur.best.tot + "/550 (TWK " + cur.best.twk + " · TIU " + cur.best.tiu + " · TKP " + cur.best.tkp + ")\n• Streak belajar: " + cur.streak + " hari\nBelajar gratis di https://sakucpns.my.id";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(function () { say("✓ Ringkasan progres tersalin! Siap paste ke Story/WA."); }, function () { say("Gagal menyalin otomatis."); });
       } else say("Browser belum mendukung salin otomatis.");
