@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v536 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v537 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v536 (Terbaru):</b> <b>Upgrade Bab Integritas Pola Baru BKN 2026 ("Kelima Pernyataan Berikut Benar" + 10 Soal HOTS)</b>: tambah panduan &amp; tabel 4 prinsip integritas BKN 2026 (<i>Konsistensi &amp; Pengawasan</i>, <i>Substansi vs Formalitas SPJ/Anggaran</i>, <i>Kewajiban Spesifik PNS PP 94/2021</i>, dan <i>Verifikasi Faktual Tolak Relasi Kekuasaan</i>) + <b>10 Soal HOTS Integritas 2026 Baru</b> (verifikasi dokumen meragukan, pengawas tetap diawasi, serapan anggaran akhir tahun, rahasia jabatan, BMN, netralitas ASN, konflik kepentingan).</li>' +
+            '<li><b>v537 (Terbaru):</b> <b>Fix Bug Ketik Kode Progres di HP (Android/iOS)</b>: hapus penulisan ulang <code>input.value</code> saat mengetik yang memicu bentrok keyboard IME (huruf awal terhapus saat ganti ketik angka seperti <i>RO99</i> jadi <i>99</i>), matikan autocorrect, perlebar batas paste agar tidak terpotong spasi/tanda hubung, serta tambah pratinjau langsung <i>8/8 karakter</i> &amp; dukungan paste tautan QR.</li>' +
+            '<li><b>v536:</b> <b>Upgrade Bab Integritas Pola Baru BKN 2026 ("Kelima Pernyataan Berikut Benar" + 10 Soal HOTS)</b>: tambah panduan &amp; tabel 4 prinsip integritas BKN 2026 (<i>Konsistensi &amp; Pengawasan</i>, <i>Substansi vs Formalitas SPJ/Anggaran</i>, <i>Kewajiban Spesifik PNS PP 94/2021</i>, dan <i>Verifikasi Faktual Tolak Relasi Kekuasaan</i>) + <b>10 Soal HOTS Integritas 2026 Baru</b> (verifikasi dokumen meragukan, pengawas tetap diawasi, serapan anggaran akhir tahun, rahasia jabatan, BMN, netralitas ASN, konflik kepentingan).</li>' +
             '<li><b>v535:</b> <b>Upgrade HOTS BKN Nasionalisme, Konsensus Kebangsaan (UUD 1945) &amp; BTI (+12 Soal HOTS Ultra-Tipis)</b>: tambah materi &amp; soal model 5 opsi mirip <i>Globalisasi Budaya Asing (Selektif Pancasila)</i>, <i>Hilirisasi SDA (2 Syarat: Tenaga Kerja Lokal + Berkelanjutan)</i>, <i>Dilema Hari Besar Keagamaan vs Layanan Publik (Jadwal Bergilir)</i>, <i>Budaya Demokrasi (Keseimbangan Hak Ps. 28E &amp; Kewajiban Ps. 28J)</i>, serta <b>Tabel &amp; 4 Soal Model Daftar 1-8 Kewenangan Lembaga Negara</b> (Presiden, MPR, DPR, DPD, MK, MA, BPK).</li>' +
             '<li><b>v534:</b> <b>Upgrade Bab Bhinneka Tunggal Ika (Uji 2 Syarat BKN + 10 Soal HOTS)</b>: tambah panduan tajam membedakan opsi <i>Integrasi/Inklusif (rukun + kekhasan terjaga)</i> vs jebakan <i>Pelestarian 1 Sisi</i>, <i>Penyeragaman/Asimilasi Paksa</i>, dan <i>Eksklusivisme</i>, plus 4 prinsip BTI (inklusif, konvergen, akulturasi, non-sektarian) + <b>10 Soal HOTS Bhinneka Tunggal Ika Baru</b>.</li>' +
             '<li><b>v533:</b> <b>Upgrade Bab Nasionalisme (Peta Pembeda Organisasi Pergerakan + 10 Soal HOTS BKN)</b>: tambah tabel pembeda tajam tujuan awal &amp; jebakan halus organisasi pergerakan (<i>SDI Solo vs SI lintas profesi</i>, <i>Budi Utomo vs Indische Partij</i>, <i>Taman Siswa</i>, <i>Perhimpunan Indonesia Manifesto 1925</i>, <i>PNI 1927</i>, <i>KP I vs KP II</i>, <i>Medan Prijaji</i>, &amp; <i>GAPI 1939</i>) + <b>10 Soal HOTS Nasionalisme Baru</b> dengan 5 opsi historis setara.</li>' +

@@ -1809,6 +1809,32 @@ html[data-theme="dark"] #pdOv #pdInfo.is-warn {
   border-color: rgba(245, 158, 11, 0.35) !important;
   color: #FDE68A !important;
 }
+#pdOv .pd-kin {
+  font-size: clamp(19px, 5.4vw, 25px) !important;
+}
+#pdOv .pd-khint {
+  margin: 7px 2px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: center;
+  color: #64748B;
+  font-weight: 600;
+}
+#pdOv .pd-khint.ok {
+  color: #15803D;
+}
+#pdOv .pd-khint.er {
+  color: #B45309;
+}
+html[data-theme="dark"] #pdOv .pd-khint {
+  color: #94A3B8;
+}
+html[data-theme="dark"] #pdOv .pd-khint.ok {
+  color: #4ADE80;
+}
+html[data-theme="dark"] #pdOv .pd-khint.er {
+  color: #FBBF24;
+}
 #pdOv .pd-file {
   width: 100% !important;
   box-sizing: border-box !important;

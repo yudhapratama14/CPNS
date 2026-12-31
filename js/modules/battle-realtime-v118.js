@@ -93,7 +93,7 @@
         '<div style="display:grid;gap:10px">' +
         '<button type="button" class="pgx-btn pri" id="rtHost" style="padding:12px">👑 Buat Room Baru</button>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-        '<input type="text" id="rtCodeIn" maxlength="6" placeholder="KODE 6 HURUF" style="flex:1 1 160px;padding:9px 12px;border-radius:12px;border:1.5px solid rgba(16,44,82,.2);text-transform:uppercase;font-weight:800;letter-spacing:.12em">' +
+        '<input type="text" id="rtCodeIn" maxlength="16" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="KODE 6 HURUF" style="flex:1 1 160px;padding:9px 12px;border-radius:12px;border:1.5px solid rgba(16,44,82,.2);text-transform:uppercase;font-weight:800;letter-spacing:.12em">' +
         '<button type="button" class="pgx-btn" id="rtJoin">🚀 Gabung Room</button>' +
         '</div>' +
         '<p id="rtMsg" class="bat-msg" style="color:#64748B"></p>' +

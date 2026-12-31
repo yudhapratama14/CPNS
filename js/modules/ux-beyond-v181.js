@@ -580,7 +580,7 @@
           var tab2 = document.querySelector('#pdOv .pd-tabs button[data-t="terima"]');
           if (tab2) tab2.click();
           var inp = document.getElementById("pdIn");
-          if (inp) { inp.value = kode.slice(0, 4) + " " + kode.slice(4); }
+          if (inp) { inp.value = kode.slice(0, 4) + " " + kode.slice(4); try { inp.dispatchEvent(new Event("input")); } catch (e) {} }
         }
       }, 600);
     }
