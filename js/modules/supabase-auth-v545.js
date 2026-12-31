@@ -416,7 +416,7 @@
       "html[data-theme='dark'] .skd-nav-av{background:#2563EB}" +
       ".skd-nav-pro{margin-left:auto;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(16,185,129,.14);color:#047857;letter-spacing:.03em}" +
       "html[data-theme='dark'] .skd-nav-pro{background:rgba(16,185,129,.22);color:#6EE7B7}" +
-      "#skdAuthOv{position:fixed;inset:0;z-index:10120;background:rgba(15,23,42,.48);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}" +
+      "#skdAuthOv{position:fixed;inset:0;z-index:10120;background:rgba(15,23,42,.52);display:flex;align-items:center;justify-content:center;padding:16px}" +
       "#skdAuthOv[hidden]{display:none!important}" +
       ".skd-auth-card{width:100%;max-width:400px;background:var(--card,#fff);color:var(--ink,#0F172A);border-radius:20px;padding:22px;box-shadow:0 24px 60px -12px rgba(15,23,42,.28);border:1px solid var(--bd,rgba(15,41,74,.1))}" +
       "html[data-theme='dark'] .skd-auth-card{background:#111827;color:#F1F5F9;border-color:rgba(148,163,184,.16)}" +

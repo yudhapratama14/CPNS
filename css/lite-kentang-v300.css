@@ -8992,3 +8992,23 @@ html[data-theme="dark"] #pdBuy .pd-m.ok {
   border-color: rgba(52, 211, 153, 0.3) !important;
   color: #6EE7B7 !important;
 }
+
+/* v557: Anti-Lag Global (Desktop + HP): matikan 104 backdrop-filter blur, 58 SVG feTurbulence filter berat, & animasi dekoratif idle */
+*,
+*::before,
+*::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#lesson svg g[filter],
+svg g[filter="url(#bdwob)"] {
+  filter: none !important;
+}
+.ab .ab-book::after,
+.bk-line,
+.bf-sw .sw-a,
+.bf-sw .sw-b,
+.bf-sw .sw-spark,
+.mkm.has-msg .mkm-body::after {
+  animation: none !important;
+}
