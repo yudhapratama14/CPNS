@@ -76,6 +76,7 @@
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
       ov.setAttribute("aria-label", "Saku CPNS pindah ke sakucpns.my.id");
+      var destUrl = "https://sakucpns.my.id/?from=github" + (savedKode ? "#mk=" + savedKode.replace(/\s+/g, "") : "");
       ov.innerHTML =
         '<div class="skd-mig-shell"><div class="skd-mig-card">' +
           '<div class="skd-mig-brand">' +
@@ -85,7 +86,7 @@
           '<div class="skd-mig-route">' +
             '<span class="skd-mig-old">yudhapratama14.github.io/CPNS</span>' +
             '<span aria-hidden="true">→</span>' +
-            '<a class="skd-mig-new" href="https://sakucpns.my.id">sakucpns.my.id ↗</a>' +
+            '<a class="skd-mig-new" href="' + destUrl + '">sakucpns.my.id ↗</a>' +
           '</div>' +
           '<h2>Mohon Maaf Sebesar-Besarnya, Saku CPNS Resmi Pindah ke sakucpns.my.id</h2>' +
           '<p>Halo Pejuang CPNS, aku sebagai pembuat Saku CPNS memohon maaf yang sebesar-besarnya atas ketidaknyamanan perpindahan alamat web ini.</p>' +
@@ -97,7 +98,7 @@
           (savedKode
             ? '<div class="skd-mig-kode"><div><span>Kode Progres lama di perangkat ini terdeteksi:</span><b>' + savedKode + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigCopyK">Salin Kode</button></div>'
             : '') +
-          '<a class="skd-mig-go" id="skdMigGo" href="https://sakucpns.my.id"><span id="skdMigGoTx">Beralih ke sakucpns.my.id Sekarang</span><span class="skd-mig-portal" aria-hidden="true"><span class="skd-mig-pring"></span><span class="skd-mig-pcore">→</span></span></a>' +
+          '<a class="skd-mig-go" id="skdMigGo" href="' + destUrl + '"><span id="skdMigGoTx">Beralih ke sakucpns.my.id Sekarang</span><span class="skd-mig-portal" aria-hidden="true"><span class="skd-mig-pring"></span><span class="skd-mig-pcore">→</span></span></a>' +
           '<div class="skd-mig-row">' +
             '<button type="button" class="skd-mig-subbtn" id="skdMigShare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Bagikan ke Teman</span></button>' +
             '<button type="button" class="skd-mig-subbtn" id="skdMigCopyU"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin Link</span></button>' +
@@ -111,7 +112,7 @@
         goA.classList.add("is-warp");
         var tx = document.getElementById("skdMigGoTx");
         if (tx) tx.textContent = "Menteleportasi ke sakucpns.my.id...";
-        setTimeout(function () { location.href = "https://sakucpns.my.id"; }, 280);
+        setTimeout(function () { location.href = destUrl; }, 280);
       };
       var ck = document.getElementById("skdMigCopyK");
       if (ck) ck.onclick = function () {
@@ -605,7 +606,30 @@
       ".skd-flow-n.is-done{background:#10B981}" +
       ".skd-link-err{margin-top:9px;padding:9px 12px;border-radius:10px;background:#FEF2F2;border:1px solid rgba(220,38,38,.22);color:#991B1B;font-size:12.5px;line-height:1.5}" +
       "html[data-theme='dark'] .skd-link-err{background:rgba(239,68,68,.14);border-color:rgba(248,113,113,.28);color:#FCA5A5}" +
-      ".skd-link-help{margin-top:6px;display:inline-block;background:none;border:0;padding:0;color:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}";
+      ".skd-link-help{margin-top:6px;display:inline-block;background:none;border:0;padding:0;color:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}" +
+      "#skdGhOb{position:fixed;inset:0;z-index:10150;background:rgba(15,23,42,.68);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}" +
+      ".skd-gob-card{width:100%;max-width:468px;max-height:92vh;overflow-y:auto;background:#fff;color:#0F172A;border-radius:20px;padding:22px 22px 20px;box-shadow:0 24px 60px rgba(15,23,42,.3);border:1px solid #E2E8F0;border-top:4px solid #102C52}" +
+      "html[data-theme='dark'] .skd-gob-card{background:#111827;color:#F8FAFC;border-color:rgba(148,163,184,.2);border-top-color:#3B82F6}" +
+      ".skd-gob-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}" +
+      ".skd-gob-dots{display:flex;gap:6px;align-items:center}" +
+      ".skd-gob-dots i{display:block;height:6px;width:18px;border-radius:999px;background:#E2E8F0;transition:width .2s,background .2s}" +
+      ".skd-gob-dots i.on{width:30px;background:#102C52}" +
+      "html[data-theme='dark'] .skd-gob-dots i{background:rgba(148,163,184,.25)}" +
+      "html[data-theme='dark'] .skd-gob-dots i.on{background:#3B82F6}" +
+      ".skd-gob-step{font-size:11.5px;font-weight:700;color:#64748B}" +
+      "html[data-theme='dark'] .skd-gob-step{color:#94A3B8}" +
+      ".skd-gob-card h3{margin:0 0 8px;font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.015em}" +
+      ".skd-gob-card p{margin:0 0 12px;font-size:13.3px;line-height:1.58;color:#334155}" +
+      "html[data-theme='dark'] .skd-gob-card p{color:#CBD5E1}" +
+      ".skd-gob-box{display:grid;gap:8px;margin:0 0 14px;font-size:12.7px;line-height:1.5}" +
+      ".skd-gob-it{padding:10px 12px;border-radius:11px;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #102C52}" +
+      ".skd-gob-it.is-g{border-left-color:#10B981;background:#F0FDF4;border-color:#BBF7D0;color:#166534}" +
+      "html[data-theme='dark'] .skd-gob-it{background:rgba(255,255,255,.04);border-color:rgba(148,163,184,.16);border-left-color:#3B82F6}" +
+      "html[data-theme='dark'] .skd-gob-it.is-g{background:rgba(16,185,129,.12);border-color:rgba(52,211,153,.28);border-left-color:#34D399;color:#6EE7B7}" +
+      ".skd-gob-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}" +
+      ".skd-gob-skip{background:none;border:0;color:#64748B;font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 4px;text-decoration:underline}" +
+      "html[data-theme='dark'] .skd-gob-skip{color:#94A3B8}" +
+      ".skd-gob-acts{display:flex;gap:8px;margin-left:auto}";
     document.head.appendChild(s);
   }
 
@@ -758,7 +782,7 @@
         '</div>' +
         (u
           ? '<div class="skd-pg-leg-f" style="max-width:100%">' +
-              '<input id="skdPgLegIn" type="text" maxlength="12" placeholder="Masukkan 8 karakter kode lama" autocomplete="off">' +
+              '<input id="skdPgLegIn" type="text" maxlength="12" placeholder="Masukkan 8 karakter kode lama" autocomplete="off" value="' + (function(){try{var mk=sessionStorage.getItem("skd-from-gh-kode")||"";return mk.length===8?fmtCode(mk):""}catch(e){return""}})() + '">' +
               '<button type="button" class="skd-auth-pri" id="skdPgLegBtn" style="flex:none"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan & Pindah ke Google') + '</button>' +
             '</div>' +
             (state.linkErr ? '<div class="skd-link-err">' + state.linkErr + '<br><button type="button" class="skd-link-help" id="skdPgLegHelp">Lupa kode atau butuh bantuan admin? Klik di sini</button></div>' : '')
@@ -933,6 +957,115 @@
     }, true);
   }
 
+  /* ---- Onboarding Terarah Khusus Pengunjung Pindahan dari github.io ---- */
+  function checkFromGithubOnboarding() {
+    var params = new URLSearchParams(location.search);
+    var fromGh = params.get("from") === "github";
+    var hashMk = "";
+    var hm = /mk=([A-Za-z0-9]{8})/.exec(location.hash || "");
+    if (hm) hashMk = hm[1].toUpperCase();
+    if (!fromGh && !hashMk) return;
+
+    try {
+      sessionStorage.setItem("skd-from-gh", "1");
+      if (hashMk) sessionStorage.setItem("skd-from-gh-kode", hashMk);
+    } catch (e) {}
+
+    // Bersihkan ?from=github & #mk= dari URL
+    try {
+      params.delete("from");
+      var q = params.toString();
+      history.replaceState(null, "", location.pathname + (q ? "?" + q : ""));
+    } catch (e) {}
+
+    // Tandai onboarding lama selesai supaya tidak tabrakan dua onboarding sekaligus
+    try { localStorage.setItem("ob-done", "1"); } catch (e) {}
+
+    if (hashMk) activeFlowTab = "lama";
+    var step = 0;
+    var ov = document.createElement("div");
+    ov.id = "skdGhOb";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-label", "Panduan pindah ke sakucpns.my.id");
+
+    function closeOb() {
+      ov.remove();
+    }
+
+    function goProgres() {
+      closeOb();
+      if (hashMk) activeFlowTab = "lama";
+      renderButtons();
+      var nb = document.querySelector('#nav .nav-btn[data-view="progres"]');
+      if (nb) nb.click();
+    }
+
+    function draw() {
+      var dots = [0, 1, 2].map(function (i) { return '<i class="' + (i === step ? 'on' : '') + '"></i>'; }).join("");
+      var body = "";
+      var acts = "";
+      if (step === 0) {
+        body =
+          '<h3>Selamat Datang di Rumah Baru: sakucpns.my.id</h3>' +
+          '<p>Terima kasih sudah ikut pindah ke alamat resmi baru! Semua saranmu dari survei kemarin sudah kita terapkan di sini:</p>' +
+          '<div class="skd-gob-box">' +
+            '<div class="skd-gob-it is-g"><b>1. Jauh Lebih Cepat &amp; Ringan:</b> Berjalan di server CDN Indonesia dan sudah dioptimalkan agar bebas lag di HP, Tablet/iPad, maupun Laptop.</div>' +
+            '<div class="skd-gob-it"><b>2. Materi &amp; Tryout Tetap 100% Gratis:</b> 25 Bab Materi, Latihan per Bab, Drilling Harian, dan 22 Paket Tryout CAT 110 Soal tetap bisa diakses gratis tanpa wajib login.</div>' +
+            '<div class="skd-gob-it"><b>3. Akun Google (Baru!):</b> Kini tersedia login Google 1 klik di menu <b>Progres Saya</b> untuk sinkronisasi lintas perangkat yang lebih stabil.</div>' +
+          '</div>';
+        acts = '<button type="button" class="skd-auth-pri" id="gobNext" style="flex:none">Lanjut: Cara Pindah Progres →</button>';
+      } else if (step === 1) {
+        body =
+          '<h3>' + (hashMk ? 'Kode Progres Lamamu Terbawa Otomatis!' : 'Langkah Pindah: Pengguna Gratis vs Pemilik Kode Lama') + '</h3>' +
+          (hashMk
+            ? '<p>Kabar baik! Kode progres lama dari browser sebelumnya (<b>' + fmtCode(hashMk) + '</b>) otomatis kami siapkan agar kamu tinggal menautkannya ke akun Google tanpa bayar lagi.</p>'
+            : '<p>Ikuti jalur yang sesuai dengan kondisimu saat memakai web lama:</p>') +
+          '<div class="skd-gob-box">' +
+            '<div class="skd-gob-it is-g"><b>Kalau Sebelumnya Punya Kode Progres (Tidak Perlu Bayar Lagi):</b><br>1) Buka menu <b>Progres Saya</b> → pilih tab <b>Pengguna Lama (Punya Kode)</b>.<br>2) Klik <b>Masuk Google (1 klik)</b>.<br>3) Tempel kode 8 karaktermu' + (hashMk ? ' (sudah terisi otomatis!)' : '') + ' → klik <b>Tautkan</b>. Akunmu langsung aktif <b>Saku Pro permanen</b> di HP, Tablet &amp; Laptop!</div>' +
+            '<div class="skd-gob-it"><b>Kalau Pengguna Gratis (Belum Punya Kode):</b><br>Kamu langsung bisa belajar semua materi, drilling, dan tryout CAT secara gratis tanpa perlu login apa pun.</div>' +
+          '</div>';
+        acts =
+          '<button type="button" class="skd-auth-sec" id="gobPrev">Kembali</button>' +
+          '<button type="button" class="skd-auth-pri" id="gobNext" style="flex:none">Lanjut: Tips Cepat →</button>';
+      } else {
+        body =
+          '<h3>3 Tips Biar Belajar Makin Nyaman di sakucpns.my.id</h3>' +
+          '<p>Supaya nggak bingung cari alamat lagi ke depannya, cek 3 hal ini:</p>' +
+          '<div class="skd-gob-box">' +
+            '<div class="skd-gob-it"><b>1. Simpan / Pasang ke Layar Utama:</b> Bookmark <b>sakucpns.my.id</b> atau klik <b>Pasang Aplikasi</b> di sidebar agar bisa dibuka sekali tap dari HP.</div>' +
+            '<div class="skd-gob-it"><b>2. Atur Tampilan Materi Sesuai Gaya Belajarmu:</b> Pakai tombol <b>Ringkas Inti</b> atau <b>Teks Saja</b> di atas materi jika ingin fokus teks tanpa gambar/coretan.</div>' +
+            '<div class="skd-gob-it is-g"><b>3. Pakai di Banyak Perangkat Sekaligus:</b> Setelah akun Saku Pro tertaut ke Google, progres belajarmu otomatis sinkron antara HP, Tablet/iPad, dan Laptop.</div>' +
+          '</div>';
+        acts =
+          '<button type="button" class="skd-auth-sec" id="gobPrev">Kembali</button>' +
+          (hashMk
+            ? '<button type="button" class="skd-auth-pri" id="gobProgres" style="flex:none">Tautkan Kode di Progres Saya →</button>'
+            : '<button type="button" class="skd-auth-sec" id="gobProgres">Buka Progres Saya</button><button type="button" class="skd-auth-pri" id="gobDone" style="flex:none">Mulai Belajar</button>');
+      }
+
+      ov.innerHTML =
+        '<div class="skd-gob-card">' +
+          '<div class="skd-gob-top"><div class="skd-gob-dots">' + dots + '</div><span class="skd-gob-step">Panduan Pindah · ' + (step + 1) + ' dari 3</span></div>' +
+          body +
+          '<div class="skd-gob-ft"><button type="button" class="skd-gob-skip" id="gobSkip">Lewati</button><div class="skd-gob-acts">' + acts + '</div></div>' +
+        '</div>';
+
+      ov.querySelector("#gobSkip").onclick = closeOb;
+      var nx = ov.querySelector("#gobNext");
+      if (nx) nx.onclick = function () { step++; draw(); };
+      var pv = ov.querySelector("#gobPrev");
+      if (pv) pv.onclick = function () { step--; draw(); };
+      var pg = ov.querySelector("#gobProgres");
+      if (pg) pg.onclick = goProgres;
+      var dn = ov.querySelector("#gobDone");
+      if (dn) dn.onclick = closeOb;
+    }
+
+    draw();
+    document.body.appendChild(ov);
+  }
+
   /* ---- Boot ---- */
   async function boot() {
     injectStyle();
@@ -942,6 +1075,7 @@
     renderButtons();
     setTimeout(renderPdGmailSlot, 600);
     hookAutoSync();
+    checkFromGithubOnboarding();
     var loggedInJustNow = await handleAuthCallback();
     if (!loggedInJustNow && state.sess) {
       setTimeout(function () { syncAccountProfile(false); }, 1200);
