@@ -342,15 +342,29 @@
   }
 
   /* ---- Local Progress Snapshot & Merge ---- */
-  function collectLocalData() {
+  function collectLocalData(compact) {
     var out = {};
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
         if (!k || k === SESS_KEY || k === VERIF_KEY) continue;
         if (SYNC_EXACT.indexOf(k) >= 0 || SYNC_PREFIX.test(k)) {
+          if (compact && (k === "skd-actlog" || k === "skd-screentime-v452" || k === "skd-highlights" || /^skd-fx-/.test(k))) continue;
           var v = lget(k);
-          if (v != null) out[k] = v;
+          if (v == null) continue;
+          if (compact && k === "arena-hist" && v.length > 35000) {
+            try {
+              var ah = JSON.parse(v);
+              if (Array.isArray(ah)) {
+                v = JSON.stringify(ah.slice(-25).map(function (r) {
+                  if (!r || typeof r !== "object") return r;
+                  return { t: r.t, pk: r.pk, total: r.total, tmax: r.tmax, twk: r.twk, tiu: r.tiu, tkp: r.tkp, d: r.d, ok: r.ok };
+                }));
+              }
+            } catch (e) {}
+          }
+          if (compact && v.length > 45000) continue;
+          out[k] = v;
         }
       }
     } catch (e) {}
@@ -502,44 +516,94 @@
   }
 
   async function syncPushInternal(existingTok) {
-    if (!state.sess) return false;
+    if (!state.sess) return { ok: false, status: 0, detail: "no_session" };
     var tok = existingTok || (await ensureFreshToken());
-    if (!tok) return false;
+    if (!tok) return { ok: false, status: 401, detail: "no_token" };
     var u = state.sess.user;
     var isProNow = hasLocalPro();
     var rawLocalCode = String(lget("pd-kode") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     var finalLegacy = (state.legacyCode || (rawLocalCode.length === 8 ? rawLocalCode : "") || null);
-    var payload = {
-      user_id: u.id,
-      email: u.email || null,
-      display_name: getUserName(u) || null,
-      avatar_url: getUserAvatar(u) || null,
-      legacy_code: finalLegacy,
-      is_pro: isProNow,
-      // Data progres penuh hanya di-sync ke cloud untuk akun Saku Pro
-      data: isProNow ? collectLocalData() : {},
-      updated_at: new Date().toISOString()
-    };
-    var res = await fetch(SB_URL + "/rest/v1/user_progress", {
-      method: "POST",
-      headers: {
-        "apikey": SB_KEY,
-        "Authorization": "Bearer " + tok,
-        "Content-Type": "application/json",
-        "Prefer": "resolution=merge-duplicates"
-      },
-      body: JSON.stringify(payload)
-    });
-    if (res.ok) {
+
+    function makePayload(compact) {
+      var dataObj = isProNow ? collectLocalData(compact) : {};
+      if (!compact) {
+        try {
+          if (JSON.stringify(dataObj).length > 160000) dataObj = collectLocalData(true);
+        } catch (e) {}
+      }
+      return {
+        user_id: u.id,
+        email: u.email || null,
+        display_name: getUserName(u) || null,
+        avatar_url: getUserAvatar(u) || null,
+        legacy_code: finalLegacy,
+        is_pro: isProNow,
+        data: dataObj,
+        updated_at: new Date().toISOString()
+      };
+    }
+
+    async function doPost(useTok, payloadObj) {
+      var res = await fetch(SB_URL + "/rest/v1/user_progress?on_conflict=user_id", {
+        method: "POST",
+        headers: {
+          "apikey": SB_KEY,
+          "Authorization": "Bearer " + useTok,
+          "Content-Type": "application/json",
+          "Prefer": "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify(payloadObj)
+      });
+      var txt = "";
+      if (!res.ok) { try { txt = await res.text(); } catch (e) {} }
+      return { ok: res.ok, status: res.status, detail: txt };
+    }
+
+    async function doPatch(useTok, payloadObj) {
+      var bodyObj = Object.assign({}, payloadObj);
+      delete bodyObj.user_id;
+      var res = await fetch(SB_URL + "/rest/v1/user_progress?user_id=eq." + encodeURIComponent(u.id), {
+        method: "PATCH",
+        headers: {
+          "apikey": SB_KEY,
+          "Authorization": "Bearer " + useTok,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(bodyObj)
+      });
+      var txt = "";
+      if (!res.ok) { try { txt = await res.text(); } catch (e) {} }
+      return { ok: res.ok, status: res.status, detail: txt };
+    }
+
+    var p1 = makePayload(false);
+    var out = await doPost(tok, p1);
+    if (!out.ok && out.status === 401 && state.sess && state.sess.refresh_token) {
+      state.sess.expires_at = 0;
+      var freshTok = await ensureFreshToken();
+      if (freshTok) {
+        tok = freshTok;
+        out = await doPost(tok, p1);
+      }
+    }
+    var isDup = out.status === 409 || /23505|duplicate|unique/i.test(out.detail || "");
+    if (!out.ok && !isDup) {
+      var p2 = makePayload(true);
+      out = await doPatch(tok, p2);
+      isDup = out.status === 409 || /23505|duplicate|unique/i.test(out.detail || "");
+      if (!out.ok && !isDup) {
+        out = await doPost(tok, p2);
+      }
+    }
+    if (out.ok) {
       if (isProNow) {
         state.lastSync = Date.now();
         lset(LAST_SYNC_KEY, String(state.lastSync));
       }
-      return { ok: true, status: res.status };
+      return { ok: true, status: out.status };
     }
-    var errTxt = "";
-    try { errTxt = await res.text(); } catch (e) {}
-    return { ok: false, status: res.status, detail: errTxt };
+    return out;
   }
 
   function schedulePush() {
@@ -662,22 +726,27 @@
       var pushRes = await syncPushInternal();
       if (pushRes && pushRes.ok) {
         state.linkErr = "";
+        try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
         toast(restoredN > 0
           ? "Kode " + fmtCode(clean) + " terverifikasi! " + restoredN + " data progres lama dipulihkan & Saku Pro aktif permanen."
           : "Kode " + fmtCode(clean) + " terverifikasi! Akun Google kamu sekarang Saku Pro permanen.");
         return true;
       }
-      // Rollback jika ditolak Supabase (misal 409: kode sudah tertaut ke akun Google lain)
-      state.legacyCode = prevCode;
-      state.isPro = prevPro;
-      if (!prevPro) ldel(PRO_CACHE_KEY);
-      if (!prevCode) ldel("pd-kode");
+      // Hanya rollback jika benar-benar 409 duplikat (kode sudah tertaut ke akun Google lain)
       if (pushRes && (pushRes.status === 409 || /23505|duplicate|unique/i.test(pushRes.detail || ""))) {
+        state.legacyCode = prevCode;
+        state.isPro = prevPro;
+        if (!prevPro) ldel(PRO_CACHE_KEY);
+        if (!prevCode) ldel("pd-kode");
         state.linkErr = "Kode " + fmtCode(clean) + " sudah tertaut ke akun Google lain. Masuk pakai akun Google tersebut atau hubungi admin jika ini milikmu.";
-      } else {
-        state.linkErr = "Kode valid, tapi penyimpanan ke cloud gagal sementara. Coba klik Tautkan sekali lagi.";
+        return false;
       }
-      return false;
+      // Jika kode SUDAH valid tapi cloud sementara gagal (misal jaringan/HTTP non-409), tetap aktifkan Saku Pro lokal & jadwalkan sync ulang
+      state.linkErr = "";
+      try { window.dispatchEvent(new Event("skd-pd-change")); } catch (e) {}
+      schedulePush();
+      toast("Kode " + fmtCode(clean) + " aktif! Sinkronisasi cloud akan dicoba ulang otomatis.");
+      return true;
     } catch (e) {
       if (tmr) clearTimeout(tmr);
       state.linkErr = (e && e.name === "AbortError")
