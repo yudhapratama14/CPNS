@@ -1,4 +1,4 @@
-const V = 'saku-cpns-v631';
+const V = 'saku-cpns-v632';
 const DATA_CACHE = 'saku-cpns-data-v1';
 const IS_HEAVY_DATA = /\/(?:js\/core\/(?:app-core|app-sync|arena)\.js|js\/data\/|js\/modules\/(?:(?:twk|tiu|tkp)-bank|hots-sulit|stikman-and-live|maskot-and-twk-core)|assets\/fonts\/)/;
 const CORE = [
@@ -7,7 +7,7 @@ const CORE = [
   "css/ux-plus.css?v=288","css/progres-plus.css?v=5","css/arena-plus.css?v=465","css/extras-v2.css?v=4",
   "css/ux-pro-v116.css?v=5","css/dark-calm-v117.css?v=381","css/perf-v122.css?v=2","css/sidebar-polish-v124.css?v=476",
   "css/progres-premium-v137.css?v=8","css/mobile-ux-v162.css?v=472","css/ux-polish-v178.css?v=1",
-  "css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=11","css/craft-polish-v253.css?v=510","css/reading-calm-v259.css?v=8","css/features-v270.css?v=2","css/uiux-p0p1-v280.css?v=298","css/uiux-p2-v282.css?v=343","css/uiux-p3-v283.css?v=300","css/materi-pedagogi-v287.css?v=2","css/community-perf-v295.css?v=300","css/progres-pro-v296.css?v=2","css/lite-kentang-v300.css?v=630",
+  "css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=11","css/craft-polish-v253.css?v=510","css/reading-calm-v259.css?v=8","css/features-v270.css?v=2","css/uiux-p0p1-v280.css?v=298","css/uiux-p2-v282.css?v=343","css/uiux-p3-v283.css?v=300","css/materi-pedagogi-v287.css?v=2","css/community-perf-v295.css?v=300","css/progres-pro-v296.css?v=2","css/lite-kentang-v300.css?v=632",
   "js/core/config.js?v=620","js/core/head-init.js","js/core/head-init-2.js","js/core/head-init-3.js?v=599",
   "js/modules/ui-ux-upgrade.js?v=503","js/modules/perf-and-pdf.js?v=549","js/modules/ux-plus.js?v=580",
   "js/modules/progres-and-extras.js?v=549","js/modules/hafalan-uret-svg.js?v=493","js/modules/tkp-materi-luas-674.js?v=394",

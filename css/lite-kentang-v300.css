@@ -10807,7 +10807,6 @@ html[data-theme="dark"] #lesson .dwg .dw-k {
 
 /* v617 (#SV-M0S9, #SV-4VB7, #SV-IO0A): Ringankan render Laptop/HP, sederhanakan UI, & gaya notifikasi update */
 #peta .lcard,
-#lesson details.mc,
 .pgx-card {
   content-visibility: auto;
   contain-intrinsic-size: auto 220px;
