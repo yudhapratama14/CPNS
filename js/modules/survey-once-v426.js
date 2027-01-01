@@ -91,6 +91,8 @@
       ? "Tablet / iPad"
       : (/iphone|ipod/i.test(ua) ? "iPhone (iOS)" : (/android/i.test(ua) ? "HP Android" : "Laptop / PC"));
 
+    var isReadyAfterTry = lsGet(LS_STATE, "") === "new_ready";
+
     ov.innerHTML =
       '<div class="skd-sv-card">' +
         '<div class="skd-sv-prog" aria-hidden="true"><i id="skdSvProg"></i></div>' +
@@ -102,9 +104,25 @@
           (curPreview ? '<button type="button" class="skd-sv-x" aria-label="Tutup">&times;</button>' : "") +
         "</div>" +
         '<div class="skd-sv-body">' +
-          (lsGet(LS_STATE, "") === "new_ready" ? "" :
-            '<div class="skd-sv-who" role="tablist" aria-label="Status pengguna">' +
-              '<button type="button" class="skd-sv-who-b is-on" data-who="old" aria-selected="true">Sudah pernah pakai</button>' +
+          (isReadyAfterTry ? "" :
+            '<div class="skd-sv-gate" id="skdSvGate">' +
+              '<b>Sudah pernah coba Saku CPNS sebelumnya?</b>' +
+              '<p>Pilih sesuai kondisimu sekarang ya, biar masukan yang masuk benar-benar sesuai pengalaman belajar.</p>' +
+              '<div class="skd-sv-gate-grid">' +
+                '<button type="button" class="skd-sv-gate-b is-old" data-pick-who="old">' +
+                  '<span class="skd-sv-gate-ic" aria-hidden="true">✅</span>' +
+                  '<strong>Sudah pernah pakai</strong>' +
+                  '<small>Sudah coba materi, latihan, atau tryout. Lanjut isi survei 20 detik.</small>' +
+                '</button>' +
+                '<button type="button" class="skd-sv-gate-b is-new" data-pick-who="new">' +
+                  '<span class="skd-sv-gate-ic" aria-hidden="true">👋</span>' +
+                  '<strong>Baru pertama kali buka</strong>' +
+                  '<small>Belum sempat coba fiturnya. Coba belajar dulu, survei menyusul nanti.</small>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="skd-sv-who" id="skdSvWho" role="tablist" aria-label="Status pengguna" hidden>' +
+              '<button type="button" class="skd-sv-who-b" data-who="old" aria-selected="false">Sudah pernah pakai</button>' +
               '<button type="button" class="skd-sv-who-b" data-who="new" aria-selected="false">Baru pertama kali buka</button>' +
             '</div>') +
           '<div class="skd-sv-newbox" id="skdSvNewBox" hidden>' +
@@ -113,7 +131,7 @@
             '<p>Biar nggak bingung mau isi survei apa, cobain dulu aja belajarnya. Nanti setelah kamu <b>selesai baca 1 bab materi</b> dan <b>ngerjain 1 latihan soal</b>, survei ini bakal muncul lagi otomatis ya.</p>' +
             '<button type="button" class="skd-sv-done-btn" id="skdSvNewGo">Oke, Mulai Belajar Dulu →</button>' +
           '</div>' +
-          '<div id="skdSvFormWrap">' +
+          '<div id="skdSvFormWrap"' + (isReadyAfterTry ? "" : " hidden") + '>' +
           '<div class="skd-sv-q" style="--d:0">' +
             '<label class="skd-sv-lbl">1. Seberapa membantu Saku CPNS buat persiapan SKD 2026? <em>*</em></label>' +
             '<div class="skd-sv-stars" role="radiogroup" aria-label="Penilaian 1 sampai 5">' +
@@ -154,7 +172,7 @@
           '<div id="skdSvErr" class="skd-sv-err" role="alert" hidden></div>' +
           '</div>' +
         "</div>" +
-        '<div class="skd-sv-ft">' +
+        '<div class="skd-sv-ft"' + (isReadyAfterTry ? "" : ' style="display:none"') + '>' +
           '<span style="font-size:12px;color:var(--mut,#64748B)">Sekali isi saja · tidak muncul lagi setelah dikirim</span>' +
           '<button type="button" id="skdSvSend" class="skd-sv-send"><span>Kirim Survei</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></button>' +
         "</div>" +
@@ -169,7 +187,18 @@
     var ta = ov.querySelector("#skdSvTxt");
     var cntEl = ov.querySelector("#skdSvCnt");
 
+    var gateEl = ov.querySelector("#skdSvGate");
+    var whoWrap = ov.querySelector("#skdSvWho");
+    var formWrap = ov.querySelector("#skdSvFormWrap");
+    var newBox = ov.querySelector("#skdSvNewBox");
+    var ftEl = ov.querySelector(".skd-sv-ft");
+    var chosenWho = isReadyAfterTry ? "old" : "";
+
     function updateProgress() {
+      if (!chosenWho || chosenWho === "new") {
+        if (progEl) progEl.style.width = "0%";
+        return;
+      }
       var done = 0;
       if (rating > 0) done += 35;
       if (Object.keys(q2Sel).length > 0) done += 25;
@@ -189,21 +218,27 @@
     if (xBtn) xBtn.onclick = closePreview;
     ov.onclick = function (ev) { if (curPreview && ev.target === ov) closePreview(); };
 
-    var formWrap = ov.querySelector("#skdSvFormWrap");
-    var newBox = ov.querySelector("#skdSvNewBox");
-    var ftEl = ov.querySelector(".skd-sv-ft");
+    function selectWho(mode) {
+      chosenWho = mode;
+      var isNew = mode === "new";
+      if (gateEl) gateEl.hidden = true;
+      if (whoWrap) whoWrap.hidden = false;
+      ov.querySelectorAll(".skd-sv-who-b").forEach(function (x) {
+        var on = x.getAttribute("data-who") === mode;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      if (formWrap) formWrap.hidden = isNew;
+      if (newBox) newBox.hidden = !isNew;
+      if (ftEl) ftEl.style.display = isNew ? "none" : "";
+      updateProgress();
+    }
+
+    ov.querySelectorAll("[data-pick-who]").forEach(function (gb) {
+      gb.onclick = function () { selectWho(gb.getAttribute("data-pick-who")); };
+    });
     ov.querySelectorAll(".skd-sv-who-b").forEach(function (wb) {
-      wb.onclick = function () {
-        var isNew = wb.getAttribute("data-who") === "new";
-        ov.querySelectorAll(".skd-sv-who-b").forEach(function (x) {
-          var on = x === wb;
-          x.classList.toggle("is-on", on);
-          x.setAttribute("aria-selected", on ? "true" : "false");
-        });
-        if (formWrap) formWrap.hidden = isNew;
-        if (newBox) newBox.hidden = !isNew;
-        if (ftEl) ftEl.style.display = isNew ? "none" : "";
-      };
+      wb.onclick = function () { selectWho(wb.getAttribute("data-who")); };
     });
     var newGoBtn = ov.querySelector("#skdSvNewGo");
     if (newGoBtn) {

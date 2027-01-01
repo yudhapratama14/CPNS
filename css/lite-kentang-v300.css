@@ -7782,7 +7782,70 @@ html[data-theme="dark"] .skd-sv-kopi-btn {
   border-color: rgba(251, 191, 36, 0.42);
 }
 
-/* ---- v497: Pilihan Pengguna Lama vs Baru Pertama Kali Buka di Survei ---- */
+/* ---- v497/v665: Pilihan Pengguna Lama vs Baru Pertama Kali Buka di Survei ---- */
+.skd-sv-gate {
+  padding: 14px 4px 10px;
+  text-align: center;
+}
+.skd-sv-gate > b {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink, #0F294A);
+  margin-bottom: 6px;
+}
+.skd-sv-gate > p {
+  margin: 0 auto 16px;
+  max-width: 390px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mut, #475569);
+}
+.skd-sv-gate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.skd-sv-gate-b {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 18px 14px 16px;
+  border-radius: 16px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, transform .14s ease, box-shadow .16s ease;
+}
+.skd-sv-gate-b:hover {
+  transform: translateY(-2px);
+  border-color: #102C52;
+  box-shadow: 0 10px 22px -14px rgba(15, 23, 42, 0.25);
+}
+.skd-sv-gate-b.is-old:hover { background: #F0F9FF; border-color: #0284C7; }
+.skd-sv-gate-b.is-new:hover { background: #FFFBEB; border-color: #D97706; }
+.skd-sv-gate-ic { font-size: 26px; line-height: 1; }
+.skd-sv-gate-b strong { font-size: 14px; font-weight: 800; color: #0F172A; line-height: 1.25; }
+.skd-sv-gate-b small { font-size: 12px; line-height: 1.45; color: #64748B; }
+@media (max-width: 440px) {
+  .skd-sv-gate-grid { grid-template-columns: 1fr; }
+  .skd-sv-gate-b { padding: 14px 14px; flex-direction: row; text-align: left; gap: 12px; align-items: flex-start; }
+  .skd-sv-gate-b strong { display: block; }
+}
+html[data-theme="dark"] .skd-sv-gate > b { color: #F8FAFC; }
+html[data-theme="dark"] .skd-sv-gate > p { color: #CBD5E1; }
+html[data-theme="dark"] .skd-sv-gate-b {
+  background: #1E293B;
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #F1F5F9;
+}
+html[data-theme="dark"] .skd-sv-gate-b strong { color: #F8FAFC; }
+html[data-theme="dark"] .skd-sv-gate-b small { color: #94A3B8; }
+html[data-theme="dark"] .skd-sv-gate-b.is-old:hover { background: #0C4A6E; border-color: #38BDF8; }
+html[data-theme="dark"] .skd-sv-gate-b.is-new:hover { background: #451A03; border-color: #FBBF24; }
 .skd-sv-who {
   display: grid;
   grid-template-columns: 1fr 1fr;
