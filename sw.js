@@ -1,4 +1,4 @@
-const V = 'saku-cpns-v621';
+const V = 'saku-cpns-v622';
 const DATA_CACHE = 'saku-cpns-data-v1';
 const IS_HEAVY_DATA = /\/(?:js\/core\/(?:app-core|app-sync|arena)\.js|js\/data\/|js\/modules\/(?:(?:twk|tiu|tkp)-bank|hots-sulit|stikman-and-live|maskot-and-twk-core)|assets\/fonts\/)/;
 const CORE = [
