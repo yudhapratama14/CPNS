@@ -82,6 +82,66 @@
           ["Rp90.000", "Rp95.000", "Rp100.000", "Rp105.000", "Rp110.000"],
           2,
           "Kunci C. Faktor harga akhir = 0,80 x 0,90 = 0,72. Maka 0,72 x Harga Awal = 72.000 -> Harga Awal = 72.000 / 0,72 = Rp100.000."
+        ),
+        mkQ(
+          "Seorang pedagang membeli 20 kg jeruk seharga Rp300.000. Jika 2 kg rusak dan sisanya dijual Rp20.000/kg, persentase keuntungan pedagang tersebut adalah...",
+          ["15%", "18%", "20%", "22%", "25%"],
+          2,
+          "Kunci C. Trik 15 detik: Sisa layak jual = 18 kg -> omzet = 18 x 20.000 = Rp360.000. Untung = Rp60.000 dari modal Rp300.000 -> 60/300 = 1/5 = 20%."
+        ),
+        mkQ(
+          "Jarak kota P ke Q adalah 180 km. Bus berangkat pukul 07.15 dengan kecepatan rata-rata 60 km/jam dan berhenti istirahat 25 menit. Bus tiba di kota Q pada pukul...",
+          ["10.15", "10.30", "10.40", "10.45", "11.00"],
+          2,
+          "Kunci C. Trik 15 detik: Waktu tempuh murni = 180 / 60 = 3 jam. Tambah istirahat 25 menit -> 07.15 + 3 jam 25 menit = 10.40."
+        ),
+        mkQ(
+          "Perbandingan kelereng Andi, Budi, dan Candra adalah 2 : 3 : 5. Jika jumlah kelereng Andi dan Candra 42 butir, maka banyak kelereng Budi adalah...",
+          ["15 butir", "18 butir", "21 butir", "24 butir", "27 butir"],
+          1,
+          "Kunci B. Trik 15 detik: Bagian A + C = 2 + 5 = 7 bagian = 42 -> 1 bagian = 6. Maka Budi (3 bagian) = 3 x 6 = 18 butir."
+        ),
+        mkQ(
+          "Sebuah bak mandi diisi penuh oleh kran A saja dalam 6 jam dan oleh kran B saja dalam 3 jam. Jika kedua kran dibuka bersamaan, bak penuh dalam...",
+          ["1,5 jam", "2 jam", "2,5 jam", "3 jam", "4,5 jam"],
+          1,
+          "Kunci B. Trik 15 detik: Rumus kerja bersama = (A x B) / (A + B) = (6 x 3) / (6 + 3) = 18 / 9 = 2 jam."
+        ),
+        mkQ(
+          "Jika 62,5% dari suatu bilangan adalah 150, maka 25% dari bilangan tersebut adalah...",
+          ["45", "50", "55", "60", "65"],
+          3,
+          "Kunci D. Trik 15 detik: 62,5% = 5/8, maka 5/8 x N = 150 -> N = 150 x 8 / 5 = 240. Lalu 25% (1/4) dari 240 = 60."
+        ),
+        mkQ(
+          "Seseorang menabung Rp4.000.000 di bank dengan bunga tunggal 6% per tahun. Besar bunga yang diperoleh setelah 9 bulan adalah...",
+          ["Rp150.000", "Rp160.000", "Rp180.000", "Rp200.000", "Rp240.000"],
+          2,
+          "Kunci C. Trik 15 detik: Bunga 1 tahun = 6% x 4.000.000 = Rp240.000. Karena 9 bulan = 3/4 tahun -> 3/4 x 240.000 = Rp180.000."
+        ),
+        mkQ(
+          "Sebuah peta berskala 1 : 250.000 menunjukkan jarak dua kantor 6 cm. Jarak sebenarnya kedua kantor tersebut adalah...",
+          ["12 km", "15 km", "18 km", "20 km", "25 km"],
+          1,
+          "Kunci B. Trik 15 detik: Coret 5 nol pada skala (ubah cm ke km): 250.000 cm = 2,5 km per cm. Maka 6 x 2,5 km = 15 km."
+        ),
+        mkQ(
+          "Suatu kelas terdiri atas 20 siswa putra (rata-rata 72) dan 30 siswa putri (rata-rata 82). Rata-rata nilai seluruh kelas adalah...",
+          ["76", "77", "78", "79", "80"],
+          2,
+          "Kunci C. Trik 15 detik: Rasio putra : putri = 2 : 3. Selisih nilai = 82 - 72 = 10. Geser dari 72 sebesar (3/5) x 10 = +6 -> 72 + 6 = 78."
+        ),
+        mkQ(
+          "Pekerjaan mengetik 1 dokumen selesai dalam 40 menit oleh 1 staf. Jika ada 6 dokumen serupa dikerjakan bersamaan oleh 4 staf berkecepatan sama, waktu yang dibutuhkan adalah...",
+          ["45 menit", "50 menit", "60 menit", "75 menit", "80 menit"],
+          2,
+          "Kunci C. Trik 15 detik: Total beban = 6 x 40 = 240 menit-staf. Dibagi 4 staf = 240 / 4 = 60 menit."
+        ),
+        mkQ(
+          "Perhatikan nilai P = 12,5% x 640 dan Q = 3/5 x 135. Hubungan yang tepat antara P dan Q adalah...",
+          ["P > Q", "P < Q", "P = Q", "P = Q + 10", "Tidak dapat ditentukan"],
+          1,
+          "Kunci B. Trik 15 detik: 12,5% = 1/8 -> P = 640 / 8 = 80. Q = 3 x (135 / 5) = 3 x 27 = 81. Maka P < Q."
         )
       ],
 
@@ -133,6 +193,66 @@
           ],
           2,
           "Kunci C. Rantai silogisme: A -> B -> C. Premis ~C (jalur alternatif tidak dibuka) menurunkan ~B lalu ~A dengan modus tollens: anggaran tidak disahkan tepat waktu."
+        ),
+        mkQ(
+          "Semua peserta diklat wajib membawa laptop. Sebagian pegawai bidang keuangan adalah peserta diklat. Simpulan yang sah adalah...",
+          [
+            "Semua pegawai bidang keuangan wajib membawa laptop",
+            "Sebagian pegawai bidang keuangan wajib membawa laptop",
+            "Tidak ada pegawai bidang keuangan yang membawa laptop",
+            "Semua pemilik laptop adalah pegawai bidang keuangan",
+            "Sebagian peserta diklat tidak wajib membawa laptop"
+          ],
+          1,
+          "Kunci B. Langkah logika: Semua Diklat -> Laptop; Sebagian Keuangan = Diklat. Maka sebagian pegawai bidang keuangan pasti wajib membawa laptop."
+        ),
+        mkQ(
+          "Jika server utama diperbarui, maka layanan daring lancar. Jika layanan daring lancar, maka antrean loket berkurang. Faktanya server utama diperbarui. Simpulan yang sah adalah...",
+          [
+            "Antrean loket pasti berkurang",
+            "Antrean loket tetap panjang seperti biasa",
+            "Layanan daring belum tentu lancar",
+            "Server utama perlu diperbarui ulang",
+            "Tidak ada hubungan dengan antrean loket"
+          ],
+          0,
+          "Kunci A. Langkah logika: P -> Q dan Q -> R menghasilkan P -> R. Karena P terjadi (server diperbarui), maka R (antrean loket berkurang) pasti terjadi."
+        ),
+        mkQ(
+          "Tidak ada pegawai honorer yang mendapat tunjangan jabatan struktural. Semua kepala seksi mendapat tunjangan jabatan struktural. Simpulan yang sah adalah...",
+          [
+            "Sebagian kepala seksi adalah pegawai honorer",
+            "Tidak ada kepala seksi yang pegawai honorer",
+            "Semua penerima tunjangan adalah kepala seksi",
+            "Sebagian pegawai honorer adalah kepala seksi",
+            "Semua pegawai tetap adalah kepala seksi"
+          ],
+          1,
+          "Kunci B. Langkah logika: Kelompok Honorer dan Tunjangan terpisah total. Karena semua Kepala Seksi ada di dalam kelompok Tunjangan, mustahil ada Kepala Seksi yang Honorer."
+        ),
+        mkQ(
+          "Pernyataan 'Jika rapat dimulai pukul 08.00, maka semua peserta hadir' ekuivalen secara logis dengan...",
+          [
+            "Jika semua peserta hadir, maka rapat dimulai pukul 08.00",
+            "Rapat tidak dimulai pukul 08.00 atau semua peserta hadir",
+            "Rapat dimulai pukul 08.00 dan ada peserta tidak hadir",
+            "Jika rapat tidak dimulai pukul 08.00, peserta tidak hadir",
+            "Semua peserta tidak hadir dan rapat dibatalkan"
+          ],
+          1,
+          "Kunci B. Hukum ekuivalensi implikasi: (P -> Q) setara dengan (~P atau Q). Jadi setara dengan 'Rapat tidak dimulai pukul 08.00 atau semua peserta hadir'."
+        ),
+        mkQ(
+          "Sebagian arsip penting sudah didigitalisasi. Semua arsip yang sudah didigitalisasi tersimpan di server cadangan. Simpulan yang pasti benar adalah...",
+          [
+            "Semua arsip penting tersimpan di server cadangan",
+            "Sebagian arsip penting tersimpan di server cadangan",
+            "Tidak ada arsip penting di server cadangan",
+            "Semua isi server cadangan adalah arsip penting",
+            "Sebagian arsip digital tidak ada di server cadangan"
+          ],
+          1,
+          "Kunci B. Langkah logika: Sebagian Arsip Penting masuk kelompok Digital, dan semua Digital masuk Server Cadangan -> maka sebagian arsip penting pasti ada di server cadangan."
         )
       ],
 
@@ -178,6 +298,36 @@
           ["Kursi 2", "Kursi 3", "Kursi 4", "Kursi 5", "Tidak pasti"],
           3,
           "Kunci D. E di kursi 1 dan F di kursi 6. Karena A di kursi 2 dan C tepat di kanannya, maka C di kursi 3. Sisa kursi 4 dan 5 diisi pasangan berurutan (B, D), sehingga B di kursi 4 dan D di kursi 5."
+        ),
+        mkQ(
+          "Lima pelari (A, B, C, D, E) finis berurutan tanpa seri. A finis tepat sebelum C. D finis paling akhir. B finis sebelum A, namun setelah E. Pelari yang finis di urutan kedua adalah...",
+          ["A", "B", "C", "D", "E"],
+          1,
+          "Kunci B. Langkah logika: D = 5. Blok (A, C) berurutan. Karena E < B < A < C < D, urutan pasti adalah 1:E, 2:B, 3:A, 4:C, 5:D. Jadi urutan kedua = B."
+        ),
+        mkQ(
+          "Jadwal piket Senin sampai Jumat diisi 5 pegawai (P, Q, R, S, T). R piket hari Rabu. P piket tepat sehari sebelum Q. T bukan di hari Senin. Hari piket pegawai S yang pasti adalah...",
+          ["Senin", "Selasa", "Kamis", "Jumat", "Tidak pasti"],
+          4,
+          "Kunci E. Langkah logika: R = Rabu. Pasangan (P, Q) bisa di Senin-Selasa (maka T/S di Kamis-Jumat) atau Kamis-Jumat (maka S di Senin karena T bukan Senin). Jadi posisi S tidak tunggal."
+        ),
+        mkQ(
+          "Empat kota (K, L, M, N) dihubungkan jalan satu arah: K -> L, L -> M, M -> N, dan K -> M. Banyak rute berbeda dari kota K menuju kota N adalah...",
+          ["1 rute", "2 rute", "3 rute", "4 rute", "5 rute"],
+          1,
+          "Kunci B. Langkah logika: Rute 1 = K -> L -> M -> N; Rute 2 = K -> M -> N. Karena jalan satu arah, total ada tepat 2 rute berbeda."
+        ),
+        mkQ(
+          "Nilai ujian lima peserta berbeda semua: Rina lebih tinggi dari Sinta. Tono lebih tinggi dari Rina, tetapi lebih rendah dari Udin. Wati lebih rendah dari Sinta. Peserta dengan nilai tertinggi ketiga adalah...",
+          ["Rina", "Sinta", "Tono", "Udin", "Wati"],
+          0,
+          "Kunci A. Langkah logika: Urutkan dari tertinggi ke terendah: Udin > Tono > Rina > Sinta > Wati. Peringkat 3 = Rina."
+        ),
+        mkQ(
+          "Tiga ruangan (1, 2, 3) diisi oleh Ani, Budi, dan Cici dengan warna cat Merah, Biru, Hijau. Ani tidak di ruang 1 dan ruangannya bukan Merah. Budi di ruang 3 bercat Biru. Warna cat ruangan Cici adalah...",
+          ["Merah", "Biru", "Hijau", "Kuning", "Tidak pasti"],
+          0,
+          "Kunci A. Langkah logika: Budi = Ruang 3 (Biru). Ani bukan di Ruang 1 -> Ani pasti di Ruang 2. Sisa Ruang 1 = Cici. Karena Ani bukan Merah, Ani = Hijau, maka Cici = Merah."
         ),
         mkQ(
           "Nilai rata-rata 12 peserta kelas A adalah 80. Setelah 3 peserta susulan bergabung, rata-rata keseluruhan naik menjadi 82. Nilai rata-rata 3 peserta susulan tersebut adalah...",

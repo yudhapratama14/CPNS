@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v634";
+  var CUR_VER_CODE = "v635";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
   var diagErrors = [];
@@ -182,7 +182,15 @@
         body =
           '<div class="skd-cl-list">' +
             '<article class="skd-cl-card is-latest">' +
-              '<div class="skd-cl-hd"><span class="skd-cl-ver">v634 · Terbaru</span><strong class="skd-cl-title">Performa 60fps, Auto Mode Ringan 3G/RAM Rendah &amp; Anti-Quota Error</strong></div>' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v635 · Terbaru</span><strong class="skd-cl-title">+40 Soal HOTS 674/2026 Baru, Bedah Jebakan &amp; Laporkan Soal</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>+40 Soal HOTS Baru:</b> +10 TWK studi kasus BKN, +10 TKP dilema AI &amp; UU PDP, +10 TIU Numerik/Cerita (Trik 15 detik), dan +10 TIU Silogisme &amp; Analitis.</li>' +
+                '<li><b>Mode Bedah Jebakan:</b> otomatis menyorot kata kunci pembalik soal (<i>KECUALI</i>, <i>BUKAN</i>, <i>PALING TEPAT</i>) agar mata tidak terkecoh.</li>' +
+                '<li><b>Tombol Laporkan Soal:</b> laporkan soal keliru/typo langsung dari kartu Latihan per Bab dalam 1 klik.</li>' +
+              '</ul>' +
+            '</article>' +
+            '<article class="skd-cl-card">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v634</span><strong class="skd-cl-title">Performa 60fps, Auto Mode Ringan 3G/RAM Rendah &amp; Anti-Quota Error</strong></div>' +
               '<ul class="skd-cl-pts">' +
                 '<li><b>Scroll 60fps &amp; Cepat di HP Kentang:</b> optimasi render baris Papan Peringkat 200+ peserta, Glosarium 405+ istilah, dan pause GPU/CPU saat tab idle.</li>' +
                 '<li><b>Auto Mode Ringan Cerdas:</b> otomatis aktif untuk perangkat RAM &le; 4GB, hemat data, atau koneksi 2G/3G agar tetap mulus.</li>' +
@@ -542,7 +550,43 @@
         };
         qtools.appendChild(rb);
       }
+      // v635: Tombol Laporkan soal langsung dari kartu soal Latihan per Bab
+      if (qtools && !qtools.querySelector("#skdReportQBtn")) {
+        var rpb = document.createElement("button");
+        rpb.id = "skdReportQBtn";
+        rpb.type = "button";
+        rpb.className = "skd-qz-pill";
+        rpb.textContent = "⚑ Laporkan soal";
+        rpb.title = "Laporkan jika ada typo atau kunci meragukan pada soal ini";
+        rpb.onclick = function () {
+          var sid = (window.__les && window.__les.id) || "";
+          var curDot = les.querySelector(".lt-dots button.now");
+          var qi = curDot ? (+curDot.getAttribute("data-qi") + 1) : 1;
+          var trig = document.querySelector("[data-saran]");
+          if (trig) trig.click();
+          setTimeout(function () {
+            var ta = document.querySelector(".sr-ov textarea, #srMsg");
+            if (ta) {
+              var pre = "[Lapor Soal · Bab: " + sid + " · No." + qi + "] ";
+              if (ta.value.indexOf(pre) === -1) ta.value = pre + ta.value;
+              ta.focus();
+            }
+          }, 160);
+        };
+        qtools.appendChild(rpb);
+      }
     }
+
+    // v635: Mode Bedah Jebakan (sorot kata kunci pembalik soal di Latihan & Pembahasan TO)
+    var TRAP_RX = /\b(KECUALI|BUKAN|TIDAK TERMASUK|PALING TEPAT|PALING SESUAI)\b/g;
+    document.querySelectorAll("#lesson .qtxt, #ar .ar-rev .ar-q").forEach(function (el) {
+      if (!el || el.dataset.trapDone || el.querySelector("svg, table")) return;
+      if (TRAP_RX.test(el.textContent || "")) {
+        TRAP_RX.lastIndex = 0;
+        el.innerHTML = el.innerHTML.replace(TRAP_RX, '<mark class="skd-trap-kw">$1</mark>');
+      }
+      el.dataset.trapDone = "1";
+    });
 
     // #78 & #90: Request pills & Copy Diagnostic Info inside Kotak Saran (.sr-ov)
     var sr = document.querySelector(".sr-ov");

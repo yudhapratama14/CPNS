@@ -63,6 +63,42 @@
           ],
           1,
           "Kunci B. Nasionalisme modern bersifat konstruktif dan berdaya saing: meningkatkan kualitas produk serta akses pasar digital, bukan proteksionisme kaku atau menutup perdagangan."
+        ),
+        mkQ(
+          "Seorang ASN ditugaskan di daerah perbatasan yang mayoritas warganya memakai bahasa daerah dan bertransaksi di negara tetangga. Langkah paling tepat untuk memperkuat nasionalisme di wilayah tersebut adalah...",
+          [
+            "Melarang warga memakai bahasa daerah saat mengurus layanan kantor",
+            "Hadirkan layanan publik prima dan akses ekonomi nasional",
+            "Meminta warga menandatangani surat pernyataan cinta tanah air",
+            "Menutup seluruh pos lintas batas tradisional secara permanen",
+            "Mewajibkan seluruh toko memutar lagu kebangsaan tiap satu jam"
+          ],
+          1,
+          "Kunci B. Nasionalisme di wilayah 3T/perbatasan tumbuh kuat saat negara hadir nyata lewat pelayanan publik, infrastruktur, dan akses ekonomi yang adil, bukan sekadar simbolik atau larangan kaku."
+        ),
+        mkQ(
+          "Dalam sebuah festival budaya internasional, delegasi Indonesia menampilkan tarian tradisional modern yang dikolaborasikan dengan musik kontemporer agar diminati generasi muda dunia. Sikap kebangsaan yang tercermin adalah...",
+          [
+            "Pengikisan jati diri bangsa akibat pengaruh globalisasi bebas",
+            "Diplomasi budaya adaptif tanpa kehilangan akar lokal",
+            "Upaya mengganti seluruh kesenian daerah dengan budaya asing",
+            "Bentuk chauvinisme halus untuk menguasai panggung internasional",
+            "Komersialisasi tradisi yang bertentangan dengan nilai luhur"
+          ],
+          1,
+          "Kunci B. Nasionalisme kultural yang sehat bersifat adaptif dan terbuka: memperkenalkan budaya asli secara kreatif ke dunia internasional tanpa menghilangkan nilai akarnya."
+        ),
+        mkQ(
+          "Organisasi pergerakan nasional pertama yang secara tegas merumuskan tujuan Indonesia merdeka secara politik dan terbuka bagi seluruh golongan tanpa memandang suku atau keturunan adalah...",
+          [
+            "Budi Utomo yang berfokus pada pendidikan Jawa",
+            "Sarekat Dagang Islam yang melindungi pedagang lokal",
+            "Indische Partij yang digagas Tiga Serangkai",
+            "Jong Java yang menghimpun pelajar sekolah menengah",
+            "Taman Siswa yang bergerak di jalur pendidikan rakyat"
+          ],
+          2,
+          "Kunci C. Indische Partij (1912) oleh Douwes Dekker, Cipto Mangunkusumo, dan Suwardi Suryaningrat adalah partai politik pertama yang inklusif lintas golongan dan tegas menuntut kemerdekaan."
         )
       ],
 
@@ -114,6 +150,30 @@
           ],
           2,
           "Kunci C. Integritas menuntut keberanian menolak penyimpangan anggaran negara dan melaporkannya melalui mekanisme resmi (atasan/APIP/WBS), bukan menutupi atau memviralkan."
+        ),
+        mkQ(
+          "Menjelang pilkada, seorang pejabat instansi mengajak pegawai di grup kerja untuk menyukai unggahan kampanye salah satu pasangan calon yang dianggap berjasa pada daerah. Sikap ASN berintegritas adalah...",
+          [
+            "Menyukai unggahan dari akun cadangan agar tidak terdeteksi",
+            "Menjaga netralitas dan tidak mengikuti ajakan tersebut",
+            "Ikut menyukai semua pasangan calon agar terlihat seimbang",
+            "Keluar dari grup kerja tanpa memberitahu atasan langsung",
+            "Menyebarkan tangkapan layar ajakan tersebut ke forum anonim"
+          ],
+          1,
+          "Kunci B. UU ASN 20/2023 dan PP 94/2021 mewajibkan netralitas penuh ASN termasuk di media sosial (tidak memberi like/komentar/dukungan pada paslon). Opsi A dan C tetap melanggar."
+        ),
+        mkQ(
+          "Seorang pegawai melihat mobil dinas kantor dipakai kerabat pejabat untuk wisata keluarga pada akhir pekan. Menurut prinsip integritas dan pengelolaan Barang Milik Negara (BMN), hal tersebut...",
+          [
+            "Wajar selama bahan bakar dibayar sendiri oleh pemakai",
+            "Boleh dilakukan jika pejabat tersebut sedang mengambil cuti",
+            "Melanggar aturan karena BMN khusus kepentingan dinas",
+            "Diperbolehkan asal tidak menabrak atau merusak kendaraan",
+            "Sah apabila telah mendapat persetujuan satpam kantor"
+          ],
+          2,
+          "Kunci C. Barang Milik Negara (kendaraan dinas) hanya boleh digunakan untuk tugas kedinasan. Penggunaan pribadi termasuk penyalahgunaan fasilitas negara."
         )
       ],
 
@@ -267,6 +327,30 @@
           ],
           3,
           "Kunci D. Pasal 14 UUD NRI 1945 membedakan dua pasangan: Grasi & Rehabilitasi = pertimbangan MA (ayat 1); Amnesti & Abolisi = pertimbangan DPR (ayat 2). Trik hafal: GR-MA, AA-DPR."
+        ),
+        mkQ(
+          "Menurut Pasal 23E UUD NRI 1945, hasil pemeriksaan pengelolaan dan tanggung jawab keuangan negara oleh BPK diserahkan kepada lembaga berikut, KECUALI...",
+          [
+            "Dewan Perwakilan Rakyat",
+            "Dewan Perwakilan Daerah",
+            "Dewan Perwakilan Rakyat Daerah",
+            "Mahkamah Konstitusi",
+            "Semua lembaga perwakilan sesuai kewenangannya"
+          ],
+          3,
+          "Kunci D. Pasal 23E ayat (2) UUD 1945 tegas menyebut hasil pemeriksaan BPK diserahkan kepada DPR, DPD, dan DPRD sesuai kewenangannya (bukan Mahkamah Konstitusi)."
+        ),
+        mkQ(
+          "Batas waktu pengesahan RUU yang telah disetujui bersama DPR dan Presiden agar otomatis sah menjadi UU meski tidak ditandatangani Presiden menurut Pasal 20 ayat (5) UUD NRI 1945 adalah...",
+          [
+            "14 hari kerja sejak sidang paripurna",
+            "30 hari sejak RUU disetujui bersama",
+            "45 hari kalender sejak diterima sekretariat",
+            "60 hari sejak masa reses berakhir",
+            "90 hari setelah evaluasi Mahkamah Agung"
+          ],
+          1,
+          "Kunci B. Pasal 20 ayat (5) UUD 1945: apabila dalam waktu 30 hari semenjak RUU disetujui bersama tidak disahkan Presiden, RUU tersebut sah menjadi UU dan wajib diundangkan."
         )
       ],
 
@@ -456,6 +540,42 @@
           ],
           1,
           "Kunci B. Paragraf deduktif: kalimat pertama adalah gagasan utama, sedangkan kalimat kedua & ketiga merupakan bukti penjelas."
+        ),
+        mkQ(
+          "Manakah deretan kata berikut yang seluruhnya merupakan bentuk BAKU menurut KBBI dan EYD V?",
+          [
+            "apotek, praktik, sistem, analisis",
+            "apotik, praktek, sistim, analisa",
+            "apotek, praktek, sistem, analisa",
+            "apotik, praktik, sistem, analisis",
+            "apotek, praktik, sistim, analisis"
+          ],
+          0,
+          "Kunci A. Bentuk baku KBBI: apotek (bukan apotik), praktik (bukan praktek), sistem (bukan sistim), analisis (bukan analisa)."
+        ),
+        mkQ(
+          "Penggunaan tanda baca koma (,) yang TEPAT sesuai EYD V terdapat pada kalimat...",
+          [
+            "Meskipun hujan deras panitia, tetap membuka loket ujian.",
+            "Oleh karena itu, seluruh peserta wajib hadir tepat waktu.",
+            "Peserta membawa kartu ujian, KTP dan, pensil kayu.",
+            "Kepala dinas mengatakan, bahwa layanan dibuka pukul delapan.",
+            "Rapat evaluasi dilaksanakan di, ruang aula lantai dua."
+          ],
+          1,
+          "Kunci B. Ungkapan penghubung antarkalimat seperti 'Oleh karena itu,' wajib diikuti tanda koma. Sebelum 'bahwa' (D) tidak memakai koma."
+        ),
+        mkQ(
+          "Kalimat berikut yang TIDAK mengandung kesalahan pleonasme (pemborosan kata) adalah...",
+          [
+            "Para tamu undangan sekalian dipersilakan duduk kembali.",
+            "Gedung layanan baru itu naik ke atas hingga lima lantai.",
+            "Seluruh berkas pelamar wajib diunggah sebelum pukul 17.00.",
+            "Ia hanya membutuhkan waktu singkat saja untuk melapor.",
+            "Kedua belah pihak saling berjabat tangan satu sama lain."
+          ],
+          2,
+          "Kunci C. Opsi A (para+sekalian), B (naik+ke atas), D (hanya+saja), dan E (saling+satu sama lain) semuanya mengandung pemborosan makna."
         )
       ],
 
@@ -472,6 +592,66 @@
           ],
           2,
           "Kunci C (skor 5). Solutif, empatik, dan tetap patuh prosedur (berkas lengkap). D salah karena melanggar syarat dokumen; A/B/E kaku dan kurang berorientasi pelayanan."
+        ),
+        mkQ(
+          "Seorang warga penyandang tunarungu datang ke loket layanan kependudukan dan kesulitan memahami penjelasan lisan petugas. Langkah pelayanan publik paling tepat (skor 5) adalah...",
+          [
+            "Meminta warga tersebut membawa pendamping keluarga besok",
+            "Gunakan tulisan jelas atau panduan visual secara sabar",
+            "Menunjuk papan pengumuman di dinding agar dibaca sendiri",
+            "Berbicara lebih keras agar warga tersebut bisa mendengar",
+            "Meminta rekan lain menggantikan tugas loket sementara"
+          ],
+          1,
+          "Kunci B (skor 5). Pelayanan publik inklusif: segera adaptasi cara komunikasi memakai teks tertulis/visual yang jelas dengan sikap ramah tanpa menyuruh pulang."
+        ),
+        mkQ(
+          "Anda diminta menyusun ringkasan kebijakan publik menggunakan bantuan AI generatif, tetapi draf yang dihasilkan AI memuat kutipan pasal UU yang ternyata tidak ada. Tindakan paling tepat (skor 5) adalah...",
+          [
+            "Tetap memakai draf AI karena bahasanya sudah sangat rapi",
+            "Verifikasi seluruh pasal ke naskah UU resmi lalu revisi",
+            "Menghapus semua rujukan pasal tanpa mengecek aturan asli",
+            "Mengirim draf mentah ke atasan agar atasan yang mengoreksi",
+            "Menyalahkan aplikasi AI di laporan akhir kegiatan tim"
+          ],
+          1,
+          "Kunci B (skor 5). Isu ASN 2026 (TIK & Profesionalisme): AI hanyalah alat bantu; ASN wajib memverifikasi keakuratan data/hukum ke sumber resmi sebelum digunakan."
+        ),
+        mkQ(
+          "Rekan kerja mengunggah dokumen berisi NIK dan nomor telepon pemohon layanan ke layanan AI publik gratis agar cepat dirapikan tabelnya. Sikap terbaik Anda sesuai UU PDP adalah...",
+          [
+            "Membiarkannya karena dokumen hanya dipakai untuk kerja",
+            "Ingatkan risiko kebocoran data, minta hapus & pakai alat resmi",
+            "Ikut memakai cara yang sama supaya pekerjaan lebih cepat",
+            "Melaporkan langsung ke media massa agar jadi pelajaran",
+            "Meminta rekan menyamarkan nama depan saja tanpa hapus NIK"
+          ],
+          1,
+          "Kunci B (skor 5). UU PDP 27/2022 melarang pengunggahan data pribadi warga (NIK, nomor HP) ke platform pihak ketiga tidak resmi. Edukasi langsung dan arahkan ke perangkat resmi."
+        ),
+        mkQ(
+          "Layanan pengaduan daring instansi Anda mendapat ulasan bintang satu yang viral karena kesalahan miskomunikasi jadwal. Sebagai admin layanan, langkah terbaik Anda adalah...",
+          [
+            "Menghapus ulasan warga tersebut agar reputasi tetap bersih",
+            "Tanggapi sopan, klarifikasi jadwal, dan tindak lanjuti keluhan",
+            "Membalas dengan nada tegas bahwa warga kurang teliti membaca",
+            "Mengabaikan komentar viral sampai ramai sendiri mereda",
+            "Menonaktifkan kolom ulasan publik selama satu bulan penuh"
+          ],
+          1,
+          "Kunci B (skor 5). Pelayanan publik responsif: akui kendala komunikasi secara santun, berikan klarifikasi jelas, dan pastikan kebutuhan warga terselesaikan."
+        ),
+        mkQ(
+          "Saat antrean layanan sedang padat, seorang kenalan lama datang langsung ke samping meja Anda dan meminta berkasnya didahulukan karena terburu-buru. Sikap paling tepat adalah...",
+          [
+            "Mendahulukannya diam-diam agar tidak terlihat warga lain",
+            "Sapa ramah lalu arahkan mengambil nomor antrean sesuai aturan",
+            "Memproses berkasnya saat jam istirahat tanpa mencatat antrean",
+            "Menegurnya keras di depan umum agar warga lain terkesan",
+            "Meminta rekan sebelah meja memproses berkas kenalan itu"
+          ],
+          1,
+          "Kunci B (skor 5). Keadilan layanan dan integritas: tetap ramah secara personal namun tegas menjalankan sistem antrean tanpa privilese."
         ),
         mkQ(
           "Seorang warga marah-marah dan merekam Anda di loket karena mengira berkasnya sengaja diperlambat, padahal keterlambatan terjadi akibat gangguan jaringan pusat. Respons terbaik Anda adalah...",
@@ -859,6 +1039,66 @@
           ],
           1,
           "Kunci B (skor 5). Trik TKP Anti Radikalisme: tanggapi secara tegas namun humanis dan edukatif (ajak dialog nilai toleransi & kode etik ASN), lalu eskalasi lewat jalur resmi bila tetap berulang."
+        ),
+        mkQ(
+          "Sebuah unggahan deepfake AI yang meniru suara pejabat instansi Anda beredar di grup warga dan memicu kepanikan soal penutupan layanan gratis. Langkah paling tepat (skor 5) adalah...",
+          [
+            "Menunggu klarifikasi pusat tanpa melapor ke pimpinan unit",
+            "Laporkan ke humas/IT dan bantu sebarkan klarifikasi resmi",
+            "Membalas pesan di grup dengan opini pribadi tanpa data",
+            "Meneruskan rekaman itu ke grup lain agar warga hati-hati",
+            "Menghapus diri dari seluruh grup warga agar tidak ditanya"
+          ],
+          1,
+          "Kunci B (skor 5). Isu disinformasi AI 2026: segera eskalasi ke humas/CSIRT untuk verifikasi dan bantu sebarluaskan klarifikasi resmi agar hoaks cepat terhenti."
+        ),
+        mkQ(
+          "Anda baru dipindahkan ke unit kerja di daerah dengan bahasa dan adat yang berbeda dari asal Anda, sehingga awalnya rekan kerja terlihat canggung. Langkah sosial budaya terbaik adalah...",
+          [
+            "Tetap bergaul hanya dengan pegawai yang berasal dari daerah sama",
+            "Aktif menyapa, belajar adat setempat, dan jaga sikap inklusif",
+            "Menunggu rekan kerja di unit baru yang lebih dulu mengajak akrab",
+            "Meminta mutasi kembali ke kota asal pada bulan berikutnya",
+            "Membatasi komunikasi sebatas surat dinas formal saja"
+          ],
+          1,
+          "Kunci B (skor 5). Aspek Sosial Budaya: proaktif beradaptasi, menghormati kearifan lokal, dan membangun komunikasi hangat lintas latar belakang."
+        ),
+        mkQ(
+          "Dalam rapat tim lintas generasi, pegawai senior enggan memakai aplikasi pelaporan baru karena merasa rumit, sementara tenggat pelaporan tinggal tiga hari. Tindakan paling tepat adalah...",
+          [
+            "Mengambil alih semua tugas senior agar cepat selesai sendiri",
+            "Dampingi bertahap dengan panduan singkat yang mudah diikuti",
+            "Melaporkan pegawai senior tersebut karena menghambat kerja",
+            "Membiarkannya memakai kertas manual meski melanggar aturan",
+            "Menyuruhnya belajar sendiri lewat video daring di luar kantor"
+          ],
+          1,
+          "Kunci B (skor 5). Kolaborasi & Adaptif: pendampingan empatik dengan panduan praktis menyelesaikan target tepat waktu sekaligus meningkatkan kapasitas tim."
+        ),
+        mkQ(
+          "Atasan memberi tugas mendadak di luar jam kerja pada hari Jumat sore untuk menyiapkan bahan paparan rapat darurat besok pagi, padahal Anda sudah punya agenda santai bersama teman. Sikap profesional adalah...",
+          [
+            "Menolak tegas karena sudah melewati batas jam kerja resmi",
+            "Selesaikan bahan paparan prioritas lalu kabari teman baik-baik",
+            "Menyanggupi tugas tetapi mengerjakannya seadanya saja",
+            "Tidak membalas pesan atasan sampai hari Senin pagi tiba",
+            "Melimpahkan tugas tersebut ke pegawai baru tanpa izin atasan"
+          ],
+          1,
+          "Kunci B (skor 5). Profesionalisme & Komitmen: untuk kepentingan dinas darurat, utamakan tanggung jawab tugas dengan mutu baik sambil berkomunikasi santun soal agenda pribadi."
+        ),
+        mkQ(
+          "Anda menemukan rekan satu tim rutin memotong waktu kerja dua jam lebih awal setiap hari tanpa izin sehingga beban loket menumpuk di rekan lain. Langkah terbaik Anda adalah...",
+          [
+            "Ikut pulang lebih awal agar pembagian kerja terasa adil",
+            "Ajak bicara empat mata baik-baik, eskalasi bila tak berubah",
+            "Menyindir kebiasaan rekan tersebut di grup pesan kantor",
+            "Diam saja dan menanggung seluruh beban kerja setiap hari",
+            "Langsung menyebarkan catatan absensinya ke unit lain"
+          ],
+          1,
+          "Kunci B (skor 5). Profesionalisme & Harmonis: komunikasikan secara konstruktif empat mata terlebih dahulu, lalu gunakan jalur atasan resmi jika pelanggaran disiplin berlanjut."
         )
       ]
     };
