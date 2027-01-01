@@ -13177,3 +13177,182 @@ html.skd-lite body #lesson .lc.materi .sbt {
 html.skd-lite[data-theme="dark"] body #lesson .lc.materi .sbt {
   background: #0F172A !important;
 }
+
+/* ==== v664: Survey Fixes (Drilling Guard, Tryout Pause/Resume, Latihan 10-Soal Sesi) ==== */
+.skd-dr-guard {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #F59E0B;
+  background: #FFFBEB;
+  color: #451A03;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+.skd-dr-guard-t {
+  display: grid;
+  gap: 2px;
+  min-width: 180px;
+  flex: 1;
+}
+.skd-dr-guard-t b { font-size: 14px; font-weight: 800; color: #78350F; }
+.skd-dr-guard-t span { font-size: 12.5px; color: #92400E; line-height: 1.4; }
+.skd-dr-guard-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.skd-dr-gbtn {
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.skd-dr-gbtn.is-keep { background: #FFFFFF; border-color: #D97706; color: #92400E; }
+.skd-dr-gbtn.is-save { background: #102C52; color: #FFFFFF; }
+.skd-dr-gbtn.is-warn { background: #FEE2E2; border-color: #FCA5A5; color: #991B1B; }
+html[data-theme="dark"] .skd-dr-guard {
+  background: #2B2111;
+  border-color: #D97706;
+  color: #FEF3C7;
+}
+html[data-theme="dark"] .skd-dr-guard-t b { color: #FDE68A; }
+html[data-theme="dark"] .skd-dr-guard-t span { color: #FCD34D; }
+html[data-theme="dark"] .skd-dr-gbtn.is-keep { background: #1E293B; border-color: #F59E0B; color: #FDE68A; }
+html[data-theme="dark"] .skd-dr-gbtn.is-save { background: #3B82F6; color: #FFFFFF; }
+html[data-theme="dark"] .skd-dr-gbtn.is-warn { background: #450A0A; border-color: #991B1B; color: #FCA5A5; }
+
+/* Tryout CAT Pause Button & Modal */
+.ar-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.22);
+  background: #FFFFFF;
+  color: #102C52;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ar-pause-btn:hover { background: #EEF3FA; }
+html[data-theme="dark"] .ar-pause-btn {
+  background: #1E293B;
+  border-color: rgba(148, 163, 184, 0.35);
+  color: #E2E8F0;
+}
+.ar-pause-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(15, 23, 42, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.ar-pause-card {
+  width: 100%;
+  max-width: 440px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border-radius: 20px;
+  padding: 22px 20px 20px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.45);
+  text-align: center;
+}
+.ar-pause-ic { font-size: 28px; margin-bottom: 4px; }
+.ar-pause-card h3 { font-size: 20px; font-weight: 800; margin: 0 0 6px; }
+.ar-pause-sub { font-size: 13.5px; color: #475569; line-height: 1.5; margin: 0 0 14px; }
+.ar-pause-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.ar-pause-stats > div {
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+.ar-pause-stats b { display: block; font-size: 16px; font-weight: 800; color: #102C52; }
+.ar-pause-stats span { font-size: 11.5px; color: #64748B; }
+.ar-pause-hist {
+  text-align: left;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+.ar-pause-ht { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #64748B; margin-bottom: 6px; }
+.ar-pause-hist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.ar-pause-hist li { display: flex; justify-content: space-between; font-size: 12.5px; color: #334155; }
+.ar-pause-hist li b { color: #0F172A; font-weight: 700; }
+.ar-pause-acts { display: grid; gap: 8px; }
+.ar-pause-acts .btn { width: 100%; justify-content: center; }
+html[data-theme="dark"] .ar-pause-card { background: #0F172A; color: #F1F5F9; border-color: #334155; }
+html[data-theme="dark"] .ar-pause-sub { color: #94A3B8; }
+html[data-theme="dark"] .ar-pause-stats > div,
+html[data-theme="dark"] .ar-pause-hist { background: #1E293B; border-color: #334155; }
+html[data-theme="dark"] .ar-pause-stats b,
+html[data-theme="dark"] .ar-pause-hist li b { color: #F8FAFC; }
+html[data-theme="dark"] .ar-pause-hist li { color: #CBD5E1; }
+
+.ar-res-top {
+  border-left: 4px solid #D97706 !important;
+  margin-bottom: 14px !important;
+}
+.ar-res-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #92400E;
+  margin-bottom: 6px;
+}
+.ar-res-ph {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #64748B;
+}
+html[data-theme="dark"] .ar-res-hd { color: #FCD34D; }
+html[data-theme="dark"] .ar-res-ph { color: #94A3B8; }
+
+/* Latihan Bab 10-Soal Session Pills */
+.lt-sesi {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  margin: 4px 0 8px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+.lt-sb {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lt-sb span { font-weight: 500; opacity: 0.78; font-size: 11.5px; }
+.lt-sb.done { border-color: #16A34A; color: #166534; background: #F0FDF4; }
+.lt-sb.on { background: #102C52; border-color: #102C52; color: #FFFFFF; }
+.lt-sb.on span { opacity: 0.85; }
+html[data-theme="dark"] .lt-sb { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+html[data-theme="dark"] .lt-sb.done { background: #052E16; border-color: #16A34A; color: #86EFAC; }
+html[data-theme="dark"] .lt-sb.on { background: #3B82F6; border-color: #3B82F6; color: #FFFFFF; }

@@ -401,9 +401,12 @@
 
   dedupAndOrganizeMateri();
 
+  var _lsT1 = 0, _lsT2 = 0;
   function tick() {
-    setTimeout(mountLearningScience, 140);
-    setTimeout(mountLearningScience, 420);
+    clearTimeout(_lsT1);
+    clearTimeout(_lsT2);
+    _lsT1 = setTimeout(mountLearningScience, 140);
+    _lsT2 = setTimeout(mountLearningScience, 420);
   }
 
   window.addEventListener("skd-lesson-change", tick);

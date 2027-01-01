@@ -842,7 +842,7 @@
   var t = 0;
   function sched() {
     clearTimeout(t);
-    t = setTimeout(mountPedagogi, 90);
+    t = setTimeout(mountPedagogi, 120);
   }
 
   function init() {

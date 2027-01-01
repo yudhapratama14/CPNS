@@ -849,8 +849,8 @@
     checkUpdateNotice();
     var les = document.getElementById("lesson");
     if (les) new MutationObserver(sched).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
-    var vt = document.getElementById("view-tryout");
-    if (vt) new MutationObserver(sched).observe(vt, { childList: true, subtree: true });
+    var vt = document.querySelector("#view-tryout .view-inner") || document.getElementById("view-tryout");
+    if (vt) new MutationObserver(sched).observe(vt, { childList: true });
     /* v493: Matikan auto-popup Update Besar agar pengguna tidak terganggu popup bertumpuk.
        Catatan rilis tetap bisa dibaca kapan saja lewat menu Info & FAQ -> Apa yang Baru. */
     window.addEventListener("skd-lesson-change", sched);

@@ -473,12 +473,13 @@
     window.addEventListener("skd-lesson-change", function () { setTimeout(mountTkp45Button, 120); });
     window.addEventListener("skd-artools-ready", function () { setTimeout(mountCatToggle, 80); });
 
-    var vt = document.getElementById("view-tryout");
-    if (vt) new MutationObserver(function () { setTimeout(mountCatToggle, 90); }).observe(vt, { childList: true, subtree: true });
+    var _ft1 = 0, _ft2 = 0, _ft3 = 0;
+    var vt = document.querySelector("#view-tryout .view-inner") || document.getElementById("view-tryout");
+    if (vt) new MutationObserver(function () { clearTimeout(_ft1); _ft1 = setTimeout(mountCatToggle, 140); }).observe(vt, { childList: true });
     var les = document.getElementById("lesson");
-    if (les) new MutationObserver(function () { setTimeout(mountTkp45Button, 120); }).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
+    if (les) new MutationObserver(function () { clearTimeout(_ft2); _ft2 = setTimeout(mountTkp45Button, 160); }).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
     var vp = document.getElementById("view-progres");
-    if (vp) new MutationObserver(function () { setTimeout(mountProgresExclusives, 120); }).observe(vp, { childList: true, attributes: true, attributeFilter: ["class"] });
+    if (vp) new MutationObserver(function () { clearTimeout(_ft3); _ft3 = setTimeout(mountProgresExclusives, 160); }).observe(vp, { childList: true, attributes: true, attributeFilter: ["class"] });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

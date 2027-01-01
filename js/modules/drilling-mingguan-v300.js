@@ -664,7 +664,12 @@
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
       ov.innerHTML = '<div class="skd-drill-box" id="skdDrillBox" tabindex="-1"></div>';
-      ov.addEventListener("click", function (ev) { if (ev.target === ov) closeDrillModal(); });
+      ov.addEventListener("click", function (ev) {
+        if (ev.target === ov) {
+          if (typeof ov._onBackdrop === "function") ov._onBackdrop();
+          else closeDrillModal();
+        }
+      });
       document.body.appendChild(ov);
     }
     var box = ov.querySelector("#skdDrillBox");
@@ -676,11 +681,86 @@
     var timerSec = opts.timerSec || 50;
     var timerOn = opts.autoTimer ? true : (lsGet("skd-dr-timer", "0") === "1");
     var L = ["A", "B", "C", "D", "E"];
+    var curLocked = false;
+
+    function saveCurrentWip() {
+      if (idx >= questions.length) return;
+      var saveIdx = curLocked ? Math.min(questions.length, idx + 1) : idx;
+      saveDrillWip({
+        title: title,
+        questions: questions,
+        idx: saveIdx,
+        score: score,
+        picks: picks,
+        opts: { autoTimer: !!opts.autoTimer, timerSec: timerSec },
+        ts: Date.now()
+      });
+      renderDrillWipBanner();
+    }
+
+    function showExitGuard(mode) {
+      if (idx >= questions.length) {
+        if (mode === "refresh" && onRefresh) onRefresh();
+        else closeDrillModal();
+        return;
+      }
+      var old = box.querySelector("#drExitGuard");
+      if (old) { old.remove(); return; }
+      var g = document.createElement("div");
+      g.id = "drExitGuard";
+      g.className = "skd-dr-guard";
+      g.setAttribute("role", "alertdialog");
+      var isRef = mode === "refresh";
+      g.innerHTML =
+        '<div class="skd-dr-guard-t">' +
+          (isRef
+            ? '<b>Ganti paket soal baru?</b><span>Progres sesi ini (' + (idx + 1) + '/' + questions.length + ') bakal diganti paket baru.</span>'
+            : '<b>Mau jeda dulu?</b><span>Progres Drilling (' + (idx + 1) + '/' + questions.length + ') aman dan bisa dilanjutin kapan aja.</span>') +
+        '</div>' +
+        '<div class="skd-dr-guard-acts">' +
+          '<button type="button" class="skd-dr-gbtn is-keep" id="drGKeep">Lanjut Kerjakan</button>' +
+          (isRef
+            ? '<button type="button" class="skd-dr-gbtn is-warn" id="drGRef">Ya, Acak Baru</button>'
+            : '<button type="button" class="skd-dr-gbtn is-save" id="drGSave">Simpan &amp; Keluar</button><button type="button" class="skd-dr-gbtn is-warn" id="drGDrop">Buang Sesi</button>') +
+        '</div>';
+      var topEl = box.querySelector(".skd-dr-top");
+      if (topEl && topEl.parentNode) topEl.insertAdjacentElement("afterend", g);
+      else box.insertBefore(g, box.firstChild);
+      g.querySelector("#drGKeep").onclick = function () { g.remove(); };
+      if (isRef) {
+        g.querySelector("#drGRef").onclick = function () {
+          g.remove();
+          saveDrillWip(null);
+          renderDrillWipBanner();
+          if (onRefresh) onRefresh();
+        };
+      } else {
+        g.querySelector("#drGSave").onclick = function () {
+          saveCurrentWip();
+          closeDrillModal();
+          if (typeof window.__skdToast === "function") {
+            window.__skdToast("Progres Drilling disimpan! Klik 'Lanjutkan' kapan saja.", 2600);
+          }
+        };
+        g.querySelector("#drGDrop").onclick = function () {
+          saveDrillWip(null);
+          renderDrillWipBanner();
+          closeDrillModal();
+        };
+      }
+    }
+
+    ov._onBackdrop = function () {
+      if (idx >= questions.length) { closeDrillModal(); return; }
+      if (typeof window.__skdToast === "function") {
+        window.__skdToast("Drilling masih jalan! Klik tombol ✕ di pojok kanan kalau mau simpan & keluar.", 2200);
+      }
+    };
 
     if (activeKeyHandler) document.removeEventListener("keydown", activeKeyHandler, true);
     activeKeyHandler = function (ev) {
       if (!ov || ov.hidden) return;
-      if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeDrillModal(); return; }
+      if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); showExitGuard("exit"); return; }
       var k = String(ev.key || "").toUpperCase();
       var optIdx = k >= "1" && k <= "5" ? (+k - 1) : L.indexOf(k);
       if (optIdx >= 0) {
@@ -802,10 +882,11 @@
           '<button type="button" class="skd-dr-act is-sec" id="drRe">' + IC_REFRESH + '<span>Acak Paket Baru</span></button>' +
           '<button type="button" class="skd-dr-act is-pri" id="drNx" hidden><span>' + (idx + 1 >= questions.length ? "Lihat Hasil" : "Soal Berikutnya") + '</span>' + IC_ARROW + '</button>' +
         '</div>';
-      box.querySelector("#drX").onclick = closeDrillModal;
-      box.querySelector("#drRe").onclick = function () { if (onRefresh) onRefresh(); };
+      box.querySelector("#drX").onclick = function () { showExitGuard("exit"); };
+      box.querySelector("#drRe").onclick = function () { showExitGuard("refresh"); };
 
       var locked = false;
+      curLocked = false;
       var qStartMs = Date.now();
       var tBtn = box.querySelector("#drTimerBtn");
       var leftSec = timerSec;
@@ -862,6 +943,7 @@
           if (lpFired) { lpFired = false; return; }
           if (locked) return;
           locked = true;
+          curLocked = true;
           stopDrillTimer();
           var pick = +b.dataset.j, ok = pick === it.a;
           picks[idx] = pick;

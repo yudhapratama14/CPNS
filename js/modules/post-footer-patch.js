@@ -9,6 +9,7 @@
   document.addEventListener('DOMContentLoaded',run);
   window.addEventListener('load',run);
   var peta=document.getElementById('peta');
-  if(peta) new MutationObserver(run).observe(peta,{childList:true,subtree:true});
+  var _pt=0;function sched(){clearTimeout(_pt);_pt=setTimeout(run,180);}
+  if(peta) new MutationObserver(sched).observe(peta,{childList:true});
 })();
 ;
