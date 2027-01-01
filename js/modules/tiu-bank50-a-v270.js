@@ -129,7 +129,7 @@
             "Usulan inovasi Kecamatan Maju harus disertai uji coba terbatas"
           ],
           4,
-          "Kunci E. Silogisme disjungtif: (K atau U) dan ~K menghasilkan U (harus disertai uji coba terbatas)."
+          "Kunci E. Langkah 1: Premis pertama memberi dua pilihan wajib (kajian dampak ATAU uji coba terbatas). Langkah 2: Premis kedua menyatakan pilihan pertama (kajian dampak) tidak tersedia. Langkah 3: Karena salah satu wajib terpenuhi dan pilihan pertama gugur, maka pilihan kedua (harus disertai uji coba terbatas) pasti berlaku."
         ),
         mkQ(
           "Semua dosen tetap wajib meneliti dan mengabdi kepada masyarakat. Sebagian pengajar di Fakultas Teknik tidak melakukan pengabdian masyarakat semester ini. Simpulan yang pasti benar adalah...",
@@ -189,7 +189,7 @@
             "Semua penerima beasiswa menyelesaikan studi tepat waktu"
           ],
           4,
-          "Kunci E. Negasi dari kuantor eksistensial negatif (Ada x yang ~P(x)) adalah kuantor universal positif (Semua x adalah P(x))."
+          "Kunci E. Langkah 1: Pernyataan awal berbunyi 'Ada sebagian yang TIDAK memenuhi syarat'. Langkah 2: Ingkaran (lawan logis) dari 'Ada/Sebagian tidak...' adalah 'Semua memenuhi...'. Langkah 3: Jadi negasinya adalah semua peserta/pegawai memenuhi syarat tersebut (bukan 'tidak ada' atau 'sebagian lain')."
         ),
         mkQ(
           "Semua kendaraan operasional dinas memakai pelat merah. Sebagian kendaraan yang parkir di halaman kantor bukan berpelat merah. Simpulan yang sah adalah...",
@@ -213,7 +213,7 @@
             "Tidak dapat disimpulkan apakah Peraturan Daerah X selaras dengan undang-undang"
           ],
           1,
-          "Kunci B. Modus tollens: P -> Q dan ~Q menghasilkan ~P (Peraturan Daerah X tidak bertentangan dengan undang-undang)."
+          "Kunci B. Langkah 1: Aturan awal berbentuk sebab -> akibat (Jika bertentangan dengan UU, maka dibatalkan). Langkah 2: Fakta di soal menyatakan akibatnya TIDAK terjadi (tidak dibatalkan). Langkah 3: Maka sebabnya pasti tidak terjadi juga, sehingga Peraturan Daerah X tidak bertentangan dengan undang-undang."
         ),
         mkQ(
           "Semua tenaga kesehatan di posko bencana mendapatkan vaksinasi tambahan. Sebagian relawan logistik mendapatkan vaksinasi tambahan. Simpulan yang paling tepat adalah...",
@@ -261,7 +261,7 @@
             "Tidak ada mahasiswa tingkat akhir yang terlambat menyelesaikan modul magang"
           ],
           0,
-          "Kunci A. Silogisme kategoris bentuk Darii (A-I-I): semua M adalah P, sebagian S adalah M, maka sebagian S adalah P."
+          "Kunci A. Langkah 1: Kelompok besar (semua M) pasti punya sifat P. Langkah 2: Sebagian anggota S termasuk ke dalam kelompok M. Langkah 3: Karena sebagian S itu ada di dalam M, maka sebagian S tersebut otomatis ikut memiliki sifat P (bukan semua S, karena sisanya belum tentu masuk M)."
         ),
         mkQ(
           "Bila suhu ruang server melebihi 28 derajat, maka alarm berbunyi. Bila alarm berbunyi, maka pendingin cadangan aktif. Pendingin cadangan aktif, namun listrik gedung utama padam. Simpulan yang sah mengenai suhu ruang server adalah...",

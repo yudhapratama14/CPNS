@@ -5,10 +5,10 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v626";
+  var CUR_VER_CODE = "v627";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
-  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": Upgrade kartu Paket Tryout, Ranking per Instansi & sapu bersih bug tampilan Desktop/HP!";
+  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": Fitur lacak kode via No HP di Progres Saya, penjelasan TIU lebih rinci & render makin ringan!";
   var diagErrors = [];
   function hasUnreadUpdate() {
     try {
@@ -159,7 +159,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v626 (Terbaru):</b> <b>Sapu Bersih Zero-Bug Desktop &amp; HP (390px)</b>: (1) Rapikan badge <code>#kopiHome</code> di HP agar tidak menimpa judul; (2) Pindahkan tombol <b>Tampilan Ringkas</b> ke kanan bawah hero agar tidak menutupi logo SAKU CPNS; (3) Perkuat kontras bar <b>100+ Kontributor</b> di Light Mode &amp; hapus panah liar di Dark Mode; (4) Rapikan dropdown instansi (<code>#arInsIn</code> &amp; <code>#rkInsFilt</code>), sejajarkan tinggi seluruh kartu Paket Tryout, serta beri ruang aman di atas bottom nav HP agar tombol &amp; badge instansi tampil utuh.</li>' +
+            '<li><b>v627 (Terbaru):</b> <b>Perbaikan Survei v626 (#SV-VUZA, #SV-YPRO, #SV-MFW6, #SV-ATQ6)</b>: (1) Optimasi kecepatan &amp; stabilitas di HP Android/Laptop lewat <code>contain: layout style</code> di kartu Tryout/Latihan, <code>content-visibility: auto</code> di 110 kartu Pembahasan Tryout, serta debounce observer; (2) Tambah tombol langsung <b>Lupa Kode? Lacak via No HP</b> di <b>Progres Saya → Pengguna Lama</b> (otomatis rapikan format <code>08</code>/<code>+628</code> + jalur cepat DM admin); (3) Perinci 6 pembahasan TIU (deret, persamaan usia &amp; silogisme) langkah demi langkah tanpa istilah rumit.</li>' +
+            '<li><b>v626:</b> <b>Sapu Bersih Zero-Bug Desktop &amp; HP (390px)</b>: (1) Rapikan badge <code>#kopiHome</code> di HP agar tidak menimpa judul; (2) Pindahkan tombol <b>Tampilan Ringkas</b> ke kanan bawah hero agar tidak menutupi logo SAKU CPNS; (3) Perkuat kontras bar <b>100+ Kontributor</b> di Light Mode &amp; hapus panah liar di Dark Mode; (4) Rapikan dropdown instansi (<code>#arInsIn</code> &amp; <code>#rkInsFilt</code>), sejajarkan tinggi seluruh kartu Paket Tryout, serta beri ruang aman di atas bottom nav HP agar tombol &amp; badge instansi tampil utuh.</li>' +
             '<li><b>v623:</b> Upgrade tampilan seluruh kartu <b>Paket Tryout 1-22 &amp; Paket Acak</b>: header nomor + status (Baru / Dicoba / 110 Soal) lebih ringkas &amp; sejajar, progress bar skor terbaik yang rapi, serta footer tombol Mulai + Ranking simetris di Desktop, HP, maupun Dark Mode.</li>' +
             '<li><b>v621:</b> Tambah <b>24 emblem/logo SVG instansi pusat CPNS 2026</b> (Kemenhut, Kemenkes, Kemenimipas, BPS, Kemenkeu, Kejaksaan, MA, Polri, BIN, BSSN, dll.) langsung di badge Papan Peringkat, filter instansi, dan form kirim skor Tryout (super ringan, tajam di Dark Mode, 100% offline).</li>' +
             '<li><b>v619:</b> <b>Ranking Tryout per Instansi CPNS 2026</b>: peserta kini bisa memilih instansi tujuan dari 24 Instansi Pusat CPNS 2026 saat kirim skor TO dan memfilter Papan Peringkat berdasarkan instansi (peringkat dihitung ulang khusus sesama pelamar instansi tersebut, 100% kompatibel dengan skor ranking lama).</li>' +
@@ -481,7 +482,7 @@
   }
 
   var t = 0;
-  function sched() { clearTimeout(t); t = setTimeout(mountAll, 90); }
+  function sched() { clearTimeout(t); t = setTimeout(mountAll, 220); }
 
   /* ---- Pop-up Update 1x (muncul sekali saja setelah survei selesai, tidak menabrak modal lain) ---- */
   var UPD_KEY = "skd-upd-seen";

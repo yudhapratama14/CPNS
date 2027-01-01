@@ -11386,3 +11386,13 @@ html[data-theme="dark"] .kw-bar .kw-go::after {
     overflow: visible !important;
   }
 }
+
+/* v627 (#SV-VUZA, #SV-YPRO): Optimasi stabilitas & kecepatan render kartu Tryout, Latihan, & 110 soal Pembahasan */
+#ar .card.pk,
+#lesson .qcard {
+  contain: layout style;
+}
+#ar .ar-rev {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}

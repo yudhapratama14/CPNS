@@ -1111,6 +1111,16 @@
       ".skd-link-err{margin-top:9px;padding:9px 12px;border-radius:10px;background:#FEF2F2;border:1px solid rgba(220,38,38,.22);color:#991B1B;font-size:12.5px;line-height:1.5}" +
       "html[data-theme='dark'] .skd-link-err{background:rgba(239,68,68,.14);border-color:rgba(248,113,113,.28);color:#FCA5A5}" +
       ".skd-link-help{margin-top:6px;display:inline-block;background:none;border:0;padding:0;color:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}" +
+      ".skd-lupa-box{margin-top:10px;padding:12px 13px;border-radius:12px;background:rgba(15,41,74,.035);border:1px solid rgba(15,41,74,.1);font-size:12.5px;line-height:1.5}" +
+      "html[data-theme='dark'] .skd-lupa-box{background:rgba(255,255,255,.04);border-color:rgba(148,163,184,.18)}" +
+      ".skd-lupa-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}" +
+      ".skd-lupa-row input{flex:1 1 170px;min-width:0;padding:8px 11px;border-radius:10px;border:1px solid rgba(15,41,74,.18);background:#fff;color:#0F172A;font-size:13px}" +
+      "html[data-theme='dark'] .skd-lupa-row input{background:#1E293B;color:#F8FAFC;border-color:rgba(148,163,184,.26)}" +
+      ".skd-lupa-msg{margin:8px 0 0;font-size:12.3px;font-weight:600;line-height:1.45}" +
+      ".skd-lupa-msg.ok{color:#047857}" +
+      ".skd-lupa-msg.er{color:#B91C1C}" +
+      "html[data-theme='dark'] .skd-lupa-msg.ok{color:#6EE7B7}" +
+      "html[data-theme='dark'] .skd-lupa-msg.er{color:#FCA5A5}" +
       "#skdGhOb{position:fixed;inset:0;z-index:10150;background:rgba(15,23,42,.68);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}" +
       ".skd-gob-card{width:100%;max-width:468px;max-height:92vh;overflow-y:auto;background:#fff;color:#0F172A;border-radius:20px;padding:22px 22px 20px;box-shadow:0 24px 60px rgba(15,23,42,.3);border:1px solid #E2E8F0;border-top:4px solid #102C52}" +
       "html[data-theme='dark'] .skd-gob-card{background:#111827;color:#F8FAFC;border-color:rgba(148,163,184,.2);border-top-color:#3B82F6}" +
@@ -1358,8 +1368,10 @@
               '<button type="button" class="skd-auth-pri" id="skdPgLegBtn" style="flex:none"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan & Pindah ke Google') + '</button>' +
             '</div>' +
             (state.linkErr ? '<div class="skd-link-err">' + state.linkErr + '<br><button type="button" class="skd-link-help" id="skdPgLegHelp">Lupa kode atau butuh bantuan admin? Klik di sini</button></div>' : '') +
-            '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label class="skd-auth-sec" style="padding:7px 12px;font-size:12.2px;display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="skdPgImpIn" accept=".json,application/json" style="display:none">Impor File Cadangan (.json)</label></div>'
-          : '<div class="skd-pg-act"><button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>1. Masuk Google untuk Tautkan Kode</span></button><label class="skd-auth-sec" style="padding:9px 13px;font-size:12.5px;display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="skdPgImpIn" accept=".json,application/json" style="display:none">Impor Cadangan (.json)</label></div>');
+            '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label class="skd-auth-sec" style="padding:7px 12px;font-size:12.2px;display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="skdPgImpIn" accept=".json,application/json" style="display:none">Impor File Cadangan (.json)</label><button type="button" class="skd-auth-sec" id="skdPgLupaTog" style="padding:7px 12px;font-size:12.2px">Lupa Kode? Lacak via No HP</button></div>' +
+            '<div class="skd-lupa-box" id="skdPgLupaBox" hidden><b>Lacak &amp; Pulihkan Kode via Nomor HP</b><div style="opacity:.82;margin-top:2px">Masukkan nomor WhatsApp/HP yang dulu dipakai saat aktivasi kode (format <code>08...</code> atau <code>+628...</code>). Permintaan akan diteruskan ke admin untuk kirim ulang kodemu ke WA tersebut.</div><div class="skd-lupa-row"><input type="tel" id="skdPgLupaHp" placeholder="Contoh: 081234567890" autocomplete="tel"><button type="button" class="skd-auth-pri" id="skdPgLupaGo" style="flex:none;padding:8px 14px;font-size:12.5px">Lacak Kode</button></div><p class="skd-lupa-msg" id="skdPgLupaMsg" role="status" hidden></p><div style="margin-top:6px;font-size:11.8px;opacity:.78">Belum pernah isi nomor HP? <a href="https://ig.me/m/yud.prt" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;text-decoration:underline">DM @yud.prt dengan bukti transfer</a></div></div>'
+          : '<div class="skd-pg-act"><button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>1. Masuk Google untuk Tautkan Kode</span></button><label class="skd-auth-sec" style="padding:9px 13px;font-size:12.5px;display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="skdPgImpIn" accept=".json,application/json" style="display:none">Impor Cadangan (.json)</label><button type="button" class="skd-auth-sec" id="skdPgLupaTog" style="padding:9px 13px;font-size:12.5px">Lupa Kode? Lacak via No HP</button></div>' +
+            '<div class="skd-lupa-box" id="skdPgLupaBox" hidden><b>Lacak &amp; Pulihkan Kode via Nomor HP</b><div style="opacity:.82;margin-top:2px">Masukkan nomor WhatsApp/HP yang dulu dipakai saat aktivasi kode (format <code>08...</code> atau <code>+628...</code>). Permintaan akan diteruskan ke admin untuk kirim ulang kodemu ke WA tersebut.</div><div class="skd-lupa-row"><input type="tel" id="skdPgLupaHp" placeholder="Contoh: 081234567890" autocomplete="tel"><button type="button" class="skd-auth-pri" id="skdPgLupaGo" style="flex:none;padding:8px 14px;font-size:12.5px">Lacak Kode</button></div><p class="skd-lupa-msg" id="skdPgLupaMsg" role="status" hidden></p><div style="margin-top:6px;font-size:11.8px;opacity:.78">Belum pernah isi nomor HP? <a href="https://ig.me/m/yud.prt" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;text-decoration:underline">DM @yud.prt dengan bukti transfer</a></div></div>');
     }
 
     card.innerHTML = headerHtml + tabsHtml + bodyHtml;
@@ -1390,6 +1402,59 @@
       ev.target.value = "";
       if (f) importBackupJsonFile(f);
     };
+    var lupaTog = card.querySelector("#skdPgLupaTog");
+    var lupaBox = card.querySelector("#skdPgLupaBox");
+    var lupaGo = card.querySelector("#skdPgLupaGo");
+    if (lupaTog && lupaBox) {
+      lupaTog.onclick = function () {
+        lupaBox.hidden = !lupaBox.hidden;
+        if (!lupaBox.hidden) {
+          var hpEl = card.querySelector("#skdPgLupaHp");
+          if (hpEl) hpEl.focus();
+        }
+      };
+    }
+    if (lupaGo) {
+      lupaGo.onclick = async function () {
+        var hpEl = card.querySelector("#skdPgLupaHp");
+        var msgEl = card.querySelector("#skdPgLupaMsg");
+        if (!hpEl || !msgEl) return;
+        var hp = String(hpEl.value || "").replace(/[^0-9+]/g, "").replace(/^\+62/, "0").replace(/^62/, "0");
+        msgEl.hidden = false;
+        if (!/^08[0-9]{8,13}$/.test(hp)) {
+          msgEl.className = "skd-lupa-msg er";
+          msgEl.textContent = "Format nomor HP belum valid. Awali dengan 08 atau +628 (10-15 digit).";
+          return;
+        }
+        if (!window.SAKU_ENDPOINT) {
+          msgEl.className = "skd-lupa-msg er";
+          msgEl.textContent = "Server pelacakan belum siap. Coba muat ulang halaman lalu ulangi.";
+          return;
+        }
+        lupaGo.disabled = true;
+        lupaGo.textContent = "Melacak...";
+        msgEl.className = "skd-lupa-msg";
+        msgEl.textContent = "Mengecek nomor HP ke server...";
+        try {
+          var rawD = lget("rk-dev") || "";
+          var dev = /^[a-z0-9]{8,40}$/i.test(rawD) ? rawD : ("sb" + Math.random().toString(36).slice(2, 12));
+          var r = await fetch(window.SAKU_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ a: "pindah-lupa", noHp: hp, dev: dev })
+          });
+          var j = await r.json();
+          msgEl.className = "skd-lupa-msg " + (j && j.ok ? "ok" : "er");
+          msgEl.textContent = (j && (j.pesan || j.err)) || "Permintaan pelacakan terkirim. Cek WhatsApp atau DM @yud.prt jika belum masuk.";
+        } catch (e) {
+          msgEl.className = "skd-lupa-msg er";
+          msgEl.textContent = "Gagal menghubungi server. Pastikan sinyal stabil lalu coba lagi.";
+        } finally {
+          lupaGo.disabled = false;
+          lupaGo.textContent = "Lacak Kode";
+        }
+      };
+    }
   }
 
   function ensureModal() {
