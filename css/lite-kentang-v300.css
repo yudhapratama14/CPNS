@@ -9293,16 +9293,58 @@ html[data-theme="dark"] .pd-gm-ok {
   }
 }
 
-/* v572/v574 (#SV-OQ11): Mode "Teks Saja" untuk pembaca yang lebih nyaman tanpa gambar/coretan stikman */
+/* v572/v574/v640 (#SV-OQ11): Mode "Teks Saja" untuk pembaca yang lebih nyaman tanpa gambar/coretan stikman */
 html.skd-text-only #lesson .lc.materi .dwg,
 html.skd-text-only #lesson .lc.materi .dd,
 html.skd-text-only #lesson .lc.materi .cr-b,
 html.skd-text-only #lesson .lc.materi .skd-buku-card .bk-row svg,
 html.skd-text-only #lesson .lc.materi .skd-buku-card .bk-svg,
 html.skd-text-only #lesson .lc.materi .twk-up-card .bk-svg,
-html.skd-text-only #lesson .skd-tujuan-card .tuj-head svg,
+html.skd-text-only #lesson .skd-tujuan-card .tuj-art,
 html.skd-text-only #lesson .lc.materi .skd-uret-fold {
   display: none !important;
+}
+.skd-txo-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+html.skd-text-only .skd-txo-bar {
+  display: flex;
+}
+.skd-txo-bar button {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #D97706;
+  background: #FFFFFF;
+  color: #92400E;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.skd-txo-bar button:hover {
+  background: #FEF3C7;
+}
+html[data-theme="dark"] .skd-txo-bar {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.34);
+  color: #FDE68A;
+}
+html[data-theme="dark"] .skd-txo-bar button {
+  background: #1E293B;
+  border-color: rgba(251, 191, 36, 0.5);
+  color: #FDE68A;
 }
 
 /* v574: Fix 4 bug overlap hasil audit live Chrome (Tampilan Ringkas vs logo, #pdResumePill, #skdPadBtn vs .lf-toc di HP) */

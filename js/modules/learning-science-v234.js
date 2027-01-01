@@ -13,7 +13,12 @@
    ========================================================================== */
 (function () {
   "use strict";
-  try { if (localStorage.getItem("skd-text-only") === "1") document.documentElement.classList.add("skd-text-only"); } catch (e) {}
+  /* v640: Bersihkan kunci lama agar pengguna tidak terjebak Mode Teks Saja permanen (stikman & coret-coretan hilang) */
+  try { localStorage.removeItem("skd-text-only"); } catch (e) {}
+  try {
+    if (sessionStorage.getItem("skd-text-only-sess") === "1") document.documentElement.classList.add("skd-text-only");
+    else document.documentElement.classList.remove("skd-text-only");
+  } catch (e) {}
 
   var ALL_IDS = [
     "nas", "int", "bela", "pancasila", "uud", "nkri", "bti", "bhs",
@@ -245,15 +250,23 @@
           '<button type="button" class="skd-ls-fzb" onclick="window.__skdStepFz&&window.__skdStepFz(1)" title="Perbesar huruf materi">A+</button>' +
         '</span>';
 
+      function setTextOnlyMode(on) {
+        document.documentElement.classList.toggle("skd-text-only", !!on);
+        try { sessionStorage.setItem("skd-text-only-sess", on ? "1" : "0"); } catch (e) {}
+        document.querySelectorAll('.skd-ls-btn[data-st="textonly"]').forEach(function (x) { x.classList.toggle("is-on", !!on); });
+      }
+
       stageBar.addEventListener("click", function (ev) {
         var b = ev.target.closest && ev.target.closest(".skd-ls-btn");
         if (!b) return;
         var st = b.dataset.st;
         if (st === "textonly") {
-          var on = document.documentElement.classList.toggle("skd-text-only");
-          try { localStorage.setItem("skd-text-only", on ? "1" : "0"); } catch (e) {}
-          document.querySelectorAll('.skd-ls-btn[data-st="textonly"]').forEach(function (x) { x.classList.toggle("is-on", on); });
+          setTextOnlyMode(!document.documentElement.classList.contains("skd-text-only"));
           return;
+        }
+        /* v640: Klik "Lengkap" otomatis menampilkan lagi stikman & gambar coret-coretan */
+        if (st === "all" && document.documentElement.classList.contains("skd-text-only")) {
+          setTextOnlyMode(false);
         }
         stageBar.querySelectorAll('.skd-ls-btn:not([data-st="textonly"])').forEach(function (x) { x.classList.toggle("is-on", x === b); });
         var opened = 0;
@@ -264,6 +277,16 @@
         });
       });
       wrap.appendChild(stageBar);
+
+      var txoBar = document.createElement("div");
+      txoBar.className = "skd-txo-bar";
+      txoBar.innerHTML =
+        '<span><b>Mode Teks Saja aktif:</b> stikman &amp; gambar coret-coretan sedang disembunyikan.</span>' +
+        '<button type="button" data-txo-off="1">Tampilkan Gambar &amp; Stikman</button>';
+      txoBar.addEventListener("click", function (ev) {
+        if (ev.target.closest && ev.target.closest("[data-txo-off]")) setTextOnlyMode(false);
+      });
+      wrap.appendChild(txoBar);
     }
 
     /* B. Pre-Test 1 Soal Kilat ("Uji Insting 15 Detik") */
