@@ -305,9 +305,12 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.id = "skdMiniToBtn";
-    btn.textContent = "⚡ Mini TO (20 soal)";
-    btn.title = "Latihan cepat 20 soal acak TWK & TIU";
-    btn.addEventListener("click", startMiniTo);
+    btn.textContent = "⚡ Mini TO 30 Mnt (35 soal)";
+    btn.title = "Tryout Mini 30 menit: 35 soal proporsional (10 TWK, 11 TIU, 14 TKP)";
+    btn.addEventListener("click", function () {
+      if (typeof window.__skdStartMini35 === "function") window.__skdStartMini35();
+      else startMiniTo();
+    });
     var bat = document.getElementById("skdBatBtn");
     if (bat && bat.parentNode === bar) bar.insertBefore(btn, bat);
     else bar.appendChild(btn);

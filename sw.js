@@ -1,10 +1,10 @@
-const V = 'saku-cpns-v640';
+const V = 'saku-cpns-v641';
 const DATA_CACHE = 'saku-cpns-data-v1';
 const IS_HEAVY_DATA = /\/(?:js\/core\/(?:app-core|app-sync|arena)\.js|js\/data\/|js\/modules\/(?:(?:twk|tiu|tkp)-bank|hots-sulit|stikman-and-live|maskot-and-twk-core)|assets\/fonts\/)/;
 const CORE = [
   "./","index.html","manifest.json","icon-192.png","icon-512.png",
   "css/core.css","css/body.css?v=395","css/ui-upgrade.css?v=288","css/sidebar.css?v=13",
-  "css/ux-plus.css?v=288","css/progres-plus.css?v=5","css/arena-plus.css?v=465","css/extras-v2.css?v=4",
+  "css/ux-plus.css?v=288","css/progres-plus.css?v=5","css/arena-plus.css?v=641","css/extras-v2.css?v=4",
   "css/ux-pro-v116.css?v=5","css/dark-calm-v117.css?v=381","css/perf-v122.css?v=2","css/sidebar-polish-v124.css?v=476",
   "css/progres-premium-v137.css?v=8","css/mobile-ux-v162.css?v=472","css/ux-polish-v178.css?v=1",
   "css/ux-unbelievable-v179.css?v=3","css/ux-beyond-v181.css?v=1","css/ux-labs-v182.css?v=2","css/ux-interactive-v189.css?v=11","css/craft-polish-v253.css?v=510","css/reading-calm-v259.css?v=8","css/features-v270.css?v=2","css/uiux-p0p1-v280.css?v=298","css/uiux-p2-v282.css?v=343","css/uiux-p3-v283.css?v=300","css/materi-pedagogi-v287.css?v=2","css/community-perf-v295.css?v=300","css/progres-pro-v296.css?v=2","css/lite-kentang-v300.css?v=640",
@@ -12,7 +12,7 @@ const CORE = [
   "js/modules/ui-ux-upgrade.js?v=503","js/modules/perf-and-pdf.js?v=549","js/modules/ux-plus.js?v=580",
   "js/modules/progres-and-extras.js?v=549","js/modules/hafalan-uret-svg.js?v=493","js/modules/tkp-materi-luas-674.js?v=394",
   "js/modules/arena-plus.js?v=549","js/modules/scratchpad-battle-sm2.js?v=530","js/modules/ux-pro-v116.js?v=544",
-  "js/modules/ux-pro-v117.js?v=633","js/modules/ux-pro-v118.js?v=366","js/modules/battle-realtime-v118.js?v=625",
+  "js/modules/ux-pro-v117.js?v=641","js/modules/ux-pro-v118.js?v=366","js/modules/battle-realtime-v118.js?v=625",
   "js/modules/user-feedback-v167.js?v=603","js/modules/ux-polish-v178.js?v=3","js/modules/ux-unbelievable-v179.js?v=509",
   "js/modules/ux-beyond-v181.js?v=603","js/modules/ux-labs-v182.js?v=279","js/modules/ux-tiu-twk-labs-v189.js?v=631",
   "js/modules/ux-tkp-mindmap-v189.js?v=279","js/modules/doa-belajar-v210.js?v=493","js/modules/math-frac-v221.js?v=303","js/modules/learning-science-v234.js?v=640","js/modules/announce-v236.js?v=366","js/modules/lab-tab-v238.js?v=491","js/modules/features-v270.js?v=549","js/modules/share-qr-v271.js?v=544","js/modules/uiux-p0p1-v280.js?v=523","js/modules/uiux-p2-v282.js?v=343","js/modules/uiux-p3-v283.js?v=366","js/modules/community-perf-v295.js?v=639",

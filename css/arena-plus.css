@@ -1020,3 +1020,427 @@ html[data-theme="dark"] body #ar .card.ar-juara .arj-un {
     font-size: 20px;
   }
 }
+
+/* ==========================================================================
+   v641: Paket Arena Tryout, CAT BKN Asli, Distribusi Ranking & Analitik Skor
+   ========================================================================== */
+
+/* 1. Header CAT BKN Asli (hanya tampil saat html.cat-bkn-mode aktif) */
+.ar-bkn-bar {
+  display: none;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-bkn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  grid-column: 1 / -1;
+  background: #0F2B4C;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border-bottom: 3px solid #D97706;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-bkn-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-bkn-brand b {
+  background: #FFFFFF;
+  color: #0F2B4C;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-bkn-brand span {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #E2E8F0;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-bkn-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12.5px;
+  color: #CBD5E1;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-bkn-meta b {
+  color: #FFFFFF;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-o {
+  border-radius: 4px !important;
+  border-width: 1.5px !important;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-o.on {
+  background: #EFF6FF !important;
+  border-color: #1D4ED8 !important;
+}
+html.cat-bkn-mode #ar.ar-cat #arN {
+  background: #15803D !important;
+  border-color: #15803D !important;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-nav button {
+  border-radius: 4px !important;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-nav button.done {
+  background: #16A34A !important;
+  border-color: #15803D !important;
+  color: #FFFFFF !important;
+}
+html.cat-bkn-mode #ar.ar-cat .ar-nav button:not(.done):not(.flag):not(.now) {
+  background: #FEE2E2 !important;
+  border-color: #FCA5A5 !important;
+  color: #991B1B !important;
+}
+html[data-theme="dark"].cat-bkn-mode #ar.ar-cat .ar-o.on {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: #60A5FA !important;
+}
+html[data-theme="dark"].cat-bkn-mode #ar.ar-cat .ar-nav button:not(.done):not(.flag):not(.now) {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+  color: #FCA5A5 !important;
+}
+
+/* 2. Indikator manajemen waktu per soal (>90 dtk) & hint keyboard */
+.skd-qt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  font-variant-numeric: tabular-nums;
+}
+.skd-qt-pill.is-slow {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #F59E0B;
+}
+html[data-theme="dark"] .skd-qt-pill {
+  background: #1E293B;
+  color: #CBD5E1;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+html[data-theme="dark"] .skd-qt-pill.is-slow {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FDE68A;
+  border-color: rgba(251, 191, 36, 0.5);
+}
+.ar-kb-hint {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: #64748B;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.ar-kb-hint kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: inherit;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+}
+html[data-theme="dark"] .ar-kb-hint {
+  color: #94A3B8;
+}
+html[data-theme="dark"] .ar-kb-hint kbd {
+  background: #1E293B;
+  border-color: #475569;
+  color: #E2E8F0;
+}
+@media (max-width: 899px) {
+  .ar-kb-hint { display: none; }
+}
+
+/* 3. Evaluasi Kecepatan per Subtes & Ulangi Soal Salah */
+.skd-spd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.skd-spd-it {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.skd-spd-it span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748B;
+}
+.skd-spd-it b {
+  font-size: 19px;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+}
+.skd-spd-it b small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+}
+.skd-spd-it em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+}
+.skd-spd-it.is-ok em { color: #15803D; }
+.skd-spd-it.is-mid em { color: #B45309; }
+.skd-spd-it.is-no em { color: #B91C1C; }
+html[data-theme="dark"] .skd-spd-it {
+  background: #0F172A;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+html[data-theme="dark"] .skd-spd-it b { color: #F8FAFC; }
+html[data-theme="dark"] .skd-spd-it.is-ok em { color: #4ADE80; }
+html[data-theme="dark"] .skd-spd-it.is-mid em { color: #FBBF24; }
+html[data-theme="dark"] .skd-spd-it.is-no em { color: #F87171; }
+.skd-rw-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 4. Bandingkan Skor vs Top 10 Instansi & Distribusi Ranking */
+.skd-vs-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.skd-vs-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+}
+.skd-vs-row .lb {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #334155;
+}
+.skd-vs-row .bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.skd-vs-row .b-me,
+.skd-vs-row .b-t10 {
+  position: relative;
+  height: 20px;
+  border-radius: 6px;
+  background: #F1F5F9;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 11px;
+  color: #1E293B;
+}
+.skd-vs-row .b-me i,
+.skd-vs-row .b-t10 i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgba(16, 44, 82, 0.18);
+  pointer-events: none;
+}
+.skd-vs-row .b-t10 i {
+  background: rgba(245, 166, 35, 0.25);
+}
+.skd-vs-row .b-me span,
+.skd-vs-row .b-t10 span {
+  position: relative;
+  z-index: 1;
+}
+.skd-vs-row em {
+  font-style: normal;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.skd-vs-row em.up { color: #15803D; }
+.skd-vs-row em.dn { color: #B91C1C; }
+html[data-theme="dark"] .skd-vs-row .lb { color: #E2E8F0; }
+html[data-theme="dark"] .skd-vs-row .b-me,
+html[data-theme="dark"] .skd-vs-row .b-t10 {
+  background: #0F172A;
+  color: #E2E8F0;
+}
+html[data-theme="dark"] .skd-vs-row .b-me i { background: rgba(56, 189, 248, 0.24); }
+html[data-theme="dark"] .skd-vs-row .b-t10 i { background: rgba(245, 166, 35, 0.24); }
+html[data-theme="dark"] .skd-vs-row em.up { color: #4ADE80; }
+html[data-theme="dark"] .skd-vs-row em.dn { color: #F87171; }
+
+/* 5. Ranking Filter Bar (Search, Lulus PG, Lompat ke Posisiku) + Distribusi Skor */
+.rk-fgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+.rk-fcol {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rk-fchips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+html[data-theme="dark"] .rk-fchips {
+  border-top-color: rgba(148, 163, 184, 0.16);
+}
+.rk-pg-chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rk-pg-chk input {
+  width: 16px;
+  height: 16px;
+  accent-color: #15803D;
+}
+.rk-pg-ok {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: #DCFCE7;
+  color: #166534;
+  vertical-align: middle;
+}
+html[data-theme="dark"] .rk-pg-ok {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86EFAC;
+}
+.rk-jump-me {
+  padding: 6px 12px !important;
+  font-size: 12.5px !important;
+}
+.rk-tb tr.rk-flash {
+  outline: 2px solid #F59E0B;
+  background: rgba(245, 158, 11, 0.16) !important;
+}
+.skd-rk-dh {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.skd-rk-dh span {
+  font-size: 12px;
+  color: #64748B;
+}
+html[data-theme="dark"] .skd-rk-dh span { color: #94A3B8; }
+.skd-rk-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.skd-rk-br {
+  display: grid;
+  grid-template-columns: 58px 1fr 34px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.skd-rk-br .lb {
+  color: #475569;
+  font-weight: 600;
+}
+.skd-rk-br .tr {
+  height: 12px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  overflow: hidden;
+}
+.skd-rk-br .tr i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #102C52;
+  min-width: 2px;
+}
+.skd-rk-br b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+html[data-theme="dark"] .skd-rk-br .lb { color: #CBD5E1; }
+html[data-theme="dark"] .skd-rk-br .tr { background: #0F172A; }
+html[data-theme="dark"] .skd-rk-br .tr i { background: #F5A623; }
+.skd-rk-est {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.skd-rk-est.is-ok {
+  background: #ECFDF5;
+  color: #166534;
+  border: 1px solid #A7F3D0;
+}
+.skd-rk-est.is-mid {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+.skd-rk-est.is-no {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+html[data-theme="dark"] .skd-rk-est.is-ok {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6EE7B7;
+  border-color: rgba(16, 185, 129, 0.34);
+}
+html[data-theme="dark"] .skd-rk-est.is-mid {
+  background: rgba(245, 158, 11, 0.14);
+  color: #FDE68A;
+  border-color: rgba(245, 158, 11, 0.34);
+}
+html[data-theme="dark"] .skd-rk-est.is-no {
+  background: rgba(239, 68, 68, 0.14);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.34);
+}
+@media (max-width: 640px) {
+  .rk-fgrid { grid-template-columns: 1fr; }
+  .skd-spd-grid { grid-template-columns: 1fr; }
+}
