@@ -354,29 +354,12 @@
 
   function buildCardAnalogy(sid, title) {
     var t = String(title || "").toLowerCase();
-    // Cek dulu daftar spesifik per bab
+    // Hanya cocokkan dari daftar analogi spesifik yang memang sesuai judul kartu (tanpa fallback generik berulang)
     var list = DAILY_ANALOGI[sid] || [];
     for (var i = 0; i < list.length; i++) {
       if (t.indexOf(list[i][0].toLowerCase()) !== -1) return list[i][1];
     }
-    // Cocokkan berdasarkan tipe kartu + konteks bab
-    var base = CHAPTER_FALLBACK_ANALOGI[sid] || "Kayak belajar naik sepeda: pahami dulu pola dasarnya biar saat ketemu soal variasi tetap seimbang dan nggak panik.";
-    if (/jebakan|red flag|pengecoh/.test(t)) {
-      return "Kayak rambu 'hati-hati jalan licin': kalau udah tahu di titik mana orang sering kepeleset, kamu tinggal pelanin langkah dan langsung lihat mana opsi pengecohnya. " + base;
-    }
-    if (/salah kaprah|mitos/.test(t)) {
-      return "Kayak kebiasaan salah yang sering dianggap benar sama banyak orang. Begitu diluruskan sekali, kamu langsung hemat banyak poin dari kesalahan sepele.";
-    }
-    if (/kasus|studi kasus|dilema|simulasi/.test(t)) {
-      return "Kayak latihan nyetir di lapangan sebelum turun ke jalan raya: belajar mutusin langkah terbaik dari cerita nyata biar pas ujian CAT nggak kaget.";
-    }
-    if (/tabel|ringkas|hafalan|daftar|kamus/.test(t)) {
-      return "Kayak daftar kontak cepat di HP: dikumpulin rapi di satu tempat biar pas butuh di soal ujian langsung ketemu tanpa buka-buka catatan lama.";
-    }
-    if (/strategi|langkah|trik|cara|tips/.test(t)) {
-      return "Kayak jalan pintas yang legal dan aman: urutan kerjanya dibikin sistematis supaya soal panjang tetap bisa beres cepat di bawah 1 menit.";
-    }
-    return base;
+    return "";
   }
 
   function ensureCardAnalogies(mat, sid) {
