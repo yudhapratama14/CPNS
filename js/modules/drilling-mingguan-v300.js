@@ -23,9 +23,11 @@
     var mem = typeof navigator.deviceMemory === "number" ? navigator.deviceMemory : 0;
     var cores = typeof navigator.hardwareConcurrency === "number" ? navigator.hardwareConcurrency : 0;
     var isMob = window.innerWidth <= 899;
-    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var saveData = !!(conn && conn.saveData);
+    var slowNet = !!(conn && /^(slow-2g|2g|3g)$/.test(String(conn.effectiveType || "")));
     var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    return (mem > 0 && mem <= 4) || (isMob && cores > 0 && cores <= 4) || saveData || reduceMotion;
+    return (mem > 0 && mem <= 4) || (isMob && cores > 0 && cores <= 4) || saveData || slowNet || reduceMotion;
   }
   function getLitePref() {
     var saved = lsGet(LITE_KEY, "");

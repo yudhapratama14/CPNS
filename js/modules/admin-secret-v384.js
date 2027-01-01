@@ -1302,11 +1302,13 @@
           }
           var blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
           var a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
+          var blobUrl = URL.createObjectURL(blob);
+          a.href = blobUrl;
           a.download = "saku-cpns-admin-backup-" + new Date().toISOString().slice(0, 10) + ".json";
           document.body.appendChild(a);
           a.click();
           a.remove();
+          setTimeout(function () { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 4000);
           notify("Backup JSON lokal diunduh.");
         } catch (e) { notify("Gagal export JSON."); }
       };

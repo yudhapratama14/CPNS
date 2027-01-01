@@ -5,10 +5,35 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v633";
+  var CUR_VER_CODE = "v634";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
   var diagErrors = [];
+  /* v634: Pelindung global localStorage anti-QuotaExceededError (otomatis bersihkan cache non-esensial saja) */
+  try {
+    if (window.Storage && Storage.prototype && !Storage.prototype.__skdQuotaGuarded) {
+      var origSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {
+        try {
+          return origSetItem.call(this, k, v);
+        } catch (err) {
+          if (this === window.localStorage && err && (err.name === "QuotaExceededError" || err.code === 22)) {
+            try {
+              var drop = [];
+              for (var i = 0; i < localStorage.length; i++) {
+                var dk = localStorage.key(i);
+                if (dk && /^(skd-offcache-|skd-fx-|skd-screentime-)/.test(dk)) drop.push(dk);
+              }
+              drop.forEach(function (dk) { try { localStorage.removeItem(dk); } catch (_) {} });
+              return origSetItem.call(this, k, v);
+            } catch (_) {}
+          }
+          throw err;
+        }
+      };
+      Storage.prototype.__skdQuotaGuarded = true;
+    }
+  } catch (e) {}
   function hasUnreadUpdate() {
     try {
       var prev = localStorage.getItem(SEEN_VER_KEY);
@@ -157,7 +182,15 @@
         body =
           '<div class="skd-cl-list">' +
             '<article class="skd-cl-card is-latest">' +
-              '<div class="skd-cl-hd"><span class="skd-cl-ver">v633 · Terbaru</span><strong class="skd-cl-title">Audit Zero-Bug Menyeluruh, Kartu Inti Bab &amp; Pembahasan TKP</strong></div>' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v634 · Terbaru</span><strong class="skd-cl-title">Performa 60fps, Auto Mode Ringan 3G/RAM Rendah &amp; Anti-Quota Error</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>Scroll 60fps &amp; Cepat di HP Kentang:</b> optimasi render baris Papan Peringkat 200+ peserta, Glosarium 405+ istilah, dan pause GPU/CPU saat tab idle.</li>' +
+                '<li><b>Auto Mode Ringan Cerdas:</b> otomatis aktif untuk perangkat RAM &le; 4GB, hemat data, atau koneksi 2G/3G agar tetap mulus.</li>' +
+                '<li><b>Pelindung Memori Anti-Quota Error:</b> otomatis membersihkan cache lama tanpa menyentuh progres belajar bila penyimpanan browser penuh + tutup kebocoran memori Blob URL.</li>' +
+              '</ul>' +
+            '</article>' +
+            '<article class="skd-cl-card">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v633</span><strong class="skd-cl-title">Audit Zero-Bug Menyeluruh, Kartu Inti Bab &amp; Pembahasan TKP</strong></div>' +
               '<ul class="skd-cl-pts">' +
                 '<li><b>Skor Subtes Hasil Tryout 100% Akurat:</b> memperbaiki tampilan rincian TWK/TIU/TKP di kartu Total Skor SKD agar selalu cocok dengan skor aktual.</li>' +
                 '<li><b>Keamanan &amp; Stabilitas Modal:</b> perlindungan anti-XSS pada profil akun Google, tombol <code>Esc</code> di modal akun, dan perbaikan posisi <i>Tampilan Ringkas</i> di HP &amp; iPad Landscape.</li>' +

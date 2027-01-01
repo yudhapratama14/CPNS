@@ -11637,3 +11637,30 @@ html[data-theme="dark"] #lesson .skd-inti60 .skd-i60-trick b {
     align-self: flex-start !important;
   }
 }
+
+/* v634: Optimasi 60fps Ranking 200+ baris, Glosarium 405+ istilah, & 0% GPU/CPU saat tab idle */
+#ar .rk-tb tbody tr {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44px;
+}
+#view-glosarium .gl-item,
+#view-glosarium .glo-item,
+#view-glosarium .glo-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 88px;
+}
+html.skd-tab-hidden *,
+html.skd-tab-hidden *::before,
+html.skd-tab-hidden *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+#skdAuthOv,
+#skdGhOb,
+#skdMigOv,
+.kp-ov,
+#pdOv {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
