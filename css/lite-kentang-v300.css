@@ -10754,3 +10754,53 @@ html[data-theme="dark"] #lesson .mc.done > summary,
 html[data-theme="dark"] #lesson details.mc.done > summary {
   border-left: 3px solid #4ade80 !important;
 }
+
+/* v611 (#SV-W5YL): Pastikan coret-coretan & ilustrasi SVG tetap tajam terbaca di Dark Mode */
+html[data-theme="dark"] #lesson .dwg svg,
+html[data-theme="dark"] #lesson .dd svg,
+html[data-theme="dark"] #lesson .cr-b svg,
+html[data-theme="dark"] #lesson .skd-uret-card svg,
+html[data-theme="dark"] #lesson .skd-buku-card .bk-svg,
+html[data-theme="dark"] #lesson .skd-buku-card .bk-row svg,
+html[data-theme="dark"] #ar .ar-q svg {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
+html[data-theme="dark"] #lesson .dwg .dwc {
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] #lesson .dwg .dw-k {
+  color: #7dd3fc !important;
+}
+
+/* v611 (#SV-YJ2P, #SV-FYR6): Sederhanakan UI HP agar lebih lega, fokus, dan tidak banyak teks/tombol ramai */
+@media (max-width: 899px) {
+  #lesson .skd-how-bar,
+  .skd-ls-lbl {
+    display: none !important;
+  }
+  .skd-ls-stages {
+    padding: 8px 10px !important;
+    gap: 5px !important;
+  }
+  .skd-ls-btn {
+    padding: 5px 9px !important;
+    font-size: 12px !important;
+  }
+  .skd-ls-fz {
+    margin-left: 0 !important;
+  }
+  #skdDrillCard .skd-drill-sub {
+    display: none !important;
+  }
+  #skdDrillCard .skd-drill-grid {
+    gap: 8px !important;
+  }
+  #skdDrillCard .skd-drill-btn small {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+}

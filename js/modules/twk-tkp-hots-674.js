@@ -679,6 +679,66 @@
           ],
           1,
           "Kunci B (skor 5). Profesionalisme & kolaborasi menuntut kedewasaan menerima keputusan bersama dan berkomitmen penuh menyukseskan target tim."
+        ),
+        mkQ(
+          "Seorang warga memprotes keras karena berkasnya ditolak sistem daring, padahal setelah dicek ia hanya salah mengunggah format lampiran. Sikap pelayanan terbaik Anda adalah...",
+          [
+            "Meminta warga membaca ulang panduan sendiri di situs web",
+            "Dengarkan keluhan, tunjukkan cara unggah yang benar",
+            "Menyampaikan bahwa kesalahan unggah sepenuhnya tanggung jawab pemohon",
+            "Meminta warga datang kembali pekan depan saat antrean sepi",
+            "Menyuruh warga meminta bantuan calo di luar kantor layanan"
+          ],
+          1,
+          "Kunci B (skor 5). Pelayanan publik berorientasi solusi: tetap tenang mendengar keluhan lalu membantu langsung menunjukkan langkah perbaikan sesuai prosedur."
+        ),
+        mkQ(
+          "Atasan menugaskan Anda mengelola data sensitif penerima bantuan sosial yang masih dalam tahap verifikasi. Seorang jurnalis meminta bocoran daftar nama sebelum diumumkan resmi. Tindakan Anda adalah...",
+          [
+            "Memberikan sebagian nama dengan syarat tidak disebut sumbernya",
+            "Tolak sopan, arahkan ke saluran humas setelah resmi",
+            "Mengirim daftar lengkap karena menyangkut kepentingan informasi publik",
+            "Meminta izin rekan satu meja untuk membagikan draf data",
+            "Mengunggah draf sementara ke akun pribadi agar lebih transparan"
+          ],
+          1,
+          "Kunci B (skor 5). Data pribadi yang belum final wajib dijaga kerahasiaannya (UU PDP & nilai Loyal/TIK), sambil tetap santun mengarahkan ke kanal humas resmi."
+        ),
+        mkQ(
+          "Di unit kerja baru, Anda mendapati kebiasaan lama pencatatan berkas masih manual sehingga pencarian dokumen sering memakan waktu lama. Langkah adaptif terbaik Anda adalah...",
+          [
+            "Mengikuti cara lama sepenuhnya agar tidak menyinggung senior",
+            "Susun usulan alur digital sederhana dan uji bertahap",
+            "Langsung menghapus semua buku catatan manual tanpa koordinasi",
+            "Mengeluhkan cara kerja unit tersebut di grup pesan lintas dinas",
+            "Mengerjakan arsip sendiri secara digital tanpa berbagi ke tim"
+          ],
+          1,
+          "Kunci B (skor 5). Nilai Adaptif & Kolaboratif: membawa inovasi digital secara terukur, komunikatif, dan bertahap bersama tim."
+        ),
+        mkQ(
+          "Pemerintah menetapkan kebijakan pembatasan ekspor bahan mentah agar diolah di dalam negeri terlebih dahulu guna meningkatkan nilai tambah ekonomi rakyat. Kebijakan ini paling erat mencerminkan...",
+          [
+            "Pasal 33 ayat (3) UUD 1945 dan sila kelima Pancasila",
+            "Pasal 28E ayat (1) UUD 1945 dan sila pertama Pancasila",
+            "Pasal 30 ayat (1) UUD 1945 dan sila kedua Pancasila",
+            "Pasal 27 ayat (1) UUD 1945 dan sila keempat Pancasila",
+            "Pasal 31 ayat (2) UUD 1945 dan sila ketiga Pancasila"
+          ],
+          0,
+          "Kunci A. Pengelolaan sumber daya alam untuk sebesar-besar kemakmuran rakyat diatur Pasal 33 ayat (3) UUD 1945 dan selaras dengan keadilan sosial (sila ke-5)."
+        ),
+        mkQ(
+          "Ketika muncul perbedaan pendapat tajam antarwarga mengenai lokasi pembangunan fasilitas umum desa, pendekatan yang paling mencerminkan sila keempat Pancasila adalah...",
+          [
+            "Menyerahkan keputusan penuh kepada donatur terbesar proyek",
+            "Menggelar musyawarah terbuka dengan data manfaat demi mufakat",
+            "Memilih lokasi dekat rumah tokoh yang paling berpengaruh",
+            "Langsung membatalkan pembangunan agar tidak ada perdebatan",
+            "Menentukan lokasi secara tertutup tanpa melibatkan perwakilan warga"
+          ],
+          1,
+          "Kunci B. Sila keempat mengutamakan musyawarah yang partisipatif dan berbasis data untuk mencapai mufakat demi kepentingan bersama."
         )
       ]
     };
