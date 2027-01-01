@@ -619,7 +619,8 @@
     bar.innerHTML =
       '<button type="button" data-lf="todo" class="' + (curF === "todo" ? "is-on" : "") + '">Belum dikerjakan (' + todoBtns.length + ')</button>' +
       '<button type="button" data-lf="done" class="' + (curF === "done" ? "is-on" : "") + '">Sudah dikerjakan (' + doneBtns.length + ')</button>' +
-      '<button type="button" data-lf="all" class="' + (curF === "all" ? "is-on" : "") + '">Semua (' + btns.length + ')</button>';
+      '<button type="button" data-lf="all" class="' + (curF === "all" ? "is-on" : "") + '">Semua (' + btns.length + ')</button>' +
+      (doneBtns.length ? '<button type="button" class="skd-lt-redo" data-redo="1" title="Hapus riwayat jawaban bab ini agar bisa dikerjakan ulang dari awal">↻ Kerjakan Ulang Bab Ini</button>' : '');
 
     function applyFlt(mode, jump) {
       curF = mode;
@@ -643,6 +644,23 @@
       }
     }
     bar.addEventListener("click", function (ev) {
+      var rb = ev.target && ev.target.closest && ev.target.closest("button[data-redo]");
+      if (rb) {
+        ev.preventDefault();
+        var doReset = function () {
+          try { sessionStorage.setItem(stKey, "all"); } catch (e) {}
+          if (typeof window.__skdResetCurLatihan === "function") {
+            window.__skdResetCurLatihan();
+            if (typeof window.__skdToast === "function") window.__skdToast("✓ Jawaban bab ini direset, silakan kerjakan ulang!", 2400);
+          }
+        };
+        if (typeof window.__skdConfirm === "function") {
+          window.__skdConfirm("Kerjakan Ulang Bab Ini?", "Semua riwayat jawaban latihan di bab ini akan direset supaya bisa kamu kerjakan ulang dari soal nomor 1.", "Ya, Kerjakan Ulang", doReset);
+        } else {
+          doReset();
+        }
+        return;
+      }
       var b = ev.target && ev.target.closest && ev.target.closest("button[data-lf]");
       if (b) applyFlt(b.dataset.lf, true);
     });
@@ -679,6 +697,81 @@
     anchor.insertAdjacentElement("afterend", el);
   }
 
+  /* ---- v653: Kembalikan Timer Fokus Belajar (Pomodoro 25/5 mnt, #pmo) yang bersih & anti-bug ---- */
+  function initPomodoroTimer() {
+    if (document.getElementById("pmo")) return;
+    var FOCUS_SEC = 25 * 60, REST_SEC = 5 * 60;
+    var left = FOCUS_SEC, mode = "focus", running = false, iv = 0;
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "pmo";
+    btn.className = "paused";
+    btn.setAttribute("aria-label", "Timer fokus belajar");
+    btn.title = "Klik untuk mulai/jeda timer fokus 25 menit (klik ↻ untuk reset)";
+    document.body.appendChild(btn);
+
+    function fmtP(s) {
+      var m = Math.floor(s / 60), sc = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(sc).padStart(2, "0");
+    }
+    function renderP() {
+      btn.classList.toggle("run", running && mode === "focus");
+      btn.classList.toggle("rest", running && mode === "rest");
+      btn.classList.toggle("paused", !running);
+      var ic = running ? "⏸" : "⏱";
+      var tag = mode === "rest" ? "Istirahat " : "";
+      btn.innerHTML = '<span class="pmo-ic">' + ic + '</span><span class="pmo-t">' + tag + fmtP(left) + '</span>' +
+        ((running || left < FOCUS_SEC) ? '<span class="pmo-rst" data-pmo-rst="1" title="Reset timer ke 25:00" aria-label="Reset timer">↻</span>' : '');
+    }
+    function stopTick() {
+      if (iv) { clearInterval(iv); iv = 0; }
+      running = false;
+      renderP();
+    }
+    function startTick() {
+      if (iv) clearInterval(iv);
+      running = true;
+      renderP();
+      iv = setInterval(function () {
+        if (document.hidden) return;
+        left--;
+        if (left <= 0) {
+          if (mode === "focus") {
+            try {
+              var tot = jget("skd-pomo-total", { n: 0 });
+              tot.n = (+tot.n || 0) + 1;
+              jset("skd-pomo-total", tot);
+            } catch (e) {}
+            mode = "rest";
+            left = REST_SEC;
+            if (typeof window.__skdToast === "function") window.__skdToast("🎉 25 menit fokus selesai! Istirahat sebentar 5 menit ya.", 4500);
+          } else {
+            mode = "focus";
+            left = FOCUS_SEC;
+            stopTick();
+            if (typeof window.__skdToast === "function") window.__skdToast("⏰ Istirahat selesai, siap lanjut belajar lagi!", 3500);
+            return;
+          }
+        }
+        renderP();
+      }, 1000);
+    }
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (ev.target && ev.target.closest && ev.target.closest("[data-pmo-rst]")) {
+        mode = "focus";
+        left = FOCUS_SEC;
+        stopTick();
+        return;
+      }
+      if (running) stopTick();
+      else startTick();
+    });
+    renderP();
+  }
+
   var t = 0;
   function sched() {
     clearTimeout(t);
@@ -686,6 +779,7 @@
       mountAll();
       mountLatihanSplit();
       mountDailyQuote();
+      initPomodoroTimer();
     }, 120);
   }
   function init() {

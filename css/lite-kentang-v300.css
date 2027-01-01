@@ -12771,3 +12771,89 @@ html[data-theme="dark"] body #lesson .lc.materi details.mc.is-read > summary .mn
 html[data-theme="dark"] body #lesson .lc.materi details.mc.done > summary .mn::before {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2334D399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / contain no-repeat !important;
 }
+
+/* v653: Tombol Kerjakan Ulang Bab Ini & Timer Fokus (#pmo) tampil rapi di Desktop & HP */
+.skd-lt-split .skd-lt-redo {
+  margin-left: auto;
+  border-color: rgba(217, 119, 6, 0.35);
+  background: #FFFBEB;
+  color: #92400E;
+}
+.skd-lt-split .skd-lt-redo:hover {
+  background: #FEF3C7;
+}
+html[data-theme="dark"] .skd-lt-split .skd-lt-redo {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(251, 191, 36, 0.36);
+  color: #FDE68A;
+}
+html body #pmo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  position: fixed !important;
+  left: 14px !important;
+  bottom: 16px !important;
+  z-index: 65 !important;
+  min-height: 36px !important;
+  height: auto !important;
+  width: auto !important;
+  padding: 6px 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(16, 44, 82, 0.16) !important;
+  background: #FFFFFF !important;
+  color: #102C52 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12) !important;
+  opacity: 1 !important;
+}
+html body #pmo.run {
+  background: #102C52 !important;
+  border-color: #102C52 !important;
+  color: #FFFFFF !important;
+}
+html body #pmo.rest {
+  background: #0F766E !important;
+  border-color: #0F766E !important;
+  color: #FFFFFF !important;
+}
+html body #pmo::before {
+  content: none !important;
+}
+html body #pmo > * {
+  display: inline-flex !important;
+}
+html body #pmo .pmo-rst {
+  margin-left: 2px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  font-size: 12px;
+  line-height: 1.2;
+}
+html[data-theme="dark"] body #pmo {
+  background: #131C2E !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  color: #E2E8F0 !important;
+}
+html[data-theme="dark"] body #pmo.run {
+  background: #2563EB !important;
+  border-color: #2563EB !important;
+  color: #FFFFFF !important;
+}
+/* Sembunyikan #pmo saat sedang ujian Tryout CAT atau Mode Fokus */
+body:has(#view-tryout.is-active #ar.ar-cat) #pmo,
+html.skd-focus-mode #pmo,
+html.skd-drill-open #pmo {
+  display: none !important;
+}
+@media (max-width: 899px) {
+  html body #pmo {
+    bottom: calc(var(--bottombar-h, 64px) + env(safe-area-inset-bottom, 0px) + 12px) !important;
+    left: 12px !important;
+    right: auto !important;
+    transform: none !important;
+  }
+}
