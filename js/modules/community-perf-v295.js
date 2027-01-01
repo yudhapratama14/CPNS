@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v611 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v612 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v611 (Terbaru):</b> <b>Perbaikan Survei v609 (#SV-TWWL, #SV-W5YL, #SV-YJ2P, #SV-FYR6)</b>: (1) Pulihkan kompatibilitas pembahasan TO lama sebelum update (urutan paket lama &amp; pencocokan signature universal); (2) Perjelas seluruh coret-coretan &amp; ilustrasi SVG di <b>Dark Mode</b> agar setajam Light Mode; (3) Sederhanakan tampilan &amp; kurangi teks ramai di HP Android agar lebih lega; (4) Tambah 5 soal HOTS baru TWK/TKP 674/2026.</li>' +
+            '<li><b>v612 (Terbaru):</b> <b>Perbaikan Survei v609 Batch 2 (#SV-I4MS, #SV-ALGS, #SV-4HL2)</b>: (1) Upgrade layar pindah web lama dengan deteksi progres lokal (otomatis terbawa saat klik Beralih), tombol <b>Unduh Cadangan (.json)</b>, dan tombol <b>Tutup sementara</b> agar pengguna tidak merasa terkunci; (2) Perinci 13 pembahasan TIU angka demi angka dengan bahasa super sederhana agar jelas asal tiap angkanya.</li>' +
+            '<li><b>v611:</b> <b>Perbaikan Survei v609 (#SV-TWWL, #SV-W5YL, #SV-YJ2P, #SV-FYR6)</b>: (1) Pulihkan kompatibilitas pembahasan TO lama sebelum update (urutan paket lama &amp; pencocokan signature universal); (2) Perjelas seluruh coret-coretan &amp; ilustrasi SVG di <b>Dark Mode</b> agar setajam Light Mode; (3) Sederhanakan tampilan &amp; kurangi teks ramai di HP Android agar lebih lega; (4) Tambah 5 soal HOTS baru TWK/TKP 674/2026.</li>' +
             '<li><b>v609:</b> <b>Perbaikan Survei v604 (#SV-MZPN)</b>: Optimasi kontras <b>Dark Mode</b> untuk seluruh tanda soal yang sudah dikerjakan (nomor soal hijau/merah/kuning di Latihan per Bab &amp; Tryout CAT, opsi terpilih, progress bar &amp; badge bab selesai) agar tetap tajam di iPad/Tablet, HP, maupun Laptop.</li>' +
             '<li><b>v604:</b> <b>Perbaikan Survei v596 Batch 2 (#SV-WHK6, #SV-FRQ3, #SV-DA3W, #SV-WSVN)</b>: (1) Tambah pengaman anti-timpa di auto-sync agar perangkat kosong tidak pernah menimpa cadangan progres di server; (2) Stabilkan tampilan &amp; sentuhan saat mengerjakan soal di HP Android (<code>overflow-anchor: none</code> &amp; <code>touch-action: manipulation</code>); (3) Perinci 9 pembahasan soal TIU hitungan/cerita langkah demi langkah + tambah 5 soal TIU HOTS baru sesuai kisi-kisi Kepmen PANRB 674/2026.</li>' +
             '<li><b>v603:</b> <b>Perbaikan Survei v596 (14 Responden: #SV-W8K4, #SV-M45Z, #SV-6CWF, #SV-5LO9, #SV-FFAM, #SV-AM68)</b>: (1) Perbaiki progres Latihan per Bab yang sebelumnya tidak mencapai 100% jika ada soal salah atau indeks bergeser; (2) Perbaiki fitur <b>Ulangi Soal Salah</b> agar aktif penuh untuk semua pengguna &amp; ganti popup istirahat paksa menjadi toast halus; (3) Munculkan kembali <b>Timer Fokus</b> di HP pada posisi aman di atas bottom bar agar tidak kepencet menu utama; (4) Buat alasan opsi salah lebih spesifik per opsi (tanpa kalimat berulang); (5) Tambah kartu <b>Trik Cepat Mengingat Bab Ini</b> di setiap bab &amp; perlega jarak baca materi.</li>' +

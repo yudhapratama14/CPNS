@@ -154,6 +154,20 @@
         } catch (e) {}
         return "https://sakucpns.my.id/?from=github" + (parts.length ? "#" + parts.join("&") : "");
       }
+      var localSummary = "";
+      try {
+        var prO = JSON.parse(localStorage.getItem("skd-progress") || "{}");
+        var ahA = JSON.parse(localStorage.getItem("arena-hist") || "[]");
+        var stO = JSON.parse(localStorage.getItem("skd-streak") || "{}");
+        var pN = (prO && typeof prO === "object") ? Object.keys(prO).length : 0;
+        var aN = Array.isArray(ahA) ? ahA.length : 0;
+        var sN = (stO && (stO.cur || stO.best)) ? (stO.cur || stO.best) : 0;
+        var bits = [];
+        if (pN) bits.push(pN + " catatan latihan");
+        if (aN) bits.push(aN + " riwayat tryout");
+        if (sN) bits.push("streak " + sN + " hari");
+        if (bits.length) localSummary = bits.join(" · ");
+      } catch (e) {}
       ov.innerHTML =
         '<div class="skd-mig-shell"><div class="skd-mig-card">' +
           '<div class="skd-mig-brand">' +
@@ -172,14 +186,18 @@
             '<div class="skd-mig-item is-g"><b>Belajar Tetap Gratis:</b> Semua 25 Bab Materi TWK/TIU/TKP, Latihan Soal, Tryout CAT 110 Soal &amp; Pembahasan tetap 100% gratis seperti biasa.</div>' +
             '<div class="skd-mig-item"><b>Khusus Pemilik Kode Progres Lama:</b> Kalau sebelumnya kamu sudah pernah aktivasi fitur tambahan <b>Progres Cloud &amp; Audio</b>, <b>tidak perlu bayar lagi</b>. Cukup buka <b>sakucpns.my.id</b> → <b>Progres Saya</b> → masuk Google → tautkan kode lamamu sekali, langsung aktif permanen.</div>' +
           '</div>' +
+          (localSummary
+            ? '<div class="skd-mig-kode" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E3A8A"><div><span>Progres lokal terdeteksi (<b>otomatis ikut terbawa</b> saat klik Beralih):</span><b style="font-size:13px;letter-spacing:0">' + localSummary + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigDlJson">Unduh Cadangan</button></div>'
+            : '') +
           (savedKode
             ? '<div class="skd-mig-kode"><div><span>Kode Progres lama di perangkat ini terdeteksi:</span><b>' + savedKode + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigCopyK">Salin Kode</button></div>'
             : '') +
-          '<a class="skd-mig-go" id="skdMigGo" href="' + destUrl + '"><span id="skdMigGoTx">Beralih ke sakucpns.my.id Sekarang</span><span class="skd-mig-portal" aria-hidden="true"><span class="skd-mig-pring"></span><span class="skd-mig-pcore">→</span></span></a>' +
+          '<a class="skd-mig-go" id="skdMigGo" href="' + destUrl + '"><span id="skdMigGoTx">Beralih &amp; Bawa Progres ke sakucpns.my.id</span><span class="skd-mig-portal" aria-hidden="true"><span class="skd-mig-pring"></span><span class="skd-mig-pcore">→</span></span></a>' +
           '<div class="skd-mig-row">' +
             '<button type="button" class="skd-mig-subbtn" id="skdMigShare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Bagikan ke Teman</span></button>' +
             '<button type="button" class="skd-mig-subbtn" id="skdMigCopyU"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Salin Link</span></button>' +
           '</div>' +
+          '<div style="text-align:center;margin-top:10px"><button type="button" id="skdMigClose" style="background:none;border:0;color:#64748B;font-size:12px;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px 8px">Tutup sementara (cek / simpan progres di web lama dulu)</button></div>' +
         '</div></div>';
       document.documentElement.classList.add("skd-mig-lock");
       document.body.appendChild(ov);
@@ -200,6 +218,29 @@
       if (ck) ck.onclick = function () {
         if (navigator.clipboard) navigator.clipboard.writeText(savedKode.replace(/\s+/g, "")).catch(function () {});
         ck.textContent = "Tersalin ✓";
+      };
+      var dlBtn = document.getElementById("skdMigDlJson");
+      if (dlBtn) dlBtn.onclick = function () {
+        try {
+          var dump = {};
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && /^(skd-|arena-|mat-|wrong-book|rk-nama|sk-done|pd-kode)/.test(k)) dump[k] = localStorage.getItem(k);
+          }
+          var blob = new Blob([JSON.stringify({ v: 1, t: Date.now(), data: dump })], { type: "application/json" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "cadangan-saku-cpns.json";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          dlBtn.textContent = "Terunduh ✓";
+        } catch (e) {}
+      };
+      var clBtn = document.getElementById("skdMigClose");
+      if (clBtn) clBtn.onclick = function () {
+        document.documentElement.classList.remove("skd-mig-lock");
+        ov.remove();
       };
       var cs = document.getElementById("skdMigShare");
       if (cs) cs.onclick = function () {
