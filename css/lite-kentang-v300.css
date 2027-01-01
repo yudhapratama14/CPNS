@@ -10925,9 +10925,11 @@ html[data-theme="dark"] #skdUpdToast .skd-ut-go {
   max-width: 320px;
 }
 #ar .rk-ins {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin-left: 6px;
-  padding: 1.5px 7px;
+  padding: 2px 8px 2px 4px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
@@ -10935,6 +10937,34 @@ html[data-theme="dark"] #skdUpdToast .skd-ut-go {
   color: #1d4ed8;
   border: 1px solid #bfdbfe;
   vertical-align: middle;
+}
+#ar .rk-ins-ic {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+#ar .rk-selwrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 360px;
+}
+#ar .rk-sel-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+#ar .rk-sel-logo:empty {
+  display: none;
+}
+#ar .rk-ins-hd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
 }
 html[data-theme="dark"] #ar .rk-ins {
   background: rgba(59, 130, 246, 0.2);
