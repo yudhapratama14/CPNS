@@ -2488,7 +2488,7 @@ ins("uud","Hak DPR dan hak anggota DPR (Pasal 20A dan 21)",d4);
 ins("uud","Sistem pemerintahan: presidensial",d5);
 ins("uud","Pasal 33 UUD 1945: perekonomian dan asas kekeluargaan",d6);
 ins("uud","Peta hak asasi Pasal 28A sampai 28J",d7);
-ins("nkri","Sejarah bentuk negara",d8);
+/* v652: hapus ilustrasi SVG Sejarah bentuk negara (twk8-nkri) */
 ins("bti","Lambang dan identitas negara",d9);
 }catch(e){console.error(e)}})();
 ;
