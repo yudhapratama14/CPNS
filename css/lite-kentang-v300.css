@@ -10971,3 +10971,288 @@ html[data-theme="dark"] #ar .rk-ins {
   color: #93c5fd;
   border-color: rgba(96, 165, 250, 0.35);
 }
+
+/* v623: Upgrade desain kartu semua Paket Tryout (rapi, simetris, editorial, Light & Dark Mode) */
+#ar .ar-grid {
+  gap: 14px !important;
+}
+#ar .card.pk {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 16px 16px 14px !important;
+  border-radius: 16px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-top: 3px solid #cbd5e1 !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.06) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+#ar .card.pk:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1 !important;
+  border-top-color: #102c52 !important;
+  box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.14) !important;
+}
+#ar .card.pk.pk-new {
+  border-color: #fde68a !important;
+  border-top: 3px solid #d97706 !important;
+  background: linear-gradient(180deg, #fffdf5 0%, #ffffff 42%) !important;
+}
+#ar .card.pk.pk-done {
+  border-top: 3px solid #10b981 !important;
+}
+#ar .card.pk.pk-rand {
+  border-top: 3px solid #102c52 !important;
+}
+#ar .pk-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+}
+#ar .card.pk .pk-no {
+  width: 38px !important;
+  height: 38px !important;
+  margin: 0 !important;
+  border-radius: 11px !important;
+  background: #eff6ff !important;
+  color: #102c52 !important;
+  border: 1px solid #dbeafe !important;
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: none !important;
+}
+#ar .card.pk.pk-new .pk-no {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #fde68a !important;
+}
+#ar .card.pk.pk-done .pk-no {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+}
+#ar .card.pk.pk-rand .pk-no {
+  background: #102c52 !important;
+  color: #ffffff !important;
+  border-color: #102c52 !important;
+}
+#ar .pk-ttl {
+  min-width: 0;
+  flex: 1;
+}
+#ar .card.pk .pk-ttl h3 {
+  margin: 0 !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.015em !important;
+  color: #0f172a !important;
+}
+#ar .pk-meta {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 2px;
+}
+#ar .pk-st,
+#ar .card.pk .ar-new {
+  flex: none;
+  margin: 0 !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+#ar .card.pk .ar-new {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #fcd34d !important;
+}
+#ar .pk-st.is-done {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border-color: #bbf7d0 !important;
+}
+#ar .pk-st.is-rand {
+  background: #e0f2fe !important;
+  color: #075985 !important;
+  border-color: #bae6fd !important;
+}
+#ar .card.pk .pk-desc {
+  margin: 0 0 10px !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: #475569 !important;
+}
+#ar .card.pk .ar-champ:empty {
+  display: none !important;
+}
+#ar .card.pk .ar-champ {
+  margin: 0 0 10px !important;
+  font-size: 12px !important;
+  color: #64748b !important;
+}
+#ar .card.pk .pk-score {
+  display: block !important;
+  margin: 0 0 12px !important;
+  padding: 9px 11px !important;
+  border-radius: 11px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+#ar .pk-sc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.2px;
+  color: #334155;
+  margin-bottom: 6px;
+}
+#ar .pk-sc-row b {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+#ar .pk-sc-row small {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+#ar .pk-sc-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+#ar .pk-sc-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #10b981;
+}
+#ar .card.pk .pk-foot {
+  margin-top: auto !important;
+  padding-top: 12px !important;
+  border-top: 1px solid #f1f5f9 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+#ar .card.pk .pk-go {
+  flex: 1 !important;
+  min-height: 39px !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  justify-content: center !important;
+}
+#ar .card.pk .pk-rk {
+  flex: none !important;
+  min-height: 39px !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  font-size: 12.8px !important;
+  font-weight: 650 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+/* Dark Mode kartu Paket Tryout */
+html[data-theme="dark"] #ar .card.pk {
+  background: #111827 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  border-top-color: rgba(148, 163, 184, 0.34) !important;
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.45) !important;
+}
+html[data-theme="dark"] #ar .card.pk:hover {
+  border-top-color: #3b82f6 !important;
+}
+html[data-theme="dark"] #ar .card.pk.pk-new {
+  background: linear-gradient(180deg, rgba(217, 119, 6, 0.12) 0%, #111827 44%) !important;
+  border-color: rgba(251, 191, 36, 0.28) !important;
+  border-top-color: #f59e0b !important;
+}
+html[data-theme="dark"] #ar .card.pk.pk-done {
+  border-top-color: #34d399 !important;
+}
+html[data-theme="dark"] #ar .card.pk.pk-rand {
+  border-top-color: #3b82f6 !important;
+}
+html[data-theme="dark"] #ar .card.pk .pk-no {
+  background: rgba(59, 130, 246, 0.16) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+html[data-theme="dark"] #ar .card.pk.pk-new .pk-no {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+}
+html[data-theme="dark"] #ar .card.pk.pk-done .pk-no {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+}
+html[data-theme="dark"] #ar .card.pk.pk-rand .pk-no {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+html[data-theme="dark"] #ar .card.pk .pk-ttl h3 {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] #ar .pk-meta,
+html[data-theme="dark"] #ar .card.pk .ar-champ {
+  color: #94a3b8 !important;
+}
+html[data-theme="dark"] #ar .card.pk .pk-desc {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] #ar .pk-st {
+  background: rgba(148, 163, 184, 0.14) !important;
+  color: #cbd5e1 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html[data-theme="dark"] #ar .card.pk .ar-new {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+  border-color: rgba(251, 191, 36, 0.36) !important;
+}
+html[data-theme="dark"] #ar .pk-st.is-done {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.34) !important;
+}
+html[data-theme="dark"] #ar .pk-st.is-rand {
+  background: rgba(56, 189, 248, 0.18) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.32) !important;
+}
+html[data-theme="dark"] #ar .card.pk .pk-score {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+html[data-theme="dark"] #ar .pk-sc-row,
+html[data-theme="dark"] #ar .pk-sc-row b {
+  color: #f1f5f9 !important;
+}
+html[data-theme="dark"] #ar .pk-sc-row small {
+  color: #94a3b8 !important;
+}
+html[data-theme="dark"] #ar .pk-sc-bar {
+  background: rgba(148, 163, 184, 0.2);
+}
+html[data-theme="dark"] #ar .card.pk .pk-foot {
+  border-top-color: rgba(148, 163, 184, 0.14) !important;
+}
