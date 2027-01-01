@@ -11840,3 +11840,103 @@ html[data-theme="dark"] #lesson .cz svg {
     padding: 7px 9px !important;
   }
 }
+
+/* v637 (#71-#85): Mode Sepia bebas kotak putih, Layout Tablet/iPad 2 kolom, Filter A-Z Glosarium & Mikro-interaksi ringan */
+html[data-theme="sepia"] #ar .card.pk,
+html[data-theme="sepia"] #lesson .skd-inti60,
+html[data-theme="sepia"] #lesson .skd-fc-wrap,
+html[data-theme="sepia"] #skdAuthPgCard,
+html[data-theme="sepia"] .skd-cl-card,
+html[data-theme="sepia"] #skdOldMigNotif {
+  background: #fbf6ea !important;
+  border-color: #e5d8bd !important;
+  color: #2c2216 !important;
+}
+html[data-theme="sepia"] #lesson .skd-fc-card,
+html[data-theme="sepia"] #ar .card.pk .pk-score,
+html[data-theme="sepia"] #ar select#arInsIn.nm-in,
+html[data-theme="sepia"] #ar select#rkIns.nm-in,
+html[data-theme="sepia"] #ar select#rkInsFilt.nm-in {
+  background: #f5ecda !important;
+  border-color: #decba8 !important;
+  color: #2c2216 !important;
+}
+html[data-theme="sepia"] #lesson .skd-i60-ttl b,
+html[data-theme="sepia"] #lesson .skd-i60-lead,
+html[data-theme="sepia"] #ar .card.pk .pk-ttl h3,
+html[data-theme="sepia"] .skd-cl-title {
+  color: #1f170e !important;
+}
+html[data-theme="sepia"] #lesson .skd-i60-list > li,
+html[data-theme="sepia"] #ar .card.pk .pk-desc,
+html[data-theme="sepia"] .skd-cl-pts {
+  color: #463724 !important;
+}
+@media (min-width: 768px) and (max-width: 1080px) {
+  #peta .lgrid,
+  #ar .ar-grid,
+  #skdDrillCard .skd-drill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+/* Filter Abjad A-Z Glosarium */
+.skd-glo-az {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0 10px;
+}
+.skd-glo-az button {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.skd-glo-az button.is-on {
+  background: #102c52;
+  border-color: #102c52;
+  color: #ffffff;
+}
+html[data-theme="dark"] .skd-glo-az button {
+  background: #1e293b;
+  border-color: rgba(148, 163, 184, 0.26);
+  color: #cbd5e1;
+}
+html[data-theme="dark"] .skd-glo-az button.is-on {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+html[data-theme="sepia"] .skd-glo-az button {
+  background: #f5ecda;
+  border-color: #decba8;
+  color: #2c2216;
+}
+html[data-theme="sepia"] .skd-glo-az button.is-on {
+  background: #6b4423;
+  border-color: #6b4423;
+  color: #fffbf2;
+}
+/* Skala tipografi harmonis & mikro-interaksi tekan ringan */
+main h1,
+main h2 {
+  letter-spacing: -0.02em;
+}
+html:not(.skd-lite) .btn:active,
+html:not(.skd-lite) .skd-auth-pri:active {
+  transform: scale(0.985);
+}
+@media (max-width: 899px) {
+  .btn,
+  .skd-auth-pri,
+  .skd-auth-sec {
+    min-height: 40px;
+  }
+}

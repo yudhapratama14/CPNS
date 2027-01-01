@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v636";
+  var CUR_VER_CODE = "v637";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
   var diagErrors = [];
@@ -182,7 +182,15 @@
         body =
           '<div class="skd-cl-list">' +
             '<article class="skd-cl-card is-latest">' +
-              '<div class="skd-cl-hd"><span class="skd-cl-ver">v636 · Terbaru</span><strong class="skd-cl-title">Flashcard Kilat 25 Bab, Sleep Timer Audio &amp; Tabel 390px Rapi</strong></div>' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v637 · Terbaru</span><strong class="skd-cl-title">Mode Sepia Nyaman, Layout iPad 2 Kolom &amp; Filter A-Z Glosarium</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>Mode Sepia Halus (Mata Minus Friendly):</b> seluruh kartu materi, flashcard, paket Tryout, dan akun kini serasi warna kertas hangat tanpa kotak putih menyilaukan.</li>' +
+                '<li><b>Layout Tablet/iPad 2 Kolom:</b> grid bab materi, kartu Tryout, dan drilling kini proporsional 2 kolom di layar 768px-1080px.</li>' +
+                '<li><b>Filter Abjad A-Z Glosarium:</b> lompat cepat ke huruf A sampai Z di Glosarium 405+ istilah + mikro-interaksi tekan tombol lebih halus.</li>' +
+              '</ul>' +
+            '</article>' +
+            '<article class="skd-cl-card">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v636</span><strong class="skd-cl-title">Flashcard Kilat 25 Bab, Sleep Timer Audio &amp; Tabel 390px Rapi</strong></div>' +
               '<ul class="skd-cl-pts">' +
                 '<li><b>Flashcard Kilat per Bab:</b> uji hafalan konsep inti &amp; jembatan keledai dalam 1 menit langsung di tiap bab materi (ketuk kartu untuk balik).</li>' +
                 '<li><b>Sleep Timer Pemutar Audio:</b> atur jeda otomatis 15 menit atau 30 menit di bar Audio Ringkasan.</li>' +
@@ -596,6 +604,36 @@
       el.dataset.trapDone = "1";
     });
 
+    // v637: Filter Abjad A-Z instan di Glosarium (.sg-ov / #sgOv)
+    var sgOv = document.querySelector(".sg-ov.is-open, #sgOv:not([hidden])");
+    if (sgOv && !sgOv.querySelector("#skdGloAZ")) {
+      var sgInp = sgOv.querySelector("input[type='search'], input[type='text']");
+      if (sgInp && sgInp.parentNode) {
+        var az = document.createElement("div");
+        az.id = "skdGloAZ";
+        az.className = "skd-glo-az";
+        az.setAttribute("role", "group");
+        az.setAttribute("aria-label", "Filter abjad glosarium");
+        var letters = ["Semua"].concat("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""));
+        az.innerHTML = letters.map(function (ch, idx) {
+          return '<button type="button" data-az="' + (idx === 0 ? "" : ch) + '"' + (idx === 0 ? ' class="is-on"' : '') + '>' + ch + '</button>';
+        }).join("");
+        az.onclick = function (ev) {
+          var b = ev.target && ev.target.closest && ev.target.closest("button[data-az]");
+          if (!b) return;
+          var pick = b.getAttribute("data-az") || "";
+          az.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+          sgOv.querySelectorAll(".sg-it, .sg-item, .glo-it, .glo-item, li").forEach(function (it) {
+            var hd = it.querySelector("b, strong, h4, .sg-t");
+            if (!hd) return;
+            var txt = (hd.textContent || "").trim().toUpperCase();
+            it.style.display = (!pick || txt.charAt(0) === pick) ? "" : "none";
+          });
+        };
+        sgInp.insertAdjacentElement("afterend", az);
+      }
+    }
+
     // #78 & #90: Request pills & Copy Diagnostic Info inside Kotak Saran (.sr-ov)
     var sr = document.querySelector(".sr-ov");
     if (sr && !sr.querySelector(".skd-sr-extras")) {
@@ -700,7 +738,7 @@
     window.addEventListener("skd-lesson-change", sched);
     window.addEventListener("skd-pwa-ready", sched);
     document.addEventListener("click", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest(".sr-cta, [data-saran], #lesson .tabs2 button")) {
+      if (ev.target && ev.target.closest && ev.target.closest(".sr-cta, [data-saran], [data-sg], #lesson .tabs2 button")) {
         setTimeout(sched, 120);
       }
     }, true);
