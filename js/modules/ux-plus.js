@@ -670,40 +670,10 @@
         : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Cetak Bab · Rp10rb</span>';
     }
 
-    // #24 Jump-to-Section TOC (pakai details.mc > summary atau h4 yang aktif di DOM)
+    // v650: Nonaktifkan kotak "Lompat cepat ke bagian" (#skdToc) agar halaman materi lebih bersih
     var oldToc = document.getElementById("skdToc");
+    if (oldToc) oldToc.remove();
     if (materi) {
-      var targets = Array.from(materi.querySelectorAll("details.mc > summary, h4")).filter(function (el) {
-        return el.offsetParent !== null && (el.textContent || "").trim().length > 2;
-      }).slice(0, 14);
-      if (targets.length >= 6) {
-        var toc = oldToc;
-        if (!toc) {
-          toc = document.createElement("details");
-          toc.id = "skdToc";
-          materi.parentNode.insertBefore(toc, materi);
-        }
-        toc.className = "has-items";
-        var links = targets.map(function (el, i) {
-          if (!el.id) el.id = "skd-sec-" + i;
-          var txt = el.textContent.replace(/^\d+\s*/, "").trim().slice(0, 36);
-          return '<a href="#' + el.id + '" data-ti="' + i + '">' + txt + '</a>';
-        }).join("");
-        toc.innerHTML = '<summary>Lompat cepat ke bagian (' + targets.length + ')</summary><div class="toc-links">' + links + '</div>';
-        toc.querySelectorAll("a").forEach(function (a, i) {
-          a.addEventListener("click", function (ev) {
-            ev.preventDefault();
-            var t = targets[i];
-            if (!t) return;
-            var det = t.closest("details");
-            if (det) det.open = true;
-            t.scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-        });
-      } else if (oldToc) {
-        oldToc.remove();
-      }
-
       // #22 Double-click stabilo paragraf
       if (!materi.dataset.skdHl) {
         materi.dataset.skdHl = "1";
@@ -712,8 +682,6 @@
           if (el) el.classList.toggle("skd-hl");
         });
       }
-    } else if (oldToc) {
-      oldToc.remove();
     }
   }
 
