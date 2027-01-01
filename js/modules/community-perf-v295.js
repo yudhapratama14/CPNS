@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v615 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v616 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v615 (Terbaru):</b> Alur migrasi dua arah (tektokan) <b>github.io ↔ sakucpns.my.id</b> kini terarah penuh: setelah klik <b>Unduh Cadangan (.json)</b> di web lama, muncul tombol langsung <b>Lanjut ke sakucpns.my.id &amp; Impor File</b> yang otomatis membuka menu <b>Progres Saya</b> dan menampilkan kartu <b>Langkah 2 dari 2: Pilih File cadangan-saku-cpns.json</b>.</li>' +
+            '<li><b>v616 (Terbaru):</b> Audit &amp; perbaikan 6 bug alur perpindahan domain: (1) Tahan reload saat modal panduan pindah 3 langkah masih dibuka agar tidak berkedip hilang; (2) Setelah impor file <code>.json</code> &amp; reload, otomatis kembali ke halaman <b>Progres Saya</b>; (3) Perkecil ukuran file cadangan <code>.json</code> dengan menyaring cache SW/offline; (4) Smart-merge streak agar streak kemarin tidak terpotong saat gabung progres hari ini; (5) Deteksi juga progres baca materi &amp; drilling di web lama + rapikan Dark Mode kotak panduan unduh.</li>' +
+            '<li><b>v615:</b> Alur migrasi dua arah (tektokan) <b>github.io ↔ sakucpns.my.id</b> kini terarah penuh: setelah klik <b>Unduh Cadangan (.json)</b> di web lama, muncul tombol langsung <b>Lanjut ke sakucpns.my.id &amp; Impor File</b> yang otomatis membuka menu <b>Progres Saya</b> dan menampilkan kartu <b>Langkah 2 dari 2: Pilih File cadangan-saku-cpns.json</b>.</li>' +
             '<li><b>v614:</b> Tambah tombol <b>Impor Cadangan (.json)</b> langsung di halaman <b>Progres Saya</b> (tersedia untuk pengguna gratis, pengguna lama, maupun Saku Pro + otomatis sinkron cloud) agar file <code>cadangan-saku-cpns.json</code> atau <code>progres-KODE.json</code> dari web lama bisa langsung dipulihkan dalam 1 klik.</li>' +
             '<li><b>v613:</b> Tambah notifikasi satu kali (sekali tampil, non-intrusif) di <b>sakucpns.my.id</b> dan panduan di tab Pengguna Lama untuk mengingatkan pengguna lama agar membuka <b>yudhapratama14.github.io/CPNS</b> dulu bila ingin menyimpan/mengunduh cadangan atau membawa progres otomatis.</li>' +
             '<li><b>v612:</b> <b>Perbaikan Survei v609 Batch 2 (#SV-I4MS, #SV-ALGS, #SV-4HL2)</b>: (1) Upgrade layar pindah web lama dengan deteksi progres lokal (otomatis terbawa saat klik Beralih), tombol <b>Unduh Cadangan (.json)</b>, dan tombol <b>Tutup sementara</b> agar pengguna tidak merasa terkunci; (2) Perinci 13 pembahasan TIU angka demi angka dengan bahasa super sederhana agar jelas asal tiap angkanya.</li>' +

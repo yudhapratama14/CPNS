@@ -48,6 +48,12 @@
         "html[data-theme='dark'] .skd-mig-item.is-g{border-left-color:#34D399}" +
         ".skd-mig-kode{margin:0 0 14px;padding:11px 14px;border-radius:12px;background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px}" +
         "html[data-theme='dark'] .skd-mig-kode{background:rgba(16,185,129,.12);border-color:rgba(52,211,153,.28);color:#6EE7B7}" +
+        ".skd-mig-kode.is-b{background:#EFF6FF;border-color:#BFDBFE;color:#1E3A8A}" +
+        "html[data-theme='dark'] .skd-mig-kode.is-b{background:rgba(37,99,235,.16);border-color:rgba(96,165,250,.35);color:#BFDBFE}" +
+        ".skd-mig-dlnote{width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #93C5FD;color:#0F172A;font-size:12.2px;line-height:1.5}" +
+        "html[data-theme='dark'] .skd-mig-dlnote{background:#0F172A;border-color:rgba(96,165,250,.4);color:#E2E8F0}" +
+        ".skd-mig-dlgo{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:9px;background:#102C52;color:#fff;font-weight:700;font-size:12.5px;text-decoration:none}" +
+        "html[data-theme='dark'] .skd-mig-dlgo{background:#2563EB;color:#fff}" +
         ".skd-mig-kode b{font-size:15px;letter-spacing:.08em;display:block;margin-top:2px}" +
         ".skd-mig-copyk{padding:6px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:12px;cursor:pointer}" +
         "@keyframes skdWarpBeam{0%{transform:translateX(-160%) skewX(-24deg);opacity:0}20%{opacity:.95}55%{transform:translateX(260%) skewX(-24deg);opacity:0}100%{transform:translateX(260%) skewX(-24deg);opacity:0}}" +
@@ -158,13 +164,19 @@
       try {
         var prO = JSON.parse(localStorage.getItem("skd-progress") || "{}");
         var ahA = JSON.parse(localStorage.getItem("arena-hist") || "[]");
+        var dhA = JSON.parse(localStorage.getItem("skd-drill-hist") || "[]");
+        var mrO = JSON.parse(localStorage.getItem("mat-read") || "{}");
         var stO = JSON.parse(localStorage.getItem("skd-streak") || "{}");
         var pN = (prO && typeof prO === "object") ? Object.keys(prO).length : 0;
         var aN = Array.isArray(ahA) ? ahA.length : 0;
+        var dN = Array.isArray(dhA) ? dhA.length : 0;
+        var mN = (mrO && typeof mrO === "object") ? Object.keys(mrO).length : 0;
         var sN = (stO && (stO.cur || stO.best)) ? (stO.cur || stO.best) : 0;
         var bits = [];
         if (pN) bits.push(pN + " catatan latihan");
         if (aN) bits.push(aN + " riwayat tryout");
+        if (dN && !pN) bits.push(dN + " sesi drilling");
+        if (mN) bits.push(mN + " bab dibaca");
         if (sN) bits.push("streak " + sN + " hari");
         if (bits.length) localSummary = bits.join(" · ");
       } catch (e) {}
@@ -187,7 +199,7 @@
             '<div class="skd-mig-item"><b>Khusus Pemilik Kode Progres Lama:</b> Kalau sebelumnya kamu sudah pernah aktivasi fitur tambahan <b>Progres Cloud &amp; Audio</b>, <b>tidak perlu bayar lagi</b>. Cukup buka <b>sakucpns.my.id</b> → <b>Progres Saya</b> → masuk Google → tautkan kode lamamu sekali, langsung aktif permanen.</div>' +
           '</div>' +
           (localSummary
-            ? '<div class="skd-mig-kode" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E3A8A"><div><span>Progres lokal terdeteksi (<strong style="font-weight:700">otomatis ikut terbawa</strong> saat klik Beralih):</span><b style="font-size:13px;letter-spacing:0">' + localSummary + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigDlJson">Unduh Cadangan</button></div>'
+            ? '<div class="skd-mig-kode is-b"><div><span>Progres lokal terdeteksi (<strong style="font-weight:700">otomatis ikut terbawa</strong> saat klik Beralih):</span><b style="font-size:13px;letter-spacing:0">' + localSummary + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigDlJson">Unduh Cadangan</button></div>'
             : '') +
           (savedKode
             ? '<div class="skd-mig-kode"><div><span>Kode Progres lama di perangkat ini terdeteksi:</span><b>' + savedKode + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigCopyK">Salin Kode</button></div>'
@@ -225,28 +237,34 @@
           var dump = {};
           for (var i = 0; i < localStorage.length; i++) {
             var k = localStorage.key(i);
-            if (k && /^(skd-|arena-|mat-|wrong-book|rk-nama|sk-done|pd-kode)/.test(k)) dump[k] = localStorage.getItem(k);
+            if (!k || /^(skd-offline-|skd-cache-|skd-sw-|skd-sb-)/.test(k)) continue;
+            if (/^(skd-|arena-|mat-|wrong-book|rk-nama|sk-done|pd-kode)/.test(k)) {
+              var val = localStorage.getItem(k);
+              if (val != null && val.length < 400000) dump[k] = val;
+            }
           }
           var blob = new Blob([JSON.stringify({ v: 1, t: Date.now(), data: dump })], { type: "application/json" });
+          var blobUrl = URL.createObjectURL(blob);
           var a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
+          a.href = blobUrl;
           a.download = "cadangan-saku-cpns.json";
           document.body.appendChild(a);
           a.click();
           a.remove();
+          setTimeout(function () { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }, 4000);
           dlBtn.textContent = "Terunduh ✓";
           var impUrl = "https://sakucpns.my.id/?import=1" + (savedKode ? "#mk=" + savedKode.replace(/\s+/g, "") : "");
           var noteEl = document.getElementById("skdMigDlNote");
           if (!noteEl) {
             noteEl = document.createElement("div");
             noteEl.id = "skdMigDlNote";
-            noteEl.style.cssText = "width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #93C5FD;color:#0F172A;font-size:12.2px;line-height:1.5";
+            noteEl.className = "skd-mig-dlnote";
             dlBtn.parentNode.appendChild(noteEl);
           }
           noteEl.innerHTML =
-            "<div style='margin-bottom:8px'><strong style='font-weight:800;color:#1D4ED8'>Langkah 1 selesai!</strong> File <code style='font-weight:700'>cadangan-saku-cpns.json</code> sudah tersimpan di perangkatmu.</div>" +
+            "<div style='margin-bottom:8px'><strong style='font-weight:800'>Langkah 1 selesai!</strong> File <code style='font-weight:700'>cadangan-saku-cpns.json</code> sudah tersimpan di perangkatmu.</div>" +
             "<div style='margin-bottom:9px'>Sekarang klik tombol di bawah untuk langsung masuk ke halaman <strong style='font-weight:700'>Impor Progres</strong> di <strong style='font-weight:700'>sakucpns.my.id</strong>, lalu pilih file yang barusan diunduh:</div>" +
-            "<a href='" + impUrl + "' style='display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:9px;background:#102C52;color:#fff;font-weight:700;font-size:12.5px;text-decoration:none'>Lanjut ke sakucpns.my.id &amp; Impor File →</a>";
+            "<a class='skd-mig-dlgo' href='" + impUrl + "'>Lanjut ke sakucpns.my.id &amp; Impor File →</a>";
         } catch (e) {}
       };
       var clBtn = document.getElementById("skdMigClose");
@@ -583,11 +601,21 @@
               }
             } else if (k === "skd-streak") {
               var cLast = String(co.last || co.d || ""), lLast = String(lo.last || lo.d || "");
-              var bestV = Math.max(+co.best || 0, +lo.best || 0);
               var cCur = +(co.cur != null ? co.cur : co.n) || 0;
               var lCur = +(lo.cur != null ? lo.cur : lo.n) || 0;
+              var bestV = Math.max(+co.best || 0, +lo.best || 0, cCur, lCur);
               var pick = (cLast > lLast || (cLast === lLast && cCur > lCur)) ? co : lo;
+              var nextCur = +(pick.cur != null ? pick.cur : pick.n) || 0;
+              if (lLast && cLast && lLast > cLast && cCur > lCur) {
+                var dayGap = Math.round((new Date(lLast + "T12:00:00") - new Date(cLast + "T12:00:00")) / 86400000);
+                if (dayGap === 1) {
+                  nextCur = cCur + 1;
+                  bestV = Math.max(bestV, nextCur);
+                }
+              }
               merged = Object.assign({}, pick, { best: bestV });
+              if (pick.cur != null || co.cur != null || lo.cur != null) merged.cur = nextCur;
+              else merged.n = nextCur;
               if (JSON.stringify(merged) !== JSON.stringify(lo)) changed = true;
             } else {
               Object.keys(co).forEach(function (ck) {
@@ -898,6 +926,7 @@
         if (state.sess && hasLocalPro()) {
           try { await syncPushInternal(); } catch (e) {}
         }
+        try { sessionStorage.setItem("skd-open-progres-after-reload", "1"); } catch (e) {}
         toast("Berhasil memulihkan " + n + " data progres dari file cadangan! Memuat ulang...", 3200);
         setTimeout(function () { location.reload(); }, 950);
       } else {
@@ -1608,7 +1637,7 @@
     }
     if (carriedCount > 0) {
       toast("Progres belajarmu dari web lama berhasil terbawa (" + carriedCount + " data)!", 3600);
-      maybeReloadAfterSync();
+      if (!fromGh) maybeReloadAfterSync();
     }
     if (!fromGh && !hashMk && !carriedCount) return false;
 
@@ -1640,11 +1669,17 @@
 
     function closeOb() {
       ov.remove();
+      if (carriedCount > 0) maybeReloadAfterSync();
     }
 
     function goProgres() {
-      closeOb();
+      ov.remove();
       if (hashMk) activeFlowTab = "lama";
+      if (carriedCount > 0) {
+        try { sessionStorage.setItem("skd-open-progres-after-reload", "1"); } catch (e) {}
+        maybeReloadAfterSync();
+        return;
+      }
       renderButtons();
       var nb = document.querySelector('#nav .nav-btn[data-view="progres"]');
       if (nb) nb.click();
@@ -1763,6 +1798,15 @@
     renderButtons();
     setTimeout(renderPdGmailSlot, 600);
     hookAutoSync();
+    try {
+      if (sessionStorage.getItem("skd-open-progres-after-reload") === "1") {
+        sessionStorage.removeItem("skd-open-progres-after-reload");
+        setTimeout(function () {
+          var nb = document.querySelector('#nav .nav-btn[data-view="progres"]');
+          if (nb) nb.click();
+        }, 120);
+      }
+    } catch (e) {}
     var cameFromGh = await checkFromGithubOnboarding();
     var loggedInJustNow = await handleAuthCallback();
     if (!loggedInJustNow && state.sess) {
