@@ -118,36 +118,71 @@
         '<rect x="464" y="142" width="152" height="52" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>' +
         '<text x="540" y="164" text-anchor="middle" font-size="17" font-weight="900" fill="#0369A1">8 Helai</text>' +
         '<text x="540" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B">Bulu Ekor</text>' +
-        /* Kotak SILA 2 + 2 Stikman saling menolong */
-        '<rect x="24" y="226" width="288" height="118" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>' +
+        /* Kotak SILA 2 + Ilustrasi adegan menolong korban bencana + simbol Rantai */
+        '<rect x="24" y="226" width="288" height="126" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>' +
         '<text x="38" y="249" font-size="12.5" font-weight="900" fill="#9F1239">SILA 2 (Rantai · Kemanusiaan)</text>' +
         '<text x="38" y="270" font-size="11.2" font-weight="700" fill="#1E293B">Empati, HAM, Anti-Bullying,</text>' +
         '<text x="38" y="287" font-size="11.2" fill="#475569">Tolong korban bencana,</text>' +
         '<text x="38" y="304" font-size="11.2" fill="#475569">perlakuan sama derajat.</text>' +
-        '<text x="38" y="327" font-size="10.5" font-weight="800" fill="#BE123C">Kata kunci: rasa kemanusiaan</text>' +
-        '<g stroke="#102C52" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
-        '<path d="M220 326 H298" stroke="#FDA4AF" stroke-width="2"/>' +
-        '<circle cx="240" cy="272" r="7" fill="#FFE4E6"/><circle cx="238.5" cy="271" r="0.8" fill="#102C52"/><circle cx="242.5" cy="271" r="0.8" fill="#102C52"/><path d="M238 274.5 Q240.5 276.5 243 274.5" stroke-width="1.2"/>' +
-        '<path d="M240 279 L240 303 M240 287 L258 294 M240 288 L229 297 M240 303 L232 324 M240 303 L248 324"/>' +
-        '<circle cx="277" cy="280" r="7" fill="#FFFFFF"/><circle cx="275" cy="279" r="0.8" fill="#102C52"/><circle cx="279" cy="279" r="0.8" fill="#102C52"/><path d="M275 282.5 Q277 284 279 282.5" stroke-width="1.2"/>' +
-        '<path d="M277 287 L277 308 M277 295 L258 294 M277 296 L288 304 M277 308 L270 324 M277 308 L285 324"/>' +
-        '<path d="M258 267 C258 263 253 263 253 267 C253 270 258 273 258 273 C258 273 263 270 263 267 C263 263 258 263 258 267 Z" fill="#E11D48" stroke="none"/>' +
+        '<text x="38" y="333" font-size="10.5" font-weight="800" fill="#BE123C">Kata kunci: rasa kemanusiaan</text>' +
+        '<g stroke-linecap="round" stroke-linejoin="round">' +
+        /* Latar adegan & simbol rantai emas kecil */
+        '<rect x="210" y="248" width="92" height="92" rx="12" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.4"/>' +
+        '<ellipse cx="256" cy="330" rx="34" ry="5" fill="#FFE4E6"/>' +
+        /* Simbol Rantai di pojok kanan atas adegan */
+        '<rect x="275" y="254" width="10" height="6" rx="3" fill="none" stroke="#D97706" stroke-width="1.8"/>' +
+        '<rect x="282" y="254" width="10" height="6" rx="3" fill="none" stroke="#D97706" stroke-width="1.8"/>' +
+        /* Hati merah empati */
+        '<path d="M256 265 C256 261 250.5 261 250.5 265 C250.5 268.5 256 272 256 272 C256 272 261.5 268.5 261.5 265 C261.5 261 256 261 256 265 Z" fill="#E11D48"/>' +
+        /* Tokoh 1 (Relawan/Penolong baju biru navy) */
+        '<path d="M229 306 L225 327 M239 306 L243 327" stroke="#1E293B" stroke-width="3" fill="none"/>' +
+        '<path d="M226 286 Q234 282 242 286 L244 307 H224 Z" fill="#102C52"/>' +
+        '<path d="M241 291 L256 297" stroke="#FDBA74" stroke-width="3.2" fill="none"/>' +
+        '<path d="M226 291 L219 301" stroke="#FDBA74" stroke-width="3" fill="none"/>' +
+        '<circle cx="234" cy="276" r="8.5" fill="#FFEDD5" stroke="#102C52" stroke-width="1.6"/>' +
+        '<path d="M226 274 Q234 265 242 273" fill="#1E293B"/>' +
+        '<circle cx="232" cy="276" r="1" fill="#102C52"/><circle cx="237" cy="276" r="1" fill="#102C52"/>' +
+        '<path d="M232 279.5 Q234.5 281.5 237 279.5" stroke="#102C52" stroke-width="1.2" fill="none"/>' +
+        /* Tokoh 2 (Warga ditolong baju merah-oranye, pegang tangan) */
+        '<path d="M271 309 L267 327 M280 309 L285 327" stroke="#1E293B" stroke-width="3" fill="none"/>' +
+        '<path d="M268 290 Q276 286 284 290 L285 310 H267 Z" fill="#E11D48"/>' +
+        '<path d="M269 295 L256 297" stroke="#FDBA74" stroke-width="3.2" fill="none"/>' +
+        '<path d="M283 295 L291 304" stroke="#FDBA74" stroke-width="3" fill="none"/>' +
+        '<circle cx="276" cy="280" r="8.5" fill="#FFEDD5" stroke="#102C52" stroke-width="1.6"/>' +
+        '<path d="M268 278 Q276 269 284 277" fill="#334155"/>' +
+        '<circle cx="273.5" cy="280" r="1" fill="#102C52"/><circle cx="278.5" cy="280" r="1" fill="#102C52"/>' +
+        '<path d="M273.5 283.5 Q276 285.5 278.5 283.5" stroke="#102C52" stroke-width="1.2" fill="none"/>' +
+        /* Kotak bantuan kecil */
+        '<rect x="249" y="315" width="14" height="12" rx="2" fill="#FDE68A" stroke="#D97706" stroke-width="1.3"/>' +
+        '<path d="M256 317 V325 M252 321 H260" stroke="#DC2626" stroke-width="1.6"/>' +
         '</g>' +
-        /* Kotak SILA 5 + Stikman pegang timbangan adil */
-        '<rect x="328" y="226" width="288" height="118" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+        /* Kotak SILA 5 + Ilustrasi tokoh pegang timbangan keadilan + Padi Kapas */
+        '<rect x="328" y="226" width="288" height="126" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
         '<text x="342" y="249" font-size="12.5" font-weight="900" fill="#065F46">SILA 5 (Padi Kapas · Keadilan)</text>' +
         '<text x="342" y="270" font-size="11.2" font-weight="700" fill="#1E293B">Kesejahteraan, Gaji layak,</text>' +
         '<text x="342" y="287" font-size="11.2" fill="#475569">BPJS, subsidi tepat sasaran,</text>' +
         '<text x="342" y="304" font-size="11.2" fill="#475569">seimbang hak &amp; kewajiban.</text>' +
-        '<text x="342" y="327" font-size="10.5" font-weight="800" fill="#047857">Kata kunci: adil &amp; sejahtera</text>' +
-        '<g stroke="#102C52" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
-        '<path d="M524 326 H602" stroke="#6EE7B7" stroke-width="2"/>' +
-        '<circle cx="563" cy="272" r="7" fill="#D1FAE5"/><circle cx="561" cy="271" r="0.8" fill="#102C52"/><circle cx="565" cy="271" r="0.8" fill="#102C52"/><path d="M560.5 274.5 Q563 276.5 565.5 274.5" stroke-width="1.2"/>' +
-        '<path d="M563 279 L563 304 M563 288 L541 283 M563 288 L585 283 M563 304 L555 324 M563 304 L571 324"/>' +
-        '<path d="M541 283 L535 296 H547 Z" fill="#FEF3C7" stroke="#059669" stroke-width="1.6"/>' +
-        '<path d="M585 283 L579 296 H591 Z" fill="#FEF3C7" stroke="#059669" stroke-width="1.6"/>' +
-        '<text x="541" y="307" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065F46" stroke="none">Hak</text>' +
-        '<text x="585" y="307" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065F46" stroke="none">Wajib</text>' +
+        '<text x="342" y="333" font-size="10.5" font-weight="800" fill="#047857">Kata kunci: adil &amp; sejahtera</text>' +
+        '<g stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="514" y="248" width="92" height="92" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.4"/>' +
+        '<ellipse cx="560" cy="330" rx="34" ry="5" fill="#D1FAE5"/>' +
+        /* Hiasan tangkai padi kecil kiri atas */
+        '<path d="M521 266 Q523 257 528 254" stroke="#D97706" stroke-width="1.6" fill="none"/>' +
+        '<circle cx="525" cy="257" r="2" fill="#F59E0B"/><circle cx="522" cy="261" r="2" fill="#F59E0B"/>' +
+        /* Tokoh ASN adil berbaju hijau-emerald */
+        '<path d="M555 308 L552 327 M565 308 L568 327" stroke="#1E293B" stroke-width="3" fill="none"/>' +
+        '<path d="M551 286 Q560 282 569 286 L571 309 H549 Z" fill="#059669"/>' +
+        '<path d="M550 291 L536 286 M570 291 L584 286" stroke="#FDBA74" stroke-width="3.2" fill="none"/>' +
+        '<circle cx="560" cy="276" r="8.5" fill="#FFEDD5" stroke="#102C52" stroke-width="1.6"/>' +
+        '<path d="M552 274 Q560 265 568 273" fill="#1E293B"/>' +
+        '<circle cx="557.5" cy="276" r="1" fill="#102C52"/><circle cx="562.5" cy="276" r="1" fill="#102C52"/>' +
+        '<path d="M557.5 279.5 Q560 281.5 562.5 279.5" stroke="#102C52" stroke-width="1.2" fill="none"/>' +
+        /* Batang & piringan timbangan emas seimbang */
+        '<path d="M530 286 H590" stroke="#B45309" stroke-width="2.2"/>' +
+        '<path d="M532 286 L525 300 H539 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>' +
+        '<path d="M588 286 L581 300 H595 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>' +
+        '<text x="532" y="312" text-anchor="middle" font-size="8.5" font-weight="900" fill="#065F46">Hak</text>' +
+        '<text x="588" y="312" text-anchor="middle" font-size="8.5" font-weight="900" fill="#065F46">Wajib</text>' +
         '</g>' +
         '</svg>'
     },
