@@ -94,7 +94,7 @@
             "skd-drill-types", "skd-streak", "skd-day", "skd-actlog",
             "skd-read-babs", "rk-nama", "skd-nama", "skd-target", "skd-plan",
             "skd-pomo-total", "skd-freeze", "skd-roadmap-30", "skd-custom-plan",
-            "skd-todo-v454", "skd-notes", "skd-bookmarks-v419", "wrong-book"
+            "skd-todo-v454", "skd-notes", "skd-bab-hl", "skd-bookmarks-v419", "wrong-book"
           ];
           var coreKeys = [
             "skd-progress", "skd-lt-state", "skd-bab-hwm", "skd-mat-100",
@@ -306,7 +306,7 @@
     "wrong-book", "skd-radar", "skd-radar-to", "skd-day", "skd-glo", "rk-nama", "rk-instansi",
     "skd-nama", "skd-onb", "skd-plan", "skd-target", "skd-skorlog", "skd-pers",
     "skd-streak", "skd-freeze", "mat-read", "mat-paham", "sk-done", "skd-actlog", "skd-time",
-    "skd-pg-prof", "skd-pomo-total", "skd-fav-q", "skd-notes", "skd-sm2",
+    "skd-pg-prof", "skd-pomo-total", "skd-fav-q", "skd-notes", "skd-bab-hl", "skd-sm2",
     "skd-bookmarks-v419", "skd-todo-v454", "skd-read-babs", "skd-last-bab",
     "skd-screentime-v452", "skd-read-pos-v1", "skd-mat-marks-v1",
     "pd-kode", "pd-nama", "skd-bookmarks", "skd-audio-unlocked", "skd-goal",
@@ -520,7 +520,7 @@
 
   var MERGE_OBJ_KEYS = {
     "skd-progress": 1, "skd-lt-state": 1, "mat-read": 1, "mat-paham": 1,
-    "skd-bab-hwm": 1, "skd-mat-100": 1, "sk-done": 1, "skd-notes": 1,
+    "skd-bab-hwm": 1, "skd-mat-100": 1, "sk-done": 1, "skd-notes": 1, "skd-bab-hl": 1,
     "arena-best": 1, "skd-read-babs": 1, "skd-radar": 1, "skd-radar-to": 1,
     "skd-actlog": 1, "skd-day": 1, "skd-streak": 1
   };
