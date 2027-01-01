@@ -89,6 +89,46 @@
     );
 
     add("nas",
+      '<h4>Wawasan Kebangsaan &amp; 4 Konsensus Dasar</h4>' +
+      '<div class="mc-cx" style="margin:10px 0 14px;padding:14px;border-radius:14px;background:#FFFDF5;border:1.5px dashed #D97706">' +
+      '<svg viewBox="0 0 640 235" width="100%" role="img" aria-label="Ilustrasi stikman Wawasan Kebangsaan dan 4 Konsensus Dasar">' +
+      '<text x="320" y="26" text-anchor="middle" font-family="Coret,cursive" font-size="18" font-weight="700" fill="#102C52">WAWASAN KEBANGSAAN = CARA PANDANG SATU BANGSA</text>' +
+      /* 4 Pilar Konsensus Dasar */
+      '<g font-weight="800">' +
+      '<rect x="20" y="42" width="142" height="46" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/><text x="91" y="63" text-anchor="middle" font-size="13" fill="#92400E">1. Pancasila</text><text x="91" y="79" text-anchor="middle" font-size="10.5" fill="#475569">Dasar &amp; Ideologi</text>' +
+      '<rect x="172" y="42" width="142" height="46" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><text x="243" y="63" text-anchor="middle" font-size="13" fill="#0369A1">2. UUD 1945</text><text x="243" y="79" text-anchor="middle" font-size="10.5" fill="#475569">Konstitusi Negara</text>' +
+      '<rect x="324" y="42" width="142" height="46" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/><text x="395" y="63" text-anchor="middle" font-size="13" fill="#166534">3. NKRI</text><text x="395" y="79" text-anchor="middle" font-size="10.5" fill="#475569">Bentuk Negara Final</text>' +
+      '<rect x="476" y="42" width="144" height="46" rx="10" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.6"/><text x="548" y="63" text-anchor="middle" font-size="12.5" fill="#9D174D">4. Bhinneka T. Ika</text><text x="548" y="79" text-anchor="middle" font-size="10.5" fill="#475569">Semboyan Pemersatu</text>' +
+      '</g>' +
+      /* Garis tanah + 4 Stikman bergandengan tangan */
+      '<path d="M40 176 Q320 166 600 176" stroke="#102C52" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+      '<g stroke="#102C52" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+      /* Stikman 1 */
+      '<circle cx="155" cy="116" r="8" fill="#FEF3C7"/><circle cx="153" cy="115" r="0.9" fill="#102C52"/><circle cx="157" cy="115" r="0.9" fill="#102C52"/><path d="M152.5 118.5 Q155 120.5 157.5 118.5" stroke-width="1.3"/>' +
+      '<path d="M155 124 L155 150 M155 133 L135 128 M155 133 L210 138 M155 150 L146 172 M155 150 L164 172"/>' +
+      /* Stikman 2 */
+      '<circle cx="265" cy="114" r="8" fill="#E0F2FE"/><circle cx="263" cy="113" r="0.9" fill="#102C52"/><circle cx="267" cy="113" r="0.9" fill="#102C52"/><path d="M262.5 116.5 Q265 118.5 267.5 116.5" stroke-width="1.3"/>' +
+      '<path d="M265 122 L265 148 M265 131 L210 138 M265 131 L320 136 M265 148 L256 170 M265 148 L274 170"/>' +
+      /* Stikman 3 */
+      '<circle cx="375" cy="114" r="8" fill="#DCFCE7"/><circle cx="373" cy="113" r="0.9" fill="#102C52"/><circle cx="377" cy="113" r="0.9" fill="#102C52"/><path d="M372.5 116.5 Q375 118.5 377.5 116.5" stroke-width="1.3"/>' +
+      '<path d="M375 122 L375 148 M375 131 L320 136 M375 131 L430 138 M375 148 L366 170 M375 148 L384 170"/>' +
+      /* Stikman 4 */
+      '<circle cx="485" cy="116" r="8" fill="#FCE7F3"/><circle cx="483" cy="115" r="0.9" fill="#102C52"/><circle cx="487" cy="115" r="0.9" fill="#102C52"/><path d="M482.5 118.5 Q485 120.5 487.5 118.5" stroke-width="1.3"/>' +
+      '<path d="M485 124 L485 150 M485 133 L430 138 M485 133 L505 128 M485 150 L476 172 M485 150 L494 172"/>' +
+      '</g>' +
+      /* Pembeda kilat di bawah */
+      '<rect x="24" y="188" width="592" height="36" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>' +
+      '<text x="320" y="210" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E3A8A">Jebakan BKN: Wawasan Kebangsaan = jati diri &amp; persatuan bangsa · Wawasan Nusantara = geopolitik &amp; wilayah</text>' +
+      '</svg></div>' +
+      '<p><b>Wawasan Kebangsaan</b> adalah cara pandang bangsa Indonesia mengenai diri dan lingkungannya dalam mengelola kehidupan berbangsa dan bernegara, yang mengutamakan <b>kesatuan dan persatuan</b> berlandaskan <b>4 Konsensus Dasar</b> (Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika).</p>' +
+      '<ul>' +
+        '<li><b>3 Nilai Dasar Wawasan Kebangsaan:</b> (1) Penghargaan terhadap harkat dan martabat manusia; (2) Tekad bersama berkehidupan kebangsaan yang bebas, merdeka, dan bersatu; (3) Cinta tanah air dan bangsa serta kesetiakawanan sosial.</li>' +
+        '<li><b>Beda dengan Wawasan Nusantara:</b> Wawasan Kebangsaan menekankan <b>cara pandang jati diri, nilai, dan persatuan warga</b>, sedangkan Wawasan Nusantara adalah <b>geopolitik / cara pandang kewilayahan</b> (darat, laut, udara satu kesatuan utuh).</li>' +
+        '<li><b>Penerapan ASN 2026:</b> Menjaga netralitas, menolak politik identitas/SARA, mengutamakan kepentingan nasional di atas golongan, dan merawat kerukunan lintas daerah (urusan pemerintahan umum).</li>' +
+      '</ul>'
+    );
+
+    add("nas",
       '<h4>Bekal Tryout HOTS: 4 Perjanjian Diplomasi Mempertahankan Kemerdekaan</h4>' +
       '<div class="tbw"><table class="tb"><thead><tr><th>Perjanjian</th><th>Tahun &amp; Tokoh RI</th><th>Isi Kunci yang Sering Keluar di TO</th></tr></thead><tbody>' +
         '<tr><td><b>Linggarjati</b></td><td>Nov 1946 / Mar 1947 · Sutan Sjahrir</td><td>Belanda akui de facto RI hanya <b>Jawa, Madura, Sumatra</b>; rencana bentuk RIS.</td></tr>' +
