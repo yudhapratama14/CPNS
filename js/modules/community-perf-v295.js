@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v637";
+  var CUR_VER_CODE = "v638";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
   var diagErrors = [];
@@ -182,7 +182,16 @@
         body =
           '<div class="skd-cl-list">' +
             '<article class="skd-cl-card is-latest">' +
-              '<div class="skd-cl-hd"><span class="skd-cl-ver">v637 · Terbaru</span><strong class="skd-cl-title">Mode Sepia Nyaman, Layout iPad 2 Kolom &amp; Filter A-Z Glosarium</strong></div>' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v638 · Terbaru</span><strong class="skd-cl-title">Kalkulator SKD+SKB (40%/60%), Mode Fokus Penuh &amp; Strategi 100 Menit CAT</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>Kalkulator Integrasi SKD 40% + SKB 60%:</b> simulasi skor akhir kelulusan langsung di halaman Arena Tryout (otomatis ambil skor TO terbaikmu).</li>' +
+                '<li><b>Panduan Strategi 100 Menit CAT BKN:</b> pembagian waktu ideal TKP &rarr; TWK &rarr; TIU + 10 menit review di Arena Tryout.</li>' +
+                '<li><b>Mode Fokus Penuh di Materi:</b> klik tombol <b>Fokus</b> untuk menyembunyikan sidebar &amp; timer saat membaca bab panjang (tekan <code>Esc</code> untuk keluar).</li>' +
+                '<li><b>Target Harian Fleksibel &amp; Stylus iPad:</b> pilih target Santai 15 / Serius 30 / Ngebut 50 soal, plus coretan anti-scroll mulus untuk Apple Pencil.</li>' +
+              '</ul>' +
+            '</article>' +
+            '<article class="skd-cl-card">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v637</span><strong class="skd-cl-title">Mode Sepia Nyaman, Layout iPad 2 Kolom &amp; Filter A-Z Glosarium</strong></div>' +
               '<ul class="skd-cl-pts">' +
                 '<li><b>Mode Sepia Halus (Mata Minus Friendly):</b> seluruh kartu materi, flashcard, paket Tryout, dan akun kini serasi warna kertas hangat tanpa kotak putih menyilaukan.</li>' +
                 '<li><b>Layout Tablet/iPad 2 Kolom:</b> grid bab materi, kartu Tryout, dan drilling kini proporsional 2 kolom di layar 768px-1080px.</li>' +
@@ -509,6 +518,21 @@
         vp.textContent = "✓ Kepmen PANRB 674/2026";
         mb.appendChild(vp);
       }
+      // v638 (#92): Tombol Mode Fokus Penuh (sembunyikan sidebar & timer saat baca materi panjang)
+      if (mb && !mb.querySelector("#skdFocusBtn")) {
+        var fb = document.createElement("button");
+        fb.id = "skdFocusBtn";
+        fb.type = "button";
+        fb.className = "skd-focus-btn";
+        fb.textContent = "⛶ Fokus";
+        fb.title = "Sembunyikan sidebar & timer untuk baca materi tanpa distraksi (Esc untuk keluar)";
+        fb.onclick = function () {
+          var on = document.documentElement.classList.toggle("skd-focus-mode");
+          fb.textContent = on ? "✕ Keluar Fokus" : "⛶ Fokus";
+          fb.classList.toggle("is-on", on);
+        };
+        mb.appendChild(fb);
+      }
 
       // #74: Bagikan 1 Soal button inside .skd-qz-tools
       var qtools = les.querySelector(".skd-qz-tools");
@@ -634,6 +658,85 @@
       }
     }
 
+    // v638 (#90 & #95): Kalkulator SKD+SKB (40%/60%) & Strategi 100 Menit CAT BKN di Arena Tryout
+    var arHome = document.querySelector("#ar.ar-home:not(.ar-rank)");
+    if (arHome && arHome.querySelector(".ar-grid") && !arHome.querySelector("#skdCatTools")) {
+      var bestSkd = 380;
+      try {
+        var ab = JSON.parse(localStorage.getItem("arena-best") || "{}");
+        Object.keys(ab || {}).forEach(function (k) {
+          var t = ab[k] && +ab[k].t;
+          if (t && t > bestSkd) bestSkd = Math.min(550, t);
+        });
+      } catch (e) {}
+      var wrapT = document.createElement("div");
+      wrapT.id = "skdCatTools";
+      wrapT.className = "skd-cat-tools";
+      wrapT.innerHTML =
+        '<details class="card skd-ct-det">' +
+          '<summary><b>🧮 Kalkulator Skor Akhir SKD (40%) + SKB (60%)</b><small>Hitung simulasi peluang lolos</small></summary>' +
+          '<div class="skd-ct-body">' +
+            '<div class="skd-calc-grid">' +
+              '<label><span>Skor SKD (0-550)</span><input type="number" id="skdCalcSkd" min="0" max="550" value="' + bestSkd + '"></label>' +
+              '<label><span>Estimasi SKB (0-100)</span><input type="number" id="skdCalcSkb" min="0" max="100" value="75"></label>' +
+            '</div>' +
+            '<div class="skd-calc-out" id="skdCalcOut"></div>' +
+          '</div>' +
+        '</details>' +
+        '<details class="card skd-ct-det">' +
+          '<summary><b>⏱ Strategi 100 Menit CAT BKN (TKP → TWK → TIU)</b><small>Panduan manajemen waktu</small></summary>' +
+          '<div class="skd-ct-body">' +
+            '<ol class="skd-strat-ol">' +
+              '<li><b>Menit 0-30 · TKP (45 soal):</b> kerjakan duluan saat otak segar (~40 detik/soal), cari kata kunci BerAKHLAK (solutif, patuh aturan, kolaboratif). Jangan kosong karena minimal bernilai 1.</li>' +
+              '<li><b>Menit 30-55 · TWK (30 soal):</b> ~45-50 detik/soal, sorot kata pembalik (<i>KECUALI, BUKAN, PALING TEPAT</i>). Soal narasi panjang yang meragukan tandai dulu.</li>' +
+              '<li><b>Menit 55-90 · TIU (35 soal):</b> sikat cepat Figural &amp; Silogisme dulu, baru Hitungan/Deret &amp; Soal Cerita. Lewati hitungan buntu &gt; 90 detik.</li>' +
+              '<li><b>Menit 90-100 · Review Akhir:</b> cek seluruh soal ragu-ragu dan pastikan <b>0 soal kosong</b> sebelum klik Selesai.</li>' +
+            '</ol>' +
+          '</div>' +
+        '</details>';
+      var updCalc = function () {
+        var skdV = Math.max(0, Math.min(550, +(wrapT.querySelector("#skdCalcSkd").value) || 0));
+        var skbV = Math.max(0, Math.min(100, +(wrapT.querySelector("#skdCalcSkb").value) || 0));
+        var pSkd = (skdV / 550) * 100 * 0.4;
+        var pSkb = skbV * 0.6;
+        var tot = pSkd + pSkb;
+        var lvl = tot >= 75 ? "Sangat Kompetitif" : (tot >= 65 ? "Cukup Aman" : "Perlu Genjot SKD/SKB");
+        wrapT.querySelector("#skdCalcOut").innerHTML =
+          '<div><span>SKD (40%): <b>' + pSkd.toFixed(2) + '</b></span> · <span>SKB (60%): <b>' + pSkb.toFixed(2) + '</b></span></div>' +
+          '<div class="skd-calc-tot">Nilai Akhir: <b>' + tot.toFixed(2) + '</b> / 100 <em class="skd-calc-pill">' + lvl + '</em></div>';
+      };
+      wrapT.querySelector("#skdCalcSkd").oninput = updCalc;
+      wrapT.querySelector("#skdCalcSkb").oninput = updCalc;
+      updCalc();
+      var h2Pk = arHome.querySelector(".ar-h2");
+      if (h2Pk) h2Pk.insertAdjacentElement("beforebegin", wrapT);
+      else arHome.appendChild(wrapT);
+    }
+
+    // v638 (#87): Target Harian Fleksibel (15 / 30 / 50 soal) di Progres Saya
+    var pgCard = document.getElementById("skdAuthPgCard");
+    if (pgCard && !pgCard.querySelector("#skdGoalBar")) {
+      var curG = +(localStorage.getItem("skd-goal") || 30);
+      if ([15, 30, 50].indexOf(curG) < 0) curG = 30;
+      var gb = document.createElement("div");
+      gb.id = "skdGoalBar";
+      gb.className = "skd-goal-bar";
+      gb.innerHTML =
+        '<span>Target Harian:</span>' +
+        '<button type="button" data-g="15"' + (curG === 15 ? ' class="is-on"' : '') + '>Santai · 15 soal</button>' +
+        '<button type="button" data-g="30"' + (curG === 30 ? ' class="is-on"' : '') + '>Serius · 30 soal</button>' +
+        '<button type="button" data-g="50"' + (curG === 50 ? ' class="is-on"' : '') + '>Ngebut · 50 soal</button>';
+      gb.onclick = function (ev) {
+        var b = ev.target && ev.target.closest && ev.target.closest("button[data-g]");
+        if (!b) return;
+        var v = b.getAttribute("data-g");
+        try { localStorage.setItem("skd-goal", v); } catch (e) {}
+        gb.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+        if (typeof window.__skdToast === "function") window.__skdToast("Target harian diubah menjadi " + v + " soal/hari.", 2200);
+      };
+      pgCard.appendChild(gb);
+    }
+
     // #78 & #90: Request pills & Copy Diagnostic Info inside Kotak Saran (.sr-ov)
     var sr = document.querySelector(".sr-ov");
     if (sr && !sr.querySelector(".skd-sr-extras")) {
@@ -737,9 +840,16 @@
        Catatan rilis tetap bisa dibaca kapan saja lewat menu Info & FAQ -> Apa yang Baru. */
     window.addEventListener("skd-lesson-change", sched);
     window.addEventListener("skd-pwa-ready", sched);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && document.documentElement.classList.contains("skd-focus-mode")) {
+        document.documentElement.classList.remove("skd-focus-mode");
+        var fb = document.getElementById("skdFocusBtn");
+        if (fb) { fb.textContent = "⛶ Fokus"; fb.classList.remove("is-on"); }
+      }
+    });
     document.addEventListener("click", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest(".sr-cta, [data-saran], [data-sg], #lesson .tabs2 button")) {
-        setTimeout(sched, 120);
+      if (ev.target && ev.target.closest && ev.target.closest(".sr-cta, [data-saran], [data-sg], .nav-btn, #arNmGo, #lesson .tabs2 button")) {
+        setTimeout(sched, 140);
       }
     }, true);
     window.__skdInfo = openInfoModal;

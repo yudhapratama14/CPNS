@@ -11940,3 +11940,179 @@ html:not(.skd-lite) .skd-auth-pri:active {
     min-height: 40px;
   }
 }
+
+/* v638 (#86-#95): Mode Fokus Penuh, Kalkulator SKD+SKB, Strategi 100 Menit, Target Harian & Stylus iPad */
+.skd-focus-btn {
+  padding: 3.5px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.skd-focus-btn.is-on {
+  background: #102c52;
+  border-color: #102c52;
+  color: #ffffff;
+}
+html[data-theme="dark"] .skd-focus-btn {
+  border-color: rgba(148, 163, 184, 0.28);
+}
+html[data-theme="dark"] .skd-focus-btn.is-on {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+html.skd-focus-mode #nav,
+html.skd-focus-mode #pmo,
+html.skd-focus-mode #skdPadBtn {
+  display: none !important;
+}
+html.skd-focus-mode main,
+html.skd-focus-mode #main {
+  margin-left: 0 !important;
+  max-width: 920px !important;
+  margin-inline: auto !important;
+  width: 100% !important;
+}
+.skd-cat-tools {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.skd-ct-det {
+  padding: 0 !important;
+  overflow: hidden;
+}
+.skd-ct-det > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  cursor: pointer;
+  font-size: 13.8px;
+}
+.skd-ct-det > summary::-webkit-details-marker {
+  display: none;
+}
+.skd-ct-det > summary small {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+html[data-theme="dark"] .skd-ct-det > summary small {
+  color: #94a3b8;
+}
+.skd-ct-body {
+  padding: 0 16px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+.skd-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.skd-calc-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.2px;
+  font-weight: 700;
+}
+.skd-calc-grid input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+}
+html[data-theme="dark"] .skd-calc-grid input {
+  background: #1e293b;
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #f8fafc;
+}
+.skd-calc-out {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12.8px;
+  line-height: 1.6;
+}
+html[data-theme="dark"] .skd-calc-out {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+.skd-calc-tot {
+  margin-top: 4px;
+  font-size: 14.5px;
+}
+.skd-calc-pill {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  margin-left: 6px;
+}
+html[data-theme="dark"] .skd-calc-pill {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+.skd-strat-ol {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.62;
+  display: grid;
+  gap: 6px;
+}
+.skd-goal-bar {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.26);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12.2px;
+  font-weight: 700;
+}
+.skd-goal-bar button {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: inherit;
+  font-size: 11.8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.skd-goal-bar button.is-on {
+  background: #102c52;
+  border-color: #102c52;
+  color: #ffffff;
+}
+html[data-theme="dark"] .skd-goal-bar button {
+  border-color: rgba(148, 163, 184, 0.28);
+}
+html[data-theme="dark"] .skd-goal-bar button.is-on {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+/* Apple Pencil / Stylus smooth scratchpad anti-scroll */
+#skdPadCanvas,
+.skd-pad-cv {
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
