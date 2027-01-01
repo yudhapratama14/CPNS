@@ -1,4 +1,4 @@
-/* Saku CPNS - Ekspansi Bank Soal HOTS TIU BKN 2026 (v643, #124-#127, 60 soal) */
+/* Saku CPNS - Ekspansi Bank Soal HOTS TIU BKN 2026 (v643/v647, 66 soal termasuk 6 Kecukupan Data) */
 (function () {
   "use strict";
   try {
@@ -198,6 +198,84 @@
       ],
       "a": 0,
       "e": "Kunci A. Jabarkan P = x² + 2(x)(1/x) + 1/x² = x² + 1/x² + 2 = Q + 2. Jadi P selalu lebih besar 2 dari Q (P > Q).",
+      "_tiu674": 1
+    },
+    {
+      "q": "Berapakah nilai bilangan bulat x? Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut. (1) x² = 16. (2) x > 0.",
+      "o": [
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "a": 2,
+      "e": "Kunci C. (1) saja memberi 2 nilai (x = 4 atau -4, belum tunggal). (2) saja tidak cukup. Gabungan (1) dan (2) memberi nilai tunggal x = 4.",
+      "_tiu674": 1
+    },
+    {
+      "q": "Apakah bilangan bulat n merupakan bilangan genap? (1) 3n adalah bilangan genap. (2) n + 5 adalah bilangan ganjil.",
+      "o": [
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "a": 3,
+      "e": "Kunci D. (1) saja: 3n genap -> karena 3 ganjil, n pasti genap (cukup). (2) saja: n + 5 ganjil -> n pasti genap (cukup). Masing-masing pernyataan saja cukup.",
+      "_tiu674": 1
+    },
+    {
+      "q": "Berapakah umur Dina saat ini? (1) Lima tahun lagi umur Dina dua kali umur adiknya sekarang. (2) Selisih umur Dina dan adiknya adalah 8 tahun.",
+      "o": [
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "a": 2,
+      "e": "Kunci C. (1): D + 5 = 2A (2 variabel, belum cukup). (2): D - A = 8 (2 variabel, belum cukup). Gabungan: D + 5 = 2(D - 8) -> D = 21 tahun (tunggal, cukup).",
+      "_tiu674": 1
+    },
+    {
+      "q": "Berapakah luas persegi panjang ABCD? (1) Keliling persegi panjang ABCD adalah 28 cm. (2) Panjang sisi AB = 8 cm dan BC = 6 cm.",
+      "o": [
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "a": 1,
+      "e": "Kunci B. (1) saja: p + l = 14 bisa (8×6=48) atau (9×5=45), belum tunggal. (2) saja: langsung dapat luas = 8 × 6 = 48 cm² (cukup).",
+      "_tiu674": 1
+    },
+    {
+      "q": "Berapakah nilai dari 2x + 4y? (1) x + 2y = 11. (2) x - y = 5.",
+      "o": [
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "a": 0,
+      "e": "Kunci A. (1) saja: 2x + 4y = 2(x + 2y) = 2(11) = 22 (langsung ketemu tanpa perlu cari x dan y!). (2) saja tidak cukup.",
+      "_tiu674": 1
+    },
+    {
+      "q": "Jika p dan q adalah bilangan real, apakah p > q? (1) p² > q². (2) q < 0.",
+      "o": [
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "a": 4,
+      "e": "Kunci E. Uji gabungan (1)+(2): jika p = 3 dan q = -1 -> p² > q² dan q < 0, hasilnya p > q (Ya). Jika p = -3 dan q = -1 -> p² > q² dan q < 0, hasilnya p < q (Tidak). Dua hasil berbeda, jadi keduanya tidak cukup.",
       "_tiu674": 1
     }
   ],

@@ -12591,3 +12591,122 @@ html.sepia-read .skd-mi-study {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   v647: Perbaikan Survei v639 (#SV-OK96, #SV-9QLF, #SV-BS4Z, #SV-R1QF)
+   ========================================================================== */
+
+/* #SV-OK96: Sidebar desktop lebih ringkas, tenang, dan tidak ramai */
+@media (min-width: 900px) {
+  html body:not(.nav-collapsed) #nav .nav-b,
+  html body:not(.nav-collapsed) #nav #skdInfoBtn,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn,
+  html body:not(.nav-collapsed) #nav #skdSetBtn {
+    min-height: 39px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  html body:not(.nav-collapsed) #nav .nav-sec {
+    margin-top: 10px !important;
+    margin-bottom: 4px !important;
+    font-size: 10.5px !important;
+    opacity: 0.72;
+  }
+  html body:not(.nav-collapsed) #nav .nav-sub-dim,
+  html body:not(.nav-collapsed) #nav #skdInfoBtn,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn {
+    opacity: 0.86;
+  }
+  html body:not(.nav-collapsed) #nav #skdInfoBtn:hover,
+  html body:not(.nav-collapsed) #nav #skdPwaNavBtn:hover,
+  html body:not(.nav-collapsed) #nav #skdLiteBtn:hover {
+    opacity: 1;
+  }
+}
+
+/* #SV-9QLF: 1 baris kata penyemangat tenang di Beranda */
+.skd-moti-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: rgba(16, 44, 82, 0.045);
+  border: 1px solid rgba(16, 44, 82, 0.08);
+  color: #334155;
+  font-size: 12.5px;
+  line-height: 1.45;
+  max-width: 100%;
+}
+.skd-moti-tx {
+  font-style: italic;
+}
+.skd-moti-nx {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: #64748B;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+.skd-moti-nx:hover {
+  background: rgba(16, 44, 82, 0.08);
+  color: #102C52;
+}
+html[data-theme="dark"] .skd-moti-line {
+  background: rgba(148, 163, 184, 0.08);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .skd-moti-nx {
+  color: #94A3B8;
+}
+
+/* #SV-R1QF: Filter Belum Dikerjakan / Sudah Dikerjakan di Latihan per Bab */
+.skd-lt-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.skd-lt-split button {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 44, 82, 0.16);
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.skd-lt-split button.is-on {
+  background: #102C52;
+  border-color: #102C52;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .skd-lt-split button {
+  background: #1E293B;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #CBD5E1;
+}
+html[data-theme="dark"] .skd-lt-split button.is-on {
+  background: #F5A623;
+  border-color: #F5A623;
+  color: #0A1F3D;
+}
+
+/* #SV-BS4Z: Optimasi performa scroll HP Android */
+@media (max-width: 899px) {
+  #view-belajar .lcard {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 92px;
+  }
+  #lesson .lc.qz.lt {
+    contain: layout style;
+  }
+}

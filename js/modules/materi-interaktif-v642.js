@@ -595,10 +595,98 @@
     applySavedHighlights(mat, bab);
   }
 
+  /* ---- v647 (#SV-R1QF): Pisahkan Latihan Soal Belum Dikerjakan vs Sudah Dikerjakan ---- */
+  function mountLatihanSplit() {
+    var lesson = document.getElementById("lesson");
+    if (!lesson || lesson.hidden) return;
+    var qz = lesson.querySelector(".lc.qz.lt");
+    if (!qz) return;
+    var dots = qz.querySelector(".lt-dots");
+    if (!dots || qz.querySelector(".skd-lt-split")) return;
+    var btns = Array.from(dots.querySelectorAll("button[data-qi]"));
+    if (btns.length < 2) return;
+    var doneBtns = btns.filter(function (b) { return b.classList.contains("ok") || b.classList.contains("no"); });
+    var todoBtns = btns.filter(function (b) { return !b.classList.contains("ok") && !b.classList.contains("no"); });
+    var bab = curBab() || "x";
+    var stKey = "skd-lt-flt-" + bab;
+    var curF = "all";
+    try { curF = sessionStorage.getItem(stKey) || "all"; } catch (e) {}
+
+    var bar = document.createElement("div");
+    bar.className = "skd-lt-split";
+    bar.setAttribute("role", "tablist");
+    bar.setAttribute("aria-label", "Pisahkan soal belum dan sudah dikerjakan");
+    bar.innerHTML =
+      '<button type="button" data-lf="todo" class="' + (curF === "todo" ? "is-on" : "") + '">Belum dikerjakan (' + todoBtns.length + ')</button>' +
+      '<button type="button" data-lf="done" class="' + (curF === "done" ? "is-on" : "") + '">Sudah dikerjakan (' + doneBtns.length + ')</button>' +
+      '<button type="button" data-lf="all" class="' + (curF === "all" ? "is-on" : "") + '">Semua (' + btns.length + ')</button>';
+
+    function applyFlt(mode, jump) {
+      curF = mode;
+      try { sessionStorage.setItem(stKey, mode); } catch (e) {}
+      bar.querySelectorAll("button[data-lf]").forEach(function (x) { x.classList.toggle("is-on", x.dataset.lf === mode); });
+      btns.forEach(function (b) {
+        var isDone = b.classList.contains("ok") || b.classList.contains("no");
+        var show = mode === "all" || (mode === "done" && isDone) || (mode === "todo" && !isDone);
+        b.style.display = show ? "" : "none";
+      });
+      if (jump) {
+        var nowB = dots.querySelector("button.now");
+        var nowHidden = nowB && nowB.style.display === "none";
+        if (nowHidden || !nowB) {
+          var firstVis = btns.find(function (b) { return b.style.display !== "none"; });
+          if (firstVis) firstVis.click();
+          else if (typeof window.__skdToast === "function") {
+            window.__skdToast(mode === "todo" ? "Semua soal di bab ini sudah dikerjakan!" : "Belum ada soal yang dikerjakan di bab ini.", 2200);
+          }
+        }
+      }
+    }
+    bar.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest("button[data-lf]");
+      if (b) applyFlt(b.dataset.lf, true);
+    });
+    dots.parentNode.insertBefore(bar, dots);
+    if (curF !== "all") applyFlt(curF, false);
+  }
+
+  /* ---- v647 (#SV-9QLF): Kata-kata penyemangat singkat & tenang di Beranda ---- */
+  var QUOTES = [
+    "Sedikit tiap hari jauh lebih kuat daripada kebut semalam sebelum ujian.",
+    "Passing grade bukan soal paling pintar, tapi paling konsisten latihan.",
+    "Satu bab selesai hari ini = satu langkah lebih dekat ke NIP 2026.",
+    "Kalau lagi capek, kerjakan 5 soal saja dulu. Yang penting jangan putus.",
+    "Salah saat latihan itu gratis; salah saat ujian yang mahal. Nikmati prosesnya.",
+    "Sainganmu boleh ribuan, tapi kursi yang kamu butuh cuma satu.",
+    "Fokus perbaiki subtes terlemah hari ini, skor bakal naik lebih cepat.",
+    "Pelan tidak apa-apa, asal setiap hari selalu maju.",
+    "Niat baik, ikhtiar terukur, dan doa tenang. Bismillah tembus SKD!"
+  ];
+  function mountDailyQuote() {
+    var hero = document.querySelector("#view-belajar .home-hero, .home-hero");
+    if (!hero || document.getElementById("skdMotiLine")) return;
+    var anchor = hero.querySelector(".home-sub, p");
+    if (!anchor) return;
+    var dIdx = Math.floor(Date.now() / 86400000) % QUOTES.length;
+    var el = document.createElement("div");
+    el.id = "skdMotiLine";
+    el.className = "skd-moti-line";
+    el.innerHTML = '<span class="skd-moti-tx">"' + esc(QUOTES[dIdx]) + '"</span><button type="button" class="skd-moti-nx" title="Ganti penyemangat" aria-label="Ganti kata penyemangat">↻</button>';
+    el.querySelector(".skd-moti-nx").onclick = function () {
+      dIdx = (dIdx + 1) % QUOTES.length;
+      el.querySelector(".skd-moti-tx").textContent = '"' + QUOTES[dIdx] + '"';
+    };
+    anchor.insertAdjacentElement("afterend", el);
+  }
+
   var t = 0;
   function sched() {
     clearTimeout(t);
-    t = setTimeout(mountAll, 140);
+    t = setTimeout(function () {
+      mountAll();
+      mountLatihanSplit();
+      mountDailyQuote();
+    }, 120);
   }
   function init() {
     sched();

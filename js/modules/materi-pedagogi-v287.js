@@ -78,6 +78,16 @@
       '</ul>'
     );
 
+    add("banding",
+      '<h4>Bekal Tryout HOTS: Kecukupan Data (Pernyataan 1 &amp; 2)</h4>' +
+      '<p>Di soal <b>Kecukupan Data</b> BKN 2026, kamu tidak selalu harus menghitung sampai tuntas. Cukup uji apakah <b>Pernyataan (1)</b> dan <b>Pernyataan (2)</b> cukup untuk menghasilkan <b>tepat 1 jawaban tunggal</b>.</p>' +
+      '<ul>' +
+        '<li><b>Pola 5 Opsi Standar BKN:</b> (A) (1) saja cukup, (2) tidak; (B) (2) saja cukup, (1) tidak; (C) (1) dan (2) bersama-sama cukup; (D) (1) saja cukup ATAU (2) saja cukup; (E) Keduanya tidak cukup.</li>' +
+        '<li><b>Langkah Anti-Jebakan (1-2-Gabung):</b> Uji (1) sendirian dulu (lupakan info 2). Lalu uji (2) sendirian (lupakan info 1!). Baru gabungkan (1)+(2) jika keduanya gagal sendiri-sendiri.</li>' +
+        '<li><b>Jebakan Klasik BKN:</b> Persamaan kuadrat seperti <code>x² = 16</code> menghasilkan <b>2 nilai</b> (<code>+4</code> dan <code>-4</code>), sehingga <b>BELUM cukup</b> kecuali ada syarat tambahan <code>x &gt; 0</code>!</li>' +
+      '</ul>'
+    );
+
     add("nas",
       '<h4>Bekal Tryout HOTS: 4 Perjanjian Diplomasi Mempertahankan Kemerdekaan</h4>' +
       '<div class="tbw"><table class="tb"><thead><tr><th>Perjanjian</th><th>Tahun &amp; Tokoh RI</th><th>Isi Kunci yang Sering Keluar di TO</th></tr></thead><tbody>' +

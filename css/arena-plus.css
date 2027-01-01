@@ -1444,3 +1444,50 @@ html[data-theme="dark"] .skd-rk-est.is-no {
   .rk-fgrid { grid-template-columns: 1fr; }
   .skd-spd-grid { grid-template-columns: 1fr; }
 }
+
+/* v647 (#SV-E5E4 + visual polish): Anti opsi Tryout tertutup di HP, header CAT BKN selalu di atas, filter Ranking rapat */
+html.cat-bkn-mode #ar.ar-cat .ar-bkn-bar {
+  order: -1;
+}
+#ar .rk-fbar .nm-in {
+  flex: none !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  height: auto !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(16, 44, 82, 0.2) !important;
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  font-size: 13.5px !important;
+}
+html[data-theme="dark"] #ar .rk-fbar .nm-in {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #F8FAFC !important;
+}
+@media (max-width: 899px) {
+  #view-tryout.is-active #ar.ar-cat {
+    padding-bottom: 120px !important;
+  }
+  #ar.ar-cat .ar-o {
+    height: auto !important;
+    min-height: 48px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    line-height: 1.45 !important;
+  }
+  #ar.ar-cat .ar-o .ar-t {
+    overflow: visible !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+  /* Perkecil tombol Coret-coret saat layar HP agar tidak pernah menutupi opsi jawaban D/E */
+  body:has(#view-tryout.is-active #ar.ar-cat) #skdPadBtn {
+    bottom: 10px !important;
+    right: 10px !important;
+    padding: 6px 11px !important;
+    font-size: 11.5px !important;
+    opacity: 0.92;
+  }
+}
