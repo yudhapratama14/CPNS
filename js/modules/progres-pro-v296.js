@@ -249,9 +249,20 @@
         '<div class="skd-pj-card">' +
           '<div class="skd-pj-hd"><h3>Progres Saya (Rp10.000 Permanen)</h3><span class="skd-pro-tag">Eksklusif</span></div>' +
           '<p class="skd-pj-sub">Aktifkan sekali untuk membuka seluruh fitur Progres Saya yang tersinkron antar HP dan Laptop: Ringkasan Audio 25 Bab (TWK, TIU, TKP), Profil Pejuang NIP, Jadwal Belajar Otomatis, Perbandingan 2 Tryout, Backup 3 Versi, Ujian Khusus Soal Salah, Cheat-Sheet A4, PDF Pembahasan Tryout, &amp; Rapor Mingguan.</p>' +
-          '<button type="button" class="skd-pj-btn pri" id="skdPjUnlock">Aktifkan Progres Saya (Rp10.000)</button>' +
+          '<div style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);font-size:12.5px;line-height:1.5"><b>Pembeli lama (termasuk harga Rp5.000)? Tidak perlu beli lagi!</b> Akun lamamu tetap aktif permanen gratis di sini.</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+            '<button type="button" class="skd-pj-btn pri" id="skdPjUnlock">Aktifkan Progres Saya (Rp10.000)</button>' +
+            '<button type="button" class="skd-pj-btn" id="skdPjRestore">Sudah Punya Kode / Beli Rp5k? Pulihkan Gratis →</button>' +
+          '</div>' +
         '</div>';
       wrap.querySelector("#skdPjUnlock").onclick = openActivate;
+      wrap.querySelector("#skdPjRestore").onclick = function () {
+        openActivate();
+        setTimeout(function () {
+          var tab = document.querySelector('#pdOv .pd-tabs button[data-t="terima"]');
+          if (tab) tab.click();
+        }, 60);
+      };
       return;
     }
 
