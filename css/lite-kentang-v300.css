@@ -11456,3 +11456,168 @@ html[data-theme="dark"] .kw-bar .kw-go::after {
     padding-right: 14px !important;
   }
 }
+
+/* v630: Redesign kartu "Inti Bab (Ringkasan 1 Menit)" di seluruh 25 bab materi (editorial, bersih, Light & Dark Mode) */
+#lesson .skd-inti60 {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  border-left: 4px solid #102c52 !important;
+  border-radius: 16px !important;
+  padding: 16px 18px !important;
+  margin: 0 0 18px !important;
+  box-shadow: 0 4px 18px -10px rgba(15, 23, 42, 0.1) !important;
+}
+html[data-theme="dark"] #lesson .skd-inti60 {
+  background: #111827 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  border-left-color: #3b82f6 !important;
+  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.5) !important;
+}
+#lesson .skd-inti60-hd {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding-bottom: 11px !important;
+  margin-bottom: 12px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+html[data-theme="dark"] #lesson .skd-inti60-hd {
+  border-bottom-color: rgba(148, 163, 184, 0.14) !important;
+}
+#lesson .skd-i60-ttl {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#lesson .skd-i60-ttl b {
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  letter-spacing: -0.015em;
+}
+html[data-theme="dark"] #lesson .skd-i60-ttl b {
+  color: #f8fafc !important;
+}
+#lesson .skd-i60-ttl small {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+}
+html[data-theme="dark"] #lesson .skd-i60-ttl small {
+  color: #94a3b8;
+}
+#lesson .skd-i60-tag {
+  font-size: 11.2px !important;
+  font-weight: 700 !important;
+  padding: 3.5px 10px !important;
+  border-radius: 999px !important;
+}
+#lesson .skd-i60-tag.is-pola {
+  background: #ecfdf5 !important;
+  color: #047857 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+#lesson .skd-i60-tag.is-hafal {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border: 1px solid #fde68a !important;
+}
+html[data-theme="dark"] #lesson .skd-i60-tag.is-pola {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.34) !important;
+}
+html[data-theme="dark"] #lesson .skd-i60-tag.is-hafal {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251, 191, 36, 0.34) !important;
+}
+#lesson .skd-i60-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+#lesson .skd-i60-list > li {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 13.6px !important;
+  line-height: 1.62 !important;
+  color: #334155 !important;
+}
+html[data-theme="dark"] #lesson .skd-i60-list > li {
+  color: #cbd5e1 !important;
+}
+#lesson .skd-i60-n {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #102c52;
+  border: 1px solid #bfdbfe;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-top: 2px;
+}
+html[data-theme="dark"] #lesson .skd-i60-n {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+#lesson .skd-i60-tx {
+  flex: 1;
+  min-width: 0;
+}
+#lesson .skd-i60-lead {
+  color: #0f172a;
+  font-weight: 700;
+}
+html[data-theme="dark"] #lesson .skd-i60-lead {
+  color: #f8fafc;
+}
+#lesson .skd-inti60 .skd-i60-trick {
+  margin-top: 13px !important;
+  padding: 11px 13px !important;
+  border-radius: 11px !important;
+  background: #fffbeb !important;
+  border: 1px solid #fde68a !important;
+  border-left: 3px solid #d97706 !important;
+  color: #334155 !important;
+  font-size: 13px !important;
+  line-height: 1.58 !important;
+}
+#lesson .skd-inti60 .skd-i60-trick b {
+  color: #92400e !important;
+  font-weight: 800 !important;
+}
+html[data-theme="dark"] #lesson .skd-inti60 .skd-i60-trick {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(251, 191, 36, 0.24) !important;
+  border-left-color: #f59e0b !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] #lesson .skd-inti60 .skd-i60-trick b {
+  color: #fcd34d !important;
+}
+@media (max-width: 899px) {
+  #lesson .skd-inti60 {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+  #lesson .skd-i60-list > li {
+    font-size: 13.2px !important;
+  }
+}

@@ -392,12 +392,20 @@
       var trickLabel = isTiuBab ? "Tips cepat:" : "Cara cepat ingat:";
       var trickHtml = TRICK[sid] ? '<div class="skd-i60-trick"><b>' + trickLabel + '</b> ' + TRICK[sid] + '</div>' : '';
       var exHtml = buildNarrativeExampleHtml(sid);
+      var fmtPt = function (p, idx) {
+        var s = String(p || "");
+        var ci = s.indexOf(":");
+        var body = (ci > 0 && ci <= 44 && s.indexOf("<") < 0)
+          ? '<strong class="skd-i60-lead">' + s.slice(0, ci) + ':</strong> ' + s.slice(ci + 1).trim()
+          : s;
+        return '<li><span class="skd-i60-n" aria-hidden="true">' + (idx + 1) + '</span><span class="skd-i60-tx">' + body + '</span></li>';
+      };
       card.innerHTML =
         '<div class="skd-inti60-hd">' +
-          '<b>Inti Bab (Baca 1 Menit)</b>' +
+          '<div class="skd-i60-ttl"><b>Inti Bab</b><small>Ringkasan 1 menit</small></div>' +
           '<span class="skd-inti60-tags"><span class="skd-i60-tag ' + tagCls + '">' + tagLbl + '</span></span>' +
         '</div>' +
-        '<ul>' + info.pts.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul>' +
+        '<ol class="skd-i60-list">' + info.pts.map(fmtPt).join("") + '</ol>' +
         trickHtml +
         exHtml;
       var anchor = mat.querySelector(":scope > .sbt, :scope > .mctl, :scope > .skd-ls-wrap");

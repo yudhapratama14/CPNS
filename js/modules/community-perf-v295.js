@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v629";
+  var CUR_VER_CODE = "v630";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
   var diagErrors = [];
@@ -157,8 +157,9 @@
         body =
           '<div class="skd-cl-list">' +
             '<article class="skd-cl-card is-latest">' +
-              '<div class="skd-cl-hd"><span class="skd-cl-ver">v629 · Terbaru</span><strong class="skd-cl-title">Soal HOTS, Pembahasan TKP &amp; Kenyamanan Belajar</strong></div>' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v630 · Terbaru</span><strong class="skd-cl-title">Redesign Kartu Inti Bab, Soal HOTS &amp; Pembahasan TKP</strong></div>' +
               '<ul class="skd-cl-pts">' +
+                '<li><b>Kartu Inti Bab Baru (Semua 25 Bab):</b> daftar bernomor 1-2-3 yang rapi, kata kunci otomatis ditebalkan, dan kotak <i>Cara cepat ingat</i> lebih kontras di Light &amp; Dark Mode.</li>' +
                 '<li><b>Pembahasan TKP 100% Terisi:</b> semua soal TKP di Tryout kini selalu dilengkapi penjelasan aspek BerAKHLAK.</li>' +
                 '<li><b>+8 Soal HOTS 674/2026 Baru:</b> 4 soal TIU lengkap dengan Trik Cepat dan 4 soal TKP studi kasus terbaru.</li>' +
                 '<li><b>Rotasi Tablet/iPad &amp; Ulangi 1 Soal:</b> layar bebas diputar landscape di tablet, plus tombol <b>↻ Ulangi soal ini</b> di Latihan per Bab.</li>' +
