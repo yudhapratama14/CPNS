@@ -727,12 +727,14 @@
     var hEl = lesson.querySelector(":scope > h2, h1, h2");
     var tKey = normKey(hEl ? hEl.textContent : "");
     var changed = false;
+    var babKey = normKey((window.__les && window.__les.id) ? window.__les.id : "");
     lesson.querySelectorAll("details.mc").forEach(function (d) {
       if (d.classList.contains("is-read")) return;
       var sum = d.querySelector("summary");
       if (!sum) return;
       var nk = normKey(sum.textContent);
-      if (d.classList.contains("mp-ok") || readLookup[tKey + "|" + nk] || readLookup[nk]) {
+      /* v649: Cocokkan wajib per bab (tKey|nk atau babKey|nk), jangan bare readLookup[nk] agar kartu bab lain tidak ikut tercentang */
+      if (d.classList.contains("mp-ok") || (tKey && readLookup[tKey + "|" + nk]) || (babKey && readLookup[babKey + "|" + nk])) {
         d.classList.add("is-read");
         changed = true;
       }
