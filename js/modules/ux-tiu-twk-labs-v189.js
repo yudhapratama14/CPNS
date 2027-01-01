@@ -613,91 +613,10 @@
       show(0);
     }
 
-    /* ======================================================================
-       #20 DETEKTOR NASIONALISME vs CHAUVINISME vs ETNOSENTRISME (nas)
-       ====================================================================== */
-    function mountNasLabs(mat) {
-      if (!mat || (curLesId() && curLesId() !== "nas")) return;
-      if (document.getElementById("skdIsmeLab")) return;
-
-      var STMTS = [
-        { q: "Bangsa kita paling unggul di dunia, bangsa lain derajatnya lebih rendah!", a: "Chauvinisme", w: "Cinta tanah air yang berlebihan sampai merendahkan bangsa lain disebut Chauvinisme." },
-        { q: "Adat suku saya paling benar, budaya daerah lain aneh dan tidak beradab.", a: "Etnosentrisme", w: "Menilai suku atau budaya lain dengan standar superioritas sukunya sendiri disebut Etnosentrisme." },
-        { q: "Bangga membeli produk UMKM lokal sambil tetap menghormati karya bangsa lain.", a: "Nasionalisme", w: "Cinta tanah air yang terbuka dan tetap menghargai bangsa lain adalah Nasionalisme sehat." },
-        { q: "Negara lain tidak pantas diajak kerja sama karena hanya bangsa kita yang layak memimpin dunia.", a: "Chauvinisme", w: "Merasa bangsa sendiri paling mulia dan menolak kesetaraan antarbangsa adalah ciri Chauvinisme." },
-        { q: "Saya hanya mau memilih rekan satu daerah untuk masuk tim kerja karena budaya kami paling unggul.", a: "Etnosentrisme", w: "Menganggap kelompok/budaya daerah sendiri paling unggul hingga mendiskriminasi daerah lain adalah Etnosentrisme." },
-        { q: "Menjaga kearifan lokal daerah sendiri sambil aktif belajar dan menghargai tradisi provinsi lain.", a: "Nasionalisme", w: "Menghargai keberagaman dalam bingkai persatuan tanpa merasa paling tinggi adalah wujud Nasionalisme." }
-      ];
-      var LABELS = ["Nasionalisme", "Chauvinisme", "Etnosentrisme"];
-      var si = 0, sc = 0, locked = false;
-
-      var c2 = document.createElement("section");
-      c2.id = "skdIsmeLab";
-      c2.className = "skd-isme-card";
-      c2.setAttribute("aria-label", "Detektor Nasionalisme vs Chauvinisme vs Etnosentrisme");
-      mat.appendChild(c2);
-
-      function render() {
-        if (si >= STMTS.length) {
-          c2.innerHTML =
-            '<div class="skd-isme-hd">' +
-              '<div><span class="skd-isme-tag">Latihan Cepat TWK</span><h3>Detektor: Nasionalisme vs Chauvinisme vs Etnosentrisme</h3></div>' +
-              '<span class="skd-isme-score is-done">Skor ' + sc + '/' + STMTS.length + '</span>' +
-            '</div>' +
-            '<div class="skd-isme-done">' +
-              '<b>' + (sc === STMTS.length ? 'Sempurna! ' : '') + 'Kamu tepat ' + sc + ' dari ' + STMTS.length + ' kasus.</b>' +
-              '<p>Ingat patokannya: Nasionalisme = cinta inklusif; Chauvinisme = mengagungkan bangsa sendiri sambil merendahkan bangsa lain; Etnosentrisme = menilai budaya/suku lain lebih rendah dari sukunya sendiri.</p>' +
-              '<button type="button" class="skd-isme-next" id="skdIsReset">Ulangi 6 Kasus ↻</button>' +
-            '</div>';
-          c2.querySelector("#skdIsReset").onclick = function () { si = 0; sc = 0; locked = false; render(); };
-          return;
-        }
-        var it = STMTS[si];
-        var pct = Math.round(((si + 1) / STMTS.length) * 100);
-        c2.innerHTML =
-          '<div class="skd-isme-hd">' +
-            '<div><span class="skd-isme-tag">Latihan Cepat TWK</span><h3>Detektor: Nasionalisme vs Chauvinisme vs Etnosentrisme</h3></div>' +
-            '<div class="skd-isme-meta"><span>Kasus ' + (si + 1) + '/' + STMTS.length + '</span><span class="skd-isme-score">Skor ' + sc + '</span></div>' +
-          '</div>' +
-          '<div class="skd-isme-bar"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="skd-isme-quote"><span class="skd-isme-qm" aria-hidden="true">“</span><p>' + esc(it.q) + '</p></div>' +
-          '<div class="skd-isme-grid">' +
-            LABELS.map(function (k, idx) {
-              return '<button type="button" class="skd-isme-opt" data-is="' + k + '"><span class="skd-isme-k">' + (idx + 1) + '</span><span>' + k + '</span></button>';
-            }).join("") +
-          '</div>' +
-          '<div class="skd-isme-fb" id="skdIsFb" hidden></div>';
-
-        c2.querySelectorAll("[data-is]").forEach(function (btn) {
-          btn.onclick = function () {
-            if (locked) return;
-            locked = true;
-            var pick = btn.dataset.is;
-            var ok = pick === it.a;
-            if (ok) sc++;
-            c2.querySelectorAll("[data-is]").forEach(function (b) {
-              b.disabled = true;
-              if (b.dataset.is === it.a) b.classList.add("is-ok");
-              else if (b.dataset.is === pick) b.classList.add("is-no");
-              else b.classList.add("is-dim");
-            });
-            var scEl = c2.querySelector(".skd-isme-score");
-            if (scEl) scEl.textContent = "Skor " + sc;
-            var fb = c2.querySelector("#skdIsFb");
-            fb.hidden = false;
-            fb.className = "skd-isme-fb " + (ok ? "is-ok" : "is-no");
-            fb.innerHTML =
-              '<div class="skd-isme-fb-tx"><b>' + (ok ? '✓ Tepat!' : '✕ Kurang tepat · Kunci: ' + it.a) + '</b> ' + esc(it.w) + '</div>' +
-              '<button type="button" class="skd-isme-next" id="skdIsNext">' + (si + 1 >= STMTS.length ? 'Lihat Ringkasan →' : 'Kasus Berikutnya →') + '</button>';
-            fb.querySelector("#skdIsNext").onclick = function () {
-              si++;
-              locked = false;
-              render();
-            };
-          };
-        });
-      }
-      render();
+    /* #20 Detektor Nasionalisme vs Chauvinisme vs Etnosentrisme dihapus di v631 */
+    function mountNasLabs() {
+      var old = document.getElementById("skdIsmeLab");
+      if (old) old.remove();
     }
 
     /* ======================================================================
