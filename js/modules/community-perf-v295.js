@@ -5,10 +5,9 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v628";
+  var CUR_VER_CODE = "v629";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
-  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": +8 soal HOTS & Trik Cepat, pembahasan TKP 100% terisi, rotasi tablet/iPad aktif, & tombol ulangi 1 soal!";
   var diagErrors = [];
   function hasUnreadUpdate() {
     try {
@@ -20,8 +19,6 @@
     try { localStorage.setItem(SEEN_VER_KEY, CUR_VER_CODE); } catch (e) {}
     var b = document.querySelector("#skdInfoBtn .skd-info-new");
     if (b) b.remove();
-    var tEl = document.getElementById("skdUpdToast");
-    if (tEl) tEl.remove();
   }
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -158,19 +155,47 @@
       var body = "";
       if (tab === "baru") {
         body =
-          '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v628 (Terbaru):</b> <b>Perbaikan Survei v627 (13 Responden: #SV-1GKZ, #SV-70IW, #SV-MU2Z, #SV-EBPW, #SV-MTY5, #SV-3ES6, #SV-WWES, #SV-H6K4)</b>: (1) Perbaiki bug pembahasan TKP kosong di Tryout agar 100% soal TKP selalu punya penjelasan aspek BerAKHLAK; (2) Tambah <b>8 soal HOTS 674/2026 baru</b> (4 TIU + Trik Cepat &amp; 4 TKP); (3) Buka <b>rotasi landscape Tablet/iPad</b> di manifest PWA; (4) Tambah tombol <b>↻ Ulangi soal ini</b> di Latihan per Bab (muat ulang 1 per 1); (5) Permudah info login multi-perangkat dengan 1 akun Google &amp; rapikan tata letak baca Materi agar lebih lega di HP.</li>' +
-            '<li><b>v627:</b> <b>Perbaikan Survei v626 (#SV-VUZA, #SV-YPRO, #SV-MFW6, #SV-ATQ6)</b>: (1) Optimasi kecepatan &amp; stabilitas di HP Android/Laptop lewat <code>contain: layout style</code> di kartu Tryout/Latihan, <code>content-visibility: auto</code> di 110 kartu Pembahasan Tryout, serta debounce observer; (2) Tambah tombol langsung <b>Lupa Kode? Lacak via No HP</b> di <b>Progres Saya → Pengguna Lama</b> (otomatis rapikan format <code>08</code>/<code>+628</code> + jalur cepat DM admin); (3) Perinci 6 pembahasan TIU (deret, persamaan usia &amp; silogisme) langkah demi langkah tanpa istilah rumit.</li>' +
-            '<li><b>v626:</b> <b>Sapu Bersih Zero-Bug Desktop &amp; HP (390px)</b>: (1) Rapikan badge <code>#kopiHome</code> di HP agar tidak menimpa judul; (2) Pindahkan tombol <b>Tampilan Ringkas</b> ke kanan bawah hero agar tidak menutupi logo SAKU CPNS; (3) Perkuat kontras bar <b>100+ Kontributor</b> di Light Mode &amp; hapus panah liar di Dark Mode; (4) Rapikan dropdown instansi (<code>#arInsIn</code> &amp; <code>#rkInsFilt</code>), sejajarkan tinggi seluruh kartu Paket Tryout, serta beri ruang aman di atas bottom nav HP agar tombol &amp; badge instansi tampil utuh.</li>' +
-            '<li><b>v623:</b> Upgrade tampilan seluruh kartu <b>Paket Tryout 1-22 &amp; Paket Acak</b>: header nomor + status (Baru / Dicoba / 110 Soal) lebih ringkas &amp; sejajar, progress bar skor terbaik yang rapi, serta footer tombol Mulai + Ranking simetris di Desktop, HP, maupun Dark Mode.</li>' +
-            '<li><b>v621:</b> Tambah <b>24 emblem/logo SVG instansi pusat CPNS 2026</b> (Kemenhut, Kemenkes, Kemenimipas, BPS, Kemenkeu, Kejaksaan, MA, Polri, BIN, BSSN, dll.) langsung di badge Papan Peringkat, filter instansi, dan form kirim skor Tryout (super ringan, tajam di Dark Mode, 100% offline).</li>' +
-            '<li><b>v619:</b> <b>Ranking Tryout per Instansi CPNS 2026</b>: peserta kini bisa memilih instansi tujuan dari 24 Instansi Pusat CPNS 2026 saat kirim skor TO dan memfilter Papan Peringkat berdasarkan instansi (peringkat dihitung ulang khusus sesama pelamar instansi tersebut, 100% kompatibel dengan skor ranking lama).</li>' +
-            '<li><b>v617:</b> <b>Perbaikan Survei v615 (#SV-8A7R, #SV-IO0A, #SV-M0S9, #SV-4VB7)</b>: (1) Tambah <b>6 soal TWK HOTS 674/2026 baru</b> berpembahasan rinci (Nasionalisme, Integritas, Bela Negara Siber, Pancasila, UUD 1945 &amp; Bhinneka); (2) Tambah <b>notifikasi &amp; lencana "Baru" di Info &amp; FAQ</b> setiap kali ada update materi/soal baru; (3) Ringankan performa buka halaman &amp; scroll di Laptop/HP lewat <code>content-visibility: auto</code>, hapus blur berat, dan sederhanakan bar bantu di halaman materi.</li>' +
-            '<li><b>v616:</b> Audit &amp; perbaikan 6 bug alur perpindahan domain: (1) Tahan reload saat modal panduan pindah 3 langkah masih dibuka agar tidak berkedip hilang; (2) Setelah impor file <code>.json</code> &amp; reload, otomatis kembali ke halaman <b>Progres Saya</b>; (3) Perkecil ukuran file cadangan <code>.json</code> dengan menyaring cache SW/offline; (4) Smart-merge streak agar streak kemarin tidak terpotong saat gabung progres hari ini; (5) Deteksi juga progres baca materi &amp; drilling di web lama + rapikan Dark Mode kotak panduan unduh.</li>' +
-            '<li><b>v615:</b> Alur migrasi dua arah (tektokan) <b>github.io ↔ sakucpns.my.id</b> kini terarah penuh: setelah klik <b>Unduh Cadangan (.json)</b> di web lama, muncul tombol langsung <b>Lanjut ke sakucpns.my.id &amp; Impor File</b> yang otomatis membuka menu <b>Progres Saya</b> dan menampilkan kartu <b>Langkah 2 dari 2: Pilih File cadangan-saku-cpns.json</b>.</li>' +
-            '<li><b>v614:</b> Tambah tombol <b>Impor Cadangan (.json)</b> langsung di halaman <b>Progres Saya</b> (tersedia untuk pengguna gratis, pengguna lama, maupun Saku Pro + otomatis sinkron cloud) agar file <code>cadangan-saku-cpns.json</code> atau <code>progres-KODE.json</code> dari web lama bisa langsung dipulihkan dalam 1 klik.</li>' +
-            '<li><b>v613:</b> Tambah notifikasi satu kali (sekali tampil, non-intrusif) di <b>sakucpns.my.id</b> dan panduan di tab Pengguna Lama untuk mengingatkan pengguna lama agar membuka <b>yudhapratama14.github.io/CPNS</b> dulu bila ingin menyimpan/mengunduh cadangan atau membawa progres otomatis.</li>' +
-            '<li><b>v612:</b> <b>Perbaikan Survei v609 Batch 2 (#SV-I4MS, #SV-ALGS, #SV-4HL2)</b>: (1) Upgrade layar pindah web lama dengan deteksi progres lokal (otomatis terbawa saat klik Beralih), tombol <b>Unduh Cadangan (.json)</b>, dan tombol <b>Tutup sementara</b> agar pengguna tidak merasa terkunci; (2) Perinci 13 pembahasan TIU angka demi angka dengan bahasa super sederhana agar jelas asal tiap angkanya.</li>' +
+          '<div class="skd-cl-list">' +
+            '<article class="skd-cl-card is-latest">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v629 · Terbaru</span><strong class="skd-cl-title">Soal HOTS, Pembahasan TKP &amp; Kenyamanan Belajar</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>Pembahasan TKP 100% Terisi:</b> semua soal TKP di Tryout kini selalu dilengkapi penjelasan aspek BerAKHLAK.</li>' +
+                '<li><b>+8 Soal HOTS 674/2026 Baru:</b> 4 soal TIU lengkap dengan Trik Cepat dan 4 soal TKP studi kasus terbaru.</li>' +
+                '<li><b>Rotasi Tablet/iPad &amp; Ulangi 1 Soal:</b> layar bebas diputar landscape di tablet, plus tombol <b>↻ Ulangi soal ini</b> di Latihan per Bab.</li>' +
+                '<li><b>Lebih Tenang &amp; Lega:</b> notifikasi update cukup lewat lencana <i>Baru</i> di sidebar (tanpa popup pojok), tampilan Materi lebih lega di HP.</li>' +
+              '</ul>' +
+            '</article>' +
+            '<article class="skd-cl-card">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v627</span><strong class="skd-cl-title">Lacak Kode via No HP &amp; Performa Lebih Ringan</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>Lupa Kode? Lacak via No HP:</b> tersedia langsung di menu <b>Progres Saya → Pengguna Lama</b> beserta jalur cepat DM admin.</li>' +
+                '<li><b>Pembahasan TIU Lebih Rinci:</b> langkah hitungan deret, persamaan usia, dan silogisme dipecah dengan bahasa sederhana.</li>' +
+                '<li><b>Stabil di HP &amp; Laptop:</b> optimasi render 110 kartu pembahasan Tryout dan kartu latihan agar lebih enteng.</li>' +
+              '</ul>' +
+            '</article>' +
+            '<article class="skd-cl-card">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v623 - v626</span><strong class="skd-cl-title">Upgrade Kartu Paket Tryout &amp; Rapikan Tampilan HP</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>Kartu Paket Tryout Baru:</b> seluruh Paket 1-22 &amp; Paket Acak lebih rapi dengan status <i>Baru / Dicoba</i>, progress bar skor terbaik, dan tombol sejajar.</li>' +
+                '<li><b>Sapu Bersih Tampilan HP (390px):</b> posisi badge, tombol <i>Tampilan Ringkas</i>, kontras <i>100+ Kontributor</i>, dan jarak di atas navigasi bawah dirapikan.</li>' +
+              '</ul>' +
+            '</article>' +
+            '<article class="skd-cl-card">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v619 - v622</span><strong class="skd-cl-title">Ranking Tryout per Instansi CPNS 2026 + 24 Logo</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>Pilih &amp; Filter Instansi:</b> pilih 1 dari 24 Instansi Pusat CPNS 2026 di Langkah 1 Arena Tryout, lengkap dengan 24 logo instansi.</li>' +
+                '<li><b>Ranking Sesama Pelamar:</b> cek peringkatmu khusus di antara peserta yang melamar instansi yang sama (skor lama tetap aman).</li>' +
+              '</ul>' +
+            '</article>' +
+            '<article class="skd-cl-card">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v612 - v617</span><strong class="skd-cl-title">Pindah Progres Mudah + 6 Soal TWK HOTS Baru</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>Pindah Progres Web Lama:</b> dukungan bawa progres otomatis 1 klik maupun <b>Unduh / Impor Cadangan (.json)</b> di Progres Saya.</li>' +
+                '<li><b>+6 Soal TWK HOTS Baru:</b> Nasionalisme, Integritas, Bela Negara Siber, Pancasila, UUD 1945, dan Bhinneka Tunggal Ika.</li>' +
+              '</ul>' +
+            '</article>' +
+            '<details class="skd-cl-old"><summary>Lihat riwayat pembaruan sebelumnya (v292 - v611)</summary>' +
+            '<ul class="skd-cl-old-ul">' +
             '<li><b>v611:</b> <b>Perbaikan Survei v609 (#SV-TWWL, #SV-W5YL, #SV-YJ2P, #SV-FYR6)</b>: (1) Pulihkan kompatibilitas pembahasan TO lama sebelum update (urutan paket lama &amp; pencocokan signature universal); (2) Perjelas seluruh coret-coretan &amp; ilustrasi SVG di <b>Dark Mode</b> agar setajam Light Mode; (3) Sederhanakan tampilan &amp; kurangi teks ramai di HP Android agar lebih lega; (4) Tambah 5 soal HOTS baru TWK/TKP 674/2026.</li>' +
             '<li><b>v609:</b> <b>Perbaikan Survei v604 (#SV-MZPN)</b>: Optimasi kontras <b>Dark Mode</b> untuk seluruh tanda soal yang sudah dikerjakan (nomor soal hijau/merah/kuning di Latihan per Bab &amp; Tryout CAT, opsi terpilih, progress bar &amp; badge bab selesai) agar tetap tajam di iPad/Tablet, HP, maupun Laptop.</li>' +
             '<li><b>v604:</b> <b>Perbaikan Survei v596 Batch 2 (#SV-WHK6, #SV-FRQ3, #SV-DA3W, #SV-WSVN)</b>: (1) Tambah pengaman anti-timpa di auto-sync agar perangkat kosong tidak pernah menimpa cadangan progres di server; (2) Stabilkan tampilan &amp; sentuhan saat mengerjakan soal di HP Android (<code>overflow-anchor: none</code> &amp; <code>touch-action: manipulation</code>); (3) Perinci 9 pembahasan soal TIU hitungan/cerita langkah demi langkah + tambah 5 soal TIU HOTS baru sesuai kisi-kisi Kepmen PANRB 674/2026.</li>' +
@@ -230,7 +255,7 @@
             '<li><b>v347-v417:</b> 8 kartu Drilling Harian &amp; per-subtes (TWK, TIU, TKP, Figural Matriks 2026), pencarian cepat sidebar, ukuran teks A-/A+, tombol Ulangi yang Salah Saja, dan Stability Engine ringan untuk HP kentang.</li>' +
             '<li><b>v333-v346:</b> Upgrade Progres Saya (Bandingkan 2 Tryout, Rencana Belajar, FAQ lengkap) dan kotak Traktir Kopi + tier The Leader Rp50.000+.</li>' +
             '<li><b>v292-v295:</b> Modal Info &amp; FAQ, Deep-Link bagikan 1 soal, Mode Presentasi, dan pengurutan otomatis seluruh 25 sub-bab materi.</li>' +
-          '</ul>';
+          '</ul></details></div>';
       } else if (tab === "faq") {
         var faqs = [
           ["Baru mulai belajar SKD 2026, urutan belajar paling efektif gimana?", "Ikuti 4 langkah ini: (1) Baca ringkasan <b>Step-by-Step</b> dan coret-coretan materi per bab, (2) Putar <b>Audio Ringkasan 7 menit</b> sambil santai, (3) Kerjakan <b>Latihan Bab</b> lalu klik <i>Ulangi yang Salah Saja</i>, (4) Rutin kerjakan <b>Drilling Harian</b> dan ukur kesiapan lewat <b>Tryout CAT 110 Soal</b>."],
@@ -569,31 +594,10 @@
   }
 
   function checkUpdateNotice() {
+    /* v629: Tanpa popup pojok kanan; cukup tampilkan lencana "Baru" yang tenang di tombol sidebar Info & FAQ */
     try {
       var prev = localStorage.getItem(SEEN_VER_KEY);
-      if (!prev) {
-        localStorage.setItem(SEEN_VER_KEY, CUR_VER_CODE);
-        return;
-      }
-      if (prev === CUR_VER_CODE) return;
-      setTimeout(function () {
-        if (!hasUnreadUpdate() || document.getElementById("skdUpdToast") || document.getElementById("skdOldMigNotif") || document.getElementById("skdGhOb")) return;
-        var bar = document.createElement("aside");
-        bar.id = "skdUpdToast";
-        bar.setAttribute("role", "status");
-        bar.setAttribute("aria-live", "polite");
-        bar.innerHTML =
-          '<span class="skd-ut-dot" aria-hidden="true"></span>' +
-          '<span class="skd-ut-tx">' + LATEST_UPD_SUMMARY + '</span>' +
-          '<button type="button" class="skd-ut-go" id="skdUtGo">Lihat</button>' +
-          '<button type="button" class="skd-ut-x" id="skdUtX" aria-label="Tutup">×</button>';
-        document.body.appendChild(bar);
-        bar.querySelector("#skdUtGo").onclick = function () {
-          markUpdateSeen();
-          openInfoModal("baru");
-        };
-        bar.querySelector("#skdUtX").onclick = markUpdateSeen;
-      }, 1800);
+      if (!prev) localStorage.setItem(SEEN_VER_KEY, CUR_VER_CODE);
     } catch (e) {}
   }
 

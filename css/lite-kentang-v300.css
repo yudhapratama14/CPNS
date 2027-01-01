@@ -10834,74 +10834,111 @@ html[data-theme="dark"] #skdInfoBtn .skd-info-new {
   background: rgba(59, 130, 246, 0.28);
   color: #93c5fd;
 }
-#skdUpdToast {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 10105;
+/* v629: Desain rapi kartu Changelog "Apa yang Baru?" di Info & FAQ (Light & Dark Mode) */
+.skd-cl-list {
+  display: grid;
+  gap: 10px;
+}
+.skd-cl-card {
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.skd-cl-card.is-latest {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  border-left: 3.5px solid #102c52;
+}
+html[data-theme="dark"] .skd-cl-card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+html[data-theme="dark"] .skd-cl-card.is-latest {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(96, 165, 250, 0.34);
+  border-left-color: #3b82f6;
+}
+.skd-cl-hd {
   display: flex;
   align-items: center;
-  gap: 9px;
-  max-width: min(430px, calc(100vw - 36px));
-  padding: 10px 12px;
-  border-radius: 13px;
-  background: #ffffff;
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
-  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.22);
-  font-family: var(--font, system-ui, -apple-system, sans-serif);
-  font-size: 12.4px;
-  line-height: 1.4;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
 }
-html[data-theme="dark"] #skdUpdToast {
-  background: #111827;
-  color: #f1f5f9;
-  border-color: rgba(148, 163, 184, 0.26);
-  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.55);
-}
-#skdUpdToast .skd-ut-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #2563eb;
+.skd-cl-ver {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2.5px 9px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  letter-spacing: 0.02em;
   flex: none;
 }
-#skdUpdToast .skd-ut-tx {
-  flex: 1;
-  min-width: 0;
-}
-#skdUpdToast .skd-ut-go {
-  border: 0;
-  border-radius: 8px;
-  padding: 5px 10px;
+.skd-cl-card.is-latest .skd-cl-ver {
   background: #102c52;
   color: #ffffff;
-  font-weight: 700;
-  font-size: 12px;
-  cursor: pointer;
-  flex: none;
 }
-html[data-theme="dark"] #skdUpdToast .skd-ut-go {
+html[data-theme="dark"] .skd-cl-ver {
+  background: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+}
+html[data-theme="dark"] .skd-cl-card.is-latest .skd-cl-ver {
   background: #2563eb;
+  color: #ffffff;
 }
-#skdUpdToast .skd-ut-x {
-  border: 0;
+.skd-cl-title {
+  font-size: 13.8px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #0f172a;
+}
+html[data-theme="dark"] .skd-cl-title {
+  color: #f8fafc;
+}
+.skd-cl-pts {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 13px;
+  line-height: 1.58;
+  color: #334155;
+  display: grid;
+  gap: 5px;
+}
+html[data-theme="dark"] .skd-cl-pts {
+  color: #cbd5e1;
+}
+.skd-cl-old {
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px dashed #cbd5e1;
   background: transparent;
-  color: inherit;
-  opacity: 0.65;
-  font-size: 16px;
-  line-height: 1;
-  padding: 2px 4px;
-  cursor: pointer;
-  flex: none;
 }
-@media (max-width: 899px) {
-  #skdUpdToast {
-    left: 12px;
-    right: 12px;
-    bottom: 76px;
-    max-width: none;
-  }
+html[data-theme="dark"] .skd-cl-old {
+  border-color: rgba(148, 163, 184, 0.24);
+}
+.skd-cl-old > summary {
+  font-size: 12.6px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+}
+html[data-theme="dark"] .skd-cl-old > summary {
+  color: #94a3b8;
+}
+.skd-cl-old-ul {
+  margin: 10px 0 0;
+  padding-left: 16px;
+  font-size: 12.4px;
+  line-height: 1.6;
+  color: #475569;
+  display: grid;
+  gap: 6px;
+}
+html[data-theme="dark"] .skd-cl-old-ul {
+  color: #94a3b8;
 }
 
 /* v619: Filter Instansi CPNS 2026 & badge instansi di Ranking Tryout */
