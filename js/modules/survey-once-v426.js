@@ -106,18 +106,25 @@
         '<div class="skd-sv-body">' +
           (isReadyAfterTry ? "" :
             '<div class="skd-sv-gate" id="skdSvGate">' +
+              '<span class="skd-sv-gate-tag">Langkah 1 dari 2</span>' +
               '<b>Sudah pernah coba Saku CPNS sebelumnya?</b>' +
               '<p>Pilih sesuai kondisimu sekarang ya, biar masukan yang masuk benar-benar sesuai pengalaman belajar.</p>' +
               '<div class="skd-sv-gate-grid">' +
                 '<button type="button" class="skd-sv-gate-b is-old" data-pick-who="old">' +
-                  '<span class="skd-sv-gate-ic" aria-hidden="true">✅</span>' +
-                  '<strong>Sudah pernah pakai</strong>' +
-                  '<small>Sudah coba materi, latihan, atau tryout. Lanjut isi survei 20 detik.</small>' +
+                  '<span class="skd-sv-gate-ic is-old" aria-hidden="true">🎯</span>' +
+                  '<span class="skd-sv-gate-tx">' +
+                    '<strong>Sudah pernah pakai</strong>' +
+                    '<small>Sudah coba materi, latihan, atau tryout. Lanjut isi survei 20 detik.</small>' +
+                  '</span>' +
+                  '<span class="skd-sv-gate-arr" aria-hidden="true">→</span>' +
                 '</button>' +
                 '<button type="button" class="skd-sv-gate-b is-new" data-pick-who="new">' +
-                  '<span class="skd-sv-gate-ic" aria-hidden="true">👋</span>' +
-                  '<strong>Baru pertama kali buka</strong>' +
-                  '<small>Belum sempat coba fiturnya. Coba belajar dulu, survei menyusul nanti.</small>' +
+                  '<span class="skd-sv-gate-ic is-new" aria-hidden="true">👋</span>' +
+                  '<span class="skd-sv-gate-tx">' +
+                    '<strong>Baru pertama kali buka</strong>' +
+                    '<small>Belum sempat coba fiturnya. Coba belajar dulu, survei menyusul nanti.</small>' +
+                  '</span>' +
+                  '<span class="skd-sv-gate-arr" aria-hidden="true">→</span>' +
                 '</button>' +
               '</div>' +
             '</div>' +
@@ -126,10 +133,14 @@
               '<button type="button" class="skd-sv-who-b" data-who="new" aria-selected="false">Baru pertama kali buka</button>' +
             '</div>') +
           '<div class="skd-sv-newbox" id="skdSvNewBox" hidden>' +
-            '<div class="skd-sv-newic" aria-hidden="true">👋</div>' +
+            '<div class="skd-sv-newic-wrap" aria-hidden="true"><span class="skd-sv-newic">👋</span></div>' +
             '<b>Selamat datang di Saku CPNS!</b>' +
-            '<p>Biar nggak bingung mau isi survei apa, cobain dulu aja belajarnya. Nanti setelah kamu <b>selesai baca 1 bab materi</b> dan <b>ngerjain 1 latihan soal</b>, survei ini bakal muncul lagi otomatis ya.</p>' +
-            '<button type="button" class="skd-sv-done-btn" id="skdSvNewGo">Oke, Mulai Belajar Dulu →</button>' +
+            '<p>Cobain dulu aja biar lebih enak ngasih masukan. Nanti survei ini bakal muncul lagi otomatis setelah kamu selesai:</p>' +
+            '<div class="skd-sv-missions">' +
+              '<span><i>1</i> Baca 1 bab materi</span>' +
+              '<span><i>2</i> Kerjakan 1 latihan soal</span>' +
+            '</div>' +
+            '<button type="button" class="skd-sv-done-btn skd-sv-cta-bounce" id="skdSvNewGo">Oke, Mulai Belajar Dulu →</button>' +
           '</div>' +
           '<div id="skdSvFormWrap"' + (isReadyAfterTry ? "" : " hidden") + '>' +
           '<div class="skd-sv-q" style="--d:0">' +
