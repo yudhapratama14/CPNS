@@ -238,6 +238,30 @@
           ["8 orang", "10 orang", "12 orang", "14 orang", "16 orang"],
           2,
           "Kunci C. Yang menguasai minimal satu = 45 - 7 = 38 orang. Irisan (keduanya) = (28 + 22) - 38 = 50 - 38 = 12 orang."
+        ),
+        mkQ(
+          "Sebuah proyek perbaikan jalan direncanakan selesai dalam 30 hari oleh 16 pekerja. Setelah 10 hari bekerja, proyek terhenti selama 4 hari karena cuaca ekstrem. Tambahan pekerja agar proyek selesai tepat waktu adalah...",
+          ["2 orang", "4 orang", "6 orang", "8 orang", "10 orang"],
+          1,
+          "Kunci B. Trik Cepat: Tambahan = (Pekerja awal x Hari libur) / Sisa hari kerja = (16 x 4) / (30 - 10 - 4) = 64 / 16 = 4 orang. Cek manual: sisa beban = 16 x 20 = 320 hari-orang, dibagi 16 hari = 20 pekerja, jadi butuh tambah 20 - 16 = 4 orang."
+        ),
+        mkQ(
+          "Harga sebuah tas setelah mendapat diskon bertingkat 20% lalu tambahan diskon 10% menjadi Rp216.000. Harga awal tas sebelum diskon adalah...",
+          ["Rp280.000", "Rp290.000", "Rp300.000", "Rp310.000", "Rp320.000"],
+          2,
+          "Kunci C. Trik Cepat: Diskon 20% -> bayar 80% (0,8). Diskon lagi 10% -> bayar 90% (0,9). Total bayar = 0,8 x 0,9 = 0,72 (72% harga awal). Maka harga awal = 216.000 / 0,72 = Rp300.000 (hati-hati jebakan diskon 30%!)."
+        ),
+        mkQ(
+          "Perhatikan pola deret angka berikut: 5, 6, 9, 14, 21, 30, ... Suku berikutnya yang tepat adalah...",
+          ["39", "40", "41", "42", "43"],
+          2,
+          "Kunci C. Trik Cepat: Cek selisih antar suku: +1, +3, +5, +7, +9 (deret bilangan ganjil naik +2). Selisih berikutnya adalah +11, maka 30 + 11 = 41."
+        ),
+        mkQ(
+          "Nilai rata-rata ujian 12 peserta adalah 75. Setelah 3 peserta susulan bergabung, rata-rata keseluruhan menjadi 78. Nilai rata-rata 3 peserta susulan tersebut adalah...",
+          ["86", "88", "90", "92", "94"],
+          2,
+          "Kunci C. Trik Cepat: 12 peserta lama masing-masing naik +3 (78 - 75), total naik = 12 x 3 = 36. Kenaikan itu disumbang oleh 3 peserta baru -> tiap peserta baru menyumbang 36 / 3 = +12 di atas rata-rata baru: 78 + 12 = 90."
         )
       ]
     };

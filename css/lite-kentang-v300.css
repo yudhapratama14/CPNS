@@ -11396,3 +11396,26 @@ html[data-theme="dark"] .kw-bar .kw-go::after {
   content-visibility: auto;
   contain-intrinsic-size: auto 240px;
 }
+
+/* v628 (#SV-70IW, #SV-MU2Z, #SV-UW37, #SV-7RJM): Tampilan baca Materi lebih lega, tenang, & minim distraksi di HP/Desktop */
+#lesson .lc.materi p,
+#lesson .subm p {
+  line-height: 1.72 !important;
+  margin-bottom: 11px !important;
+}
+#lesson .lc.materi li,
+#lesson .subm li {
+  line-height: 1.66 !important;
+  margin-bottom: 6px !important;
+}
+@media (max-width: 899px) {
+  #lesson .skd-ver-pill,
+  #lesson .skd-meta-sub {
+    display: none !important;
+  }
+  #lesson .lc.materi,
+  #lesson .subm {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}

@@ -5,10 +5,10 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v627";
+  var CUR_VER_CODE = "v628";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
-  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": Fitur lacak kode via No HP di Progres Saya, penjelasan TIU lebih rinci & render makin ringan!";
+  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": +8 soal HOTS & Trik Cepat, pembahasan TKP 100% terisi, rotasi tablet/iPad aktif, & tombol ulangi 1 soal!";
   var diagErrors = [];
   function hasUnreadUpdate() {
     try {
@@ -159,7 +159,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v627 (Terbaru):</b> <b>Perbaikan Survei v626 (#SV-VUZA, #SV-YPRO, #SV-MFW6, #SV-ATQ6)</b>: (1) Optimasi kecepatan &amp; stabilitas di HP Android/Laptop lewat <code>contain: layout style</code> di kartu Tryout/Latihan, <code>content-visibility: auto</code> di 110 kartu Pembahasan Tryout, serta debounce observer; (2) Tambah tombol langsung <b>Lupa Kode? Lacak via No HP</b> di <b>Progres Saya → Pengguna Lama</b> (otomatis rapikan format <code>08</code>/<code>+628</code> + jalur cepat DM admin); (3) Perinci 6 pembahasan TIU (deret, persamaan usia &amp; silogisme) langkah demi langkah tanpa istilah rumit.</li>' +
+            '<li><b>v628 (Terbaru):</b> <b>Perbaikan Survei v627 (13 Responden: #SV-1GKZ, #SV-70IW, #SV-MU2Z, #SV-EBPW, #SV-MTY5, #SV-3ES6, #SV-WWES, #SV-H6K4)</b>: (1) Perbaiki bug pembahasan TKP kosong di Tryout agar 100% soal TKP selalu punya penjelasan aspek BerAKHLAK; (2) Tambah <b>8 soal HOTS 674/2026 baru</b> (4 TIU + Trik Cepat &amp; 4 TKP); (3) Buka <b>rotasi landscape Tablet/iPad</b> di manifest PWA; (4) Tambah tombol <b>↻ Ulangi soal ini</b> di Latihan per Bab (muat ulang 1 per 1); (5) Permudah info login multi-perangkat dengan 1 akun Google &amp; rapikan tata letak baca Materi agar lebih lega di HP.</li>' +
+            '<li><b>v627:</b> <b>Perbaikan Survei v626 (#SV-VUZA, #SV-YPRO, #SV-MFW6, #SV-ATQ6)</b>: (1) Optimasi kecepatan &amp; stabilitas di HP Android/Laptop lewat <code>contain: layout style</code> di kartu Tryout/Latihan, <code>content-visibility: auto</code> di 110 kartu Pembahasan Tryout, serta debounce observer; (2) Tambah tombol langsung <b>Lupa Kode? Lacak via No HP</b> di <b>Progres Saya → Pengguna Lama</b> (otomatis rapikan format <code>08</code>/<code>+628</code> + jalur cepat DM admin); (3) Perinci 6 pembahasan TIU (deret, persamaan usia &amp; silogisme) langkah demi langkah tanpa istilah rumit.</li>' +
             '<li><b>v626:</b> <b>Sapu Bersih Zero-Bug Desktop &amp; HP (390px)</b>: (1) Rapikan badge <code>#kopiHome</code> di HP agar tidak menimpa judul; (2) Pindahkan tombol <b>Tampilan Ringkas</b> ke kanan bawah hero agar tidak menutupi logo SAKU CPNS; (3) Perkuat kontras bar <b>100+ Kontributor</b> di Light Mode &amp; hapus panah liar di Dark Mode; (4) Rapikan dropdown instansi (<code>#arInsIn</code> &amp; <code>#rkInsFilt</code>), sejajarkan tinggi seluruh kartu Paket Tryout, serta beri ruang aman di atas bottom nav HP agar tombol &amp; badge instansi tampil utuh.</li>' +
             '<li><b>v623:</b> Upgrade tampilan seluruh kartu <b>Paket Tryout 1-22 &amp; Paket Acak</b>: header nomor + status (Baru / Dicoba / 110 Soal) lebih ringkas &amp; sejajar, progress bar skor terbaik yang rapi, serta footer tombol Mulai + Ranking simetris di Desktop, HP, maupun Dark Mode.</li>' +
             '<li><b>v621:</b> Tambah <b>24 emblem/logo SVG instansi pusat CPNS 2026</b> (Kemenhut, Kemenkes, Kemenimipas, BPS, Kemenkeu, Kejaksaan, MA, Polri, BIN, BSSN, dll.) langsung di badge Papan Peringkat, filter instansi, dan form kirim skor Tryout (super ringan, tajam di Dark Mode, 100% offline).</li>' +
@@ -445,6 +446,40 @@
           }
         };
         qtools.appendChild(sb);
+      }
+      // v628 (#SV-MTY5): Tombol Ulangi 1 soal ini di Latihan per Bab
+      if (qtools && !qtools.querySelector("#skdRetryQBtn")) {
+        var rb = document.createElement("button");
+        rb.id = "skdRetryQBtn";
+        rb.type = "button";
+        rb.className = "skd-qz-pill";
+        rb.textContent = "↻ Ulangi soal ini";
+        rb.title = "Reset & kerjakan ulang soal nomor ini saja";
+        rb.onclick = function () {
+          try {
+            var sid = (window.__les && window.__les.id) || "";
+            var curDot = les.querySelector(".lt-dots button.now");
+            var qi = curDot ? String(curDot.getAttribute("data-qi") || "0") : "0";
+            if (!sid) return;
+            var lt = JSON.parse(localStorage.getItem("skd-lt-state") || "{}");
+            if (lt && lt[sid]) {
+              if (lt[sid].t) delete lt[sid].t[qi];
+              if (lt[sid].p) delete lt[sid].p[qi];
+              localStorage.setItem("skd-lt-state", JSON.stringify(lt));
+            }
+            var pr = JSON.parse(localStorage.getItem("skd-progress") || "{}");
+            if (pr && Object.prototype.hasOwnProperty.call(pr, sid + "|" + qi)) {
+              delete pr[sid + "|" + qi];
+              localStorage.setItem("skd-progress", JSON.stringify(pr));
+            }
+            if (curDot) {
+              curDot.classList.remove("ok", "no", "done");
+              curDot.click();
+            }
+            if (typeof window.__skdToast === "function") window.__skdToast("Soal ini direset, silakan kerjakan ulang!", 2000);
+          } catch (e) {}
+        };
+        qtools.appendChild(rb);
       }
     }
 

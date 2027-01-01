@@ -1345,7 +1345,7 @@
     if (isBaru) {
       bodyHtml =
         '<div class="skd-flow-steps">' +
-          '<div class="skd-flow-st"><span class="skd-flow-n' + (u ? ' is-done' : '') + '">' + (u ? '✓' : '1') + '</span><span>' + (u ? '<b>Sudah masuk Google</b> (' + (u.email || '') + ').' : '<b>Masuk Google (1 klik)</b> agar akunmu siap menyimpan progres lintas HP &amp; Laptop.') + '</span></div>' +
+          '<div class="skd-flow-st"><span class="skd-flow-n' + (u ? ' is-done' : '') + '">' + (u ? '✓' : '1') + '</span><span>' + (u ? '<b>Sudah masuk Google</b> (' + (u.email || '') + ').' : '<b>Masuk Google (1 klik)</b> untuk menyimpan progres lintas HP, Tablet &amp; Laptop. <i>Sudah pernah aktifkan Saku Pro di perangkat lain? Cukup login dengan akun Google yang sama, langsung aktif otomatis!</i>') + '</span></div>' +
           '<div class="skd-flow-st"><span class="skd-flow-n">2</span><span><b>Aktifkan Saku Pro (Rp10.000 sekali bayar)</b> untuk membuka Sinkronisasi Cloud lintas perangkat, Peta Kelemahan, PDF Pembahasan, dan Audio 25 Bab.</span></div>' +
         '</div>' +
         '<div class="skd-pg-act">' +

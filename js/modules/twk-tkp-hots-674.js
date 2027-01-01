@@ -811,6 +811,54 @@
           ],
           1,
           "Kunci B. Sila keempat mengutamakan musyawarah yang partisipatif dan berbasis data untuk mencapai mufakat demi kepentingan bersama."
+        ),
+        mkQ(
+          "Saat sistem antrean daring loket pelayanan mendadak macet di jam sibuk sementara warga mulai gelisah, tindakan TKP paling tepat (skor 5) adalah...",
+          [
+            "Menutup loket sementara sampai teknisi selesai memperbaiki server",
+            "Informasikan kendala, alihkan manual tertib, lapor IT",
+            "Meminta warga pulang dulu dan mendaftar ulang besok pagi",
+            "Tetap diam di meja kerja menunggu sistem pulih sendiri",
+            "Menyalahkan bagian IT di depan warga agar mereka maklum"
+          ],
+          1,
+          "Kunci B (skor 5). Trik TKP Pelayanan Publik: pilih opsi yang transparan ke warga, langsung memberi solusi darurat (manual tertib), sekaligus eskalasi ke tim teknis tanpa saling menyalahkan."
+        ),
+        mkQ(
+          "Anda mendapat tawaran kerja sama lintas dinas untuk proyek percepatan layanan warga, tetapi jadwalnya berdekatan dengan tenggat laporan rutin Anda. Sikap jejaring kerja paling tepat adalah...",
+          [
+            "Menolak kerja sama agar fokus penuh pada laporan rutin saja",
+            "Terima tugas, atur prioritas jadwal, dan koordinasi tim",
+            "Menerima proyek lalu menunda laporan rutin tanpa izin atasan",
+            "Menyerahkan seluruh laporan rutin kepada pegawai magang baru",
+            "Menunggu dinas lain membatalkan proyek karena jadwal padat"
+          ],
+          1,
+          "Kunci B (skor 5). Trik TKP Jejaring Kerja: selalu utamakan kolaborasi produktif yang terencana (atur prioritas & koordinasi atasan/tim), bukan menolak mentah-mentah atau mengorbankan tugas utama."
+        ),
+        mkQ(
+          "Di grup pesan instansi, seorang rekan membagikan tautan aplikasi tidak resmi yang mengklaim bisa mempercepat pencairan tunjangan jika memasukkan NIP dan kata sandi portal ASN. Respons terbaik Anda adalah...",
+          [
+            "Mengabaikan pesan tersebut agar tidak memicu perdebatan",
+            "Ingatkan risiko phishing dan laporkan ke admin IT",
+            "Mencoba membuka tautan dulu untuk mengecek kebenarannya",
+            "Meneruskan tautan ke grup lain sambil menanyakan keasliannya",
+            "Meminta rekan lain menguji tautan memakai akun cadangan"
+          ],
+          1,
+          "Kunci B (skor 5). Trik TKP TIK: jangan pernah klik atau teruskan tautan mencurigakan. Segera edukasi grup soal risiko phishing dan laporkan ke pengelola keamanan informasi/IT instansi."
+        ),
+        mkQ(
+          "Seorang rekan baru di kantor menyampaikan pandangan ekstrem yang merendahkan kelompok agama tertentu saat jam istirahat. Sikap paling tepat sesuai aspek Anti Radikalisme adalah...",
+          [
+            "Membiarkannya karena itu hak berpendapat di luar jam kerja",
+            "Ajak dialog santun soal toleransi, lapor jika berulang",
+            "Membalas dengan ucapan keras di depan seluruh pegawai ruangan",
+            "Mengucilkan rekan tersebut dari seluruh kegiatan kerja tim",
+            "Merekam diam-diam lalu menyebarkannya ke media sosial publik"
+          ],
+          1,
+          "Kunci B (skor 5). Trik TKP Anti Radikalisme: tanggapi secara tegas namun humanis dan edukatif (ajak dialog nilai toleransi & kode etik ASN), lalu eskalasi lewat jalur resmi bila tetap berulang."
         )
       ]
     };
