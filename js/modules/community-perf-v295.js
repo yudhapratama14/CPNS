@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v638";
+  var CUR_VER_CODE = "v639";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
   var diagErrors = [];
@@ -528,6 +528,7 @@
         fb.title = "Sembunyikan sidebar & timer untuk baca materi tanpa distraksi (Esc untuk keluar)";
         fb.onclick = function () {
           var on = document.documentElement.classList.toggle("skd-focus-mode");
+          if (!on) document.body.classList.remove("nav-collapsed");
           fb.textContent = on ? "✕ Keluar Fokus" : "⛶ Fokus";
           fb.classList.toggle("is-on", on);
         };
@@ -628,7 +629,7 @@
       el.dataset.trapDone = "1";
     });
 
-    // v637: Filter Abjad A-Z instan di Glosarium (.sg-ov / #sgOv)
+    // v637/v639: Filter Abjad A-Z instan di Glosarium (.sg-ov / #sgOv, support pagination data-gl-hide)
     var sgOv = document.querySelector(".sg-ov.is-open, #sgOv:not([hidden])");
     if (sgOv && !sgOv.querySelector("#skdGloAZ")) {
       var sgInp = sgOv.querySelector("input[type='search'], input[type='text']");
@@ -647,20 +648,32 @@
           if (!b) return;
           var pick = b.getAttribute("data-az") || "";
           az.querySelectorAll("button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
-          sgOv.querySelectorAll(".sg-it, .sg-item, .glo-it, .glo-item, li").forEach(function (it) {
-            var hd = it.querySelector("b, strong, h4, .sg-t");
-            if (!hd) return;
-            var txt = (hd.textContent || "").trim().toUpperCase();
-            it.style.display = (!pick || txt.charAt(0) === pick) ? "" : "none";
+          var listEl = sgOv.querySelector(".sg-list, .gl-list, .glo-list");
+          var items = listEl ? Array.prototype.slice.call(listEl.children) : Array.prototype.slice.call(sgOv.querySelectorAll(".sg-it, .sg-item, .glo-it, .glo-item"));
+          items.forEach(function (it) {
+            if (it.classList.contains("skd-gl-more")) {
+              it.style.display = pick ? "none" : "";
+              return;
+            }
+            var hd = it.querySelector("b, strong, h4, .sg-t, .sg-term") || it;
+            var txt = (hd.textContent || "").trim().replace(/^[^A-Za-z]+/, "").toUpperCase();
+            if (!pick) {
+              it.style.display = "";
+            } else if (txt.charAt(0) === pick) {
+              it.removeAttribute("data-gl-hide");
+              it.style.display = "";
+            } else {
+              it.style.display = "none";
+            }
           });
         };
         sgInp.insertAdjacentElement("afterend", az);
       }
     }
 
-    // v638 (#90 & #95): Kalkulator SKD+SKB (40%/60%) & Strategi 100 Menit CAT BKN di Arena Tryout
+    // v638/v639 (#90 & #95): Kalkulator SKD+SKB (40%/60%) & Strategi 100 Menit CAT BKN di Arena Tryout
     var arHome = document.querySelector("#ar.ar-home:not(.ar-rank)");
-    if (arHome && arHome.querySelector(".ar-grid") && !arHome.querySelector("#skdCatTools")) {
+    if (arHome && arHome.querySelector(".card.pk, .ar-h2") && !arHome.querySelector("#skdCatTools")) {
       var bestSkd = 380;
       try {
         var ab = JSON.parse(localStorage.getItem("arena-best") || "{}");
@@ -836,6 +849,8 @@
     checkUpdateNotice();
     var les = document.getElementById("lesson");
     if (les) new MutationObserver(sched).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
+    var vt = document.getElementById("view-tryout");
+    if (vt) new MutationObserver(sched).observe(vt, { childList: true, subtree: true });
     /* v493: Matikan auto-popup Update Besar agar pengguna tidak terganggu popup bertumpuk.
        Catatan rilis tetap bisa dibaca kapan saja lewat menu Info & FAQ -> Apa yang Baru. */
     window.addEventListener("skd-lesson-change", sched);
@@ -843,6 +858,7 @@
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && document.documentElement.classList.contains("skd-focus-mode")) {
         document.documentElement.classList.remove("skd-focus-mode");
+        document.body.classList.remove("nav-collapsed");
         var fb = document.getElementById("skdFocusBtn");
         if (fb) { fb.textContent = "⛶ Fokus"; fb.classList.remove("is-on"); }
       }
