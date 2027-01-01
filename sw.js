@@ -1,4 +1,4 @@
-const V = 'saku-cpns-v658';
+const V = 'saku-cpns-v659';
 const DATA_CACHE = 'saku-cpns-data-v1';
 const IS_HEAVY_DATA = /\/(?:js\/core\/(?:app-core|app-sync|arena)\.js|js\/data\/|js\/modules\/(?:(?:twk|tiu|tkp)-bank|hots-sulit|stikman-and-live|maskot-and-twk-core)|assets\/fonts\/)/;
 const CORE = [
@@ -11,7 +11,7 @@ const CORE = [
   "js/core/config.js?v=620","js/core/head-init.js","js/core/head-init-2.js","js/core/head-init-3.js?v=599",
   "js/modules/ui-ux-upgrade.js?v=503","js/modules/perf-and-pdf.js?v=549","js/modules/ux-plus.js?v=650",
   "js/modules/progres-and-extras.js?v=549","js/modules/hafalan-uret-svg.js?v=658","js/modules/tkp-materi-luas-674.js?v=394",
-  "js/modules/arena-plus.js?v=549","js/modules/scratchpad-battle-sm2.js?v=530","js/modules/ux-pro-v116.js?v=544",
+  "js/modules/arena-plus.js?v=659","js/modules/scratchpad-battle-sm2.js?v=530","js/modules/ux-pro-v116.js?v=544",
   "js/modules/ux-pro-v117.js?v=641","js/modules/ux-pro-v118.js?v=366","js/modules/battle-realtime-v118.js?v=625",
   "js/modules/user-feedback-v167.js?v=654","js/modules/ux-polish-v178.js?v=3","js/modules/ux-unbelievable-v179.js?v=509",
   "js/modules/ux-beyond-v181.js?v=603","js/modules/ux-labs-v182.js?v=279","js/modules/ux-tiu-twk-labs-v189.js?v=631",

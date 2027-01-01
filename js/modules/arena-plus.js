@@ -605,17 +605,9 @@
     /* Dinonaktifkan di v366: banner notif di Beranda dihapus agar layar awal bersih tanpa clutter */
   }
   function mountLessonGreeting() {
-    var lesson = document.getElementById("lesson");
-    if (!lesson || lesson.hidden || lesson.querySelector(".skd-greet-pill")) return;
-    var h = lesson.querySelector("h2, h3");
-    if (!h) return;
-    var msg = STUDY_CHEEERS[Math.floor(Math.random() * STUDY_CHEEERS.length)].replace(/\{N\}/g, userNick());
-    var pill = document.createElement("div");
-    pill.className = "skd-greet-pill";
-    pill.textContent = "👋 " + msg;
-    var rt = lesson.querySelector(".skd-read-time");
-    if (rt && rt.parentNode) rt.insertAdjacentElement("afterend", pill);
-    else h.insertAdjacentElement("afterend", pill);
+    /* v659: Dihapus di semua materi agar bagian atas bab lebih ringkas & bersih */
+    var old = document.querySelector("#lesson .skd-greet-pill");
+    if (old) old.remove();
   }
   function trackPracticeStreak() {
     var okEl = document.querySelector("#lesson .qfb.ok");
