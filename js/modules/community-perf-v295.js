@@ -5,8 +5,24 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v616 (Kepmen PANRB 674/2026)";
+  var CUR_VER_CODE = "v617";
+  var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
+  var SEEN_VER_KEY = "skd-seen-ver-v1";
+  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": +6 soal TWK HOTS baru, notifikasi update & tampilan lebih ringan.";
   var diagErrors = [];
+  function hasUnreadUpdate() {
+    try {
+      var prev = localStorage.getItem(SEEN_VER_KEY);
+      return !!prev && prev !== CUR_VER_CODE;
+    } catch (e) { return false; }
+  }
+  function markUpdateSeen() {
+    try { localStorage.setItem(SEEN_VER_KEY, CUR_VER_CODE); } catch (e) {}
+    var b = document.querySelector("#skdInfoBtn .skd-info-new");
+    if (b) b.remove();
+    var tEl = document.getElementById("skdUpdToast");
+    if (tEl) tEl.remove();
+  }
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
   window.__skdPro = {
@@ -135,6 +151,7 @@
     }
     var box = ov.querySelector("#skdInfoBox");
     var tab = startTab || "baru";
+    if (tab === "baru") markUpdateSeen();
     var st = countTotals();
 
     function render() {
@@ -142,7 +159,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v616 (Terbaru):</b> Audit &amp; perbaikan 6 bug alur perpindahan domain: (1) Tahan reload saat modal panduan pindah 3 langkah masih dibuka agar tidak berkedip hilang; (2) Setelah impor file <code>.json</code> &amp; reload, otomatis kembali ke halaman <b>Progres Saya</b>; (3) Perkecil ukuran file cadangan <code>.json</code> dengan menyaring cache SW/offline; (4) Smart-merge streak agar streak kemarin tidak terpotong saat gabung progres hari ini; (5) Deteksi juga progres baca materi &amp; drilling di web lama + rapikan Dark Mode kotak panduan unduh.</li>' +
+            '<li><b>v617 (Terbaru):</b> <b>Perbaikan Survei v615 (#SV-8A7R, #SV-IO0A, #SV-M0S9, #SV-4VB7)</b>: (1) Tambah <b>6 soal TWK HOTS 674/2026 baru</b> berpembahasan rinci (Nasionalisme, Integritas, Bela Negara Siber, Pancasila, UUD 1945 &amp; Bhinneka); (2) Tambah <b>notifikasi &amp; lencana "Baru" di Info &amp; FAQ</b> setiap kali ada update materi/soal baru; (3) Ringankan performa buka halaman &amp; scroll di Laptop/HP lewat <code>content-visibility: auto</code>, hapus blur berat, dan sederhanakan bar bantu di halaman materi.</li>' +
+            '<li><b>v616:</b> Audit &amp; perbaikan 6 bug alur perpindahan domain: (1) Tahan reload saat modal panduan pindah 3 langkah masih dibuka agar tidak berkedip hilang; (2) Setelah impor file <code>.json</code> &amp; reload, otomatis kembali ke halaman <b>Progres Saya</b>; (3) Perkecil ukuran file cadangan <code>.json</code> dengan menyaring cache SW/offline; (4) Smart-merge streak agar streak kemarin tidak terpotong saat gabung progres hari ini; (5) Deteksi juga progres baca materi &amp; drilling di web lama + rapikan Dark Mode kotak panduan unduh.</li>' +
             '<li><b>v615:</b> Alur migrasi dua arah (tektokan) <b>github.io ↔ sakucpns.my.id</b> kini terarah penuh: setelah klik <b>Unduh Cadangan (.json)</b> di web lama, muncul tombol langsung <b>Lanjut ke sakucpns.my.id &amp; Impor File</b> yang otomatis membuka menu <b>Progres Saya</b> dan menampilkan kartu <b>Langkah 2 dari 2: Pilih File cadangan-saku-cpns.json</b>.</li>' +
             '<li><b>v614:</b> Tambah tombol <b>Impor Cadangan (.json)</b> langsung di halaman <b>Progres Saya</b> (tersedia untuk pengguna gratis, pengguna lama, maupun Saku Pro + otomatis sinkron cloud) agar file <code>cadangan-saku-cpns.json</code> atau <code>progres-KODE.json</code> dari web lama bisa langsung dipulihkan dalam 1 klik.</li>' +
             '<li><b>v613:</b> Tambah notifikasi satu kali (sekali tampil, non-intrusif) di <b>sakucpns.my.id</b> dan panduan di tab Pengguna Lama untuk mengingatkan pengguna lama agar membuka <b>yudhapratama14.github.io/CPNS</b> dulu bila ingin menyimpan/mengunduh cadangan atau membawa progres otomatis.</li>' +
@@ -350,6 +368,18 @@
       ib.onclick = function () { openInfoModal("baru"); };
       navMoti.insertAdjacentElement("afterend", ib);
     }
+    var curInfoBtn = document.getElementById("skdInfoBtn");
+    if (curInfoBtn) {
+      var hasBadge = curInfoBtn.querySelector(".skd-info-new");
+      if (hasUnreadUpdate() && !hasBadge) {
+        var nb = document.createElement("span");
+        nb.className = "skd-info-new";
+        nb.textContent = "Baru";
+        curInfoBtn.appendChild(nb);
+      } else if (!hasUnreadUpdate() && hasBadge) {
+        hasBadge.remove();
+      }
+    }
 
     // 1b. Sidebar Pasang Aplikasi (muncul saat belum terinstal / setelah klik "Nanti" di banner PWA)
     var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone || window.__skdPwaDone;
@@ -498,9 +528,39 @@
     } catch (e) {}
   }
 
+  function checkUpdateNotice() {
+    try {
+      var prev = localStorage.getItem(SEEN_VER_KEY);
+      if (!prev) {
+        localStorage.setItem(SEEN_VER_KEY, CUR_VER_CODE);
+        return;
+      }
+      if (prev === CUR_VER_CODE) return;
+      setTimeout(function () {
+        if (!hasUnreadUpdate() || document.getElementById("skdUpdToast") || document.getElementById("skdOldMigNotif") || document.getElementById("skdGhOb")) return;
+        var bar = document.createElement("aside");
+        bar.id = "skdUpdToast";
+        bar.setAttribute("role", "status");
+        bar.setAttribute("aria-live", "polite");
+        bar.innerHTML =
+          '<span class="skd-ut-dot" aria-hidden="true"></span>' +
+          '<span class="skd-ut-tx">' + LATEST_UPD_SUMMARY + '</span>' +
+          '<button type="button" class="skd-ut-go" id="skdUtGo">Lihat</button>' +
+          '<button type="button" class="skd-ut-x" id="skdUtX" aria-label="Tutup">×</button>';
+        document.body.appendChild(bar);
+        bar.querySelector("#skdUtGo").onclick = function () {
+          markUpdateSeen();
+          openInfoModal("baru");
+        };
+        bar.querySelector("#skdUtX").onclick = markUpdateSeen;
+      }, 1800);
+    } catch (e) {}
+  }
+
   function init() {
     sched();
     handleDeepLinkSoal();
+    checkUpdateNotice();
     var les = document.getElementById("lesson");
     if (les) new MutationObserver(sched).observe(les, { childList: true, attributes: true, attributeFilter: ["hidden"] });
     /* v493: Matikan auto-popup Update Besar agar pengguna tidak terganggu popup bertumpuk.

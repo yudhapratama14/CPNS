@@ -51,6 +51,18 @@
           ],
           4,
           "Kunci E. Otonomi daerah tidak boleh mendiskriminasi sesama WNI berdasarkan asal daerah. Jebakan D keliru karena musyawarah tidak boleh menabrak konstitusi."
+        ),
+        mkQ(
+          "Ketika produk UMKM lokal kalah bersaing karena desain kemasan kurang rapi, sikap nasionalisme ekonomi paling rasional yang dilakukan seorang pembina UMKM daerah adalah...",
+          [
+            "Meminta pemda melarang seluruh produk impor masuk ke pasar lokal",
+            "Mendampingi peningkatan mutu dan pemasaran digital",
+            "Mengimbau warga membeli produk lokal walau mutunya rendah",
+            "Menutup akses toko daring dari luar provinsi di wilayah kerja",
+            "Memberi subsidi tunai permanen tanpa syarat peningkatan mutu"
+          ],
+          1,
+          "Kunci B. Nasionalisme modern bersifat konstruktif dan berdaya saing: meningkatkan kualitas produk serta akses pasar digital, bukan proteksionisme kaku atau menutup perdagangan."
         )
       ],
 
@@ -90,6 +102,18 @@
           ],
           3,
           "Kunci D. Suap selalu bersifat transaksional (ada meeting of minds/janji timbal balik), sedangkan gratifikasi bisa diberikan tanpa kesepakatan awal namun tetap terkait jabatan."
+        ),
+        mkQ(
+          "Seorang bendahara menemukan bukti kuitansi perjalanan dinas fiktif yang dibuat rekan dekatnya di satu ruangan. Langkah paling sesuai prinsip integritas dan tata kelola ASN adalah...",
+          [
+            "Menyimpan bukti tersebut agar hubungan pertemanan tetap rukun",
+            "Mengingatkan secara lisan lalu tetap mencairkan dana dinas",
+            "Menolak pencairan dan melaporkan lewat jalur resmi",
+            "Memotong setengah nilai kuitansi agar tidak mencolok saat audit",
+            "Membagikan foto kuitansi ke grup media sosial umum agar viral"
+          ],
+          2,
+          "Kunci C. Integritas menuntut keberanian menolak penyimpangan anggaran negara dan melaporkannya melalui mekanisme resmi (atasan/APIP/WBS), bukan menutupi atau memviralkan."
         )
       ],
 
@@ -129,6 +153,18 @@
           ],
           4,
           "Kunci E. Pasal 9 ayat (2) UU 3/2002 memuat 4 jalur resmi (PKn, Latsarmil, TNI, profesi). Sweeping pribadi adalah main hakim sendiri dan melanggar hukum."
+        ),
+        mkQ(
+          "Saat layanan publik daring instansi mengalami serangan siber yang mengancam kebocoran data kependudukan, bentuk bela negara sesuai profesi bagi pranata komputer ASN adalah...",
+          [
+            "Mematikan komputer pribadi dan menunggu perintah esok hari",
+            "Mengamankan sistem serta melaporkan insiden ke tim CSIRT",
+            "Menghapus log akses server agar pimpinan tidak mengetahui celah",
+            "Menyebarkan daftar data yang bocor supaya warga waspada sendiri",
+            "Menyalahkan vendor perangkat lunak di forum publik sebelum audit"
+          ],
+          1,
+          "Kunci B. Ketahanan siber adalah bagian dari bela negara nonmiliter sesuai profesi: segera lakukan isolasi/mitigasi teknis dan eskalasi ke tim CSIRT/BSSN, bukan menyembunyikan log."
         )
       ],
 
@@ -168,6 +204,18 @@
           ],
           2,
           "Kunci C. Pasal 2 UU 12/2011 secara eksplisit menyatakan Pancasila merupakan sumber segala sumber hukum negara. Jebakan A hanya mengatur negara hukum, bukan Pancasila sebagai sumber hukum."
+        ),
+        mkQ(
+          "Dalam sebuah musyawarah RT mengenai iuran kebersihan, usulan seorang warga ditolak mayoritas karena dinilai memberatkan keluarga berpenghasilan rendah. Sikap paling sesuai Sila ke-4 Pancasila adalah...",
+          [
+            "Menerima keputusan bersama dengan lapang dada",
+            "Keluar dari rapat dan menolak membayar iuran bulanan berikutnya",
+            "Tetap memaksakan usulan dengan menggalang dukungan diam-diam",
+            "Menunda rapat tanpa batas waktu sampai usulannya disetujui penuh",
+            "Mengadu ke media sosial agar warga lain merasa bersalah"
+          ],
+          0,
+          "Kunci A. Pengamalan Sila ke-4 menuntut penghormatan terhadap hasil musyawarah mufakat dan melaksanakannya dengan itikad baik serta tanggung jawab meski berbeda dari usulan awal."
         )
       ],
 
@@ -207,6 +255,18 @@
           ],
           1,
           "Kunci B. Interpelasi = meminta keterangan; Angket = menyelidiki dugaan pelanggaran; Menyatakan pendapat = menindaklanjuti hasil interpelasi/angket atau kejadian luar biasa."
+        ),
+        mkQ(
+          "Dalam sistem ketatanegaraan Indonesia pasca-amandemen UUD NRI 1945, pemberian grasi dan rehabilitasi oleh Presiden harus memperhatikan pertimbangan dari...",
+          [
+            "Dewan Perwakilan Rakyat secara langsung",
+            "Mahkamah Konstitusi dalam sidang pleno",
+            "Majelis Permusyawaratan Rakyat",
+            "Mahkamah Agung",
+            "Komisi Yudisial dan Kejaksaan Agung"
+          ],
+          3,
+          "Kunci D. Pasal 14 UUD NRI 1945 membedakan dua pasangan: Grasi & Rehabilitasi = pertimbangan MA (ayat 1); Amnesti & Abolisi = pertimbangan DPR (ayat 2). Trik hafal: GR-MA, AA-DPR."
         )
       ],
 
@@ -321,6 +381,18 @@
           ],
           0,
           "Kunci A. Jebakan klasik: Pasal 18B ayat (2) mengatur masyarakat hukum adat; Pasal 36B lagu kebangsaan; Pasal 27(3) & 30(1) bela negara."
+        ),
+        mkQ(
+          "Di sebuah kantor pelayanan publik yang beragam latar belakang agama dan suku, panitia acara menyusun jadwal rapat besar tepat pada jam ibadah utama salah satu agama padahal hari lain masih longgar. Tindakan terbaik sesuai Bhinneka Tunggal Ika adalah...",
+          [
+            "Tetap memakai jadwal awal agar tidak terkesan memihak minoritas",
+            "Mengatur ulang jam rapat agar seluruh pegawai dapat ikut",
+            "Meminta pegawai yang beribadah izin tidak usah mengikuti rapat",
+            "Membatalkan rapat evaluasi tahunan sampai bulan depan",
+            "Memisahkan ruang rapat berdasarkan kelompok agama pegawai"
+          ],
+          1,
+          "Kunci B. Moderasi dan kebinekaan menuntut penyesuaian jadwal yang inklusif saat opsi waktu tersedia, sehingga hak beribadah dan partisipasi kerja sama-sama terjaga."
         ),
         mkQ(
           "Sebuah perumahan mayoritas menolak pembangunan rumah ibadah kelompok minoritas meskipun seluruh izin administratif sudah lengkap sesuai aturan. Sikap paling selaras dengan Bhinneka Tunggal Ika adalah...",
