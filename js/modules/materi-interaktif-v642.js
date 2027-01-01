@@ -576,7 +576,6 @@
     mat.dataset.skdMiMounted = "1";
 
     var html = buildStudyBar(bab) + buildMindMap(bab);
-    if (/^(nas|pancasila|uud|nkri)$/.test(bab)) html += buildTimeline();
     if (/^(uud|nkri)$/.test(bab)) html += buildLembaga();
     if (/^(uud|nkri|pancasila|bti)$/.test(bab)) html += buildKamusUud();
     if (/^(hitung|banding|cerita|deret)$/.test(bab)) html += buildCalcTiu();
