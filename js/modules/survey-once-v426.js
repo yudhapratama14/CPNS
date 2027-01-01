@@ -142,7 +142,6 @@
             '<span class="skd-sv-badge" id="skdSvMoodIc" aria-hidden="true">' + SVG_STICK_HEAD + '</span>' +
             '<div><b>Survei Singkat <span class="skd-sv-pill">20 detik</span></b><small>Sekali isi saja · bantu kami bikin Saku CPNS makin enak</small></div>' +
           "</div>" +
-          (curPreview ? '<button type="button" class="skd-sv-x" aria-label="Tutup">&times;</button>' : "") +
         "</div>" +
         '<div class="skd-sv-body">' +
           (isReadyAfterTry ? "" :
@@ -266,9 +265,7 @@
       setTimeout(function () { if (ov) ov.hidden = true; }, 180);
     }
 
-    var xBtn = ov.querySelector(".skd-sv-x");
-    if (xBtn) xBtn.onclick = closePreview;
-    ov.onclick = function (ev) { if (curPreview && ev.target === ov) closePreview(); };
+    ov.onclick = null;
 
     function selectWho(mode) {
       chosenWho = mode;
@@ -560,11 +557,11 @@
   window.__openSurveyOnce = function () { openSurveyModal(true); };
 
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && curPreview && ov && !ov.hidden) {
-      ov.classList.remove("is-in");
-      setTimeout(function () { if (ov) ov.hidden = true; }, 180);
+    if (ev.key === "Escape" && ov && !ov.hidden) {
+      ev.preventDefault();
+      ev.stopPropagation();
     }
-  });
+  }, true);
 
   /* ---- Detektor pengguna baru: munculkan survei setelah selesai 1 materi + 1 latihan soal ---- */
   var newTriggered = false;
