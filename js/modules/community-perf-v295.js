@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var APP_VER = "v612 (Kepmen PANRB 674/2026)";
+  var APP_VER = "v613 (Kepmen PANRB 674/2026)";
   var diagErrors = [];
 
   /* #49: Single source of truth untuk status & aktivasi Progres Saya */
@@ -142,7 +142,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v612 (Terbaru):</b> <b>Perbaikan Survei v609 Batch 2 (#SV-I4MS, #SV-ALGS, #SV-4HL2)</b>: (1) Upgrade layar pindah web lama dengan deteksi progres lokal (otomatis terbawa saat klik Beralih), tombol <b>Unduh Cadangan (.json)</b>, dan tombol <b>Tutup sementara</b> agar pengguna tidak merasa terkunci; (2) Perinci 13 pembahasan TIU angka demi angka dengan bahasa super sederhana agar jelas asal tiap angkanya.</li>' +
+            '<li><b>v613 (Terbaru):</b> Tambah notifikasi satu kali (sekali tampil, non-intrusif) di <b>sakucpns.my.id</b> dan panduan di tab Pengguna Lama untuk mengingatkan pengguna lama agar membuka <b>yudhapratama14.github.io/CPNS</b> dulu bila ingin menyimpan/mengunduh cadangan atau membawa progres otomatis.</li>' +
+            '<li><b>v612:</b> <b>Perbaikan Survei v609 Batch 2 (#SV-I4MS, #SV-ALGS, #SV-4HL2)</b>: (1) Upgrade layar pindah web lama dengan deteksi progres lokal (otomatis terbawa saat klik Beralih), tombol <b>Unduh Cadangan (.json)</b>, dan tombol <b>Tutup sementara</b> agar pengguna tidak merasa terkunci; (2) Perinci 13 pembahasan TIU angka demi angka dengan bahasa super sederhana agar jelas asal tiap angkanya.</li>' +
             '<li><b>v611:</b> <b>Perbaikan Survei v609 (#SV-TWWL, #SV-W5YL, #SV-YJ2P, #SV-FYR6)</b>: (1) Pulihkan kompatibilitas pembahasan TO lama sebelum update (urutan paket lama &amp; pencocokan signature universal); (2) Perjelas seluruh coret-coretan &amp; ilustrasi SVG di <b>Dark Mode</b> agar setajam Light Mode; (3) Sederhanakan tampilan &amp; kurangi teks ramai di HP Android agar lebih lega; (4) Tambah 5 soal HOTS baru TWK/TKP 674/2026.</li>' +
             '<li><b>v609:</b> <b>Perbaikan Survei v604 (#SV-MZPN)</b>: Optimasi kontras <b>Dark Mode</b> untuk seluruh tanda soal yang sudah dikerjakan (nomor soal hijau/merah/kuning di Latihan per Bab &amp; Tryout CAT, opsi terpilih, progress bar &amp; badge bab selesai) agar tetap tajam di iPad/Tablet, HP, maupun Laptop.</li>' +
             '<li><b>v604:</b> <b>Perbaikan Survei v596 Batch 2 (#SV-WHK6, #SV-FRQ3, #SV-DA3W, #SV-WSVN)</b>: (1) Tambah pengaman anti-timpa di auto-sync agar perangkat kosong tidak pernah menimpa cadangan progres di server; (2) Stabilkan tampilan &amp; sentuhan saat mengerjakan soal di HP Android (<code>overflow-anchor: none</code> &amp; <code>touch-action: manipulation</code>); (3) Perinci 9 pembahasan soal TIU hitungan/cerita langkah demi langkah + tambah 5 soal TIU HOTS baru sesuai kisi-kisi Kepmen PANRB 674/2026.</li>' +

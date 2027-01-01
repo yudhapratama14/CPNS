@@ -1041,7 +1041,25 @@
       ".skd-gob-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}" +
       ".skd-gob-skip{background:none;border:0;color:#64748B;font-size:12.5px;font-weight:600;cursor:pointer;padding:6px 4px;text-decoration:underline}" +
       "html[data-theme='dark'] .skd-gob-skip{color:#94A3B8}" +
-      ".skd-gob-acts{display:flex;gap:8px;margin-left:auto}";
+      ".skd-gob-acts{display:flex;gap:8px;margin-left:auto}" +
+      "@keyframes skdOmnIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}" +
+      "#skdOldMigNotif{position:fixed;right:18px;bottom:18px;z-index:10110;width:min(380px,calc(100vw - 36px));box-sizing:border-box;background:#fff;color:#0F172A;border-radius:16px;padding:15px 16px 14px;border:1px solid #CBD5E1;border-left:4px solid #102C52;box-shadow:0 16px 38px -10px rgba(15,23,42,.24);font-family:var(--font,system-ui,-apple-system,sans-serif);animation:skdOmnIn .24s ease-out}" +
+      "html[data-theme='dark'] #skdOldMigNotif{background:#111827;color:#F1F5F9;border-color:rgba(148,163,184,.24);border-left-color:#3B82F6;box-shadow:0 18px 42px -10px rgba(0,0,0,.6)}" +
+      ".skd-omn-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}" +
+      ".skd-omn-hd b{font-size:13.6px;font-weight:800;line-height:1.35;letter-spacing:-.01em}" +
+      ".skd-omn-x{width:26px;height:26px;border-radius:999px;border:0;background:rgba(15,41,74,.06);color:inherit;font-size:16px;line-height:1;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}" +
+      "html[data-theme='dark'] .skd-omn-x{background:rgba(255,255,255,.08)}" +
+      "#skdOldMigNotif p{margin:0 0 11px;font-size:12.6px;line-height:1.52;color:#334155}" +
+      "html[data-theme='dark'] #skdOldMigNotif p{color:#CBD5E1}" +
+      ".skd-omn-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}" +
+      ".skd-omn-go{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 12px;border-radius:10px;background:#102C52;color:#fff;font-weight:700;font-size:12.4px;text-decoration:none;flex:1;min-width:150px}" +
+      ".skd-omn-go:hover{background:#173B6D}" +
+      "html[data-theme='dark'] .skd-omn-go{background:#2563EB;color:#fff}" +
+      "html[data-theme='dark'] .skd-omn-go:hover{background:#1D4ED8}" +
+      ".skd-omn-ok{padding:8px 12px;border-radius:10px;border:1px solid #CBD5E1;background:transparent;color:inherit;font-weight:600;font-size:12.4px;cursor:pointer}" +
+      "html[data-theme='dark'] .skd-omn-ok{border-color:rgba(148,163,184,.28)}" +
+      "@media (max-width:899px){#skdOldMigNotif{left:12px;right:12px;bottom:76px;width:auto;padding:13px 14px}}" +
+      "@media (prefers-reduced-motion:reduce){#skdOldMigNotif{animation:none!important}}";
     document.head.appendChild(s);
   }
 
@@ -1221,6 +1239,7 @@
           '<div class="skd-flow-st"><span class="skd-flow-n is-done">✓</span><span><b>Tidak perlu bayar lagi!</b> Khusus pengguna lama dari <code>yudhapratama14.github.io/CPNS</code> yang sudah punya kode progres, cukup tautkan sekali ke akun Google di bawah.</span></div>' +
           '<div class="skd-flow-st"><span class="skd-flow-n' + (u ? ' is-done' : '') + '">' + (u ? '✓' : '1') + '</span><span>' + (u ? '<b>Sudah masuk Google</b>. Lanjut masukkan kode progres lamamu di bawah.' : '<b>Masuk Google (1 klik)</b> dulu supaya kode lamamu bisa dipindahkan permanen ke akun Google.') + '</span></div>' +
           '<div class="skd-flow-st"><span class="skd-flow-n">2</span><span><b>Tautkan Kode Progres lama</b> (8 huruf/angka, contoh: <b>ABCD 1234</b>). Setelah terverifikasi, akunmu langsung aktif <b>Saku Pro permanen</b> tanpa bayar ulang dan tanpa perlu ketik kode lagi!</span></div>' +
+          '<div class="skd-flow-st"><span class="skd-flow-n">!</span><span>Progres lama belum sempat tersimpan? <a href="https://yudhapratama14.github.io/CPNS/" style="color:inherit;font-weight:700;text-decoration:underline">Buka web lama dulu</a> untuk simpan/unduh cadangan atau klik <b>Beralih &amp; Bawa Progres</b> agar langsung terbawa otomatis ke sini.</span></div>' +
         '</div>' +
         (u
           ? '<div class="skd-pg-leg-f" style="max-width:100%">' +
@@ -1444,7 +1463,7 @@
       toast("Progres belajarmu dari web lama berhasil terbawa (" + carriedCount + " data)!", 3600);
       maybeReloadAfterSync();
     }
-    if (!fromGh && !hashMk && !carriedCount) return;
+    if (!fromGh && !hashMk && !carriedCount) return false;
 
     try {
       sessionStorage.setItem("skd-from-gh", "1");
@@ -1547,6 +1566,45 @@
 
     draw();
     document.body.appendChild(ov);
+    return true;
+  }
+
+  /* ---- Notifikasi 1x di sakucpns.my.id khusus Pengguna Lama agar ke web lama dulu ---- */
+  function maybeShowOldUserNotif(alreadyMigrated) {
+    var NOTIF_KEY = "skd-old-mig-notif-v1";
+    if (alreadyMigrated) {
+      lset(NOTIF_KEY, "1");
+      return;
+    }
+    if (lget(NOTIF_KEY) === "1") return;
+    setTimeout(function () {
+      if (lget(NOTIF_KEY) === "1" || document.getElementById("skdOldMigNotif") || document.getElementById("skdGhOb")) return;
+      lset(NOTIF_KEY, "1");
+      var box = document.createElement("aside");
+      box.id = "skdOldMigNotif";
+      box.setAttribute("role", "status");
+      box.setAttribute("aria-live", "polite");
+      box.setAttribute("aria-label", "Info pindah progres untuk pengguna lama");
+      box.innerHTML =
+        '<div class="skd-omn-hd">' +
+          '<b>Pengguna lama dari yudhapratama14.github.io?</b>' +
+          '<button type="button" class="skd-omn-x" id="skdOldMigX" aria-label="Tutup notifikasi">×</button>' +
+        '</div>' +
+        '<p>Kalau progres belajarmu dari web lama belum muncul di sini, buka dulu <b>yudhapratama14.github.io/CPNS</b> untuk simpan/unduh cadangan atau klik <b>Beralih &amp; Bawa Progres</b> agar riwayat latihan, TO, dan streak ikut terbawa otomatis.</p>' +
+        '<div class="skd-omn-act">' +
+          '<a class="skd-omn-go" id="skdOldMigGo" href="https://yudhapratama14.github.io/CPNS/">Buka Web Lama Dulu ↗</a>' +
+          '<button type="button" class="skd-omn-ok" id="skdOldMigOk">Mengerti</button>' +
+        '</div>';
+      document.body.appendChild(box);
+      var dismiss = function () {
+        lset(NOTIF_KEY, "1");
+        box.remove();
+      };
+      var xBtn = box.querySelector("#skdOldMigX");
+      var okBtn = box.querySelector("#skdOldMigOk");
+      if (xBtn) xBtn.onclick = dismiss;
+      if (okBtn) okBtn.onclick = dismiss;
+    }, 1200);
   }
 
   /* ---- Boot ---- */
@@ -1558,11 +1616,12 @@
     renderButtons();
     setTimeout(renderPdGmailSlot, 600);
     hookAutoSync();
-    await checkFromGithubOnboarding();
+    var cameFromGh = await checkFromGithubOnboarding();
     var loggedInJustNow = await handleAuthCallback();
     if (!loggedInJustNow && state.sess) {
       setTimeout(function () { syncAccountProfile(false); }, 1200);
     }
+    maybeShowOldUserNotif(!!cameFromGh);
   }
 
   window.__skdAuth = {
