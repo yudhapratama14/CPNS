@@ -11620,3 +11620,20 @@ html[data-theme="dark"] #lesson .skd-inti60 .skd-i60-trick b {
     font-size: 13.2px !important;
   }
 }
+
+/* v633: Fix hasil audit live penuh (iPad/Mobile #skdCleanTog, #skdInfoOv z-index, .ar-kick spacing) */
+#skdInfoOv {
+  z-index: 10180 !important;
+}
+#ar .ar-kick {
+  display: inline-block;
+  margin-top: 4px;
+}
+@media (max-width: 1080px) {
+  .skd-clean-tog {
+    position: static !important;
+    margin-top: 10px !important;
+    display: inline-flex !important;
+    align-self: flex-start !important;
+  }
+}

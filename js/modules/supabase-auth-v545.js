@@ -328,6 +328,11 @@
   function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function ldel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
   function toast(msg, ms) {
     if (typeof window.__skdToast === "function") window.__skdToast(msg, ms || 3200);
   }
@@ -1198,7 +1203,7 @@
     var u = state.sess && state.sess.user;
     if (u) {
       slot.innerHTML =
-        '<div class="pd-gm-ok"><span>✓</span><div><b>Sudah masuk Gmail: ' + (u.email || getUserName(u)) + '</b><small>Begitu bukti terverifikasi, Saku Pro langsung aktif permanen di akun Google ini.</small></div></div>';
+        '<div class="pd-gm-ok"><span>✓</span><div><b>Sudah masuk Gmail: ' + escHtml(u.email || getUserName(u)) + '</b><small>Begitu bukti terverifikasi, Saku Pro langsung aktif permanen di akun Google ini.</small></div></div>';
     } else {
       slot.innerHTML =
         '<div class="pd-gm-ask"><div><b>Langkah awal: Masuk Gmail dulu</b><small>Supaya setelah bayar Rp10.000, status Saku Pro langsung tersimpan permanen di akun Google kamu.</small></div><button type="button" class="skd-auth-gbtn" id="pdGmGo" style="width:auto;padding:8px 13px;font-size:12.5px">' + GOOGLE_SVG + '<span>Masuk Google</span></button></div>';
@@ -1235,12 +1240,12 @@
       var nameP = getUserName(u);
       var avP = getUserAvatar(u);
       var avHtmlP = avP
-        ? '<img class="skd-nav-av" src="' + avP + '" alt="" referrerpolicy="no-referrer">'
-        : '<span class="skd-nav-av">' + (nameP.charAt(0).toUpperCase() || "U") + "</span>";
+        ? '<img class="skd-nav-av" src="' + escHtml(avP) + '" alt="" referrerpolicy="no-referrer">'
+        : '<span class="skd-nav-av">' + escHtml(nameP.charAt(0).toUpperCase() || "U") + "</span>";
       var legBadge =
         '<div class="skd-pg-leg">' +
           (state.legacyCode
-            ? '<span class="skd-auth-badge">✓ Kode Progres lama tertaut permanen: ' + fmtCode(state.legacyCode) + '</span>'
+            ? '<span class="skd-auth-badge">✓ Kode Progres lama tertaut permanen: ' + escHtml(fmtCode(state.legacyCode)) + '</span>'
             : '<span class="skd-pg-sub" style="margin:0">Punya file cadangan <code>.json</code> dari web lama?</span>') +
           '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
             (state.legacyCode && state.legacyCode !== "ADMPRO99" ? '<button type="button" class="skd-auth-sec" id="skdPgPullLeg" style="padding:6px 11px;font-size:12px">Tarik Ulang Progres Lama</button>' : '') +
@@ -1251,9 +1256,9 @@
         '<div class="skd-pg-top">' +
           '<div class="skd-pg-left">' + avHtmlP +
             '<div>' +
-              '<div class="skd-auth-name">' + nameP + ' <span class="skd-auth-tier is-pro">Saku Pro</span></div>' +
-              '<div class="skd-auth-mail">' + (u.email || "") + '</div>' +
-              '<div class="skd-pg-sub"><span id="skdPgStat">' + formatSyncTime() + '</span></div>' +
+              '<div class="skd-auth-name">' + escHtml(nameP) + ' <span class="skd-auth-tier is-pro">Saku Pro</span></div>' +
+              '<div class="skd-auth-mail">' + escHtml(u.email || "") + '</div>' +
+              '<div class="skd-pg-sub"><span id="skdPgStat">' + escHtml(formatSyncTime()) + '</span></div>' +
             '</div>' +
           '</div>' +
           '<div class="skd-pg-act">' +
@@ -1309,14 +1314,14 @@
       var name = getUserName(u);
       var av = getUserAvatar(u);
       var avHtml = av
-        ? '<img class="skd-nav-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
-        : '<span class="skd-nav-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
+        ? '<img class="skd-nav-av" src="' + escHtml(av) + '" alt="" referrerpolicy="no-referrer">'
+        : '<span class="skd-nav-av">' + escHtml(name.charAt(0).toUpperCase() || "U") + "</span>";
       headerHtml =
         '<div class="skd-pg-top">' +
           '<div class="skd-pg-left">' + avHtml +
             '<div>' +
-              '<div class="skd-auth-name">' + name + ' <span class="skd-auth-tier is-free">Gratis</span></div>' +
-              '<div class="skd-auth-mail">' + (u.email || "") + '</div>' +
+              '<div class="skd-auth-name">' + escHtml(name) + ' <span class="skd-auth-tier is-free">Gratis</span></div>' +
+              '<div class="skd-auth-mail">' + escHtml(u.email || "") + '</div>' +
             '</div>' +
           '</div>' +
           '<div class="skd-pg-act"><button type="button" class="skd-auth-sec" id="skdPgOut">Keluar</button></div>' +
@@ -1367,7 +1372,7 @@
               '<input id="skdPgLegIn" type="text" maxlength="12" placeholder="Masukkan 8 karakter kode lama" autocomplete="off" value="' + (function(){try{var mk=sessionStorage.getItem("skd-from-gh-kode")||"";return mk.length===8?fmtCode(mk):""}catch(e){return""}})() + '">' +
               '<button type="button" class="skd-auth-pri" id="skdPgLegBtn" style="flex:none"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan & Pindah ke Google') + '</button>' +
             '</div>' +
-            (state.linkErr ? '<div class="skd-link-err">' + state.linkErr + '<br><button type="button" class="skd-link-help" id="skdPgLegHelp">Lupa kode atau butuh bantuan admin? Klik di sini</button></div>' : '') +
+            (state.linkErr ? '<div class="skd-link-err">' + escHtml(state.linkErr) + '<br><button type="button" class="skd-link-help" id="skdPgLegHelp">Lupa kode atau butuh bantuan admin? Klik di sini</button></div>' : '') +
             '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label class="skd-auth-sec" style="padding:7px 12px;font-size:12.2px;display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="skdPgImpIn" accept=".json,application/json" style="display:none">Impor File Cadangan (.json)</label><button type="button" class="skd-auth-sec" id="skdPgLupaTog" style="padding:7px 12px;font-size:12.2px">Lupa Kode? Lacak via No HP</button></div>' +
             '<div class="skd-lupa-box" id="skdPgLupaBox" hidden><b>Lacak &amp; Pulihkan Kode via Nomor HP</b><div style="opacity:.82;margin-top:2px">Masukkan nomor WhatsApp/HP yang dulu dipakai saat aktivasi kode (format <code>08...</code> atau <code>+628...</code>). Permintaan akan diteruskan ke admin untuk kirim ulang kodemu ke WA tersebut.</div><div class="skd-lupa-row"><input type="tel" id="skdPgLupaHp" placeholder="Contoh: 081234567890" autocomplete="tel"><button type="button" class="skd-auth-pri" id="skdPgLupaGo" style="flex:none;padding:8px 14px;font-size:12.5px">Lacak Kode</button></div><p class="skd-lupa-msg" id="skdPgLupaMsg" role="status" hidden></p><div style="margin-top:6px;font-size:11.8px;opacity:.78">Belum pernah isi nomor HP? <a href="https://ig.me/m/yud.prt" target="_blank" rel="noopener noreferrer" style="color:inherit;font-weight:700;text-decoration:underline">DM @yud.prt dengan bukti transfer</a></div></div>'
           : '<div class="skd-pg-act"><button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>1. Masuk Google untuk Tautkan Kode</span></button><label class="skd-auth-sec" style="padding:9px 13px;font-size:12.5px;display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="skdPgImpIn" accept=".json,application/json" style="display:none">Impor Cadangan (.json)</label><button type="button" class="skd-auth-sec" id="skdPgLupaTog" style="padding:9px 13px;font-size:12.5px">Lupa Kode? Lacak via No HP</button></div>' +
@@ -1465,6 +1470,7 @@
     ov.hidden = true;
     ov.innerHTML = '<div class="skd-auth-card" role="dialog" aria-modal="true" aria-label="Akun Saku CPNS"><div id="skdAuthBody"></div></div>';
     ov.addEventListener("click", function (e) { if (e.target === ov) closeModal(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ov.hidden) closeModal(); });
     document.body.appendChild(ov);
     return ov;
   }
@@ -1517,14 +1523,14 @@
     var av = getUserAvatar(u);
     var isProNow = hasLocalPro();
     var avHtml = av
-      ? '<img class="skd-nav-av" src="' + av + '" alt="" referrerpolicy="no-referrer">'
-      : '<span class="skd-nav-av">' + (name.charAt(0).toUpperCase() || "U") + "</span>";
+      ? '<img class="skd-nav-av" src="' + escHtml(av) + '" alt="" referrerpolicy="no-referrer">'
+      : '<span class="skd-nav-av">' + escHtml(name.charAt(0).toUpperCase() || "U") + "</span>";
     var tierBadge = isProNow
       ? '<span class="skd-auth-tier is-pro">Saku Pro</span>'
       : '<span class="skd-auth-tier is-free">Gratis</span>';
 
     var midHtml = isProNow
-      ? '<div class="skd-auth-box is-ok" id="skdAuthStat">' + formatSyncTime() + '</div>' +
+      ? '<div class="skd-auth-box is-ok" id="skdAuthStat">' + escHtml(formatSyncTime()) + '</div>' +
         '<div class="skd-auth-row">' +
           '<button type="button" class="skd-auth-pri" id="skdAuthSync">Sinkron Sekarang</button>' +
           '<button type="button" class="skd-auth-sec" id="skdAuthOut">Keluar</button>' +
@@ -1536,13 +1542,13 @@
         '</div>';
 
     var legHtml = state.legacyCode
-      ? '<div class="skd-auth-badge">✓ Kode Progres tertaut: ' + state.legacyCode + '</div>'
+      ? '<div class="skd-auth-badge">✓ Kode Progres tertaut: ' + escHtml(state.legacyCode) + '</div>'
       : '<label for="skdAuthLegIn">Sudah pernah beli Kode Progres? Tautkan ke akun ini:</label>' +
         '<div class="skd-auth-row"><input id="skdAuthLegIn" type="text" maxlength="12" placeholder="Masukkan 8 karakter kode" autocomplete="off"><button type="button" class="skd-auth-sec" id="skdAuthLegBtn"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan') + '</button></div>';
 
     body.innerHTML =
       '<div class="skd-auth-hd"><h3>Akun Saku CPNS</h3><button type="button" class="skd-auth-x" id="skdAuthX" aria-label="Tutup">×</button></div>' +
-      '<div class="skd-auth-prof">' + avHtml + '<div><div class="skd-auth-name">' + name + ' ' + tierBadge + '</div><div class="skd-auth-mail">' + (u.email || "") + '</div></div></div>' +
+      '<div class="skd-auth-prof">' + avHtml + '<div><div class="skd-auth-name">' + escHtml(name) + ' ' + tierBadge + '</div><div class="skd-auth-mail">' + escHtml(u.email || "") + '</div></div></div>' +
       midHtml +
       '<div class="skd-auth-leg">' + legHtml + '</div>';
 

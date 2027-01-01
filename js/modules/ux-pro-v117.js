@@ -27,11 +27,22 @@
     var hist = jget("arena-hist", []);
     if (!Array.isArray(hist) || !hist.length) return;
     var h = hist[0] || {};
-    var sc = h.sc || {};
-    var twk = +(h.twk || sc.twk || 0);
-    var tiu = +(h.tiu || sc.tiu || 0);
-    var tkp = +(h.tkp || sc.tkp || 0);
+    var sc = h.sc || h.g || h.s || {};
+    var twk = +(h.twk != null ? h.twk : (sc.twk != null ? sc.twk : 0));
+    var tiu = +(h.tiu != null ? h.tiu : (sc.tiu != null ? sc.tiu : 0));
+    var tkp = +(h.tkp != null ? h.tkp : (sc.tkp != null ? sc.tkp : 0));
     var tot = +(typeof h.total === "number" ? h.total : (twk + tiu + tkp));
+    if (tot > 0 && twk === 0 && tiu === 0 && tkp === 0) {
+      var sl = jget("skd-skorlog", []);
+      if (Array.isArray(sl) && sl.length) {
+        var lastSl = sl[sl.length - 1];
+        if (lastSl && lastSl.sc) {
+          twk = +lastSl.sc.twk || 0;
+          tiu = +lastSl.sc.tiu || 0;
+          tkp = +lastSl.sc.tkp || 0;
+        }
+      }
+    }
     var allPass = twk >= 65 && tiu >= 80 && tkp >= 166;
     var mkSub = function (label, val, maxVal, pg) {
       var d = val - pg;
