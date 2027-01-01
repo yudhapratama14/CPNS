@@ -89,23 +89,56 @@
       title: "Uret-uretan Hafalan: Angka Keramat Garuda & Pembeda Sila 2 vs Sila 5",
       sub: "Anti ketukar Sila 2 & Sila 5 + hafal instan jumlah bulu Garuda Pancasila!",
       svg:
-        '<svg viewBox="0 0 640 205" width="100%" role="img" aria-label="Uret-uretan hafalan Pancasila">' +
-        '<rect x="6" y="6" width="628" height="193" rx="16" fill="#FFFDF5" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4"/>' +
+        '<svg viewBox="0 0 640 250" width="100%" role="img" aria-label="Uret-uretan hafalan Pancasila dengan ilustrasi stikman">' +
+        '<rect x="6" y="6" width="628" height="238" rx="16" fill="#FFFDF5" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4"/>' +
         '<text x="24" y="34" font-family="Coret,cursive" font-size="18" font-weight="700" fill="#102C52">BULU GARUDA PANCASILA = 17 - 8 - 1945 (Pasal 36A UUD 1945)</text>' +
-        '<g font-weight="800">' +
-        '<rect x="24" y="46" width="140" height="48" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/><text x="94" y="67" text-anchor="middle" font-size="16" fill="#B45309">17</text><text x="94" y="85" text-anchor="middle" font-size="11" fill="#1E293B">Sayap (tiap sisi)</text>' +
-        '<rect x="174" y="46" width="140" height="48" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><text x="244" y="67" text-anchor="middle" font-size="16" fill="#0369A1">8</text><text x="244" y="85" text-anchor="middle" font-size="11" fill="#1E293B">Ekor</text>' +
-        '<rect x="324" y="46" width="140" height="48" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/><text x="394" y="67" text-anchor="middle" font-size="16" fill="#166534">19</text><text x="394" y="85" text-anchor="middle" font-size="11" fill="#1E293B">Pangkal Ekor</text>' +
-        '<rect x="474" y="46" width="142" height="48" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/><text x="545" y="67" text-anchor="middle" font-size="16" fill="#991B1B">45</text><text x="545" y="85" text-anchor="middle" font-size="11" fill="#1E293B">Leher</text>' +
+        /* Stikman pemandu di pojok kanan atas */
+        '<g stroke="#102C52" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+        '<circle cx="598" cy="21" r="6.5" fill="#FEF3C7"/><circle cx="596" cy="20" r="0.8" fill="#102C52"/><circle cx="600" cy="20" r="0.8" fill="#102C52"/><path d="M595.5 23.5 Q598 25.5 600.5 23.5" stroke-width="1.3"/>' +
+        '<path d="M598 28 L598 40 M598 31 L586 27 M598 31 L608 35 M598 40 L592 48 M598 40 L604 48"/>' +
         '</g>' +
-        '<rect x="24" y="110" width="288" height="74" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>' +
-        '<text x="38" y="132" font-size="12.5" font-weight="900" fill="#9F1239">SILA 2 (Rantai · Kemanusiaan)</text>' +
-        '<text x="38" y="151" font-size="11.5" font-weight="700" fill="#1E293B">Fokus: Empati, HAM, Anti-Bullying,</text>' +
-        '<text x="38" y="168" font-size="11.5" fill="#475569">Tolong korban bencana, derajat sama.</text>' +
-        '<rect x="328" y="110" width="288" height="74" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
-        '<text x="342" y="132" font-size="12.5" font-weight="900" fill="#065F46">SILA 5 (Padi Kapas · Keadilan Sosial)</text>' +
-        '<text x="342" y="151" font-size="11.5" font-weight="700" fill="#1E293B">Fokus: Kesejahteraan, Gaji layak, BPJS,</text>' +
-        '<text x="342" y="168" font-size="11.5" fill="#475569">Subsidi tepat sasaran, hak &amp; kewajiban.</text>' +
+        '<g font-weight="800">' +
+        '<rect x="24" y="50" width="136" height="48" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/><text x="92" y="71" text-anchor="middle" font-size="16" fill="#B45309">17</text><text x="92" y="89" text-anchor="middle" font-size="11" fill="#1E293B">Sayap (tiap sisi)</text>' +
+        '<rect x="170" y="50" width="136" height="48" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><text x="238" y="71" text-anchor="middle" font-size="16" fill="#0369A1">8</text><text x="238" y="89" text-anchor="middle" font-size="11" fill="#1E293B">Ekor</text>' +
+        '<rect x="316" y="50" width="136" height="48" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/><text x="384" y="71" text-anchor="middle" font-size="16" fill="#166534">19</text><text x="384" y="89" text-anchor="middle" font-size="11" fill="#1E293B">Pangkal Ekor</text>' +
+        '<rect x="462" y="50" width="154" height="48" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/><text x="539" y="71" text-anchor="middle" font-size="16" fill="#991B1B">45</text><text x="539" y="89" text-anchor="middle" font-size="11" fill="#1E293B">Leher</text>' +
+        '</g>' +
+        /* Kotak SILA 2 + 2 Stikman saling menolong */
+        '<rect x="24" y="112" width="288" height="116" rx="12" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.8"/>' +
+        '<text x="38" y="135" font-size="12.5" font-weight="900" fill="#9F1239">SILA 2 (Rantai · Kemanusiaan)</text>' +
+        '<text x="38" y="156" font-size="11.2" font-weight="700" fill="#1E293B">Empati, HAM, Anti-Bullying,</text>' +
+        '<text x="38" y="173" font-size="11.2" fill="#475569">Tolong korban bencana,</text>' +
+        '<text x="38" y="190" font-size="11.2" fill="#475569">perlakuan sama derajat.</text>' +
+        '<text x="38" y="213" font-size="10.5" font-weight="800" fill="#BE123C">Kata kunci: rasa kemanusiaan</text>' +
+        '<g stroke="#102C52" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+        '<path d="M220 212 H298" stroke="#FDA4AF" stroke-width="2"/>' +
+        /* Stikman penolong */
+        '<circle cx="240" cy="158" r="7" fill="#FFE4E6"/><circle cx="238.5" cy="157" r="0.8" fill="#102C52"/><circle cx="242.5" cy="157" r="0.8" fill="#102C52"/><path d="M238 160.5 Q240.5 162.5 243 160.5" stroke-width="1.2"/>' +
+        '<path d="M240 165 L240 189 M240 173 L258 180 M240 174 L229 183 M240 189 L232 210 M240 189 L248 210"/>' +
+        /* Stikman ditolong */
+        '<circle cx="277" cy="166" r="7" fill="#FFFFFF"/><circle cx="275" cy="165" r="0.8" fill="#102C52"/><circle cx="279" cy="165" r="0.8" fill="#102C52"/><path d="M275 168.5 Q277 170 279 168.5" stroke-width="1.2"/>' +
+        '<path d="M277 173 L277 194 M277 181 L258 180 M277 182 L288 190 M277 194 L270 210 M277 194 L285 210"/>' +
+        /* Hati kecil di antara keduanya */
+        '<path d="M258 153 C258 149 253 149 253 153 C253 156 258 159 258 159 C258 159 263 156 263 153 C263 149 258 149 258 153 Z" fill="#E11D48" stroke="none"/>' +
+        '</g>' +
+        /* Kotak SILA 5 + Stikman pegang timbangan adil */
+        '<rect x="328" y="112" width="288" height="116" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>' +
+        '<text x="342" y="135" font-size="12.5" font-weight="900" fill="#065F46">SILA 5 (Padi Kapas · Keadilan)</text>' +
+        '<text x="342" y="156" font-size="11.2" font-weight="700" fill="#1E293B">Kesejahteraan, Gaji layak,</text>' +
+        '<text x="342" y="173" font-size="11.2" fill="#475569">BPJS, subsidi tepat sasaran,</text>' +
+        '<text x="342" y="190" font-size="11.2" fill="#475569">seimbang hak &amp; kewajiban.</text>' +
+        '<text x="342" y="213" font-size="10.5" font-weight="800" fill="#047857">Kata kunci: adil &amp; sejahtera</text>' +
+        '<g stroke="#102C52" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+        '<path d="M524 212 H602" stroke="#6EE7B7" stroke-width="2"/>' +
+        /* Stikman pemegang timbangan adil */
+        '<circle cx="563" cy="158" r="7" fill="#D1FAE5"/><circle cx="561" cy="157" r="0.8" fill="#102C52"/><circle cx="565" cy="157" r="0.8" fill="#102C52"/><path d="M560.5 160.5 Q563 162.5 565.5 160.5" stroke-width="1.2"/>' +
+        '<path d="M563 165 L563 190 M563 174 L541 169 M563 174 L585 169 M563 190 L555 210 M563 190 L571 210"/>' +
+        /* Timbangan seimbang kiri & kanan */
+        '<path d="M541 169 L535 182 H547 Z" fill="#FEF3C7" stroke="#059669" stroke-width="1.6"/>' +
+        '<path d="M585 169 L579 182 H591 Z" fill="#FEF3C7" stroke="#059669" stroke-width="1.6"/>' +
+        '<text x="541" y="193" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065F46" stroke="none">Hak</text>' +
+        '<text x="585" y="193" text-anchor="middle" font-size="8.5" font-weight="800" fill="#065F46" stroke="none">Wajib</text>' +
+        '</g>' +
         '</svg>'
     },
     uud: {
