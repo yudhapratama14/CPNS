@@ -235,14 +235,18 @@
           a.click();
           a.remove();
           dlBtn.textContent = "Terunduh ✓";
+          var impUrl = "https://sakucpns.my.id/?import=1" + (savedKode ? "#mk=" + savedKode.replace(/\s+/g, "") : "");
           var noteEl = document.getElementById("skdMigDlNote");
           if (!noteEl) {
             noteEl = document.createElement("div");
             noteEl.id = "skdMigDlNote";
-            noteEl.style.cssText = "font-size:11.8px;margin-top:6px;line-height:1.45;opacity:.92;width:100%";
+            noteEl.style.cssText = "width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #93C5FD;color:#0F172A;font-size:12.2px;line-height:1.5";
             dlBtn.parentNode.appendChild(noteEl);
           }
-          noteEl.innerHTML = "File <strong style='font-weight:700'>cadangan-saku-cpns.json</strong> tersimpan. Untuk memulihkan di web baru: buka <strong style='font-weight:700'>sakucpns.my.id</strong> → <strong style='font-weight:700'>Progres Saya</strong> → <strong style='font-weight:700'>Impor Cadangan (.json)</strong>.";
+          noteEl.innerHTML =
+            "<div style='margin-bottom:8px'><strong style='font-weight:800;color:#1D4ED8'>Langkah 1 selesai!</strong> File <code style='font-weight:700'>cadangan-saku-cpns.json</code> sudah tersimpan di perangkatmu.</div>" +
+            "<div style='margin-bottom:9px'>Sekarang klik tombol di bawah untuk langsung masuk ke halaman <strong style='font-weight:700'>Impor Progres</strong> di <strong style='font-weight:700'>sakucpns.my.id</strong>, lalu pilih file yang barusan diunduh:</div>" +
+            "<a href='" + impUrl + "' style='display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:9px;background:#102C52;color:#fff;font-weight:700;font-size:12.5px;text-decoration:none'>Lanjut ke sakucpns.my.id &amp; Impor File →</a>";
         } catch (e) {}
       };
       var clBtn = document.getElementById("skdMigClose");
@@ -1118,7 +1122,15 @@
       ".skd-omn-ok{padding:8px 12px;border-radius:10px;border:1px solid #CBD5E1;background:transparent;color:inherit;font-weight:600;font-size:12.4px;cursor:pointer}" +
       "html[data-theme='dark'] .skd-omn-ok{border-color:rgba(148,163,184,.28)}" +
       "@media (max-width:899px){#skdOldMigNotif{left:12px;right:12px;bottom:76px;width:auto;padding:13px 14px}}" +
-      "@media (prefers-reduced-motion:reduce){#skdOldMigNotif{animation:none!important}}";
+      "@media (prefers-reduced-motion:reduce){#skdOldMigNotif{animation:none!important}}" +
+      "#skdImpGuide{margin:0 0 14px;padding:16px 18px;border-radius:16px;background:#EFF6FF;border:1.5px solid #93C5FD;color:#0F172A;box-shadow:0 8px 24px -12px rgba(29,78,216,.24)}" +
+      "html[data-theme='dark'] #skdImpGuide{background:rgba(37,99,235,.16);border-color:rgba(96,165,250,.42);color:#F1F5F9}" +
+      ".skd-ig-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}" +
+      ".skd-ig-pill{font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#1D4ED8;background:#DBEAFE;padding:3px 9px;border-radius:999px}" +
+      "html[data-theme='dark'] .skd-ig-pill{color:#BFDBFE;background:rgba(59,130,246,.28)}" +
+      "#skdImpGuide h3{margin:0 0 6px;font-size:15.5px;font-weight:800;line-height:1.3}" +
+      "#skdImpGuide p{margin:0 0 12px;font-size:13px;line-height:1.55;opacity:.88}" +
+      ".skd-ig-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}";
     document.head.appendChild(s);
   }
 
@@ -1495,13 +1507,71 @@
     }, true);
   }
 
+  /* ---- Panduan Langsung Impor File Cadangan (?import=1 dari github.io) ---- */
+  function showGuidedImportCard() {
+    var pgInner = document.querySelector("#view-progres .view-inner");
+    if (!pgInner) return;
+    if (document.getElementById("skdImpGuide")) return;
+    var box = document.createElement("section");
+    box.id = "skdImpGuide";
+    box.setAttribute("aria-label", "Langkah 2: Impor File Cadangan");
+    box.innerHTML =
+      '<div class="skd-ig-top">' +
+        '<span class="skd-ig-pill">Langkah 2 dari 2 · Pulihkan Progres</span>' +
+        '<button type="button" class="skd-omn-x" id="skdIgX" aria-label="Tutup panduan impor">×</button>' +
+      '</div>' +
+      '<h3>Pilih File <code>cadangan-saku-cpns.json</code> yang Barusan Diunduh</h3>' +
+      '<p>Klik tombol di bawah lalu pilih file <b>cadangan-saku-cpns.json</b> dari folder Download/Unduhan di perangkatmu. Seluruh catatan latihan, riwayat Tryout, dan streak akan langsung digabungkan ke sini.</p>' +
+      '<div class="skd-ig-act">' +
+        '<label class="skd-auth-pri" style="flex:none;cursor:pointer"><input type="file" id="skdIgFile" accept=".json,application/json" style="display:none">Pilih File cadangan-saku-cpns.json</label>' +
+        '<button type="button" class="skd-auth-sec" id="skdIgClose">Nanti Saja</button>' +
+      '</div>';
+    var card = document.getElementById("skdAuthPgCard");
+    if (card && card.parentNode === pgInner) pgInner.insertBefore(box, card);
+    else pgInner.insertBefore(box, pgInner.firstChild);
+    var fin = box.querySelector("#skdIgFile");
+    if (fin) fin.onchange = function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (f) importBackupJsonFile(f);
+    };
+    var closeIg = function () { box.remove(); };
+    var xBtn = box.querySelector("#skdIgX");
+    var cBtn = box.querySelector("#skdIgClose");
+    if (xBtn) xBtn.onclick = closeIg;
+    if (cBtn) cBtn.onclick = closeIg;
+    try { box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  }
+
   /* ---- Onboarding Terarah Khusus Pengunjung Pindahan dari github.io ---- */
   async function checkFromGithubOnboarding() {
     var params = new URLSearchParams(location.search);
     var fromGh = params.get("from") === "github";
+    var wantImport = params.get("import") === "1";
     var hashMk = "";
     var hm = /mk=([A-Za-z0-9]{8})/.exec(location.hash || "");
     if (hm) hashMk = hm[1].toUpperCase();
+    if (wantImport) {
+      try {
+        if (hashMk) {
+          sessionStorage.setItem("skd-from-gh-kode", hashMk);
+          lset("skd-pending-mk", hashMk);
+        }
+        params.delete("import");
+        var qi = params.toString();
+        history.replaceState(null, "", location.pathname + (qi ? "?" + qi : ""));
+        localStorage.setItem("ob-done", "1");
+      } catch (e) {}
+      activeFlowTab = "lama";
+      renderButtons();
+      var openPg = function () {
+        var nb = document.querySelector('#nav .nav-btn[data-view="progres"]');
+        if (nb) nb.click();
+        showGuidedImportCard();
+      };
+      setTimeout(openPg, 120);
+      return true;
+    }
     // v605: Bawa otomatis progres penuh dari web lama (gzip #mgz=... atau plain #mp=...)
     var mgzMatch = /mgz=([A-Za-z0-9_-]+)/.exec(location.hash || "");
     var mpMatch = /mp=([A-Za-z0-9_-]+)/.exec(location.hash || "");
