@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v635";
+  var CUR_VER_CODE = "v636";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
   var diagErrors = [];
@@ -182,7 +182,15 @@
         body =
           '<div class="skd-cl-list">' +
             '<article class="skd-cl-card is-latest">' +
-              '<div class="skd-cl-hd"><span class="skd-cl-ver">v635 · Terbaru</span><strong class="skd-cl-title">+40 Soal HOTS 674/2026 Baru, Bedah Jebakan &amp; Laporkan Soal</strong></div>' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v636 · Terbaru</span><strong class="skd-cl-title">Flashcard Kilat 25 Bab, Sleep Timer Audio &amp; Tabel 390px Rapi</strong></div>' +
+              '<ul class="skd-cl-pts">' +
+                '<li><b>Flashcard Kilat per Bab:</b> uji hafalan konsep inti &amp; jembatan keledai dalam 1 menit langsung di tiap bab materi (ketuk kartu untuk balik).</li>' +
+                '<li><b>Sleep Timer Pemutar Audio:</b> atur jeda otomatis 15 menit atau 30 menit di bar Audio Ringkasan.</li>' +
+                '<li><b>Dark Mode SVG &amp; Tabel HP Rapi:</b> seluruh ilustrasi diagram &amp; tabel perbandingan TWK/TIU makin tajam di Dark Mode dan nyaman digeser di layar 390px.</li>' +
+              '</ul>' +
+            '</article>' +
+            '<article class="skd-cl-card">' +
+              '<div class="skd-cl-hd"><span class="skd-cl-ver">v635</span><strong class="skd-cl-title">+40 Soal HOTS 674/2026 Baru, Bedah Jebakan &amp; Laporkan Soal</strong></div>' +
               '<ul class="skd-cl-pts">' +
                 '<li><b>+40 Soal HOTS Baru:</b> +10 TWK studi kasus BKN, +10 TKP dilema AI &amp; UU PDP, +10 TIU Numerik/Cerita (Trik 15 detik), dan +10 TIU Silogisme &amp; Analitis.</li>' +
                 '<li><b>Mode Bedah Jebakan:</b> otomatis menyorot kata kunci pembalik soal (<i>KECUALI</i>, <i>BUKAN</i>, <i>PALING TEPAT</i>) agar mata tidak terkecoh.</li>' +

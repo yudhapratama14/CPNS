@@ -11679,3 +11679,164 @@ html[data-theme="dark"] .skd-trap-kw {
   color: #fde68a;
   border-bottom-color: #fbbf24;
 }
+
+/* v636: Flashcard Kilat per bab, Sleep Timer Audio, Dark Mode SVG ekstra & Tabel 390px rapi */
+#lesson .skd-fc-wrap {
+  margin: 0 0 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+html[data-theme="dark"] #lesson .skd-fc-wrap {
+  background: #111827;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+#lesson .skd-fc-wrap > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 13.6px;
+  font-weight: 800;
+  color: #102c52;
+}
+#lesson .skd-fc-wrap > summary::-webkit-details-marker {
+  display: none;
+}
+#lesson .skd-fc-wrap > summary small {
+  font-size: 11.8px;
+  font-weight: 600;
+  color: #64748b;
+}
+html[data-theme="dark"] #lesson .skd-fc-wrap > summary {
+  color: #93c5fd;
+}
+html[data-theme="dark"] #lesson .skd-fc-wrap > summary small {
+  color: #94a3b8;
+}
+#lesson .skd-fc-body {
+  padding: 0 16px 14px;
+}
+#lesson .skd-fc-card {
+  width: 100%;
+  min-height: 112px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+#lesson .skd-fc-card.is-back {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+}
+html[data-theme="dark"] #lesson .skd-fc-card {
+  background: #1e293b;
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #f1f5f9;
+}
+html[data-theme="dark"] #lesson .skd-fc-card.is-back {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.42);
+}
+#lesson .skd-fc-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+#lesson .skd-fc-card.is-back .skd-fc-lbl {
+  color: #047857;
+}
+html[data-theme="dark"] #lesson .skd-fc-card.is-back .skd-fc-lbl {
+  color: #6ee7b7;
+}
+#lesson .skd-fc-txt {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+#lesson .skd-fc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+#lesson .skd-fc-btn {
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: inherit;
+  font-size: 12.4px;
+  font-weight: 700;
+  cursor: pointer;
+}
+html[data-theme="dark"] #lesson .skd-fc-btn {
+  border-color: rgba(148, 163, 184, 0.28);
+}
+#lesson .skd-fc-cnt {
+  font-size: 12.2px;
+  font-weight: 700;
+  color: #64748b;
+}
+.skd-aud-slp {
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 41, 74, 0.16);
+  background: transparent;
+  color: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+  white-space: nowrap;
+}
+.skd-aud-slp.is-on {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+html[data-theme="dark"] .skd-aud-slp {
+  border-color: rgba(148, 163, 184, 0.26);
+}
+html[data-theme="dark"] .skd-aud-slp.is-on {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+}
+html[data-theme="dark"] #lesson .mc-cx svg,
+html[data-theme="dark"] #lesson .twk-up-card svg,
+html[data-theme="dark"] #lesson .cz svg {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 899px) {
+  #lesson .tbw {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    max-width: 100% !important;
+    border-radius: 10px !important;
+  }
+  #lesson table.tb th,
+  #lesson table.tb td {
+    font-size: 12.6px !important;
+    padding: 7px 9px !important;
+  }
+}

@@ -354,14 +354,36 @@
           '<span class="skd-aud-tm">' + (savedPos > 3 ? fmtTime(savedPos) : "0:00") + " / " + cfg.dur + "</span>" +
         "</div>" +
       "</div>" +
-      '<button type="button" class="skd-aud-spd" aria-label="Kecepatan putar">' + SPEEDS[audRateIdx] + "x</button>";
+      '<button type="button" class="skd-aud-spd" aria-label="Kecepatan putar">' + SPEEDS[audRateIdx] + "x</button>" +
+      '<button type="button" class="skd-aud-slp" aria-label="Timer tidur audio" title="Sleep timer audio">⏱ Off</button>';
 
     var btnPlay = bar.querySelector(".skd-aud-play");
     var seek = bar.querySelector(".skd-aud-seek");
     var tm = bar.querySelector(".skd-aud-tm");
     var btnSpd = bar.querySelector(".skd-aud-spd");
+    var btnSlp = bar.querySelector(".skd-aud-slp");
     var btnRst = bar.querySelector(".skd-aud-rst");
     var lastSaveT = 0;
+    var slpOpts = [0, 15, 30], slpIdx = 0, slpTmr = 0;
+    if (btnSlp) {
+      btnSlp.onclick = function () {
+        clearTimeout(slpTmr);
+        slpIdx = (slpIdx + 1) % slpOpts.length;
+        var mins = slpOpts[slpIdx];
+        btnSlp.textContent = mins ? ("⏱ " + mins + "m") : "⏱ Off";
+        btnSlp.classList.toggle("is-on", mins > 0);
+        if (mins > 0) {
+          if (typeof window.__skdToast === "function") window.__skdToast("Sleep timer aktif: audio otomatis jeda dalam " + mins + " menit.", 2400);
+          slpTmr = setTimeout(function () {
+            if (audEl && !audEl.paused) { try { audEl.pause(); } catch (e) {} }
+            slpIdx = 0;
+            btnSlp.textContent = "⏱ Off";
+            btnSlp.classList.remove("is-on");
+            if (typeof window.__skdToast === "function") window.__skdToast("Sleep timer selesai. Audio dijeda otomatis.", 2600);
+          }, mins * 60000);
+        }
+      };
+    }
 
     if (btnRst) {
       btnRst.onclick = function (ev) {
