@@ -255,6 +255,20 @@
       return "Pilihan '" + shortP + "' merujuk pada butir sila yang berbeda dari inti kasus ini.";
     }
     var shortGen = opt.length > 52 ? opt.slice(0, 52).trim() + "..." : opt;
+    var corrText = stripTags((x.o && x.o[x.a]) || "");
+    var shortCorr = corrText.length > 58 ? corrText.slice(0, 58).trim() + "..." : corrText;
+    if (/\b(hanya|selalu|semua|mutlak|tanpa kecuali|satu-satunya)\b/i.test(opt)) {
+      return "Jebakan kata mutlak pada '" + shortGen + "' terlalu sempit/ekstrem; bandingkan dengan " + L[x.a] + " ('" + shortCorr + "').";
+    }
+    if (/\b(diam|membiarkan|menunda|menunggu|abaikan|menghindari)\b/i.test(opt)) {
+      return "Sikap pasif ('" + shortGen + "') tidak menyelesaikan inti masalah; yang tepat adalah " + L[x.a] + " ('" + shortCorr + "').";
+    }
+    if (/\b(sepihak|memaksa|menolak tegas|menutup|melarang seluruh)\b/i.test(opt)) {
+      return "Tindakan terlalu kaku/sepihak ('" + shortGen + "'); solusi proporsional ada di " + L[x.a] + " ('" + shortCorr + "').";
+    }
+    if (shortCorr) {
+      return "Opsi ini mengarah pada '" + shortGen + "', sedangkan inti soal dijawab oleh " + L[x.a] + " ('" + shortCorr + "').";
+    }
     return "Pilihan '" + shortGen + "' meleset dari syarat utama kasus ini dibanding opsi " + L[x.a] + ".";
   }
 

@@ -12857,3 +12857,74 @@ html.skd-drill-open #pmo {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   v654: Perbaikan Survei (#SV-XAEC kontras & hierarki pembahasan, #SV-IJUH)
+   ========================================================================== */
+.skd-mi-sec-hd {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+  margin: 14px 0 2px;
+}
+html[data-theme="dark"] .skd-mi-sec-hd {
+  color: #94A3B8;
+}
+
+/* #SV-XAEC: Perjelas kontras teks & hierarki visual di kotak Pembahasan Latihan & Tryout */
+#lesson .qfb,
+#ar .ar-rev .coret,
+#lesson .qz .coret {
+  color: #0F172A !important;
+  font-size: 14.5px !important;
+  line-height: 1.65 !important;
+}
+#lesson .qfb .qfb-t b,
+#ar .ar-rev .coret .tt,
+#lesson .qz .coret .tt {
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+}
+#lesson .qfb .qfb-e,
+#lesson .qz .coret .ln,
+#ar .ar-rev .coret .ln,
+.skd-lt-tkp-s5,
+.skd-dr-why {
+  color: #1E293B !important;
+  line-height: 1.65 !important;
+}
+.skd-lt-tkp-s5 {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ECFDF5;
+  border-left: 3.5px solid #10B981;
+}
+.skd-dr-why {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border-left: 3.5px solid #F59E0B;
+}
+html[data-theme="dark"] #lesson .qfb,
+html[data-theme="dark"] #ar .ar-rev .coret,
+html[data-theme="dark"] #lesson .qz .coret,
+html[data-theme="dark"] #lesson .qfb .qfb-e,
+html[data-theme="dark"] #lesson .qz .coret .ln,
+html[data-theme="dark"] #ar .ar-rev .coret .ln {
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] .skd-lt-tkp-s5 {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #E2F8EE !important;
+  border-left-color: #34D399 !important;
+}
+html[data-theme="dark"] .skd-dr-why {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #FEF3C7 !important;
+  border-left-color: #FBBF24 !important;
+}

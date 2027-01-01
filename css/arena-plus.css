@@ -1445,7 +1445,26 @@ html[data-theme="dark"] .skd-rk-est.is-no {
   .skd-spd-grid { grid-template-columns: 1fr; }
 }
 
-/* v647 (#SV-E5E4 + visual polish): Anti opsi Tryout tertutup di HP, header CAT BKN selalu di atas, filter Ranking rapat */
+/* v647 (#SV-E5E4 + visual polish) & v654 (#SV-PHYI): Sticky timer saat scroll, anti opsi tertutup di HP */
+#ar.ar-cat .ar-top {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 35 !important;
+  background: var(--surface, #FFFFFF) !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(16, 44, 82, 0.12) !important;
+  box-shadow: 0 4px 14px -8px rgba(15, 23, 42, 0.18) !important;
+}
+html[data-theme="dark"] #ar.ar-cat .ar-top {
+  background: #131C2E !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.55) !important;
+}
+html[data-theme="sepia"] #ar.ar-cat .ar-top {
+  background: #FBF6EA !important;
+  border-color: #E2D5BA !important;
+}
 html.cat-bkn-mode #ar.ar-cat .ar-bkn-bar {
   order: -1;
 }

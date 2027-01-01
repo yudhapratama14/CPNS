@@ -585,11 +585,10 @@
 
     var box = document.createElement("div");
     box.className = "skd-mi-wrap";
-    box.innerHTML = html;
+    box.innerHTML = '<div class="skd-mi-sec-hd">Alat Bantu Visual &amp; Interaktif Bab Ini</div>' + html;
 
-    var anchor = mat.querySelector(":scope > .skd-inti60") || mat.querySelector(":scope > .skd-inti-card") || mat.firstChild;
-    if (anchor && anchor.nextSibling) mat.insertBefore(box, anchor.nextSibling);
-    else mat.appendChild(box);
+    /* v654 (#SV-IJUH, #SV-EPW9): Letakkan alat bantu interaktif di bawah kartu materi agar alur baca awal 100% lurus & tidak membingungkan */
+    mat.appendChild(box);
 
     bindInteractive(mat, bab);
     applySavedHighlights(mat, bab);
