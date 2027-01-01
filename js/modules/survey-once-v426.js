@@ -168,9 +168,9 @@
                 '</button>' +
               '</div>' +
             '</div>' +
-            '<div class="skd-sv-who" id="skdSvWho" role="tablist" aria-label="Status pengguna" hidden>' +
-              '<button type="button" class="skd-sv-who-b" data-who="old" aria-selected="false">Sudah pernah pakai</button>' +
-              '<button type="button" class="skd-sv-who-b" data-who="new" aria-selected="false">Baru pertama kali buka</button>' +
+            '<div class="skd-sv-stepbar" id="skdSvStepBar" hidden>' +
+              '<span class="skd-sv-gate-tag" style="margin:0">Langkah 2 dari 2</span>' +
+              '<button type="button" class="skd-sv-back" id="skdSvBack">← Kembali</button>' +
             '</div>') +
           '<div class="skd-sv-newbox" id="skdSvNewBox" hidden>' +
             '<div class="skd-sv-newic-wrap" aria-hidden="true">' + SVG_STICK_NEW + '</div>' +
@@ -239,7 +239,8 @@
     var cntEl = ov.querySelector("#skdSvCnt");
 
     var gateEl = ov.querySelector("#skdSvGate");
-    var whoWrap = ov.querySelector("#skdSvWho");
+    var stepBar = ov.querySelector("#skdSvStepBar");
+    var backBtn = ov.querySelector("#skdSvBack");
     var formWrap = ov.querySelector("#skdSvFormWrap");
     var newBox = ov.querySelector("#skdSvNewBox");
     var ftEl = ov.querySelector(".skd-sv-ft");
@@ -271,23 +272,27 @@
       chosenWho = mode;
       var isNew = mode === "new";
       if (gateEl) gateEl.hidden = true;
-      if (whoWrap) whoWrap.hidden = false;
-      ov.querySelectorAll(".skd-sv-who-b").forEach(function (x) {
-        var on = x.getAttribute("data-who") === mode;
-        x.classList.toggle("is-on", on);
-        x.setAttribute("aria-selected", on ? "true" : "false");
-      });
+      if (stepBar) stepBar.hidden = false;
       if (formWrap) formWrap.hidden = isNew;
       if (newBox) newBox.hidden = !isNew;
       if (ftEl) ftEl.style.display = isNew ? "none" : "";
       updateProgress();
     }
 
+    if (backBtn) {
+      backBtn.onclick = function () {
+        chosenWho = "";
+        if (gateEl) gateEl.hidden = false;
+        if (stepBar) stepBar.hidden = true;
+        if (formWrap) formWrap.hidden = true;
+        if (newBox) newBox.hidden = true;
+        if (ftEl) ftEl.style.display = "none";
+        updateProgress();
+      };
+    }
+
     ov.querySelectorAll("[data-pick-who]").forEach(function (gb) {
       gb.onclick = function () { selectWho(gb.getAttribute("data-pick-who")); };
-    });
-    ov.querySelectorAll(".skd-sv-who-b").forEach(function (wb) {
-      wb.onclick = function () { selectWho(wb.getAttribute("data-who")); };
     });
     var newGoBtn = ov.querySelector("#skdSvNewGo");
     if (newGoBtn) {
