@@ -326,7 +326,6 @@
         b.classList.add("is-pop");
         var m = MOODS[rating] || MOODS[0];
         if (moodIc) {
-          moodIc.textContent = m.ic;
           moodIc.classList.remove("is-pop");
           void moodIc.offsetWidth;
           moodIc.classList.add("is-pop");
@@ -439,10 +438,7 @@
           body.innerHTML =
             '<div class="skd-sv-ok">' +
               '<div class="skd-sv-ok-ic">' + conf +
-                '<svg viewBox="0 0 52 52" width="56" height="56" aria-hidden="true">' +
-                  '<circle class="skd-sv-ok-c" cx="26" cy="26" r="23" fill="none" stroke-width="3.2"/>' +
-                  '<path class="skd-sv-ok-p" fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" d="M15 27l7 7 15-15"/>' +
-                "</svg>" +
+                '<div class="skd-sv-newic-wrap" style="margin:0;background:linear-gradient(135deg,#DCFCE7,#E0F2FE)">' + SVG_STICK_OLD + '</div>' +
               "</div>" +
               '<b>Makasih banyak!</b>' +
               '<p>Masukan kamu sudah masuk. 1 langkah terakhir sebelum lanjut belajar:</p>' +
