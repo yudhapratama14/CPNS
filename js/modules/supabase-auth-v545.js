@@ -303,7 +303,7 @@
     "skd-progress", "skd-lt-state", "skd-bab-hwm", "skd-mat-100", "skd-agama",
     "skd-roadmap-30", "skd-custom-plan", "skd-drill-hist", "skd-drill-types",
     "skd-highlights", "arena-best", "arena-hist", "arena-hist-del", "arena-prof",
-    "wrong-book", "skd-radar", "skd-radar-to", "skd-day", "skd-glo", "rk-nama",
+    "wrong-book", "skd-radar", "skd-radar-to", "skd-day", "skd-glo", "rk-nama", "rk-instansi",
     "skd-nama", "skd-onb", "skd-plan", "skd-target", "skd-skorlog", "skd-pers",
     "skd-streak", "skd-freeze", "mat-read", "mat-paham", "sk-done", "skd-actlog", "skd-time",
     "skd-pg-prof", "skd-pomo-total", "skd-fav-q", "skd-notes", "skd-sm2",

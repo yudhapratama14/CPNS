@@ -10903,3 +10903,41 @@ html[data-theme="dark"] #skdUpdToast .skd-ut-go {
     max-width: none;
   }
 }
+
+/* v619: Filter Instansi CPNS 2026 & badge instansi di Ranking Tryout */
+#ar .rk-fbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+}
+#ar .rk-fbar label {
+  font-size: 13px;
+  font-weight: 700;
+  color: inherit;
+  flex: none;
+}
+#ar .rk-fbar select.nm-in {
+  flex: 1 1 200px;
+  min-width: 0;
+  margin: 0;
+  max-width: 320px;
+}
+#ar .rk-ins {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  vertical-align: middle;
+}
+html[data-theme="dark"] #ar .rk-ins {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.35);
+}

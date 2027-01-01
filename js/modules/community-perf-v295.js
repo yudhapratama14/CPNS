@@ -5,10 +5,10 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v617";
+  var CUR_VER_CODE = "v619";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
-  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": +6 soal TWK HOTS baru, notifikasi update & tampilan lebih ringan.";
+  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": Ranking Tryout kini bisa pilih & filter per Instansi CPNS 2026!";
   var diagErrors = [];
   function hasUnreadUpdate() {
     try {
@@ -159,7 +159,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v617 (Terbaru):</b> <b>Perbaikan Survei v615 (#SV-8A7R, #SV-IO0A, #SV-M0S9, #SV-4VB7)</b>: (1) Tambah <b>6 soal TWK HOTS 674/2026 baru</b> berpembahasan rinci (Nasionalisme, Integritas, Bela Negara Siber, Pancasila, UUD 1945 &amp; Bhinneka); (2) Tambah <b>notifikasi &amp; lencana "Baru" di Info &amp; FAQ</b> setiap kali ada update materi/soal baru; (3) Ringankan performa buka halaman &amp; scroll di Laptop/HP lewat <code>content-visibility: auto</code>, hapus blur berat, dan sederhanakan bar bantu di halaman materi.</li>' +
+            '<li><b>v619 (Terbaru):</b> <b>Ranking Tryout per Instansi CPNS 2026</b>: peserta kini bisa memilih instansi tujuan dari 24 Instansi Pusat CPNS 2026 saat kirim skor TO dan memfilter Papan Peringkat berdasarkan instansi (peringkat dihitung ulang khusus sesama pelamar instansi tersebut, 100% kompatibel dengan skor ranking lama).</li>' +
+            '<li><b>v617:</b> <b>Perbaikan Survei v615 (#SV-8A7R, #SV-IO0A, #SV-M0S9, #SV-4VB7)</b>: (1) Tambah <b>6 soal TWK HOTS 674/2026 baru</b> berpembahasan rinci (Nasionalisme, Integritas, Bela Negara Siber, Pancasila, UUD 1945 &amp; Bhinneka); (2) Tambah <b>notifikasi &amp; lencana "Baru" di Info &amp; FAQ</b> setiap kali ada update materi/soal baru; (3) Ringankan performa buka halaman &amp; scroll di Laptop/HP lewat <code>content-visibility: auto</code>, hapus blur berat, dan sederhanakan bar bantu di halaman materi.</li>' +
             '<li><b>v616:</b> Audit &amp; perbaikan 6 bug alur perpindahan domain: (1) Tahan reload saat modal panduan pindah 3 langkah masih dibuka agar tidak berkedip hilang; (2) Setelah impor file <code>.json</code> &amp; reload, otomatis kembali ke halaman <b>Progres Saya</b>; (3) Perkecil ukuran file cadangan <code>.json</code> dengan menyaring cache SW/offline; (4) Smart-merge streak agar streak kemarin tidak terpotong saat gabung progres hari ini; (5) Deteksi juga progres baca materi &amp; drilling di web lama + rapikan Dark Mode kotak panduan unduh.</li>' +
             '<li><b>v615:</b> Alur migrasi dua arah (tektokan) <b>github.io ↔ sakucpns.my.id</b> kini terarah penuh: setelah klik <b>Unduh Cadangan (.json)</b> di web lama, muncul tombol langsung <b>Lanjut ke sakucpns.my.id &amp; Impor File</b> yang otomatis membuka menu <b>Progres Saya</b> dan menampilkan kartu <b>Langkah 2 dari 2: Pilih File cadangan-saku-cpns.json</b>.</li>' +
             '<li><b>v614:</b> Tambah tombol <b>Impor Cadangan (.json)</b> langsung di halaman <b>Progres Saya</b> (tersedia untuk pengguna gratis, pengguna lama, maupun Saku Pro + otomatis sinkron cloud) agar file <code>cadangan-saku-cpns.json</code> atau <code>progres-KODE.json</code> dari web lama bisa langsung dipulihkan dalam 1 klik.</li>' +
