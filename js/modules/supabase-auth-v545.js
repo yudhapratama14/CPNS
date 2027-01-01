@@ -187,7 +187,7 @@
             '<div class="skd-mig-item"><b>Khusus Pemilik Kode Progres Lama:</b> Kalau sebelumnya kamu sudah pernah aktivasi fitur tambahan <b>Progres Cloud &amp; Audio</b>, <b>tidak perlu bayar lagi</b>. Cukup buka <b>sakucpns.my.id</b> → <b>Progres Saya</b> → masuk Google → tautkan kode lamamu sekali, langsung aktif permanen.</div>' +
           '</div>' +
           (localSummary
-            ? '<div class="skd-mig-kode" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E3A8A"><div><span>Progres lokal terdeteksi (<b>otomatis ikut terbawa</b> saat klik Beralih):</span><b style="font-size:13px;letter-spacing:0">' + localSummary + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigDlJson">Unduh Cadangan</button></div>'
+            ? '<div class="skd-mig-kode" style="background:#EFF6FF;border-color:#BFDBFE;color:#1E3A8A"><div><span>Progres lokal terdeteksi (<strong style="font-weight:700">otomatis ikut terbawa</strong> saat klik Beralih):</span><b style="font-size:13px;letter-spacing:0">' + localSummary + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigDlJson">Unduh Cadangan</button></div>'
             : '') +
           (savedKode
             ? '<div class="skd-mig-kode"><div><span>Kode Progres lama di perangkat ini terdeteksi:</span><b>' + savedKode + '</b></div><button type="button" class="skd-mig-copyk" id="skdMigCopyK">Salin Kode</button></div>'
@@ -235,6 +235,14 @@
           a.click();
           a.remove();
           dlBtn.textContent = "Terunduh ✓";
+          var noteEl = document.getElementById("skdMigDlNote");
+          if (!noteEl) {
+            noteEl = document.createElement("div");
+            noteEl.id = "skdMigDlNote";
+            noteEl.style.cssText = "font-size:11.8px;margin-top:6px;line-height:1.45;opacity:.92;width:100%";
+            dlBtn.parentNode.appendChild(noteEl);
+          }
+          noteEl.innerHTML = "File <strong style='font-weight:700'>cadangan-saku-cpns.json</strong> tersimpan. Untuk memulihkan di web baru: buka <strong style='font-weight:700'>sakucpns.my.id</strong> → <strong style='font-weight:700'>Progres Saya</strong> → <strong style='font-weight:700'>Impor Cadangan (.json)</strong>.";
         } catch (e) {}
       };
       var clBtn = document.getElementById("skdMigClose");
@@ -845,6 +853,57 @@
     return 0;
   }
 
+  /* ---- Impor File Cadangan (.json) dari Web Lama / Backup Lokal ---- */
+  async function importBackupJsonFile(file) {
+    if (!file) return;
+    try {
+      var txt = await file.text();
+      var j = JSON.parse(txt);
+      var rawObj = null;
+      if (j && typeof j.data === "string") {
+        var raw = String(j.data).replace(/\s+/g, "");
+        var m = /^SKD([01])\.([A-Za-z0-9+\/_=-]+)$/.exec(raw);
+        if (m) {
+          var b64 = m[2].replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          var bin = atob(b64);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          if (m[1] === "1" && window.DecompressionStream && typeof Blob === "function") {
+            var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+            var buf = await Promise.race([
+              new Response(stream).arrayBuffer(),
+              new Promise(function (_, rej) { setTimeout(function () { rej(new Error("timeout")); }, 10000); })
+            ]);
+            bytes = new Uint8Array(buf);
+          }
+          var parsed = JSON.parse(new TextDecoder().decode(bytes));
+          if (parsed && parsed.d && typeof parsed.d === "object") rawObj = parsed.d;
+        }
+      } else if (j && j.data && typeof j.data === "object" && !Array.isArray(j.data)) {
+        rawObj = j.data;
+      } else if (j && j.d && typeof j.d === "object" && !Array.isArray(j.d)) {
+        rawObj = j.d;
+      }
+      if (!rawObj) {
+        toast("Format file cadangan tidak dikenali. Pastikan pilih file .json dari Saku CPNS.", 3800);
+        return;
+      }
+      var n = applyCloudData(rawObj);
+      if (n > 0) {
+        if (state.sess && hasLocalPro()) {
+          try { await syncPushInternal(); } catch (e) {}
+        }
+        toast("Berhasil memulihkan " + n + " data progres dari file cadangan! Memuat ulang...", 3200);
+        setTimeout(function () { location.reload(); }, 950);
+      } else {
+        toast("Semua data di file cadangan sudah ada di perangkat ini.", 3200);
+      }
+    } catch (e) {
+      toast("Gagal membaca file cadangan (.json). Pastikan file tidak rusak.", 3600);
+    }
+  }
+
   /* ---- Verifikasi Asli Kode Progres Lama ke Apps Script ---- */
   function fmtCode(c) {
     var s = String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -1127,11 +1186,16 @@
       var avHtmlP = avP
         ? '<img class="skd-nav-av" src="' + avP + '" alt="" referrerpolicy="no-referrer">'
         : '<span class="skd-nav-av">' + (nameP.charAt(0).toUpperCase() || "U") + "</span>";
-      var legBadge = state.legacyCode
-        ? '<div class="skd-pg-leg"><span class="skd-auth-badge">✓ Kode Progres lama tertaut permanen: ' + fmtCode(state.legacyCode) + '</span>' +
-          (state.legacyCode !== "ADMPRO99" ? '<button type="button" class="skd-auth-sec" id="skdPgPullLeg" style="padding:6px 11px;font-size:12px">Tarik Ulang Progres Lama</button>' : '') +
-          '</div>'
-        : '';
+      var legBadge =
+        '<div class="skd-pg-leg">' +
+          (state.legacyCode
+            ? '<span class="skd-auth-badge">✓ Kode Progres lama tertaut permanen: ' + fmtCode(state.legacyCode) + '</span>'
+            : '<span class="skd-pg-sub" style="margin:0">Punya file cadangan <code>.json</code> dari web lama?</span>') +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            (state.legacyCode && state.legacyCode !== "ADMPRO99" ? '<button type="button" class="skd-auth-sec" id="skdPgPullLeg" style="padding:6px 11px;font-size:12px">Tarik Ulang Progres Lama</button>' : '') +
+            '<label class="skd-auth-sec" style="padding:6px 11px;font-size:12px;display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="skdPgImpIn" accept=".json,application/json" style="display:none">Impor Cadangan (.json)</label>' +
+          '</div>' +
+        '</div>';
       card.innerHTML =
         '<div class="skd-pg-top">' +
           '<div class="skd-pg-left">' + avHtmlP +
@@ -1178,6 +1242,12 @@
           }
         };
       }
+      var impInPro = card.querySelector("#skdPgImpIn");
+      if (impInPro) impInPro.onchange = function (ev) {
+        var f = ev.target.files && ev.target.files[0];
+        ev.target.value = "";
+        if (f) importBackupJsonFile(f);
+      };
       card.querySelector("#skdPgOut").onclick = signOut;
       return;
     }
@@ -1239,15 +1309,16 @@
           '<div class="skd-flow-st"><span class="skd-flow-n is-done">✓</span><span><b>Tidak perlu bayar lagi!</b> Khusus pengguna lama dari <code>yudhapratama14.github.io/CPNS</code> yang sudah punya kode progres, cukup tautkan sekali ke akun Google di bawah.</span></div>' +
           '<div class="skd-flow-st"><span class="skd-flow-n' + (u ? ' is-done' : '') + '">' + (u ? '✓' : '1') + '</span><span>' + (u ? '<b>Sudah masuk Google</b>. Lanjut masukkan kode progres lamamu di bawah.' : '<b>Masuk Google (1 klik)</b> dulu supaya kode lamamu bisa dipindahkan permanen ke akun Google.') + '</span></div>' +
           '<div class="skd-flow-st"><span class="skd-flow-n">2</span><span><b>Tautkan Kode Progres lama</b> (8 huruf/angka, contoh: <b>ABCD 1234</b>). Setelah terverifikasi, akunmu langsung aktif <b>Saku Pro permanen</b> tanpa bayar ulang dan tanpa perlu ketik kode lagi!</span></div>' +
-          '<div class="skd-flow-st"><span class="skd-flow-n">!</span><span>Progres lama belum sempat tersimpan? <a href="https://yudhapratama14.github.io/CPNS/" style="color:inherit;font-weight:700;text-decoration:underline">Buka web lama dulu</a> untuk simpan/unduh cadangan atau klik <b>Beralih &amp; Bawa Progres</b> agar langsung terbawa otomatis ke sini.</span></div>' +
+          '<div class="skd-flow-st"><span class="skd-flow-n">!</span><span>Progres lama belum sempat tersimpan? <a href="https://yudhapratama14.github.io/CPNS/" style="color:inherit;font-weight:700;text-decoration:underline">Buka web lama dulu</a> untuk simpan/unduh cadangan <code>.json</code> atau klik <b>Beralih &amp; Bawa Progres</b> agar langsung terbawa otomatis.</span></div>' +
         '</div>' +
         (u
           ? '<div class="skd-pg-leg-f" style="max-width:100%">' +
               '<input id="skdPgLegIn" type="text" maxlength="12" placeholder="Masukkan 8 karakter kode lama" autocomplete="off" value="' + (function(){try{var mk=sessionStorage.getItem("skd-from-gh-kode")||"";return mk.length===8?fmtCode(mk):""}catch(e){return""}})() + '">' +
               '<button type="button" class="skd-auth-pri" id="skdPgLegBtn" style="flex:none"' + (state.linking ? ' disabled' : '') + '>' + (state.linking ? 'Mengecek...' : 'Tautkan & Pindah ke Google') + '</button>' +
             '</div>' +
-            (state.linkErr ? '<div class="skd-link-err">' + state.linkErr + '<br><button type="button" class="skd-link-help" id="skdPgLegHelp">Lupa kode atau butuh bantuan admin? Klik di sini</button></div>' : '')
-          : '<div class="skd-pg-act"><button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>1. Masuk Google untuk Tautkan Kode</span></button></div>');
+            (state.linkErr ? '<div class="skd-link-err">' + state.linkErr + '<br><button type="button" class="skd-link-help" id="skdPgLegHelp">Lupa kode atau butuh bantuan admin? Klik di sini</button></div>' : '') +
+            '<div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label class="skd-auth-sec" style="padding:7px 12px;font-size:12.2px;display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="skdPgImpIn" accept=".json,application/json" style="display:none">Impor File Cadangan (.json)</label></div>'
+          : '<div class="skd-pg-act"><button type="button" class="skd-auth-gbtn" id="skdPgGo" style="width:auto;padding:9px 15px">' + GOOGLE_SVG + '<span>1. Masuk Google untuk Tautkan Kode</span></button><label class="skd-auth-sec" style="padding:9px 13px;font-size:12.5px;display:inline-flex;align-items:center;cursor:pointer"><input type="file" id="skdPgImpIn" accept=".json,application/json" style="display:none">Impor Cadangan (.json)</label></div>');
     }
 
     card.innerHTML = headerHtml + tabsHtml + bodyHtml;
@@ -1271,6 +1342,12 @@
     var helpBtn = card.querySelector("#skdPgLegHelp");
     if (helpBtn) helpBtn.onclick = function () {
       if (window.__skdPro && typeof window.__skdPro.openActivate === "function") window.__skdPro.openActivate();
+    };
+    var impIn = card.querySelector("#skdPgImpIn");
+    if (impIn) impIn.onchange = function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (f) importBackupJsonFile(f);
     };
   }
 
