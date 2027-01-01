@@ -7924,30 +7924,51 @@ html[data-theme="dark"] .skd-sv-gate-tag {
 .skd-sv-gate-b.is-new:hover { background: #FFFBEB; border-color: #D97706; }
 
 .skd-sv-gate-ic {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
   display: grid;
   place-items: center;
-  font-size: 27px;
-  line-height: 1;
   transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
 }
 .skd-sv-gate-ic.is-old {
-  background: linear-gradient(135deg, #DBEAFE, #E0F2FE);
-  box-shadow: 0 8px 16px -10px rgba(2, 132, 199, 0.5);
+  background: linear-gradient(135deg, #EFF6FF, #E0F2FE);
+  box-shadow: 0 8px 16px -10px rgba(2, 132, 199, 0.35);
 }
 .skd-sv-gate-ic.is-new {
   background: linear-gradient(135deg, #FEF3C7, #FFEDD5);
-  box-shadow: 0 8px 16px -10px rgba(217, 119, 6, 0.5);
-  transform-origin: 70% 72%;
-  animation: skdSvWave 2.8s ease-in-out infinite;
+  box-shadow: 0 8px 16px -10px rgba(217, 119, 6, 0.35);
 }
-.skd-sv-gate-b.is-old:hover .skd-sv-gate-ic.is-old {
+.skd-sv-stk { display: block; width: 52px; height: 52px; overflow: visible; }
+.skd-sv-stk-mini { display: block; width: 28px; height: 28px; }
+.skd-sv-arm-wave {
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: skdSvWave 2.2s ease-in-out infinite;
+}
+.skd-sv-arm-ok {
+  transform-box: fill-box;
+  transform-origin: 15% 65%;
+  transition: transform 0.24s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+.skd-sv-gate-b.is-old:hover .skd-sv-arm-ok {
   animation: skdSvTargetBounce 0.55s ease;
 }
-.skd-sv-gate-b.is-new:hover .skd-sv-gate-ic.is-new {
-  animation: skdSvWave 0.9s ease-in-out infinite;
+.skd-sv-gate-b.is-new:hover .skd-sv-arm-wave {
+  animation: skdSvWave 0.85s ease-in-out infinite;
+}
+html[data-theme="dark"] .skd-sv-stk circle[stroke="#102C52"],
+html[data-theme="dark"] .skd-sv-stk path[stroke="#102C52"],
+html[data-theme="dark"] .skd-sv-stk-mini {
+  stroke: #E2E8F0;
+}
+html[data-theme="dark"] .skd-sv-stk circle[fill="#FFFFFF"],
+html[data-theme="dark"] .skd-sv-stk-mini circle[fill="#FFFFFF"] {
+  fill: #0F172A;
+}
+html[data-theme="dark"] .skd-sv-stk circle[fill="#102C52"],
+html[data-theme="dark"] .skd-sv-stk-mini circle[fill="#102C52"] {
+  fill: #E2E8F0;
 }
 .skd-sv-gate-tx { display: grid; gap: 4px; }
 .skd-sv-gate-b strong { font-size: 14.5px; font-weight: 800; color: #0F172A; line-height: 1.25; }

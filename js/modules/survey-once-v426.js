@@ -65,6 +65,47 @@
     5: { ic: "🔥", tx: "Gokil! Gas terus sampai NIP di tangan!" }
   };
 
+  var SVG_STICK_OLD =
+    '<svg class="skd-sv-stk" viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="28" cy="17" r="8" fill="#FFFFFF" stroke="#102C52"/>' +
+      '<circle cx="25.5" cy="16" r="1.2" fill="#102C52" stroke="none"/>' +
+      '<circle cx="30.5" cy="16" r="1.2" fill="#102C52" stroke="none"/>' +
+      '<path d="M25.2 19.6c1.5 1.5 4.1 1.5 5.6 0" stroke="#102C52" stroke-width="2"/>' +
+      '<path d="M28 25v17" stroke="#102C52"/>' +
+      '<path d="M28 42l-7 13M28 42l7 13" stroke="#102C52"/>' +
+      '<path d="M28 30l-9 7" stroke="#102C52"/>' +
+      '<g class="skd-sv-arm-ok">' +
+        '<path d="M28 30l12-4" stroke="#102C52"/>' +
+        '<circle cx="47" cy="23" r="9.5" fill="#16A34A" stroke="#102C52" stroke-width="2.2"/>' +
+        '<path d="M43 23.2l2.6 2.6 5.2-5.4" stroke="#FFFFFF" stroke-width="2.6"/>' +
+      '</g>' +
+    '</svg>';
+
+  var SVG_STICK_NEW =
+    '<svg class="skd-sv-stk" viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="30" cy="17" r="8" fill="#FFFFFF" stroke="#102C52"/>' +
+      '<circle cx="27.5" cy="16" r="1.2" fill="#102C52" stroke="none"/>' +
+      '<circle cx="32.5" cy="16" r="1.2" fill="#102C52" stroke="none"/>' +
+      '<path d="M27.2 19.6c1.5 1.6 4.1 1.6 5.6 0" stroke="#102C52" stroke-width="2"/>' +
+      '<path d="M30 25v17" stroke="#102C52"/>' +
+      '<path d="M30 42l-7 13M30 42l7 13" stroke="#102C52"/>' +
+      '<path d="M30 31l-9 6" stroke="#102C52"/>' +
+      '<g class="skd-sv-arm-wave">' +
+        '<path d="M30 30l12-10" stroke="#102C52"/>' +
+        '<path d="M45 14c2.2 1.2 3.2 3.2 3 5.5" stroke="#D97706" stroke-width="2"/>' +
+        '<path d="M49 12c2.8 1.6 4.2 4.2 3.8 7.2" stroke="#F59E0B" stroke-width="1.8"/>' +
+      '</g>' +
+    '</svg>';
+
+  var SVG_STICK_HEAD =
+    '<svg class="skd-sv-stk-mini" viewBox="0 0 40 40" width="28" height="28" fill="none" stroke="#102C52" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="20" cy="14" r="7.5" fill="#FFFFFF"/>' +
+      '<circle cx="17.6" cy="13.2" r="1.1" fill="#102C52" stroke="none"/>' +
+      '<circle cx="22.4" cy="13.2" r="1.1" fill="#102C52" stroke="none"/>' +
+      '<path d="M17.4 16.5c1.4 1.4 3.8 1.4 5.2 0" stroke-width="2"/>' +
+      '<path d="M20 21.5v10.5M20 25l-7 4M20 25l7-4"/>' +
+    '</svg>';
+
   var ov = null;
   var curPreview = false;
 
@@ -98,7 +139,7 @@
         '<div class="skd-sv-prog" aria-hidden="true"><i id="skdSvProg"></i></div>' +
         '<div class="skd-sv-hd">' +
           '<div class="skd-sv-hd-l">' +
-            '<span class="skd-sv-badge" id="skdSvMoodIc" aria-hidden="true">✨</span>' +
+            '<span class="skd-sv-badge" id="skdSvMoodIc" aria-hidden="true">' + SVG_STICK_HEAD + '</span>' +
             '<div><b>Survei Singkat <span class="skd-sv-pill">20 detik</span></b><small>Sekali isi saja · bantu kami bikin Saku CPNS makin enak</small></div>' +
           "</div>" +
           (curPreview ? '<button type="button" class="skd-sv-x" aria-label="Tutup">&times;</button>' : "") +
@@ -111,7 +152,7 @@
               '<p>Pilih sesuai kondisimu sekarang ya, biar masukan yang masuk benar-benar sesuai pengalaman belajar.</p>' +
               '<div class="skd-sv-gate-grid">' +
                 '<button type="button" class="skd-sv-gate-b is-old" data-pick-who="old">' +
-                  '<span class="skd-sv-gate-ic is-old" aria-hidden="true">🎯</span>' +
+                  '<span class="skd-sv-gate-ic is-old" aria-hidden="true">' + SVG_STICK_OLD + '</span>' +
                   '<span class="skd-sv-gate-tx">' +
                     '<strong>Sudah pernah pakai</strong>' +
                     '<small>Sudah coba materi, latihan, atau tryout. Lanjut isi survei 20 detik.</small>' +
@@ -119,7 +160,7 @@
                   '<span class="skd-sv-gate-arr" aria-hidden="true">→</span>' +
                 '</button>' +
                 '<button type="button" class="skd-sv-gate-b is-new" data-pick-who="new">' +
-                  '<span class="skd-sv-gate-ic is-new" aria-hidden="true">👋</span>' +
+                  '<span class="skd-sv-gate-ic is-new" aria-hidden="true">' + SVG_STICK_NEW + '</span>' +
                   '<span class="skd-sv-gate-tx">' +
                     '<strong>Baru pertama kali buka</strong>' +
                     '<small>Belum sempat coba fiturnya. Coba belajar dulu, survei menyusul nanti.</small>' +
@@ -133,7 +174,7 @@
               '<button type="button" class="skd-sv-who-b" data-who="new" aria-selected="false">Baru pertama kali buka</button>' +
             '</div>') +
           '<div class="skd-sv-newbox" id="skdSvNewBox" hidden>' +
-            '<div class="skd-sv-newic-wrap" aria-hidden="true"><span class="skd-sv-newic">👋</span></div>' +
+            '<div class="skd-sv-newic-wrap" aria-hidden="true">' + SVG_STICK_NEW + '</div>' +
             '<b>Selamat datang di Saku CPNS!</b>' +
             '<p>Cobain dulu aja biar lebih enak ngasih masukan. Nanti survei ini bakal muncul lagi otomatis setelah kamu selesai:</p>' +
             '<div class="skd-sv-missions">' +
