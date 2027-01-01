@@ -413,57 +413,9 @@
       else mat.insertAdjacentElement("afterbegin", card);
     }
 
-    // v636: Flashcard Kilat otomatis per bab (tertutup default agar rapi, 1 klik uji hafalan)
-    if (!mat.querySelector(".skd-fc-wrap[data-sid='" + sid + "']")) {
-      var oldFc = mat.querySelector(".skd-fc-wrap");
-      if (oldFc) oldFc.remove();
-      var decks = [];
-      (info.pts || []).forEach(function (p, i) {
-        var s = String(p || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-        var ci = s.indexOf(":");
-        if (ci > 2 && ci <= 48) {
-          decks.push({ f: "Apa inti konsep: " + s.slice(0, ci) + "?", b: s.slice(ci + 1).trim() });
-        } else if (s) {
-          decks.push({ f: "Sebutkan poin penting #" + (i + 1) + " di bab ini!", b: s });
-        }
-      });
-      if (TRICK[sid]) {
-        decks.push({ f: "Apa jembatan keledai / trik cepat hafal bab ini?", b: String(TRICK[sid]).replace(/<[^>]+>/g, " ").trim() });
-      }
-      if (decks.length) {
-        var fc = document.createElement("details");
-        fc.className = "skd-fc-wrap";
-        fc.setAttribute("data-sid", sid);
-        fc.innerHTML =
-          '<summary><span>⚡ Flashcard Kilat Bab Ini</span><small>' + decks.length + ' kartu · ketuk untuk uji hafalan</small></summary>' +
-          '<div class="skd-fc-body">' +
-            '<button type="button" class="skd-fc-card" id="skdFcCard" aria-live="polite"></button>' +
-            '<div class="skd-fc-nav">' +
-              '<button type="button" class="skd-fc-btn" id="skdFcPrev">← Sebelumnya</button>' +
-              '<span class="skd-fc-cnt" id="skdFcCnt">1 / ' + decks.length + '</span>' +
-              '<button type="button" class="skd-fc-btn" id="skdFcNext">Berikutnya →</button>' +
-            '</div>' +
-          '</div>';
-        var fi = 0, flipped = false;
-        var cardBtn = fc.querySelector("#skdFcCard");
-        var cntEl = fc.querySelector("#skdFcCnt");
-        var drawFc = function () {
-          var d = decks[fi];
-          cardBtn.classList.toggle("is-back", flipped);
-          cardBtn.innerHTML =
-            '<span class="skd-fc-lbl">' + (flipped ? "JAWABAN / INTI" : "PERTANYAAN · KETUK UNTUK BALIK") + '</span>' +
-            '<span class="skd-fc-txt">' + (flipped ? d.b : d.f) + '</span>';
-          cntEl.textContent = (fi + 1) + " / " + decks.length;
-        };
-        cardBtn.onclick = function () { flipped = !flipped; drawFc(); };
-        fc.querySelector("#skdFcPrev").onclick = function () { fi = (fi - 1 + decks.length) % decks.length; flipped = false; drawFc(); };
-        fc.querySelector("#skdFcNext").onclick = function () { fi = (fi + 1) % decks.length; flipped = false; drawFc(); };
-        drawFc();
-        var i60 = mat.querySelector(".skd-inti60[data-sid='" + sid + "']");
-        if (i60) i60.insertAdjacentElement("afterend", fc);
-        else mat.insertAdjacentElement("afterbegin", fc);
-      }
-    }
+    // v644: Flashcard Kilat dihapus agar halaman materi lebih bersih & fokus
+    var oldFc = mat.querySelector(".skd-fc-wrap");
+    if (oldFc) oldFc.remove();
 
     // v494/v516: Petunjuk 1 baris cara pakai hanya untuk pemula (otomatis hilang bila sudah ada kartu selesai)
     try {

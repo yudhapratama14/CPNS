@@ -588,7 +588,7 @@
     box.className = "skd-mi-wrap";
     box.innerHTML = html;
 
-    var anchor = mat.querySelector(":scope > .skd-fc-wrap") || mat.querySelector(":scope > .skd-inti-card") || mat.firstChild;
+    var anchor = mat.querySelector(":scope > .skd-inti60") || mat.querySelector(":scope > .skd-inti-card") || mat.firstChild;
     if (anchor && anchor.nextSibling) mat.insertBefore(box, anchor.nextSibling);
     else mat.appendChild(box);
 
