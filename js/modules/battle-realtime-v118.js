@@ -265,34 +265,9 @@
       bar.appendChild(btn);
     }
 
-    /* 2. Banner cepat di paling atas Arena Tryout (muncul langsung bahkan sebelum isi nama / pilih paket!) */
-    var ar = document.getElementById("ar");
-    var inExam = ar && ar.querySelector("#arT, .ar-o");
+    /* 2. v625: Banner Battle 1v1 dihapus agar halaman Arena Tryout lebih bersih */
     var existingHub = document.getElementById("skdDuelBanner");
-    if (ar && !inExam && !existingHub) {
-      var lead = ar.querySelector(".ex-rule") || ar.querySelector(".ar-lead") || ar.querySelector("h1");
-      if (lead) {
-        var bnr = document.createElement("div");
-        bnr.id = "skdDuelBanner";
-        bnr.className = "card skd-duel-bnr";
-        bnr.innerHTML =
-          '<div class="skd-duel-copy">' +
-            '<b class="skd-duel-t">Battle 1v1 Online Realtime</b>' +
-            '<span class="skd-duel-s">Adu cepat 15 soal HOTS live pakai kode Room 6 huruf atau kirim link tantangan.</span>' +
-          '</div>' +
-          '<div class="skd-duel-acts">' +
-            '<button type="button" id="skdBnrLive" class="skd-duel-pri">Duel Live (Room)</button>' +
-            '<button type="button" id="skdBnrLink" class="skd-duel-sec">Tantang via Link</button>' +
-          '</div>';
-        bnr.querySelector("#skdBnrLive").onclick = openRoomModal;
-        bnr.querySelector("#skdBnrLink").onclick = function () {
-          if (typeof window.__skdOpenLinkBattle === "function") window.__skdOpenLinkBattle();
-        };
-        lead.insertAdjacentElement("afterend", bnr);
-      }
-    } else if (inExam && existingHub) {
-      existingHub.remove();
-    }
+    if (existingHub) existingHub.remove();
   }
 
   window.__skdMountLiveBattle = mountLiveBtn;
