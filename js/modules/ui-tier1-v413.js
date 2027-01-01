@@ -135,12 +135,14 @@
     nav.className = "skd-bab-nav";
     nav.dataset.bab = curId;
     nav.setAttribute("aria-label", "Navigasi antar bab");
+    var prevIc = '<span class="skd-bn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></span>';
+    var nextIc = '<span class="skd-bn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>';
     nav.innerHTML =
       (prev
-        ? '<button type="button" class="skd-bn-btn is-prev" data-dir="-1"><small>Bab sebelumnya · ' + prev.g + '</small><b>&larr; ' + prev.t + '</b></button>'
+        ? '<button type="button" class="skd-bn-btn is-prev" data-dir="-1">' + prevIc + '<span class="skd-bn-tx"><small>Bab sebelumnya · ' + prev.g + '</small><b>' + prev.t + '</b></span></button>'
         : '<span class="skd-bn-empty"></span>') +
       (next
-        ? '<button type="button" class="skd-bn-btn is-next" data-dir="1"><small>Bab berikutnya · ' + next.g + '</small><b>' + next.t + ' &rarr;</b></button>'
+        ? '<button type="button" class="skd-bn-btn is-next" data-dir="1"><span class="skd-bn-tx"><small>Bab berikutnya · ' + next.g + '</small><b>' + next.t + '</b></span>' + nextIc + '</button>'
         : '<span class="skd-bn-empty"></span>');
 
     nav.addEventListener("click", function (ev) {

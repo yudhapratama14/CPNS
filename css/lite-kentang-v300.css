@@ -12928,3 +12928,108 @@ html[data-theme="dark"] .skd-dr-why {
   color: #FEF3C7 !important;
   border-left-color: #FBBF24 !important;
 }
+
+/* v656: Redesign Navigasi Bab Sebelumnya/Berikutnya (#skdBabNav) + pembatas rapi sebelum Traktir Kopi */
+#skdBabNav.skd-bab-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 24px !important;
+  padding: 0 0 24px !important;
+  border-bottom: 1.5px dashed rgba(16, 44, 82, 0.15) !important;
+}
+html[data-theme="dark"] #skdBabNav.skd-bab-nav {
+  border-bottom-color: rgba(148, 163, 184, 0.22) !important;
+}
+#skdBabNav .skd-bn-btn {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 14px 16px !important;
+  border-radius: 16px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  text-align: left !important;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+#skdBabNav .skd-bn-btn.is-next {
+  justify-content: flex-end !important;
+  text-align: right !important;
+  background: #F8FAFC !important;
+  border-color: rgba(16, 44, 82, 0.16) !important;
+}
+#skdBabNav .skd-bn-btn:hover {
+  border-color: #102C52 !important;
+  box-shadow: 0 6px 16px -8px rgba(16, 44, 82, 0.22) !important;
+  transform: translateY(-1px);
+}
+#skdBabNav .skd-bn-ic {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #F1F5F9;
+  color: #334155;
+}
+#skdBabNav .skd-bn-btn.is-next .skd-bn-ic {
+  background: #102C52;
+  color: #FFFFFF;
+}
+#skdBabNav .skd-bn-tx {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+#skdBabNav .skd-bn-tx small {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #64748B !important;
+}
+#skdBabNav .skd-bn-tx b {
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  color: #0F172A !important;
+  line-height: 1.25;
+}
+html[data-theme="dark"] #skdBabNav .skd-bn-btn {
+  background: #131C2E !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] #skdBabNav .skd-bn-btn.is-next {
+  background: #172338 !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+html[data-theme="dark"] #skdBabNav .skd-bn-ic {
+  background: #1E293B;
+  color: #CBD5E1;
+}
+html[data-theme="dark"] #skdBabNav .skd-bn-btn.is-next .skd-bn-ic {
+  background: #F5A623;
+  color: #0A1F3D;
+}
+html[data-theme="dark"] #skdBabNav .skd-bn-tx small {
+  color: #94A3B8 !important;
+}
+html[data-theme="dark"] #skdBabNav .skd-bn-tx b {
+  color: #F8FAFC !important;
+}
+@media (max-width: 560px) {
+  #skdBabNav.skd-bab-nav {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #skdBabNav .skd-bn-btn.is-next {
+    justify-content: space-between !important;
+    text-align: left !important;
+  }
+}
