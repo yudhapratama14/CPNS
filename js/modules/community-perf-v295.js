@@ -5,10 +5,10 @@
 (function () {
   "use strict";
 
-  var CUR_VER_CODE = "v619";
+  var CUR_VER_CODE = "v626";
   var APP_VER = CUR_VER_CODE + " (Kepmen PANRB 674/2026)";
   var SEEN_VER_KEY = "skd-seen-ver-v1";
-  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": Ranking Tryout kini bisa pilih & filter per Instansi CPNS 2026!";
+  var LATEST_UPD_SUMMARY = "Update " + CUR_VER_CODE + ": Upgrade kartu Paket Tryout, Ranking per Instansi & sapu bersih bug tampilan Desktop/HP!";
   var diagErrors = [];
   function hasUnreadUpdate() {
     try {
@@ -159,7 +159,8 @@
       if (tab === "baru") {
         body =
           '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
-            '<li><b>v623 (Terbaru):</b> Upgrade tampilan seluruh kartu <b>Paket Tryout 1-22 &amp; Paket Acak</b>: header nomor + status (Baru / Dicoba / 110 Soal) lebih ringkas &amp; sejajar, progress bar skor terbaik yang rapi, serta footer tombol Mulai + Ranking simetris di Desktop, HP, maupun Dark Mode.</li>' +
+            '<li><b>v626 (Terbaru):</b> <b>Sapu Bersih Zero-Bug Desktop &amp; HP (390px)</b>: (1) Rapikan badge <code>#kopiHome</code> di HP agar tidak menimpa judul; (2) Pindahkan tombol <b>Tampilan Ringkas</b> ke kanan bawah hero agar tidak menutupi logo SAKU CPNS; (3) Perkuat kontras bar <b>100+ Kontributor</b> di Light Mode &amp; hapus panah liar di Dark Mode; (4) Rapikan dropdown instansi (<code>#arInsIn</code> &amp; <code>#rkInsFilt</code>), sejajarkan tinggi seluruh kartu Paket Tryout, serta beri ruang aman di atas bottom nav HP agar tombol &amp; badge instansi tampil utuh.</li>' +
+            '<li><b>v623:</b> Upgrade tampilan seluruh kartu <b>Paket Tryout 1-22 &amp; Paket Acak</b>: header nomor + status (Baru / Dicoba / 110 Soal) lebih ringkas &amp; sejajar, progress bar skor terbaik yang rapi, serta footer tombol Mulai + Ranking simetris di Desktop, HP, maupun Dark Mode.</li>' +
             '<li><b>v621:</b> Tambah <b>24 emblem/logo SVG instansi pusat CPNS 2026</b> (Kemenhut, Kemenkes, Kemenimipas, BPS, Kemenkeu, Kejaksaan, MA, Polri, BIN, BSSN, dll.) langsung di badge Papan Peringkat, filter instansi, dan form kirim skor Tryout (super ringan, tajam di Dark Mode, 100% offline).</li>' +
             '<li><b>v619:</b> <b>Ranking Tryout per Instansi CPNS 2026</b>: peserta kini bisa memilih instansi tujuan dari 24 Instansi Pusat CPNS 2026 saat kirim skor TO dan memfilter Papan Peringkat berdasarkan instansi (peringkat dihitung ulang khusus sesama pelamar instansi tersebut, 100% kompatibel dengan skor ranking lama).</li>' +
             '<li><b>v617:</b> <b>Perbaikan Survei v615 (#SV-8A7R, #SV-IO0A, #SV-M0S9, #SV-4VB7)</b>: (1) Tambah <b>6 soal TWK HOTS 674/2026 baru</b> berpembahasan rinci (Nasionalisme, Integritas, Bela Negara Siber, Pancasila, UUD 1945 &amp; Bhinneka); (2) Tambah <b>notifikasi &amp; lencana "Baru" di Info &amp; FAQ</b> setiap kali ada update materi/soal baru; (3) Ringankan performa buka halaman &amp; scroll di Laptop/HP lewat <code>content-visibility: auto</code>, hapus blur berat, dan sederhanakan bar bantu di halaman materi.</li>' +

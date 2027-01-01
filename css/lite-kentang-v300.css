@@ -11277,3 +11277,112 @@ html[data-theme="dark"] #ar .pk-sc-bar {
 html[data-theme="dark"] #ar .card.pk .pk-foot {
   border-top-color: rgba(148, 163, 184, 0.14) !important;
 }
+
+/* v626: Zero-bug UI polish hasil live audit Desktop 1280px & Mobile 390px (Light & Dark) */
+#ar .ar-grid {
+  align-items: stretch !important;
+}
+#ar .card.pk {
+  height: 100% !important;
+  box-sizing: border-box !important;
+}
+#ar select#arInsIn.nm-in,
+#ar select#rkIns.nm-in,
+#ar select#rkInsFilt.nm-in {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 32px 0 12px !important;
+  line-height: 1.25 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 11px !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  box-sizing: border-box !important;
+}
+html[data-theme="dark"] #ar select#arInsIn.nm-in,
+html[data-theme="dark"] #ar select#rkIns.nm-in,
+html[data-theme="dark"] #ar select#rkInsFilt.nm-in {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+/* Tampilan Ringkas: pindah ke pojok kanan bawah hero agar tidak menutupi logo SAKU CPNS */
+.skd-clean-tog {
+  top: auto !important;
+  bottom: 12px !important;
+  right: 14px !important;
+}
+/* 100+ Kontributor: perkuat kontras Light Mode & hilangkan '>' liar di Dark Mode */
+html:not([data-theme="dark"]) .kw-bar,
+html:not([data-theme="dark"]) .kw-bar .kw-sum b {
+  color: #0f172a !important;
+  opacity: 1 !important;
+}
+html:not([data-theme="dark"]) .kw-bar .kw-sum small {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+html:not([data-theme="dark"]) .kw-bar .kw-av,
+html:not([data-theme="dark"]) .kw-bar .kw-go {
+  opacity: 1 !important;
+}
+html[data-theme="dark"] .kw-bar .kw-go {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+html[data-theme="dark"] .kw-bar .kw-go::after {
+  display: none !important;
+  content: none !important;
+}
+@media (max-width: 899px) {
+  /* #kopiHome badge burgundy tidak menimpa judul di HP 390px */
+  html body div#kopiHome#kopiHome.kopi {
+    padding-top: 26px !important;
+  }
+  html body div#kopiHome#kopiHome.kopi .kopi-joke {
+    top: -11px !important;
+    right: 12px !important;
+    max-width: calc(100% - 148px) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 10.5px !important;
+    padding: 3px 10px !important;
+  }
+  /* Arena Tryout mobile: ruang bawah lega di atas bottom nav & profil peserta tampil penuh */
+  #view-tryout,
+  #ar {
+    padding-bottom: 104px !important;
+  }
+  #ar .ar-who {
+    flex-wrap: wrap !important;
+    gap: 8px 10px !important;
+  }
+  #ar .ar-wn {
+    min-width: 0 !important;
+    flex: 1 1 160px !important;
+  }
+  #ar .ar-wn b {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  /* Quick-search chips 'Coba:' wrap rapi tanpa terpotong tepi kanan */
+  .q-saran,
+  .cari-ex,
+  .search-ex,
+  .s-ex {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+}
