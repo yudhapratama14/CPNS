@@ -151,6 +151,255 @@
     );
   }
 
+  /* ---- 1a-2. Analogi bahasa sehari-hari di semua kartu materi (TWK tambahan, 11 bab TIU, 6 bab TKP) ---- */
+  var DAILY_ANALOGI = {
+    nas: [
+      ["Wawasan Kebangsaan", "Kayak pakai kacamata keluarga besar saat rapat RT: cara lihat masalahnya selalu demi kebaikan satu kampung (4 Konsensus Dasar), bukan cuma untung keluarga sendiri."],
+      ["5 Salah Kaprah", "Kayak orang naik motor tiap hari tapi selalu salah belok di pertigaan yang sama karena nggak pernah cek rambu. Begitu tahu jebakannya, nggak bakal ketipu lagi."],
+      ["4 Perjanjian Diplomasi", "Kayak negosiasi beli rumah yang alot: awalnya cuma diakui ruang tamu (Linggarjati), sempat makin sempit (Renville), balik lagi ke rumah utama (Roem-Royen), baru sertifikat resmi pindah tangan (KMB)."],
+      ["Kasus latihan", "Kayak jadi wasit bola di lapangan: nggak bisa mutusin pakai perasaan atau dukung tim favorit, harus cek mana tindakan yang sehat buat persatuan dan mana yang malah memecah belah."],
+      ["Jebakan soal", "Kayak bedain suporter bola yang bangga dukung tim sendiri (nasionalisme) sama suporter yang malah ngehina dan nyerang penonton lawan (chauvinisme). Bedanya tipis di kata, tapi fatal di jawaban."]
+    ],
+    int: [
+      ["Kasus latihan", "Kayak kasir warung yang tetap balikin kembalian pas walau pembelinya lagi buru-buru dan nggak ngitung uangnya. Kejujuran itu diuji justru pas nggak ada yang lihat."],
+      ["Jebakan soal", "Kayak bedain oleh-oleh tulus dari sahabat lama sama parsel dari vendor yang lagi ikut tender di kantor. Bentuk barangnya bisa sama, tapi niat dan posisi jabatannya beda jauh."]
+    ],
+    bela: [
+      ["Kasus latihan", "Kayak jaga keamanan kompleks perumahan: nggak harus semua warga pegang pentungan di pos ronda, bayar iuran tepat waktu dan nggak nyebar gosip provokatif juga bentuk jaga kampung."],
+      ["Jebakan soal", "Kayak bedain rasa sayang ke rumah (cinta tanah air), semangat siap pasang badan (patriotisme), sama aksi nyata bayar pajak dan ikut aturan (bela negara)."]
+    ],
+    pancasila: [
+      ["Kasus latihan", "Kayak bedain dua teman baik: yang satu langsung nolong korban jatuh karena iba (Sila 2, kemanusiaan), satunya lagi bikin sistem pembagian jatah sembako biar semua warga kebagian rata (Sila 5, keadilan sosial)."],
+      ["Jebakan soal", "Kayak nyari tombol di remote TV: keliatannya mirip-mirip, tapi tiap sila punya fokus sendiri. Sila 2 soal martabat dan empati ke orang, Sila 5 soal hak, kewajiban, dan kesejahteraan bersama."]
+    ],
+    uud: [
+      ["Pasal-Pasal Spesifik", "Kayak buku aturan main di kantor yang punya pasal penting buat kondisi darurat: siapa yang boleh pecat manajer (Pasal 7A-7B), siapa yang keluarin aturan dadakan (Perppu Pasal 22), dan siapa wasit hukumnya (MA, KY, MK)."],
+      ["Kasus latihan", "Kayak cek kontrak sewa rumah sebelum ribut sama pemilik: jawaban UUD bukan berdasarkan kata orang, tapi langsung lihat pembagian wewenang antar lembaga yang tertulis jelas."],
+      ["Jebakan soal", "Kayak ketuker tugas satpam sama bendahara: banyak peserta salah pilih antara wewenang DPR, MPR, MA, dan MK padahal tiap lembaga punya batas kerja yang tegas."]
+    ],
+    nkri: [
+      ["Kasus latihan", "Kayak urusan cabang minimarket: kepala cabang bebas atur jadwal shift karyawan dan promosi lokal (otonomi daerah), tapi urusan mata uang, hukum pidana, dan pertahanan tetap dipegang kantor pusat."],
+      ["Jebakan soal", "Kayak ketuker antara pindah tugas (dekonsentrasi), serah terima urusan penuh ke daerah (desentralisasi), sama titip kerjain tugas pusat (tugas pembantuan)."]
+    ],
+    bti: [
+      ["Kasus latihan", "Kayak grup arisan yang isinya orang dari berbagai suku dan kebiasaan: tetap rukun bukan karena semua dipaksa makan menu yang sama, tapi karena saling hormat pilihan masing-masing."],
+      ["Jebakan soal", "Kayak salah kira kompak itu harus seragam. Padahal Bhinneka itu kayak nasi campur: lauknya beda-beda, justru di situ enaknya, selama tetap satu piring."]
+    ],
+    bhs: [
+      ["Kasus latihan", "Kayak nulis chat resmi ke bos dibanding chat ke teman nongkrong: kata yang biasa kita pakai tiap hari (analisa, resiko, praktek) ternyata salah di dokumen resmi (harus analisis, risiko, praktik)."],
+      ["Jebakan soal", "Kayak kalimat muter-muter di WA grup: 'agar supaya', 'para hadirin sekalian', 'naik ke atas'. Kedengarannya biasa di telinga, padahal boros kata dan pasti salah di soal kalimat efektif."]
+    ],
+    silo: [
+      ["Konsep", "Kayak resep pasti di dapur: kalau semua kue cokelat itu manis, dan brownies itu kue cokelat, ya pasti brownies manis. Nggak perlu nebak rasa di luar info yang dikasih."],
+      ["Empat bentuk pernyataan", "Kayak label di rak supermarket: 'Semua' artinya nggak ada pengecualian sama sekali, 'Sebagian' artinya minimal satu ada (boleh jadi nggak semua). Jangan pernah memperluas 'sebagian' jadi 'semua'."],
+      ["Aturan penarikan kesimpulan", "Kayak sambung gerbong kereta: kalau A nyambung ke B, dan B nyambung ke C, maka A nyambung ke C. Kalau gerbong tengahnya nggak nyambung, ya nggak bisa ditarik kesimpulan."],
+      ["Bentuk jika-maka", "Kayak janji payung dan hujan: 'Jika hujan, jalan basah'. Kalau jalan kering (tidak basah), berarti pasti tidak hujan (Modus Tollens). Tapi kalau jalan basah, belum tentu hujan, bisa aja baru disiram!"],
+      ["Aturan emas", "Kayak baca syarat promo diskon di aplikasi: cuma percaya tulisan yang benar-benar ada di layar, jangan ngarang asumsi sendiri dari pengetahuan umum."]
+    ],
+    induktif: [
+      ["Konsep", "Kayak jadi detektif lingkungan: lihat tiga kali berturut-turut warung tutup tiap hari Jumat, lalu tarik pola umum bahwa warung itu libur tiap Jumat."],
+      ["Beda induktif dan deduktif", "Kayak beda bikin resep vs ngikutin resep: induktif itu nyicipi beberapa contoh dulu baru bikin kesimpulan umum, deduktif itu udah punya aturan umum lalu dipakai ke satu kasus."],
+      ["Bentuk soal", "Kayak baca berita panjang lalu diminta bikin judul 1 kalimat yang merangkum isi seluruh paragraf, bukan cuma ngutip satu kalimat detail di tengah."],
+      ["4 langkah mengerjakan", "Kayak nyaring teh pakai saringan: buang dulu opsi yang terlalu lebay (pakai kata 'selalu/pasti semua') atau yang melenceng dari isi bacaan."]
+    ],
+    analitis: [
+      ["Konsep", "Kayak ngatur tempat duduk tamu kondangan: Si A nggak mau dekat Si B, Si C harus di ujung kiri, Si D di sebelah pengantin. Tinggal gambar kotaknya biar nggak pusing di kepala."],
+      ["Tipe soal", "Kayak tiga jenis jadwal harian: antrean kasir (urutan lurus), meja makan bundar (melingkar), sama jadwal piket (kelompok/shift). Beda tipe, beda cara gambar coretannya."],
+      ["Langkah", "Kayak pasang puzzle: mulai dulu dari kepingan yang posisinya udah pasti (misal 'A paling kiri' atau 'B nomor 2'), baru pasang syarat yang masih geser-geser."],
+      ["Logika dasar", "Kayak main catur satu langkah ke depan: kalau 'A lebih tinggi dari B', langsung tulis A > B di kertas buram, jangan disimpan di ingatan doang."],
+      ["Strategi tiap tipe", "Kayak nyusun barang di koper: kalau cuma dibayangin bakal bingung muat atau nggak, begitu dicoret di kertas buram langsung kelihatan slot kosongnya."]
+    ],
+    hitung: [
+      ["Urutan operasi", "Kayak aturan lampu merah di jalan: yang di dalam kurung jalan duluan, baru kali/bagi, terakhir tambah/kurang. Kalau nabrak urutan, hasilnya pasti beda."],
+      ["Tabel hafalan 1", "Kayak hafal harga gorengan tanpa kalkulator: tahu 1/4 = 25% dan 1/8 = 12,5% bikin kamu langsung lihat jawaban dalam 3 detik pas orang lain masih bagi susun."],
+      ["Tabel hafalan 2", "Kayak kenal muka tetangga sendiri: begitu lihat angka 169 atau 225, otak langsung otomatis ingat itu 13 kuadrat dan 15 kuadrat tanpa perlu mikir lama."],
+      ["Tabel hafalan 3", "Kayak hafal kode pos daerah sendiri: angka pangkat tiga (8, 27, 64, 125, 216) sering banget muncul nyamar di soal deret dan akar."],
+      ["5 Salah Kaprah", "Kayak maksa jalan kaki jauh padahal ada motor: banyak peserta ngitung semua angka sampai koma terakhir, padahal cukup pakai taksiran atau cek digit terakhir udah ketemu jawabannya."]
+    ],
+    deret: [
+      ["Tabel jenis deret", "Kayak dengerin ketukan lagu: ada yang ketukannya tetap (+3 terus), ada yang makin cepat (x2 terus), ada juga yang dua alat musik main selang-seling (deret 2 larik)."],
+      ["Tabel hafalan: deret khusus", "Kayak tangga nada khusus: Fibonacci itu tiap angka adalah hasil jumlah dua angka di depannya (1, 1, 2, 3, 5, 8), mirip efek bola salju yang makin gede."],
+      ["Tabel hafalan: deret huruf", "Kayak baca plat nomor pakai angka urutan abjad (A=1, E=5, J=10, O=15, T=20). Begitu huruf diubah jadi angka, polanya langsung kelihatan jelas."]
+    ],
+    banding: [
+      ["Konsep dan pilihan", "Kayak timbangan dua piringan di pasar: kamu nggak selalu perlu tahu berat persisnya berapa gram, yang penting tahu piringan X lebih berat, lebih ringan, atau sama dengan Y."],
+      ["Tabel strategi", "Kayak bandingin harga dua toko: kalau barangnya sama persis, tinggal coret komponen yang sama di kiri dan kanan, bandingin sisanya aja biar cepat."],
+      ["Tabel urutan nilai", "Kayak hati-hati sama jebakan pecahan dan minus: 1/2 kalau dikuadratin malah jadi makin kecil (1/4), dan angka minus kalau dikali minus malah berbalik jadi positif."],
+      ["Tabel kapan jawabannya", "Kayak disuruh nebak siapa lebih tinggi antara Andi dan Budi, tapi yang dikasih tahu cuma umur mereka. Kalau info kurang, jawabannya ya 'tidak dapat ditentukan'."],
+      ["Kecukupan Data", "Kayak mau beli tiket kereta: cek dulu apakah modal uang dari dompet 1 saja sudah cukup, dompet 2 saja sudah cukup, atau harus digabung keduanya. Kamu nggak perlu hitung kembaliannya!"]
+    ],
+    cerita: [
+      ["Langkah umum", "Kayak nerjemahin curhatan teman ke poin-poin inti: ubah kalimat panjang soal cerita jadi rumus pendek (diketahui, ditanya) biar nggak ketipu cerita tambahannya."],
+      ["Tabel rumus 1", "Kayak naik ojol ke kantor: jarak itu kecepatan dikali waktu (J = K x W). Makin ngebut (K naik), waktu tempuh makin singkat (W turun)."],
+      ["Tabel rumus 2", "Kayak belanja pas flash sale: diskon 20% artinya kamu cukup bayar 80%-nya aja. Kalau diskon dobel 20% + 10%, itu bukan diskon 30%, tapi dipotong bertahap!"],
+      ["Tabel rumus 3", "Kayak masak mie instan vs bikin bangunan: makin banyak mie makin banyak air (senilai), tapi makin banyak tukang proyek makin cepat selesai (berbalik nilai)."],
+      ["Peluang", "Kayak ambil kelereng acak dari toples: peluang itu cuma 'berapa yang kamu mau' dibagi 'semua isi toples'. Nggak pernah lebih dari 1."],
+      ["Statistika", "Kayak nilai rapor satu kelas: rata-rata (mean) itu semua nilai dibagi jumlah murid, median itu nilai anak yang berdiri pas di tengah setelah diurutin, modus itu nilai yang paling banyak muncul."],
+      ["Berpapasan", "Kayak dua teman berangkat dari rumah masing-masing mau ketemuan di tengah jalan: karena saling mendekat, kecepatan mereka dijumlahin biar ketemu waktunya."]
+    ],
+    ctabel: [
+      ["Konsep: saringan", "Kayak nyari kosan lewat filter aplikasi: saring dulu dari syarat yang paling gampang dicek (misal harga/jarak), langsung coret yang nggak lolos, jadi nggak usah baca tabel sampai bawah."],
+      ["Urutan saringan", "Kayak seleksi berkas: mulai dari syarat angka tunggal yang langsung kelihatan, baru masuk ke syarat yang perlu dihitung (rata-rata atau persentase)."],
+      ["Trik selisih", "Kayak bandingin pengeluaran bulanan tanpa kalkulator: nggak usah jumlah semua kolom, cukup hitung selisih antar baris yang diminta soal aja."],
+      ["Jebakan cerita tabel", "Kayak salah baca satuan di struk belanja: angka di tabel tertulis 'dalam ribuan' atau 'persen', kalau lupa baca judul kolom, hasil itungan bisa meleset jauh."]
+    ],
+    figserial: [
+      ["Jenis pola", "Kayak nonton film flipbook dari halaman 1 ke halaman 5: tiap pindah satu kotak, ada benda yang geser, muter kayak jarum jam, atau jumlahnya nambah satu."],
+      ["Langkah mengerjakan", "Kayak nonton bola tapi fokus ikutin satu pemain dulu: jangan lihat gambarnya sekaligus bikin pusing, cukup lacak satu titik/elemen aja dari kotak 1 sampai 4, langsung eliminasi opsi yang salah."],
+      ["Tabel: pola serial", "Kayak lihat jarum jam dinding: putaran 90 derajat itu kayak dari jam 12 ke jam 3, 180 derajat itu langsung balik arah ke jam 6."]
+    ],
+    figanalogi: [
+      ["4 langkah mengerjakan", "Kayak lihat foto 'sebelum dan sesudah' renovasi kamar: cari dulu apa aja yang berubah dari gambar 1 ke gambar 2, lalu terapkan perubahan yang persis sama ke gambar 3."],
+      ["Jenis perubahan", "Kayak edit foto di HP: gambar bisa di-rotate (putar), di-flip (cermin kiri-kanan), di-invert (hitam jadi putih), atau di-zoom (besar jadi kecil)."],
+      ["Tabel: aturan", "Kayak resep tukar tempat: kalau di pasangan pertama segitiga luar masuk ke dalam lingkaran, di pasangan kedua bentuk luar juga harus masuk ke dalam bentuk satunya."]
+    ],
+    figmatriks: [
+      ["Konsep", "Kayak main Sudoku versi gambar: tiap baris ke kanan dan tiap kolom ke bawah punya aturan main yang sama, jadi kotak kosong di pojok kanan bawah tinggal ikutin polanya."],
+      ["Jenis aturan", "Kayak tumpuk dua plastik transparan (overlay): kadang gambar kolom 1 dan kolom 2 digabung jadi kolom 3, atau garis yang sama malah saling hapus."],
+      ["4 langkah mengerjakan", "Kayak cek rak sepatu per baris: cek dulu pola baris 1 dan baris 2 ke kanan; kalau mentok, baru cek pola kolom 1 dan kolom 2 ke bawah."],
+      ["Jebakan penalaran", "Kayak ketipu warna baju doang padahal bentuknya beda: di matriks HOTS, sering ada 2 aturan jalan bareng (misal bentuk ikut baris, warna ikut kolom). Cek satu-satu!"]
+    ],
+    pel: [
+      ["Konsep", "Kayak jadi kasir kafe yang ramah pas antrean lagi panjang: tetap senyum, cekatan, ngasih solusi jelas, tapi nggak ngelanggar aturan antrean buat siapa pun."],
+      ["Asas yang sering", "Kayak layanan loket yang jujur dan terbuka: biaya jelas, waktu jelas, nggak pilih kasih mau yang datang pejabat atau warga biasa."],
+      ["Tangga nilai TKP", "Kayak bedain respon CS saat barang rusak: skor 3 cuma minta maaf, skor 4 bantu lapor tapi pasif, skor 5 langsung minta maaf, cek solusi cepat, dan pastiin pelanggan beres tanpa langgar SOP."],
+      ["Kata kunci jawaban 5", "Kayak tombol cepat di kepala: cari opsi yang paling ramah, proaktif ngasih solusi nyata, dan tetap taat prosedur (SOP)."],
+      ["5 Salah Kaprah", "Kayak kira jawaban paling baik hati selalu skor 5. Padahal kalau terlalu baik sampai melanggar aturan/SOP (misal nyelak antrean demi teman), skornya malah anjlok!"]
+    ],
+    jej: [
+      ["Konsep", "Kayak main futsal satu tim: jago gocek sendirian nggak bakal menang kalau nggak mau oper bola dan komunikasi sama rekan satu tim."],
+      ["Indikator perilaku", "Kayak rekan kerja yang asyik diajak kolaborasi: mau dengar masukan, berbagi info penting, dan nggak pelit ilmu saat tim lain butuh bantuan."],
+      ["Jawaban 5 biasanya", "Kayak jadi jembatan di kantor: pilih opsi yang membangun komunikasi dua arah, melibatkan pihak terkait, dan menjaga hubungan baik jangka panjang."]
+    ],
+    sos: [
+      ["Konsep", "Kayak tinggal di kosan yang isinya anak dari berbagai daerah: beda logat, beda makanan, beda ibadah, tapi tetap saling jaga ketenangan dan nggak nge-judge."],
+      ["Indikator perilaku", "Kayak tamu yang pandai bawa diri saat main ke rumah orang: hormat sama adat setempat, nggak mancing ribut soal perbedaan, dan jadi penengah kalau ada gesekan."],
+      ["Jawaban 5 biasanya", "Kayak pendingin ruangan pas suasana panas: cari opsi yang menghargai perbedaan, adil ke semua golongan, dan aktif meredam konflik tanpa memihak."]
+    ],
+    tik: [
+      ["Konsep", "Kayak pindah dari catat buku tulis ke aplikasi HP: awalnya agak kagok, tapi kalau mau belajar, kerjaan jauh lebih cepat, rapi, dan minim salah hitung."],
+      ["Indikator perilaku", "Kayak orang yang melek digital sekaligus waspada: mau pakai aplikasi baru buat kerja lebih efisien, tapi tetap jaga password dan nggak asal klik link mencurigakan."],
+      ["Jawaban 5 biasanya", "Kayak pegawai yang langsung nyari tutorial dan ngajarin timnya saat kantor ganti sistem baru, bukan yang ngeluh atau nunggu disuruh."],
+      ["Istilah yang perlu", "Kayak rambu lalu lintas di dunia internet: tahu beda phishing (jebakan link palsu), keamanan data pribadi (UU PDP), dan etika bermedsos biar nggak kesandung kasus digital."]
+    ],
+    prof: [
+      ["Konsep", "Kayak dokter jaga di UGD: walau lagi capek atau punya masalah pribadi di rumah, pas pakai baju dinas tetap fokus kerjain tugas tuntas sesuai standar."],
+      ["Indikator perilaku", "Kayak tukang jahit yang rapi: kerja tepat waktu, tanggung jawab kalau ada salah, nggak nyalahin orang lain, dan misahin urusan pribadi dari urusan kantor."],
+      ["Jawaban 5 biasanya", "Kayak sikap atlet profesional: fokus selesaikan target kerja dulu dengan kualitas terbaik, taat aturan, dan cari solusi konkret kalau ada kendala."],
+      ["Dasar hukum", "Kayak kontrak kerja resmi ASN (UU ASN & kode etik): jadi pegangan biar tahu batas mana yang wajib dikerjakan dan mana yang dilarang keras."]
+    ],
+    anti: [
+      ["Konsep", "Kayak sistem imun tubuh: begitu ada virus hasutan, hoaks, atau ajakan intoleran masuk ke grup WA kantor, langsung ditolak dengan kepala dingin dan fakta, bukan ikut menyebar."],
+      ["Indikator perilaku", "Kayak warga yang kritis tapi tenang: nggak gampang kepancing provokasi SARA, terbuka berdialog, dan selalu balik ke aturan negara serta Pancasila."],
+      ["Jawaban 5 biasanya", "Kayak pemadam kebakaran yang tepat sasaran: nggak ikut ribut emosional, tapi tegas menolak paham ekstrem, meluruskan dengan bijak, dan melapor lewat jalur resmi bila mengancam."],
+      ["Istilah penting", "Kayak kenal gejala penyakit sebelum parah: tahu beda intoleransi (nggak mau hormat beda), radikalisme (mau ubah dasar negara secara ekstrem), dan terorisme (pakai kekerasan/rasa takut)."],
+      ["Sikap ASN", "Kayak wasit yang wajib netral: ASN nggak boleh ikut kampanye politik, nggak nyebar ujaran kebencian di medsos, dan wajib setia pada Pancasila serta NKRI."],
+      ["Ciri paham radikal", "Kayak alarm bahaya di ponsel: kalau ada ajakan yang menganggap cuma kelompoknya paling benar, anti-Pancasila, dan menghalalkan kekerasan, itu tanda merah yang harus langsung ditolak."]
+    ]
+  };
+
+  function injectDailyAnalogies() {
+    if (typeof MATERI === "undefined") return;
+    Object.keys(DAILY_ANALOGI).forEach(function (id) {
+      var html = MATERI[id];
+      if (!html) return;
+      var rows = DAILY_ANALOGI[id];
+      for (var r = 0; r < rows.length; r++) {
+        var prefix = rows[r][0];
+        var text = rows[r][1];
+        var re = new RegExp("(<h4[^>]*>[^<]*" + prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[^<]*</h4>)", "i");
+        var m = re.exec(html);
+        if (!m) continue;
+        var pos = m.index + m[0].length;
+        // Cek agar tidak duplikat jika kartu ini sudah punya .anx
+        var nextH4 = html.indexOf("<h4", pos);
+        var seg = nextH4 > 0 ? html.slice(pos, nextH4) : html.slice(pos);
+        if (seg.indexOf('class="anx"') !== -1 || seg.indexOf("class='anx'") !== -1) continue;
+        var box = '<div class="anx"><b>Analogi</b>' + text + '</div>';
+        html = html.slice(0, pos) + box + html.slice(pos);
+      }
+      MATERI[id] = html;
+    });
+  }
+  injectDailyAnalogies();
+
+  // Fallback analogi sehari-hari per bab & tipe kartu untuk kartu materi tambahan yang belum punya .anx
+  var CHAPTER_FALLBACK_ANALOGI = {
+    nas: "Kayak jadi bagian dari satu keluarga besar Indonesia: beda latar belakang, tapi saat ada masalah bareng tetap kompak jaga nama baik dan persatuan rumah bersama.",
+    int: "Kayak punya kompas jujur di saku sendiri: mau lagi dilihat atasan atau lagi sendirian, arah keputusanmu tetap lurus ikut aturan.",
+    bela: "Kayak ikut jaga rumah sendiri sesuai peran masing-masing: nggak harus pegang senjata, kerja jujur, taat aturan, dan tolak hoaks juga bentuk bela negara.",
+    pancasila: "Kayak 5 aturan dasar main di rumah yang saling melengkapi: dari hormat ibadah (Sila 1), empati sesama (Sila 2), jaga rukun (Sila 3), musyawarah (Sila 4), sampai adil bagi hak (Sila 5).",
+    uud: "Kayak buku aturan main utama di negara: semua aturan kecil di bawahnya dan tugas para pejabat nggak boleh nabrak isi buku ini.",
+    nkri: "Kayak satu rumah besar dengan banyak kamar: tiap kamar (daerah) boleh diatur biar nyaman, tapi atap, pondasi, dan aturan utamanya tetap satu kesatuan.",
+    bti: "Kayak pelangi yang indah justru karena warnanya beda-beda: nggak perlu dipaksa jadi satu warna, cukup saling melengkapi biar tetap utuh.",
+    bhs: "Kayak baju kerja yang rapi dan sopan: bahasa Indonesia baku bikin pesan di dokumen resmi jelas, nggak bikin salah paham, dan gampang dibaca siapa saja.",
+    silo: "Kayak sambung rangkaian kereta api: kesimpulan cuma sah kalau gerbong informasinya benar-benar nyambung sesuai premis, bukan tebakan sendiri.",
+    induktif: "Kayak merangkum cerita panjang jadi satu kalimat inti yang pas: nggak kurang, nggak dilebih-lebihkan, dan tetap setia sama isi bacaannya.",
+    analitis: "Kayak nyusun kursi tamu pakai coretan kertas: begitu syaratnya digambar rapi, posisi yang kosong langsung kelihatan tanpa nebak-nebak.",
+    hitung: "Kayak belanja cepat pakai trik hitung kepala: pakai pola angka, pecahan hafalan, dan pembulatan cerdas biar selesai dalam hitungan detik.",
+    deret: "Kayak nebak nada lagu berikutnya: cukup dengar pola loncatan antar angkanya (tambah, kali, atau selang-seling), angka berikutnya langsung ketebak.",
+    banding: "Kayak ngecek timbangan dua sisi di pasar: fokus bandingkan mana yang lebih besar, lebih kecil, atau sama tanpa buang waktu hitung detail yang nggak perlu.",
+    cerita: "Kayak ubah cerita panjang jadi rumus singkat di kertas buram: ambil angkanya, tentuin hubungannya, lalu hitung cepat tanpa ketipu kalimat pengecoh.",
+    ctabel: "Kayak pakai filter belanja online: saring dari syarat yang paling cepat dicek dulu, coret baris yang gagal, baru hitung yang tersisa.",
+    figserial: "Kayak baca komik 4 panel berurutan: ikuti pergerakan satu benda dulu dari kiri ke kanan (geser, putar, atau nambah), lalu tebak panel berikutnya.",
+    figanalogi: "Kayak foto sebelum dan sesudah edit: lihat dulu perubahan apa yang terjadi di gambar pertama, lalu terapkan perubahan persis sama di gambar kedua.",
+    figmatriks: "Kayak main Sudoku pakai bentuk gambar: baca polanya per baris ke kanan atau per kolom ke bawah biar kotak pojok kanan bawah ketemu akurat.",
+    pel: "Kayak melayani tamu di rumah sendiri dengan profesional: ramah, sigap kasih solusi yang memudahkan, tapi tetap taat aturan yang berlaku.",
+    jej: "Kayak main tim yang kompak: saling terbuka, dengar pendapat rekan, dan aktif koordinasi biar target bareng tercapai lebih ringan.",
+    sos: "Kayak hidup rukun di lingkungan beragam: hormat kebiasaan orang lain, adil ke semua pihak, dan selalu pilih cara damai saat ada beda pendapat.",
+    tik: "Kayak naik level pakai alat bantu modern: mau cepat belajar teknologi baru buat bikin kerjaan rapi, sambil tetap jaga keamanan data.",
+    prof: "Kayak pegang teguh janji kerja: datang tepat waktu, tuntaskan tugas sesuai standar, dan nggak campur aduk masalah pribadi ke urusan kantor.",
+    anti: "Kayak satpam logika di kepala sendiri: begitu lihat ajakan ekstrem, hoaks, atau intoleransi, langsung tolak tegas dengan kepala dingin dan tetap setia pada NKRI."
+  };
+
+  function buildCardAnalogy(sid, title) {
+    var t = String(title || "").toLowerCase();
+    // Cek dulu daftar spesifik per bab
+    var list = DAILY_ANALOGI[sid] || [];
+    for (var i = 0; i < list.length; i++) {
+      if (t.indexOf(list[i][0].toLowerCase()) !== -1) return list[i][1];
+    }
+    // Cocokkan berdasarkan tipe kartu + konteks bab
+    var base = CHAPTER_FALLBACK_ANALOGI[sid] || "Kayak belajar naik sepeda: pahami dulu pola dasarnya biar saat ketemu soal variasi tetap seimbang dan nggak panik.";
+    if (/jebakan|red flag|pengecoh/.test(t)) {
+      return "Kayak rambu 'hati-hati jalan licin': kalau udah tahu di titik mana orang sering kepeleset, kamu tinggal pelanin langkah dan langsung lihat mana opsi pengecohnya. " + base;
+    }
+    if (/salah kaprah|mitos/.test(t)) {
+      return "Kayak kebiasaan salah yang sering dianggap benar sama banyak orang. Begitu diluruskan sekali, kamu langsung hemat banyak poin dari kesalahan sepele.";
+    }
+    if (/kasus|studi kasus|dilema|simulasi/.test(t)) {
+      return "Kayak latihan nyetir di lapangan sebelum turun ke jalan raya: belajar mutusin langkah terbaik dari cerita nyata biar pas ujian CAT nggak kaget.";
+    }
+    if (/tabel|ringkas|hafalan|daftar|kamus/.test(t)) {
+      return "Kayak daftar kontak cepat di HP: dikumpulin rapi di satu tempat biar pas butuh di soal ujian langsung ketemu tanpa buka-buka catatan lama.";
+    }
+    if (/strategi|langkah|trik|cara|tips/.test(t)) {
+      return "Kayak jalan pintas yang legal dan aman: urutan kerjanya dibikin sistematis supaya soal panjang tetap bisa beres cepat di bawah 1 menit.";
+    }
+    return base;
+  }
+
+  function ensureCardAnalogies(mat, sid) {
+    if (!mat || !sid) return;
+    var cards = mat.querySelectorAll("details.mc");
+    if (!cards.length) return;
+    cards.forEach(function (d) {
+      var sum = d.querySelector(":scope > summary");
+      var mb = d.querySelector(":scope > .mb");
+      if (!sum || !mb) return;
+      if (mb.querySelector(".anx")) return;
+      var rawTitle = (sum.textContent || "").replace(/★\s*Penting|☆/g, "").replace(/^[0-9!✓√]+\s*/, "").replace(/\s+/g, " ").trim();
+      // Lewati kartu tujuan/pengantar metadata agar tidak mengganggu ringkasan kisi-kisi
+      if (/^tujuan materi|^peta konsep|^ringkasan cepat/i.test(rawTitle)) return;
+      var text = buildCardAnalogy(sid, rawTitle);
+      if (!text) return;
+      var box = document.createElement("div");
+      box.className = "anx skd-anx-auto";
+      box.innerHTML = "<b>Analogi</b>" + text;
+      mb.insertBefore(box, mb.firstChild);
+    });
+  }
+
   /* ---- 1b. Urutkan seluruh section <h4> ke grup topik OUTLINE yang paling cocok (tuntas per topik, anti menclo-menclo) ---- */
   function organizeAllOutlines() {
     if (typeof MATERI === "undefined" || typeof OUTLINE === "undefined") return;
@@ -495,6 +744,8 @@
 
     // v510: Markah Materi Penting (#SV-TDPX)
     mountMaterialMarks(mat, sid);
+    // v663: Pastikan semua kartu materi punya kotak Analogi bahasa sehari-hari
+    ensureCardAnalogies(mat, sid);
   }
 
   var MK_KEY = "skd-mat-marks-v1";
