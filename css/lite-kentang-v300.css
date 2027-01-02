@@ -15034,9 +15034,9 @@ html[data-theme="dark"] #ar .card.pk .pk-rev {
   border-color: rgba(148, 163, 184, 0.28) !important;
 }
 @media (max-width: 520px) {
-  #ar .card.pk .pk-go { flex: 1 1 100% !important; }
-  #ar .card.pk .pk-rev,
-  #ar .card.pk .pk-rk { flex: 1 1 calc(50% - 4px) !important; }
+  #ar .card.pk .pk-foot:has(.pk-rev) .pk-go { flex: 1 1 100% !important; }
+  #ar .card.pk .pk-foot:has(.pk-rev) .pk-rev,
+  #ar .card.pk .pk-foot:has(.pk-rev) .pk-rk { flex: 1 1 calc(50% - 4px) !important; }
 }
 #ar .ar-pk-opts {
   list-style: none !important;
@@ -15108,4 +15108,79 @@ html[data-theme="dark"] #ar .ar-pk-lt {
 html[data-theme="dark"] #ar .ar-pk-sc {
   background: rgba(148, 163, 184, 0.22);
   color: #CBD5E1;
+}
+
+/* ==== v723: Sorotan Pilihan User (Benar/Salah/Kosong) di Pembahasan Tryout ==== */
+#ar .ar-ans-sum {
+  margin: 8px 0 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #1E293B;
+}
+#ar .ar-ans-sum.is-ok {
+  border-color: #86EFAC;
+  background: #F0FDF4;
+  color: #166534;
+}
+#ar .ar-ans-sum.is-wr {
+  border-color: #FCA5A5;
+  background: #FEF2F2;
+  color: #991B1B;
+}
+#ar .ar-ans-sum.is-kos {
+  border-color: #FCD34D;
+  background: #FFFBEB;
+  color: #92400E;
+}
+#ar .ar-pk-opt.is-wrong {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+#ar .ar-pk-opt.is-wrong .ar-pk-lt {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+#ar .ar-pk-tag {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#ar .ar-pk-tag.is-ok {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+#ar .ar-pk-tag.is-wr {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+@media (max-width: 520px) {
+  #ar .ar-pk-opt { flex-wrap: wrap; gap: 7px 9px; padding: 9px 10px; }
+  #ar .ar-pk-tag, #ar .ar-pk-sc { margin-left: 33px; }
+}
+html[data-theme="dark"] #ar .ar-ans-sum.is-ok {
+  background: rgba(22, 163, 74, 0.16);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86EFAC;
+}
+html[data-theme="dark"] #ar .ar-ans-sum.is-wr {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #FCA5A5;
+}
+html[data-theme="dark"] #ar .ar-ans-sum.is-kos {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #FDE68A;
+}
+html[data-theme="dark"] #ar .ar-pk-opt.is-wrong {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: #EF4444;
 }
