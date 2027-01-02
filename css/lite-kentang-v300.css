@@ -14329,3 +14329,51 @@ html[data-theme="dark"] #lesson .lc-act.endcard .btn.ec-sec {
   border-color: #475569 !important;
   box-shadow: 3px 3px 0 #020617 !important;
 }
+
+/* ==== v688: Optimasi Rendering 60fps, Content-Visibility & GPU Mobile ==== */
+/* 1. Skip layout & paint kartu materi yang tertutup serta daftar panjang */
+#lesson details.mc:not([open]) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 62px;
+}
+#groups .lcard {
+  contain: layout style paint;
+}
+#gloList > li,
+#gloList > .glo-it,
+.ar-revcard .ar-rev,
+.rk-tbl tbody tr {
+  content-visibility: auto;
+  contain: layout style paint;
+  contain-intrinsic-size: auto 84px;
+}
+
+/* 2. Compositor layer khusus untuk sticky timer Tryout (hindari repaint 1 halaman tiap detik) */
+#ar.ar-cat .ar-top {
+  contain: layout style;
+  transform: translateZ(0);
+}
+
+/* 3. Matikan backdrop-filter blur di layar mobile <= 768px agar GPU HP tidak panas & scroll 60fps */
+@media (max-width: 768px) {
+  #nav,
+  .sbt,
+  .skd-sv-ov,
+  .ar-pause-ov,
+  .pd-ov,
+  .kp-ov,
+  #skdDrillOv {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* 4. Hilangkan delay tap 300ms di semua tombol interaktif */
+button,
+a,
+summary,
+.opt,
+.ar-o,
+.skd-dr-opt {
+  touch-action: manipulation;
+}
