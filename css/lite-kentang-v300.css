@@ -154,14 +154,12 @@ html[data-theme="dark"] #skdBackTop {
   color: #F1F5F9;
 }
 
-/* ==== v699: Latar Belakang Light Mode Lebih Cerah & Bersih ==== */
+/* ==== v699/v703: Latar Belakang #main Lebih Cerah (#F6F8FC) sambil jaga bingkai putih lengkungan 34px ==== */
 html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) {
-  --bg: #FAFBFD;
+  --bg: #F6F8FC;
 }
-html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) body,
-html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) #app,
 html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) #main {
-  background-color: #FAFBFD !important;
+  background-color: #F6F8FC !important;
 }
 html.skd-lite body #nav {
   background: #FFFFFF !important;
@@ -14580,12 +14578,10 @@ html[data-theme="dark"] #skdBackTop {
   color: #F1F5F9;
 }
 
-/* ==== v699: Latar Belakang Light Mode Lebih Cerah & Bersih ==== */
+/* ==== v699/v703: Latar Belakang #main Lebih Cerah (#F6F8FC) sambil jaga bingkai putih lengkungan 34px ==== */
 html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) {
-  --bg: #FAFBFD;
+  --bg: #F6F8FC;
 }
-html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) body,
-html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) #app,
 html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) #main {
-  background-color: #FAFBFD !important;
+  background-color: #F6F8FC !important;
 }
