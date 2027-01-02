@@ -16107,14 +16107,93 @@ html.skd-lite #ar.ar-cat .ar-o {
   transform: translate(1.5px, 1.5px) !important;
   box-shadow: 1.5px 1.5px 0 #CBD5E1 !important;
 }
-#lesson .lprog .lp-go {
+html body #lesson .lh-hero {
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 16px !important;
+  background: #FFFFFF !important;
+  box-shadow: 4px 4px 0 #E2E8F0 !important;
+}
+html body #lesson .lh-hero .lh-go,
+html body #lesson .lprog .lp-go {
   border: 1.5px solid #0D2545 !important;
+  border-radius: 12px !important;
+  background: #102C52 !important;
+  color: #FFFFFF !important;
   box-shadow: 3px 3px 0 #CBD5E1 !important;
   transition: transform 0.14s ease, box-shadow 0.14s ease !important;
 }
-#lesson .lprog .lp-go:hover {
+html body #lesson .lh-hero .lh-go:hover,
+html body #lesson .lprog .lp-go:hover {
   transform: translate(-1.5px, -1.5px) !important;
   box-shadow: 4.5px 4.5px 0 #CBD5E1 !important;
+}
+html body #lesson .lh-hero .lh-go:active,
+html body #lesson .lprog .lp-go:active {
+  transform: translate(1.5px, 1.5px) !important;
+  box-shadow: 1.5px 1.5px 0 #CBD5E1 !important;
+}
+html body #lesson .lh-hero .lh-bar {
+  height: 9px !important;
+  border-radius: 999px !important;
+  border: 1px solid #CBD5E1 !important;
+  background: #F1F5F9 !important;
+}
+html body #lesson .lh-hero .lh-goal {
+  border-top: 1.5px dashed #E2E8F0 !important;
+}
+html body #lesson .tabs2 {
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 15px !important;
+  background: #F1F5F9 !important;
+  box-shadow: 4px 4px 0 #E2E8F0 !important;
+  padding: 5px !important;
+}
+html body #lesson .tabs2 > button.is-active,
+html body #lesson .tabs2 > button.is-on-lab,
+html body #lesson .tabs2 > button[aria-selected="true"] {
+  border: 1.5px solid #94A3B8 !important;
+  border-radius: 11px !important;
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  font-weight: 800 !important;
+  box-shadow: 2.5px 2.5px 0 #CBD5E1 !important;
+}
+html[data-theme="dark"] body #lesson .lh-hero {
+  background: #141E30 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: 4px 4px 0 #090F1B !important;
+}
+html[data-theme="dark"] body #lesson .lh-hero .lh-go {
+  border-color: #3B82F6 !important;
+  box-shadow: 3px 3px 0 #090F1B !important;
+}
+html[data-theme="dark"] body #lesson .lh-hero .lh-bar {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+html[data-theme="dark"] body #lesson .lh-hero .lh-goal {
+  border-top-color: rgba(148, 163, 184, 0.22) !important;
+}
+html[data-theme="dark"] body #lesson .tabs2 {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: 4px 4px 0 #090F1B !important;
+}
+html[data-theme="dark"] body #lesson .tabs2 > button.is-active,
+html[data-theme="dark"] body #lesson .tabs2 > button.is-on-lab,
+html[data-theme="dark"] body #lesson .tabs2 > button[aria-selected="true"] {
+  background: #1B2942 !important;
+  border-color: rgba(148, 163, 184, 0.38) !important;
+  color: #F8FAFC !important;
+  box-shadow: 2.5px 2.5px 0 #090F1B !important;
+}
+html.skd-lite body #lesson .lh-hero,
+html.skd-lite body #lesson .lh-hero .lh-go,
+html.skd-lite body #lesson .tabs2,
+html.skd-lite body #lesson .tabs2 > button {
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
 }
 #lesson .skd-aud-bar {
   border: 1.5px solid #CBD5E1 !important;
