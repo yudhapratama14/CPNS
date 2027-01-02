@@ -31,7 +31,7 @@
       '<li><b>Emosional / defensif / mempermalukan:</b> Membentak warga, berdebat di depan umum, atau menegur rekan secara kasar di grup ramai.</li>' +
       '<li><b>Membawa masalah internal ke media sosial publik:</b> Mengeluhkan pimpinan, rekan, atau kekurangan instansi secara terbuka.</li>' +
     '</ul>';
-  add("pel", redFlag);
+  /* #SV-3UQY: Cukup 1x di Profesionalisme agar tidak berulang di Pelayanan Publik */
   add("prof", redFlag);
 
   /* ---- #50: Matriks Dilema ASN (prof) ---- */
@@ -57,7 +57,7 @@
   var spbe =
     '<h4>Studi Kasus Pelayanan Publik Berbasis SPBE &amp; Mal Pelayanan Publik</h4>' +
     '<p>Saat warga (terutama lansia atau masyarakat dari wilayah minim sinyal) kesulitan memakai aplikasi antrean daring, sikap <b>Skor 5</b> adalah <b>membantu secara inklusif</b>: sediakan loket/meja pendampingan, bantu pendaftaran dengan ramah sambil menjelaskan langkahnya agar tidak membingungkan, tanpa menolak warga pulang dengan tangan kosong.</p>';
-  add("pel", spbe);
+  /* #SV-3UQY: Cukup 1x di TIK agar tidak berulang di Pelayanan Publik */
   add("tik", spbe);
 
   /* ---- #54: Netralitas ASN di Media Sosial & Tahun Politik (prof & sos) ---- */
@@ -68,7 +68,7 @@
       '<li><b>Saat diajak berpolitik di grup/keluarga:</b> Tolak dengan sopan sambil mengingatkan posisi sebagai ASN yang wajib netral, jaga silaturahmi tetap hangat, dan jangan terpancing debat politik.</li>' +
     '</ul>';
   add("prof", netral);
-  add("sos", netral);
+  /* #SV-3UQY: Cukup 1x di Profesionalisme agar tidak berulang di Sosial Budaya */
 
   /* ---- #55: Checklist 3 Detik Sebelum Klik Jawaban TKP (jej & anti) ---- */
   var chk3 =
@@ -78,6 +78,6 @@
       '<li><b>Apakah tetap sesuai SOP, netralitas, dan etika ASN?</b> (Tidak ada celah pelanggaran aturan.)</li>' +
       '<li><b>Apakah berdampak positif ke warga/tim secara luas?</b> (Bukan hanya menyelamatkan diri sendiri.)</li>' +
     '</ol>';
-  add("jej", chk3);
+  /* #SV-3UQY: Cukup 1x di Anti Radikalisme agar tidak berulang di Jejaring Kerja */
   add("anti", chk3);
 })();

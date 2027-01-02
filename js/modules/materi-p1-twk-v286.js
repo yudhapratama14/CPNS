@@ -34,7 +34,7 @@
     '<tr><td><b>Kolaboratif</b></td><td>Memberi kesempatan berbagai pihak berkontribusi dan terbuka bekerja sama lintas unit/instansi</td></tr>' +
     '</tbody></table></div>';
   add("int", berakhlak);
-  add("bela", berakhlak);
+  /* #SV-3UQY: Cukup 1x di bab Integritas agar tidak berulang di Bela Negara */
 
   /* ---- #12 & #17: Sejarah Konstitusi & Wawasan Nusantara Astagatra (nkri) ---- */
   add("nkri",
@@ -163,7 +163,7 @@
     '<tr><td><b>Sukuisme / Fanatisme Sempit</b></td><td>Mengutamakan kepentingan suku/golongan sendiri di atas kepentingan umum dalam pelayanan atau jabatan</td></tr>' +
     '<tr><td><b>Xenofobia</b></td><td>Ketakutan atau ketidaksukaan berlebihan terhadap orang/hal yang berasal dari luar negeri</td></tr>' +
     '</tbody></table></div>';
-  add("nas", paham);
+  /* #SV-3UQY: Cukup 1x di bab BTI agar tidak berulang di Nasionalisme */
   add("bti", paham);
 
   /* ---- #20: Ringkasan 1 Menit Pola Jebakan TWK 2026 ---- */
@@ -175,5 +175,5 @@
       '<li><b>Pilih yang paling spesifik ke kasus:</b> Jika dua opsi sama-sama benar secara umum, pilih yang paling langsung menjawab kata kunci utama di soal.</li>' +
     '</ul>';
   add("nas", jebTWK);
-  add("uud", jebTWK);
+  /* #SV-3UQY: Cukup 1x di bab Nasionalisme agar tidak berulang di UUD 1945 */
 })();

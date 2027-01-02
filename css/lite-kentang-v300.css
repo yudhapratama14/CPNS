@@ -14881,3 +14881,47 @@ html[data-theme="dark"] #lesson .pk-detail .skd-tiu-tip b { color: #93C5FD !impo
   #lesson .qz .opt { padding: 12px 12px !important; gap: 10px !important; }
   #lesson .pk-detail { padding: 13px 12px !important; }
 }
+
+/* ==== v715: Android Mobile GPU & Scroll Relief (#SV-Q9ON) ==== */
+@media (max-width: 768px) {
+  html body *,
+  html body *::before,
+  html body *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* Hentikan animasi SVG SMIL & dekoratif tak henti di HP agar GPU tidak panas/lag */
+  html body #tiles.tiles,
+  html:not([data-theme="dark"]) body #tiles.tiles {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M-10,96 C150,22 300,20 450,66 C600,112 750,104 910,30' fill='none' stroke='%2393C5FD' stroke-opacity='.78' stroke-width='3' stroke-dasharray='11 11' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  }
+  html[data-theme="dark"] body #tiles.tiles {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 130' preserveAspectRatio='none'%3E%3Cpath d='M-10,96 C150,22 300,20 450,66 C600,112 750,104 910,30' fill='none' stroke='%233B82F6' stroke-opacity='.38' stroke-width='3' stroke-dasharray='11 11' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+  }
+  .cup-st, .kc-steam, .kc-s1, .kc-s2, .mk-zz, .mk-stars, .skd-pulse, .live-dot {
+    animation: none !important;
+  }
+  /* Isolasi layout & shadow ringan pada kartu panjang di HP */
+  html body #groups .lcard,
+  html:not([data-theme="dark"]) body #groups .lcard {
+    box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.1) !important;
+    contain: layout style;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 92px;
+  }
+  html body #lesson details.mc:not([open]) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 62px;
+  }
+  html body #lesson details.mc,
+  html body #ar .ar-rev {
+    contain: layout style;
+  }
+  html body #tiles.tiles .tile,
+  html:not([data-theme="dark"]) body #tiles.tiles .tile {
+    box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.14) !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

@@ -161,12 +161,12 @@
     );
 
     add("int",
-      '<h4>Ringkasan UU ASN Terbaru (UU No. 20 Tahun 2023) &amp; Implikasinya</h4>' +
-      '<div class="tbw"><table class="tb"><thead><tr><th>Aspek</th><th>Ketentuan UU No. 20 Tahun 2023</th><th>Implikasi bagi PNS &amp; PPPK</th></tr></thead><tbody>' +
-        '<tr><td><b>Kesetaraan Hak</b></td><td>PNS dan PPPK sama-sama berhak atas jaminan pensiun dan jaminan hari tua (skema defined contribution).</td><td>Kesenjangan kesejahteraan PNS vs PPPK dipangkas.</td></tr>' +
-        '<tr><td><b>Pengembangan Kompetensi</b></td><td>Wajib belajar berkelanjutan (bukan lagi sekadar hak 20 JP/tahun).</td><td>ASN dituntut adaptif teknologi dan kinerja terukur.</td></tr>' +
-        '<tr><td><b>Penataan Non-ASN</b></td><td>Instansi dilarang mengangkat tenaga honorer baru di luar mekanisme seleksi resmi ASN.</td><td>Rekrutmen murni lewat jalur CPNS/PPPK transparan.</td></tr>' +
-        '<tr><td><b>Digitalisasi &amp; Mobilitas</b></td><td>Platform digital manajemen ASN terpadu dan kemudahan mobilitas talenta lintas instansi/daerah.</td><td>Karier berbasis sistem merit dan kinerja nyata.</td></tr>' +
+      '<h4>Ringkasan UU ASN Terbaru (UU No. 20 Tahun 2023) &amp; Dampaknya</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Aspek</th><th>Aturan Baru (UU No. 20/2023)</th><th>Artinya buat PNS &amp; PPPK</th></tr></thead><tbody>' +
+        '<tr><td><b>Kesetaraan Hak</b></td><td>PNS dan PPPK sama-sama dapat jaminan pensiun dan hari tua (skema iuran pasti).</td><td>Hak pensiun PPPK kini setara dengan PNS.</td></tr>' +
+        '<tr><td><b>Belajar Wajib</b></td><td>ASN wajib terus upgrade skill (bukan lagi sekadar hak 20 jam/tahun).</td><td>Harus melek teknologi dan siap dinilai dari hasil kerja nyata.</td></tr>' +
+        '<tr><td><b>Penataan Honorer</b></td><td>Instansi dilarang angkat honorer baru di luar seleksi resmi ASN.</td><td>Semua rekrutmen lewat jalur CPNS/PPPK yang transparan.</td></tr>' +
+        '<tr><td><b>Karier &amp; Digital</b></td><td>Data ASN serba digital dan gampang pindah tugas lintas instansi/daerah.</td><td>Naik jabatan murni dari prestasi &amp; kemampuan (sistem merit).</td></tr>' +
       '</tbody></table></div>'
     );
 
@@ -192,39 +192,31 @@
 
     add("uud",
       '<h4>3 Hak DPR yang Sering Tertukar: Interpelasi, Angket &amp; Menyatakan Pendapat</h4>' +
-      '<div class="tbw"><table class="tb"><thead><tr><th>Hak DPR (Ps. 20A)</th><th>Inti Makna</th><th>Contoh Kasus Sehari-hari</th></tr></thead><tbody>' +
-        '<tr><td><b>Hak Interpelasi</b></td><td><b>Meminta keterangan</b> kepada Pemerintah mengenai kebijakan penting &amp; strategis.</td><td>DPR memanggil Menteri untuk menjelaskan alasan kenaikan tarif subsidi energi secara mendadak.</td></tr>' +
-        '<tr><td><b>Hak Angket</b></td><td><b>Melakukan penyelidikan</b> terhadap pelaksanaan UU/kebijakan yang diduga melanggar hukum.</td><td>DPR membentuk pansus penyelidikan dugaan penyimpangan tata kelola impor pangan nasional.</td></tr>' +
-        '<tr><td><b>Hak Menyatakan Pendapat</b></td><td><b>Menyatakan sikap resmi</b> DPR atas kebijakan/kejadian luar biasa atau dugaan pelanggaran Presiden.</td><td>DPR mengeluarkan sikap resmi hasil penyelidikan pansus sebagai tindak lanjut hak angket.</td></tr>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Hak DPR (Ps. 20A)</th><th>Bahasa Gampangnya</th><th>Contoh Sehari-hari</th></tr></thead><tbody>' +
+        '<tr><td><b>Hak Interpelasi</b></td><td><b>Tanya / minta penjelasan</b> ke Pemerintah soal kebijakan besar.</td><td>DPR memanggil Menteri untuk menjelaskan kenapa harga BBM/subsidi naik mendadak.</td></tr>' +
+        '<tr><td><b>Hak Angket</b></td><td><b>Menyelidiki / mengusut</b> kebijakan yang diduga melanggar UU.</td><td>DPR bentuk tim khusus buat mengusut dugaan kecurangan impor pangan.</td></tr>' +
+        '<tr><td><b>Hak Menyatakan Pendapat</b></td><td><b>Beri sikap resmi / keputusan</b> DPR atas masalah besar atau dugaan pelanggaran Presiden.</td><td>DPR keluarkan sikap resmi setelah selesai mengusut kasus lewat hak angket.</td></tr>' +
       '</tbody></table></div>'
     );
 
-    add("uud",
-      '<h4>Alur Pengesahan RUU Menjadi UU &amp; Batas Waktu 30 Hari (Pasal 20)</h4>' +
-      '<ol>' +
-        '<li><b>Pengajuan RUU:</b> dapat berasal dari DPR, Presiden, atau DPD (khusus urusan otonomi daerah).</li>' +
-        '<li><b>Pembahasan Bersama:</b> setiap RUU wajib dibahas oleh DPR dan Presiden untuk mendapat <b>persetujuan bersama</b>. Jika tidak disetujui bersama, tidak boleh diajukan lagi pada masa sidang itu.</li>' +
-        '<li><b>Pengesahan Presiden:</b> RUU yang telah disetujui bersama disahkan oleh Presiden menjadi UU.</li>' +
-        '<li><b>Aturan Emas 30 Hari (Ps. 20 ayat 5):</b> jika Presiden <b>tidak menandatangani dalam waktu 30 hari</b> sejak disetujui bersama, RUU tersebut <b>sah menjadi UU dan wajib diundangkan</b>.</li>' +
-      '</ol>'
-    );
+    /* #SV-3UQY: Alur Pengesahan RUU sudah dibahas tuntas 1x di materi-p1-twk-v286.js */
 
     add("uud",
       '<h4>Anti-Tertukar: Grasi, Amnesti, Abolisi &amp; Rehabilitasi (Pasal 14)</h4>' +
-      '<div class="tbw"><table class="tb"><thead><tr><th>Hak Presiden</th><th>Pertimbangan</th><th>Efek Hukum &amp; Contoh Kasus</th></tr></thead><tbody>' +
-        '<tr><td><b>Grasi</b></td><td><b>MA</b></td><td>Pengampunan berupa perubahan/pengurangan hukuman setelah putusan tetap (inkracht). Contoh: hukuman mati diubah jadi seumur hidup.</td></tr>' +
-        '<tr><td><b>Rehabilitasi</b></td><td><b>MA</b></td><td>Pemulihan nama baik, kedudukan, dan martabat seseorang. Contoh: warga yang salah tangkap dipulihkan kehormatannya.</td></tr>' +
-        '<tr><td><b>Amnesti</b></td><td><b>DPR</b></td><td>Pengampunan/penghapusan akibat hukum pidana (sering untuk kelompok/politik). Contoh: pengampunan aktivis/mantan kombatan damai.</td></tr>' +
-        '<tr><td><b>Abolisi</b></td><td><b>DPR</b></td><td>Penghentian proses penuntutan pidana yang sedang berjalan sebelum vonis. Contoh: kasus dihentikan demi kepentingan umum.</td></tr>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Hak Presiden</th><th>Pertimbangan</th><th>Bahasa Gampangnya &amp; Contoh</th></tr></thead><tbody>' +
+        '<tr><td><b>Grasi</b></td><td><b>MA</b></td><td>Keringanan/pengampunan hukuman <b>setelah vonis hakim final</b>. Contoh: hukuman mati diringankan jadi seumur hidup.</td></tr>' +
+        '<tr><td><b>Rehabilitasi</b></td><td><b>MA</b></td><td><b>Pulihkan nama baik</b> dan kehormatan orang. Contoh: warga yang salah tangkap dibersihkan namanya.</td></tr>' +
+        '<tr><td><b>Amnesti</b></td><td><b>DPR</b></td><td><b>Hapus hukuman pidana</b> (biasanya untuk kelompok/kasus politik). Contoh: pengampunan aktivis/mantan kombatan damai.</td></tr>' +
+        '<tr><td><b>Abolisi</b></td><td><b>DPR</b></td><td><b>Hentikan proses hukum sebelum vonis</b> (sebelum ketok palu). Contoh: tuntutan dihentikan demi kepentingan umum.</td></tr>' +
       '</tbody></table></div>'
     );
 
     add("uud",
       '<h4>Bagan 1 Layar: Sistem Pemerintahan Presidensial vs Parlementer</h4>' +
       '<div class="tbw"><table class="tb"><thead><tr><th>Aspek</th><th>Presidensial (Indonesia)</th><th>Parlementer (mis. Inggris/Jepang)</th></tr></thead><tbody>' +
-        '<tr><td><b>Kepala Negara &amp; Pemerintahan</b></td><td>Dijabat satu orang (Presiden).</td><td>Dipisah: Kepala Negara (Raja/Presiden) &amp; Kepala Pemerintahan (Perdana Menteri).</td></tr>' +
-        '<tr><td><b>Pertanggungjawaban Menteri</b></td><td>Menteri diangkat dan bertanggung jawab kepada <b>Presiden</b> (Ps. 17).</td><td>Kabinet bertanggung jawab kepada <b>Parlemen</b> (bisa jatuh oleh mosi tidak percaya).</td></tr>' +
-        '<tr><td><b>Masa Jabatan</b></td><td>Tetap (fixed term, 5 tahun); Presiden tidak dapat membubarkan DPR (Ps. 7C).</td><td>Fleksibel; parlemen bisa dibubarkan atau PM diganti sewaktu-waktu.</td></tr>' +
+        '<tr><td><b>Pemimpin</b></td><td>Kepala Negara &amp; Kepala Pemerintahan dijabat 1 orang (Presiden).</td><td>Dipisah: Kepala Negara (Raja/Presiden) &amp; Kepala Pemerintahan (Perdana Menteri).</td></tr>' +
+        '<tr><td><b>Menteri Lapor ke Siapa?</b></td><td>Menteri dipilih &amp; tanggung jawab ke <b>Presiden</b> (Ps. 17).</td><td>Menteri tanggung jawab ke <b>Parlemen</b> (bisa dijatuhkan kalau parlemen tidak percaya lagi).</td></tr>' +
+        '<tr><td><b>Masa Jabatan</b></td><td>Tetap 5 tahun; Presiden tidak bisa membubarkan DPR (Ps. 7C).</td><td>Fleksibel; parlemen bisa dibubarkan atau PM diganti kapan saja.</td></tr>' +
       '</tbody></table></div>'
     );
 

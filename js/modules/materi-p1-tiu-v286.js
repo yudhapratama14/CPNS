@@ -81,7 +81,7 @@
       '<li><b>4 Keluarga Jaring Kubus Sah:</b> Pola <code>1-4-1</code> (6 bentuk), <code>2-3-1</code> (3 bentuk), <code>2-2-2</code> (tangga), dan <code>3-3</code>. Jika ada 4 petak membentuk kotak <code>2×2</code> atau 5 petak sejajar, pasti gagal jadi kubus.</li>' +
       '<li><b>Trik Lipatan Kertas Berlubang:</b> Buka lipatan mundur <b>1 langkah demi 1 langkah</b> dari lipatan terakhir sambil mencerminkan posisi lubang terhadap garis lipatnya.</li>' +
     '</ul>';
-  add("figanalogi", kubus3d);
+  /* #SV-3UQY: Cukup 1x di Figural Serial agar tidak berulang di Figural Analogi */
   add("figserial", kubus3d);
 
   /* ---- #37, #38, #40: Akar/Pecahan Bertingkat, Taksir vs Presisi, Pemanasan 60 Detik (hitung) ---- */
@@ -117,6 +117,6 @@
     '<tr><td>7-9</td><td>Lupa balik tanda pertidaksamaan saat dikali negatif; lupa <code>x² = 16 → x = ±4</code>; lupa <code>0 &lt; x &lt; 1 → x² &lt; x</code></td><td>Selalu uji 4 angka sakti (<code>-2, -1/2, 1/2, 2</code>)</td></tr>' +
     '<tr><td>10-12</td><td>Tertukar "selisih" vs "jumlah" di perbandingan; lupa menambah usia <b>kedua orang</b> pada soal umur 5 tahun lagi; menjawab nilai <code>x</code> padahal soal tanya <code>2x + 3</code></td><td>Baca ulang <b>kalimat tanya terakhir</b> sebelum klik opsi!</td></tr>' +
     '</tbody></table></div>';
-  add("cerita", jebTIU);
+  /* #SV-3UQY: Cukup 1x di Perbandingan agar tidak berulang di Soal Cerita */
   add("banding", jebTIU);
 })();

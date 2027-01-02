@@ -32,7 +32,7 @@
     '</tbody></table></div>' +
     '<p class="fn"><b>Trik 3 detik:</b> Kalau soal menyebut <b>hanya rasa bangga</b> -> Cinta Tanah Air. Ada unsur <b>bersatu di atas golongan</b> -> Nasionalisme. Ada <b>pengorbanan besar</b> -> Patriotisme. Ada <b>kewajiban konstitusi / aksi konkret sesuai profesi</b> -> Bela Negara.</p>';
   add("nas", tbl4);
-  add("bela", tbl4);
+  /* #SV-3UQY: Cukup 1x di bab Nasionalisme agar tidak berulang di Bela Negara */
 
   /* ---- #2: Peta batas tipis 7 kelompok Tipikor (int) ---- */
   add("int",
