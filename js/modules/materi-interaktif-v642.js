@@ -567,6 +567,12 @@
   }
 
   function mountAll() {
+    // v686: Fitur "Alat Bantu Visual & Interaktif Bab Ini" (.skd-mi-wrap) dihapus sesuai permintaan user
+    var old = document.querySelectorAll("#lesson .skd-mi-wrap");
+    for (var i = 0; i < old.length; i++) old[i].remove();
+    return;
+  }
+  function _unusedMountAll() {
     var lesson = document.getElementById("lesson");
     if (!lesson || lesson.hidden) return;
     var mat = lesson.querySelector(".lc.materi");
