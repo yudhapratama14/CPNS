@@ -149,6 +149,161 @@
         '<li><b>Pasal 24A, 24B, 24C:</b> 24A = <b>MA</b> (kasasi &amp; uji bawah UU), 24B = <b>KY</b> (usul hakim agung &amp; jaga kehormatan hakim), 24C = <b>MK</b> (uji UU terhadap UUD, sengketa lembaga, bubar parpol, hasil pemilu).</li>' +
       '</ul>'
     );
+
+    /* ---- v692: 15 Materi TWK Pengayaan HOTS 674/2026 ---- */
+    add("int",
+      '<h4>Studi Kasus Nyata: Konflik Kepentingan ASN di Era Digital</h4>' +
+      '<ul>' +
+        '<li><b>Kasus 1 (Pengadaan Aplikasi):</b> Panitia pengadaan sistem informasi mengetahui salah satu vendor peserta e-katalog adalah startup milik adiknya. <b>Langkah Integritas:</b> wajib melaporkan potensi konflik kepentingan secara tertulis ke atasan dan mundur dari tim penilai, bukan sekadar "berjanji bersikap objektif".</li>' +
+        '<li><b>Kasus 2 (Bocoran Data &amp; Kisi Internal):</b> Rekan meminta draf nilai evaluasi atau data warga lewat WhatsApp pribadi. <b>Langkah Integritas:</b> tolak tegas karena melanggar rahasia jabatan dan UU PDP, arahkan lewat mekanisme resmi PPID.</li>' +
+        '<li><b>Kasus 3 (Endorsement / Afiliasi Digital):</b> ASN memanfaatkan akun medsos berseragam dinas untuk mempromosikan produk vendor yang sedang bermitra dengan instansi. Ini termasuk penyalahgunaan wewenang dan gratifikasi terselubung.</li>' +
+      '</ul>'
+    );
+
+    add("int",
+      '<h4>Ringkasan UU ASN Terbaru (UU No. 20 Tahun 2023) &amp; Implikasinya</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Aspek</th><th>Ketentuan UU No. 20 Tahun 2023</th><th>Implikasi bagi PNS &amp; PPPK</th></tr></thead><tbody>' +
+        '<tr><td><b>Kesetaraan Hak</b></td><td>PNS dan PPPK sama-sama berhak atas jaminan pensiun dan jaminan hari tua (skema defined contribution).</td><td>Kesenjangan kesejahteraan PNS vs PPPK dipangkas.</td></tr>' +
+        '<tr><td><b>Pengembangan Kompetensi</b></td><td>Wajib belajar berkelanjutan (bukan lagi sekadar hak 20 JP/tahun).</td><td>ASN dituntut adaptif teknologi dan kinerja terukur.</td></tr>' +
+        '<tr><td><b>Penataan Non-ASN</b></td><td>Instansi dilarang mengangkat tenaga honorer baru di luar mekanisme seleksi resmi ASN.</td><td>Rekrutmen murni lewat jalur CPNS/PPPK transparan.</td></tr>' +
+        '<tr><td><b>Digitalisasi &amp; Mobilitas</b></td><td>Platform digital manajemen ASN terpadu dan kemudahan mobilitas talenta lintas instansi/daerah.</td><td>Karier berbasis sistem merit dan kinerja nyata.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("int",
+      '<h4>4 Bentuk Pelanggaran Netralitas ASN di Media Sosial &amp; Sanksinya</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Bentuk Pelanggaran di Medsos</th><th>Contoh Nyata</th><th>Sanksi (PP 94/2021 &amp; SKB Netralitas)</th></tr></thead><tbody>' +
+        '<tr><td><b>1. Interaksi Pasif Berpihak</b></td><td>Memberi like, komentar dukungan, atau membagikan (repost/share) konten kampanye paslon.</td><td>Sanksi moral (pernyataan terbuka/tertutup) hingga hukuman disiplin sedang.</td></tr>' +
+        '<tr><td><b>2. Pose &amp; Atribut Politik</b></td><td>Foto bersama bakal calon dengan simbol jari tertentu atau memakai atribut partai di ruang publik/medsos.</td><td>Hukuman disiplin sedang (pemotongan tukin 25% selama 6-12 bulan).</td></tr>' +
+        '<tr><td><b>3. Deklarasi &amp; Ujaran Kebencian</b></td><td>Membuat unggahan ajakan memilih paslon tertentu atau menyebar hoaks SARA menyerang calon lain.</td><td>Hukuman disiplin berat (penurunan jabatan hingga pemberhentian).</td></tr>' +
+        '<tr><td><b>4. Tim Sukses / Fasilitas Dinas</b></td><td>Menjadi admin akun kampanye atau memakai kendaraan/akun resmi dinas untuk kepentingan politik.</td><td>Hukuman disiplin berat hingga pemberhentian tidak dengan hormat.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("pancasila",
+      '<h4>Perbandingan Cepat 10 Detik: BPUPKI vs PPKI</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Pembeda</th><th>BPUPKI (Dokuritsu Junbi Cosakai)</th><th>PPKI (Dokuritsu Junbi Inkai)</th></tr></thead><tbody>' +
+        '<tr><td><b>Tanggal Dibentuk</b></td><td>1 Maret 1945 (dilantik 28 Mei 1945)</td><td>7 Agustus 1945 (setelah BPUPKI bubar)</td></tr>' +
+        '<tr><td><b>Ketua &amp; Wakil</b></td><td>dr. Radjiman Wedyodiningrat (Wakil: R.P. Soeroso &amp; Ichibangase)</td><td>Ir. Soekarno (Wakil: Drs. Moh. Hatta)</td></tr>' +
+        '<tr><td><b>Tugas Utama</b></td><td><b>Merumuskan</b> dasar negara &amp; rancangan UUD</td><td><b>Mengesahkan</b> UUD 1945 &amp; menyiapkan pemerintahan</td></tr>' +
+        '<tr><td><b>Hasil Sidang Kunci</b></td><td>Sidang I (29 Mei-1 Jun): rumusan dasar negara. Sidang II (10-17 Jul): rancangan UUD.</td><td>18 Agu 1945: sahkan UUD 1945, pilih Presiden &amp; Wapres, bentuk KNIP.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("uud",
+      '<h4>3 Hak DPR yang Sering Tertukar: Interpelasi, Angket &amp; Menyatakan Pendapat</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Hak DPR (Ps. 20A)</th><th>Inti Makna</th><th>Contoh Kasus Sehari-hari</th></tr></thead><tbody>' +
+        '<tr><td><b>Hak Interpelasi</b></td><td><b>Meminta keterangan</b> kepada Pemerintah mengenai kebijakan penting &amp; strategis.</td><td>DPR memanggil Menteri untuk menjelaskan alasan kenaikan tarif subsidi energi secara mendadak.</td></tr>' +
+        '<tr><td><b>Hak Angket</b></td><td><b>Melakukan penyelidikan</b> terhadap pelaksanaan UU/kebijakan yang diduga melanggar hukum.</td><td>DPR membentuk pansus penyelidikan dugaan penyimpangan tata kelola impor pangan nasional.</td></tr>' +
+        '<tr><td><b>Hak Menyatakan Pendapat</b></td><td><b>Menyatakan sikap resmi</b> DPR atas kebijakan/kejadian luar biasa atau dugaan pelanggaran Presiden.</td><td>DPR mengeluarkan sikap resmi hasil penyelidikan pansus sebagai tindak lanjut hak angket.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("uud",
+      '<h4>Alur Pengesahan RUU Menjadi UU &amp; Batas Waktu 30 Hari (Pasal 20)</h4>' +
+      '<ol>' +
+        '<li><b>Pengajuan RUU:</b> dapat berasal dari DPR, Presiden, atau DPD (khusus urusan otonomi daerah).</li>' +
+        '<li><b>Pembahasan Bersama:</b> setiap RUU wajib dibahas oleh DPR dan Presiden untuk mendapat <b>persetujuan bersama</b>. Jika tidak disetujui bersama, tidak boleh diajukan lagi pada masa sidang itu.</li>' +
+        '<li><b>Pengesahan Presiden:</b> RUU yang telah disetujui bersama disahkan oleh Presiden menjadi UU.</li>' +
+        '<li><b>Aturan Emas 30 Hari (Ps. 20 ayat 5):</b> jika Presiden <b>tidak menandatangani dalam waktu 30 hari</b> sejak disetujui bersama, RUU tersebut <b>sah menjadi UU dan wajib diundangkan</b>.</li>' +
+      '</ol>'
+    );
+
+    add("uud",
+      '<h4>Anti-Tertukar: Grasi, Amnesti, Abolisi &amp; Rehabilitasi (Pasal 14)</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Hak Presiden</th><th>Pertimbangan</th><th>Efek Hukum &amp; Contoh Kasus</th></tr></thead><tbody>' +
+        '<tr><td><b>Grasi</b></td><td><b>MA</b></td><td>Pengampunan berupa perubahan/pengurangan hukuman setelah putusan tetap (inkracht). Contoh: hukuman mati diubah jadi seumur hidup.</td></tr>' +
+        '<tr><td><b>Rehabilitasi</b></td><td><b>MA</b></td><td>Pemulihan nama baik, kedudukan, dan martabat seseorang. Contoh: warga yang salah tangkap dipulihkan kehormatannya.</td></tr>' +
+        '<tr><td><b>Amnesti</b></td><td><b>DPR</b></td><td>Pengampunan/penghapusan akibat hukum pidana (sering untuk kelompok/politik). Contoh: pengampunan aktivis/mantan kombatan damai.</td></tr>' +
+        '<tr><td><b>Abolisi</b></td><td><b>DPR</b></td><td>Penghentian proses penuntutan pidana yang sedang berjalan sebelum vonis. Contoh: kasus dihentikan demi kepentingan umum.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("uud",
+      '<h4>Bagan 1 Layar: Sistem Pemerintahan Presidensial vs Parlementer</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Aspek</th><th>Presidensial (Indonesia)</th><th>Parlementer (mis. Inggris/Jepang)</th></tr></thead><tbody>' +
+        '<tr><td><b>Kepala Negara &amp; Pemerintahan</b></td><td>Dijabat satu orang (Presiden).</td><td>Dipisah: Kepala Negara (Raja/Presiden) &amp; Kepala Pemerintahan (Perdana Menteri).</td></tr>' +
+        '<tr><td><b>Pertanggungjawaban Menteri</b></td><td>Menteri diangkat dan bertanggung jawab kepada <b>Presiden</b> (Ps. 17).</td><td>Kabinet bertanggung jawab kepada <b>Parlemen</b> (bisa jatuh oleh mosi tidak percaya).</td></tr>' +
+        '<tr><td><b>Masa Jabatan</b></td><td>Tetap (fixed term, 5 tahun); Presiden tidak dapat membubarkan DPR (Ps. 7C).</td><td>Fleksibel; parlemen bisa dibubarkan atau PM diganti sewaktu-waktu.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("bti",
+      '<h4>Pembeda Cepat: Asimilasi, Akulturasi, Integrasi &amp; Pluralisme</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Istilah</th><th>Rumus Singkat</th><th>Contoh Nyata di Indonesia</th></tr></thead><tbody>' +
+        '<tr><td><b>Asimilasi</b></td><td>A + B = <b>C</b> (ciri asli melebur hilang)</td><td>Bahasa/adat daerah asli perlahan hilang terganti budaya baru yang seragam.</td></tr>' +
+        '<tr><td><b>Akulturasi</b></td><td>A + B = <b>AB</b> (padu tanpa hilang ciri asli)</td><td>Masjid Menara Kudus (perpaduan arsitektur Hindu-Jawa dan Islam).</td></tr>' +
+        '<tr><td><b>Integrasi</b></td><td>Beda unsur menyatu jadi <b>sistem utuh</b></td><td>Beragam suku dan agama bersatu dalam NKRI dengan Bahasa Indonesia.</td></tr>' +
+        '<tr><td><b>Pluralisme</b></td><td>Mengakui &amp; menghormati <b>keberagaman setara</b></td><td>Libur nasional 6 agama dan ruang ibadah setara di fasilitas publik.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("bhs",
+      '<h4>30 Pasang Kata Baku vs Tidak Baku Langganan BKN</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Baku (Benar)</th><th>Tidak Baku</th><th>Baku (Benar)</th><th>Tidak Baku</th></tr></thead><tbody>' +
+        '<tr><td><b>analisis</b></td><td>analisa</td><td><b>risiko</b></td><td>resiko</td></tr>' +
+        '<tr><td><b>izin</b></td><td>ijin</td><td><b>praktik</b></td><td>praktek</td></tr>' +
+        '<tr><td><b>apotek</b></td><td>apotik</td><td><b>karier</b></td><td>karir</td></tr>' +
+        '<tr><td><b>sekadar</b></td><td>sekedar</td><td><b>meterai</b></td><td>materai</td></tr>' +
+        '<tr><td><b>kuitansi</b></td><td>kwitansi</td><td><b>mengubah</b></td><td>merubah</td></tr>' +
+        '<tr><td><b>jadwal</b></td><td>jadual</td><td><b>autentik</b></td><td>otentik</td></tr>' +
+        '<tr><td><b>nasihat</b></td><td>nasehat</td><td><b>sistematis</b></td><td>sistimatis</td></tr>' +
+        '<tr><td><b>teknik</b></td><td>tehnik</td><td><b>kreativitas</b></td><td>kreatifitas</td></tr>' +
+        '<tr><td><b>aktivitas</b></td><td>aktifitas</td><td><b>objektif</b></td><td>obyektif</td></tr>' +
+        '<tr><td><b>subjek</b></td><td>subyek</td><td><b>kualitas</b></td><td>kwalitas</td></tr>' +
+        '<tr><td><b>hierarki</b></td><td>hirarki</td><td><b>asas</b></td><td>azas</td></tr>' +
+        '<tr><td><b>diagnosis</b></td><td>diagnosa</td><td><b>frekuensi</b></td><td>frekwensi</td></tr>' +
+        '<tr><td><b>andal</b></td><td>handal</td><td><b>memengaruhi</b></td><td>mempengaruhi</td></tr>' +
+        '<tr><td><b>mengonsumsi</b></td><td>mengkonsumsi</td><td><b>memercayai</b></td><td>mempercayai</td></tr>' +
+        '<tr><td><b>antre</b></td><td>antri</td><td><b>kompleks</b></td><td>komplek</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("bhs",
+      '<h4>Perbandingan Paragraf Deduktif, Induktif &amp; Campuran</h4>' +
+      '<ul>' +
+        '<li><b>Deduktif (Kalimat Utama di Awal):</b> "<b>Pelayanan publik digital mempercepat pengurusan izin warga.</b> Pemohon tidak perlu antre sejak pagi. Berkas cukup diunggah dari rumah dan statusnya dapat dipantau langsung."</li>' +
+        '<li><b>Induktif (Kalimat Utama di Akhir):</b> "Pemohon tidak perlu antre sejak pagi. Berkas cukup diunggah dari rumah dan statusnya terpantau langsung. <b>Oleh karena itu, pelayanan publik digital mempercepat pengurusan izin warga.</b>"</li>' +
+        '<li><b>Campuran (Awal + Penegasan Akhir):</b> "<b>Disiplin waktu adalah fondasi kinerja ASN.</b> Pegawai yang hadir tepat waktu menyelesaikan layanan lebih cepat dan minim keluhan. <b>Jadi, kedisiplinan waktu wajib menjadi budaya kerja harian.</b>"</li>' +
+      '</ul>'
+    );
+
+    add("bela",
+      '<h4>Bela Negara Nonfisik di Era AI Menurut Profesi ASN</h4>' +
+      '<ul>' +
+        '<li><b>Guru / Pendidik:</b> menanamkan literasi digital, etika anti-plagiarisme AI, serta nilai Pancasila dan toleransi agar siswa tidak mudah terpapar hoaks dan radikalisme daring.</li>' +
+        '<li><b>Tenaga Kesehatan:</b> menjaga kerahasiaan rekam medis pasien (UU PDP), melawan disinformasi kesehatan di media sosial, dan melayani warga rentan tanpa diskriminasi.</li>' +
+        '<li><b>Analis Kebijakan / Administrasi:</b> memastikan keputusan publik berbasis data valid (tidak asal salin hasil AI tanpa verifikasi), menjaga keamanan siber instansi, dan menggunakan anggaran secara akuntabel.</li>' +
+      '</ul>'
+    );
+
+    add("nas",
+      '<h4>Cerita Kronologis 1 Menit: 4 Perjanjian Diplomasi + Kata Pembalik Soal TWK</h4>' +
+      '<p>Bayangkan perjuangan diplomasi RI seperti mempertahankan rumah: (1) <b>Linggarjati (1946/1947)</b>: Belanda baru mengakui de facto Jawa, Madura, Sumatra. (2) <b>Renville (Jan 1948)</b>: wilayah makin terdesak di balik Garis Van Mook dan TNI hijrah ke Yogyakarta. (3) <b>Roem-Royen (Mei 1949)</b>: titik balik, pemimpin RI dibebaskan dan pemerintahan kembali ke Yogyakarta. (4) <b>KMB Den Haag (Des 1949)</b>: Belanda mengakui kedaulatan RIS (27 Des 1949), Irian Barat ditunda 1 tahun.</p>' +
+      '<p><b>Waspada Kata Pembalik Soal TWK:</b> selalu lingkari kata <b>KECUALI</b>, <b>BUKAN</b>, <b>PALING TEPAT</b>, atau <b>KURANG SESUAI</b> di akhir soal sebelum membaca opsi A-E agar tidak terbalik memilih jawaban!</p>'
+    );
+
+    add("nkri",
+      '<h4>Ilustrasi &amp; Kasus Batas Laut Indonesia (12 Mil, 24 Mil, 200 Mil)</h4>' +
+      '<div class="dwg"><svg viewBox="0 0 360 118" width="360" height="118" role="img" aria-label="Batas Laut Indonesia 12, 24, 200 mil" style="width:100%;max-width:360px;height:auto;margin:4px auto">' +
+        '<rect x="6" y="18" width="66" height="82" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>' +
+        '<text x="39" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="#14532D">DARATAN</text>' +
+        '<text x="39" y="70" text-anchor="middle" font-size="9.5" fill="#166534">Garis Pangkal</text>' +
+        '<rect x="76" y="28" width="76" height="62" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/>' +
+        '<text x="114" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A">12 Mil</text>' +
+        '<text x="114" y="66" text-anchor="middle" font-size="9" fill="#1E40AF">Laut Teritorial</text>' +
+        '<text x="114" y="78" text-anchor="middle" font-size="8.5" fill="#1D4ED8">Kedaulatan Penuh</text>' +
+        '<rect x="156" y="28" width="76" height="62" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.8"/>' +
+        '<text x="194" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#0C4A6E">24 Mil</text>' +
+        '<text x="194" y="66" text-anchor="middle" font-size="9" fill="#0369A1">Zona Tambahan</text>' +
+        '<text x="194" y="78" text-anchor="middle" font-size="8.5" fill="#0284C7">Bea &amp; Imigrasi</text>' +
+        '<rect x="236" y="28" width="118" height="62" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>' +
+        '<text x="295" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#78350F">200 Mil (ZEE)</text>' +
+        '<text x="295" y="66" text-anchor="middle" font-size="9" fill="#92400E">Hak Berdaulat SDA</text>' +
+        '<text x="295" y="78" text-anchor="middle" font-size="8.5" fill="#B45309">Kapal asing boleh lewat</text>' +
+      '</svg></div>' +
+      '<p><b>Kasus BKN:</b> Kapal ikan asing menangkap ikan di jarak 150 mil dari garis pangkal tanpa izin. Tindakan ini melanggar <b>hak berdaulat Indonesia di ZEE (200 mil)</b> sehingga kapal dapat ditangkap dan diproses hukum, meski kapal asing tetap punya hak melintas damai di ZEE.</p>'
+    );
   }
 
   /* ---- 1a-2. Analogi bahasa sehari-hari di semua kartu materi (TWK tambahan, 11 bab TIU, 6 bab TKP) ---- */
