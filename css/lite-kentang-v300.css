@@ -77,27 +77,14 @@ html.skd-lite .cf-box {
   animation: skdViewFade 0.12s ease-out both;
 }
 
-/* Indikator aktif lebih tegas di sidebar & bottom bar + area sentuh 48px */
+/* Indikator aktif di bottom bar mobile + area sentuh 48px (Desktop biarkan ::before/::after lengkungan asli sidebar!) */
 #nav .nav-btn {
   min-height: 48px;
-  position: relative;
-}
-@media (min-width: 900px) {
-  #nav .nav-btn.is-active::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 22%;
-    bottom: 22%;
-    width: 3.5px;
-    border-radius: 999px;
-    background: #102C52;
-  }
-  html[data-theme="dark"] #nav .nav-btn.is-active::before {
-    background: #60A5FA;
-  }
 }
 @media (max-width: 899px) {
+  #nav .nav-btn {
+    position: relative;
+  }
   #nav .nav-btn.is-active::before {
     content: "";
     position: absolute;
@@ -14516,27 +14503,14 @@ html.skd-lite .cf-box {
   animation: skdViewFade 0.12s ease-out both;
 }
 
-/* Indikator aktif lebih tegas di sidebar & bottom bar + area sentuh 48px */
+/* Indikator aktif di bottom bar mobile + area sentuh 48px (Desktop biarkan ::before/::after lengkungan asli sidebar!) */
 #nav .nav-btn {
   min-height: 48px;
-  position: relative;
-}
-@media (min-width: 900px) {
-  #nav .nav-btn.is-active::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 22%;
-    bottom: 22%;
-    width: 3.5px;
-    border-radius: 999px;
-    background: #102C52;
-  }
-  html[data-theme="dark"] #nav .nav-btn.is-active::before {
-    background: #60A5FA;
-  }
 }
 @media (max-width: 899px) {
+  #nav .nav-btn {
+    position: relative;
+  }
   #nav .nav-btn.is-active::before {
     content: "";
     position: absolute;
