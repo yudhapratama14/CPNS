@@ -1795,7 +1795,7 @@
           '<p>Terima kasih sudah ikut pindah ke alamat resmi baru! Semua saranmu dari survei kemarin sudah kita terapkan di sini:</p>' +
           '<div class="skd-gob-box">' +
             '<div class="skd-gob-it is-g"><b>1. Jauh Lebih Cepat &amp; Ringan:</b> Berjalan di server CDN Indonesia dan sudah dioptimalkan agar bebas lag di HP, Tablet/iPad, maupun Laptop.</div>' +
-            '<div class="skd-gob-it"><b>2. Materi &amp; Tryout Tetap 100% Gratis:</b> 25 Bab Materi, Latihan per Bab, Drilling Harian, dan 22 Paket Tryout CAT 110 Soal tetap bisa diakses gratis tanpa wajib login.</div>' +
+            '<div class="skd-gob-it"><b>2. Materi &amp; Tryout Tetap 100% Gratis:</b> 25 Bab Materi, Latihan per Bab, Drilling Harian, dan 23 Paket Tryout CAT 110 Soal tetap bisa diakses gratis tanpa wajib login.</div>' +
             '<div class="skd-gob-it"><b>3. Akun Google (Baru!):</b> Kini tersedia login Google 1 klik di menu <b>Progres Saya</b> untuk sinkronisasi lintas perangkat yang lebih stabil.</div>' +
           '</div>';
         acts = '<button type="button" class="skd-auth-pri" id="gobNext" style="flex:none">Lanjut: Cara Pindah Progres →</button>';

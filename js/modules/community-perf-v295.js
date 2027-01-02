@@ -355,7 +355,7 @@
           '<div class="skd-stat-grid">' +
             '<div class="skd-stat-card"><b>' + st.mN + '</b><span>Sub-bab Materi Kepmen 674/2026</span></div>' +
             '<div class="skd-stat-card"><b>' + st.qN.toLocaleString("id-ID") + '+</b><span>Soal Latihan + Pembahasan</span></div>' +
-            '<div class="skd-stat-card"><b>22 Paket</b><span>Simulasi Tryout CAT (2.420 Soal)</span></div>' +
+            '<div class="skd-stat-card"><b>23 Paket</b><span>Simulasi Tryout CAT (2.530 Soal)</span></div>' +
             '<div class="skd-stat-card"><b>' + APP_VER.split(" ")[0] + '</b><span>Versi Aplikasi &amp; Offline PWA</span></div>' +
           '</div>';
       }
