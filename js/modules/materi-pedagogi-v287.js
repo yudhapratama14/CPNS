@@ -596,7 +596,7 @@
       ["Konsep", "Kayak resep pasti di dapur: kalau semua kue cokelat itu manis, dan brownies itu kue cokelat, ya pasti brownies manis. Nggak perlu nebak rasa di luar info yang dikasih."],
       ["Empat bentuk pernyataan", "Kayak label di rak supermarket: 'Semua' artinya nggak ada pengecualian sama sekali, 'Sebagian' artinya minimal satu ada (boleh jadi nggak semua). Jangan pernah memperluas 'sebagian' jadi 'semua'."],
       ["Aturan penarikan kesimpulan", "Kayak sambung gerbong kereta: kalau A nyambung ke B, dan B nyambung ke C, maka A nyambung ke C. Kalau gerbong tengahnya nggak nyambung, ya nggak bisa ditarik kesimpulan."],
-      ["Bentuk jika-maka", "Kayak janji payung dan hujan: 'Jika hujan, jalan basah'. Kalau jalan kering (tidak basah), berarti pasti tidak hujan (Modus Tollens). Tapi kalau jalan basah, belum tentu hujan, bisa aja baru disiram!"],
+      ["Bentuk jika-maka", "Anggap P = 'Hujan' dan Q = 'Jalan basah'. Jadi 'P -> Q' cuma singkatan dari 'Jika hujan, jalan basah'. Kalau jalan kering (~Q), berarti pasti tidak hujan (~P). Tapi kalau jalan basah (Q), belum tentu hujan, bisa saja baru disiram!"],
       ["Aturan emas", "Kayak baca syarat promo diskon di aplikasi: cuma percaya tulisan yang benar-benar ada di layar, jangan ngarang asumsi sendiri dari pengetahuan umum."]
     ],
     induktif: [
@@ -626,7 +626,7 @@
       ["Tabel hafalan: deret huruf", "Kayak baca plat nomor pakai angka urutan abjad (A=1, E=5, J=10, O=15, T=20). Begitu huruf diubah jadi angka, polanya langsung kelihatan jelas."]
     ],
     banding: [
-      ["Konsep dan pilihan", "Kayak timbangan dua piringan di pasar: kamu nggak selalu perlu tahu berat persisnya berapa gram, yang penting tahu piringan X lebih berat, lebih ringan, atau sama dengan Y."],
+      ["Konsep dan pilihan", "Anggap P dan Q itu kayak dua piringan timbangan di pasar (P di kiri, Q di kanan). Kamu nggak selalu perlu tahu berat persisnya berapa gram, yang penting tahu piringan P lebih berat (P > Q), lebih ringan (P < Q), atau seimbang (P = Q)."],
       ["Tabel strategi", "Kayak bandingin harga dua toko: kalau barangnya sama persis, tinggal coret komponen yang sama di kiri dan kanan, bandingin sisanya aja biar cepat."],
       ["Tabel urutan nilai", "Kayak hati-hati sama jebakan pecahan dan minus: 1/2 kalau dikuadratin malah jadi makin kecil (1/4), dan angka minus kalau dikali minus malah berbalik jadi positif."],
       ["Tabel kapan jawabannya", "Kayak disuruh nebak siapa lebih tinggi antara Andi dan Budi, tapi yang dikasih tahu cuma umur mereka. Kalau info kurang, jawabannya ya 'tidak dapat ditentukan'."],

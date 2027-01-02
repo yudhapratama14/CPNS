@@ -298,33 +298,71 @@
     }
   }
 
+  function openAppInstallGuide(isIos, isTablet) {
+    var old = document.getElementById("skdInstallModal");
+    if (old) old.remove();
+    var ov = document.createElement("div");
+    ov.id = "skdInstallModal";
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.style.cssText = "position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:16px";
+    var devLbl = isIos ? (isTablet ? "iPad (Safari)" : "iPhone / iPad (Safari)") : (isTablet ? "Tablet Android (Chrome)" : "HP Android / Chrome");
+    var steps = isIos
+      ? '<ol style="margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
+          '<li>Buka <b>sakucpns.my.id</b> lewat browser <b>Safari</b>.</li>' +
+          '<li>Ketuk ikon <b>Bagikan / Share</b> (kotak dengan panah ke atas) di bilah atas iPad atau bawah iPhone.</li>' +
+          '<li>Pilih <b>"Tambahkan ke Layar Utama"</b> (<i>Add to Home Screen</i>) lalu ketuk <b>Tambah</b>.</li>' +
+        '</ol>'
+      : '<ol style="margin:10px 0 0;padding-left:18px;font-size:13.5px;line-height:1.65">' +
+          '<li>Buka <b>sakucpns.my.id</b> di browser <b>Chrome / Edge</b>.</li>' +
+          '<li>Ketuk ikon <b>titik tiga (⋮)</b> di pojok kanan atas browser.</li>' +
+          '<li>Pilih <b>"Instal aplikasi"</b> atau <b>"Tambahkan ke layar utama"</b> lalu konfirmasi <b>Instal</b>.</li>' +
+        '</ol>';
+    ov.innerHTML =
+      '<div style="width:min(440px,100%);background:var(--surface,#fff);color:var(--ink,#0F172A);border:1.5px solid #CBD5E1;border-radius:16px;padding:18px 20px;box-shadow:5px 5px 0 #CBD5E1">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px">' +
+          '<b style="font-size:16px">Pasang Saku CPNS di ' + devLbl + '</b>' +
+          '<button type="button" id="skdInstClose" aria-label="Tutup" style="font-size:20px;line-height:1;padding:2px 6px;border-radius:8px;border:1.5px solid #CBD5E1;cursor:pointer">×</button>' +
+        '</div>' +
+        '<p style="margin:0;font-size:13px;color:var(--mut,#64748B);line-height:1.5">Tanpa App Store / Play Store: langsung tampil layar penuh seperti aplikasi asli, ringan, dan tetap jalan saat offline.</p>' +
+        steps +
+        '<div style="margin-top:14px;display:flex;justify-content:flex-end"><button type="button" class="btn" id="skdInstOk" style="padding:8px 16px;font-size:13px">Siap, Paham</button></div>' +
+      '</div>';
+    ov.addEventListener("click", function (ev) { if (ev.target === ov) ov.remove(); });
+    ov.querySelector("#skdInstClose").onclick = function () { ov.remove(); };
+    ov.querySelector("#skdInstOk").onclick = function () { ov.remove(); };
+    document.body.appendChild(ov);
+  }
+
   function mountMobileAppCard() {
     var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || !!navigator.standalone;
-    var isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent || "") || window.innerWidth <= 768;
+    var ua = navigator.userAgent || "";
+    var isIpadOs = /macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+    var isIos = /iphone|ipad|ipod/i.test(ua) || isIpadOs;
+    var isTablet = isIpadOs || /ipad|tablet|playbook|silk/i.test(ua) || (/android/i.test(ua) && !/mobile/i.test(ua));
+    var isTouchOrSmall = isIos || /android/i.test(ua) || (navigator.maxTouchPoints || 0) > 1 || window.innerWidth <= 1180 || !!window.__skdDeferredPwa;
     var peta = document.getElementById("peta");
-    if (!peta || isStandalone || !isMobile) return;
+    if (!peta || isStandalone || !isTouchOrSmall) return;
+    if (lsGet("skd-app-card-hide", "") === "1") return;
     if (document.getElementById("skdAppInstallCard")) return;
     var card = document.createElement("div");
     card.id = "skdAppInstallCard";
     card.className = "skd-app-card";
-    card.style.cssText = "margin:16px 0 8px;padding:13px 15px;border-radius:16px;border:1px solid var(--line,#E2E8F0);background:var(--surface,#fff);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap";
+    var ttl = isTablet ? "Pasang Saku CPNS Jadi Aplikasi iPad / Tablet" : "Pasang Saku CPNS Jadi Aplikasi HP / iPad";
     card.innerHTML =
-      '<div style="min-width:180px;flex:1"><b style="display:block;font-size:14px;margin-bottom:2px">Pasang Saku CPNS Jadi Aplikasi HP</b><small style="font-size:12px;color:var(--mut,#64748B)">Buka layar penuh dari layar utama, lebih cepat, dan bisa belajar offline.</small></div>' +
-      '<button type="button" class="btn" id="skdAppInstallBtn" style="padding:8px 14px;font-size:12.5px">Pasang Aplikasi</button>';
+      '<div class="skd-app-tx"><b>' + ttl + '</b><small>Tampil layar penuh dari Layar Utama, tanpa iklan, dan tetap bisa belajar offline.</small></div>' +
+      '<div class="skd-app-acts"><button type="button" class="btn" id="skdAppInstallBtn">Pasang Aplikasi</button><button type="button" class="skd-app-x" id="skdAppHide" aria-label="Tutup">×</button></div>';
     peta.appendChild(card);
+    card.querySelector("#skdAppHide").onclick = function () {
+      lsSet("skd-app-card-hide", "1");
+      card.remove();
+    };
     card.querySelector("#skdAppInstallBtn").onclick = function () {
       if (window.__skdDeferredPwa && typeof window.__skdDeferredPwa.prompt === "function") {
         window.__skdDeferredPwa.prompt();
         return;
       }
-      var pwaBtn = document.querySelector("#pwaBar button, #skdFaqInstallBtn");
-      if (pwaBtn && pwaBtn.offsetParent !== null) { pwaBtn.click(); return; }
-      var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
-      var msg = isIos
-        ? "Di Safari iPhone: ketuk tombol Share (kotak panah atas) -> pilih 'Add to Home Screen'."
-        : "Di Chrome Android: ketuk titik tiga kanan atas -> pilih 'Tambahkan ke layar utama' / 'Instal aplikasi'.";
-      if (typeof window.__skdToast === "function") window.__skdToast(msg, 5000);
-      else alert(msg);
+      openAppInstallGuide(isIos, isTablet);
     };
   }
   window.addEventListener("beforeinstallprompt", function (ev) {

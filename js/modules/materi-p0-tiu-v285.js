@@ -46,27 +46,36 @@
 
   /* ---- #23 & #24: 6 Pola Silogisme Sah vs 4 Fallacy + Kuantor & De Morgan (silo) ---- */
   add("silo",
+    '<h4>Kamus Cepat P &amp; Q (Biar Nggak Bingung Simbol!)</h4>' +
+    '<p>Huruf <b>P</b> dan <b>Q</b> bukan rumus rumit, cuma <b>singkatan kalimat</b> biar cepat ditulis di kertas buram:</p>' +
+    '<ul>' +
+      '<li><b>P</b> = Kejadian awal / syarat (contoh: <i>"Hujan turun"</i>)</li>' +
+      '<li><b>Q</b> = Akibat / hasil (contoh: <i>"Jalan basah"</i>)</li>' +
+      '<li><b>R</b> = Akibat lanjutan (contoh: <i>"Motor jalan pelan"</i>)</li>' +
+      '<li><b>→</b> = artinya <b>"Jika ... maka ..."</b> (jadi <code>P → Q</code> artinya: <i>"Jika hujan turun, maka jalan basah"</i>)</li>' +
+      '<li><b>~</b> = artinya <b>"TIDAK / BUKAN"</b> (jadi <code>~P</code> = <i>"Tidak hujan"</i>, <code>~Q</code> = <i>"Jalan kering / tidak basah"</i>)</li>' +
+    '</ul>' +
     '<h4>Peta 6 Pola Silogisme Sah vs 4 Sesat Pikir (Fallacy)</h4>' +
-    '<div class="tbw"><table class="tb"><thead><tr><th>Status</th><th>Pola Logika</th><th>Kesimpulan / Penjelasan</th></tr></thead><tbody>' +
-    '<tr><td><b>SAH 1 (Modus Ponens)</b></td><td>Jika P → Q, dan P terjadi</td><td>Maka <b>Q pasti terjadi</b></td></tr>' +
-    '<tr><td><b>SAH 2 (Modus Tollens)</b></td><td>Jika P → Q, dan <b>bukan Q (~Q)</b></td><td>Maka <b>pasti bukan P (~P)</b></td></tr>' +
-    '<tr><td><b>SAH 3 (Silogisme Rantai)</b></td><td>Jika P → Q, dan Q → R</td><td>Maka <b>P → R</b> (jembatan Q dicoret)</td></tr>' +
-    '<tr><td><b>SAH 4 (Kontraposisi)</b></td><td>Jika P → Q</td><td>Ekuivalen 100% dengan <b>Jika ~Q → ~P</b></td></tr>' +
-    '<tr><td><b>SAH 5 (Disjungsi)</b></td><td>P atau Q, dan ~P</td><td>Maka <b>Q pasti terjadi</b></td></tr>' +
-    '<tr><td><b>SAH 6 (Semua + Sebagian)</b></td><td>Semua B = C, Sebagian A = B</td><td>Maka <b>Sebagian A = C</b></td></tr>' +
-    '<tr><td><b>SESAT 1 (Membalik Panah)</b></td><td>Jika P → Q, dan Q terjadi</td><td><b>Tidak dapat disimpulkan!</b> Punya Q belum tentu P.</td></tr>' +
-    '<tr><td><b>SESAT 2 (Ingkari Depan)</b></td><td>Jika P → Q, dan ~P terjadi</td><td><b>Tidak dapat disimpulkan!</b> Bukan P belum tentu ~Q.</td></tr>' +
-    '<tr><td><b>SESAT 3 (Dua Sebagian)</b></td><td>Sebagian A = B, Sebagian B = C</td><td><b>Tidak dapat disimpulkan!</b> Irisan A dan C bisa kosong.</td></tr>' +
-    '<tr><td><b>SESAT 4 (Menaikkan Kuantor)</b></td><td>Premis pakai "Sebagian"</td><td>Kesimpulan <b>haram</b> memakai kata "Semua".</td></tr>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Status</th><th>Pola Logika</th><th>Contoh Sehari-hari &amp; Kesimpulan</th></tr></thead><tbody>' +
+    '<tr><td><b>SAH 1 (Modus Ponens)</b></td><td>Jika P → Q, dan P terjadi</td><td>Jika <b>hujan (P)</b> maka <b>jalan basah (Q)</b>. Ternyata hujan → pasti <b>jalan basah (Q)</b>.</td></tr>' +
+    '<tr><td><b>SAH 2 (Modus Tollens)</b></td><td>Jika P → Q, dan <b>~Q</b></td><td>Jika hujan maka jalan basah. Ternyata <b>jalan kering (~Q)</b> → pasti <b>tidak hujan (~P)</b>.</td></tr>' +
+    '<tr><td><b>SAH 3 (Silogisme Rantai)</b></td><td>P → Q, lalu Q → R</td><td>Hujan → jalan basah, jalan basah → motor pelan. Coret tengahnya → <b>Hujan → motor pelan (P → R)</b>.</td></tr>' +
+    '<tr><td><b>SAH 4 (Kontraposisi)</b></td><td>Jika P → Q</td><td>Artinya 100% sama dengan dibalik lalu ditambah "tidak": <b>Jika jalan kering (~Q), berarti tidak hujan (~P)</b>.</td></tr>' +
+    '<tr><td><b>SAH 5 (Disjungsi)</b></td><td>P atau Q, dan ~P</td><td>Budi minum <b>kopi (P) atau teh (Q)</b>. Ternyata bukan kopi (~P) → pasti minum <b>teh (Q)</b>.</td></tr>' +
+    '<tr><td><b>SAH 6 (Semua + Sebagian)</b></td><td>Semua B = C, Sebagian A = B</td><td>Semua buah itu sehat, sebagian makanan di meja adalah buah → <b>sebagian makanan di meja sehat</b>.</td></tr>' +
+    '<tr><td><b>SESAT 1 (Membalik Panah)</b></td><td>Jika P → Q, dan Q terjadi</td><td><b>Jangan disimpulkan!</b> Jalan basah (Q) belum tentu karena hujan (P), bisa jadi habis disiram.</td></tr>' +
+    '<tr><td><b>SESAT 2 (Ingkari Depan)</b></td><td>Jika P → Q, dan ~P terjadi</td><td><b>Jangan disimpulkan!</b> Tidak hujan (~P) bukan berarti jalan pasti kering (~Q).</td></tr>' +
+    '<tr><td><b>SESAT 3 (Dua Sebagian)</b></td><td>Sebagian A = B, Sebagian B = C</td><td><b>Tidak dapat disimpulkan!</b> Dua kata "sebagian" belum tentu saling bersinggungan.</td></tr>' +
+    '<tr><td><b>SESAT 4 (Menaikkan Kuantor)</b></td><td>Premis pakai "Sebagian"</td><td>Kesimpulan <b>haram</b> memakai kata "Semua" (kalau info cuma sebagian, hasil tetap sebagian).</td></tr>' +
     '</tbody></table></div>' +
 
-    '<h4>Aturan Emas Kuantor &amp; Negasi Hukum De Morgan</h4>' +
-    '<div class="tbw"><table class="tb"><thead><tr><th>Pernyataan Awal</th><th>Negasi (Ingkaran) yang Benar</th></tr></thead><tbody>' +
-    '<tr><td><b>Semua</b> A adalah B</td><td><b>Ada / Sebagian / Beberapa</b> A <b>bukan</b> B (bukan "Semua A bukan B"!)</td></tr>' +
-    '<tr><td><b>Ada / Sebagian</b> A adalah B</td><td><b>Semua</b> A <b>bukan</b> B (Tidak ada A yang B)</td></tr>' +
-    '<tr><td>P <b>dan</b> Q (<code>P ∧ Q</code>)</td><td><code>~P</code> <b>atau</b> <code>~Q</code></td></tr>' +
-    '<tr><td>P <b>atau</b> Q (<code>P ∨ Q</code>)</td><td><code>~P</code> <b>dan</b> <code>~Q</code></td></tr>' +
-    '<tr><td><b>Jika</b> P <b>maka</b> Q (<code>P → Q</code>)</td><td>P <b>dan</b> <code>~Q</code> (tetap P terjadi, tapi Q tidak terjadi)</td></tr>' +
+    '<h4>Aturan Emas Kuantor &amp; Negasi (Ingkaran)</h4>' +
+    '<div class="tbw"><table class="tb"><thead><tr><th>Pernyataan Awal</th><th>Ingkaran yang Benar + Contoh Nyata</th></tr></thead><tbody>' +
+    '<tr><td><b>Semua</b> A adalah B</td><td><b>Ada / Sebagian</b> A <b>bukan</b> B (Ingkaran "Semua apel manis" = <i>"Ada apel yang tidak manis"</i>).</td></tr>' +
+    '<tr><td><b>Ada / Sebagian</b> A adalah B</td><td><b>Semua</b> A <b>bukan</b> B (Ingkaran "Ada siswa telat" = <i>"Semua siswa tidak telat"</i>).</td></tr>' +
+    '<tr><td>P <b>dan</b> Q (<code>P ∧ Q</code>)</td><td><code>~P</code> <b>atau</b> <code>~Q</code> (Ingkaran "Hujan dan dingin" = <i>"Tidak hujan atau tidak dingin"</i>).</td></tr>' +
+    '<tr><td>P <b>atau</b> Q (<code>P ∨ Q</code>)</td><td><code>~P</code> <b>dan</b> <code>~Q</code> (Ingkaran "Minum kopi atau teh" = <i>"Tidak minum kopi dan tidak minum teh"</i>).</td></tr>' +
+    '<tr><td><b>Jika</b> P <b>maka</b> Q (<code>P → Q</code>)</td><td>P <b>dan</b> <code>~Q</code> (Ingkar janji "Jika hujan, bawa payung" = <i>"Hujan, TAPI tidak bawa payung"</i>).</td></tr>' +
     '</tbody></table></div>'
   );
 
@@ -100,7 +109,8 @@
 
   /* ---- #27: Algoritma 5 Langkah P vs Q (banding) ---- */
   add("banding",
-    '<h4>Algoritma 5 Langkah Perbandingan Kuantitatif (P vs Q)</h4>' +
+    '<h4>Apa Itu P &amp; Q? + Algoritma 5 Langkah Perbandingan Kuantitatif</h4>' +
+    '<p><b>Gampangnya:</b> <b>P</b> dan <b>Q</b> cuma nama julukan buat dua nilai yang sedang diadu besar-kecilnya (misal P = kotak kiri, Q = kotak kanan). Kamu cukup menentukan apakah <b>P &gt; Q</b>, <b>P &lt; Q</b>, <b>P = Q</b>, atau <b>tidak dapat ditentukan</b> (tidak selalu harus hitung sampai angka koma terakhir!).</p>' +
     '<ol>' +
       '<li><b>Cek tanda (+ / -) dulu:</b> Kalau P pasti positif dan Q pasti negatif, langsung <b>P &gt; Q</b> tanpa menghitung!</li>' +
       '<li><b>Eliminasi faktor sama:</b> Kurangkan atau bagi kedua ruas dengan bilangan <b>positif</b> yang sama (ingat: jangan membagi variabel yang belum jelas positif/negatif atau bisa nol).</li>' +
