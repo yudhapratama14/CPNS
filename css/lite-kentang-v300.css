@@ -162,16 +162,17 @@ html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) #main {
   background-color: #F6F8FC !important;
 }
 
-/* ==== v704/v705: Logo Baru A2 (saku/cpns · Forward Slash Typography) ==== */
+/* ==== v704/v707: Logo Baru A2 (saku/cpns · Kotak Putih + s Navy + Slash Amber) ==== */
 html body #nav .brand .brand-mark.skd-a2-mark {
-  background: #0F294A !important;
-  background-color: #0F294A !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
   background-image: none !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: #0F294A !important;
+  -webkit-text-fill-color: #0F294A !important;
   width: 38px !important;
   height: 38px !important;
   border-radius: 11px !important;
+  border: 1.5px solid #E2E8F0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -180,7 +181,7 @@ html body #nav .brand .brand-mark.skd-a2-mark {
   font-size: 21px !important;
   letter-spacing: -0.06em !important;
   line-height: 1 !important;
-  box-shadow: 0 6px 14px -8px rgba(15, 41, 74, 0.55) !important;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.16) !important;
 }
 html body #nav .brand .brand-mark.skd-a2-mark i {
   display: inline-block;
@@ -192,8 +193,11 @@ html body #nav .brand .brand-mark.skd-a2-mark i {
   margin-left: 2px;
 }
 html[data-theme="dark"] body #nav .brand .brand-mark.skd-a2-mark {
-  background: #1E3A8A !important;
-  background-color: #1E3A8A !important;
+  background: #1E293B !important;
+  background-color: #1E293B !important;
+  border-color: #334155 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 html[data-theme="dark"] body #nav .brand .brand-mark.skd-a2-mark i {
   background: #FBBF24;
@@ -14730,16 +14734,17 @@ html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) #main {
   background-color: #F6F8FC !important;
 }
 
-/* ==== v704/v705: Logo Baru A2 (saku/cpns · Forward Slash Typography) ==== */
+/* ==== v704/v707: Logo Baru A2 (saku/cpns · Kotak Putih + s Navy + Slash Amber) ==== */
 html body #nav .brand .brand-mark.skd-a2-mark {
-  background: #0F294A !important;
-  background-color: #0F294A !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
   background-image: none !important;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: #0F294A !important;
+  -webkit-text-fill-color: #0F294A !important;
   width: 38px !important;
   height: 38px !important;
   border-radius: 11px !important;
+  border: 1.5px solid #E2E8F0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -14748,7 +14753,7 @@ html body #nav .brand .brand-mark.skd-a2-mark {
   font-size: 21px !important;
   letter-spacing: -0.06em !important;
   line-height: 1 !important;
-  box-shadow: 0 6px 14px -8px rgba(15, 41, 74, 0.55) !important;
+  box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.16) !important;
 }
 html body #nav .brand .brand-mark.skd-a2-mark i {
   display: inline-block;
@@ -14760,8 +14765,11 @@ html body #nav .brand .brand-mark.skd-a2-mark i {
   margin-left: 2px;
 }
 html[data-theme="dark"] body #nav .brand .brand-mark.skd-a2-mark {
-  background: #1E3A8A !important;
-  background-color: #1E3A8A !important;
+  background: #1E293B !important;
+  background-color: #1E293B !important;
+  border-color: #334155 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 html[data-theme="dark"] body #nav .brand .brand-mark.skd-a2-mark i {
   background: #FBBF24;
