@@ -161,6 +161,107 @@ html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) {
 html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) #main {
   background-color: #F6F8FC !important;
 }
+
+/* ==== v704: Logo Baru A2 (saku/cpns · Forward Slash Typography) ==== */
+#nav .brand-mark.skd-a2-mark {
+  background: #0F294A !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 11px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: "Figtree", "Inter", system-ui, sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 21px !important;
+  letter-spacing: -0.06em !important;
+  line-height: 1 !important;
+  box-shadow: 0 6px 14px -8px rgba(15, 41, 74, 0.55) !important;
+}
+#nav .brand-mark.skd-a2-mark i {
+  display: inline-block;
+  width: 3px;
+  height: 17px;
+  border-radius: 99px;
+  background: #F59E0B;
+  transform: rotate(18deg) translateY(1px);
+  margin-left: 2px;
+}
+html[data-theme="dark"] #nav .brand-mark.skd-a2-mark {
+  background: #1E3A8A !important;
+}
+html[data-theme="dark"] #nav .brand-mark.skd-a2-mark i {
+  background: #FBBF24;
+}
+
+#nav .brand-txt .skd-a2-wm {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  letter-spacing: -0.05em !important;
+}
+#nav .brand-txt .skd-a2-wm span {
+  font-weight: 900 !important;
+  color: #0F294A;
+}
+#nav .brand-txt .skd-a2-wm i {
+  display: inline-block;
+  width: 2.8px;
+  height: 15px;
+  border-radius: 99px;
+  background: #F59E0B;
+  transform: rotate(18deg) translateY(1px);
+  margin: 0 4.5px 0 4px;
+}
+#nav .brand-txt .skd-a2-wm em {
+  font-style: normal !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  color: #334155;
+}
+html[data-theme="dark"] #nav .brand-txt .skd-a2-wm span { color: #FFFFFF !important; }
+html[data-theme="dark"] #nav .brand-txt .skd-a2-wm i { background: #FBBF24; }
+html[data-theme="dark"] #nav .brand-txt .skd-a2-wm em { color: #CBD5E1 !important; }
+
+header.home .hero .home-logo.skd-a2-hero {
+  background: none !important;
+  background-image: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  font-family: "Figtree", "Inter", system-ui, sans-serif !important;
+  font-size: clamp(30px, 5vw, 38px) !important;
+  line-height: 1 !important;
+  margin-bottom: 8px !important;
+}
+header.home .hero .home-logo.skd-a2-hero span {
+  font-weight: 900 !important;
+  letter-spacing: -0.06em !important;
+  color: #0F294A;
+}
+header.home .hero .home-logo.skd-a2-hero i {
+  display: inline-block;
+  width: 4.5px;
+  height: 0.74em;
+  border-radius: 99px;
+  background: #F59E0B;
+  transform: rotate(18deg) translateY(2px);
+  margin: 0 8px 0 7px;
+}
+header.home .hero .home-logo.skd-a2-hero em {
+  font-style: normal !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  color: #334155;
+}
+html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero span { color: #FFFFFF !important; }
+html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero i { background: #FBBF24; }
+html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero em { color: #CBD5E1 !important; }
 html.skd-lite body #nav {
   background: #FFFFFF !important;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12) !important;
@@ -14585,3 +14686,104 @@ html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) {
 html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) #main {
   background-color: #F6F8FC !important;
 }
+
+/* ==== v704: Logo Baru A2 (saku/cpns · Forward Slash Typography) ==== */
+#nav .brand-mark.skd-a2-mark {
+  background: #0F294A !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 11px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: "Figtree", "Inter", system-ui, sans-serif !important;
+  font-weight: 900 !important;
+  font-size: 21px !important;
+  letter-spacing: -0.06em !important;
+  line-height: 1 !important;
+  box-shadow: 0 6px 14px -8px rgba(15, 41, 74, 0.55) !important;
+}
+#nav .brand-mark.skd-a2-mark i {
+  display: inline-block;
+  width: 3px;
+  height: 17px;
+  border-radius: 99px;
+  background: #F59E0B;
+  transform: rotate(18deg) translateY(1px);
+  margin-left: 2px;
+}
+html[data-theme="dark"] #nav .brand-mark.skd-a2-mark {
+  background: #1E3A8A !important;
+}
+html[data-theme="dark"] #nav .brand-mark.skd-a2-mark i {
+  background: #FBBF24;
+}
+
+#nav .brand-txt .skd-a2-wm {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  letter-spacing: -0.05em !important;
+}
+#nav .brand-txt .skd-a2-wm span {
+  font-weight: 900 !important;
+  color: #0F294A;
+}
+#nav .brand-txt .skd-a2-wm i {
+  display: inline-block;
+  width: 2.8px;
+  height: 15px;
+  border-radius: 99px;
+  background: #F59E0B;
+  transform: rotate(18deg) translateY(1px);
+  margin: 0 4.5px 0 4px;
+}
+#nav .brand-txt .skd-a2-wm em {
+  font-style: normal !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  color: #334155;
+}
+html[data-theme="dark"] #nav .brand-txt .skd-a2-wm span { color: #FFFFFF !important; }
+html[data-theme="dark"] #nav .brand-txt .skd-a2-wm i { background: #FBBF24; }
+html[data-theme="dark"] #nav .brand-txt .skd-a2-wm em { color: #CBD5E1 !important; }
+
+header.home .hero .home-logo.skd-a2-hero {
+  background: none !important;
+  background-image: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  font-family: "Figtree", "Inter", system-ui, sans-serif !important;
+  font-size: clamp(30px, 5vw, 38px) !important;
+  line-height: 1 !important;
+  margin-bottom: 8px !important;
+}
+header.home .hero .home-logo.skd-a2-hero span {
+  font-weight: 900 !important;
+  letter-spacing: -0.06em !important;
+  color: #0F294A;
+}
+header.home .hero .home-logo.skd-a2-hero i {
+  display: inline-block;
+  width: 4.5px;
+  height: 0.74em;
+  border-radius: 99px;
+  background: #F59E0B;
+  transform: rotate(18deg) translateY(2px);
+  margin: 0 8px 0 7px;
+}
+header.home .hero .home-logo.skd-a2-hero em {
+  font-style: normal !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em !important;
+  color: #334155;
+}
+html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero span { color: #FFFFFF !important; }
+html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero i { background: #FBBF24; }
+html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero em { color: #CBD5E1 !important; }
