@@ -11671,25 +11671,128 @@ html[data-theme="dark"] .skd-cl-old-ul {
   color: #94a3b8;
 }
 
-/* v619: Filter Instansi CPNS 2026 & badge instansi di Ranking Tryout */
-#ar .rk-fbar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 12px 14px;
+/* v619/v731: Ranking Champion Card & Filter Bar Semi Neo-Brutalist (fixed flex-column gap) */
+html body #ar .card.ar-juara {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  padding: 16px 20px !important;
+  margin: 12px 0 16px !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 16px !important;
+  background: #FFFFFF !important;
+  box-shadow: 4px 4px 0 #E2E8F0 !important;
 }
-#ar .rk-fbar label {
-  font-size: 13px;
-  font-weight: 700;
-  color: inherit;
-  flex: none;
+html body #ar .card.ar-juara .arj-l {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  text-align: left !important;
 }
-#ar .rk-fbar select.nm-in {
-  flex: 1 1 200px;
-  min-width: 0;
-  margin: 0;
-  max-width: 320px;
+html body #ar .card.ar-juara .arj-r {
+  flex: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 112px !important;
+  padding: 9px 16px !important;
+  border-radius: 12px !important;
+  background: #F8FAFC !important;
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 2.5px 2.5px 0 #E2E8F0 !important;
+}
+html[data-theme="dark"] body #ar .card.ar-juara {
+  background: #141E30 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: 4px 4px 0 #090F1B !important;
+}
+html[data-theme="dark"] body #ar .card.ar-juara .arj-r {
+  background: #101827 !important;
+  border-color: rgba(148, 163, 184, 0.26) !important;
+  box-shadow: 2.5px 2.5px 0 #090F1B !important;
+}
+#ar .card.rk-fbar {
+  display: block !important;
+  padding: 16px 18px !important;
+  margin: 0 0 16px !important;
+}
+#ar .rk-fbar .rk-fgrid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px 16px !important;
+  align-items: end !important;
+  width: 100% !important;
+}
+#ar .rk-fbar .rk-fcol {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+#ar .rk-fbar .rk-fcol > label {
+  font-size: 12.8px !important;
+  font-weight: 700 !important;
+  color: #334155 !important;
+  margin: 0 !important;
+}
+html[data-theme="dark"] #ar .rk-fbar .rk-fcol > label {
+  color: #CBD5E1 !important;
+}
+#ar .rk-fbar .rk-selwrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+#ar .rk-fbar select.nm-in,
+#ar .rk-fbar input.nm-in {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: 42px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  box-shadow: 2px 2px 0 #F1F5F9 !important;
+}
+html[data-theme="dark"] #ar .rk-fbar select.nm-in,
+html[data-theme="dark"] #ar .rk-fbar input.nm-in {
+  background: #101827 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #F1F5F9 !important;
+  box-shadow: none !important;
+}
+#ar .rk-fbar .rk-fchips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 14px !important;
+  margin-top: 13px !important;
+  padding-top: 12px !important;
+  border-top: 1.5px dashed #E2E8F0 !important;
+}
+html[data-theme="dark"] #ar .rk-fbar .rk-fchips {
+  border-top-color: rgba(148, 163, 184, 0.22) !important;
+}
+@media (max-width: 640px) {
+  #ar .rk-fbar .rk-fgrid { grid-template-columns: 1fr !important; }
+  html body #ar .card.ar-juara { padding: 14px !important; gap: 12px !important; }
+  html body #ar .card.ar-juara .arj-r { min-width: 88px !important; padding: 7px 11px !important; }
 }
 #ar .rk-ins {
   display: inline-flex;
@@ -11722,13 +11825,6 @@ html[data-theme="dark"] .skd-cl-old-ul {
   width: auto;
   min-width: 0;
   margin: 0 !important;
-}
-#ar .rk-fbar .rk-selwrap {
-  flex: 1 1 200px;
-  width: auto;
-  min-width: 0;
-  max-width: 360px;
-  margin: 0;
 }
 #ar .rk-sel-logo {
   display: inline-flex;
