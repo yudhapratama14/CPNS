@@ -15417,3 +15417,37 @@ html[data-theme="dark"] #ar .ar-rev .coret .ln b { color: #F8FAFC !important; }
   #ar .ar-pk-opt { padding: 9px 11px !important; }
   #ar .ar-rev .ar-exp, #ar .ar-rev .coret { padding: 12px 13px !important; }
 }
+
+/* ==== v727: Daftar Benefit Upgrade Pro Rp10.000 pada Kartu PDF Tryout ==== */
+#ar .arp-perks {
+  list-style: none !important;
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 14px;
+  font-size: 12.6px;
+  line-height: 1.45;
+  color: #334155;
+}
+#ar .arp-perks li {
+  position: relative;
+  padding-left: 16px;
+}
+#ar .arp-perks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #16A34A;
+  font-weight: 800;
+}
+html[data-theme="dark"] #ar .arp-perks {
+  color: #CBD5E1;
+}
+html[data-theme="dark"] #ar .arp-perks li::before {
+  color: #4ADE80;
+}
+@media (max-width: 640px) {
+  #ar .arp-perks { grid-template-columns: 1fr; gap: 4px; }
+}
