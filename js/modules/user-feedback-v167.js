@@ -411,11 +411,11 @@
       if (TIU_QUICK_TIPS[sd] && !/class="skd-tiu-tip"/.test(html)) {
         html += '<div class="skd-tiu-tip"><b>Kata Kunci &amp; Trik Cepat:</b> ' + TIU_QUICK_TIPS[sd] + '</div>';
       }
-      // v511 (#SV-2LQR): Tombol 1-klik "Tanya AI (Jelaskan lebih pelan)"
+      // v511/v729: Tombol 1-klik "Tanya AI" (kapasitas 260 + DOM fallback agar 100% jalan di 110 soal TO)
       if (!/class="skd-ai-ask"/.test(html)) {
         var aiId = "ai" + (++aiSeq);
         var aiKeys = Object.keys(aiCache);
-        if (aiKeys.length >= 20) delete aiCache[aiKeys[0]];
+        if (aiKeys.length >= 260) delete aiCache[aiKeys[0]];
         aiCache[aiId] = {
           q: stripTags(x.q || ""),
           o: (x.o || []).map(function (it, idx) {
@@ -426,7 +426,7 @@
         };
         var aiHtml =
           '<details class="skd-ai-ask" data-ai-id="' + aiId + '">' +
-            '<summary>Masih bingung? Tanya AI (jelaskan lebih pelan)</summary>' +
+            '<summary><span>Masih bingung? Tanya AI</span><i class="skd-ai-chv" aria-hidden="true">▾</i></summary>' +
             '<div class="skd-ai-row">' +
               '<button type="button" class="skd-ai-btn is-pri" data-ai-go="chatgpt" data-ai-id="' + aiId + '">Tanya ChatGPT ↗</button>' +
               '<button type="button" class="skd-ai-btn" data-ai-go="gemini" data-ai-id="' + aiId + '">Tanya Gemini ↗</button>' +
@@ -441,50 +441,94 @@
     var aiSeq = 0;
     var aiCache = {};
     function buildAiPrompt(item) {
-      if (!item) return "";
+      if (!item || !item.q) return "";
       return [
-        "Saya sedang belajar CPNS SKD 2026 dan kurang paham pembahasan soal ini. Tolong jelaskan pelan-pelan langkah demi langkah dengan bahasa sangat sederhana (tanpa melompati hitungan angka), lalu berikan 1 trik cepatnya:",
+        "Saya sedang belajar CPNS SKD 2026 dan kurang paham pembahasan soal ini. Tolong jelaskan pelan-pelan langkah demi langkah dengan bahasa sederhana (tanpa melompati hitungan), lalu berikan 1 trik cepatnya:",
         "",
         "SOAL:",
         item.q,
         "",
-        "PILIHAN:",
-        item.o.join("\n"),
+        item.o && item.o.length ? "PILIHAN:\n" + item.o.join("\n") : "",
         "",
         item.ans ? ("KUNCI: " + item.ans) : "",
         item.exp ? ("PEMBAHASAN SINGKAT: " + item.exp) : ""
       ].filter(Boolean).join("\n");
+    }
+    function buildAiPromptFromDom(btn) {
+      try {
+        var card = btn.closest(".ar-rev, .lc.qz, .qcard");
+        if (!card) return "";
+        var qEl = card.querySelector(".ar-q, .qt");
+        var qTxt = qEl ? (qEl.textContent || "").replace(/\s+/g, " ").trim() : "";
+        if (!qTxt) return "";
+        var opts = [];
+        card.querySelectorAll(".ar-pk-opt, .opt").forEach(function (el, idx) {
+          var lt = el.querySelector(".ar-pk-lt, .ol");
+          var ot = el.querySelector(".ar-pk-ot, .ot");
+          var t = ot ? (ot.textContent || "").replace(/\s+/g, " ").trim() : (el.textContent || "").replace(/\s+/g, " ").trim();
+          opts.push((lt ? lt.textContent.trim() : String.fromCharCode(65 + idx)) + ". " + (t || "[Gambar]"));
+        });
+        var sumEl = card.querySelector(".ar-ans-sum");
+        var expEl = card.querySelector(".ar-exp, .coret, .pk-detail");
+        var expClone = expEl ? expEl.cloneNode(true) : null;
+        if (expClone) expClone.querySelectorAll(".skd-ai-ask, .skd-fav-btn").forEach(function (n) { n.remove(); });
+        var expTxt = expClone ? (expClone.textContent || "").replace(/\s+/g, " ").trim().slice(0, 600) : "";
+        return buildAiPrompt({
+          q: qTxt,
+          o: opts,
+          ans: sumEl ? (sumEl.textContent || "").replace(/\s+/g, " ").trim() : "",
+          exp: expTxt
+        });
+      } catch (_) { return ""; }
     }
     if (!window.__skdAiAskBound) {
       window.__skdAiAskBound = true;
       document.addEventListener("click", function (ev) {
         var btn = ev.target && ev.target.closest && ev.target.closest("[data-ai-go]");
         if (!btn) return;
+        ev.preventDefault();
+        ev.stopPropagation();
         var id = btn.getAttribute("data-ai-id");
         var mode = btn.getAttribute("data-ai-go");
-        var prompt = buildAiPrompt(aiCache[id]);
-        if (!prompt) return;
+        var prompt = buildAiPrompt(aiCache[id]) || buildAiPromptFromDom(btn);
+        if (!prompt) {
+          if (typeof window.__skdToast === "function") window.__skdToast("Teks soal tidak ditemukan untuk disalin.", 2400);
+          return;
+        }
+        function fallbackCopy(str) {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = str;
+            ta.setAttribute("readonly", "");
+            ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, str.length);
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (_) {}
+        }
         function copyTxt(str) {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(str).catch(function () {});
+            navigator.clipboard.writeText(str).catch(function () { fallbackCopy(str); });
           } else {
-            try {
-              var ta = document.createElement("textarea");
-              ta.value = str; ta.style.position = "fixed"; ta.style.opacity = "0";
-              document.body.appendChild(ta); ta.select(); document.execCommand("copy");
-              document.body.removeChild(ta);
-            } catch (_) {}
+            fallbackCopy(str);
           }
         }
         if (mode === "chatgpt") {
           copyTxt(prompt);
-          window.open("https://chatgpt.com/?q=" + encodeURIComponent(prompt), "_blank", "noopener");
+          if (typeof window.__skdToast === "function") window.__skdToast("Membuka ChatGPT dengan soal ini...", 2600);
+          window.open("https://chatgpt.com/?q=" + encodeURIComponent(prompt.slice(0, 1800)), "_blank", "noopener");
         } else if (mode === "gemini") {
           copyTxt(prompt);
-          if (typeof window.__skdToast === "function") window.__skdToast("Prompt soal sudah disalin! Tinggal tempel (Ctrl+V) di Gemini.", 3800);
+          if (typeof window.__skdToast === "function") window.__skdToast("Prompt disalin! Tinggal tempel (Ctrl+V) di Gemini.", 3800);
           window.open("https://gemini.google.com/app", "_blank", "noopener");
         } else {
           copyTxt(prompt);
+          var orig = btn.textContent;
+          btn.textContent = "✓ Tersalin!";
+          btn.classList.add("is-ok");
+          setTimeout(function () { btn.textContent = orig; btn.classList.remove("is-ok"); }, 1800);
           if (typeof window.__skdToast === "function") window.__skdToast("Prompt soal disalin! Tempel di ChatGPT, Gemini, atau AI favoritmu.", 3200);
         }
       });

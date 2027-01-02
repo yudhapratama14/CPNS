@@ -42,38 +42,76 @@
     bar.appendChild(jb);
   }
 
-  /* ---- 3. Bookmark Soal Favorit di Pembahasan TO ---- */
-  var FAV_KEY = "skd-fav-q";
+  /* ---- 3. Bookmark Soal Tersimpan di Pembahasan TO (tersambung langsung ke skd-bookmarks-v1) ---- */
+  var BM_KEY = "skd-bookmarks-v1";
+  function normBmKey(s) { return String(s || "").replace(/\s+/g, " ").trim().slice(0, 120).toLowerCase(); }
   function mountFavBtns() {
-    var favs = jget(FAV_KEY, []);
-    if (!Array.isArray(favs)) favs = [];
+    var bms = jget(BM_KEY, []);
+    if (!Array.isArray(bms)) bms = [];
     document.querySelectorAll("#ar .ar-rev").forEach(function (card) {
       if (card.querySelector(".skd-fav-btn")) return;
-      var qTxt = ((card.querySelector(".ar-q") || {}).textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
-      if (qTxt.length < 10) return;
+      var qEl = card.querySelector(".ar-q");
+      var qFull = qEl ? (qEl.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (qFull.length < 10) return;
+      var key = normBmKey(qFull);
       var btn = document.createElement("button");
       btn.type = "button";
-      var isOn = favs.indexOf(qTxt) >= 0;
+      var isOn = bms.some(function (x) { return x && x.key === key; });
       btn.className = "skd-fav-btn" + (isOn ? " on" : "");
-      btn.textContent = isOn ? "★ Favorit" : "☆ Simpan";
-      btn.addEventListener("click", function () {
-        var arr = jget(FAV_KEY, []);
+      btn.textContent = isOn ? "★ Tersimpan" : "☆ Simpan Soal";
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var arr = jget(BM_KEY, []);
         if (!Array.isArray(arr)) arr = [];
-        var i = arr.indexOf(qTxt);
+        var i = arr.findIndex(function (x) { return x && x.key === key; });
         if (i >= 0) {
           arr.splice(i, 1);
           btn.classList.remove("on");
-          btn.textContent = "☆ Simpan";
+          btn.textContent = "☆ Simpan Soal";
+          if (typeof window.__skdToast === "function") window.__skdToast("Soal dihapus dari Soal Tersimpan.", 2000);
         } else {
-          arr.push(qTxt);
+          var opts = [], keyIdx = -1;
+          card.querySelectorAll(".ar-pk-opt").forEach(function (el, idx) {
+            var ot = el.querySelector(".ar-pk-ot");
+            opts.push(ot ? (ot.textContent || "").replace(/\s+/g, " ").trim() : "");
+            if (el.classList.contains("is-key")) keyIdx = idx;
+          });
+          var expEl = card.querySelector(".ar-exp, .coret");
+          var expClone = expEl ? expEl.cloneNode(true) : null;
+          if (expClone) expClone.querySelectorAll(".skd-ai-ask, .skd-fav-btn").forEach(function (n) { n.remove(); });
+          var gRaw = (card.dataset.g || "").toUpperCase();
+          arr.unshift({
+            key: key,
+            g: gRaw === "TWK" || gRaw === "TIU" || gRaw === "TKP" ? gRaw : "SKD",
+            src: "Pembahasan TO",
+            q: qFull,
+            o: opts,
+            a: keyIdx,
+            e: expClone ? (expClone.textContent || "").replace(/\s+/g, " ").trim().slice(0, 600) : "",
+            ts: Date.now()
+          });
           btn.classList.add("on");
-          btn.textContent = "★ Favorit";
+          btn.textContent = "★ Tersimpan";
+          if (typeof window.__skdToast === "function") window.__skdToast("★ Disimpan ke menu Soal Tersimpan!", 2200);
         }
-        lsSet(FAV_KEY, JSON.stringify(arr.slice(-100)));
+        lsSet(BM_KEY, JSON.stringify(arr.slice(0, 200)));
+        var badge = document.getElementById("skdBmCnt");
+        if (badge) { badge.textContent = arr.length > 0 ? String(arr.length) : ""; badge.hidden = arr.length === 0; }
       });
-      var foot = card.querySelector(".skd-rep-btn");
-      if (foot && foot.parentNode) foot.parentNode.insertBefore(btn, foot.nextSibling);
-      else card.appendChild(btn);
+      var foot = card.querySelector(".ar-rev-foot");
+      if (!foot) {
+        foot = document.createElement("div");
+        foot.className = "ar-rev-foot";
+        var aiAsk = card.querySelector(".skd-ai-ask");
+        if (aiAsk && aiAsk.parentNode) {
+          aiAsk.parentNode.insertBefore(foot, aiAsk);
+          foot.appendChild(aiAsk);
+        } else {
+          card.appendChild(foot);
+        }
+      }
+      foot.appendChild(btn);
     });
   }
 

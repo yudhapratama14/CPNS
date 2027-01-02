@@ -8865,60 +8865,170 @@ html[data-theme="dark"] .qfb-redo {
 html[data-theme="dark"] .skd-step-ln b {
   color: #93C5FD;
 }
+/* v729: Footer Aksi Pembahasan (Tanya AI + Simpan Soal) Semi Neo-Brutalist Rapi */
+.ar-rev-foot {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1.5px dashed #E2E8F0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
 .skd-ai-ask {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px dashed rgba(15, 41, 74, 0.14);
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1.5px dashed #E2E8F0;
+}
+.ar-rev-foot > .skd-ai-ask {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  flex: 1 1 240px;
 }
 .skd-ai-ask > summary {
   cursor: pointer;
-  font-size: calc(12.5px * var(--skd-fz, 1));
-  font-weight: 600;
-  color: #1D4ED8;
   list-style: none;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #102C52;
+  font-size: calc(12.5px * var(--skd-fz, 1));
+  font-weight: 700;
+  box-shadow: 2.5px 2.5px 0 #E2E8F0;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  user-select: none;
+}
+.skd-ai-ask > summary:hover {
+  border-color: #94A3B8;
+  background: #F8FAFC;
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 #CBD5E1;
 }
 .skd-ai-ask > summary::-webkit-details-marker {
   display: none;
 }
+.skd-ai-chv {
+  font-style: normal;
+  font-size: 11px;
+  opacity: 0.7;
+  transition: transform 0.15s ease;
+}
+.skd-ai-ask[open] > summary {
+  border-color: #94A3B8;
+  background: #F1F5F9;
+}
+.skd-ai-ask[open] .skd-ai-chv {
+  transform: rotate(180deg);
+}
 .skd-ai-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 9px;
 }
 .skd-ai-btn {
-  border: 1px solid rgba(15, 41, 74, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  border: 1.5px solid #CBD5E1;
   background: #FFFFFF;
-  color: #0F294A;
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: calc(12px * var(--skd-fz, 1));
-  font-weight: 600;
+  color: #102C52;
+  border-radius: 10px;
+  padding: 6px 13px;
+  font-size: calc(12.5px * var(--skd-fz, 1));
+  font-weight: 700;
+  box-shadow: 2.5px 2.5px 0 #E2E8F0;
   cursor: pointer;
+  transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.13s ease;
+}
+.skd-ai-btn:hover {
+  border-color: #94A3B8;
+  background: #F8FAFC;
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 #CBD5E1;
+}
+.skd-ai-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #CBD5E1;
 }
 .skd-ai-btn.is-pri {
-  background: #0F294A;
-  border-color: #0F294A;
+  background: #102C52;
+  border-color: #0D2545;
   color: #FFFFFF;
+  box-shadow: 2.5px 2.5px 0 #CBD5E1;
 }
+.skd-ai-btn.is-pri:hover {
+  background: #163A6B;
+  border-color: #0D2545;
+}
+.skd-ai-btn.is-ok {
+  background: #ECFDF5 !important;
+  border-color: #16A34A !important;
+  color: #15803D !important;
+}
+#ar .skd-fav-btn {
+  margin: 0 !important;
+  min-height: 36px !important;
+  padding: 6px 13px !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  box-shadow: 2.5px 2.5px 0 #E2E8F0 !important;
+  transition: transform 0.13s ease, box-shadow 0.13s ease !important;
+}
+#ar .skd-fav-btn:hover {
+  border-color: #94A3B8 !important;
+  color: #102C52 !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 #CBD5E1 !important;
+}
+#ar .skd-fav-btn.on {
+  background: #FFFBEB !important;
+  border-color: #F59E0B !important;
+  color: #B45309 !important;
+  box-shadow: 2.5px 2.5px 0 #FEF3C7 !important;
+}
+html[data-theme="dark"] .ar-rev-foot,
 html[data-theme="dark"] .skd-ai-ask {
   border-top-color: rgba(148, 163, 184, 0.22);
 }
-html[data-theme="dark"] .skd-ai-ask > summary {
-  color: #93C5FD;
+html[data-theme="dark"] .skd-ai-ask > summary,
+html[data-theme="dark"] .skd-ai-btn,
+html[data-theme="dark"] #ar .skd-fav-btn {
+  background: #1A273E !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  color: #E2E8F0 !important;
+  box-shadow: 2.5px 2.5px 0 #090F1B !important;
 }
-html[data-theme="dark"] .skd-ai-btn {
-  background: #1E293B;
-  border-color: rgba(148, 163, 184, 0.28);
-  color: #E2E8F0;
+html[data-theme="dark"] .skd-ai-ask[open] > summary {
+  background: #22334F !important;
 }
 html[data-theme="dark"] .skd-ai-btn.is-pri {
-  background: #2563EB;
-  border-color: #2563EB;
-  color: #FFFFFF;
+  background: #2563EB !important;
+  border-color: #3B82F6 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] #ar .skd-fav-btn.on {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border-color: #F59E0B !important;
+  color: #FCD34D !important;
+}
+html.skd-lite .skd-ai-ask > summary,
+html.skd-lite .skd-ai-btn,
+html.skd-lite #ar .skd-fav-btn {
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 /* v514/v517: Pisahkan tegas blok Materi & Navigasi Bab dengan blok Saran & Biodata */
