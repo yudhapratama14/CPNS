@@ -563,7 +563,10 @@
     ],
     int: [
       ["Kasus latihan", "Kayak kasir warung yang tetap balikin kembalian pas walau pembelinya lagi buru-buru dan nggak ngitung uangnya. Kejujuran itu diuji justru pas nggak ada yang lihat."],
-      ["Jebakan soal", "Kayak bedain oleh-oleh tulus dari sahabat lama sama parsel dari vendor yang lagi ikut tender di kantor. Bentuk barangnya bisa sama, tapi niat dan posisi jabatannya beda jauh."]
+      ["Jebakan soal", "Kayak bedain oleh-oleh tulus dari sahabat lama sama parsel dari vendor yang lagi ikut tender di kantor. Bentuk barangnya bisa sama, tapi niat dan posisi jabatannya beda jauh."],
+      ["Konflik Kepentingan", "Kayak wasit bola yang adiknya ikut main di salah satu tim: walau kamu janji bakal adil, tetap wajib mundur dan serahkan ke wasit lain biar nggak ada kecurigaan."],
+      ["UU ASN Terbaru", "Kayak upgrade kontrak kerja di kantor modern: PNS dan PPPK hak jaminan hari tuanya makin setara, wajib terus belajar, dan nggak ada lagi rekrutmen jalur belakang."],
+      ["Pelanggaran Netralitas", "Kayak juri lomba menyanyi yang dilarang kasih jempol atau foto bareng peserta di Instagram selama kompetisi berlangsung, biar semua penonton percaya penjuriannya bersih."]
     ],
     bela: [
       ["Kasus latihan", "Kayak jaga keamanan kompleks perumahan: nggak harus semua warga pegang pentungan di pos ronda, bayar iuran tepat waktu dan nggak nyebar gosip provokatif juga bentuk jaga kampung."],
@@ -571,20 +574,27 @@
     ],
     pancasila: [
       ["Kasus latihan", "Kayak bedain dua teman baik: yang satu langsung nolong korban jatuh karena iba (Sila 2, kemanusiaan), satunya lagi bikin sistem pembagian jatah sembako biar semua warga kebagian rata (Sila 5, keadilan sosial)."],
-      ["Jebakan soal", "Kayak nyari tombol di remote TV: keliatannya mirip-mirip, tapi tiap sila punya fokus sendiri. Sila 2 soal martabat dan empati ke orang, Sila 5 soal hak, kewajiban, dan kesejahteraan bersama."]
+      ["Jebakan soal", "Kayak nyari tombol di remote TV: keliatannya mirip-mirip, tapi tiap sila punya fokus sendiri. Sila 2 soal martabat dan empati ke orang, Sila 5 soal hak, kewajiban, dan kesejahteraan bersama."],
+      ["BPUPKI vs PPKI", "Kayak bikin acara nikahan: BPUPKI itu panitia perancang konsep dan susun undangan (merumuskan), PPKI itu penghulu yang meresmikan akadnya (mengesahkan)."]
     ],
     uud: [
       ["Pasal-Pasal Spesifik", "Kayak buku aturan main di kantor yang punya pasal penting buat kondisi darurat: siapa yang boleh pecat manajer (Pasal 7A-7B), siapa yang keluarin aturan dadakan (Perppu Pasal 22), dan siapa wasit hukumnya (MA, KY, MK)."],
       ["Kasus latihan", "Kayak cek kontrak sewa rumah sebelum ribut sama pemilik: jawaban UUD bukan berdasarkan kata orang, tapi langsung lihat pembagian wewenang antar lembaga yang tertulis jelas."],
-      ["Jebakan soal", "Kayak ketuker tugas satpam sama bendahara: banyak peserta salah pilih antara wewenang DPR, MPR, MA, dan MK padahal tiap lembaga punya batas kerja yang tegas."]
+      ["Jebakan soal", "Kayak ketuker tugas satpam sama bendahara: banyak peserta salah pilih antara wewenang DPR, MPR, MA, dan MK padahal tiap lembaga punya batas kerja yang tegas."],
+      ["3 Hak DPR", "Kayak orang tua ngecek uang jajan anak: nanya baik-baik ke mana uangnya (Interpelasi), ngecek struk belanjaannya (Angket), lalu mutusin sikap resmi (Menyatakan Pendapat)."],
+      ["Alur Pengesahan RUU", "Kayak kesepakatan kontrak yang udah diteken bareng di rapat: kalau 30 hari belum juga ditandatangani final, kesepakatannya otomatis sah berlaku."],
+      ["Grasi, Amnesti", "Kayak diskon/hapus hukuman di sekolah: potong hukuman (Grasi) & pulihkan nama baik (Rehabilitasi) tanya hakim/MA; ampuni ramai-ramai (Amnesti) & hentikan kasus sebelum vonis (Abolisi) tanya DPR."],
+      ["Presidensial vs Parlementer", "Kayak beda pemilik kafe yang sekaligus jadi manajer (Presidensial) dibanding pemilik kafe yang nyewa manajer profesional (Parlementer, manajer bisa diganti kapan saja)."]
     ],
     nkri: [
       ["Kasus latihan", "Kayak urusan cabang minimarket: kepala cabang bebas atur jadwal shift karyawan dan promosi lokal (otonomi daerah), tapi urusan mata uang, hukum pidana, dan pertahanan tetap dipegang kantor pusat."],
-      ["Jebakan soal", "Kayak ketuker antara pindah tugas (dekonsentrasi), serah terima urusan penuh ke daerah (desentralisasi), sama titip kerjain tugas pusat (tugas pembantuan)."]
+      ["Jebakan soal", "Kayak ketuker antara pindah tugas (dekonsentrasi), serah terima urusan penuh ke daerah (desentralisasi), sama titip kerjain tugas pusat (tugas pembantuan)."],
+      ["Batas Laut", "Kayak halaman rumah sendiri: 12 mil itu halaman dalam (kedaulatan penuh), 24 mil itu pagar pengawasan bea/imigrasi, 200 mil ZEE itu kebun ikan milik kita meski orang lain boleh numpang lewat."]
     ],
     bti: [
       ["Kasus latihan", "Kayak grup arisan yang isinya orang dari berbagai suku dan kebiasaan: tetap rukun bukan karena semua dipaksa makan menu yang sama, tapi karena saling hormat pilihan masing-masing."],
-      ["Jebakan soal", "Kayak salah kira kompak itu harus seragam. Padahal Bhinneka itu kayak nasi campur: lauknya beda-beda, justru di situ enaknya, selama tetap satu piring."]
+      ["Jebakan soal", "Kayak salah kira kompak itu harus seragam. Padahal Bhinneka itu kayak nasi campur: lauknya beda-beda, justru di situ enaknya, selama tetap satu piring."],
+      ["Asimilasi, Akulturasi", "Kayak bikin minuman: Asimilasi itu teh dicampur susu sampai warna aslinya melebur jadi baru; Akulturasi itu es campur yang isinya berpadu enak tapi tiap buah tetap kelihatan aslinya."]
     ],
     bhs: [
       ["Kasus latihan", "Kayak nulis chat resmi ke bos dibanding chat ke teman nongkrong: kata yang biasa kita pakai tiap hari (analisa, resiko, praktek) ternyata salah di dokumen resmi (harus analisis, risiko, praktik)."],
@@ -615,7 +625,8 @@
       ["Tabel hafalan 1", "Kayak hafal harga gorengan tanpa kalkulator: tahu 1/4 = 25% dan 1/8 = 12,5% bikin kamu langsung lihat jawaban dalam 3 detik pas orang lain masih bagi susun."],
       ["Tabel hafalan 2", "Kayak kenal muka tetangga sendiri: begitu lihat angka 169 atau 225, otak langsung otomatis ingat itu 13 kuadrat dan 15 kuadrat tanpa perlu mikir lama."],
       ["Tabel hafalan 3", "Kayak hafal kode pos daerah sendiri: angka pangkat tiga (8, 27, 64, 125, 216) sering banget muncul nyamar di soal deret dan akar."],
-      ["5 Salah Kaprah", "Kayak maksa jalan kaki jauh padahal ada motor: banyak peserta ngitung semua angka sampai koma terakhir, padahal cukup pakai taksiran atau cek digit terakhir udah ketemu jawabannya."]
+      ["5 Salah Kaprah", "Kayak maksa jalan kaki jauh padahal ada motor: banyak peserta ngitung semua angka sampai koma terakhir, padahal cukup pakai taksiran atau cek digit terakhir udah ketemu jawabannya."],
+      ["Cara Biasa vs Trik", "Kayak buka botol pakai pembuka botol dibanding pakai gigi: hasilnya sama-sama kebuka, tapi pakai trik aljabar cuma butuh 5 detik tanpa capek."]
     ],
     deret: [
       ["Tabel jenis deret", "Kayak dengerin ketukan lagu: ada yang ketukannya tetap (+3 terus), ada yang makin cepat (x2 terus), ada juga yang dua alat musik main selang-seling (deret 2 larik)."],

@@ -266,6 +266,32 @@
       "_tiu674": 1
     },
     {
+      "q": "Rata-rata nilai 4 siswa adalah 75. Setelah 1 siswa baru bergabung, rata-rata nilai mereka menjadi 78. Berapakah nilai siswa baru tersebut?",
+      "o": [
+        "84",
+        "86",
+        "88",
+        "90",
+        "92"
+      ],
+      "a": 3,
+      "e": "Langkah 1: Hitung jumlah nilai awal 4 siswa = 4 x 75 = 300. Langkah 2: Hitung jumlah nilai baru 5 siswa = 5 x 78 = 390. Langkah 3: Nilai siswa baru = 390 - 300 = 90. Kunci D.",
+      "_tiu674": 1
+    },
+    {
+      "q": "Ani dapat mengetik laporan dalam 6 jam, sedangkan Budi membutuhkan 3 jam untuk laporan yang sama. Jika mereka bekerja bersama-sama, berapa jam laporan itu selesai?",
+      "o": [
+        "1,5 jam",
+        "2 jam",
+        "2,5 jam",
+        "3 jam",
+        "4,5 jam"
+      ],
+      "a": 1,
+      "e": "Langkah 1: Pakai rumus cepat kerja bersama = (A x B) / (A + B). Langkah 2: Masukkan angka = (6 x 3) / (6 + 3) = 18 / 9. Langkah 3: 18 dibagi 9 = 2 jam. Kunci B.",
+      "_tiu674": 1
+    },
+    {
       "q": "Berapakah umur Dina saat ini? (1) Lima tahun lagi umur Dina dua kali umur adiknya sekarang. (2) Selisih umur Dina dan adiknya adalah 8 tahun.",
       "o": [
         "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",

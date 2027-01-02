@@ -265,6 +265,46 @@ header.home .hero .home-logo.skd-a2-hero em {
 html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero span { color: #FFFFFF !important; }
 html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero i { background: #FBBF24; }
 html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero em { color: #CBD5E1 !important; }
+
+/* ==== v706: Pembahasan Lebih Simpel, 1 Font Bersih, 1 Warna Aksen (#SV-VT0N) & Mobile Lega (#SV-S6LE) ==== */
+#lesson .pk-detail,
+#ar .ar-exp,
+.skd-dr-fb {
+  font-family: var(--font, "Figtree", system-ui, -apple-system, sans-serif) !important;
+  font-size: calc(14.5px * var(--fs, 1)) !important;
+  line-height: 1.68 !important;
+  color: #1E293B !important;
+}
+#lesson .pk-detail *,
+#ar .ar-exp *,
+.skd-dr-fb * {
+  font-family: inherit !important;
+}
+#lesson .pk-detail .skd-tiu-tip {
+  background: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+  border-left-color: #102C52 !important;
+  color: #1E293B !important;
+}
+#lesson .pk-detail .skd-tiu-tip b { color: #102C52 !important; }
+html[data-theme="dark"] #lesson .pk-detail,
+html[data-theme="dark"] #ar .ar-exp,
+html[data-theme="dark"] .skd-dr-fb {
+  color: #E2E8F0 !important;
+}
+html[data-theme="dark"] #lesson .pk-detail .skd-tiu-tip {
+  background: rgba(30, 41, 59, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  border-left-color: #60A5FA !important;
+  color: #E2E8F0 !important;
+}
+html[data-theme="dark"] #lesson .pk-detail .skd-tiu-tip b { color: #93C5FD !important; }
+
+@media (max-width: 480px) {
+  #lesson .lc.qz.lt { padding: 14px 12px !important; }
+  #lesson .qz .opt { padding: 12px 12px !important; gap: 10px !important; }
+  #lesson .pk-detail { padding: 13px 12px !important; }
+}
 html.skd-lite body #nav {
   background: #FFFFFF !important;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12) !important;
@@ -14793,3 +14833,43 @@ header.home .hero .home-logo.skd-a2-hero em {
 html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero span { color: #FFFFFF !important; }
 html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero i { background: #FBBF24; }
 html[data-theme="dark"] header.home .hero .home-logo.skd-a2-hero em { color: #CBD5E1 !important; }
+
+/* ==== v706: Pembahasan Lebih Simpel, 1 Font Bersih, 1 Warna Aksen (#SV-VT0N) & Mobile Lega (#SV-S6LE) ==== */
+#lesson .pk-detail,
+#ar .ar-exp,
+.skd-dr-fb {
+  font-family: var(--font, "Figtree", system-ui, -apple-system, sans-serif) !important;
+  font-size: calc(14.5px * var(--fs, 1)) !important;
+  line-height: 1.68 !important;
+  color: #1E293B !important;
+}
+#lesson .pk-detail *,
+#ar .ar-exp *,
+.skd-dr-fb * {
+  font-family: inherit !important;
+}
+#lesson .pk-detail .skd-tiu-tip {
+  background: #F8FAFC !important;
+  border-color: #CBD5E1 !important;
+  border-left-color: #102C52 !important;
+  color: #1E293B !important;
+}
+#lesson .pk-detail .skd-tiu-tip b { color: #102C52 !important; }
+html[data-theme="dark"] #lesson .pk-detail,
+html[data-theme="dark"] #ar .ar-exp,
+html[data-theme="dark"] .skd-dr-fb {
+  color: #E2E8F0 !important;
+}
+html[data-theme="dark"] #lesson .pk-detail .skd-tiu-tip {
+  background: rgba(30, 41, 59, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  border-left-color: #60A5FA !important;
+  color: #E2E8F0 !important;
+}
+html[data-theme="dark"] #lesson .pk-detail .skd-tiu-tip b { color: #93C5FD !important; }
+
+@media (max-width: 480px) {
+  #lesson .lc.qz.lt { padding: 14px 12px !important; }
+  #lesson .qz .opt { padding: 12px 12px !important; gap: 10px !important; }
+  #lesson .pk-detail { padding: 13px 12px !important; }
+}
