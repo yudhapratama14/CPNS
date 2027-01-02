@@ -14109,3 +14109,81 @@ html[data-theme="dark"] #lesson .tabs2 > button[aria-selected="true"] {
     gap: 5px !important;
   }
 }
+
+/* ==== v682: Tombol Lanjut Bagian (.sg-next) Premium & Animasi Halus ==== */
+@keyframes skdSgSheen {
+  0%, 72% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+  82% { opacity: 0.42; }
+  100% { transform: translateX(240%) skewX(-22deg); opacity: 0; }
+}
+#lesson .sg-next {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 9px !important;
+  margin: 26px 0 10px !important;
+}
+#lesson .sg-next > button {
+  position: relative !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 52px !important;
+  padding: 13px 28px !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: linear-gradient(135deg, #0D2545 0%, #173E73 100%) !important;
+  color: #FFFFFF !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 14px 28px -14px rgba(13, 37, 69, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.22s ease, filter 0.18s ease !important;
+}
+#lesson .sg-next > button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  pointer-events: none;
+  animation: skdSgSheen 4.6s ease-in-out infinite;
+}
+#lesson .sg-next > button:hover {
+  transform: translateY(-3px) scale(1.015) !important;
+  box-shadow: 0 20px 34px -14px rgba(13, 37, 69, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  filter: brightness(1.05);
+}
+#lesson .sg-next > button:active {
+  transform: translateY(0) scale(0.97) !important;
+}
+#lesson .sg-next > small,
+#lesson .sg-next > span {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #EEF2F7;
+  color: #475569;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+}
+html[data-theme="dark"] #lesson .sg-next > button {
+  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
+  border-color: rgba(147, 197, 253, 0.28) !important;
+  box-shadow: 0 14px 30px -12px rgba(37, 99, 235, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+html[data-theme="dark"] #lesson .sg-next > small,
+html[data-theme="dark"] #lesson .sg-next > span {
+  background: rgba(30, 41, 59, 0.9);
+  color: #94A3B8;
+}
+html.skd-lite #lesson .sg-next > button::before { animation: none !important; display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #lesson .sg-next > button::before { animation: none !important; display: none; }
+  #lesson .sg-next > button { transition: none !important; }
+}
