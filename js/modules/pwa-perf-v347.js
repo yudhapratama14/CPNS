@@ -347,16 +347,133 @@
     pwaTmr = setTimeout(tick, 280);
   }
 
+  function isManualLiteOff() {
+    return lsGet("skd-lite-mode", "") === "0" || lsGet("skd-eco-cpu", "") === "0" || lsGet("skd-lite", "") === "0";
+  }
+
+  function showAutoLiteToast(msg) {
+    try {
+      if (sessionStorage.getItem("skd-al-toast")) return;
+      sessionStorage.setItem("skd-al-toast", "1");
+      var t = document.createElement("div");
+      t.setAttribute("role", "status");
+      t.style.cssText = "position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:9999;max-width:92vw;padding:10px 16px;border-radius:999px;background:#0F294A;color:#FFF;font:600 12.5px/1.35 system-ui,sans-serif;box-shadow:0 8px 24px rgba(15,23,42,.28);display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+      t.textContent = "⚡ " + msg;
+      document.body.appendChild(t);
+      setTimeout(function () {
+        t.style.transition = "opacity .35s ease";
+        t.style.opacity = "0";
+        setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 380);
+      }, 4200);
+    } catch (_) {}
+  }
+
+  function activateAutoLite(reason, toastMsg) {
+    if (isManualLiteOff()) return false;
+    if (document.documentElement.classList.contains("skd-lite")) return false;
+    window.__skdAutoLiteReason = reason;
+    if (typeof window.__skdSetLite === "function") {
+      window.__skdSetLite(true, false);
+    } else {
+      document.documentElement.classList.add("skd-lite", "eco-cpu");
+      document.querySelectorAll(".skd-lite-btn").forEach(function (b) {
+        b.classList.add("is-on");
+        var st = b.querySelector("b");
+        if (st) st.textContent = "ON";
+      });
+    }
+    if (toastMsg) showAutoLiteToast(toastMsg);
+    return true;
+  }
+
+  function watchBatteryAutoLite() {
+    try {
+      if (!navigator.getBattery) return;
+      navigator.getBattery().then(function (bat) {
+        if (!bat) return;
+        function checkBat() {
+          if (isManualLiteOff()) return;
+          var pct = Math.round((bat.level || 0) * 100);
+          if (!bat.charging && bat.level > 0 && bat.level <= 0.20) {
+            activateAutoLite("battery", "Mode Ringan aktif otomatis · Baterai hemat (" + pct + "%)");
+          } else if (bat.charging && bat.level > 0.25 && window.__skdAutoLiteReason === "battery" && !lsGet("skd-lite-mode", "")) {
+            window.__skdAutoLiteReason = "";
+            if (typeof window.__skdSetLite === "function") window.__skdSetLite(false, false);
+          }
+        }
+        checkBat();
+        bat.addEventListener("levelchange", checkBat);
+        bat.addEventListener("chargingchange", checkBat);
+      }).catch(function () {});
+    } catch (_) {}
+  }
+
+  function watchFpsAutoLite() {
+    try {
+      if (isManualLiteOff() || document.documentElement.classList.contains("skd-lite")) return;
+      if (typeof requestAnimationFrame !== "function" || typeof performance === "undefined") return;
+      var lowStrikes = 0;
+      var sampling = false;
+      var done = false;
+
+      function sampleBurst(onDone) {
+        if (done || sampling || document.hidden || isManualLiteOff() || document.documentElement.classList.contains("skd-lite")) return;
+        sampling = true;
+        var frames = 0;
+        var start = performance.now();
+        function step(now) {
+          if (document.hidden || done) { sampling = false; return; }
+          frames++;
+          var elapsed = now - start;
+          if (elapsed >= 1400) {
+            sampling = false;
+            var fps = (frames * 1000) / Math.max(elapsed, 1);
+            if (fps < 16) {
+              done = true;
+              activateAutoLite("fps", "Mode Ringan aktif otomatis · Biar lebih mulus");
+            } else if (fps < 28) {
+              lowStrikes++;
+              if (lowStrikes >= 2) {
+                done = true;
+                activateAutoLite("fps", "Mode Ringan aktif otomatis · Biar lebih mulus");
+              } else {
+                setTimeout(function () { sampleBurst(); }, 2500);
+              }
+            }
+            if (onDone) onDone(fps);
+            return;
+          }
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      // Burst 1: setelah halaman stabil (3.5 detik), hemat baterai (bukan loop permanen)
+      setTimeout(function () { sampleBurst(); }, 3500);
+
+      // Burst 2: cek 1x saat user mulai scroll/interaksi pertama (misal di HP/iPad saat scroll)
+      var intFired = false;
+      function onFirstInteract() {
+        if (intFired || done) return;
+        intFired = true;
+        window.removeEventListener("scroll", onFirstInteract, { passive: true });
+        window.removeEventListener("touchstart", onFirstInteract, { passive: true });
+        setTimeout(function () { sampleBurst(); }, 450);
+      }
+      window.addEventListener("scroll", onFirstInteract, { passive: true });
+      window.addEventListener("touchstart", onFirstInteract, { passive: true });
+    } catch (_) {}
+  }
+
   function applyNetworkAware() {
     try {
       var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       var slow = !!(conn && (conn.saveData || /^(slow-2g|2g)$/i.test(String(conn.effectiveType || ""))));
       var lowHw = (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4) ||
                   (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4);
-      var manualOff = localStorage.getItem("skd-lite") === "0";
       document.documentElement.classList.toggle("skd-save-data", slow);
-      if ((slow || lowHw) && !manualOff && !document.documentElement.classList.contains("skd-lite")) {
-        document.documentElement.classList.add("skd-lite");
+      if ((slow || lowHw) && !isManualLiteOff() && !document.documentElement.classList.contains("skd-lite")) {
+        activateAutoLite("hw", "");
       }
     } catch (_) {}
   }
@@ -382,6 +499,8 @@
 
   function init() {
     applyNetworkAware();
+    watchBatteryAutoLite();
+    watchFpsAutoLite();
     autoPruneStorage();
     tick();
     setTimeout(handleHash, 220);
