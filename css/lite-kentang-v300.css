@@ -13933,3 +13933,70 @@ html[data-theme="dark"] .skd-tiu-tip {
   color: #DBEAFE;
 }
 html[data-theme="dark"] .skd-tiu-tip b { color: #93C5FD; }
+
+/* ==== v677: Perbandingan Pengguna Gratis vs Saku Pro di Progres Saya ==== */
+.skd-pj-cmp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+@media (max-width: 640px) {
+  .skd-pj-cmp { grid-template-columns: 1fr; }
+}
+.skd-pj-col {
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+}
+.skd-pj-col.is-pro {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+}
+.skd-pj-col-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(15, 23, 42, 0.12);
+}
+.skd-pj-col-hd b { font-size: 13.5px; font-weight: 800; color: #0F172A; }
+.skd-pj-col-hd span {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  color: #334155;
+  white-space: nowrap;
+}
+.skd-pj-col.is-pro .skd-pj-col-hd span {
+  background: #102C52;
+  color: #FFFFFF;
+}
+.skd-pj-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #334155;
+}
+html[data-theme="dark"] .skd-pj-col {
+  background: rgba(30, 41, 59, 0.65);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+html[data-theme="dark"] .skd-pj-col.is-pro {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(96, 165, 250, 0.34);
+}
+html[data-theme="dark"] .skd-pj-col-hd { border-bottom-color: rgba(148, 163, 184, 0.2); }
+html[data-theme="dark"] .skd-pj-col-hd b { color: #F8FAFC; }
+html[data-theme="dark"] .skd-pj-col-hd span { background: #334155; color: #E2E8F0; }
+html[data-theme="dark"] .skd-pj-col.is-pro .skd-pj-col-hd span { background: #2563EB; color: #FFFFFF; }
+html[data-theme="dark"] .skd-pj-col ul { color: #CBD5E1; }

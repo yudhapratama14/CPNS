@@ -247,8 +247,29 @@
       }
       wrap.innerHTML =
         '<div class="skd-pj-card">' +
-          '<div class="skd-pj-hd"><h3>Progres Saya (Rp10.000 Permanen)</h3><span class="skd-pro-tag">Eksklusif</span></div>' +
-          '<p class="skd-pj-sub">Aktifkan sekali untuk membuka seluruh fitur Progres Saya yang tersinkron antar HP dan Laptop: Ringkasan Audio 25 Bab (TWK, TIU, TKP), Profil Pejuang NIP, Jadwal Belajar Otomatis, Perbandingan 2 Tryout, Backup 3 Versi, Ujian Khusus Soal Salah, Cheat-Sheet A4, PDF Pembahasan Tryout, &amp; Rapor Mingguan.</p>' +
+          '<div class="skd-pj-hd"><h3>Progres Saya · Gratis vs Saku Pro</h3><span class="skd-pro-tag">Rp10.000 Permanen</span></div>' +
+          '<p class="skd-pj-sub">Semua materi, latihan soal, drilling harian, tryout CAT 110 soal, dan pembahasan penuh tiap tryout <b>100% gratis</b>. Saku Pro (sekali bayar permanen, bukan langganan) hanya untuk fitur penyimpanan cloud, audio 25 bab, bank soal salah, dan analisis mendalam.</p>' +
+          '<div class="skd-pj-cmp">' +
+            '<div class="skd-pj-col is-free">' +
+              '<div class="skd-pj-col-hd"><b>Pengguna Gratis</b><span>Rp0 · Selamanya</span></div>' +
+              '<ul>' +
+                '<li>✓ 25 bab materi TWK, TIU, TKP + stikman &amp; analogi</li>' +
+                '<li>✓ Latihan Soal per Bab (sesi 10 soal) &amp; Drilling Harian</li>' +
+                '<li>✓ Tryout CAT 110 Soal + <b>Pembahasan penuh tiap TO</b></li>' +
+                '<li>✓ Glosarium 405+ istilah &amp; Mode Offline (PWA)</li>' +
+              '</ul>' +
+            '</div>' +
+            '<div class="skd-pj-col is-pro">' +
+              '<div class="skd-pj-col-hd"><b>Saku Pro (Progres Saya)</b><span>Rp10.000 · 1x Bayar</span></div>' +
+              '<ul>' +
+                '<li>★ Semua fitur Gratis di atas</li>' +
+                '<li>★ <b>Cloud Sync</b> HP &harr; Laptop (Akun Google) + Backup 3 Versi</li>' +
+                '<li>★ <b>Ringkasan Audio Tutor 25 Bab</b> (TWK, TIU, TKP)</li>' +
+                '<li>★ <b>Bank Soal Salah (Buku Salah)</b> lintas latihan &amp; tryout</li>' +
+                '<li>★ Radar Kelemahan, Prediksi Skor, Bandingkan 2 Tryout &amp; Download PDF</li>' +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
           '<div style="margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);font-size:12.5px;line-height:1.5"><b>Pembeli lama (termasuk harga Rp5.000)? Tidak perlu beli lagi!</b> Akun lamamu tetap aktif permanen gratis di sini.</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
             '<button type="button" class="skd-pj-btn pri" id="skdPjUnlock">Aktifkan Progres Saya (Rp10.000)</button>' +
