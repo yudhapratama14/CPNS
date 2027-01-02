@@ -298,6 +298,39 @@
     }
   }
 
+  function mountMobileAppCard() {
+    var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || !!navigator.standalone;
+    var isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent || "") || window.innerWidth <= 768;
+    var peta = document.getElementById("peta");
+    if (!peta || isStandalone || !isMobile) return;
+    if (document.getElementById("skdAppInstallCard")) return;
+    var card = document.createElement("div");
+    card.id = "skdAppInstallCard";
+    card.className = "skd-app-card";
+    card.style.cssText = "margin:16px 0 8px;padding:13px 15px;border-radius:16px;border:1px solid var(--line,#E2E8F0);background:var(--surface,#fff);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap";
+    card.innerHTML =
+      '<div style="min-width:180px;flex:1"><b style="display:block;font-size:14px;margin-bottom:2px">Pasang Saku CPNS Jadi Aplikasi HP</b><small style="font-size:12px;color:var(--mut,#64748B)">Buka layar penuh dari layar utama, lebih cepat, dan bisa belajar offline.</small></div>' +
+      '<button type="button" class="btn" id="skdAppInstallBtn" style="padding:8px 14px;font-size:12.5px">Pasang Aplikasi</button>';
+    peta.appendChild(card);
+    card.querySelector("#skdAppInstallBtn").onclick = function () {
+      if (window.__skdDeferredPwa && typeof window.__skdDeferredPwa.prompt === "function") {
+        window.__skdDeferredPwa.prompt();
+        return;
+      }
+      var pwaBtn = document.querySelector("#pwaBar button, #skdFaqInstallBtn");
+      if (pwaBtn && pwaBtn.offsetParent !== null) { pwaBtn.click(); return; }
+      var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+      var msg = isIos
+        ? "Di Safari iPhone: ketuk tombol Share (kotak panah atas) -> pilih 'Add to Home Screen'."
+        : "Di Chrome Android: ketuk titik tiga kanan atas -> pilih 'Tambahkan ke layar utama' / 'Instal aplikasi'.";
+      if (typeof window.__skdToast === "function") window.__skdToast(msg, 5000);
+      else alert(msg);
+    };
+  }
+  window.addEventListener("beforeinstallprompt", function (ev) {
+    window.__skdDeferredPwa = ev;
+  });
+
   var pwaTmr = 0;
   function tick() {
     pwaTmr = 0;
@@ -307,6 +340,7 @@
     syncOfflineBar();
     guardSwBanner();
     mountCalendarBtn();
+    mountMobileAppCard();
   }
   function schedTick() {
     if (pwaTmr) return;
@@ -318,7 +352,7 @@
     setTimeout(handleHash, 220);
     if (navigator.onLine) scheduleRetry();
     var obs = new MutationObserver(schedTick);
-    obs.observe(document.body, { childList: true, subtree: true });
+    obs.observe(document.body, { childList: true });
     window.addEventListener("skd-pgplus-ready", mountCalendarBtn);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

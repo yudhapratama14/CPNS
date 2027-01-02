@@ -134,7 +134,7 @@
             "Jabatan penerima di lingkungan instansi pemerintah",
             "Nominal uang di atas Rp10 juta per pemberian",
             "Kesepakatan timbal balik (transaksional) sebelumnya",
-            "Keterlibatan pejabat eselon tinggi secara langsung"
+            "Keterlibatan pejabat eselon tinggi secara langsung di instansi"
           ],
           3,
           "Kunci D. Suap selalu bersifat transaksional (ada meeting of minds/janji timbal balik), sedangkan gratifikasi bisa diberikan tanpa kesepakatan awal namun tetap terkait jabatan."
@@ -206,7 +206,7 @@
           "Tindakan berikut ini yang secara hukum BUKAN merupakan bentuk keikutsertaan warga negara dalam upaya bela negara menurut Pasal 9 ayat (2) UU 3/2002 adalah...",
           [
             "Pendidikan kewarganegaraan",
-            "Pelatihan dasar kemiliteran secara wajib",
+            "Pelatihan dasar kemiliteran secara wajib bagi warga negara",
             "Pengabdian sebagai prajurit TNI",
             "Pengabdian sesuai profesi",
             "Aksi sweeping pribadi terhadap pelanggar hukum"
@@ -386,7 +386,7 @@
             "Perjanjian Renville 1948",
             "Konferensi Meja Bundar 1949",
             "Traktat London 1824",
-            "Ordonansi 1939 warisan kolonial"
+            "Ordonansi 1939 warisan hukum kolonial Belanda"
           ],
           0,
           "Kunci A. Deklarasi Djuanda (13 Des 1957) menghapus Ordonansi 1939 (3 mil) dan dikukuhkan secara internasional lewat UNCLOS 1982 (UU 17/1985)."
@@ -459,7 +459,7 @@
           [
             "Pasal 18B ayat (2) UUD NRI 1945",
             "Pasal 36B UUD NRI 1945",
-            "Pasal 27 ayat (3) UUD NRI 1945",
+            "Pasal 27 ayat (3) UUD NRI Tahun 1945",
             "Pasal 30 ayat (1) UUD NRI 1945",
             "Pasal 33 ayat (3) UUD NRI 1945"
           ],
@@ -568,7 +568,7 @@
         mkQ(
           "Kalimat berikut yang TIDAK mengandung kesalahan pleonasme (pemborosan kata) adalah...",
           [
-            "Para tamu undangan sekalian dipersilakan duduk kembali.",
+            "Para tamu undangan sekalian dipersilakan duduk kembali di aula.",
             "Gedung layanan baru itu naik ke atas hingga lima lantai.",
             "Seluruh berkas pelamar wajib diunggah sebelum pukul 17.00.",
             "Ia hanya membutuhkan waktu singkat saja untuk melapor.",
@@ -620,7 +620,7 @@
         mkQ(
           "Rekan kerja mengunggah dokumen berisi NIK dan nomor telepon pemohon layanan ke layanan AI publik gratis agar cepat dirapikan tabelnya. Sikap terbaik Anda sesuai UU PDP adalah...",
           [
-            "Membiarkannya karena dokumen hanya dipakai untuk kerja",
+            "Membiarkannya karena dokumen hanya dipakai untuk keperluan kerja",
             "Ingatkan risiko kebocoran data, minta hapus & pakai alat resmi",
             "Ikut memakai cara yang sama supaya pekerjaan lebih cepat",
             "Melaporkan langsung ke media massa agar jadi pelajaran",
@@ -634,7 +634,7 @@
           [
             "Menghapus ulasan warga tersebut agar reputasi tetap bersih",
             "Tanggapi sopan, klarifikasi jadwal, dan tindak lanjuti keluhan",
-            "Membalas dengan nada tegas bahwa warga kurang teliti membaca",
+            "Membalas dengan nada tegas bahwa warga kurang teliti membaca info",
             "Mengabaikan komentar viral sampai ramai sendiri mereda",
             "Menonaktifkan kolom ulasan publik selama satu bulan penuh"
           ],
@@ -1079,7 +1079,7 @@
         mkQ(
           "Atasan memberi tugas mendadak di luar jam kerja pada hari Jumat sore untuk menyiapkan bahan paparan rapat darurat besok pagi, padahal Anda sudah punya agenda santai bersama teman. Sikap profesional adalah...",
           [
-            "Menolak tegas karena sudah melewati batas jam kerja resmi",
+            "Menolak tegas karena sudah melewati batas jam kerja resmi kantor",
             "Selesaikan bahan paparan prioritas lalu kabari teman baik-baik",
             "Menyanggupi tugas tetapi mengerjakannya seadanya saja",
             "Tidak membalas pesan atasan sampai hari Senin pagi tiba",
@@ -1094,7 +1094,7 @@
             "Ikut pulang lebih awal agar pembagian kerja terasa adil",
             "Ajak bicara empat mata baik-baik, eskalasi bila tak berubah",
             "Menyindir kebiasaan rekan tersebut di grup pesan kantor",
-            "Diam saja dan menanggung seluruh beban kerja setiap hari",
+            "Diam saja dan menanggung seluruh beban kerja loket setiap hari",
             "Langsung menyebarkan catatan absensinya ke unit lain"
           ],
           1,
