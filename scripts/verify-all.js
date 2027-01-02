@@ -49,8 +49,12 @@ function dirKB(d) {
 }
 const cssStat = dirKB("css");
 const jsStat = dirKB("js");
-console.log(`CSS: ${cssStat.files} files (${cssStat.kb} KB) | JS: ${jsStat.files} files (${jsStat.kb} KB)`);
-if (cssStat.kb > 1600) warn(`CSS total exceeds 1600 KB budget (${cssStat.kb} KB)`);
+const bodyHtml = html.slice(html.indexOf("<body"));
+const blockingBody = (bodyHtml.match(/<script\s+src="[^"]+">/g) || []).length;
+console.log(`CSS: ${cssStat.files} files (${cssStat.kb} KB) | JS: ${jsStat.files} files (${jsStat.kb} KB) | Blocking body scripts: ${blockingBody}`);
+if (cssStat.kb > 1650) fail(`CSS total exceeds 1650 KB hard budget (${cssStat.kb} KB)`);
+if (jsStat.kb > 10500) fail(`JS total exceeds 10500 KB hard budget (${jsStat.kb} KB)`);
+if (blockingBody > 0) warn(`${blockingBody} render-blocking <script> found in <body>`);
 
 // 4. #94 Orphan Asset Detector (report only, warn if new orphan appears)
 console.log("\n--- #94 Orphan Asset Check ---");

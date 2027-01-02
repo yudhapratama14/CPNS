@@ -355,6 +355,7 @@
     obs.observe(document.body, { childList: true });
     window.addEventListener("skd-pgplus-ready", mountCalendarBtn);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+  var _rIC = window.requestIdleCallback || function (fn) { return setTimeout(fn, 140); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { _rIC(init); });
+  else _rIC(init);
 })();
