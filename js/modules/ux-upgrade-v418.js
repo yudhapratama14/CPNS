@@ -677,20 +677,9 @@
     document.documentElement.classList.add("skd-clean-ui");
   }
   function mountCleanUiBtn() {
-    var hero = document.querySelector("header.home .hero");
-    if (hero && !document.getElementById("skdCleanTog")) {
-      if (getComputedStyle(hero).position === "static") hero.style.position = "relative";
-      var b = document.createElement("button");
-      b.type = "button";
-      b.id = "skdCleanTog";
-      b.className = "skd-clean-tog";
-      var on = document.documentElement.classList.contains("skd-clean-ui");
-      b.textContent = on ? "Tampilan Ringkas: ON" : "Tampilan Ringkas";
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.setAttribute("title", "Sembunyikan elemen tambahan di Beranda agar lebih bersih & fokus");
-      b.onclick = window.__skdToggleCleanUi;
-      hero.appendChild(b);
-    }
+    // v698: Tombol "Tampilan Ringkas" (#skdCleanTog) di hero Beranda dihapus sesuai permintaan user
+    var oldTog = document.getElementById("skdCleanTog");
+    if (oldTog) oldTog.remove();
     var setBox = document.querySelector("#skdSetOv .skd-set-box, #skdSetOv > div");
     if (setBox && !setBox.querySelector("#skdCleanSetBtn")) {
       var sb = document.createElement("button");
