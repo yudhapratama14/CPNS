@@ -15006,3 +15006,106 @@ html[data-theme="dark"] body:not(.nav-collapsed) #nav .brand-txt small {
   background: transparent !important;
   color: #94A3B8 !important;
 }
+
+/* ==== v720: Tombol Pembahasan Per Paket TO & Daftar Opsi Pembahasan ==== */
+#ar .card.pk .pk-foot {
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+}
+#ar .card.pk .pk-go {
+  flex: 1 1 140px !important;
+}
+#ar .card.pk .pk-rev {
+  flex: none !important;
+  min-height: 39px !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  font-size: 12.8px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  color: #102C52 !important;
+  border-color: #CBD5E1 !important;
+}
+html[data-theme="dark"] #ar .card.pk .pk-rev {
+  color: #E2E8F0 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+@media (max-width: 520px) {
+  #ar .card.pk .pk-go { flex: 1 1 100% !important; }
+  #ar .card.pk .pk-rev,
+  #ar .card.pk .pk-rk { flex: 1 1 calc(50% - 4px) !important; }
+}
+#ar .ar-pk-opts {
+  list-style: none !important;
+  margin: 10px 0 12px !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+#ar .ar-pk-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#ar .ar-pk-opt.is-key {
+  border-color: #16A34A;
+  background: #F0FDF4;
+}
+#ar .ar-pk-lt {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #E2E8F0;
+  color: #0F172A;
+  font-weight: 800;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#ar .ar-pk-opt.is-key .ar-pk-lt {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+#ar .ar-pk-ot { flex: 1; min-width: 0; }
+#ar .ar-pk-sc {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  color: #334155;
+}
+#ar .ar-pk-sc.is-5 {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+html[data-theme="dark"] #ar .ar-pk-opt {
+  background: rgba(30, 41, 59, 0.55);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #E2E8F0;
+}
+html[data-theme="dark"] #ar .ar-pk-opt.is-key {
+  background: rgba(22, 163, 74, 0.16);
+  border-color: #22C55E;
+}
+html[data-theme="dark"] #ar .ar-pk-lt {
+  background: rgba(148, 163, 184, 0.22);
+  color: #F8FAFC;
+}
+html[data-theme="dark"] #ar .ar-pk-sc {
+  background: rgba(148, 163, 184, 0.22);
+  color: #CBD5E1;
+}
