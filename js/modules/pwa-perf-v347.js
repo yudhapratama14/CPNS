@@ -347,7 +347,40 @@
     pwaTmr = setTimeout(tick, 280);
   }
 
+  function applyNetworkAware() {
+    try {
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (!conn) return;
+      var slow = !!conn.saveData || /^(slow-2g|2g)$/i.test(String(conn.effectiveType || ""));
+      document.documentElement.classList.toggle("skd-save-data", slow);
+      if (slow && !document.documentElement.classList.contains("skd-lite")) {
+        document.documentElement.classList.add("skd-lite");
+      }
+    } catch (_) {}
+  }
+
+  function autoPruneStorage() {
+    try {
+      var total = 0;
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        total += (k ? k.length : 0) + (localStorage.getItem(k) || "").length;
+      }
+      // Hanya pangkas cache non-esensial jika total > 3.2 juta karakter (~3.2MB), lindungi data progres user
+      if (total < 3200000) return;
+      ["skd-rk-cache", "skd-rk-cache-ts", "skd-cwv-log"].forEach(function (dk) {
+        try { localStorage.removeItem(dk); } catch (_) {}
+      });
+      var dh = JSON.parse(localStorage.getItem("skd-drill-hist") || "[]");
+      if (Array.isArray(dh) && dh.length > 20) {
+        localStorage.setItem("skd-drill-hist", JSON.stringify(dh.slice(-20)));
+      }
+    } catch (_) {}
+  }
+
   function init() {
+    applyNetworkAware();
+    autoPruneStorage();
     tick();
     setTimeout(handleHash, 220);
     if (navigator.onLine) scheduleRetry();
