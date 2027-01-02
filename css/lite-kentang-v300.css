@@ -14187,3 +14187,144 @@ html.skd-lite #lesson .sg-next > button::before { animation: none !important; di
   #lesson .sg-next > button::before { animation: none !important; display: none; }
   #lesson .sg-next > button { transition: none !important; }
 }
+
+/* ==== v684: Semi Neo-Brutalism (Tactile Editorial) untuk Halaman Materi ==== */
+/* Light Mode */
+#lesson .lprog,
+#lesson .lp-box {
+  border: 2px solid #0F172A !important;
+  border-radius: 16px !important;
+  box-shadow: 4px 4px 0 #CBD5E1 !important;
+}
+#lesson .tabs2 {
+  border: 1.5px solid #0F172A !important;
+  border-radius: 15px !important;
+  background: #F1F5F9 !important;
+  box-shadow: 3px 3px 0 #CBD5E1 !important;
+}
+#lesson .tabs2 > button.is-active,
+#lesson .tabs2 > button.on,
+#lesson .tabs2 > button[aria-selected="true"] {
+  border: 1.5px solid #0F172A !important;
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  box-shadow: 2px 2px 0 #0F172A !important;
+}
+#lesson .skd-inti60 {
+  border: 2px solid #0F172A !important;
+  border-radius: 18px !important;
+  background: #FFFDF7 !important;
+  box-shadow: 4px 4px 0 #F59E0B !important;
+}
+#lesson .skd-i60-trick {
+  border: 1.5px solid #0F172A !important;
+  border-left: 5px solid #D97706 !important;
+  border-radius: 12px !important;
+  box-shadow: 3px 3px 0 #FDE68A !important;
+}
+#lesson details.mc {
+  border: 1.5px solid #0F172A !important;
+  border-radius: 16px !important;
+  background: #FFFFFF !important;
+  box-shadow: 3px 3px 0 #CBD5E1 !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+#lesson details.mc[open] {
+  box-shadow: 4px 4px 0 #102C52 !important;
+}
+#lesson .lc.materi .anx {
+  border: 1.5px solid #0F172A !important;
+  border-left: 5px solid #F59E0B !important;
+  border-radius: 14px !important;
+  background: #FCF9F2 !important;
+  box-shadow: 3px 3px 0 #FDE68A !important;
+}
+#lesson .sg-next > button {
+  border: 2px solid #0F172A !important;
+  border-radius: 16px !important;
+  background: #102C52 !important;
+  box-shadow: 4px 4px 0 #F59E0B !important;
+}
+#lesson .sg-next > button:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0 #F59E0B !important;
+}
+#lesson .sg-next > button:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 2px 2px 0 #F59E0B !important;
+}
+#lesson .lc-act.endcard {
+  border: 2px solid #0F172A !important;
+  border-radius: 18px !important;
+  box-shadow: 4px 4px 0 #CBD5E1 !important;
+}
+#lesson .lc-act.endcard .btn:not(.ec-sec) {
+  border: 2px solid #0F172A !important;
+  box-shadow: 3px 3px 0 #F59E0B !important;
+}
+#lesson .lc-act.endcard .btn.ec-sec {
+  border: 1.5px solid #0F172A !important;
+  box-shadow: 3px 3px 0 #CBD5E1 !important;
+}
+#lesson .lc-act.endcard .btn:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 1px 1px 0 #0F172A !important;
+}
+
+/* Dark Mode Semi Neo-Brutalism */
+html[data-theme="dark"] #lesson .lprog,
+html[data-theme="dark"] #lesson .lp-box {
+  border-color: #475569 !important;
+  box-shadow: 4px 4px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson .tabs2 {
+  border-color: #475569 !important;
+  box-shadow: 3px 3px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson .tabs2 > button.is-active,
+html[data-theme="dark"] #lesson .tabs2 > button.on,
+html[data-theme="dark"] #lesson .tabs2 > button[aria-selected="true"] {
+  border-color: #94A3B8 !important;
+  box-shadow: 2px 2px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson .skd-inti60 {
+  background: #172033 !important;
+  border-color: #64748B !important;
+  box-shadow: 4px 4px 0 #B45309 !important;
+}
+html[data-theme="dark"] #lesson .skd-i60-trick {
+  border-color: #64748B !important;
+  box-shadow: 3px 3px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson details.mc {
+  background: #151F32 !important;
+  border-color: #475569 !important;
+  box-shadow: 3px 3px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson details.mc[open] {
+  border-color: #60A5FA !important;
+  box-shadow: 4px 4px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson .lc.materi .anx {
+  background: #1D2330 !important;
+  border-color: #64748B !important;
+  border-left-color: #F59E0B !important;
+  box-shadow: 3px 3px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson .sg-next > button {
+  background: #2563EB !important;
+  border-color: #93C5FD !important;
+  box-shadow: 4px 4px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson .lc-act.endcard {
+  border-color: #475569 !important;
+  box-shadow: 4px 4px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson .lc-act.endcard .btn:not(.ec-sec) {
+  border-color: #93C5FD !important;
+  box-shadow: 3px 3px 0 #020617 !important;
+}
+html[data-theme="dark"] #lesson .lc-act.endcard .btn.ec-sec {
+  border-color: #475569 !important;
+  box-shadow: 3px 3px 0 #020617 !important;
+}
