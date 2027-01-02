@@ -478,6 +478,78 @@
         '<li><b>Langkah 3 (Sisakan yang Beda):</b> Garis atau titik yang hanya ada di salah satu gambar akan <b>bertahan di Kolom 3</b>!</li>' +
       '</ol>'
     );
+
+    /* ---- v694: 10 Materi TKP BerAKHLAK + Komik Stikman 2-Panel (Salah Paham vs Paham Benar) ---- */
+    add("pel",
+      '<h4>Komplain Viral di Medsos &amp; Batas Empati vs Pelanggaran SOP</h4>' +
+      '<div class="dwg"><svg viewBox="0 0 360 116" width="360" height="116" role="img" aria-label="Komik 2 Panel Salah Paham vs Paham Benar" style="width:100%;max-width:360px;height:auto;margin:4px auto">' +
+        '<rect x="4" y="6" width="170" height="104" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>' +
+        '<text x="89" y="23" text-anchor="middle" font-size="10" font-weight="800" fill="#991B1B">SALAH PAHAM (Skor 2-3)</text>' +
+        '<circle cx="52" cy="48" r="8" fill="#fff" stroke="#102C52" stroke-width="2"/><path d="M52 56v18m0 0l-7 13m7-13l7 13m-7-14l-9 5m9-5l10-4" stroke="#102C52" stroke-width="2" stroke-linecap="round"/>' +
+        '<text x="116" y="54" text-anchor="middle" font-size="9.5" fill="#7F1D1D">Hapus komen /</text>' +
+        '<text x="116" y="67" text-anchor="middle" font-size="9.5" fill="#7F1D1D">selak antrean</text>' +
+        '<text x="116" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991B1B">Langgar SOP!</text>' +
+        '<rect x="186" y="6" width="170" height="104" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>' +
+        '<text x="271" y="23" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">PAHAM BENAR (Skor 5)</text>' +
+        '<circle cx="234" cy="48" r="8" fill="#fff" stroke="#102C52" stroke-width="2"/><path d="M234 56v18m0 0l-7 13m7-13l7 13m-7-14l-9 5m9-5l11-6" stroke="#102C52" stroke-width="2" stroke-linecap="round"/>' +
+        '<text x="298" y="54" text-anchor="middle" font-size="9.5" fill="#14532D">Respon sopan,</text>' +
+        '<text x="298" y="67" text-anchor="middle" font-size="9.5" fill="#14532D">klarifikasi fakta,</text>' +
+        '<text x="298" y="80" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Solusi + Taat SOP</text>' +
+      '</svg></div>' +
+      '<ul>' +
+        '<li><b>Komplain Viral Medsos:</b> tanggapi terbuka dengan tenang &amp; sopan, klarifikasi fakta singkat, lalu ajak penyelesaian konkret lewat kanal resmi (jangan hapus ulasan atau debat emosional).</li>' +
+        '<li><b>Batas Empati vs SOP:</b> wajib bantu kelompok rentan lewat jalur prioritas resmi, namun <b>tegas menolak</b> permintaan menyelak antrean/meloloskan berkas tidak lengkap demi kerabat.</li>' +
+        '<li><b>Beda Skor 5 vs 4:</b> Skor 4 = <i>"Meminta maaf dan mengarahkan warga menunggu."</i> | Skor 5 = <i>"Meminta maaf, menjelaskan estimasi waktu jelas, dan membantu cek berkas agar proses lebih cepat sesuai SOP."</i></li>' +
+      '</ul>'
+    );
+
+    add("jej",
+      '<h4>Kerja Tim Lintas Generasi (Gen Z vs Senior) &amp; Matriks Skor 5 vs 4</h4>' +
+      '<ul>' +
+        '<li><b>Skenario Lintas Generasi:</b> Rekan senior nyaman dengan rapat tatap muka dan catatan kertas, sedangkan tim muda suka koordinasi cepat via aplikasi. <b>Skor 5:</b> menjembatani keduanya dengan panduan ringkas bersama, menghargai pengalaman senior sambil mengenalkan alat kolaborasi secara santun.</li>' +
+        '<li><b>Beda Skor 5 vs 4:</b> Skor 4 = <i>"Mengirim pesan pengingat agar divisi lain segera mengirim data."</i> | Skor 5 = <i>"Menghubungi langsung divisi terkait untuk menanyakan kendala mereka dan menyepakati solusi agar data selesai tepat waktu."</i></li>' +
+      '</ul>'
+    );
+
+    add("sos",
+      '<h4>Kata Kunci Skor 5 vs Skor 1-3 di Sosial Budaya</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Kata Kunci Positif (Skor 5)</th><th>Kata Kunci Pasif / Menghindar (Skor 1-3)</th></tr></thead><tbody>' +
+        '<tr><td><b>Inklusif, adaptif, berbaur, adil tanpa membedakan, menjadi penengah, menghormati adat selama taat hukum.</b></td><td><i>Mengalah diam saja, bergaul dengan kelompok sendiri, menolak penempatan, memaksakan kebiasaan pribadi.</i></td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("tik",
+      '<h4>Keamanan Data (UU PDP), Etika AI &amp; Rekan Gagap Digital</h4>' +
+      '<ul>' +
+        '<li><b>UU PDP &amp; AI Generatif:</b> boleh memakai AI untuk merapikan format/draf umum, tetapi <b>dilarang keras mengunggah NIK, data pribadi warga, atau dokumen rahasia dinas</b> ke layanan AI publik.</li>' +
+        '<li><b>Rekan Lamban/Menolak Sistem Baru:</b> jangan mencemooh (Skor 1) dan jangan mengerjakan terus-menerus untuknya (Skor 4); <b>ajari bertahap dengan sabar dan buatkan panduan ringkas sampai ia mandiri (Skor 5)</b>.</li>' +
+      '</ul>'
+    );
+
+    add("prof",
+      '<h4>Dilema HOTS: Perintah Atasan vs Aturan Resmi</h4>' +
+      '<ol>' +
+        '<li><b>Tetap Pegang Regulasi:</b> jika perintah atasan bertentangan dengan hukum/SOP (misal ubah laporan anggaran), jangan langsung patuh membabi buta dan jangan pula mempermalukan atasan di depan umum.</li>' +
+        '<li><b>Komunikasi Santun &amp; Tertutup (Skor 5):</b> ajak bicara empat mata, sampaikan risiko hukum/audit secara objektif berbasis aturan, dan tawarkan alternatif solusi yang legal.</li>' +
+      '</ol>'
+    );
+
+    add("anti",
+      '<h4>Pembeda Cepat: Intoleransi, Radikalisme, Ekstremisme &amp; Terorisme</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Tingkatan</th><th>Ciri Utama</th><th>Contoh di Lingkungan Kerja</th></tr></thead><tbody>' +
+        '<tr><td><b>Intoleransi</b></td><td>Tidak mau menghormati perbedaan keyakinan/latar belakang.</td><td>Menolak bekerja satu tim dengan rekan berbeda agama/suku.</td></tr>' +
+        '<tr><td><b>Radikalisme</b></td><td>Ingin mengubah dasar negara/tatanan secara drastis &amp; ekstrem.</td><td>Mengajak rekan menolak Pancasila dan menganggap sistem negara haram.</td></tr>' +
+        '<tr><td><b>Ekstremisme</b></td><td>Sikap fanatik melampaui batas wajar dan membenarkan tindakan keras.</td><td>Menyebar propaganda kebencian ekstrem yang memicu perpecahan.</td></tr>' +
+        '<tr><td><b>Terorisme</b></td><td>Penggunaan kekerasan/ancaman untuk menimbulkan rasa takut luas.</td><td>Aksi serangan, ancaman bom, atau pendanaan jaringan teror.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    ["pel", "jej", "sos", "tik", "prof", "anti"].forEach(function (tkpId) {
+      add(tkpId,
+        '<h4>Checklist Tes 3 Detik Opsi Skor 5 TKP</h4>' +
+        '<p>Sebelum klik jawaban, cek 3 syarat ini pada opsi yang paling mirip: <b>[1] Proaktif</b> (langsung bergerak, bukan menunggu/diam), <b>[2] Solutif Konkret</b> (menyelesaikan akar masalah, bukan sekadar minta maaf), dan <b>[3] Taat Aturan/SOP</b> (tidak melanggar hukum atau etika ASN). Opsi yang lolos ketiganya = <b>Skor 5!</b></p>'
+      );
+    });
   }
 
   /* ---- 1a-2. Analogi bahasa sehari-hari di semua kartu materi (TWK tambahan, 11 bab TIU, 6 bab TKP) ---- */
@@ -1058,6 +1130,23 @@
     mountMaterialMarks(mat, sid);
     // v663: Pastikan semua kartu materi punya kotak Analogi bahasa sehari-hari
     ensureCardAnalogies(mat, sid);
+    // v694: Tombol bersih Buka Semua / Tutup Semua kartu materi
+    if (!mat.querySelector("#skdToggleAllMc") && mat.querySelectorAll("details.mc").length >= 3) {
+      var tBtn = document.createElement("button");
+      tBtn.type = "button";
+      tBtn.id = "skdToggleAllMc";
+      tBtn.className = "skd-mk-flt";
+      tBtn.style.marginBottom = "10px";
+      tBtn.textContent = "Buka Semua Kartu";
+      tBtn.onclick = function () {
+        var all = mat.querySelectorAll("details.mc");
+        var anyClosed = Array.prototype.some.call(all, function (d) { return !d.open; });
+        all.forEach(function (d) { d.open = anyClosed; });
+        tBtn.textContent = anyClosed ? "Tutup Semua Kartu" : "Buka Semua Kartu";
+      };
+      var firstCard = mat.querySelector(":scope > .sgrp, :scope > details.mc");
+      if (firstCard) mat.insertBefore(tBtn, firstCard);
+    }
   }
 
   var MK_KEY = "skd-mat-marks-v1";
