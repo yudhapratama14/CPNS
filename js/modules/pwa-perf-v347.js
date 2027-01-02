@@ -350,10 +350,12 @@
   function applyNetworkAware() {
     try {
       var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      if (!conn) return;
-      var slow = !!conn.saveData || /^(slow-2g|2g)$/i.test(String(conn.effectiveType || ""));
+      var slow = !!(conn && (conn.saveData || /^(slow-2g|2g)$/i.test(String(conn.effectiveType || ""))));
+      var lowHw = (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4) ||
+                  (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4);
+      var manualOff = localStorage.getItem("skd-lite") === "0";
       document.documentElement.classList.toggle("skd-save-data", slow);
-      if (slow && !document.documentElement.classList.contains("skd-lite")) {
+      if ((slow || lowHw) && !manualOff && !document.documentElement.classList.contains("skd-lite")) {
         document.documentElement.classList.add("skd-lite");
       }
     } catch (_) {}

@@ -5,6 +5,7 @@
   "description": "Saku CPNS - Aplikasi Belajar & Tryout SKD CPNS 2026/2027",
   "scripts": {
     "verify": "node scripts/verify-all.js",
+    "perf": "node scripts/perf-check.js",
     "ci": "node scripts/ci-check.js",
     "smoke": "node scripts/smoke-check.js",
     "bump": "node scripts/bump.js",

@@ -14377,3 +14377,23 @@ summary,
 .skd-dr-opt {
   touch-action: manipulation;
 }
+
+/* ==== v691: Mode HP Kentang (skd-lite) & Overscroll Contain Modal ==== */
+.skd-sv-card,
+.skd-drill-box,
+.pd-box,
+.ar-pause-card,
+.ar-nav {
+  overscroll-behavior: contain;
+}
+html.skd-lite *,
+html.skd-lite *::before,
+html.skd-lite *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html.skd-lite .cf-box {
+  display: none !important;
+}
