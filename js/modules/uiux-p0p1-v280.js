@@ -240,41 +240,7 @@
       }
     }
 
-    // P1 #22: Tryout Review Quick Filters ("Semua", "Salah & Kosong", "TKP Skor < 5")
-    var revs = Array.prototype.slice.call(ar.querySelectorAll(".ar-rev"));
-    if (revs.length > 0 && !ar.querySelector(".skd-rev-filters")) {
-      var bar = document.createElement("div");
-      bar.className = "skd-rev-filters";
-      var wrongN = revs.filter(function (r) {
-        var st = r.getAttribute("data-s") || "";
-        return st === "wr" || st === "kos" || r.classList.contains("st-wr") || r.classList.contains("st-kos");
-      }).length;
-      var tkpLowN = revs.filter(function (r) {
-        return r.getAttribute("data-g") === "tkp" && !/✓ Benar/.test(r.textContent || "");
-      }).length;
-
-      bar.innerHTML =
-        '<button type="button" class="skd-qz-pill is-on" data-rf="all">Semua (' + revs.length + ')</button>' +
-        '<button type="button" class="skd-qz-pill" data-rf="wrong">Salah &amp; Kosong (' + wrongN + ')</button>' +
-        '<button type="button" class="skd-qz-pill" data-rf="tkp">TKP Skor &lt; 5 (' + tkpLowN + ')</button>';
-
-      revs[0].insertAdjacentElement("beforebegin", bar);
-      bar.addEventListener("click", function (ev) {
-        var b = ev.target && ev.target.closest && ev.target.closest("[data-rf]");
-        if (!b) return;
-        var mode = b.getAttribute("data-rf");
-        bar.querySelectorAll("[data-rf]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
-        revs.forEach(function (r) {
-          if (mode === "all") { r.hidden = false; return; }
-          if (mode === "wrong") {
-            var st = r.getAttribute("data-s") || "";
-            r.hidden = !(st === "wr" || st === "kos" || r.classList.contains("st-wr") || r.classList.contains("st-kos"));
-          } else if (mode === "tkp") {
-            r.hidden = !(r.getAttribute("data-g") === "tkp" && !/✓ Benar/.test(r.textContent || ""));
-          }
-        });
-      });
-    }
+    // P1 #22: Filter status pembahasan ditangani penuh oleh arena.js (.ar-rv-bar: Semua, Benar, Salah, Kosong)
   }
 
   // P1 #20: Auto-close mobile CAT grid drawer on number tap

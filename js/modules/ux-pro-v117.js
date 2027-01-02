@@ -81,7 +81,7 @@
     jb.className = "skd-jump-bad";
     jb.textContent = "↴ Lompat ke Salah";
     jb.addEventListener("click", function () {
-      var bad = document.querySelector("#ar .ar-rev.bad, #ar .ar-revcard.bad");
+      var bad = document.querySelector("#ar .ar-rev.st-s, #ar .ar-rev.st-k, #ar .ar-rev.bad, #ar .ar-revcard.bad");
       if (bad) bad.scrollIntoView({ behavior: "smooth", block: "center" });
       else jb.textContent = "✓ Tidak ada salah!";
     });

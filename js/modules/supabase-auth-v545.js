@@ -503,9 +503,23 @@
             try {
               var ah = JSON.parse(v);
               if (Array.isArray(ah)) {
-                v = JSON.stringify(ah.slice(-25).map(function (r) {
+                var hsigFn = function (x) {
+                  if (!x) return "";
+                  var h = 5381, t = (x.id || "") + "|" + (x.q || "") + "|" + JSON.stringify(x.o || []);
+                  for (var hi = 0; hi < t.length; hi++) h = (h * 33 ^ t.charCodeAt(hi)) >>> 0;
+                  return h.toString(36);
+                };
+                v = JSON.stringify(ah.slice(0, 25).map(function (r) {
                   if (!r || typeof r !== "object") return r;
-                  return { t: r.t, pk: r.pk, total: r.total, tmax: r.tmax, twk: r.twk, tiu: r.tiu, tkp: r.tkp, d: r.d, ok: r.ok };
+                  var outR = { id: r.id, t: r.t, pk: r.pk, prof: r.prof, total: r.total, tmax: r.tmax, allOk: r.allOk, twk: r.twk, tiu: r.tiu, tkp: r.tkp };
+                  if (Array.isArray(r.all) && r.all.length) {
+                    outR.ans = r.all.map(function (z) { return z && z.a !== undefined ? z.a : -1; });
+                    outR.sg = r.all.map(function (z) { return hsigFn(z && z.x); });
+                  } else if (Array.isArray(r.ans) && Array.isArray(r.sg)) {
+                    outR.ans = r.ans;
+                    outR.sg = r.sg;
+                  }
+                  return outR;
                 }));
               }
             } catch (e) {}
@@ -640,14 +654,29 @@
         try {
           var ca = JSON.parse(cv), la = JSON.parse(lv);
           if (Array.isArray(ca) && Array.isArray(la)) {
-            var seen = {}, out = [];
+            var byId = {}, order = [];
+            var histRank = function (it) {
+              if (!it || typeof it !== "object") return 0;
+              if (Array.isArray(it.all) && it.all.length) return 3;
+              if (Array.isArray(it.ans) && it.ans.length && Array.isArray(it.sg) && it.sg.length) return 2;
+              if (Array.isArray(it.rev) && it.rev.length) return 1;
+              return 0;
+            };
+            var upgraded = false;
             la.concat(ca).forEach(function (item) {
               if (!item) return;
               var id = item.t ? String(item.t) : (item.q ? String(item.q).slice(0, 60) : JSON.stringify(item).slice(0, 60));
-              if (!seen[id]) { seen[id] = 1; out.push(item); }
+              if (!byId[id]) {
+                byId[id] = item;
+                order.push(id);
+              } else if (k === "arena-hist" && histRank(item) > histRank(byId[id])) {
+                byId[id] = item;
+                upgraded = true;
+              }
             });
-            if (out.length > la.length) {
-              if (out.length > 120) out = out.slice(-120);
+            var out = order.map(function (id) { return byId[id]; });
+            if (out.length > la.length || upgraded) {
+              if (out.length > 120) out = k === "arena-hist" ? out.slice(0, 120) : out.slice(-120);
               lset(k, JSON.stringify(out));
               applied++;
               if (k === "arena-hist" || k === "skd-drill-hist") hadCoreUpdate = true;
