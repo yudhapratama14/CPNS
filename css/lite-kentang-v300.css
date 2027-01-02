@@ -14000,3 +14000,112 @@ html[data-theme="dark"] .skd-pj-col-hd b { color: #F8FAFC; }
 html[data-theme="dark"] .skd-pj-col-hd span { background: #334155; color: #E2E8F0; }
 html[data-theme="dark"] .skd-pj-col.is-pro .skd-pj-col-hd span { background: #2563EB; color: #FFFFFF; }
 html[data-theme="dark"] .skd-pj-col ul { color: #CBD5E1; }
+
+/* ==== v681: Header Halaman Materi Premium, Bersih & Zero Duplikat ==== */
+/* 1. Hapus elemen duplikat yang bikin penuh (Estimasi baca ke-3 & tombol Fokus ke-2) */
+#lesson .skd-read-time,
+#lesson .skd-meta-bar #skdFocusBtn {
+  display: none !important;
+}
+
+/* 2. Tipografi judul bab & meta info yang lega */
+#lesson > h2,
+#lesson .lhd h2 {
+  font-size: clamp(26px, 3.6vw, 34px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
+  margin: 14px 0 6px !important;
+  color: #0F172A;
+}
+html[data-theme="dark"] #lesson > h2,
+html[data-theme="dark"] #lesson .lhd h2 {
+  color: #F8FAFC;
+}
+
+/* 3. Kartu Progres & Tujuan Materi lebih proporsional dan modern */
+#lesson .lprog,
+#lesson .lp-box {
+  border-radius: 18px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 10px 26px -20px rgba(15, 23, 42, 0.28) !important;
+  padding: 16px 18px !important;
+  margin: 14px 0 16px !important;
+}
+html[data-theme="dark"] #lesson .lprog,
+html[data-theme="dark"] #lesson .lp-box {
+  background: #162235 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.55) !important;
+}
+#lesson .lprog .btn,
+#lesson .lp-box .btn {
+  padding: 9px 18px !important;
+  border-radius: 999px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 18px -10px rgba(16, 44, 82, 0.5) !important;
+}
+
+/* 4. Segmented Control Tab Utama (Materi lengkap | Latihan soal | Lab Interaktif) */
+#lesson .tabs2 {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
+  gap: 6px !important;
+  padding: 5px !important;
+  margin: 14px 0 18px !important;
+  border-radius: 16px !important;
+  background: #EEF2F7 !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+}
+#lesson .tabs2 > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #475569 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+}
+#lesson .tabs2 > button:hover:not(.is-active):not(.on):not([aria-selected="true"]) {
+  color: #0F172A !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+#lesson .tabs2 > button.is-active,
+#lesson .tabs2 > button.on,
+#lesson .tabs2 > button[aria-selected="true"] {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  font-weight: 800 !important;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+}
+html[data-theme="dark"] #lesson .tabs2 {
+  background: #0F172A !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+html[data-theme="dark"] #lesson .tabs2 > button {
+  color: #94A3B8 !important;
+}
+html[data-theme="dark"] #lesson .tabs2 > button.is-active,
+html[data-theme="dark"] #lesson .tabs2 > button.on,
+html[data-theme="dark"] #lesson .tabs2 > button[aria-selected="true"] {
+  background: #1E293B !important;
+  color: #FFFFFF !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.55) !important;
+}
+@media (max-width: 480px) {
+  #lesson .tabs2 > button {
+    padding: 9px 8px !important;
+    font-size: 12.5px !important;
+    gap: 5px !important;
+  }
+}
