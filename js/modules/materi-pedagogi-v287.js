@@ -304,6 +304,180 @@
       '</svg></div>' +
       '<p><b>Kasus BKN:</b> Kapal ikan asing menangkap ikan di jarak 150 mil dari garis pangkal tanpa izin. Tindakan ini melanggar <b>hak berdaulat Indonesia di ZEE (200 mil)</b> sehingga kapal dapat ditangkap dan diproses hukum, meski kapal asing tetap punya hak melintas damai di ZEE.</p>'
     );
+
+    /* ---- v693: 15 Materi TIU & Trik Hitung Cepat BKN 674/2026 ---- */
+    add("hitung",
+      '<h4>Perbandingan Langsung: Cara Biasa vs Trik 15 Detik</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Soal TIU</th><th>Cara Biasa (Lama)</th><th>Trik 15 Detik (Anti-Hitung Panjang)</th></tr></thead><tbody>' +
+        '<tr><td><b>2026&sup2; &minus; 2025&sup2;</b></td><td>Kalikan 2026&times;2026 lalu kurangi 2025&times;2025 (butuh 2 menit).</td><td>Pakai <b>a&sup2;&minus;b&sup2; = (a+b)(a&minus;b)</b> = (4051)(1) = <b>4051</b> (5 detik!).</td></tr>' +
+        '<tr><td><b>37,5% &times; 480</b></td><td>37,5/100 &times; 480 pakai perkalian susun desimal.</td><td>Ingat <b>37,5% = 3/8</b> &rarr; 480/8 = 60 &rarr; 60&times;3 = <b>180</b>.</td></tr>' +
+        '<tr><td><b>125 &times; 32</b></td><td>Perkalian susun 3 digit &times; 2 digit.</td><td>Ubah 125 = 1000/8 &rarr; 32/8 = 4 &rarr; 4&times;1000 = <b>4000</b>.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("hitung",
+      '<h4>Tabel Konversi Cepat: Pecahan, Desimal &amp; Persen Istimewa</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Kelompok</th><th>Pecahan</th><th>Desimal</th><th>Persen</th></tr></thead><tbody>' +
+        '<tr><td><b>Per-3</b></td><td>1/3 &middot; 2/3</td><td>0,333 &middot; 0,667</td><td><b>33,33% &middot; 66,67%</b></td></tr>' +
+        '<tr><td><b>Per-4</b></td><td>1/4 &middot; 3/4</td><td>0,25 &middot; 0,75</td><td><b>25% &middot; 75%</b></td></tr>' +
+        '<tr><td><b>Per-5</b></td><td>1/5 &middot; 2/5 &middot; 3/5 &middot; 4/5</td><td>0,2 &middot; 0,4 &middot; 0,6 &middot; 0,8</td><td><b>20% &middot; 40% &middot; 60% &middot; 80%</b></td></tr>' +
+        '<tr><td><b>Per-6</b></td><td>1/6 &middot; 5/6</td><td>0,167 &middot; 0,833</td><td><b>16,67% &middot; 83,33%</b></td></tr>' +
+        '<tr><td><b>Per-8 (Wajib!)</b></td><td>1/8 &middot; 3/8 &middot; 5/8 &middot; 7/8</td><td>0,125 &middot; 0,375 &middot; 0,625 &middot; 0,875</td><td><b>12,5% &middot; 37,5% &middot; 62,5% &middot; 87,5%</b></td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("deret",
+      '<h4>Panduan Visual: Membaca Deret 2-Larik &amp; 3-Larik</h4>' +
+      '<div class="dwg"><svg viewBox="0 0 360 105" width="360" height="105" role="img" aria-label="Ilustrasi Deret 2-Larik" style="width:100%;max-width:360px;height:auto;margin:4px auto">' +
+        '<path d="M36 44 Q80 12 124 44" fill="none" stroke="#2563EB" stroke-width="2.2"/>' +
+        '<path d="M124 44 Q168 12 212 44" fill="none" stroke="#2563EB" stroke-width="2.2"/>' +
+        '<path d="M212 44 Q256 12 300 44" fill="none" stroke="#2563EB" stroke-width="2.2"/>' +
+        '<text x="80" y="20" text-anchor="middle" font-size="10" font-weight="800" fill="#1D4ED8">+3</text>' +
+        '<text x="168" y="20" text-anchor="middle" font-size="10" font-weight="800" fill="#1D4ED8">+3</text>' +
+        '<text x="256" y="20" text-anchor="middle" font-size="10" font-weight="800" fill="#1D4ED8">+3</text>' +
+        '<path d="M80 64 Q124 96 168 64" fill="none" stroke="#D97706" stroke-width="2.2"/>' +
+        '<path d="M168 64 Q212 96 256 64" fill="none" stroke="#D97706" stroke-width="2.2"/>' +
+        '<text x="124" y="94" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">&times;2</text>' +
+        '<text x="212" y="94" text-anchor="middle" font-size="10" font-weight="800" fill="#B45309">&times;2</text>' +
+        '<text x="36" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">4</text>' +
+        '<text x="80" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">5</text>' +
+        '<text x="124" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">7</text>' +
+        '<text x="168" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">10</text>' +
+        '<text x="212" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">10</text>' +
+        '<text x="256" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#B45309">20</text>' +
+        '<text x="300" y="58" text-anchor="middle" font-size="14" font-weight="800" fill="#1D4ED8">13</text>' +
+      '</svg></div>' +
+      '<p><b>Ciri Cepat:</b> Jika angka di deret naik-turun atau panjang (8-12 suku), langsung tarik garis lengkung loncat 1 angka (2-larik) atau loncat 2 angka (3-larik)!</p>'
+    );
+
+    add("deret",
+      '<h4>Latihan Mini: Tebak Pola dalam 10 Detik</h4>' +
+      '<ol>' +
+        '<li><b>2, 5, 10, 17, 26, ...</b> (pola selisih +3, +5, +7, +9)</li>' +
+        '<li><b>3, 4, 7, 11, 18, ...</b> (pola Fibonacci: jumlah 2 suku sebelumnya)</li>' +
+        '<li><b>A, D, G, J, M, ...</b> (pola huruf +3 langkah)</li>' +
+        '<li><b>100, 95, 85, 70, 50, ...</b> (pola turun bertingkat -5, -10, -15, -20)</li>' +
+      '</ol>' +
+      '<details class="anx-d" style="margin-top:8px"><summary>Cek Kunci 4 Soal Kilat</summary><div style="padding:8px 12px;font-size:13px">1) <b>37</b> (+11) &middot; 2) <b>29</b> (11+18) &middot; 3) <b>P</b> (13+3=16) &middot; 4) <b>25</b> (50-25).</div></details>'
+    );
+
+    add("analitis",
+      '<h4>Sketsa Cepat Meja Bundar (Jam 12, 3, 6, 9)</h4>' +
+      '<div class="dwg"><svg viewBox="0 0 260 130" width="260" height="130" role="img" aria-label="Sketsa Meja Bundar" style="width:100%;max-width:260px;height:auto;margin:4px auto">' +
+        '<circle cx="130" cy="65" r="36" fill="#F8FAFC" stroke="#102C52" stroke-width="2"/>' +
+        '<text x="130" y="69" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">MEJA</text>' +
+        '<circle cx="130" cy="18" r="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/><text x="130" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">A</text>' +
+        '<circle cx="184" cy="65" r="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/><text x="184" y="69" text-anchor="middle" font-size="10" font-weight="800" fill="#78350F">B</text>' +
+        '<circle cx="130" cy="112" r="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/><text x="130" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="#14532D">C</text>' +
+        '<circle cx="76" cy="65" r="12" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.8"/><text x="76" y="69" text-anchor="middle" font-size="10" font-weight="800" fill="#831843">D</text>' +
+      '</svg></div>' +
+      '<p><b>Aturan Wajib:</b> Kunci 1 orang jangkar (A) di jam 12. Karena semua menghadap ke pusat meja, <b>sebelah kanan A adalah jam 9 (D)</b> dan <b>sebelah kiri A adalah jam 3 (B)</b>!</p>'
+    );
+
+    add("silo",
+      '<h4>Diagram Euler: Negasi Kuantor (Semua vs Sebagian)</h4>' +
+      '<div class="dwg"><svg viewBox="0 0 320 96" width="320" height="96" role="img" aria-label="Diagram Euler Kuantor" style="width:100%;max-width:320px;height:auto;margin:4px auto">' +
+        '<circle cx="80" cy="48" r="36" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>' +
+        '<circle cx="80" cy="52" r="18" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="1.8"/>' +
+        '<text x="80" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3A8A">A</text>' +
+        '<text x="80" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">Semua A = B</text>' +
+        '<text x="160" y="52" text-anchor="middle" font-size="13" font-weight="800" fill="#D97706">&harr;</text>' +
+        '<circle cx="222" cy="48" r="28" fill="#FEF3C7" fill-opacity="0.7" stroke="#D97706" stroke-width="2"/>' +
+        '<circle cx="258" cy="48" r="28" fill="#FEE2E2" fill-opacity="0.7" stroke="#DC2626" stroke-width="2"/>' +
+        '<text x="210" y="52" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400E">Ada A</text>' +
+        '<text x="272" y="52" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991B1B">B</text>' +
+        '<text x="240" y="90" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991B1B">Negasi: Sebagian A bukan B</text>' +
+      '</svg></div>' +
+      '<p><b>Jangan Tertipu:</b> Ingkaran dari <i>"Semua ASN disiplin"</i> <b>BUKAN</b> "Semua ASN tidak disiplin", melainkan <b>"Sebagian/Ada ASN yang tidak disiplin"</b>.</p>'
+    );
+
+    add("banding",
+      '<h4>5 Jebakan Bilangan Negatif &amp; Pecahan (0 &lt; x &lt; 1) di X vs Y</h4>' +
+      '<ol>' +
+        '<li><b>Pecahan dikuadratkan makin kecil:</b> Jika x = 1/2, maka x&sup2; = 1/4, jadi <b>x&sup2; &lt; x</b>!</li>' +
+        '<li><b>Akar kuadrat punya 2 nilai:</b> Jika x&sup2; = 16, maka x bisa <b>+4 atau &minus;4</b> (bukan cuma 4).</li>' +
+        '<li><b>Kali bilangan negatif membalik tanda:</b> Jika a &gt; b, maka &minus;2a <b>&lt;</b> &minus;2b.</li>' +
+        '<li><b>Pangkat genap vs ganjil bilangan negatif:</b> (&minus;2)&sup2; = +4, tapi (&minus;2)&sup3; = &minus;8.</li>' +
+        '<li><b>Variabel bisa 0:</b> Jika tidak ada syarat x &ne; 0, uji x = 0 karena 5x = 10x sama-sama 0!</li>' +
+      '</ol>'
+    );
+
+    add("banding",
+      '<h4>Panduan 1-2-3 Kecukupan Data (Untuk yang Sudah Lama Tidak Sekolah)</h4>' +
+      '<ol>' +
+        '<li><b>Langkah 1 (Tutup Pernyataan 2):</b> Baca soal + Pernyataan (1) saja. Apakah jawabannya sudah pasti 1 angka tunggal? (Kamu TIDAK perlu menghitung sampai selesai, cukup yakin "bisa ketemu pasti").</li>' +
+        '<li><b>Langkah 2 (Tutup Pernyataan 1):</b> Sekarang baca soal + Pernyataan (2) saja. Apakah cukup sendiri?</li>' +
+        '<li><b>Langkah 3 (Putuskan):</b> Jika (1) cukup &amp; (2) tidak &rarr; <b>A</b>; (2) saja cukup &rarr; <b>B</b>; Keduanya masing-masing cukup &rarr; <b>D</b>; Harus digabung baru cukup &rarr; <b>C</b>; Digabung tetap kurang &rarr; <b>E</b>.</li>' +
+      '</ol>'
+    );
+
+    add("cerita",
+      '<h4>Rumus Cepat Belanja Harian: Diskon Bertingkat, Untung-Rugi &amp; Bunga</h4>' +
+      '<ul>' +
+        '<li><b>Diskon Bertingkat (mis. 20% + 10%):</b> Bayar = (100%-20%) &times; (100%-10%) = 80% &times; 90% = <b>72%</b> (total diskon 28%, BUKAN 30%!).</li>' +
+        '<li><b>Untung / Rugi Cepat:</b> Harga Jual = Harga Beli &times; (100% &plusmn; %U/R). Contoh: beli Rp200.000 untung 15% &rarr; 200.000 &times; 1,15 = <b>Rp230.000</b>.</li>' +
+        '<li><b>Bunga Tunggal Bank:</b> Bunga = Modal &times; (Bulan/12) &times; %Bunga/tahun.</li>' +
+      '</ul>'
+    );
+
+    add("cerita",
+      '<h4>Perbandingan Visual: Kapan Senilai vs Berbalik Nilai?</h4>' +
+      '<div class="tbw"><table class="tb"><thead><tr><th>Jenis</th><th>Ciri Logika</th><th>Rumus Cepat</th><th>Contoh Kasus</th></tr></thead><tbody>' +
+        '<tr><td><b>Senilai</b></td><td>A naik &rarr; B ikut naik</td><td><b>Kali Silang</b> (a1/b1 = a2/b2)</td><td>Jarak tempuh vs bensin; jumlah barang vs total harga.</td></tr>' +
+        '<tr><td><b>Berbalik Nilai</b></td><td>A naik &rarr; B malah turun</td><td><b>Kali Lurus</b> (a1&times;b1 = a2&times;b2)</td><td>Jumlah pekerja vs hari selesai; jumlah ternak vs habis pakan; kecepatan vs waktu.</td></tr>' +
+      '</tbody></table></div>'
+    );
+
+    add("cerita",
+      '<h4>5 Kesalahan Hitung Paling Sering Terjadi Saat Panik CAT</h4>' +
+      '<ol>' +
+        '<li><b>Lupa menyamakan satuan:</b> kecepatan km/jam tapi waktu masih dalam menit (lupa bagi 60).</li>' +
+        '<li><b>Salah baca kalimat tanya akhir:</b> soal menanyakan <i>"tambahan pekerja"</i> (5 orang), tapi menjawab <i>"total pekerja"</i> (20 orang).</li>' +
+        '<li><b>Menjumlahkan diskon ganda langsung:</b> 50% + 20% dianggap 70%, padahal 60%.</li>' +
+        '<li><b>Salah penyebut persen kenaikan:</b> persen naik wajib dibagi <b>nilai AWAL</b>, bukan nilai akhir.</li>' +
+        '<li><b>Terlalu lama menghitung detail:</b> tidak memakai pembulatan atau cek digit akhir saat opsi berjauhan.</li>' +
+      '</ol>'
+    );
+
+    add("ctabel",
+      '<h4>Trik Membaca Tabel Data Besar Tanpa Kalkulator</h4>' +
+      '<ul>' +
+        '<li><b>Coret Ribuan (000):</b> Jika angka di tabel Rp12.500.000 dan Rp15.000.000, coret semua nol yang sama menjadi <b>12,5 dan 15</b> agar hitungan langsung ringan.</li>' +
+        '<li><b>Pembulatan Aman:</b> Jika opsi jawaban berjarak jauh (misal 14%, 22%, 31%), bulatkan angka ke puluhan terdekat (misal 198 jadi 200) untuk hemat 40 detik.</li>' +
+      '</ul>'
+    );
+
+    add("figanalogi",
+      '<h4>Bedakan Rotasi (Putar) vs Pencerminan (Balik)</h4>' +
+      '<ul>' +
+        '<li><b>Rotasi (90&deg; / 180&deg; / 270&deg;):</b> Bentuk hanya diputar seperti jarum jam. Arah lekukan huruf (misal huruf <b>L</b> atau <b>F</b>) tetap searah, tidak terbalik.</li>' +
+        '<li><b>Pencerminan (Horizontal / Vertikal):</b> Bentuk dibalik seperti melihat cermin. Huruf <b>F</b> menghadap kanan langsung berbalik menghadap kiri!</li>' +
+      '</ul>'
+    );
+
+    add("figanalogi",
+      '<h4>Ilustrasi Jaring-Jaring Kubus 3D: Pasangan Sisi Berhadapan</h4>' +
+      '<div class="dwg"><svg viewBox="0 0 260 120" width="260" height="120" role="img" aria-label="Jaring Kubus 3D Warna Senada" style="width:100%;max-width:260px;height:auto;margin:4px auto">' +
+        '<rect x="70" y="10" width="34" height="34" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><text x="87" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A">1</text>' +
+        '<rect x="36" y="44" width="34" height="34" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="53" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#78350F">2</text>' +
+        '<rect x="70" y="44" width="34" height="34" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text x="87" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#14532D">3</text>' +
+        '<rect x="104" y="44" width="34" height="34" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><text x="121" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#78350F">2&prime;</text>' +
+        '<rect x="138" y="44" width="34" height="34" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/><text x="155" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#14532D">3&prime;</text>' +
+        '<rect x="70" y="78" width="34" height="34" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><text x="87" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A">1&prime;</text>' +
+        '<text x="214" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Warna sama =</text>' +
+        '<text x="214" y="68" text-anchor="middle" font-size="10" font-weight="800" fill="#0F172A">Berhadapan!</text>' +
+      '</svg></div>' +
+      '<p><b>Aturan Emas Kubus:</b> Dua petak yang terpisah <b>1 kotak lurus</b> (1&harr;1&prime;, 2&harr;2&prime;, 3&harr;3&prime;) pasti saling berhadapan, jadi <b>mustahil terlihat bersamaan</b> pada kubus jadi.</p>'
+    );
+
+    add("figmatriks",
+      '<h4>Bedah Langkah Pola XOR (Elemen Sama Saling Hapus) di Matriks 3&times;3</h4>' +
+      '<ol>' +
+        '<li><b>Langkah 1 (Tumpuk):</b> Bayangkan gambar Kolom 1 dan Kolom 2 ditumpuk di atas plastik transparan yang sama.</li>' +
+        '<li><b>Langkah 2 (Hapus yang Kembar):</b> Garis atau titik yang muncul di <b>kedua gambar</b> pada posisi sama akan <b>hilang (saling menghapus)</b>.</li>' +
+        '<li><b>Langkah 3 (Sisakan yang Beda):</b> Garis atau titik yang hanya ada di salah satu gambar akan <b>bertahan di Kolom 3</b>!</li>' +
+      '</ol>'
+    );
   }
 
   /* ---- 1a-2. Analogi bahasa sehari-hari di semua kartu materi (TWK tambahan, 11 bab TIU, 6 bab TKP) ---- */
