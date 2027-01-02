@@ -25,8 +25,8 @@
     document.head.appendChild(s);
   }
 
-  var SKIP_BEFORE = /(?:uu|pp|perpres|permen|permenpan|kepmen|tap|no\.?|nomor|tahun|tgl|tanggal|benar|salah|skor|aspek|tahap|rekor|poin|latihan|baca|paket|soal|urutan|halaman|hal\.?|bab|sila|pasal)\s*$/i;
-  var FRAC_RE = /\(([^()]{2,42})\)\s*\/\s*\(([^()]{2,42})\)|\(([^()]{2,42})\)\s*\/\s*([0-9a-zA-Z⁰¹²³⁴⁵⁶⁷⁸⁹]+)|([0-9a-zA-Z⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*\/\s*\(([^()]{2,42})\)|\(([0-9]{1,3}|[a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹+\-]{1,6})\s*\/\s*([0-9]{1,3}|[a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹+\-]{1,6})\)|(?<![0-9A-Za-z\/,])([1-9][0-9]?|[xyzabcnpqr])\s*\/\s*([1-9][0-9]?|[xyzabcnpqr])(?![0-9A-Za-z\/]|,\d)/g;
+  var SKIP_BEFORE = /(?:uu|pp|perpres|permen|permenpan|kepmen|tap|no\.?|nomor|tahun|tgl|tanggal|benar|salah|skor|aspek|tahap|rekor|poin|latihan|baca|paket|soal|urutan|halaman|hal\.?|bab|sila|pasal|bagian|sesi|total|terjawab|dari|target|nilai)\s*$/i;
+  var FRAC_RE = /\(([^()]{2,42})\)\s*\/\s*\(([^()]{2,42})\)|\(([^()]{2,42})\)\s*\/\s*([0-9a-zA-Z⁰¹²³⁴⁵⁶⁷⁸⁹]+)|([0-9a-zA-Z⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*\/\s*\(([^()]{2,42})\)|\(([0-9]{1,5}|[a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹+\-]{1,6})\s*\/\s*([0-9]{1,5}|[a-zA-Z0-9⁰¹²³⁴⁵⁶⁷⁸⁹+\-]{1,6})\)|(?<![0-9A-Za-z\/,.])([1-9][0-9]{0,5}|[xyzabcnpqr])\s*\/\s*([1-9][0-9]{0,5}|[xyzabcnpqr])(?![0-9A-Za-z\/]|,\d)/g;
 
   function isMathExpr(s) {
     return /^[0-9a-zA-Z⁰¹²³⁴⁵⁶⁷⁸⁹√.,+\-−×·\s]+$/.test(s) && /[0-9xyzabcnpqrPQRXYZABC⁰¹²³⁴⁵⁶⁷⁸⁹√]/.test(s);
@@ -39,14 +39,14 @@
       if (/[a-zA-Z]{4,}/.test(num) || /[a-zA-Z]{4,}/.test(den)) return false; // cegah kalimat biasa "(X / IG)"
       return true;
     }
-    // Jangan ubah 24/7, angka >= 100 (tahun/UU/skor), atau 0
+    // Jangan ubah 24/7, pembagi 0, atau tahun 4 digit (1900-2099) sebagai penyebut
     if (num === "24" && den === "7") return false;
-    if (/^\d+$/.test(den) && (+den >= 100 || +den === 0)) return false;
-    if (/^\d+$/.test(num) && (+num >= 100 || +num === 0)) return false;
+    if (/^\d+$/.test(den) && (+den === 0 || (+den >= 1900 && +den <= 2099))) return false;
+    if (/^\d+$/.test(num) && +num === 0) return false;
     // Jangan ubah rasio huruf tunggal yang bukan konteks matematika (mis. "A/B", "D/E", "B/C")
     if (/^[A-E]$/.test(num) && /^[A-E]$/.test(den)) return false;
-    // Jangan ubah jika diawali kata UU, Pasal, Skor, Benar, Latihan, Baca, dll.
-    var before = fullStr.slice(Math.max(0, offset - 18), offset);
+    // Jangan ubah jika diawali kata UU, Pasal, Skor, Benar, Latihan, Baca, Bagian, Sesi, dll.
+    var before = fullStr.slice(Math.max(0, offset - 20), offset);
     if (SKIP_BEFORE.test(before)) return false;
     // Jangan ubah jika diikuti tahun atau / lagi (tanggal)
     var after = fullStr.slice(offset, offset + 20);
@@ -121,7 +121,7 @@
     root._skdFracSig = root.textContent || "";
   }
 
-  var SEL = "#lesson .qt, #lesson .ot, #lesson .pk-detail, #lesson .coret .ln, #lesson .exp, #lesson .fb, #lesson .qfb, #ar .qt, #ar .ot, #ar .ar-t, #ar .rev, #ar .ar-q, #ar .ar-exp, .skd-pre-fb, .tl-q, .tl-o, .tl-exp, #f5fb, .skd-dr-q, .skd-dr-txt, .skd-dr-fb p";
+  var SEL = "#lesson .qt, #lesson .ot, #lesson .pk-detail, #lesson .coret .ln, #lesson .exp, #lesson .fb, #lesson .qfb, #lesson .skd-tiu-tip, #ar .qt, #ar .ot, #ar .ar-t, #ar .rev, #ar .ar-rev, #ar .ar-q, #ar .ar-exp, .skd-pre-fb, .tl-q, .tl-o, .tl-exp, #f5fb, .skd-dr-q, .skd-dr-txt, .skd-dr-fb p, .skd-dr-rbox-q, .skd-dr-rbox-e";
   var TIU_IDS = { verbal: 1, numerik: 1, figural: 1, silo: 1, induktif: 1, analitis: 1, hitung: 1, deret: 1, banding: 1, cerita: 1, ctabel: 1, figserial: 1, figanalogi: 1, figmatriks: 1 };
   var raf = 0;
   function isTiuLesson() {
@@ -199,7 +199,7 @@
     document.querySelectorAll("#lesson .qt, #ar .qt, #ar .ar-q, .tl-q").forEach(formatNumberedQ);
     document.querySelectorAll(SEL).forEach(formatNode);
     if (isTiuLesson()) {
-      document.querySelectorAll("#lesson p, #lesson li, #lesson td, #lesson .kv span, #lesson .memo, #lesson .ex, #lesson .coret").forEach(formatNode);
+      document.querySelectorAll("#lesson p, #lesson li, #lesson td, #lesson .kv span, #lesson .memo, #lesson .ex, #lesson .coret, #lesson .anx, #lesson .skd-inti60, #lesson .skd-i60-trick, #lesson .skd-tiu-tip").forEach(formatNode);
     }
   }
   function schedule() {
