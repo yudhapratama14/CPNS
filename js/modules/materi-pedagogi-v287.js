@@ -1045,6 +1045,18 @@
 
     // #70: Accurate reading time + question count + difficulty pill
     var h2 = les.querySelector(":scope > h2");
+    // v695: Breadcrumb tipis di atas judul bab (Desktop)
+    if (h2 && !les.querySelector(".skd-crumb[data-sid='" + sid + "']")) {
+      var oldCr = les.querySelector(".skd-crumb");
+      if (oldCr) oldCr.remove();
+      var grpLbl = /^(nas|int|bela|pancasila|uud|nkri|bti|bhs)$/.test(sid) ? "TWK" : (/^(pel|jej|sos|tik|prof|anti)$/.test(sid) ? "TKP" : "TIU");
+      var cr = document.createElement("nav");
+      cr.className = "skd-crumb";
+      cr.setAttribute("data-sid", sid);
+      cr.setAttribute("aria-label", "Breadcrumb");
+      cr.innerHTML = '<span>Belajar</span><span>›</span><span>' + grpLbl + '</span><span>›</span><b>' + escHtml((h2.textContent || "").trim()) + '</b>';
+      h2.insertAdjacentElement("beforebegin", cr);
+    }
     if (h2 && !les.querySelector(".skd-meta-bar[data-sid='" + sid + "']")) {
       var oldM = les.querySelector(".skd-meta-bar");
       if (oldM) oldM.remove();
@@ -1256,6 +1268,38 @@
         setTimeout(sched, 80);
       }
     }, true);
+
+    // v695: Pintasan Ctrl+K untuk langsung fokus ke kotak cari & tombol Back-to-Top halus
+    document.addEventListener("keydown", function (ev) {
+      if ((ev.ctrlKey || ev.metaKey) && String(ev.key || "").toLowerCase() === "k") {
+        var q = document.querySelector("#sbSearch, #gloQ, input[type='search']");
+        if (q) {
+          ev.preventDefault();
+          q.focus();
+          q.select && q.select();
+        }
+      }
+    });
+    var bt = document.getElementById("skdBackTop");
+    if (!bt) {
+      bt = document.createElement("button");
+      bt.type = "button";
+      bt.id = "skdBackTop";
+      bt.setAttribute("aria-label", "Kembali ke atas");
+      bt.title = "Kembali ke atas";
+      bt.textContent = "↑";
+      bt.onclick = function () { window.scrollTo({ top: 0, behavior: document.documentElement.classList.contains("skd-lite") ? "auto" : "smooth" }); };
+      document.body.appendChild(bt);
+      var btRaf = 0;
+      window.addEventListener("scroll", function () {
+        if (btRaf) return;
+        btRaf = requestAnimationFrame(function () {
+          btRaf = 0;
+          var inCat = !!document.querySelector("#ar.ar-cat, #skdDrillOv:not([hidden])");
+          bt.classList.toggle("is-show", !inCat && (window.scrollY || window.pageYOffset || 0) > 520);
+        });
+      }, { passive: true });
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

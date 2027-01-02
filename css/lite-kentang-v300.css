@@ -67,6 +67,105 @@ html.skd-lite .skd-is-busy::after {
 html.skd-lite .cf-box {
   display: none !important;
 }
+
+/* ==== v695: UI/UX Navigasi, Transisi 120ms, Breadcrumb & Back-to-Top ==== */
+@keyframes skdViewFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.view.is-active {
+  animation: skdViewFade 0.12s ease-out both;
+}
+
+/* Indikator aktif lebih tegas di sidebar & bottom bar + area sentuh 48px */
+#nav .nav-btn {
+  min-height: 48px;
+  position: relative;
+}
+@media (min-width: 900px) {
+  #nav .nav-btn.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 3.5px;
+    border-radius: 999px;
+    background: #102C52;
+  }
+  html[data-theme="dark"] #nav .nav-btn.is-active::before {
+    background: #60A5FA;
+  }
+}
+@media (max-width: 899px) {
+  #nav .nav-btn.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 26%;
+    right: 26%;
+    height: 3px;
+    border-radius: 0 0 999px 999px;
+    background: #102C52;
+  }
+  html[data-theme="dark"] #nav .nav-btn.is-active::before {
+    background: #60A5FA;
+  }
+}
+
+/* Breadcrumb tipis di atas judul bab (Desktop) */
+.skd-crumb {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+  margin: 4px 0 -6px;
+}
+@media (min-width: 900px) {
+  .skd-crumb { display: flex; }
+}
+.skd-crumb b { color: #0F172A; font-weight: 700; }
+html[data-theme="dark"] .skd-crumb { color: #94A3B8; }
+html[data-theme="dark"] .skd-crumb b { color: #F1F5F9; }
+
+/* Tombol Back-to-Top halus */
+#skdBackTop {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 45;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #102C52;
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#skdBackTop.is-show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+@media (min-width: 900px) {
+  #skdBackTop { bottom: 26px; right: 26px; }
+}
+html[data-theme="dark"] #skdBackTop {
+  background: #1E293B;
+  border-color: #475569;
+  color: #F1F5F9;
+}
 html.skd-lite body #nav {
   background: #FFFFFF !important;
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12) !important;
@@ -14396,4 +14495,103 @@ html.skd-lite *::after {
 }
 html.skd-lite .cf-box {
   display: none !important;
+}
+
+/* ==== v695: UI/UX Navigasi, Transisi 120ms, Breadcrumb & Back-to-Top ==== */
+@keyframes skdViewFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.view.is-active {
+  animation: skdViewFade 0.12s ease-out both;
+}
+
+/* Indikator aktif lebih tegas di sidebar & bottom bar + area sentuh 48px */
+#nav .nav-btn {
+  min-height: 48px;
+  position: relative;
+}
+@media (min-width: 900px) {
+  #nav .nav-btn.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 3.5px;
+    border-radius: 999px;
+    background: #102C52;
+  }
+  html[data-theme="dark"] #nav .nav-btn.is-active::before {
+    background: #60A5FA;
+  }
+}
+@media (max-width: 899px) {
+  #nav .nav-btn.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 26%;
+    right: 26%;
+    height: 3px;
+    border-radius: 0 0 999px 999px;
+    background: #102C52;
+  }
+  html[data-theme="dark"] #nav .nav-btn.is-active::before {
+    background: #60A5FA;
+  }
+}
+
+/* Breadcrumb tipis di atas judul bab (Desktop) */
+.skd-crumb {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+  margin: 4px 0 -6px;
+}
+@media (min-width: 900px) {
+  .skd-crumb { display: flex; }
+}
+.skd-crumb b { color: #0F172A; font-weight: 700; }
+html[data-theme="dark"] .skd-crumb { color: #94A3B8; }
+html[data-theme="dark"] .skd-crumb b { color: #F1F5F9; }
+
+/* Tombol Back-to-Top halus */
+#skdBackTop {
+  position: fixed;
+  right: 18px;
+  bottom: 84px;
+  z-index: 45;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #102C52;
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#skdBackTop.is-show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+@media (min-width: 900px) {
+  #skdBackTop { bottom: 26px; right: 26px; }
+}
+html[data-theme="dark"] #skdBackTop {
+  background: #1E293B;
+  border-color: #475569;
+  color: #F1F5F9;
 }
