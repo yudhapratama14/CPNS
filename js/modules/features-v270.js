@@ -39,9 +39,14 @@
       var nx = document.getElementById("arN");
       if (nx && nx.textContent.trim() === "Lanjut") nx.textContent = "Simpan dan Lanjutkan";
     }
-    if (inExam) return;
-    if (document.getElementById("skdCatStrictWrap")) return;
-    var host = document.getElementById("skdArTools") || ar.querySelector(".ar-lead") || ar.querySelector("h1");
+    var isHome = ar.classList.contains("ar-home") && !ar.classList.contains("ar-rank");
+    var existing = document.getElementById("skdCatStrictWrap");
+    if (inExam || !isHome) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing) return;
+    var host = document.getElementById("skdArTools");
     if (!host) return;
     var lbl = document.createElement("label");
     lbl.id = "skdCatStrictWrap";
@@ -49,9 +54,12 @@
     lbl.title = "Tampilan polos mirip aplikasi CAT BKN asli tanpa distraksi";
     var on = lsGet(CAT_KEY, "0") === "1";
     lbl.innerHTML = '<input type="checkbox" id="skdCatStrictChk"' + (on ? " checked" : "") + '><span>Mode CAT BKN Asli</span>';
-    lbl.querySelector("input").addEventListener("change", function () { applyCatMode(this.checked); });
-    if (host.id === "skdArTools") host.appendChild(lbl);
-    else host.insertAdjacentElement("afterend", lbl);
+    lbl.querySelector("input").addEventListener("change", function () {
+      applyCatMode(this.checked);
+      document.documentElement.classList.toggle("cat-bkn-mode", !!this.checked);
+      lsSet("skd-cat-mode", this.checked ? "1" : "0");
+    });
+    host.appendChild(lbl);
   }
 
   /* ========================================================================

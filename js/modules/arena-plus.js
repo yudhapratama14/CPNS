@@ -119,14 +119,12 @@
     bar.className = "skd-ar-tools";
     bar.innerHTML =
       '<button type="button" data-f="all" class="is-on">Semua Paket</button>' +
-      '<button type="button" data-f="hots">HOTS (15–22)</button>' +
+      '<button type="button" data-f="hots">HOTS (15–23)</button>' +
       '<button type="button" data-f="done">Sudah Dikerjakan</button>' +
-      '<button type="button" data-f="todo">Belum Dikerjakan</button>' +
-      '<button type="button" data-cat="1">🖥 Mode CAT BKN</button>';
+      '<button type="button" data-f="todo">Belum Dikerjakan</button>';
 
     if (lsGet("skd-cat-mode") === "1") {
       document.documentElement.classList.add("cat-bkn-mode");
-      bar.querySelector('[data-cat="1"]').classList.add("is-on");
     }
 
     bar.addEventListener("click", function (e) {

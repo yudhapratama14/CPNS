@@ -19,56 +19,10 @@
     });
   }
 
-  /* ---- 1. Ringkasan Skor Tryout (1 kartu editorial bersih, tanpa 4 kotak garis pelangi) ---- */
+  /* ---- 1. Ringkasan Skor Tryout: kini menyatu langsung di arena.js (anti-duplikat) ---- */
   function mountResultBento() {
-    var ar = document.getElementById("ar");
-    if (!ar || document.getElementById("skdResBento")) return;
-    if (!ar.querySelector(".ar-rev, .ar-revcard")) return;
-    var hist = jget("arena-hist", []);
-    if (!Array.isArray(hist) || !hist.length) return;
-    var h = hist[0] || {};
-    var sc = h.sc || h.g || h.s || {};
-    var twk = +(h.twk != null ? h.twk : (sc.twk != null ? sc.twk : 0));
-    var tiu = +(h.tiu != null ? h.tiu : (sc.tiu != null ? sc.tiu : 0));
-    var tkp = +(h.tkp != null ? h.tkp : (sc.tkp != null ? sc.tkp : 0));
-    var tot = +(typeof h.total === "number" ? h.total : (twk + tiu + tkp));
-    if (tot > 0 && twk === 0 && tiu === 0 && tkp === 0) {
-      var sl = jget("skd-skorlog", []);
-      if (Array.isArray(sl) && sl.length) {
-        var lastSl = sl[sl.length - 1];
-        if (lastSl && lastSl.sc) {
-          twk = +lastSl.sc.twk || 0;
-          tiu = +lastSl.sc.tiu || 0;
-          tkp = +lastSl.sc.tkp || 0;
-        }
-      }
-    }
-    var allPass = twk >= 65 && tiu >= 80 && tkp >= 166;
-    var mkSub = function (label, val, maxVal, pg) {
-      var d = val - pg;
-      var ok = d >= 0;
-      var pct = Math.max(0, Math.min(100, Math.round((val / maxVal) * 100)));
-      return '<div class="srb-sub">' +
-        '<div class="srb-sub-hd"><span>' + label + '</span><em class="' + (ok ? "ok" : "no") + '">' + (ok ? "+" + d : d) + ' · PG ' + pg + '</em></div>' +
-        '<div class="srb-sub-val"><b>' + val + '</b><span>/ ' + maxVal + '</span></div>' +
-        '<div class="srb-bar"><i class="' + (ok ? "ok" : "no") + '" style="width:' + pct + '%"></i></div>' +
-      '</div>';
-    };
-    var wrap = document.createElement("div");
-    wrap.id = "skdResBento";
-    wrap.innerHTML =
-      '<div class="srb-main">' +
-        '<span class="srb-k">Total Skor SKD</span>' +
-        '<div class="srb-tot"><b>' + tot + '</b><span>/ 550</span></div>' +
-        '<span class="srb-st ' + (allPass ? "ok" : "no") + '">' + (allPass ? "Memenuhi semua PG" : "Belum memenuhi PG") + '</span>' +
-      '</div>' +
-      '<div class="srb-subs">' +
-        mkSub("TWK", twk, 150, 65) +
-        mkSub("TIU", tiu, 175, 80) +
-        mkSub("TKP", tkp, 225, 166) +
-      '</div>';
-    var anchor = ar.querySelector(".skd-rev-flt") || ar.querySelector(".ar-rev, .ar-revcard");
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor);
+    var old = document.getElementById("skdResBento");
+    if (old) old.remove();
   }
 
   /* ---- 2. Tombol 'Lompat ke Soal Salah Pertama' + Filter TKP Skor Rendah ---- */
@@ -93,7 +47,7 @@
   function mountFavBtns() {
     var favs = jget(FAV_KEY, []);
     if (!Array.isArray(favs)) favs = [];
-    document.querySelectorAll("#ar .ar-rev, #ar .ar-revcard").forEach(function (card) {
+    document.querySelectorAll("#ar .ar-rev").forEach(function (card) {
       if (card.querySelector(".skd-fav-btn")) return;
       var qTxt = ((card.querySelector(".ar-q") || {}).textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
       if (qTxt.length < 10) return;
@@ -161,9 +115,15 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "skd-pdf-prev-btn";
-      btn.textContent = "👁 Lihat contoh PDF";
+      btn.textContent = "Lihat contoh PDF";
       btn.addEventListener("click", openPdfSample);
-      card.appendChild(btn);
+      var foot = card.querySelector(".arp-foot");
+      if (!foot) {
+        foot = document.createElement("div");
+        foot.className = "arp-foot";
+        card.appendChild(foot);
+      }
+      foot.appendChild(btn);
     });
   }
 

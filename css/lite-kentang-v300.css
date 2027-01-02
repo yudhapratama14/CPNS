@@ -15451,3 +15451,425 @@ html[data-theme="dark"] #ar .arp-perks li::before {
 @media (max-width: 640px) {
   #ar .arp-perks { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ==== v728: Arena Tryout Unified Semi Neo-Brutalist (Soft Slate Tactile Editorial) ==== */
+#ar .ar-actbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+}
+#ar .ar-actbar-r {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+/* Unified Buttons Semi Neo-Brutalist di Arena Tryout */
+#ar .btn {
+  border: 1.5px solid #0D2545 !important;
+  border-radius: 12px !important;
+  box-shadow: 3px 3px 0 #CBD5E1 !important;
+  font-weight: 700 !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease !important;
+}
+#ar .btn:hover:not(:disabled) {
+  transform: translate(-1.5px, -1.5px) !important;
+  box-shadow: 4.5px 4.5px 0 #CBD5E1 !important;
+}
+#ar .btn:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px) !important;
+  box-shadow: 1.5px 1.5px 0 #CBD5E1 !important;
+}
+#ar .btn.ghost {
+  background: #FFFFFF !important;
+  color: #102C52 !important;
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 3px 3px 0 #E2E8F0 !important;
+}
+#ar .btn.ghost:hover:not(:disabled) {
+  border-color: #94A3B8 !important;
+  background: #F8FAFC !important;
+  box-shadow: 4.5px 4.5px 0 #CBD5E1 !important;
+}
+
+/* Unified Semi Neo-Brutalist Cards di seluruh Arena Tryout */
+#ar .card,
+#ar .ar-who,
+#ar #skdCmpBox {
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 16px !important;
+  background: #FFFFFF !important;
+  box-shadow: 4px 4px 0 #E2E8F0 !important;
+}
+#ar .card.pk {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease !important;
+}
+#ar .card.pk:hover {
+  border-color: #94A3B8 !important;
+  transform: translate(-1.5px, -1.5px) !important;
+  box-shadow: 5.5px 5.5px 0 #CBD5E1 !important;
+}
+#ar .card.pk.pk-new {
+  border-color: #D9A043 !important;
+  box-shadow: 4px 4px 0 #FEF3C7 !important;
+}
+#ar .card.ar-bf {
+  border-color: #CBD5E1 !important;
+  box-shadow: 4px 4px 0 #E2E8F0 !important;
+}
+#ar .ar-bf-pk button {
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+  box-shadow: 2px 2px 0 #E2E8F0 !important;
+}
+#ar .ar-bf-pk button.on {
+  border-color: #0D2545 !important;
+  background: #102C52 !important;
+  color: #FFFFFF !important;
+  box-shadow: 2px 2px 0 #CBD5E1 !important;
+}
+#ar #skdArTools {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin: 0 0 14px !important;
+}
+#ar #skdArTools > button,
+#ar #skdArTools .skd-cat-toggle {
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 11px !important;
+  background: #FFFFFF !important;
+  box-shadow: 2.5px 2.5px 0 #E2E8F0 !important;
+  font-weight: 700 !important;
+}
+#ar #skdArTools > button.is-on {
+  border-color: #0D2545 !important;
+  background: #102C52 !important;
+  color: #FFFFFF !important;
+  box-shadow: 2.5px 2.5px 0 #CBD5E1 !important;
+}
+
+/* Unified Scoreboard Bento (1 Kartu Saja, Anti-Duplikat) */
+#ar .ar-score-bento {
+  padding: 18px !important;
+  margin: 0 0 16px !important;
+}
+#ar .ar-sb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 13px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px dashed #E2E8F0;
+}
+#ar .ar-sb-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#ar .ar-sb-id .ar-hm-pk {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9px;
+  background: #102C52;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+}
+#ar .ar-sb-id .ar-hm-dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+}
+#ar .ar-sb-st {
+  padding: 4px 11px;
+  border-radius: 9px;
+  font-size: 12.2px;
+  font-weight: 800;
+  border: 1.5px solid transparent;
+}
+#ar .ar-sb-st.is-ok { background: #ECFDF5; color: #15803D; border-color: #86EFAC; }
+#ar .ar-sb-st.is-no { background: #FEF2F2; color: #B91C1C; border-color: #FCA5A5; }
+
+#ar .ar-sb-grid {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#ar .ar-sb-tot {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: #F8FAFC;
+  border: 1.5px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#ar .ar-sb-k {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748B;
+}
+#ar .ar-sb-num {
+  margin: 4px 0 2px;
+  line-height: 1.1;
+}
+#ar .ar-sb-num b {
+  font-size: 30px;
+  font-weight: 900;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+}
+#ar .ar-sb-num small {
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748B;
+  margin-left: 3px;
+}
+#ar .ar-sb-note {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+}
+#ar .ar-sb-sub {
+  padding: 13px 14px;
+  border-radius: 13px;
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+#ar .ar-sb-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0F172A;
+}
+#ar .ar-sb-hd em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+#ar .ar-sb-hd em.is-ok { color: #15803D; }
+#ar .ar-sb-hd em.is-no { color: #DC2626; }
+#ar .ar-sb-val b {
+  font-size: 22px;
+  font-weight: 900;
+  color: #0F172A;
+}
+#ar .ar-sb-val small {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748B;
+  margin-left: 2px;
+}
+#ar .ar-sb-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+#ar .ar-sb-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+#ar .ar-sb-bar i.is-ok { background: #16A34A; }
+#ar .ar-sb-bar i.is-no { background: #64748B; }
+
+/* Kartu PDF Lebih Ramping + Footer Sejajar Rapi */
+#ar .card.ar-pdf {
+  padding: 16px 18px !important;
+  margin: 0 0 16px !important;
+}
+#ar .card.ar-pdf .arp-code {
+  margin-top: 12px !important;
+  padding: 10px 13px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #E2E8F0 !important;
+  background: #F8FAFC !important;
+}
+#ar .card.ar-pdf .arp-foot {
+  margin-top: 11px;
+  padding-top: 11px;
+  border-top: 1.5px dashed #E2E8F0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#ar .card.ar-pdf .arp-foot .skd-pdf-portal {
+  flex: 1 1 240px;
+  margin: 0 !important;
+  border: 1.5px solid #E2E8F0 !important;
+  border-radius: 11px !important;
+  background: #F8FAFC !important;
+}
+#ar .card.ar-pdf .arp-foot .skd-pdf-portal > summary {
+  padding: 8px 12px !important;
+  font-size: 12.8px !important;
+  font-weight: 700 !important;
+}
+#ar .card.ar-pdf .arp-foot .skd-pdf-prev-btn {
+  flex: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 8px 14px !important;
+  border-radius: 11px !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background: #FFFFFF !important;
+  color: #102C52 !important;
+  font-size: 12.8px !important;
+  font-weight: 700 !important;
+  box-shadow: 2.5px 2.5px 0 #E2E8F0 !important;
+}
+#ar .card.ar-pdf .arp-foot .skd-pdf-prev-btn:hover {
+  border-color: #94A3B8 !important;
+  background: #F8FAFC !important;
+}
+
+/* Semi Neo-Brutalist Saat Ujian CAT & Pembahasan */
+html body #ar.ar-cat .ar-top,
+html body #ar.ar-cat .ar-nav {
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 16px !important;
+  box-shadow: 4px 4px 0 #E2E8F0 !important;
+}
+html body #ar.ar-cat .ar-o {
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 2.5px 2.5px 0 #E2E8F0 !important;
+}
+html body #ar.ar-cat .ar-o:hover {
+  border-color: #94A3B8 !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 3.5px 3.5px 0 #CBD5E1 !important;
+}
+html body #ar.ar-cat .ar-o.on {
+  border-color: #102C52 !important;
+  box-shadow: 3px 3px 0 #CBD5E1 !important;
+}
+#ar .ar-rev {
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 3px 3px 0 #E2E8F0 !important;
+}
+#ar .ar-pk-opt {
+  border: 1.5px solid #CBD5E1 !important;
+  box-shadow: 2px 2px 0 #F1F5F9 !important;
+}
+#ar .ar-rev .ar-exp,
+#ar .ar-rev .coret {
+  border: 1.5px solid #CBD5E1 !important;
+  border-left: 4.5px solid #102C52 !important;
+  box-shadow: 3px 3px 0 #E2E8F0 !important;
+}
+#ar .ar-sub-filt button,
+#ar .ar-rv-st button,
+#ar .ar-rv-md button {
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 10px !important;
+  box-shadow: 2px 2px 0 #E2E8F0 !important;
+}
+#ar .ar-sub-filt button.on,
+#ar .ar-rv-st button.on,
+#ar .ar-rv-md button.on {
+  border-color: #0D2545 !important;
+  box-shadow: 2px 2px 0 #CBD5E1 !important;
+}
+
+/* Dark Mode Semi Neo-Brutalist Arena Tryout */
+html[data-theme="dark"] #ar .card,
+html[data-theme="dark"] #ar .ar-who,
+html[data-theme="dark"] #ar #skdCmpBox,
+html[data-theme="dark"] #ar.ar-cat .ar-top,
+html[data-theme="dark"] #ar.ar-cat .ar-nav {
+  background: #141E30 !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: 4px 4px 0 #090F1B !important;
+}
+html[data-theme="dark"] #ar .btn {
+  border-color: #3B82F6 !important;
+  box-shadow: 3px 3px 0 #090F1B !important;
+}
+html[data-theme="dark"] #ar .btn.ghost,
+html[data-theme="dark"] #ar #skdArTools > button,
+html[data-theme="dark"] #ar #skdArTools .skd-cat-toggle,
+html[data-theme="dark"] #ar .ar-bf-pk button,
+html[data-theme="dark"] #ar .card.ar-pdf .arp-foot .skd-pdf-prev-btn {
+  background: #1A273E !important;
+  color: #E2E8F0 !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  box-shadow: 2.5px 2.5px 0 #090F1B !important;
+}
+html[data-theme="dark"] #ar .ar-sb-top,
+html[data-theme="dark"] #ar .card.ar-pdf .arp-foot {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+html[data-theme="dark"] #ar .ar-sb-tot,
+html[data-theme="dark"] #ar .ar-sb-sub,
+html[data-theme="dark"] #ar .card.ar-pdf .arp-code,
+html[data-theme="dark"] #ar .card.ar-pdf .arp-foot .skd-pdf-portal {
+  background: #101827 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+html[data-theme="dark"] #ar .ar-sb-num b,
+html[data-theme="dark"] #ar .ar-sb-val b,
+html[data-theme="dark"] #ar .ar-sb-hd { color: #F8FAFC !important; }
+html[data-theme="dark"] #ar .ar-sb-bar { background: rgba(148, 163, 184, 0.2) !important; }
+html[data-theme="dark"] #ar .ar-sb-st.is-ok { background: rgba(22, 163, 74, 0.18); color: #86EFAC; border-color: rgba(34, 197, 94, 0.4); }
+html[data-theme="dark"] #ar .ar-sb-st.is-no { background: rgba(220, 38, 38, 0.18); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.4); }
+html[data-theme="dark"] #ar .ar-rev,
+html[data-theme="dark"] #ar .ar-pk-opt,
+html[data-theme="dark"] #ar.ar-cat .ar-o {
+  border-color: rgba(148, 163, 184, 0.26) !important;
+  box-shadow: 3px 3px 0 #090F1B !important;
+}
+html[data-theme="dark"] #ar .ar-rev .ar-exp,
+html[data-theme="dark"] #ar .ar-rev .coret {
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  border-left-color: #60A5FA !important;
+  box-shadow: 3px 3px 0 #090F1B !important;
+}
+
+/* Responsive Mobile 390px */
+@media (max-width: 760px) {
+  #ar .ar-sb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ar .ar-sb-tot { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  #ar .ar-actbar { gap: 8px; }
+  #ar .ar-actbar-r { width: 100%; }
+  #ar .ar-actbar-r .btn { flex: 1 1 auto; justify-content: center; }
+  #ar .ar-score-bento { padding: 14px !important; }
+  #ar .ar-sb-grid { grid-template-columns: 1fr; gap: 9px; }
+  #ar .card.ar-pdf { padding: 14px !important; }
+  #ar .card.ar-pdf .arp-foot .skd-pdf-prev-btn { width: 100% !important; text-align: center; }
+}
+
+/* Mode Ringan (skd-lite): 60fps tanpa lift/shadow berat */
+html.skd-lite #ar .card,
+html.skd-lite #ar .btn,
+html.skd-lite #ar .ar-rev,
+html.skd-lite #ar .ar-pk-opt,
+html.skd-lite #ar.ar-cat .ar-o {
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}

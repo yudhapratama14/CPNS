@@ -194,10 +194,10 @@
     qEl.insertAdjacentElement("beforebegin", btn);
   }
 
-  /* ---- 3. Mount Bookmark Button on Arena Tryout (#ar .ar-q & .ar-rev) ---- */
+  /* ---- 3. Mount Bookmark Button on Arena Tryout (live exam only) ---- */
   function mountArenaBm() {
     var ar = document.getElementById("ar");
-    if (!ar) return;
+    if (!ar || !ar.querySelector("#arT")) return;
     var aq = ar.querySelector(".ar-q");
     if (aq) {
       var qTxt = (aq.textContent || "").trim();

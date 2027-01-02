@@ -235,7 +235,13 @@
       if (card.dataset.skdPdfEnh) return;
       card.dataset.skdPdfEnh = "1";
       if (isInApp) card.insertBefore(makeInAppBanner(), card.firstChild);
-      card.appendChild(buildPdfPortal());
+      var foot = card.querySelector(".arp-foot");
+      if (!foot) {
+        foot = document.createElement("div");
+        foot.className = "arp-foot";
+        card.appendChild(foot);
+      }
+      foot.insertBefore(buildPdfPortal(), foot.firstChild);
     });
     document.querySelectorAll(".kp-pdfpromo").forEach(function (box) {
       if (box.dataset.skdPdfEnh) return;
