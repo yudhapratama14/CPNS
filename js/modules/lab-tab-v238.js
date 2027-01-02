@@ -172,9 +172,32 @@
         b._skdLabHooked = true;
         b.addEventListener("click", function () { setLabMode(les, false); }, true);
       });
-    } else if (labBtn) {
-      labBtn.remove();
-      if (les.dataset.skdLabOn === "1") setLabMode(les, false);
+      // v683: Tambah tombol "Coba Lab Interaktif dulu" di kartu penutup Selesai baca materi
+      var endCard = les.querySelector(".lc-act.endcard");
+      if (endCard) {
+        var ecLab = endCard.querySelector("#ecLab");
+        if (!ecLab) {
+          ecLab = document.createElement("button");
+          ecLab.type = "button";
+          ecLab.id = "ecLab";
+          ecLab.className = "btn ec-sec ec-lab";
+          ecLab.onclick = function () {
+            setLabMode(les, true);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+          var ecBack = endCard.querySelector("#ecBack");
+          if (ecBack) endCard.insertBefore(ecLab, ecBack);
+          else endCard.appendChild(ecLab);
+        }
+        ecLab.textContent = "Coba Lab Interaktif dulu (" + count + ")";
+      }
+    } else {
+      if (labBtn) {
+        labBtn.remove();
+        if (les.dataset.skdLabOn === "1") setLabMode(les, false);
+      }
+      var oldEcLab = les.querySelector("#ecLab");
+      if (oldEcLab) oldEcLab.remove();
     }
   }
 
