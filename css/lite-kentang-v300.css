@@ -14925,3 +14925,57 @@ html[data-theme="dark"] #lesson .pk-detail .skd-tiu-tip b { color: #93C5FD !impo
     scroll-behavior: auto !important;
   }
 }
+
+/* ==== v717: Mode Ringan 60FPS Stability Lock (Anti Patah-Patah) ==== */
+html.skd-lite {
+  scroll-behavior: auto !important;
+}
+html.skd-lite body {
+  text-rendering: optimizeSpeed;
+}
+html.skd-lite *,
+html.skd-lite *::before,
+html.skd-lite *::after {
+  will-change: auto !important;
+}
+html.skd-lite .card,
+html.skd-lite .lc,
+html.skd-lite .mc,
+html.skd-lite .lcard,
+html.skd-lite .tile,
+html.skd-lite .ar-rev,
+html.skd-lite .qz-o,
+html.skd-lite .opt,
+html.skd-lite .btn,
+html.skd-lite .kopi,
+html.skd-lite .hero {
+  box-shadow: none !important;
+  filter: none !important;
+}
+html.skd-lite #groups .lcard {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 92px;
+}
+html.skd-lite #lesson details.mc:not([open]) {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 62px;
+}
+html.skd-lite #ar .ar-rev {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+html.skd-lite #glList > *,
+html.skd-lite .sg-res > * {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 68px;
+}
+html.skd-lite #main {
+  contain: layout style;
+}
+html.skd-lite svg {
+  shape-rendering: optimizeSpeed;
+}

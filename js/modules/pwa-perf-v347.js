@@ -344,7 +344,8 @@
   }
   function schedTick() {
     if (pwaTmr) return;
-    pwaTmr = setTimeout(tick, 280);
+    var delay = document.documentElement.classList.contains("skd-lite") ? 800 : 280;
+    pwaTmr = setTimeout(tick, delay);
   }
 
   function isManualLiteOff() {
@@ -496,6 +497,21 @@
       }
     } catch (_) {}
   }
+
+  /* ---- 60FPS Stability Guard: ubah smooth-scroll JS jadi instan saat Mode Ringan ---- */
+  try {
+    if (!window.__skdLiteScrollGuard && Element.prototype.scrollIntoView) {
+      window.__skdLiteScrollGuard = true;
+      var origSIV = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (arg) {
+        if (document.documentElement.classList.contains("skd-lite") && arg && typeof arg === "object" && arg.behavior === "smooth") {
+          var next = Object.assign({}, arg, { behavior: "auto" });
+          return origSIV.call(this, next);
+        }
+        return origSIV.call(this, arg);
+      };
+    }
+  } catch (_) {}
 
   function init() {
     applyNetworkAware();
