@@ -414,6 +414,8 @@
       // v511 (#SV-2LQR): Tombol 1-klik "Tanya AI (Jelaskan lebih pelan)"
       if (!/class="skd-ai-ask"/.test(html)) {
         var aiId = "ai" + (++aiSeq);
+        var aiKeys = Object.keys(aiCache);
+        if (aiKeys.length >= 20) delete aiCache[aiKeys[0]];
         aiCache[aiId] = {
           q: stripTags(x.q || ""),
           o: (x.o || []).map(function (it, idx) {
@@ -865,7 +867,7 @@
       window.__skdWatch(runAll);
     } else {
       new MutationObserver(window.__debounce ? window.__debounce(runAll, 240) : runAll)
-        .observe(document.body, { childList: true, subtree: true });
+        .observe(document.getElementById("main") || document.body, { childList: true });
     }
   }
 

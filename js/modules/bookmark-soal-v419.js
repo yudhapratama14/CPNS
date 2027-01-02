@@ -469,7 +469,7 @@
   function init() {
     runAll();
     var obs = new MutationObserver(sched);
-    obs.observe(document.body, { childList: true, subtree: true });
+    obs.observe(document.getElementById("main") || document.body, { childList: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

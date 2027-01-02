@@ -294,7 +294,7 @@
       hookLastLesson();
       mountResumeCard();
     }, 250));
-    obs.observe(document.body, { childList: true, subtree: true });
+    obs.observe(document.body, { childList: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
