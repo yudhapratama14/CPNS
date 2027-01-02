@@ -227,6 +227,45 @@
       "_tiu674": 1
     },
     {
+      "q": "Sebuah proyek renovasi kantor direncanakan selesai dalam 24 hari oleh 15 pekerja. Setelah berjalan 8 hari, pekerjaan terpaksa berhenti selama 4 hari karena cuaca buruk. Agar proyek tetap selesai tepat waktu, berapa tambahan pekerja yang diperlukan?",
+      "o": [
+        "3 pekerja",
+        "4 pekerja",
+        "5 pekerja",
+        "6 pekerja",
+        "8 pekerja"
+      ],
+      "a": 2,
+      "e": "Langkah 1: Hitung sisa hari rencana awal = 24 - 8 = 16 hari (dengan 15 pekerja). Langkah 2: Karena berhenti 4 hari, sisa hari tersedia = 16 - 4 = 12 hari. Langkah 3: Pakai rumus cepat tambahan pekerja = (Pekerja awal x Hari berhenti) / Sisa hari tersedia = (15 x 4) / 12 = 60 / 12 = 5 pekerja. Kunci C.",
+      "_tiu674": 1
+    },
+    {
+      "q": "Harga sebuah tas di toko daring didiskon 20%, lalu mendapat potongan tambahan 10% saat pembayaran. Jika pembeli membayar Rp360.000, berapakah harga asli tas sebelum diskon?",
+      "o": [
+        "Rp450.000",
+        "Rp480.000",
+        "Rp500.000",
+        "Rp514.000",
+        "Rp520.000"
+      ],
+      "a": 2,
+      "e": "Langkah 1: Diskon 20% artinya bayar 80% (0,8). Diskon tambahan 10% artinya bayar 90% (0,9) dari harga setelah diskon pertama. Langkah 2: Persentase yang dibayar = 0,8 x 0,9 = 0,72 (72% dari harga asli). Langkah 3: Harga asli = Rp360.000 / 0,72 = Rp360.000 x 100 / 72 = Rp500.000. Kunci C.",
+      "_tiu674": 1
+    },
+    {
+      "q": "Dua mobil berangkat bersamaan dari Kota A dan Kota B yang berjarak 270 km melalui jalur yang sama dan saling berpapasan. Mobil pertama melaju 50 km/jam dan mobil kedua 40 km/jam. Jika keduanya berangkat pukul 07.30, pukul berapakah mereka berpapasan?",
+      "o": [
+        "09.30",
+        "10.00",
+        "10.15",
+        "10.30",
+        "11.00"
+      ],
+      "a": 3,
+      "e": "Langkah 1: Karena saling mendekat (berpapasan), jumlahkan kedua kecepatan = 50 + 40 = 90 km/jam. Langkah 2: Waktu berpapasan = Jarak / Kecepatan total = 270 / 90 = 3 jam. Langkah 3: 07.30 + 3 jam = pukul 10.30. Kunci D.",
+      "_tiu674": 1
+    },
+    {
       "q": "Berapakah umur Dina saat ini? (1) Lima tahun lagi umur Dina dua kali umur adiknya sekarang. (2) Selisih umur Dina dan adiknya adalah 8 tahun.",
       "o": [
         "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",

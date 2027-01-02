@@ -175,6 +175,45 @@
       "_h674": 1
     },
     {
+      "q": "Di sebuah instansi daerah, seorang kepala seksi diminta memprioritaskan berkas izin usaha milik kerabat dekatnya yang sebenarnya masih kurang satu dokumen lingkungan. Langkah yang paling mencerminkan integritas sekaligus keadilan layanan adalah...",
+      "o": [
+        "Memproses berkas tersebut lebih cepat dengan syarat dokumen susulan dikirim pekan depan.",
+        "Mengembalikan berkas secara objektif dengan catatan kekurangan resmi sesuai prosedur antrean.",
+        "Meminta staf lain menandatangani persetujuan awal agar tidak terlihat ada hubungan kerabat.",
+        "Menunda seluruh berkas pemohon lain sampai berkas milik kerabatnya selesai dilengkapi.",
+        "Menyetujui izin sementara selama satu bulan sambil menunggu rapat evaluasi pimpinan."
+      ],
+      "a": 1,
+      "e": "Kunci B. Integritas ASN menuntut perlakuan objektif tanpa pilih kasih: berkas yang belum lengkap dikembalikan dengan catatan resmi sesuai SOP antrean. Opsi A, C, D, dan E semuanya melanggar asas kesetaraan dan membuka celah konflik kepentingan.",
+      "_h674": 1
+    },
+    {
+      "q": "Sebuah kabupaten kaya hasil laut menerima tawaran investor asing untuk membangun pabrik pengolahan dengan syarat seluruh tenaga kerja teknis didatangkan dari luar negeri. Sikap nasionalisme ekonomi yang paling tepat berdasarkan UUD 1945 adalah...",
+      "o": [
+        "Menolak semua bentuk investasi asing agar pengelolaan laut dilakukan secara tradisional saja.",
+        "Menerima syarat investor sepenuhnya demi mengejar target pendapatan daerah jangka pendek.",
+        "Menegosiasikan skema hilirisasi yang mewajibkan alih teknologi dan serapan tenaga kerja lokal.",
+        "Menyerahkan seluruh keputusan kepada perusahaan swasta agar proses perizinan lebih ringkas.",
+        "Membatasi ekspor hasil laut secara permanen tanpa menyiapkan industri pengolahan dalam negeri."
+      ],
+      "a": 2,
+      "e": "Kunci C. Nasionalisme ekonomi (Pasal 33 UUD 1945) tidak anti-investasi dan tidak pula tunduk tanpa syarat, melainkan memastikan kemakmuran rakyat lewat hilirisasi, alih teknologi, dan serapan tenaga kerja lokal.",
+      "_h674": 1
+    },
+    {
+      "q": "Saat rapat warga membahas jadwal kerja bakti, mayoritas peserta sepakat memulai kegiatan pukul 07.00 pagi, padahal sebagian warga lain memiliki jadwal ibadah rutin di jam yang sama. Keputusan yang paling sesuai dengan hierarki nilai Pancasila adalah...",
+      "o": [
+        "Tetap menjalankan hasil suara terbanyak karena musyawarah mufakat berada di atas kepentingan pribadi.",
+        "Menyesuaikan jadwal kerja bakti agar tidak berbenturan dengan waktu ibadah seluruh warga.",
+        "Membebaskan warga yang beribadah dari kerja bakti dengan syarat membayar denda pengganti.",
+        "Membatalkan seluruh agenda kerja bakti lingkungan sampai semua warga memiliki jadwal seragam.",
+        "Meminta warga yang beribadah memindahkan jadwal ibadahnya ke sore hari demi kekompakan."
+      ],
+      "a": 1,
+      "e": "Kunci B. Dalam hierarki Pancasila, hasil musyawarah (Sila 4) tidak boleh mengintervensi kebebasan menjalankan ibadah (Sila 1). Menyesuaikan jadwal menjaga kerukunan sekaligus menghormati hak beragama.",
+      "_h674": 1
+    },
+    {
       "q": "Bacalah paragraf berikut: 'Penggunaan kendaraan listrik dinas menekan emisi karbon di kawasan perkantoran. Selain itu, biaya perawatan rutinnya lebih rendah dibanding kendaraan berbahan bakar minyak. Harga jual kembali mobil listrik bekas juga menjadi perbincangan warganet di forum otomotif. Dengan demikian, transisi armada dinas memberi manfaat lingkungan sekaligus efisiensi anggaran.' Kalimat yang tidak padu (sumbang) adalah kalimat ke-...",
       "o": [
         "Pertama",

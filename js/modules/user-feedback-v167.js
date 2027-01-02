@@ -394,6 +394,23 @@
       }
       // v511 (#SV-A4D2): Format Langkah 1/2/3/4 agar penjabaran rumus TIU mudah dibaca per baris
       html = html.replace(/(Langkah\s+\d+\s*:)/gi, '<span class="skd-step-ln"><b>$1</b></span> ');
+      // v675 (#SV-E31D, #SV-M2BG, #SV-9SIG): Tambah kotak Trik Cepat & Kata Kunci di pembahasan TIU
+      var TIU_QUICK_TIPS = {
+        silo: "Trik Cepat Silogisme: Sah cuma 2 pola (Depan benar -> Belakang benar; Belakang salah -> Depan salah). Jangan pernah balik panah!",
+        induktif: "Trik Cepat Induktif: Langsung coret opsi yang pakai kata mutlak (pasti, selalu, semua) kalau data di soal cuma sampel/sebagian.",
+        analitis: "Trik Cepat Analitis: Pasang dulu syarat paling pasti (jangkar) di kertas buram, lalu langsung eliminasi opsi yang melanggar 1 syarat.",
+        hitung: "Trik Cepat Berhitung: Ubah persen ke pecahan hafalan (1/8 = 12,5%, 3/8 = 37,5%) atau cek digit satuan terakhir kalau angka akhir opsi beda semua.",
+        deret: "Trik Cepat Deret: Cek berurutan beda tetap -> bertingkat 2 -> loncat 2/3 larik (kalau angkanya naik-turun). Huruf pakai jangkar EJOTY (5-10-15-20-25).",
+        banding: "Trik Cepat X vs Y: Coret faktor positif yang sama di kiri-kanan, lalu uji 4 angka sakti (-2, -1/2, 1/2, 2) biar nggak ketipu pecahan & minus.",
+        cerita: "Trik Cepat Soal Cerita: Samakan satuan di baris pertama (menit/jam), tulis Diketahui & Ditanya singkat, lalu cek apakah soal minta sisa atau total.",
+        ctabel: "Trik Cepat Cerita Tabel: Baca pertanyaan paling bawah DULU, saring baris dari syarat angka termudah, baru hitung sisanya.",
+        figanalogi: "Trik Cepat Figural Analogi: Lacak 1 elemen kecil dulu (rotasi vs cermin) untuk langsung mencoret 3 opsi salah dalam 10 detik.",
+        figserial: "Trik Cepat Figural Serial: Scan berurutan RO-CER-JUM-WAR (Rotasi -> Cermin -> Jumlah -> Warna) dan pisahkan bentuk luar vs isi dalam.",
+        figmatriks: "Trik Cepat Matriks 3x3: Pastikan aturan Baris 1 = Baris 2 dulu; cek pola favorit BKN yaitu Sudoku (3 bentuk x 3 warna) dan XOR (sama hilang)."
+      };
+      if (TIU_QUICK_TIPS[sd] && !/class="skd-tiu-tip"/.test(html)) {
+        html += '<div class="skd-tiu-tip"><b>Kata Kunci &amp; Trik Cepat:</b> ' + TIU_QUICK_TIPS[sd] + '</div>';
+      }
       // v511 (#SV-2LQR): Tombol 1-klik "Tanya AI (Jelaskan lebih pelan)"
       if (!/class="skd-ai-ask"/.test(html)) {
         var aiId = "ai" + (++aiSeq);
