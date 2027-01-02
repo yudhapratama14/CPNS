@@ -192,27 +192,10 @@
     renderQ();
   }
 
-  /* ---- #93: Cetak PDF Pembahasan Tryout on Arena Result ---- */
+  /* ---- #93: Kartu PDF resmi (.ar-pdf) sudah tampil di Arena, hindari tombol duplikat di footer soal ---- */
   function mountArenaPdfBtn() {
-    var ar = document.getElementById("ar");
-    if (!ar || ar.querySelector("#arT") || ar.querySelector("#skdArPdfBtn")) return;
-    var revs = ar.querySelectorAll(".ar-rev");
-    if (!revs.length) return;
-    var host = ar.querySelector(".skd-rev-filters") || revs[0].parentElement;
-    if (!host) return;
-    var btn = document.createElement("button");
-    btn.id = "skdArPdfBtn";
-    btn.type = "button";
-    btn.className = "skd-qz-pill";
-    btn.textContent = isPro() ? "Unduh PDF Pembahasan" : "PDF Pembahasan (Progres Rp10rb)";
-    btn.onclick = function () {
-      if (!isPro()) { openActivate(); return; }
-      var html = Array.prototype.slice.call(revs).map(function (r) {
-        return '<div class="card">' + r.innerHTML + '</div>';
-      }).join("");
-      printA4("Pembahasan Tryout SKD Saku CPNS", html);
-    };
-    host.appendChild(btn);
+    var old = document.getElementById("skdArPdfBtn");
+    if (old) old.remove();
   }
 
   /* ---- Mount All Pilar J Cards Inside #view-progres ---- */
