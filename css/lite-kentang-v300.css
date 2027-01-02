@@ -167,56 +167,6 @@ html[data-theme="dark"] #skdBackTop {
   color: #F1F5F9;
 }
 
-/* ==== v697: Kategori Sidebar Desktop Collapsible ==== */
-.skd-sb-cat-li { display: none; }
-@media (min-width: 900px) {
-  #nav .nav-list.skd-sb-grouped::before,
-  #nav .nav-list.skd-sb-grouped .shx-navli::before {
-    display: none !important;
-    content: none !important;
-  }
-  .skd-sb-cat-li {
-    display: block !important;
-    list-style: none;
-    margin: 10px 0 2px;
-    padding-top: 8px;
-    border-top: 1px dashed rgba(15, 23, 42, 0.1);
-  }
-  .skd-sb-cat-li[data-cat="belajar"] {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-  }
-  .skd-sb-cat {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5px 10px;
-    border-radius: 8px;
-    border: 0;
-    background: transparent;
-    color: #64748B;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .skd-sb-cat:hover { background: rgba(15, 23, 42, 0.05); color: #0F172A; }
-  .skd-sb-cat i {
-    font-style: normal;
-    font-size: 12px;
-    transition: transform 0.18s ease;
-  }
-  .skd-sb-cat.is-closed i { transform: rotate(-90deg); }
-  #nav .nav-list li.skd-sb-hide { display: none !important; }
-  html[data-theme="dark"] .skd-sb-cat-li { border-top-color: rgba(148, 163, 184, 0.16); }
-  html[data-theme="dark"] .skd-sb-cat { color: #94A3B8; }
-  html[data-theme="dark"] .skd-sb-cat:hover { background: rgba(255, 255, 255, 0.06); color: #F1F5F9; }
-}
-
 /* ==== v699: Latar Belakang Light Mode Lebih Cerah & Bersih ==== */
 html:not([data-theme="dark"]):not([data-theme="sepia"]):not(.skd-sepia) {
   --bg: #FAFBFD;
@@ -14654,56 +14604,6 @@ html[data-theme="dark"] #skdBackTop {
   background: #1E293B;
   border-color: #475569;
   color: #F1F5F9;
-}
-
-/* ==== v697: Kategori Sidebar Desktop Collapsible ==== */
-.skd-sb-cat-li { display: none; }
-@media (min-width: 900px) {
-  #nav .nav-list.skd-sb-grouped::before,
-  #nav .nav-list.skd-sb-grouped .shx-navli::before {
-    display: none !important;
-    content: none !important;
-  }
-  .skd-sb-cat-li {
-    display: block !important;
-    list-style: none;
-    margin: 10px 0 2px;
-    padding-top: 8px;
-    border-top: 1px dashed rgba(15, 23, 42, 0.1);
-  }
-  .skd-sb-cat-li[data-cat="belajar"] {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
-  }
-  .skd-sb-cat {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5px 10px;
-    border-radius: 8px;
-    border: 0;
-    background: transparent;
-    color: #64748B;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .skd-sb-cat:hover { background: rgba(15, 23, 42, 0.05); color: #0F172A; }
-  .skd-sb-cat i {
-    font-style: normal;
-    font-size: 12px;
-    transition: transform 0.18s ease;
-  }
-  .skd-sb-cat.is-closed i { transform: rotate(-90deg); }
-  #nav .nav-list li.skd-sb-hide { display: none !important; }
-  html[data-theme="dark"] .skd-sb-cat-li { border-top-color: rgba(148, 163, 184, 0.16); }
-  html[data-theme="dark"] .skd-sb-cat { color: #94A3B8; }
-  html[data-theme="dark"] .skd-sb-cat:hover { background: rgba(255, 255, 255, 0.06); color: #F1F5F9; }
 }
 
 /* ==== v699: Latar Belakang Light Mode Lebih Cerah & Bersih ==== */
